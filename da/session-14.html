@@ -1,0 +1,1161 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>جلسه ۱۴ · تعمیم مدل، بیش‌برازش و کم‌برازش: بایاس، واریانس، منحنی یادگیری و منظم‌سازی</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css"><link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/katex/katex.min.js"></script><script defer src="assets/katex/auto-render.min.js"></script><script defer src="assets/app.js"></script>
+<style>
+table.num{font-variant-numeric:tabular-nums}
+table.num td,table.num th{text-align:center;white-space:nowrap}
+table.num td:first-child,table.num th:first-child{text-align:start}
+table.num td.hit{background:var(--accent-soft);font-weight:700}
+table.num td.alt{background:var(--think-bg)}
+table.wrapok td,table.wrapok th{white-space:normal}
+.mono{font-family:ui-monospace,Consolas,monospace;direction:ltr;unicode-bidi:isolate;font-size:.92em}
+.cen{text-align:center;font-weight:700;margin:10px 0}
+</style>
+</head>
+<body data-session="14">
+<main>
+<section class="hero">
+  <div class="kicker">جلسه‌ی ۱۴ از ۲۰ · بخش ب · آخرین اسلاید محدوده‌ی میان‌ترم</div>
+  <h1>تعمیم مدل، بیش‌برازش و کم‌برازش: بایاس، واریانس، منحنی یادگیری و منظم‌سازی</h1>
+  <p class="lead">تا این‌جا مدل ساختیم، داده را تقسیم کردیم و معیار حساب کردیم. اسلاید ۱۰ می‌پرسد چرا مدلی که روی داده‌ی آموزش عالی است، روی داده‌ی تازه زمین می‌خورد؛ و مهم‌تر، چطور از روی چند عدد بفهمیم مشکل کدام است و چه کاری واقعاً کمک می‌کند. قرارداد یادگیری این اسلاید چهار فعل دارد: ریاضی را <b>استخراج کن</b>، مثال را <b>حساب کن</b>، شواهد را <b>تشخیص بده</b> و یک آزمایش قابل‌دفاع <b>طراحی کن</b>. این جلسه هر چهار کار را انجام می‌دهد: تجزیه‌ی بایاس–واریانس را خط‌به‌خط ثابت می‌کند، همه‌ی جدول‌های عددی اسلاید را با دست حل می‌کند و همان‌ها را با شبیه‌سازی در پایتون وارسی می‌کند. <b>اسلاید ۱۰ آخرین اسلاید محدوده‌ی میان‌ترم ۱۰ آذر است.</b></p>
+  <div class="meta"><span>⏱ زمان پیشنهادی: ۳٫۵ تا ۴٫۵ ساعت</span><span>📚 منبع: اسلاید ۱۰ «Model Generalization, Overfitting &amp; Underfitting»، ۵۱ صفحه</span><span>🔗 پیش‌نیاز: جلسه‌های ۷ و ۱۰</span></div>
+  <div class="goals"><b>بعد از این جلسه باید بتوانی:</b><ul>
+    <li>ریسک تجربی و ریسک جمعیتی را تعریف کنی و شکاف تعمیم را از روی دو عدد حساب کنی.</li>
+    <li>سه سازوکار شکست را از هم جدا کنی: بایاس نمونه‌گیری، بایاس برآوردگر و واریانس برآوردگر.</li>
+    <li>از روی خطای آموزش و اعتبارسنجی، کم‌برازش و بیش‌برازش را تشخیص بدهی و برای هرکدام درمان درست را بگویی.</li>
+    <li>از روی چند پیش‌بینیِ یک مدل در آموزش‌های مکرر، بایاس، واریانس و خطای مورد انتظار را با دست حساب کنی.</li>
+    <li>تجزیه‌ی $E[(Y-\hat f)^2]=Bias^2+Var+\sigma^2$ را ثابت کنی و بگویی هر جمله‌ی ضربی چرا صفر می‌شود.</li>
+    <li>منحنی یادگیری و منحنی اعتبارسنجی را از هم تشخیص بدهی و از روی آن‌ها بگویی «داده‌ی بیشتر کمک می‌کند یا نه».</li>
+    <li>مثال اسکالر Ridge و Lasso را حل کنی و توضیح بدهی چرا L1 صفرِ دقیق می‌سازد و L2 نه.</li>
+    <li>پارامتر را از ابرپارامتر جدا کنی و یک گردش‌کار تنظیمِ بدون نشت (پنج گام) بنویسی.</li>
+  </ul></div>
+  <nav class="toc"></nav>
+</section>
+
+<div class="box think"><div class="bt">✋ قبل از خواندن، ۵ دقیقه فکر کن</div>
+سه مدل برای پیش‌بینی مدت سفر ساخته‌ای. مدل اول روی آموزش $MSE=9.0$ و روی اعتبارسنجی $10.1$ دارد. مدل دوم $0.3$ و $8.5$. مدل سوم $2.2$ و $2.8$. ۱) کدام را انتخاب می‌کنی؟ ۲) مدل اول «شکاف» کوچکی دارد؛ پس چرا خوب نیست؟ ۳) مدل دوم کمترین خطای آموزش را دارد؛ پس چرا خوب نیست؟ ۴) اگر بتوانی ده برابر داده جمع کنی، وضع کدام‌یک بهتر می‌شود و کدام‌یک نه؟ جواب‌هایت را بنویس و با بخش‌های ۳ و ۷ مقایسه کن.
+</div>
+
+<!-- ============================================================ 1 -->
+<section id="risk">
+<h2><span class="num">۱</span> از «برازش» تا «اعتماد»: هدف واقعی تعمیم است <span class="tag core">اسلاید ۳–۷ و ۱۱</span></h2>
+
+<p>اسلاید با یادآوری سه نقش داده شروع می‌کند (جلسه‌ی ۷): <b>آموزش</b> برای یادگرفتن پارامترها و پیش‌پردازش‌های برازش‌شدنی، <b>اعتبارسنجی</b> برای انتخاب ابرپارامتر و مقایسه‌ی مدل‌های کاندید، و <b>آزمون</b> برای یک ارزیابی نهاییِ بی‌طرف بعد از پایان انتخاب. و یک جمله که در این جلسه چند بار برمی‌گردد: <i>«A test set repeatedly consulted during tuning is no longer an untouched test set.»</i></p>
+
+<h3>۱.۱ یک مسئله، سه منبع شکست</h3>
+<p>مثال جاریِ این اسلاید: پیش‌بینی <b>مدت سفر</b> در لحظه‌ی درخواست. همین مسئله‌ی ساده از سه جا می‌تواند خراب شود:</p>
+<div class="cards">
+<div><b>داده <span class="ltr">(Data)</span></b>ویژگی‌ها: مسافت، ساعت، آب‌وهوا. هدف: مدت واقعی سفر به دقیقه. اگر نمونه نماینده‌ی جمعیت نباشد، هیچ مدلی نجاتش نمی‌دهد.</div>
+<div><b>مدل <span class="ltr">(Model)</span></b>یک پیش‌بین خطی ممکن است تعامل ترافیک و ساعت را از دست بدهد. یک درخت عمیق ممکن است سفرهای غیرعادی را حفظ کند.</div>
+<div><b>استقرار <span class="ltr">(Deployment)</span></b>آموزش فقط روی سفرهای روز، تقاضای شب را نمایندگی نمی‌کند. مدل جایی به کار می‌رود که هیچ‌وقت ندیده.</div>
+</div>
+
+<h3>۱.۲ ریسک تجربی در برابر ریسک جمعیتی</h3>
+<div class="box def"><div class="bt">تعریف</div>
+$$\hat R(f)=\frac1n\sum_{i=1}^{n}L\big(y_i,f(\mathbf x_i)\big)\qquad\qquad R(f)=E_{(X,Y)}\big[L\big(Y,f(X)\big)\big]$$
+<ul style="margin-bottom:0">
+<li><b>ریسک تجربی</b> $\hat R$ <span class="ltr">(empirical risk)</span>: میانگین خطا روی $n$ نمونه‌ی آموزشِ <b>دیده‌شده</b>. بهینه کردنش یعنی «برازش به داده».</li>
+<li><b>ریسک جمعیتی</b> $R$ <span class="ltr">(population / expected risk)</span>: خطای مورد انتظار روی داده‌ی تازه از <b>توزیع استقرار</b>. این همان چیزی است که واقعاً می‌خواهیم، ولی هیچ‌وقت مستقیم دیده نمی‌شود؛ با ارزیابیِ معتبر روی داده‌ی کنارگذاشته <b>برآوردش</b> می‌کنیم.</li>
+</ul>
+</div>
+<p>آموزش $\hat R$ را کم می‌کند، ولی هدف $R$ است. فاصله‌ی این دو مسئله‌ی این جلسه است:</p>
+<p class="cen">شکاف تعمیم <span class="ltr">(generalization gap)</span> = خطای اعتبارسنجی − خطای آموزش</p>
+<div class="box ex"><div class="bt">مثال اسلاید</div>
+$MSE$ آموزش $=2$ و $MSE$ اعتبارسنجی $=7$ ⟵ شکاف برآوردی $=7-2=5$ (با واحد دقیقه‌ی مربع). شکاف را «برآوردی» می‌گوییم چون خودِ خطای اعتبارسنجی هم یک برآورد از $R$ است و با نمونه‌ی دیگر کمی فرق می‌کرد.
+</div>
+<div class="box warn"><div class="bt">⚠ قید مهم</div>
+<i>«A held-out estimate is meaningful only when its sampling design matches deployment.»</i> برآوردِ کنارگذاشته فقط وقتی معنا دارد که طراحی نمونه‌گیری‌اش با استقرار بخواند. اگر اعتبارسنجی از همان جمعیتِ اریبِ آموزش آمده باشد، شکاف کوچک هیچ تضمینی نمی‌دهد. بخش بعد همین را با عدد نشان می‌دهد.
+</div>
+</section>
+
+<!-- ============================================================ 2 -->
+<section id="sampling">
+<h2><span class="num">۲</span> بایاس نمونه‌گیری، بایاس مدل نیست <span class="tag core">اسلاید ۸–۹</span> <span class="tag exam">امتحان</span></h2>
+
+<p>پرسش مرکزی اسلاید: «چرا مدلی با عملکرد آموزشیِ عالی در استقرار شکست می‌خورد؟» و جواب: <b>سه سازوکار متفاوت</b> که نباید با هم قاطی شوند.</p>
+<div class="tablewrap"><table>
+<tr><th>سازوکار</th><th>مشکل کجاست</th><th>با داده‌ی بیشتر از همان منبع درست می‌شود؟</th></tr>
+<tr><td><b>بایاس نمونه‌گیری</b><br><span class="ltr">sampling bias</span></td><td>در <b>داده</b>: نمونه به‌طور نظام‌مند نماینده‌ی جمعیت هدف نیست</td><td><b>نه</b>. باید فرایند نمونه‌گیری را عوض کرد</td></tr>
+<tr><td><b>بایاس برآوردگر</b><br><span class="ltr">estimator bias</span></td><td>در <b>مدل</b>: خانواده‌ی مدل آن‌قدر خشک است که حتی به‌طور میانگین به تابع واقعی نمی‌رسد</td><td><b>نه</b>. باید مدل یا ویژگی‌ها را غنی‌تر کرد</td></tr>
+<tr><td><b>واریانس برآوردگر</b><br><span class="ltr">estimator variance</span></td><td>در <b>حساسیت مدل به نمونه</b>: با نمونه‌ی آموزشیِ دیگر، مدلِ خیلی متفاوتی درمی‌آید</td><td><b>بله</b>، معمولاً</td></tr>
+</table></div>
+
+<div class="box ex"><div class="bt">محاسبه‌ی اسلاید: داده‌ی غیرنماینده</div>
+<ul>
+<li><b>جمعیت:</b> ۵۰٪ سفرهای روز با میانگین مدت ۱۰ دقیقه و ۵۰٪ سفرهای شب با میانگین ۳۰ دقیقه. میانگین جمعیت $=0.5\times10+0.5\times30=20$.</li>
+<li><b>نمونه‌ی آموزش:</b> ۹۰٪ روز و ۱۰٪ شب. میانگین مورد انتظار $=0.9\times10+0.1\times30=12$.</li>
+<li><b>پیامد:</b> پیش‌بینِ ثابتی که روی یک نمونه‌ی <b>بسیار بزرگ ولی اریب</b> آموزش ببیند به $12$ همگرا می‌شود، نه $20$.</li>
+</ul>
+<p style="margin-bottom:0">جمله‌ی کلیدی: <i>«More observations from the same biased sampling process do not repair representativeness.»</i> مشاهده‌ی بیشتر از همان فرایندِ اریب، نمایندگی را درست نمی‌کند.</p>
+</div>
+
+<pre class="code">import numpy as np
+rng = np.random.default_rng(0)
+
+def trips(n, p_day):                       # day trips ~ 10 min, night trips ~ 30 min
+    day = rng.random(n) &lt; p_day
+    return np.where(day, rng.normal(10, 2, n), rng.normal(30, 4, n))
+
+deploy = trips(200_000, p_day=0.5)         # what the model will really face: 50% day, 50% night
+print("population mean:", deploy.mean().round(2))
+print("      n   biased sample (90% day)   representative sample (50% day)")
+for n in (100, 10_000, 1_000_000):
+    b, r = trips(n, 0.9).mean(), trips(n, 0.5).mean()      # the best constant predictor = sample mean
+    print(f"{n:7d}   mean={b:6.2f}  deploy MSE={((deploy - b) ** 2).mean():7.2f}"
+          f"   mean={r:6.2f}  deploy MSE={((deploy - r) ** 2).mean():7.2f}")</pre>
+<div class="out">population mean: 19.97
+      n   biased sample (90% day)   representative sample (50% day)
+    100   mean= 12.24  deploy MSE= 169.94   mean= 19.40  deploy MSE= 110.49
+  10000   mean= 12.06  deploy MSE= 172.79   mean= 20.11  deploy MSE= 110.17
+1000000   mean= 12.00  deploy MSE= 173.72   mean= 20.00  deploy MSE= 110.15</div>
+<p>با یک میلیون سفر، نمونه‌ی اریب با دقت کامل به $12.00$ می‌رسد: عددی که <b>دقیقاً غلط</b> است. خطای استقرارش ($\approx174$) از نمونه‌ی صدتاییِ نماینده ($\approx110$) هم بدتر می‌ماند. اختلاف این دو عدد را هم می‌شود با دست حساب کرد: $(20-12)^2=64$، همان مربعِ خطای نظام‌مندی که نمونه‌گیری وارد کرده.</p>
+
+<div class="box mistake"><div class="bt">✗ اشتباه رایج: یکی گرفتن سه معنای «بایاس»</div>
+در این درس واژه‌ی بایاس سه جا می‌آید و سه چیز متفاوت است: <b>بایاس نمونه‌گیری</b> (داده نماینده نیست)، <b>بایاس آماریِ برآوردگر</b> (میانگین پیش‌بینی‌ها از مقدار واقعی فاصله دارد؛ بخش ۴) و <b>ناعادلانه بودن</b> مدل نسبت به یک گروه. اسلاید صریح گفته بایاس آماری با ناعادلانه بودن و با بایاس نمونه‌گیری یکی نیست. در پاسخ تشریحی همیشه بنویس کدام را می‌گویی.
+</div>
+</section>
+
+<!-- ============================================================ 3 -->
+<section id="fits">
+<h2><span class="num">۳</span> سه نوع برازش و تشخیص عددی <span class="tag core">اسلاید ۱۲–۱۷</span> <span class="tag exam">امتحان</span></h2>
+
+<p>یک خانواده‌ی مدل می‌تواند برای یک مسئله خیلی خشک، مناسب، یا خیلی منعطف باشد:</p>
+<div class="tablewrap"><table>
+<tr><th></th><th>کم‌برازش <span class="ltr">(underfitting)</span></th><th>برازش معقول</th><th>بیش‌برازش <span class="ltr">(overfitting)</span></th></tr>
+<tr><td><b>یعنی</b></td><td>سیگنال مهم را از دست می‌دهد؛ مدل نمی‌تواند رابطه‌ی غالب را بیان کند</td><td>ساختار اصلی را می‌گیرد</td><td>نویزِ مخصوصِ همین نمونه را هم برازش می‌کند</td></tr>
+<tr><td><b>نشانه‌ها</b></td><td>خطای آموزش <b>بالا</b> · خطای اعتبارسنجی هم <b>بالا</b> · شکاف شاید کوچک · باقی‌مانده‌ها ساختار نظام‌مند دارند</td><td>هر دو خطا پایین · شکاف کوچک</td><td>خطای آموزش <b>خیلی پایین</b> · اعتبارسنجی <b>به‌مراتب بدتر</b> · شکاف در تقسیم‌های معتبر پابرجاست · تغییر کوچک داده پیش‌بینی را عوض می‌کند</td></tr>
+<tr><td><b>درمان</b></td><td>ویژگی‌های مرتبط اضافه کن · مدل منعطف‌تر · منظم‌سازیِ زیادی را کم کن</td><td>—</td><td>پیچیدگی را کم کن · منظم‌سازی · داده‌ی نماینده جمع کن · کیفیت داده را بهتر کن</td></tr>
+</table></div>
+
+<h3>۳.۱ تشخیص عددی اسلاید</h3>
+<div class="tablewrap"><table class="num">
+<tr><th>مدل</th><th>$MSE$ آموزش</th><th>$MSE$ اعتبارسنجی</th><th>شکاف</th><th>تشخیص</th></tr>
+<tr><td>A</td><td>9.0</td><td>10.1</td><td>1.1</td><td><b>کم‌برازش</b>: هر دو خطا بالا</td></tr>
+<tr><td>B</td><td>0.3</td><td>8.5</td><td>8.2</td><td><b>بیش‌برازش</b>: شکاف بزرگ</td></tr>
+<tr><td>C</td><td>2.2</td><td class="hit">2.8</td><td>0.6</td><td><b>بهتر</b>: هر دو خطا پایین</td></tr>
+</table></div>
+<div class="box tip"><div class="bt">💡 بینش کلیدی اسلاید</div>
+<i>«Compare both the error level and the train–validation gap.»</i> هم <b>اندازه‌ی خطا</b> و هم <b>شکاف</b> را نگاه کن. هیچ‌کدام به‌تنهایی کافی نیست: A شکاف کوچکی دارد ولی بد است؛ B کمترین خطای آموزش را دارد ولی بد است. مدل C انتخاب می‌شود چون <b>کمترین خطای اعتبارسنجی</b> را دارد. این جواب چهار سؤال کادر صورتی است، به‌جز سؤال آخر که در بخش ۷ می‌آید.
+</div>
+
+<h3>۳.۲ آزمایش: درجه‌ی چندجمله‌ای را بالا ببر</h3>
+<p>اسلاید همین را روی داده‌ی سینوسیِ نویزی نشان می‌دهد: درجه‌ی ۱ خیلی خشک است، درجه‌ی ۴ ساختار غالب را می‌گیرد و درجه‌ی ۱۵ ناپایدار است، به‌ویژه نزدیک مرزها. خودمان تکرارش می‌کنیم. تابع واقعی $f(x)=\sin(2\pi x)$ است، نویز انحراف معیار $0.3$ دارد (پس کفِ خطا $\sigma^2=0.09$ است) و فقط ۲۰ نقطه‌ی آموزش داریم.</p>
+<pre class="code">import numpy as np
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import PolynomialFeatures, StandardScaler
+from sklearn.linear_model import LinearRegression
+from sklearn.metrics import mean_squared_error
+
+f = lambda x: np.sin(2 * np.pi * x)            # the true regression function
+sigma = 0.3                                    # noise s.d.  ->  irreducible error = 0.09
+
+def experiment(seed, n=20, degrees=(1, 2, 3, 4, 6, 9, 12, 15)):
+    rng = np.random.default_rng(seed)
+    x_tr = rng.uniform(0, 1, n);    y_tr = f(x_tr) + rng.normal(0, sigma, n)
+    x_va = rng.uniform(0, 1, 2000); y_va = f(x_va) + rng.normal(0, sigma, 2000)
+    rows = []
+    for d in degrees:
+        m = make_pipeline(PolynomialFeatures(d, include_bias=False), StandardScaler(), LinearRegression())
+        m.fit(x_tr[:, None], y_tr)
+        rows.append((d, mean_squared_error(y_tr, m.predict(x_tr[:, None])),
+                        mean_squared_error(y_va, m.predict(x_va[:, None]))))
+    return rows
+
+print("degree  train MSE  valid MSE     gap")
+for d, tr, va in experiment(seed=2):
+    print(f"{d:6d}  {tr:9.3f}  {va:9.3f}  {va - tr:6.3f}")
+
+print("\nvalidation MSE on 8 different training samples of the same size:")
+print("seed   deg 1   deg 4    deg 15")
+for seed in range(8):
+    r = dict((d, va) for d, tr, va in experiment(seed, degrees=(1, 4, 15)))
+    print(f"{seed:4d}  {r[1]:6.3f}  {r[4]:6.3f}  {r[15]:8.3f}")</pre>
+<div class="out">degree  train MSE  valid MSE     gap
+     1      0.283      0.305   0.022
+     2      0.283      0.305   0.022
+     3      0.083      0.104   0.021
+     4      0.076      0.123   0.048
+     6      0.069      0.217   0.147
+     9      0.062      0.836   0.774
+    12      0.060      6.310   6.250
+    15      0.060      2.283   2.222
+
+validation MSE on 8 different training samples of the same size:
+seed   deg 1   deg 4    deg 15
+   0   0.317   0.131     0.137
+   1   0.314   0.148     8.460
+   2   0.305   0.123     2.283
+   3   0.306   0.117   265.860
+   4   0.328   0.118     1.746
+   5   0.337   0.117     0.128
+   6   0.299   0.106     0.118
+   7   0.313   0.123     0.160</div>
+
+<div class="box ex"><div class="bt">این دو جدول را چطور بخوانیم</div>
+<ul style="margin-bottom:0">
+<li><b>ستون train MSE</b> با بالا رفتن درجه فقط پایین می‌آید: $0.283\to0.060$. مدل منعطف‌تر همیشه می‌تواند به همان داده‌ای که دیده نزدیک‌تر شود. جمله‌ی اسلاید: <i>«Training error is not a reliable model-selection criterion.»</i></li>
+<li><b>ستون valid MSE</b> اول پایین می‌آید (کمینه در درجه‌ی ۳ با $0.104$، نزدیک کفِ $0.09$) و بعد بالا می‌رود: $0.217$، $0.836$، $6.31$. این همان شکل U است.</li>
+<li><b>درجه‌ی ۱ و ۲</b>: هر دو خطا حدود $0.3$، شکاف ناچیز. کم‌برازش. (درجه‌ی ۲ هیچ کمکی نکرده چون سینوس حول $x=0.5$ تقارن فرد دارد و جمله‌ی درجه‌ی دوم چیزی برای گرفتن ندارد.)</li>
+<li><b>جدول دوم مهم‌تر است.</b> همان آزمایش با هشت نمونه‌ی آموزشیِ متفاوت: خطای درجه‌ی ۱ همیشه حدود $0.31$ است (پایدار، ولی نظام‌مندانه بد). خطای درجه‌ی ۴ همیشه حدود $0.12$ (پایدار و خوب). خطای درجه‌ی ۱۵ از $0.118$ تا $265.9$ می‌پرد. مدل منعطف گاهی خوب درمی‌آید و گاهی فاجعه؛ و از قبل نمی‌دانی کدام. اسم این پدیده <b>واریانس</b> است و بخش ۴ دقیقش می‌کند.</li>
+</ul>
+</div>
+
+<div id="w-poly"></div>
+</section>
+
+<!-- ============================================================ 4 -->
+<section id="bias">
+<h2><span class="num">۴</span> بایاس و واریانس: تعریف دقیق با عدد <span class="tag core">اسلاید ۱۸–۲۲ و ۲۶</span> <span class="tag exam">سؤال ۷۱ کوئیز</span></h2>
+
+<p>جدول دوم بخش قبل را در ذهن نگه دار. یک آزمایش فکری می‌کنیم: همان الگوریتم را روی <b>چند مجموعه‌ی آموزشیِ متفاوت</b> (همه از یک جمعیت) آموزش می‌دهیم و هر بار پیش‌بینی‌اش را در یک نقطه‌ی ثابت $x$ یادداشت می‌کنیم. این پیش‌بینی‌ها یک دسته عددند. دو سؤال درباره‌ی این دسته می‌پرسیم: <b>مرکزش کجاست؟</b> و <b>چقدر پخش است؟</b></p>
+
+<div class="vs">
+<div><h4>بایاس <span class="ltr">(bias)</span>: خطای نظام‌مند</h4>
+$$Bias(x)=E_D\big[\hat f_D(x)\big]-f(x)$$
+<p>فاصله‌ی <b>میانگین پیش‌بینی‌ها</b> تا مقدار واقعی ${f(x)=E[Y\mid X=x]}$.</p>
+<p><b>بایاس بالا:</b> برازش‌های مکرر پیش‌بینی‌های شبیه به هم می‌دهند که همه <b>نظام‌مندانه غلط</b>‌اند؛ مثل برازش خط راست به یک رابطه‌ی خمیده.</p>
+<p style="margin-bottom:0"><b>بایاس پایین:</b> میانگین پیش‌بینی‌ها به تابع واقعی نزدیک است. ولی این به‌تنهایی پایدار بودنِ تک‌تک پیش‌بینی‌ها را تضمین نمی‌کند.</p></div>
+<div><h4>واریانس <span class="ltr">(variance)</span>: حساسیت به نمونه</h4>
+$$Var(x)=E_D\Big[\big(\hat f_D(x)-E_D[\hat f_D(x)]\big)^2\Big]$$
+<p>میانگین مربع فاصله‌ی پیش‌بینی‌ها از <b>میانگین خودشان</b> (نه از مقدار واقعی).</p>
+<p><b>واریانس بالا:</b> با نمونه‌ی آموزشیِ کمی متفاوت، پیش‌بینی به‌شدت عوض می‌شود؛ مدل منعطف با داده‌ی کم.</p>
+<p style="margin-bottom:0"><b>واریانس پایین:</b> پیش‌بینی‌ها پایدارند. ولی پایدار بودن می‌تواند با خطای نظام‌مند همراه باشد.</p></div>
+</div>
+<p>$E_D$ یعنی امید ریاضی روی مجموعه‌های آموزشیِ ممکن. دو جمله‌ی اسلاید که این دو تعریف را کنار هم می‌گذارند: <i>«A stable model is not necessarily accurate; a flexible model is not necessarily unstable.»</i></p>
+
+<div class="box note"><div class="bt">📌 دو ظرافت که در سؤال مفهومی می‌آید</div>
+<ol style="margin-bottom:0">
+<li>بایاس و واریانس روی <b>مجموعه‌های آموزشیِ فرضی</b> تعریف می‌شوند، نه روی یک باقی‌مانده. از یک مدلِ برازش‌شده و یک خطا نمی‌شود گفت «بایاس این مدل ۳ است».</li>
+<li>واریانس این‌جا واریانس <b>پیش‌بینیِ مدل</b> است، نه واریانس داده یا واریانس نویز. نویز جمله‌ی سوم و جدایی است.</li>
+</ol>
+</div>
+
+<h3>۴.۱ جدول عددی اسلاید: سه مدل، چهار آموزش</h3>
+<p>مقدار واقعی در نقطه‌ی $x$ برابر $20$ است و واریانس نویز $\sigma^2=4$. هر مدل چهار بار روی چهار نمونه‌ی متفاوت آموزش دیده:</p>
+<div class="tablewrap"><table class="num">
+<tr><th>مدل</th><th>پیش‌بینی‌ها</th><th>میانگین</th><th>بایاس</th><th>بایاس²</th><th>واریانس</th><th>$MSE$ مورد انتظار</th></tr>
+<tr><td>A</td><td>$14,\ 15,\ 16,\ 15$</td><td>15</td><td>$-5$</td><td>25</td><td>0.5</td><td>$25+0.5+4=29.5$</td></tr>
+<tr><td>B</td><td>$10,\ 30,\ 10,\ 30$</td><td>20</td><td>0</td><td>0</td><td>100</td><td>$0+100+4=104$</td></tr>
+<tr><td>C</td><td>$19,\ 21,\ 19,\ 21$</td><td>20</td><td>0</td><td>0</td><td>1</td><td class="hit">$0+1+4=5$</td></tr>
+</table></div>
+
+<div class="box ex"><div class="bt">روش چهارمرحله‌ای (همین را در امتحان بنویس)</div>
+<ol>
+<li><b>میانگین پیش‌بینی‌ها.</b> A: $\tfrac{14+15+16+15}{4}=15$.</li>
+<li><b>بایاس = میانگین − مقدار واقعی.</b> A: $15-20=-5$ ⟵ بایاس² $=25$.</li>
+<li><b>واریانس = میانگین مربع فاصله از میانگینِ خودشان</b> (تقسیم بر تعداد). A: فاصله‌ها $-1,0,1,0$ ⟵ مربع‌ها $1,0,1,0$ ⟵ $\tfrac24=0.5$. B: فاصله‌ها $\pm10$ ⟵ $\tfrac{4\times100}{4}=100$. C: فاصله‌ها $\pm1$ ⟵ $1$.</li>
+<li><b>جمع:</b> بایاس² + واریانس + نویز.</li>
+</ol>
+<ul style="margin-bottom:0">
+<li><b>A:</b> پایدار ولی نظام‌مندانه کم‌برآورد می‌کند. بایاس بالا، واریانس پایین. داده‌ی بیشتر کمکش نمی‌کند.</li>
+<li><b>B:</b> به گفته‌ی اسلاید <i>«unbiased on average but unreliable for any single fit»</i>: به‌طور میانگین درست، ولی هر بار ۱۰ واحد خطا. تو در عمل فقط <b>یک</b> برازش داری، نه میانگین چهار تا.</li>
+<li><b>C:</b> هر دو پایین. خطای $5$ به کفِ نویز ($4$) نزدیک است و بهتر از این تقریباً ممکن نیست.</li>
+</ul>
+</div>
+<p>جمع‌بندی اسلاید: <i>«Neither bias nor variance alone is a sufficient model-selection criterion.»</i> مدل B بایاس صفر دارد و بدترین است؛ مدل A کمترین واریانس را دارد و باز هم بد است.</p>
+
+<div class="box tip"><div class="bt">💡 سؤال ۷۱ کوئیز استاد، با همین روش</div>
+مقدار واقعی $10$ و پیش‌بینی‌های چهار آموزش $6,\ 8,\ 10,\ 12$. میانگین $=9$ ⟵ بایاس $=-1$ و بایاس² $=1$. فاصله‌ها از میانگین $-3,-1,1,3$ ⟵ واریانس $=\tfrac{9+1+1+9}{4}=5$. اگر نویز را هم بدهند، خطای مورد انتظار $=1+5+\sigma^2$.
+</div>
+</section>
+
+<!-- ============================================================ 5 -->
+<section id="decomp">
+<h2><span class="num">۵</span> تجزیه‌ی بایاس–واریانس: اثبات و وارسی با شبیه‌سازی <span class="tag core">اسلاید ۲۴–۲۵</span></h2>
+
+<div class="box thm"><div class="bt">قضیه</div>
+فرض کن $Y=f(x)+\varepsilon$ با $E[\varepsilon\mid x]=0$ و $Var(\varepsilon\mid x)=\sigma^2$، و نویزِ مشاهده‌ی تازه از مجموعه‌ی آموزش مستقل باشد. آن‌وقت برای خطای مربعی در نقطه‌ی ثابت $x$:
+$$E\Big[\big(Y-\hat f(x)\big)^2\Big]=\underbrace{Bias\big[\hat f(x)\big]^2}_{\text{systematic error}}+\underbrace{Var\big[\hat f(x)\big]}_{\text{sensitivity to sample}}+\underbrace{\sigma^2}_{\text{irreducible noise}}$$
+سه جمله به ترتیب: <b>خطای نظام‌مند</b>، <b>حساسیت به نمونه‌ی آموزش</b> و <b>نویز غیرقابل‌کاهش</b>. امید ریاضی هم روی مجموعه‌ی آموزش گرفته می‌شود و هم روی نویزِ مشاهده‌ی تازه.
+</div>
+<details class="proofd" open><summary>اثبات: چرا جمله‌های ضربی صفر می‌شوند</summary>
+<p>بگذار $m=E_D[\hat f_D(x)]$ میانگین پیش‌بینی‌ها باشد. خطا را به سه تکه بشکن:</p>
+$$Y-\hat f=\underbrace{(f-m)}_{a}+\underbrace{(m-\hat f)}_{b}+\underbrace{\varepsilon}_{c}$$
+<p>مربع کن: $a^2+b^2+c^2+2ab+2ac+2bc$. حالا امید بگیر، جمله به جمله:</p>
+<ul>
+<li>$E[a^2]=(f-m)^2=Bias^2$، چون $a$ عدد ثابت است (به نمونه بستگی ندارد).</li>
+<li>$E[b^2]=E[(\hat f-m)^2]=Var[\hat f]$، طبق تعریف واریانس.</li>
+<li>$E[c^2]=E[\varepsilon^2]=\sigma^2$.</li>
+<li>$E[2ab]=2a\,E[m-\hat f]=2a(m-m)=0$، چون $m$ میانگینِ $\hat f$ است.</li>
+<li>$E[2ac]=2a\,E[\varepsilon]=0$، چون نویز میانگین صفر دارد.</li>
+<li>$E[2bc]=2\,E[m-\hat f]\,E[\varepsilon]=0$، چون نویزِ مشاهده‌ی تازه از مجموعه‌ی آموزش (و در نتیجه از $\hat f$) <b>مستقل</b> است و می‌شود امید حاصل‌ضرب را ضربِ امیدها نوشت.</li>
+</ul>
+<p style="margin-bottom:0">سه جمله‌ی مربعی می‌مانند و سه جمله‌ی ضربی می‌روند. <span class="qed">∎</span> هر سه فرض قضیه دقیقاً در یکی از سه خط آخر مصرف شد.</p>
+</details>
+
+<p>$\sigma^2$ تغییراتِ غیرقابل‌پیش‌بینیِ نتیجه است: دو سفر با ویژگی‌های کاملاً یکسان مدت یکسان ندارند. <b>هیچ مدلی نمی‌تواند این جمله را کم کند</b>؛ کفِ خطاست. اگر خطای اعتبارسنجی‌ات به $\sigma^2$ رسیده، مدل بهتر کمکی نمی‌کند؛ ویژگی تازه‌ای لازم است که بخشی از آن «نویز» را توضیح بدهد.</p>
+
+<h3>۵.۱ وارسی با شبیه‌سازی: آموزش را ۲۰۰۰ بار تکرار کن</h3>
+<p>در دنیای واقعی فقط یک مجموعه‌ی آموزش داریم، ولی در شبیه‌سازی می‌توانیم آزمایش فکری بخش ۴ را واقعاً اجرا کنیم. ۲۰ نقطه‌ی ورودی را ثابت نگه می‌داریم، ۲۰۰۰ بار نویز تازه می‌سازیم، هر بار چندجمله‌ای برازش می‌دهیم و سه جمله را جدا اندازه می‌گیریم.</p>
+<pre class="code">import numpy as np
+from numpy.polynomial import Polynomial
+
+f = lambda x: np.sin(2 * np.pi * x)            # true regression function
+sigma, n, R = 0.3, 20, 2000                    # noise s.d., training size, number of training sets
+x = np.linspace(0, 1, n)                       # the same 20 inputs every time; only the noise changes
+rng = np.random.default_rng(0)
+
+print("degree   bias^2  variance  sigma^2*(d+1)/n   bias^2+var+noise   measured MSE")
+for d in [1, 3, 5, 9, 15]:
+    P = np.empty((R, n))                       # P[r, j] = prediction at x[j] from training set r
+    for r in range(R):
+        y = f(x) + rng.normal(0, sigma, n)     # a fresh training set
+        P[r] = Polynomial.fit(x, y, d)(x)
+    bias2 = ((P.mean(axis=0) - f(x)) ** 2).mean()          # (average prediction - truth)^2
+    var   = P.var(axis=0).mean()                           # spread of predictions around their own mean
+    y_new = f(x) + rng.normal(0, sigma, (R, n))            # new outcomes at the same inputs
+    mse   = ((y_new - P) ** 2).mean()
+    print(f"{d:6d}  {bias2:7.4f}  {var:8.4f}  {sigma**2 * (d + 1) / n:15.4f}  "
+          f"{bias2 + var + sigma**2:17.4f}  {mse:13.4f}")</pre>
+<div class="out">degree   bias^2  variance  sigma^2*(d+1)/n   bias^2+var+noise   measured MSE
+     1   0.2313    0.0089           0.0090             0.3302         0.3300
+     3   0.0060    0.0179           0.0180             0.1140         0.1149
+     5   0.0000    0.0270           0.0270             0.1170         0.1168
+     9   0.0000    0.0447           0.0450             0.1348         0.1358
+    15   0.0000    0.0709           0.0720             0.1609         0.1623</div>
+
+<div class="box ex"><div class="bt">چهار چیزی که این جدول نشان می‌دهد</div>
+<ol style="margin-bottom:0">
+<li><b>تجزیه درست است.</b> ستون «bias²+var+noise» و ستون «measured MSE» (که مستقیم و بدون هیچ فرمولی اندازه گرفته شده) تا رقم سوم یکی‌اند.</li>
+<li><b>بایاس² با انعطاف پایین می‌آید:</b> $0.2313\to0.0060\to0$. خط راست نمی‌تواند سینوس را بگیرد؛ درجه‌ی ۵ به بعد عملاً بی‌بایاس است.</li>
+<li><b>واریانس با انعطاف بالا می‌رود:</b> $0.009\to0.071$. هر پارامتر اضافه بهایی دارد.</li>
+<li><b>جمعشان U شکل است:</b> $0.330\to0.114\to0.117\to0.135\to0.161$. کمینه در درجه‌ی ۳، همان‌جایی که آزمایش بخش ۳.۲ هم پیدا کرد. بعد از آن، بایاسی برای کم کردن نمانده و فقط واریانس اضافه می‌شود.</li>
+</ol>
+</div>
+<p class="small"><span class="tag extra">تکمیلی</span> ستون سوم یک نتیجه‌ی نظری است: در رگرسیون خطی با $p$ پارامتر، میانگین واریانس پیش‌بینی روی نقطه‌های آموزش دقیقاً $\sigma^2p/n$ است (این‌جا $p=d+1$). یعنی هر پارامتر اضافه $\sigma^2/n$ به واریانس اضافه می‌کند، و با $n$ بزرگ‌تر همین بها ارزان‌تر می‌شود. دلیل این‌که «داده‌ی بیشتر به واریانس کمک می‌کند» همین $n$ در مخرج است. در آزمایش بخش ۳.۲ نقطه‌های ورودی هم تصادفی بودند و ارزیابی بین نقطه‌ها و نزدیک مرزها انجام می‌شد، برای همین واریانسِ درجه‌های بالا آن‌جا خیلی شدیدتر بود.</p>
+
+<div id="w-bv"></div>
+</section>
+
+<!-- ============================================================ 6 -->
+<section id="tradeoff">
+<h2><span class="num">۶</span> مبادله‌ی بایاس–واریانس و حدّ اعتبار آن <span class="tag core">اسلاید ۱۸، ۲۳ و ۲۷</span></h2>
+
+<p>ایده‌ی مرکزی اسلاید: <i>«Model flexibility changes two competing sources of prediction error.»</i> با افزایش انعطاف مدل، بایاس² کم و واریانس زیاد می‌شود؛ جمعشان (به‌علاوه‌ی نویز ثابت) معمولاً U شکل است و کمینه‌اش «نقطه‌ی شیرین» است. جدول بخش ۵.۱ همین منحنی است با عدد.</p>
+
+<div class="tablewrap"><table>
+<tr><th>اهرم</th><th>انعطاف کمتر ⟵ بایاس بیشتر، واریانس کمتر</th><th>انعطاف بیشتر ⟵ بایاس کمتر، واریانس بیشتر</th></tr>
+<tr><td>چندجمله‌ای</td><td>درجه‌ی پایین</td><td>درجه‌ی بالا</td></tr>
+<tr><td>kNN</td><td>$k$ بزرگ</td><td>$k$ کوچک</td></tr>
+<tr><td>درخت تصمیم</td><td>عمق کم، برگ‌های بزرگ</td><td>عمق زیاد، برگ‌های تک‌عضوی</td></tr>
+<tr><td>Ridge / Lasso</td><td>$\lambda$ بزرگ</td><td>$\lambda$ کوچک</td></tr>
+<tr><td>SVM با RBF</td><td>$C$ کوچک، $\gamma$ کوچک</td><td>$C$ بزرگ، $\gamma$ بزرگ</td></tr>
+</table></div>
+
+<div class="box warn"><div class="bt">⚠ منحنی U قانون نیست</div>
+اسلاید صریح می‌نویسد: <i>«The U-shaped curve is a common tendency, not a universal guarantee.»</i> منحنی U یک <b>گرایش رایج</b> است، نه تضمین جهان‌شمول. مدل منعطف اگر داده‌ی زیاد و نماینده داشته باشد، یا واریانسش با منظم‌سازی یا ترکیب مدل‌ها (مثل جنگل تصادفی) مهار شود، می‌تواند هم بایاس پایین داشته باشد و هم واریانس پایین. جواب سؤال ۷۶ کوئیز («آیا یک مدل بسیار پیچیده می‌تواند هم‌زمان بایاس و واریانس پایین داشته باشد؟») همین است: <b>بله، ممکن است؛ ولی خودبه‌خود نه.</b>
+</div>
+
+<h3>۶.۱ بایاس و واریانس پایین هم می‌تواند شکست بخورد</h3>
+<div class="box ex"><div class="bt">مثال اسلاید: تغییر توزیع</div>
+<ul>
+<li><b>جمعیت آموزش:</b> در نقطه‌ی $x^*$ نتیجه همیشه $10$ است. هر مدل معقولی $10$ پیش‌بینی می‌کند ⟵ بایاس و واریانس <b>نسبت به جمعیت آموزش</b> هر دو صفر.</li>
+<li><b>جمعیت استقرار:</b> در همان $x^*$ نتیجه حالا $30$ است. بایاس <b>نسبت به هدف استقرار</b> $=10-30=-20$ و خطای مربعی $=400$.</li>
+</ul>
+<p style="margin-bottom:0">اسم این پدیده <b>تغییر توزیع شرطی</b> <span class="ltr">(conditional distribution shift)</span> است: رابطه‌ی $x$ و $y$ بین آموزش و استقرار عوض شده. هیچ‌کدام از ابزارهای این جلسه (منظم‌سازی، داده‌ی بیشتر از همان منبع، مدل ساده‌تر) درمانش نمی‌کند. جمله‌ی اسلاید: <i>«Always state which population defines the true regression function.»</i> همیشه بگو تابع واقعی نسبت به <b>کدام جمعیت</b> تعریف شده.</p>
+</div>
+<p>پس بایاس و واریانس نسبت به یک <b>توزیع مرجع</b> معنا دارند. شکست می‌تواند از سه جا بیاید و هر سه را باید جدا وارسی کرد: مدل نسبت به جمعیتِ آموزش بد است (بایاس یا واریانس)؛ نمونه نماینده‌ی جمعیت نیست (بایاس نمونه‌گیری، بخش ۲)؛ یا خودِ جمعیت بین آموزش و استقرار عوض شده (تغییر توزیع).</p>
+</section>
+
+<!-- ============================================================ 7 -->
+<section id="curves">
+<h2><span class="num">۷</span> منحنی یادگیری و منحنی اعتبارسنجی <span class="tag core">اسلاید ۲۸–۳۰</span> <span class="tag exam">سؤال ۷۵ کوئیز</span></h2>
+
+<p>هر دو منحنی ابزار تشخیص‌اند و هر دو خطای آموزش و اعتبارسنجی را روی محور عمودی نشان می‌دهند. فرقشان در <b>محور افقی</b> است، و همین فرق تعیین می‌کند به چه سؤالی جواب می‌دهند:</p>
+<div class="tablewrap"><table>
+<tr><th></th><th>منحنی یادگیری <span class="ltr">(learning curve)</span></th><th>منحنی اعتبارسنجی <span class="ltr">(validation curve)</span></th></tr>
+<tr><td><b>محور افقی</b></td><td><b>تعداد نمونه‌های آموزش</b></td><td><b>مقدار یک ابرپارامتر</b></td></tr>
+<tr><td><b>مدل</b></td><td>ثابت</td><td>با هر مقدارِ ابرپارامتر عوض می‌شود</td></tr>
+<tr><td><b>سؤال</b></td><td>«آیا داده‌ی بیشتر کمک می‌کند؟»</td><td>«چه مقدار پیچیدگی مناسب است؟»</td></tr>
+<tr><td><b>نمونه‌ی ابرپارامتر</b></td><td>—</td><td><code>max_depth</code> درخت، <code>n_neighbors</code> در KNN، <code>alpha</code> در Ridge، درجه‌ی چندجمله‌ای</td></tr>
+</table></div>
+
+<h3>۷.۱ منحنی یادگیری: دو مدل، دو بیماری</h3>
+<pre class="code">import numpy as np
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import PolynomialFeatures, StandardScaler
+from sklearn.linear_model import LinearRegression
+from sklearn.model_selection import learning_curve, KFold
+
+f = lambda x: np.sin(2 * np.pi * x)
+rng = np.random.default_rng(5)
+X = rng.uniform(0, 1, (600, 1)); y = f(X[:, 0]) + rng.normal(0, 0.3, 600)     # noise floor = 0.09
+
+models = {"degree 1  (too rigid)":    make_pipeline(PolynomialFeatures(1),  StandardScaler(), LinearRegression()),
+          "degree 12 (too flexible)": make_pipeline(PolynomialFeatures(12), StandardScaler(), LinearRegression())}
+cv = KFold(5, shuffle=True, random_state=0)
+for name, m in models.items():
+    sizes, tr, va = learning_curve(m, X, y, cv=cv, train_sizes=[15, 30, 60, 120, 240, 480],
+                                   scoring="neg_mean_squared_error", shuffle=True, random_state=0)
+    print(name)
+    print("  n_train   train MSE   valid MSE     gap")
+    for s, a, b in zip(sizes, -tr.mean(axis=1), -va.mean(axis=1)):
+        print(f"  {s:7d}  {a:10.3f}  {b:10.3f}  {b - a:6.3f}")</pre>
+<div class="out">degree 1  (too rigid)
+  n_train   train MSE   valid MSE     gap
+       15       0.217       0.439   0.221
+       30       0.262       0.351   0.089
+       60       0.287       0.327   0.040
+      120       0.287       0.315   0.028
+      240       0.292       0.309   0.017
+      480       0.297       0.302   0.005
+degree 12 (too flexible)
+  n_train   train MSE   valid MSE     gap
+       15       0.034     515.930  515.896
+       30       0.057      10.751  10.694
+       60       0.069       0.123   0.053
+      120       0.072       0.106   0.033
+      240       0.081       0.093   0.012
+      480       0.084       0.089   0.005</div>
+
+<div class="box ex"><div class="bt">خواندن دو منحنی</div>
+<ul style="margin-bottom:0">
+<li><b>درجه‌ی ۱:</b> خطای آموزش از پایین <b>بالا می‌آید</b> ($0.217\to0.297$) و خطای اعتبارسنجی از بالا پایین می‌آید ($0.439\to0.302$). هر دو روی $0.30$ به هم می‌رسند و <b>تخت می‌شوند</b>. کفِ نویز $0.09$ است؛ یعنی بیش از سه برابر کف مانده‌ایم و شکافی هم نمانده که بسته شود. با ده برابر داده هم همین $0.30$ را می‌گیری. تشخیص: <b>بایاس بالا</b>.</li>
+<li><b>درجه‌ی ۱۲:</b> با ۱۵ نقطه خطای اعتبارسنجی $516$ است (۱۳ پارامتر برای ۱۵ نقطه). با زیاد شدن داده شکاف بسته می‌شود و در ۴۸۰ نقطه به $0.084$ و $0.089$ می‌رسند، یعنی <b>همان کفِ نویز</b>. تشخیص: <b>واریانس بالا</b> که داده‌ی بیشتر درمانش کرد.</li>
+<li><b>چرا خطای آموزش با داده‌ی بیشتر بالا می‌رود؟</b> چون با نقطه‌های کم، مدل می‌تواند از نزدیکِ همه‌شان رد شود؛ با نقطه‌های بیشتر دیگر نمی‌تواند و خطای آموزش به خطای واقعی‌اش نزدیک می‌شود.</li>
+</ul>
+</div>
+
+<div class="box def"><div class="bt">چک‌لیست تفسیر منحنی یادگیری: سطح خطا، شکاف، و تخت شدن</div>
+<div class="tablewrap"><table>
+<tr><th>الگو</th><th>تشخیص</th><th>اقدام</th></tr>
+<tr><td>هر دو خطا <b>بالا</b> و نزدیک به هم؛ منحنی‌ها تخت</td><td>کم‌برازش / بایاس بالا</td><td>ویژگی‌های بهتر یا برآوردگرِ بیانگرتر. <b>داده‌ی بیشتر کمک نمی‌کند</b></td></tr>
+<tr><td>آموزش <b>پایین</b>، اعتبارسنجی <b>بالا</b>؛ شکاف بزرگ</td><td>بیش‌برازش / واریانس بالا</td><td>منظم‌سازی، مدل ساده‌تر، یا <b>داده‌ی نماینده‌ی بیشتر</b></td></tr>
+<tr><td>هر دو خطا <b>پایین</b></td><td>وضعیت خوب</td><td>روی گروه‌ها و زمان‌های مناسب اعتبارسنجی کن و drift را پایش کن</td></tr>
+</table></div>
+<p style="margin-bottom:0">جمله‌ی اسلاید: <i>«More data often helps variance, but it is not a universal cure for systematic misspecification.»</i> داده‌ی بیشتر اغلب به واریانس کمک می‌کند، ولی درمان جهان‌شمولِ نادرستیِ نظام‌مندِ مدل نیست. این جواب سؤال چهارم کادر صورتی است: ده برابر داده به مدل B کمک می‌کند، به مدل A نه.</p>
+</div>
+
+<div class="box tip"><div class="bt">💡 سؤال ۷۵ کوئیز استاد</div>
+«در منحنی یادگیری، با افزایش داده، خطای آموزش و اعتبارسنجی هر دو به $2$ نزدیک می‌شوند و واریانس نویز غیرقابل‌کاهش $0.1$ است. منطقی‌ترین اقدام بعدی؟» هر دو خطا به یک سطح <b>بالا</b> رسیده‌اند ($2$ در برابر کفِ $0.1$) و شکاف ندارند ⟵ بایاس بالا ⟵ <b>بررسی ویژگی‌های بهتر یا افزایش ظرفیت مدل</b>. افزایش شدت منظم‌ساز بدترش می‌کند، کم کردن داده بی‌معناست، و عوض کردن تعداد fold فقط دقت برآورد را عوض می‌کند نه خودِ مدل را.
+</div>
+
+<h3>۷.۲ منحنی اعتبارسنجی: محور افقی = ابرپارامتر</h3>
+<pre class="code">import numpy as np
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import PolynomialFeatures, StandardScaler
+from sklearn.linear_model import Ridge
+from sklearn.tree import DecisionTreeRegressor
+from sklearn.model_selection import validation_curve, KFold
+
+f = lambda x: np.sin(2 * np.pi * x)
+rng = np.random.default_rng(5)
+X = rng.uniform(0, 1, (30, 1)); y = f(X[:, 0]) + rng.normal(0, 0.3, 30)      # only 30 rows
+cv = KFold(5, shuffle=True, random_state=0)
+
+pipe = make_pipeline(PolynomialFeatures(15, include_bias=False), StandardScaler(), Ridge())
+alphas = [1e-10, 1e-8, 1e-6, 1e-4, 1e-2, 1, 100]
+tr, va = validation_curve(pipe, X, y, param_name="ridge__alpha", param_range=alphas,
+                          cv=cv, scoring="neg_mean_squared_error")
+print("Ridge on degree-15 features (x-axis = alpha)")
+print("     alpha  train MSE  valid MSE")
+for a, t, v in zip(alphas, -tr.mean(axis=1), -va.mean(axis=1)):
+    print(f"{a:10.0e}  {t:9.3f}  {v:9.3f}")
+
+depths = [1, 2, 3, 4, 6, 10]
+tr, va = validation_curve(DecisionTreeRegressor(random_state=0), X, y, param_name="max_depth",
+                          param_range=depths, cv=cv, scoring="neg_mean_squared_error")
+print("\nDecision tree regressor (x-axis = max_depth)")
+print("max_depth  train MSE  valid MSE")
+for d, t, v in zip(depths, -tr.mean(axis=1), -va.mean(axis=1)):
+    print(f"{d:9d}  {abs(t):9.3f}  {v:9.3f}")</pre>
+<div class="out">Ridge on degree-15 features (x-axis = alpha)
+     alpha  train MSE  valid MSE
+     1e-10      0.049      3.426
+     1e-08      0.053      1.365
+     1e-06      0.062      0.183
+     1e-04      0.073      0.149
+     1e-02      0.087      0.136
+     1e+00      0.174      0.265
+     1e+02      0.312      0.357
+
+Decision tree regressor (x-axis = max_depth)
+max_depth  train MSE  valid MSE
+        1      0.167      0.281
+        2      0.103      0.221
+        3      0.041      0.189
+        4      0.018      0.206
+        6      0.001      0.218
+       10      0.000      0.218</div>
+<p>در Ridge جهتِ پیچیدگی برعکسِ محور است: <b>$\alpha$ کوچک یعنی مدل آزادتر</b>. با $\alpha=10^{-10}$ عملاً منظم‌سازی نداریم و خطای اعتبارسنجی $3.4$ است (بیش‌برازش)؛ در $\alpha=10^{-2}$ به کمینه‌ی $0.136$ می‌رسد؛ با $\alpha=100$ ضرایب آن‌قدر کوچک شده‌اند که مدل تقریباً خط صاف است و هر دو خطا بالا می‌روند (کم‌برازش). خطای آموزش در تمام مسیر فقط زیاد می‌شود. در درخت، خطای آموزش با عمق به صفر می‌رسد ولی خطای اعتبارسنجی در عمق ۳ کمینه است.</p>
+</section>
+
+<!-- ============================================================ 8 -->
+<section id="reg">
+<h2><span class="num">۸</span> منظم‌سازی: جریمه‌ی پیچیدگیِ غیرضروری <span class="tag core">اسلاید ۳۱–۳۶</span> <span class="tag exam">امتحان</span></h2>
+
+<p>ایده در یک خط: به‌جای کمینه کردنِ فقط خطای آموزش، خطای آموزش به‌علاوه‌ی بهایی برای پیچیدگی را کمینه کن:</p>
+<p class="cen">کمینه کن: خطای آموزش$(\mathbf w)$ + $\lambda\times$ جریمه‌ی پیچیدگی$(\mathbf w)$</p>
+<p>$\lambda$ یک <b>ابرپارامتر</b> است که برازش و سادگی را با هم معامله می‌کند: $\lambda=0$ یعنی فقط برازش؛ $\lambda$ بزرگ یعنی فقط سادگی.</p>
+<div class="vs">
+<div><h4><span class="ltr">Ridge (L2)</span></h4>
+<p>جریمه: $\lambda\sum_j w_j^2$</p>
+<p style="margin-bottom:0">ضرایب را <b>پیوسته کوچک</b> می‌کند <span class="ltr">(shrinkage)</span>. معمولاً هیچ ضریبی دقیقاً صفر نمی‌شود. وقتی ویژگی‌ها همبسته‌اند وزن را بینشان پخش می‌کند.</p></div>
+<div><h4><span class="ltr">Lasso (L1)</span></h4>
+<p>جریمه: $\lambda\sum_j |w_j|$</p>
+<p style="margin-bottom:0">می‌تواند بعضی ضرایب را <b>دقیقاً صفر</b> کند؛ یعنی انتخاب ویژگیِ خودکار و مدل تُنُک. ولی به گفته‌ی اسلاید «پیش‌بین‌های همبسته می‌توانند ویژگی‌های انتخاب‌شده را ناپایدار کنند».</p></div>
+</div>
+<p>سه قاعده‌ی عملی اسلاید: ویژگی‌ها را <b>مقیاس‌بندی</b> کن (جریمه روی اندازه‌ی ضریب است و اندازه‌ی ضریب به واحد ویژگی بستگی دارد)؛ معمولاً <b>عرض از مبدأ را جریمه نکن</b>؛ و یادت باشد قرارداد نام‌گذاری (<span class="ltr">alpha</span> یا $\lambda$، و ضریب پشت خطا) <b>بین نرم‌افزارها فرق دارد</b>.</p>
+
+<h3>۸.۱ Ridge: مثال اسکالر کامل اسلاید</h3>
+<p>داده‌ی مرکزی‌شده (پس عرض از مبدأ لازم نیست): $x=(-1,\,1)$ و $y=(-4,\,4)$. مدل: $\hat y=wx$.</p>
+<ol class="steps">
+<li>خطا: $SSE(w)=(-4-w(-1))^2+(4-w)^2=(-4+w)^2+(4-w)^2=2(4-w)^2$.</li>
+<li><b>OLS:</b> مشتق $-4(4-w)=0$ ⟵ $w=4$ و $SSE=0$.</li>
+<li><b>Ridge با $\alpha=2$:</b> $J(w)=2(4-w)^2+2w^2$. مشتق: $-4(4-w)+4w=-16+8w=0$ ⟵ $w=2$.</li>
+<li>در $w=2$: $SSE=2(4-2)^2=8$.</li>
+</ol>
+<p>جمله‌ی اسلاید: <i>«Shrinkage raises training SSE from 0 to 8, but may improve future prediction.»</i> کوچک‌سازی عمداً خطای آموزش را بالا می‌برد (بایاس اضافه می‌کند) به این امید که واریانس را بیشتر از آن پایین بیاورد. شکل کلی برای همین داده: $J=2(4-w)^2+\alpha w^2$ ⟵ $w=\dfrac{8}{2+\alpha}$. با بزرگ شدن $\alpha$ ضریب به صفر <b>نزدیک</b> می‌شود ولی هیچ‌وقت به آن نمی‌رسد.</p>
+
+<h3>۸.۲ Lasso: چرا ضریب صفر می‌شود</h3>
+<p>همان داده، با هدفِ اسلاید $\tfrac12\lVert \mathbf y-X\mathbf w\rVert^2+\lambda|w|$، یعنی $J(w)=(4-w)^2+\lambda|w|$.</p>
+<ol class="steps">
+<li>برای $w&gt;0$: مشتق $2(w-4)+\lambda=0$ ⟵ $w=4-\dfrac{\lambda}{2}$.</li>
+<li>$\lambda=2$ ⟵ $w=3$ · $\lambda=4$ ⟵ $w=2$ · $\lambda=6$ ⟵ $w=1$.</li>
+<li><b>آستانه:</b> برای $\lambda\ge8$ فرمول بالا عدد منفی یا صفر می‌دهد که با فرض $w&gt;0$ نمی‌خواند؛ جواب <b>دقیقاً $w=0$</b> است.</li>
+</ol>
+<div class="box thm"><div class="bt">فرق اصلی در یک جمله</div>
+<i>«L1 creates exact zeros; L2 usually creates continuous shrinkage.»</i> مشتق جریمه‌ی L2 برابر $2\lambda w$ است: هرچه ضریب کوچک‌تر شود، فشار به سمت صفر هم کمتر می‌شود و هیچ‌وقت به صفر نمی‌رسد. مشتق جریمه‌ی L1 برابر $\pm\lambda$ است: فشار <b>ثابت</b> است، حتی وقتی ضریب خیلی کوچک شده، پس ضریب با سرعت ثابت پایین می‌آید تا به صفر بخورد و همان‌جا بماند.
+</div>
+<details class="proofd"><summary>فرمول کلی یک‌ویژگی، برای وارسی جواب‌هایت <span class="tag extra">تکمیلی</span></summary>
+<p>برای مدل بدون عرض از مبدأ $\hat y=wx$، بگذار $S_{xy}=\sum x_iy_i$ و $S_{xx}=\sum x_i^2$. آن‌وقت:</p>
+$$w_{OLS}=\frac{S_{xy}}{S_{xx}}\qquad w_{Ridge}=\frac{S_{xy}}{S_{xx}+\alpha}\qquad w_{Lasso}=\frac{\text{sign}(S_{xy})\,\max\big(|S_{xy}|-\lambda,\ 0\big)}{S_{xx}}$$
+<p style="margin-bottom:0">(Ridge با هدف $SSE+\alpha w^2$ و Lasso با هدف $\tfrac12SSE+\lambda|w|$.) در مثال اسلاید $S_{xy}=8$ و $S_{xx}=2$: OLS می‌دهد $4$؛ Ridge با $\alpha=2$ می‌دهد $\tfrac{8}{4}=2$؛ Lasso می‌دهد $\tfrac{\max(8-\lambda,0)}{2}$ که همان $4-\tfrac\lambda2$ است و در $\lambda=8$ صفر می‌شود. Ridge مخرج را بزرگ می‌کند (تقسیم)؛ Lasso از صورت کم می‌کند (تفریق و بُرش). اسم عمل Lasso «آستانه‌گذاری نرم» <span class="ltr">(soft-thresholding)</span> است.</p>
+</details>
+
+<div id="w-shrink"></div>
+
+<h3>۸.۳ با چند ویژگی: چه کسی صفر می‌شود؟</h3>
+<p>مدت سفر از سه ویژگی واقعی (مسافت، ترافیک، ساعت اوج) ساخته شده و پنج ویژگیِ بی‌ربط هم کنارشان گذاشته‌ایم. ته همین کد، مثال اسکالر اسلاید هم با scikit-learn وارسی شده.</p>
+<pre class="code">import numpy as np
+from sklearn.preprocessing import StandardScaler
+from sklearn.linear_model import LinearRegression, Ridge, Lasso
+
+rng = np.random.default_rng(3)
+n = 60
+dist    = rng.uniform(1, 20, n)                    # km
+traffic = rng.uniform(0, 1, n)                     # congestion index
+rush    = rng.integers(0, 2, n).astype(float)      # rush hour flag
+noise_f = rng.normal(size=(n, 5))                  # five features with NO relation to the target
+y = 3 * dist + 12 * traffic + 4 * rush + rng.normal(0, 4, n)      # trip duration (minutes)
+
+names = ["dist", "traffic", "rush"] + [f"junk{i}" for i in range(1, 6)]
+Z = StandardScaler().fit_transform(np.c_[dist, traffic, rush, noise_f])
+yc = y - y.mean()
+
+fits = {"OLS": LinearRegression(), "Ridge a=10": Ridge(alpha=10), "Ridge a=100": Ridge(alpha=100),
+        "Lasso a=0.5": Lasso(alpha=0.5), "Lasso a=2": Lasso(alpha=2.0)}
+print(f"{'':12s}" + "".join(f"{s:&gt;8s}" for s in names) + "   zeros")
+for label, m in fits.items():
+    w = m.fit(Z, yc).coef_
+    print(f"{label:12s}" + "".join(f"{v + 0.0:8.2f}" for v in w) + f"   {(np.abs(w) &lt; 1e-12).sum():5d}")
+
+# the scalar example of the slides: x = (-1, 1), y = (-4, 4), no intercept
+X1, y1 = np.array([[-1.0], [1.0]]), np.array([-4.0, 4.0])
+print("\nscalar example:")
+print("  Ridge alpha=2      -&gt;", Ridge(alpha=2, fit_intercept=False).fit(X1, y1).coef_.round(3))
+for lam in (2, 4, 6, 8, 10):                       # sklearn's Lasso minimises (1/(2n))*SSE + alpha*|w|, so alpha = lambda/n
+    w = Lasso(alpha=lam / 2, fit_intercept=False).fit(X1, y1).coef_[0]
+    print(f"  Lasso lambda={lam:2d}    -&gt; w = {w:.3f}")</pre>
+<div class="out">                dist traffic    rush   junk1   junk2   junk3   junk4   junk5   zeros
+OLS            15.65    3.54    2.15    0.89    0.27   -0.84   -0.52   -0.25       0
+Ridge a=10     13.30    3.00    1.64    0.57    0.22   -0.61   -0.49    0.05       0
+Ridge a=100     5.72    1.27    0.44    0.04    0.10   -0.12   -0.30    0.35       0
+Lasso a=0.5    15.03    2.90    1.80    0.07    0.00   -0.18    0.00    0.00       3
+Lasso a=2      13.27    1.56    0.27    0.00    0.00    0.00    0.00    0.00       5
+
+scalar example:
+  Ridge alpha=2      -&gt; [2.]
+  Lasso lambda= 2    -&gt; w = 3.000
+  Lasso lambda= 4    -&gt; w = 2.000
+  Lasso lambda= 6    -&gt; w = 1.000
+  Lasso lambda= 8    -&gt; w = 0.000
+  Lasso lambda=10    -&gt; w = 0.000</div>
+<div class="box ex"><div class="bt">خواندن جدول ضرایب</div>
+<ul style="margin-bottom:0">
+<li><b>OLS</b> به هر پنج ویژگیِ بی‌ربط وزن غیرصفر داده (تا $0.89$). این وزن‌ها برازشِ نویزِ همین ۶۰ سطرند.</li>
+<li><b>Ridge</b> همه را کوچک کرده ولی ستون <span class="ltr">zeros</span> صفر مانده: هیچ ضریبی دقیقاً صفر نشده، حتی با $\alpha=100$.</li>
+<li><b>Lasso</b> با $\alpha=0.5$ سه ویژگی بی‌ربط و با $\alpha=2$ هر پنج تا را <b>دقیقاً صفر</b> کرده و سه ویژگی واقعی را نگه داشته.</li>
+<li>بهای Lasso هم دیده می‌شود: با $\alpha=2$ ضریب <span class="ltr">rush</span> از $2.15$ به $0.27$ رسیده. جریمه‌ی زیاد سیگنالِ ضعیف‌ترِ واقعی را هم می‌خورد؛ برای همین $\alpha$ را باید با CV انتخاب کرد.</li>
+<li><b>مثال اسکالر</b> عیناً جواب دستی را می‌دهد. به توضیح داخل کد دقت کن: scikit-learn در Lasso خطا را بر $2n$ تقسیم می‌کند، پس $\lambda$ اسلاید برابر $n\times$ <span class="ltr">alpha</span> است. همان هشدار «قراردادها بین نرم‌افزارها فرق دارد».</li>
+</ul>
+</div>
+
+<h3>۸.۴ منظم‌سازی فقط برای رگرسیون نیست</h3>
+<p>اسلاید: <i>«Same diagnostic logic, different controls.»</i> همان منطق، با اهرم‌های متفاوت:</p>
+<div class="cards">
+<div><b>درخت تصمیم</b><code>max_depth</code> و <code>min_samples_leaf</code> تقسیم‌های کوچک و ناپایدار را محدود می‌کنند؛ هرس هم همین کار را بعد از ساختن درخت می‌کند.</div>
+<div><b>KNN</b>$k$ بزرگ‌تر همسایه‌های بیشتری را میانگین می‌گیرد: <b>اغلب واریانس کمتر، شاید بایاس بیشتر</b>.</div>
+<div><b>شبکه‌ی عصبی</b><span class="ltr">weight decay</span> (همان L2 روی وزن‌ها)، توقف زودهنگام <span class="ltr">(early stopping)</span> و <span class="ltr">dropout</span>.</div>
+</div>
+
+<h3>۸.۵ چهار خانواده‌ی درمان بیش‌برازش</h3>
+<p>اسلاید: <i>«Match the intervention to the diagnosed source of error.»</i> درمان را با منبعِ تشخیص‌داده‌شده‌ی خطا جور کن.</p>
+<div class="tablewrap"><table>
+<tr><th>محدود کردن انعطاف مدل</th><th>مقید کردن جوابِ برازش‌شده</th></tr>
+<tr><td>هرس درخت · <code>max_depth</code> · <code>min_samples_leaf</code><br>محدود کردن درجه‌ی چندجمله‌ای · حذف ویژگی‌های غیرضروری</td><td>Ridge · Lasso · <span class="ltr">weight decay</span><br>توقف زودهنگام با یک مجموعه‌ی اعتبارسنجیِ مناسب</td></tr>
+<tr><th>بهتر کردن اطلاعات</th><th>وارسی اعتبار آزمایش</th></tr>
+<tr><td>جمع‌آوری نمونه‌های آموزشیِ نماینده<br>اصلاح برچسب‌ها · تقویت ویژگی‌های دامنه‌ای</td><td>حذف نشت و سطرهای تکراری بین تقسیم‌ها<br>CV گروهی یا زمانی وقتی استقرار لازم دارد</td></tr>
+</table></div>
+<p>خانه‌ی چهارم را جدی بگیر: گاهی «بیش‌برازش» اصلاً مشکل مدل نیست و شکاف بزرگ از یک تقسیمِ غلط یا نشت می‌آید. برای همین اسلاید در برابر شکاف بزرگ اول می‌گوید <b>نشت را ممیزی کن</b>، بعد پیچیدگی را کم کن.</p>
+</section>
+
+<!-- ============================================================ 9 -->
+<section id="tuning">
+<h2><span class="num">۹</span> پارامتر، ابرپارامتر و گردش‌کار تنظیمِ قابل‌دفاع <span class="tag core">اسلاید ۳۷، ۴۰ و ۴۱</span> <span class="tag exam">سؤال ۷۴ کوئیز</span></h2>
+
+<div class="vs">
+<div><h4>پارامترها <span class="ltr">(parameters)</span></h4>
+<p>با <b>برازش روی داده‌ی آموزش</b> برآورد می‌شوند.</p>
+<p style="margin-bottom:0">مثال: ضرایب رگرسیون، آستانه‌های تقسیم درخت، مرکزهای K-Means.</p></div>
+<div><h4>ابرپارامترها <span class="ltr">(hyperparameters)</span></h4>
+<p><b>بیرون از آموزش</b>، با اعتبارسنجی یا CV انتخاب می‌شوند.</p>
+<p style="margin-bottom:0">مثال: درجه‌ی چندجمله‌ای، <span class="ltr">alpha</span> در Ridge، <code>max_depth</code>، $K$ در KNN.</p></div>
+</div>
+<p>جمله‌ی اسلاید: <i>«Cross-validation evaluates candidate settings; the untouched test set audits the final selected workflow.»</i> CV تنظیم‌های کاندید را <b>ارزیابی</b> می‌کند؛ آزمونِ دست‌نخورده گردش‌کارِ نهاییِ انتخاب‌شده را <b>ممیزی</b> می‌کند.</p>
+
+<ol class="steps">
+<li><b>SPLIT:</b> یک مجموعه‌ی آزمونِ متناسب با استقرار کنار بگذار.</li>
+<li><b>PIPELINE:</b> پر کردن گم‌شده‌ها، مقیاس‌بندی و هر تبدیل دیگر را <b>درون هر fold آموزش</b> برازش کن.</li>
+<li><b>TUNE:</b> مدل و ابرپارامتر را با CV انتخاب کن.</li>
+<li><b>REFIT:</b> پایپ‌لاین منتخب را روی کل داده‌ی توسعه دوباره برازش کن.</li>
+<li><b>AUDIT:</b> آزمونِ دست‌نخورده را <b>یک بار</b> ارزیابی کن.</li>
+</ol>
+<p>و قاعده‌ای که این پنج گام را نگه می‌دارد: <i>«Do not fit preprocessing, PCA, or feature selection on the full data before cross-validation.»</i></p>
+
+<pre class="code">import numpy as np
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import PolynomialFeatures, StandardScaler
+from sklearn.linear_model import Ridge
+from sklearn.model_selection import train_test_split, GridSearchCV, KFold
+from sklearn.metrics import mean_squared_error
+
+f = lambda x: np.sin(2 * np.pi * x)
+rng = np.random.default_rng(21)
+X = rng.uniform(0, 1, (120, 1)); y = f(X[:, 0]) + rng.normal(0, 0.3, 120)
+
+# 1) SPLIT: lock a test set away
+X_dev, X_test, y_dev, y_test = train_test_split(X, y, test_size=0.25, random_state=0)
+
+# 2) PIPELINE: everything that learns from data lives inside the estimator
+pipe = make_pipeline(PolynomialFeatures(include_bias=False), StandardScaler(), Ridge())
+
+# 3) TUNE: 5 degrees x 4 alphas = 20 candidates, 5 folds each -&gt; 100 fits
+grid = {"polynomialfeatures__degree": [1, 2, 4, 8, 12], "ridge__alpha": [0.01, 0.1, 1, 10]}
+search = GridSearchCV(pipe, grid, scoring="neg_mean_squared_error",
+                      cv=KFold(5, shuffle=True, random_state=0), return_train_score=True)
+search.fit(X_dev, y_dev)                 # 4) REFIT on all development data happens automatically
+
+r = search.cv_results_
+print("fits during search:", len(r["params"]) * 5, "(+1 final refit)")
+print("best params :", search.best_params_)
+print(f"best CV MSE : {-search.best_score_:.3f}")
+order = np.argsort(r["rank_test_score"])
+print("top 3 and worst candidate (train MSE / CV MSE):")
+for i in list(order[:3]) + [order[-1]]:
+    p = r["params"][i]
+    print(f"  degree={p['polynomialfeatures__degree']:2d} alpha={p['ridge__alpha']:5}  "
+          f"{-r['mean_train_score'][i]:.3f} / {-r['mean_test_score'][i]:.3f}")
+
+# 5) AUDIT: the test set is opened exactly once
+print(f"test MSE (opened once): {mean_squared_error(y_test, search.predict(X_test)):.3f}")</pre>
+<div class="out">fits during search: 100 (+1 final refit)
+best params : {'polynomialfeatures__degree': 8, 'ridge__alpha': 0.01}
+best CV MSE : 0.086
+top 3 and worst candidate (train MSE / CV MSE):
+  degree= 8 alpha= 0.01  0.070 / 0.086
+  degree=12 alpha= 0.01  0.068 / 0.087
+  degree= 4 alpha= 0.01  0.079 / 0.089
+  degree= 2 alpha= 0.01  0.321 / 0.361
+test MSE (opened once): 0.070</div>
+<div class="box note"><div class="bt">📌 سه نکته از این خروجی</div>
+<ol style="margin-bottom:0">
+<li><b>شمارش برازش‌ها</b> سؤال رایج است: ۲۰ ترکیب × ۵ fold = ۱۰۰ برازش، به‌علاوه‌ی یک بازبرازش نهایی روی کل داده‌ی توسعه.</li>
+<li><b>سه کاندید اول عملاً برابرند</b> ($0.086$، $0.087$، $0.089$). «برنده» را با این اختلاف‌ها جدی نگیر؛ در چنین حالتی مدل ساده‌تر (درجه‌ی ۴) انتخابِ قابل‌دفاع‌تری است.</li>
+<li><b>خطای آزمون $0.070$</b> از خطای CV کمتر و حتی زیر کفِ نویز ($0.09$) درآمده. این «معجزه» نیست؛ آزمون فقط ۳۰ سطر دارد و خودش برآوردی پرنوسان است. همیشه اندازه‌ی مجموعه‌ی آزمون را کنار عددش گزارش کن.</li>
+</ol>
+</div>
+
+<div class="box mistake"><div class="bt">✗ سؤال ۷۴ کوئیز: تنظیم روی آزمون</div>
+«اگر ۱۰۰ ترکیب ابرپارامتر را روی داده‌ی آزمون ارزیابی و بهترین را انتخاب کنیم، همچنان می‌توانیم از همان آزمون برای ارزیابی نهاییِ مستقل استفاده کنیم.» <b>نادرست.</b> با این کار آزمون نقش اعتبارسنجی را بازی کرده. بهترینِ ۱۰۰ ترکیب تا حدی به‌خاطر شانس روی همین نمونه بهترین شده، پس نمره‌اش خوش‌بینانه و اریب است. آزمون فقط یک بار، بعد از پایان همه‌ی انتخاب‌ها.
+</div>
+</section>
+
+<!-- ============================================================ 10 -->
+<section id="diagnose">
+<h2><span class="num">۱۰</span> تصمیم تشخیصیِ عملی، مطالعه‌ی موردی و چهار باور غلط <span class="tag core">اسلاید ۳۸–۳۹ و ۴۲–۴۵</span></h2>
+
+<p>قاعده‌ی اسلاید: <i>«Before changing the model, ask what the evidence supports. Do not diagnose bias or variance from one isolated score.»</i> قبل از دست زدن به مدل بپرس شواهد از چه چیزی پشتیبانی می‌کند، و از روی یک نمره‌ی تنها بایاس یا واریانس را تشخیص نده.</p>
+<div class="tablewrap"><table>
+<tr><th>مشاهده</th><th>چه چیزی را وارسی کن (به همین ترتیب)</th></tr>
+<tr><td><b>هر دو خطا بالا</b></td><td>خط پایه، ویژگی‌ها، بهینه‌سازی، نویز برچسب و ظرفیت مدل</td></tr>
+<tr><td><b>آموزش پایین، اعتبارسنجی بالا</b></td><td><b>اول</b> اعتبار تقسیم و تغییر توزیع؛ <b>بعد</b> منظم‌سازی، داده‌ی بیشتر یا مدل ساده‌تر</td></tr>
+<tr><td><b>اعتبارسنجی خوب، محیط واقعی بد</b></td><td>در دسترس بودن ویژگی‌ها در لحظه‌ی پیش‌بینی، نمونه‌گیری، drift، نشت و پایش</td></tr>
+</table></div>
+
+<div class="box ex"><div class="bt">مطالعه‌ی موردی اسلاید: برآورد مدت سفر ($RMSE$ به دقیقه)</div>
+<ul style="margin-bottom:0">
+<li><b>مدل A:</b> آموزش $3.0$ و اعتبارسنجی $3.3$. شکاف کوچک. اقدام: پایداری را تأیید کن و با خط پایه مقایسه کن (آیا $3.3$ دقیقه از «همیشه میانگین را بگو» خیلی بهتر است؟).</li>
+<li><b>مدل B:</b> آموزش $0.6$ و اعتبارسنجی $7.8$. شکاف بسیار بزرگ. اقدام: <b>نشت را ممیزی کن و پیچیدگی را کم کن</b>.</li>
+</ul>
+</div>
+
+<p class="small"><b>یادآوری اسلاید ۳۸ برای طبقه‌بندی:</b> از ۱۰۰۰ سفر ۵۰ تا لغو می‌شوند. مدلِ «همیشه بدون لغو» صحت ۹۵٪ و بازیابی صفر دارد؛ مدل جایگزین ($TP=40,\ FN=10,\ FP=60,\ TN=890$) صحت ۹۳٪، بازیابی ۸۰٪، دقت ۴۰٪ و $F_1=0.533$. نتیجه: <i>«Generalization must be evaluated with a metric aligned to the task.»</i> تعمیم را با معیاری بسنج که با مسئله جور است (جزئیات در جلسه‌ی ۸).</p>
+
+<h3>۱۰.۱ چهار باور غلط</h3>
+<p>اسلاید چهار جمله می‌آورد و می‌گوید «دانشجو باید هر چهار تا را به چالش بکشد». هر چهار جمله <b>نادرست</b>‌اند:</p>
+<div class="tablewrap"><table>
+<tr><th>✗ باور غلط</th><th>چرا غلط است</th></tr>
+<tr><td>«دقت ۱۰۰٪ روی آموزش یعنی مدل عالی است.»</td><td>می‌تواند حفظ کردن نویز باشد. درختِ بدون حد عمق همیشه به ۱۰۰٪ می‌رسد.</td></tr>
+<tr><td>«ویژگی‌های بیشتر همیشه تعمیم را بهتر می‌کنند.»</td><td>ویژگی بی‌ربط واریانس اضافه می‌کند (جدول ضرایب بخش ۸.۳ و نفرین ابعاد جلسه‌ی ۶).</td></tr>
+<tr><td>«شکاف کوچک‌ترِ آموزش–اعتبارسنجی، خطای پایین را تضمین می‌کند.»</td><td>مدل کم‌برازش شکاف کوچک ولی خطای بالا دارد (مدل A بخش ۳.۱).</td></tr>
+<tr><td>«نمره‌ی اعتبارسنجیِ بالاتر بعد از آزمودن تنظیم‌های زیاد، همیشه قابل‌اعتماد است.»</td><td>با آزمودن‌های زیاد به خودِ مجموعه‌ی اعتبارسنجی هم بیش‌برازش می‌کنی؛ بهترینِ هزار کاندید تا حدی شانسی بهترین است.</td></tr>
+</table></div>
+<p>و پرسشی که اسلاید می‌گوید همیشه بپرس: <b>چه چیزی اندازه گرفته شد، روی کدام نمونه‌ها، و بعد از چقدر انتخاب مدل؟</b></p>
+
+<h3>۱۰.۲ کوئیز کلاسی اسلاید با جواب</h3>
+<div class="exercise"><div class="et">پنج سؤال اسلاید ۴۴ و ۴۵<span class="lvl l1">· تشخیص بده، حفظ نکن</span></div>
+<p><b>۱)</b> $MSE$ آموزش $=12$ و اعتبارسنجی $=13$. مشکل محتمل؟ · <b>۲)</b> $MSE$ آموزش $=0.2$ و اعتبارسنجی $=9.8$. اولین بررسی معقول؟ · <b>۳)</b> چهار برازش پیش‌بینی‌های $8,12,8,12$ می‌دهند؛ میانگین شرطی واقعی $10$ و واریانس نویز $1$. $MSE$ مورد انتظار؟ · <b>۴)</b> $MSE$ آموزش $=1$، اعتبارسنجی $=1.2$، ولی در محیط واقعی $25$. آیا بیش‌برازش ثابت شده؟ · <b>۵)</b> یک scaler قبل از 5-fold CV برازش شده. آیا برآورد حاصل تمیز است؟</p>
+<details><summary>جواب‌ها</summary>
+<b>۱) کم‌برازش / بایاس بالا</b> (گزینه‌ی A): هر دو خطا بالا و شکاف فقط $1$.<br>
+<b>۲) بررسی نشت و پیچیدگی</b> (گزینه‌ی B). بالا بردن درجه بدترش می‌کند و تنظیم روی آزمون خطای روش‌شناختی است.<br>
+<b>۳)</b> میانگین $=10$ ⟵ بایاس² $=0$. واریانس $=\tfrac{4+4+4+4}{4}=4$. نویز $=1$ ⟵ $MSE$ مورد انتظار $=0+4+1=5$.<br>
+<b>۴) نه.</b> شکاف آموزش–اعتبارسنجی فقط $0.2$ است، پس بیش‌برازشِ کلاسیک نیست. افت در محیط واقعی به <b>ناهمخوانی اعتبارسنجی با استقرار</b> اشاره دارد: نمونه‌گیری اریب، تغییر توزیع یا drift، نشت، یا ویژگی‌ای که در لحظه‌ی پیش‌بینی در دسترس نیست.<br>
+<b>۵) نه.</b> نشت پیش‌پردازش: scaler از سطرهایی که بعداً نقش اعتبارسنجی دارند هم میانگین و انحراف معیار گرفته. باید داخل <code>Pipeline</code> باشد.
+</details></div>
+
+<h3>۱۰.۳ ده سؤال کوئیز استاد از همین اسلاید، با جواب یک‌خطی</h3>
+<div class="tablewrap"><table class="wrapok">
+<tr><th>شماره</th><th>سؤال (خلاصه)</th><th>جواب</th></tr>
+<tr><td>۵۰</td><td>دقت آموزش ۹۹٪ و آزمون ۷۲٪</td><td>مدل احتمالاً <b>بیش‌برازش</b> دارد؛ شکاف بزرگ یعنی جزئیات و نویز آموزش را حفظ کرده.</td></tr>
+<tr><td>۶۹</td><td>مدل A: خطای آموزش $0.2$ و ارزیابی $8$ · مدل B: $2$ و $2.5$</td><td><b>مدل B</b> احتمالاً تعمیم‌پذیری بهتری دارد (خطای ارزیابی کمتر، شکاف کوچک). خطای آموزشِ کمترِ A معیار نیست.</td></tr>
+<tr><td>۷۰</td><td>تابع واقعی $3+2x$؛ داده‌ی کوچک و نویزی؛ چندجمله‌ای درجه‌ی ۱۵</td><td><b>واریانس بالا</b> به‌دلیل انعطاف‌پذیری بیش‌ازحد مدل.</td></tr>
+<tr><td>۷۱</td><td>مقدار واقعی $10$؛ پیش‌بینی‌ها $6,8,10,12$</td><td>بایاس $=-1$ (بایاس² $=1$) و واریانس $=5$.</td></tr>
+<tr><td>۷۲ و ۷۷</td><td>جدول خطای آموزش و اعتبارسنجی چند مدل</td><td>مدلی که <b>کمترین خطای اعتبارسنجی</b> را دارد؛ نه کمترین خطای آموزش و نه کوچک‌ترین شکاف.</td></tr>
+<tr><td>۷۳</td><td>چندجمله‌ای درجه‌ی ۱۵ بیش‌برازش شده؛ چه چیزی واریانس را کم می‌کند؟</td><td>داده‌ی آموزشیِ نماینده‌ی بیشتر، Ridge با شدت مناسب، و کاهش درجه. افزایش درجه <b>نه</b>.</td></tr>
+<tr><td>۷۴</td><td>انتخاب بهترینِ ۱۰۰ ترکیب روی آزمون و استفاده از همان آزمون برای ارزیابی نهایی</td><td><b>نادرست</b>؛ آزمون دیگر مستقل نیست (بخش ۹).</td></tr>
+<tr><td>۷۵</td><td>هر دو منحنی یادگیری به $2$ می‌رسند؛ نویز $0.1$</td><td>بایاس بالا ⟵ <b>ویژگی‌های بهتر یا ظرفیت بیشتر</b> (بخش ۷.۱).</td></tr>
+<tr><td>۷۶</td><td>مدل بسیار پیچیده می‌تواند هم‌زمان بایاس و واریانس پایین داشته باشد؟</td><td><b>بله، ممکن است؛ ولی خودبه‌خود نه</b>: با داده‌ی زیاد و نماینده، منظم‌سازی یا ترکیب مدل‌ها (بخش ۶).</td></tr>
+</table></div>
+</section>
+
+<!-- ============================================================ 11 -->
+<section id="takehome">
+<h2><span class="num">۱۱</span> تمرین خانگی اسلاید، حل‌شده <span class="tag core">اسلاید ۴۶</span></h2>
+
+<p>اسلاید پنج کار می‌خواهد: ۱) چندجمله‌ای‌های درجه‌ی ۱، ۴ و ۱۵ را روی <b>یک</b> مجموعه‌ی آموزش برازش بده؛ ۲) $MSE$ آموزش و $MSE$ اعتبارسنجی متقاطعِ پنج‌تایی را مقایسه کن؛ ۳) منحنی‌های برازش، یک منحنی اعتبارسنجی و یک منحنی یادگیری رسم کن؛ ۴) درجه و <span class="ltr">alpha</span> را از راه یک <code>Pipeline</code> تنظیم کن؛ ۵) یک تشخیص ۱۵۰ کلمه‌ای درباره‌ی خطا، شکاف، عدم‌قطعیت و اقدام بعدی بنویس.</p>
+<pre class="code">import numpy as np
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import PolynomialFeatures, StandardScaler
+from sklearn.linear_model import LinearRegression
+from sklearn.model_selection import cross_validate, KFold
+
+f = lambda x: np.sin(2 * np.pi * x)
+rng = np.random.default_rng(16)
+X = rng.uniform(0, 1, (40, 1)); y = f(X[:, 0]) + rng.normal(0, 0.3, 40)     # one training set, 40 rows
+cv = KFold(5, shuffle=True, random_state=0)
+
+print("degree  train MSE   5-fold CV MSE (mean +- sd over folds)")
+for d in (1, 4, 15):
+    m = make_pipeline(PolynomialFeatures(d, include_bias=False), StandardScaler(), LinearRegression())
+    r = cross_validate(m, X, y, cv=cv, scoring="neg_mean_squared_error", return_train_score=True)
+    full = m.fit(X, y)
+    tr = ((y - full.predict(X)) ** 2).mean()
+    print(f"{d:6d}  {tr:9.3f}   {-r['test_score'].mean():8.3f} +- {r['test_score'].std():.3f}")</pre>
+<div class="out">degree  train MSE   5-fold CV MSE (mean +- sd over folds)
+     1      0.289      0.330 +- 0.057
+     4      0.092      0.129 +- 0.057
+    15      0.070      0.320 +- 0.203</div>
+<p>کارهای ۳ و ۴ همان کدهای بخش ۷.۱ (منحنی یادگیری)، ۷.۲ (منحنی اعتبارسنجی) و ۹ (تنظیم درجه و <span class="ltr">alpha</span> در <code>Pipeline</code>) هستند؛ برای رسم، خروجی همان‌ها را به <code>plt.plot</code> بده. منحنی‌های برازش را هم می‌توانی در ابزار تعاملی بخش ۳ ببینی.</p>
+<div class="box ex"><div class="bt">نمونه‌ی تشخیص ۱۵۰ کلمه‌ای</div>
+<p style="margin-bottom:0">«روی ۴۰ مشاهده، مدل درجه‌ی ۱ در آموزش ($0.289$) و در اعتبارسنجی متقاطع ($0.330$) خطای بالا و شکاف کوچک دارد؛ این الگوی کم‌برازش است و باقی‌مانده‌هایش ساختار سینوسی دارند. مدل درجه‌ی ۱۵ کمترین خطای آموزش را دارد ($0.070$) ولی خطای اعتبارسنجی‌اش $0.320$ است، یعنی شکافی حدود $0.25$، و انحراف معیار بین foldها ($0.203$) نشان می‌دهد نتیجه به این‌که کدام سطرها کنار گذاشته شوند بسیار حساس است؛ این الگوی واریانس بالاست. مدل درجه‌ی ۴ کمترین خطای اعتبارسنجی را دارد ($0.129\pm0.057$) با شکاف کوچک، پس انتخاب می‌شود. عدم‌قطعیت: با ۴۰ سطر این برآوردها دقیق نیستند؛ درجه‌ی ۴ به‌روشنی از درجه‌ی ۱ بهتر است، ولی بازه‌ی درجه‌ی ۱۵ آن‌قدر پهن است که با هر دو هم‌پوشانی دارد، و همین پهنا خودش دلیلی برای کنار گذاشتن آن است. خطای آموزش معیار انتخاب نبود. اقدام بعدی: درجه و شدت Ridge را داخل یک Pipeline با CV تنظیم می‌کنم، منحنی یادگیری را رسم می‌کنم تا ببینم داده‌ی بیشتر شکافِ مدل‌های منعطف‌تر را می‌بندد یا نه، و مجموعه‌ی آزمون را فقط یک بار در پایان باز می‌کنم.»</p>
+</div>
+</section>
+
+<!-- ============================================================ 12 -->
+<section id="solved">
+<h2><span class="num">۱۲</span> دو مسئله‌ی حل‌شده به سبک امتحان <span class="tag exam">میان‌ترم</span></h2>
+
+<div class="exercise"><div class="et">مسئله‌ی ۱ · تجزیه‌ی عددی و انتخاب مدل<span class="lvl l2">· 🟡 مهارتی</span></div>
+<p>در یک ورودی ثابت، مدت واقعی سفر (میانگین شرطی) $50$ دقیقه و واریانس نویز $9$ است. سه الگوریتم را هرکدام روی پنج مجموعه‌ی آموزشیِ متفاوت آموزش داده‌ایم:</p>
+<div class="tablewrap"><table class="num">
+<tr><th>مدل</th><th>پیش‌بینی‌ها در پنج آموزش</th></tr>
+<tr><td>A</td><td>$44,\ 46,\ 45,\ 47,\ 43$</td></tr>
+<tr><td>B</td><td>$38,\ 62,\ 50,\ 41,\ 59$</td></tr>
+<tr><td>C</td><td>$49,\ 52,\ 50,\ 51,\ 48$</td></tr>
+</table></div>
+<p>الف) برای هر مدل بایاس، واریانس و $MSE$ مورد انتظار را حساب کن. ب) کدام مدل را انتخاب می‌کنی؟ ج) برای A و B بگو کدام درمان مناسب است و آیا داده‌ی بیشتر کمک می‌کند. د) کمترین $MSE$ ممکن برای هر مدلی چقدر است؟</p>
+<details><summary>راه‌حل</summary>
+<p><b>الف)</b></p>
+<div class="tablewrap"><table class="num">
+<tr><th>مدل</th><th>میانگین</th><th>بایاس</th><th>بایاس²</th><th>فاصله‌ها از میانگین</th><th>واریانس</th><th>$MSE$ مورد انتظار</th></tr>
+<tr><td>A</td><td>45</td><td>$-5$</td><td>25</td><td>$-1,1,0,2,-2$</td><td>$\tfrac{10}{5}=2$</td><td>$25+2+9=36$</td></tr>
+<tr><td>B</td><td>50</td><td>0</td><td>0</td><td>$-12,12,0,-9,9$</td><td>$\tfrac{450}{5}=90$</td><td>$0+90+9=99$</td></tr>
+<tr><td>C</td><td>50</td><td>0</td><td>0</td><td>$-1,2,0,1,-2$</td><td>$\tfrac{10}{5}=2$</td><td class="hit">$0+2+9=11$</td></tr>
+</table></div>
+<p><b>ب)</b> مدل C: کمترین خطای مورد انتظار. دقت کن A و C واریانس یکسان دارند و B و C بایاس یکسان؛ هیچ‌کدام از این دو عدد به‌تنهایی C را از بقیه جدا نمی‌کرد.</p>
+<p><b>ج)</b> <b>A بایاس بالا دارد</b> (همیشه حدود ۵ دقیقه کم می‌گوید): ویژگی‌های مرتبط اضافه کن، مدل منعطف‌تر بگیر یا منظم‌سازیِ زیادی را کم کن. داده‌ی بیشتر از همان نوع کمک نمی‌کند، چون مدل حتی به‌طور میانگین به $50$ نمی‌رسد. <b>B واریانس بالا دارد</b> (به‌طور میانگین درست، ولی هر برازش تا ۱۲ دقیقه خطا): منظم‌سازی، مدل ساده‌تر، ترکیب چند مدل، یا داده‌ی نماینده‌ی بیشتر. این‌جا داده‌ی بیشتر کمک می‌کند.</p>
+<p style="margin-bottom:0"><b>د)</b> $\sigma^2=9$. حتی مدلی که دقیقاً $50$ را بگوید، به‌خاطر نویزِ خودِ نتیجه، میانگین مربع خطای $9$ دارد. C با $11$ نزدیک همین کف است.</p>
+</details></div>
+
+<div class="exercise"><div class="et">مسئله‌ی ۲ · Ridge و Lasso با دست<span class="lvl l2">· 🟡 مهارتی</span></div>
+<p>داده‌ی مرکزی‌شده: $x=(-2,-1,1,2)$ و $y=(-6,-3,3,6)$. مدل بدون عرض از مبدأ: $\hat y=wx$.</p>
+<p>الف) $SSE(w)$ را بنویس و جواب OLS را پیدا کن. ب) Ridge با هدف $SSE+\alpha w^2$ را برای $\alpha=10$ حل کن و $SSE$ آموزش را حساب کن. ج) Lasso با هدف $\tfrac12SSE+\lambda|w|$ را برای $\lambda=10$ و $\lambda=20$ حل کن. از چه $\lambda$ای به بعد $w=0$ است؟ د) پیش‌بینی هر سه مدل در $x=3$ چیست؟ ه) اگر $\alpha\to\infty$، ضریب Ridge چه می‌شود؟</p>
+<details><summary>راه‌حل</summary>
+<p><b>الف)</b> چون $y_i=3x_i$: $\ SSE(w)=\sum(3x_i-wx_i)^2=(3-w)^2\sum x_i^2=10(3-w)^2$. کمینه در $w=3$ با $SSE=0$.</p>
+<p><b>ب)</b> $J=10(3-w)^2+10w^2$. مشتق: $-20(3-w)+20w=-60+40w=0$ ⟵ $w=1.5$. خطای آموزش: $SSE=10(3-1.5)^2=22.5$. (وارسی با فرمول کلی: $\tfrac{S_{xy}}{S_{xx}+\alpha}=\tfrac{30}{10+10}=1.5$.)</p>
+<p><b>ج)</b> $J=5(3-w)^2+\lambda|w|$. برای $w&gt;0$: $-10(3-w)+\lambda=0$ ⟵ $w=3-\tfrac{\lambda}{10}$. پس $\lambda=10$ ⟵ $w=2$ و $\lambda=20$ ⟵ $w=1$. برای $\lambda\ge30$ جواب دقیقاً $w=0$ است.</p>
+<p><b>د)</b> OLS: $9$ · Ridge ($\alpha=10$): $4.5$ · Lasso ($\lambda=10$): $6$. هر دو منظم‌ساز پیش‌بینی را به سمت صفر (یعنی به سمت میانگینِ $y$ در داده‌ی مرکزی‌شده) می‌کشند.</p>
+<p style="margin-bottom:0"><b>ه)</b> $w=\tfrac{30}{10+\alpha}\to0$، ولی برای هیچ $\alpha$ متناهی دقیقاً صفر نمی‌شود. Lasso در $\lambda=30$ به صفر می‌رسد و همان‌جا می‌ماند. این همان فرق «کوچک‌سازی پیوسته» و «صفرِ دقیق» است.</p>
+</details></div>
+</section>
+
+<!-- ============================================================ 13 -->
+<section id="exercises">
+<h2><span class="num">۱۳</span> تمرین‌ها</h2>
+
+<div class="exercise"><div class="et">تمرین ۱<span class="lvl l1">· 🟢 پایه</span></div>
+برای هر مورد تشخیص بده و اولین اقدام را بگو: (الف) $RMSE$ آموزش $0.4$ و اعتبارسنجی $6.1$. (ب) $RMSE$ آموزش $5.8$ و اعتبارسنجی $6.0$؛ خط پایه‌ی «همیشه میانگین» $6.3$ می‌دهد. (ج) $RMSE$ آموزش $2.1$ و اعتبارسنجی $2.4$؛ خط پایه $6.3$. (د) $RMSE$ آموزش $5.0$ و اعتبارسنجی $4.2$.
+<details><summary>راه‌حل</summary>
+<b>الف)</b> شکاف بسیار بزرگ ⟵ بیش‌برازش یا مشکل در آزمایش. اول نشت و اعتبار تقسیم را وارسی کن، بعد پیچیدگی را کم کن.<br>
+<b>ب)</b> هر دو خطا بالا و تقریباً برابر خط پایه ⟵ کم‌برازش؛ مدل تقریباً چیزی یاد نگرفته. ویژگی‌ها، ظرفیت مدل و خودِ بهینه‌سازی را وارسی کن. شکاف کوچک این‌جا خبر خوبی نیست.<br>
+<b>ج)</b> هر دو پایین و خیلی بهتر از خط پایه ⟵ وضعیت خوب. پایداری را روی چند تقسیم و روی زیرگروه‌ها تأیید کن.<br>
+<b>د)</b> اعتبارسنجی بهتر از آموزش غیرعادی است. محتمل‌ها: مجموعه‌ی اعتبارسنجی کوچک است و شانسی آسان درآمده؛ اعتبارسنجی از توزیع ساده‌تری آمده؛ یا خطای آموزش با جریمه و نویزی (مثل dropout) حساب شده که هنگام ارزیابی خاموش است. اول اندازه و نحوه‌ی ساخت تقسیم را ببین و با CV تکرار کن.
+</details></div>
+
+<div class="exercise"><div class="et">تمرین ۲<span class="lvl l1">· 🟢 پایه</span></div>
+در جمعیت کاربران ۷۰٪ سفر درون‌شهری (میانگین کرایه ۵ واحد) و ۳۰٪ بین‌شهری (میانگین ۲۵ واحد) دارند. داده‌ی آموزش از اپلیکیشنی جمع شده که ۹۵٪ کاربرانش درون‌شهری‌اند. الف) میانگین واقعی جمعیت و میانگین مورد انتظار نمونه؟ ب) اگر نمونه را از ده هزار به ده میلیون برسانیم چه می‌شود؟ ج) یک راه اصلاح بدون جمع‌آوری داده‌ی تازه پیشنهاد کن.
+<details><summary>راه‌حل</summary>
+<b>الف)</b> جمعیت: $0.7\times5+0.3\times25=11$. نمونه: $0.95\times5+0.05\times25=6$. خطای نظام‌مند $-5$ واحد.<br>
+<b>ب)</b> میانگین نمونه با دقت بیشتری به $6$ نزدیک می‌شود، نه به $11$. داده‌ی بیشتر از همان فرایندِ اریب نمایندگی را درست نمی‌کند.<br>
+<b>ج)</b> اگر سهم واقعی گروه‌ها را بدانیم، <b>وزن‌دهی</b>: به هر سفر درون‌شهری وزن $\tfrac{0.70}{0.95}$ و به هر سفر بین‌شهری وزن $\tfrac{0.30}{0.05}=6$ بده. میانگین وزنی $=0.7\times5+0.3\times25=11$. بهایش واریانس بیشتر است، چون برآورد گروه بین‌شهری به تعداد کمی مشاهده تکیه دارد. و اعتبارسنجی هم باید با همین وزن‌ها یا روی نمونه‌ای نماینده انجام شود.
+</details></div>
+
+<div class="exercise"><div class="et">تمرین ۳<span class="lvl l1">· 🟢 پایه</span></div>
+درست یا غلط، با یک جمله دلیل: (الف) خطای آموزش با پیچیده‌تر شدن مدل کم می‌شود. (ب) مدل بی‌بایاس همیشه بهتر از مدل بایاس‌دار است. (ج) نویز غیرقابل‌کاهش با مدل بهتر کم می‌شود. (د) در منحنی یادگیری محور افقی مقدار ابرپارامتر است. (ه) Lasso می‌تواند انتخاب ویژگی انجام بدهد. (و) $\lambda$ در Ridge یک پارامتر است که با گرادیان کاهشی روی داده‌ی آموزش یاد گرفته می‌شود.
+<details><summary>راه‌حل</summary>
+<b>الف) درست</b> (برای مدل‌های تودرتو که درست برازش شوند): مدل منعطف‌تر همیشه می‌تواند به داده‌ی دیده‌شده نزدیک‌تر شود. برای همین معیار انتخاب نیست.<br>
+<b>ب) غلط.</b> مدل B در جدول اسلاید بایاس صفر و $MSE=104$ دارد؛ مدل A با بایاس $-5$ فقط $29.5$. جمع بایاس² و واریانس مهم است.<br>
+<b>ج) غلط.</b> $\sigma^2$ به مدل بستگی ندارد؛ فقط با ویژگی‌های تازه‌ای که بخشی از آن تغییرات را توضیح بدهند کم می‌شود.<br>
+<b>د) غلط.</b> محور افقیِ منحنی یادگیری تعداد نمونه‌ی آموزش است؛ ابرپارامتر محور افقیِ منحنی اعتبارسنجی است.<br>
+<b>ه) درست.</b> جریمه‌ی L1 بعضی ضرایب را دقیقاً صفر می‌کند.<br>
+<b>و) غلط.</b> $\lambda$ ابرپارامتر است و بیرون از آموزش با CV انتخاب می‌شود. اگر روی داده‌ی آموزش بهینه می‌شد، همیشه $\lambda=0$ برنده بود چون کمترین خطای آموزش را می‌دهد.
+</details></div>
+
+<div class="exercise"><div class="et">تمرین ۴<span class="lvl l2">· 🟡 مهارتی</span></div>
+مقدار واقعی در یک ورودی $10$ و واریانس نویز $2$ است. سه مدل در چهار آموزش این پیش‌بینی‌ها را داده‌اند: مدل ۱: $6,8,10,12$ · مدل ۲: $9,9,9,9$ · مدل ۳: $4,16,4,16$. $MSE$ مورد انتظار هرکدام را حساب کن. کدام بهتر است و چه درسی دارد؟
+<details><summary>راه‌حل</summary>
+<div class="tablewrap"><table class="num">
+<tr><th>مدل</th><th>میانگین</th><th>بایاس²</th><th>واریانس</th><th>$MSE$</th></tr>
+<tr><td>۱</td><td>9</td><td>1</td><td>$\tfrac{9+1+1+9}{4}=5$</td><td>$1+5+2=8$</td></tr>
+<tr><td>۲</td><td>9</td><td>1</td><td>0</td><td class="hit">$1+0+2=3$</td></tr>
+<tr><td>۳</td><td>10</td><td>0</td><td>$\tfrac{4\times36}{4}=36$</td><td>$0+36+2=38$</td></tr>
+</table></div>
+مدل ۲ بهترین است، با این‌که <b>بایاس دارد</b> و مدل ۳ ندارد. مدل ۱ و ۲ بایاس یکسان دارند ولی مدل ۲ پایدار است. درس: کمی بایاس در برابر کاهش زیاد واریانس معامله‌ی خوبی است؛ منظم‌سازی دقیقاً همین معامله را می‌کند.
+</details></div>
+
+<div class="exercise"><div class="et">تمرین ۵<span class="lvl l2">· 🟡 مهارتی</span></div>
+دو مدل را با سه حجم داده آموزش داده‌ایم ($MSE$؛ کفِ نویز حدود $1.5$):
+<div class="tablewrap"><table class="num">
+<tr><th>تعداد نمونه</th><th>P: آموزش</th><th>P: اعتبارسنجی</th><th>Q: آموزش</th><th>Q: اعتبارسنجی</th></tr>
+<tr><td>۱۰۰</td><td>0.5</td><td>4.0</td><td>3.6</td><td>4.4</td></tr>
+<tr><td>۱٬۰۰۰</td><td>1.1</td><td>2.6</td><td>3.9</td><td>4.1</td></tr>
+<tr><td>۱۰٬۰۰۰</td><td>1.6</td><td>1.9</td><td>4.0</td><td>4.0</td></tr>
+</table></div>
+برای هر مدل: تشخیص چیست؟ آیا جمع‌آوری صد هزار نمونه می‌ارزد؟ اقدام بعدی؟
+<details><summary>راه‌حل</summary>
+<b>مدل P:</b> خطای آموزش پایین و رو به بالا، خطای اعتبارسنجی رو به پایین، شکاف از $3.5$ به $0.3$ رسیده و هنوز بسته نشده ⟵ <b>واریانس بالا</b> که با داده دارد درمان می‌شود. خطای اعتبارسنجی ($1.9$) به کف ($1.5$) نزدیک است؛ داده‌ی بیشتر هنوز کمی کمک می‌کند، ولی بازده نزولی است. منظم‌سازی ارزان‌تر از ده برابر کردن داده است.<br>
+<b>مدل Q:</b> هر دو منحنی روی $4.0$ به هم رسیده و تخت شده‌اند، در حالی که کف $1.5$ است ⟵ <b>بایاس بالا</b>. صد هزار نمونه همان $4.0$ را می‌دهد. اقدام: ویژگی‌های بهتر یا مدل منعطف‌تر.<br>
+اگر باید یکی را انتخاب کنی: P، چون خطای اعتبارسنجی‌اش کمتر است.
+</details></div>
+
+<div class="exercise"><div class="et">تمرین ۶<span class="lvl l2">· 🟡 مهارتی</span></div>
+داده: $x=(-1,0,1)$ و $y=(-2,1,4)$. مدل $\hat y=w_0+w_1x$ با Ridge که <b>عرض از مبدأ را جریمه نمی‌کند</b> (هدف: $SSE+\alpha w_1^2$). الف) جواب OLS؟ ب) برای $\alpha=1$ و $\alpha=4$، $w_0$ و $w_1$ و $SSE$ آموزش را حساب کن. ج) چرا عرض از مبدأ را جریمه نمی‌کنیم؟
+<details><summary>راه‌حل</summary>
+<b>الف)</b> $\bar x=0$ و $\bar y=1$. $S_{xy}=\sum x_i(y_i-\bar y)=(-1)(-3)+0+(1)(3)=6$ و $S_{xx}=2$ ⟵ $w_1=3$ و $w_0=\bar y-w_1\bar x=1$. خط $\hat y=1+3x$ از هر سه نقطه می‌گذرد: $SSE=0$.<br>
+<b>ب)</b> چون $\bar x=0$، عرض از مبدأ $w_0=\bar y=1$ می‌ماند و $w_1=\tfrac{6}{2+\alpha}$.<br>
+$\alpha=1$: $w_1=2$ ⟵ پیش‌بینی‌ها $-1,1,3$ ⟵ $SSE=1+0+1=2$.<br>
+$\alpha=4$: $w_1=1$ ⟵ پیش‌بینی‌ها $0,1,2$ ⟵ $SSE=4+0+4=8$.<br>
+<b>ج)</b> عرض از مبدأ سطحِ کلیِ $y$ است، نه پیچیدگی مدل. اگر جریمه‌اش کنیم، پیش‌بینی‌ها به سمت عدد صفر کشیده می‌شوند و جواب به این‌که $y$ را با چه مبدأی اندازه گرفته‌ایم (سلسیوس یا کلوین، دقیقه از نیمه‌شب یا از ظهر) وابسته می‌شود. با جریمه نکردنش، در حدِ $\alpha\to\infty$ مدل به «همیشه میانگین را بگو» می‌رسد که خط پایه‌ی معقولی است.
+</details></div>
+
+<div class="exercise"><div class="et">تمرین ۷<span class="lvl l2">· 🟡 مهارتی</span></div>
+برای جست‌وجوی ابرپارامتر یک جنگل تصادفی این شبکه را داریم: <span class="ltr">n_estimators</span> ∈ {۱۰۰، ۳۰۰}، <span class="ltr">max_depth</span> ∈ {۴، ۸، ۱۶، بدون حد} و <span class="ltr">min_samples_leaf</span> ∈ {۱، ۵، ۲۰}، با اعتبارسنجی متقاطع ۱۰تایی. الف) چند برازش انجام می‌شود؟ ب) اگر قبل از این جست‌وجو، با <code>SelectKBest</code> روی کل داده‌ی توسعه ده ویژگی برتر را انتخاب کرده باشیم، اشکال چیست و چطور درست می‌شود؟
+<details><summary>راه‌حل</summary>
+<b>الف)</b> $2\times4\times3=24$ ترکیب × ۱۰ fold $=240$ برازش، به‌علاوه‌ی ۱ بازبرازش نهایی $=241$.<br>
+<b>ب)</b> انتخاب ویژگی از <b>برچسب</b> استفاده می‌کند. وقتی روی کل داده‌ی توسعه انجام شود، سطرهایی که در هر دور نقش اعتبارسنجی دارند در انتخاب ویژگی شرکت کرده‌اند ⟵ نشت پیش‌پردازش و نمره‌ی CV خوش‌بینانه (حتی روی داده‌ی کاملاً تصادفی). درستش: <code>SelectKBest</code> را داخل <code>Pipeline</code> بگذار تا در هر fold فقط روی بخش آموزش برازش شود؛ و اگر خواستی، $k$ را هم به شبکه‌ی جست‌وجو اضافه کن.
+</details></div>
+
+<div class="exercise"><div class="et">تمرین ۸<span class="lvl l3">· 🔴 تحلیلی</span></div>
+$B$ مدل داریم که پیش‌بینی هرکدام در نقطه‌ی $x$ میانگین $m$ و واریانس $v$ دارد و همبستگی هر دو تا از آن‌ها $\rho$ است. پیش‌بینی نهایی میانگین این $B$ مدل است. الف) نشان بده بایاس عوض نمی‌شود. ب) نشان بده واریانس میانگین برابر $\rho v+\frac{1-\rho}{B}v$ است. ج) برای مدل B جدول اسلاید ($v=100$) با $B=25$ واریانس را برای $\rho=0$ و $\rho=0.3$ حساب کن. د) این نتیجه چه چیزی درباره‌ی جنگل تصادفی می‌گوید؟
+<details><summary>راه‌حل</summary>
+<b>الف)</b> $E\big[\tfrac1B\sum_b\hat f_b\big]=\tfrac1B\sum_b m=m$. میانگینِ پیش‌بینی‌ها همان است، پس بایاس $m-f(x)$ عوض نمی‌شود. میانگین‌گیری خطای نظام‌مند را درمان نمی‌کند.<br>
+<b>ب)</b>
+$$Var\Big(\frac1B\sum_b\hat f_b\Big)=\frac1{B^2}\Big[\sum_b Var(\hat f_b)+\sum_{b\ne b'}Cov(\hat f_b,\hat f_{b'})\Big]=\frac{1}{B^2}\big[Bv+B(B-1)\rho v\big]=\rho v+\frac{1-\rho}{B}v$$ <span class="qed">∎</span><br>
+<b>ج)</b> $\rho=0$: $\tfrac{100}{25}=4$. $\rho=0.3$: $30+\tfrac{0.7\times100}{25}=30+2.8=32.8$.<br>
+<b>د)</b> با $B\to\infty$ جمله‌ی دوم صفر می‌شود ولی $\rho v$ می‌ماند: کفِ واریانس را <b>همبستگی</b> مدل‌ها تعیین می‌کند، نه تعدادشان. برای همین جنگل تصادفی علاوه بر bootstrap در هر تقسیم فقط زیرمجموعه‌ای تصادفی از ویژگی‌ها را نگاه می‌کند: تا درخت‌ها کمتر شبیه هم باشند و $\rho$ پایین بیاید. و چون بایاس عوض نمی‌شود، درخت‌های پایه را عمیق (کم‌بایاس، پرواریانس) می‌گیرند و واریانس را با میانگین‌گیری می‌خرند.
+</details></div>
+
+<div class="exercise"><div class="et">تمرین ۹<span class="lvl l3">· 🔴 تحلیلی</span></div>
+رگرسیون kNN: پیش‌بینی در $x$ میانگینِ $y$ی $k$ همسایه‌ی نزدیک است. تابع واقعی $f(x)=x^2$، ورودی‌های آموزش ثابت $0,1,2,3,4$، و $y_i=f(x_i)+\varepsilon_i$ با نویز مستقل و واریانس $\sigma^2=3$. الف) نشان بده واریانس پیش‌بینی $\sigma^2/k$ است. ب) بایاس، واریانس و $MSE$ مورد انتظار در $x=2$ را برای $k=1,3,5$ حساب کن. ج) کدام $k$ بهتر است و با سؤال ۴۸ کوئیز چه ربطی دارد؟
+<details><summary>راه‌حل</summary>
+<b>الف)</b> $\hat f(x)=\tfrac1k\sum_{i\in N_k}y_i=\tfrac1k\sum_{i\in N_k}f(x_i)+\tfrac1k\sum_{i\in N_k}\varepsilon_i$. جمله‌ی اول ثابت است (ورودی‌ها ثابت‌اند) و جمله‌ی دوم میانگین $k$ نویز مستقل است با واریانس $\tfrac{k\sigma^2}{k^2}=\tfrac{\sigma^2}{k}$. <span class="qed">∎</span><br>
+<b>ب)</b> $f(2)=4$.
+<div class="tablewrap"><table class="num">
+<tr><th>$k$</th><th>همسایه‌ها</th><th>میانگین $f$</th><th>بایاس</th><th>بایاس²</th><th>واریانس</th><th>$MSE$</th></tr>
+<tr><td>۱</td><td>$\{2\}$</td><td>4</td><td>0</td><td>0</td><td>3</td><td>$0+3+3=6$</td></tr>
+<tr><td>۳</td><td>$\{1,2,3\}$</td><td>$\tfrac{1+4+9}{3}=4.67$</td><td>0.67</td><td>0.44</td><td>1</td><td class="hit">$0.44+1+3=4.44$</td></tr>
+<tr><td>۵</td><td>همه</td><td>$\tfrac{0+1+4+9+16}{5}=6$</td><td>2</td><td>4</td><td>0.6</td><td>$4+0.6+3=7.6$</td></tr>
+</table></div>
+<b>ج)</b> $k=3$. با $k=1$ بایاس صفر است ولی کل نویزِ یک نقطه وارد پیش‌بینی می‌شود؛ با $k=5$ نویز خوب میانگین‌گیری شده ولی نقطه‌های دور با $f$ خیلی متفاوت بایاس ساخته‌اند. این همان حرف سؤال ۴۸ است: بزرگ کردن $k$ مرز را <b>هموارتر</b> می‌کند (واریانس کمتر، بایاس بیشتر)، نه پیچیده‌تر.
+</details></div>
+
+<div class="exercise"><div class="et">تمرین ۱۰<span class="lvl l3">· 🔴 تحلیلی</span></div>
+مدل پیش‌بینی مدت سفر روی داده‌ی فروردین تا شهریور ساخته شده. با تقسیم تصادفی، $MSE$ آموزش $1.0$ و اعتبارسنجی $1.2$ است. بعد از استقرار در آبان، $MSE$ واقعی $25$ می‌شود. الف) آیا بیش‌برازش ثابت شده؟ ب) دست‌کم چهار فرضیه بنویس و برای هرکدام بگو چه وارسی‌ای تأیید یا ردش می‌کند. ج) طراحی اعتبارسنجی را چطور عوض می‌کنی؟
+<details><summary>راه‌حل</summary>
+<b>الف) نه.</b> شکاف آموزش–اعتبارسنجی $0.2$ است. مدل نسبت به جمعیتی که اعتبارسنجی از آن آمده خوب تعمیم می‌دهد؛ مشکل این است که آن جمعیت، جمعیتِ استقرار نیست.<br>
+<b>ب)</b>
+<ul>
+<li><b>نشت زمانی در تقسیم تصادفی:</b> سفرهای یک روز هم در آموزش‌اند هم در اعتبارسنجی. وارسی: تقسیم زمانی (آموزش تا مرداد، اعتبارسنجی شهریور) و مقایسه‌ی خطا.</li>
+<li><b>تغییر توزیع ورودی:</b> پاییز باران و مدرسه دارد؛ تابستان نه. وارسی: مقایسه‌ی توزیع ویژگی‌ها (ساعت، آب‌وهوا، منطقه) بین داده‌ی آموزش و آبان.</li>
+<li><b>تغییر توزیع شرطی:</b> همان مسیر در همان ساعت حالا بیشتر طول می‌کشد (بازگشایی مدارس، طرح ترافیک تازه). وارسی: خطا را به تفکیک ساعت و منطقه ببین؛ اگر خطا یک‌طرفه است (همیشه کم‌برآورد)، بایاس نسبت به هدف تازه است.</li>
+<li><b>ویژگیِ ناموجود در لحظه‌ی پیش‌بینی:</b> ویژگی‌ای مثل «ترافیک واقعی مسیر» در داده‌ی تاریخی بعد از سفر ثبت شده ولی در لحظه‌ی درخواست وجود ندارد یا با تأخیر می‌رسد. وارسی: برای هر ویژگی بپرس در لحظه‌ی درخواست از کجا می‌آید.</li>
+<li><b>خرابی خط لوله‌ی داده:</b> واحدها یا کدگذاری در سامانه‌ی عملیاتی فرق دارد. وارسی: چند سطرِ ورودیِ واقعی را کنار سطرهای آموزش بگذار.</li>
+</ul>
+<b>ج)</b> تقسیم باید استقرار را شبیه‌سازی کند: آموزش روی گذشته، اعتبارسنجی روی دوره‌ی بعد با فاصله، و ترجیحاً CV غلتان روی چند ماه. بعد از استقرار هم خطا را هفتگی پایش کن تا drift زود دیده شود.
+</details></div>
+
+<div class="exercise"><div class="et">تمرین ۱۱<span class="lvl l4">· 🔵 پژوهشگر</span></div>
+تمرین خانگی اسلاید را روی یک داده‌ی واقعی تکرار کن (مثلاً <code>fetch_california_housing</code> با یک زیرنمونه‌ی ۳۰۰ سطری). به‌جای درجه‌ی چندجمله‌ای از <code>max_depth</code> یک درخت رگرسیون به‌عنوان محور پیچیدگی استفاده کن. منحنی اعتبارسنجی و منحنی یادگیری را رسم کن و با بوت‌استرپ (۲۰۰ بار بازنمونه‌گیری از داده‌ی آموزش) بایاس² و واریانس را در یک مجموعه‌ی ثابتِ کنارگذاشته برآورد کن.
+<details><summary>راهنمایی</summary>
+روی داده‌ی واقعی $f(x)$ را نمی‌دانی، پس «بایاس²» را نمی‌شود جدا از نویز اندازه گرفت. کاری که می‌شود کرد: برای هر نقطه‌ی کنارگذاشته میانگین پیش‌بینیِ ۲۰۰ مدل را حساب کن؛ واریانس = پراکندگی پیش‌بینی‌ها حول این میانگین؛ و مربعِ فاصله‌ی این میانگین تا $y$ برآوردی از «بایاس² + نویز» است. جمع این دو باید به $MSE$ میانگین نزدیک باشد. انتظار: با زیاد شدن عمق، جمله‌ی اول پایین می‌آید و واریانس بالا می‌رود. بعد همین کار را با <code>RandomForestRegressor</code> تکرار کن و ببین واریانس چقدر افت می‌کند در حالی که جمله‌ی اول تقریباً ثابت می‌ماند (تمرین ۸). در گزارشت بنویس بوت‌استرپ فقط تقریبی از «مجموعه‌های آموزشیِ مستقل» است و چرا واریانس را کمی کم‌برآورد می‌کند.
+</details></div>
+</section>
+
+<!-- ============================================================ 14 -->
+<section id="quiz">
+<h2><span class="num">۱۴</span> تست چهارگزینه‌ای</h2>
+<p>دوازده سؤال. گزینه‌ها هر بار درهم می‌شوند، پس می‌توانی چند بار بزنی.</p>
+<div class="quiz"></div>
+</section>
+
+<!-- ============================================================ 15 -->
+<section id="summary">
+<h2><span class="num">۱۵</span> جمع‌بندی و اصطلاح‌نامه</h2>
+
+<div class="box thm"><div class="bt">هشت چیزی که باید یادت بماند</div><ol>
+<li><b>هدف ریسک جمعیتی است، نه خطای آموزش.</b> شکاف تعمیم = خطای اعتبارسنجی − خطای آموزش، و فقط وقتی معنا دارد که اعتبارسنجی شبیه استقرار باشد.</li>
+<li><b>سه سازوکار شکست:</b> بایاس نمونه‌گیری (داده نماینده نیست)، بایاس برآوردگر (مدل خشک است)، واریانس برآوردگر (مدل به نمونه حساس است). داده‌ی بیشتر از همان منبع فقط سومی را درمان می‌کند.</li>
+<li><b>تشخیص:</b> هر دو خطا بالا = کم‌برازش. آموزش پایین و اعتبارسنجی بالا = بیش‌برازش. همیشه هم <b>اندازه‌ی خطا</b> و هم <b>شکاف</b> را ببین و مدل با کمترین خطای اعتبارسنجی را بردار.</li>
+<li><b>محاسبه:</b> بایاس = میانگین پیش‌بینی‌ها − مقدار واقعی. واریانس = میانگین مربع فاصله‌ی پیش‌بینی‌ها از میانگین خودشان. $E[(Y-\hat f)^2]=Bias^2+Var+\sigma^2$ و $\sigma^2$ کفِ خطاست.</li>
+<li><b>مبادله:</b> انعطاف بیشتر ⟵ بایاس کمتر، واریانس بیشتر. منحنی U گرایش رایج است، نه قانون؛ و تغییر توزیع حتی مدل کم‌بایاس و کم‌واریانس را شکست می‌دهد.</li>
+<li><b>دو منحنی:</b> یادگیری (محور افقی = حجم داده) می‌گوید داده‌ی بیشتر کمک می‌کند یا نه؛ اعتبارسنجی (محور افقی = ابرپارامتر) پیچیدگی مناسب را نشان می‌دهد.</li>
+<li><b>منظم‌سازی:</b> Ridge پیوسته کوچک می‌کند ($w=\tfrac{8}{2+\alpha}$ در مثال اسلاید)؛ Lasso صفرِ دقیق می‌سازد ($w=4-\tfrac\lambda2$ و برای $\lambda\ge8$ صفر). مقیاس‌بندی کن و عرض از مبدأ را جریمه نکن.</li>
+<li><b>گردش‌کار:</b> <span class="ltr">SPLIT → PIPELINE → TUNE → REFIT → AUDIT</span>. پارامتر با آموزش، ابرپارامتر با CV، آزمون فقط یک بار.</li>
+</ol></div>
+
+<div class="box note"><div class="bt">⏭ برای میان‌ترم ۱۰ آذر</div>
+این آخرین اسلاید محدوده است و طبق صفحه‌ی آخر خودِ اسلاید، میان‌ترم <b>۱۰ آذر ساعت ۸ صبح در تالار شماره‌ی ۴</b> برگزار می‌شود. از این جلسه سه محاسبه‌ی دستی محتمل است: جدول بایاس–واریانس (بخش ۴.۱ و مسئله‌ی ۱)، مثال اسکالر Ridge و Lasso (بخش ۸ و مسئله‌ی ۲)، و تشخیص از روی جفت خطای آموزش و اعتبارسنجی یا از روی منحنی یادگیری. ده سؤال از ۷۹ سؤال کوئیز استاد از همین اسلاید است (۵۰ و ۶۹ تا ۷۷)؛ جواب همه‌شان در جدول بخش ۱۰.۳ آمده.
+</div>
+
+<div class="gloss">
+<div><b>generalization</b>: تعمیم؛ عملکرد روی داده‌ی دیده‌نشده</div>
+<div><b>empirical risk</b>: ریسک تجربی؛ میانگین خطا روی نمونه‌ی آموزش</div>
+<div><b>population / expected risk</b>: ریسک جمعیتی؛ خطای مورد انتظار روی توزیع استقرار</div>
+<div><b>generalization gap</b>: شکاف تعمیم</div>
+<div><b>sampling bias</b>: بایاس نمونه‌گیری</div>
+<div><b>representativeness</b>: نماینده بودن نمونه</div>
+<div><b>estimator bias</b>: بایاس برآوردگر؛ خطای نظام‌مند</div>
+<div><b>estimator variance</b>: واریانس برآوردگر؛ حساسیت به نمونه‌ی آموزش</div>
+<div><b>irreducible noise</b>: نویز غیرقابل‌کاهش $\sigma^2$</div>
+<div><b>bias–variance decomposition</b>: تجزیه‌ی بایاس–واریانس</div>
+<div><b>bias–variance trade-off</b>: مبادله‌ی بایاس–واریانس</div>
+<div><b>underfitting</b>: کم‌برازش</div>
+<div><b>overfitting</b>: بیش‌برازش</div>
+<div><b>model flexibility / capacity</b>: انعطاف / ظرفیت مدل</div>
+<div><b>misspecification</b>: نادرستی شکل مدل</div>
+<div><b>distribution shift</b>: تغییر توزیع بین آموزش و استقرار</div>
+<div><b>drift</b>: رانش تدریجی داده در زمان</div>
+<div><b>learning curve</b>: منحنی یادگیری؛ خطا بر حسب حجم داده</div>
+<div><b>validation curve</b>: منحنی اعتبارسنجی؛ خطا بر حسب ابرپارامتر</div>
+<div><b>regularization</b>: منظم‌سازی</div>
+<div><b>Ridge (L2)</b>: جریمه‌ی مجموع مربع ضرایب</div>
+<div><b>Lasso (L1)</b>: جریمه‌ی مجموع قدر مطلق ضرایب</div>
+<div><b>shrinkage</b>: کوچک‌سازی ضرایب</div>
+<div><b>sparsity</b>: تُنُکی؛ صفر بودن بیشتر ضرایب</div>
+<div><b>soft-thresholding</b>: آستانه‌گذاری نرم؛ جواب بسته‌ی Lasso یک‌بعدی</div>
+<div><b>coefficient path</b>: مسیر ضرایب بر حسب شدت جریمه</div>
+<div><b>weight decay</b>: کاهش وزن؛ L2 در شبکه‌ی عصبی</div>
+<div><b>early stopping</b>: توقف زودهنگام</div>
+<div><b>pruning</b>: هرس درخت</div>
+<div><b>parameter</b>: پارامتر؛ با برازش روی آموزش یاد گرفته می‌شود</div>
+<div><b>hyperparameter</b>: ابرپارامتر؛ بیرون از آموزش با CV انتخاب می‌شود</div>
+<div><b>grid search</b>: جست‌وجوی شبکه‌ای</div>
+<div><b>refit</b>: بازبرازش روی کل داده‌ی توسعه</div>
+<div><b>audit</b>: ممیزی نهایی با آزمونِ دست‌نخورده</div>
+</div>
+</section>
+</main>
+<script>
+const R=String.raw;
+window.QUIZ=[
+ {q:R`$MSE$ آموزش $2$ و $MSE$ اعتبارسنجی $7$ است. شکاف تعمیم برآوردی چقدر است؟`, o:[`5`,`9`,`3.5`,`14`], a:0, e:R`شکاف تعمیم = خطای اعتبارسنجی − خطای آموزش $=7-2=5$. «برآوردی» است چون خودِ خطای اعتبارسنجی هم یک برآورد است.`},
+ {q:R`$MSE$ آموزش $12$ و $MSE$ اعتبارسنجی $13$ است. مشکل محتمل چیست؟`, o:[`کم‌برازش / بایاس بالا`,`بیش‌برازش شدید`,`هیچ مشکل یادگیری‌ای وجود ندارد`,`نشت داده`], a:0, e:`هر دو خطا بالا و شکاف کوچک است: مدل حتی داده‌ی آموزش را هم خوب توضیح نمی‌دهد. شکاف کوچک به‌تنهایی نشانه‌ی سلامت نیست.`},
+ {q:R`$MSE$ آموزش $0.2$ و $MSE$ اعتبارسنجی $9.8$ است. اولین بررسی معقول کدام است؟`, o:[`بالا بردن درجه‌ی چندجمله‌ای`,`وارسی نشت و پیچیدگی مدل`,`تنظیم ابرپارامترها روی مجموعه‌ی آزمون`,`جمع‌آوری ویژگی‌های بیشتر`], a:1, e:`شکاف بسیار بزرگ یا بیش‌برازش است یا نشانه‌ی خرابی آزمایش. اول اعتبار تقسیم و نشت را ممیزی کن، بعد پیچیدگی را کم کن. بالا بردن درجه بدترش می‌کند و تنظیم روی آزمون خطای روش‌شناختی است.`},
+ {q:R`چهار برازش در یک ورودی پیش‌بینی‌های $8,\ 12,\ 8,\ 12$ می‌دهند. میانگین شرطی واقعی $10$ و واریانس نویز $1$ است. $MSE$ مورد انتظار چقدر است؟`, o:[`5`,`4`,`1`,`17`], a:0, e:R`میانگین $=10$ ⟵ بایاس² $=0$. واریانس $=\tfrac{4+4+4+4}{4}=4$. نویز $=1$. جمع: $0+4+1=5$.`},
+ {q:R`مدلی در پنج آموزشِ مکرر در یک ورودی $14,\ 16,\ 15,\ 15,\ 15$ پیش‌بینی می‌کند و مقدار واقعی $20$ است. کدام درست است؟`, o:[`بایاس بالا و واریانس پایین`,`بایاس پایین و واریانس بالا`,`هر دو پایین`,`هر دو بالا`], a:0, e:R`میانگین $15$ است، پس بایاس $=-5$ (بایاس² $=25$). واریانس $=\tfrac{1+1+0+0+0}{5}=0.4$. مدل پایدار است ولی نظام‌مندانه کم می‌گوید؛ داده‌ی بیشتر کمکش نمی‌کند.`},
+ {q:`نمونه‌ی آموزش ۹۰٪ سفر روز دارد ولی جمعیت واقعی ۵۰٪ روز و ۵۰٪ شب است. اگر ده برابر داده از همین منبع جمع کنیم چه می‌شود؟`, o:[`بایاس نمونه‌گیری از بین می‌رود`,`برآورد دقیق‌تر می‌شود ولی به همان عدد غلط همگرا می‌شود`,`واریانس مدل زیاد می‌شود`,`مدل خودبه‌خود به سفرهای شب وزن بیشتری می‌دهد`], a:1, e:`مشاهده‌ی بیشتر از همان فرایندِ اریب نمایندگی را درست نمی‌کند: میانگین نمونه با دقت بیشتری به ۱۲ می‌رسد، نه به ۲۰. باید فرایند نمونه‌گیری یا وزن‌ها عوض شود.`},
+ {q:`در منحنی یادگیری، خطای آموزش و اعتبارسنجی هر دو روی عددی بالا (خیلی بیشتر از کف نویز) به هم می‌رسند و تخت می‌شوند. منطقی‌ترین اقدام؟`, o:[`بررسی ویژگی‌های بهتر یا افزایش ظرفیت مدل`,`افزایش شدت منظم‌ساز`,`جمع‌آوری داده‌ی خیلی بیشتر`,`زیاد کردن تعداد fold در اعتبارسنجی متقاطع`], a:0, e:`الگوی بایاس بالاست. منحنی‌ها تخت شده‌اند، پس داده‌ی بیشتر همان خطا را می‌دهد؛ منظم‌سازی بیشتر بدترش می‌کند. (سؤال ۷۵ کوئیز استاد.)`},
+ {q:`فرق منحنی یادگیری و منحنی اعتبارسنجی در چیست؟`, o:[`اولی فقط خطای آموزش را نشان می‌دهد و دومی فقط خطای اعتبارسنجی را`,`محور افقیِ اولی تعداد نمونه‌ی آموزش است و محور افقیِ دومی مقدار یک ابرپارامتر`,`اولی برای طبقه‌بندی است و دومی برای رگرسیون`,`هیچ فرقی ندارند`], a:1, e:`هر دو خطای آموزش و اعتبارسنجی را نشان می‌دهند. منحنی یادگیری می‌پرسد «داده‌ی بیشتر کمک می‌کند؟» و منحنی اعتبارسنجی می‌پرسد «چه مقدار پیچیدگی مناسب است؟».`},
+ {q:R`داده‌ی مرکزی‌شده $x=(-1,1)$ و $y=(-4,4)$ با مدل $\hat y=wx$. جواب Ridge با هدف $SSE+2w^2$ کدام است؟`, o:[R`$w=2$`,R`$w=4$`,R`$w=0$`,R`$w=3$`], a:0, e:R`$J=2(4-w)^2+2w^2$ و مشتق $-4(4-w)+4w=-16+8w=0$ ⟵ $w=2$. خطای آموزش از $0$ به $8$ می‌رسد؛ بهای کوچک‌سازی.`},
+ {q:`کدام جمله درباره‌ی Ridge و Lasso درست است؟`, o:[`Ridge بعضی ضرایب را دقیقاً صفر می‌کند و Lasso فقط کوچکشان می‌کند`,`Lasso می‌تواند بعضی ضرایب را دقیقاً صفر کند؛ Ridge معمولاً پیوسته کوچک می‌کند`,`هر دو همیشه همه‌ی ضرایب را صفر می‌کنند`,`هیچ‌کدام به مقیاس ویژگی‌ها حساس نیستند`], a:1, e:`جریمه‌ی L1 فشار ثابتی به سمت صفر وارد می‌کند و ضریب را به صفر می‌رساند (انتخاب ویژگی). فشار L2 با کوچک شدن ضریب کم می‌شود و به صفر نمی‌رسد. هر دو به مقیاس‌بندی نیاز دارند.`},
+ {q:`کدام‌یک ابرپارامتر است؟`, o:[`ضرایب رگرسیون خطی`,`آستانه‌ی تقسیم در یک گره‌ی درخت`,`مرکزهای K-Means`,`درجه‌ی چندجمله‌ای`], a:3, e:`سه مورد اول با برازش روی داده‌ی آموزش برآورد می‌شوند (پارامتر). درجه‌ی چندجمله‌ای بیرون از آموزش و با اعتبارسنجی یا CV انتخاب می‌شود.`},
+ {q:`«اگر ۱۰۰ ترکیب ابرپارامتر را روی مجموعه‌ی آزمون ارزیابی کنیم و بهترین را برداریم، هنوز می‌توانیم همان آزمون را برای ارزیابی نهاییِ مستقل به کار ببریم.»`, o:[`درست؛ چون مدل روی آزمون آموزش ندیده`,`نادرست؛ آزمون در انتخاب مدل شرکت کرده و نمره‌اش خوش‌بینانه است`,`درست؛ به شرطی که ترکیب‌ها کمتر از هزار تا باشند`,`نادرست؛ چون آزمون باید بزرگ‌تر از آموزش باشد`], a:1, e:`آزمونی که بارها برای تنظیم دیده شود دیگر دست‌نخورده نیست و عملاً مجموعه‌ی اعتبارسنجی شده. انتخاب با CV روی داده‌ی توسعه؛ آزمون فقط یک بار در پایان. (سؤال ۷۴ کوئیز استاد.)`}
+];
+
+window.PAGE_INIT=function(ML){
+  const {h,css,alpha,fa,fmt,L,Plot,slider,onResize}=ML;
+  const F=x=>fa(String(x)).replace(/\./g,"٫");
+  function rng(seed){ return function(){ seed|=0; seed=seed+0x6D2B79F5|0; let t=Math.imul(seed^seed>>>15,1|seed); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; }
+  function gauss(r){ const u=Math.max(1e-12,r()), v=r(); return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v); }
+  const f=x=>Math.sin(2*Math.PI*x);
+
+  /* least squares by Householder QR on a Chebyshev basis: stable up to degree 15 */
+  function basis(x,d){ const t=2*x-1, r=[1]; if(d>=1) r.push(t); for(let k=2;k<=d;k++) r.push(2*t*r[k-1]-r[k-2]); return r; }
+  function lstsq(A,y){
+    const n=A.length, p=A[0].length, M=A.map(r=>r.slice()), b=y.slice();
+    for(let k=0;k<p;k++){
+      let nr=0; for(let i=k;i<n;i++) nr+=M[i][k]*M[i][k]; nr=Math.sqrt(nr); if(nr<1e-14) continue;
+      const s=M[k][k]>0?-nr:nr, v=new Array(n).fill(0); v[k]=M[k][k]-s; for(let i=k+1;i<n;i++) v[i]=M[i][k];
+      let vv=0; for(let i=k;i<n;i++) vv+=v[i]*v[i]; if(vv<1e-28) continue;
+      for(let j=k;j<p;j++){ let d=0; for(let i=k;i<n;i++) d+=v[i]*M[i][j]; d=2*d/vv; for(let i=k;i<n;i++) M[i][j]-=d*v[i]; }
+      let d=0; for(let i=k;i<n;i++) d+=v[i]*b[i]; d=2*d/vv; for(let i=k;i<n;i++) b[i]-=d*v[i];
+    }
+    const w=new Array(p).fill(0);
+    for(let k=p-1;k>=0;k--){ let s=b[k]; for(let j=k+1;j<p;j++) s-=M[k][j]*w[j]; w[k]=Math.abs(M[k][k])>1e-10?s/M[k][k]:0; }
+    return w;
+  }
+  function polyfit(xs,ys,d){ d=Math.max(0,Math.min(d,xs.length-1)); const w=lstsq(xs.map(x=>basis(x,d)),ys);
+    return x=>{ const b=basis(x,d); let s=0; for(let k=0;k<=d;k++) s+=w[k]*b[k]; return s; }; }
+  const mse=(g,xs,ys)=>{ let s=0; for(let i=0;i<xs.length;i++){ const e=ys[i]-g(xs[i]); s+=e*e; } return s/xs.length; };
+  const clampY=(v,a)=>Math.max(-a,Math.min(a,v));
+
+  /* ================= widget 1: polynomial degree lab ================= */
+  (function(){
+    const el=document.getElementById("w-poly"); if(!el) return;
+    ML.shell(el,"🧪 آزمایشگاه برازش: درجه‌ی چندجمله‌ای، حجم داده و نویز",
+      "تابع واقعی (خط‌چین) سینوس است. نقطه‌ها داده‌ی آموزش‌اند و منحنی پررنگ برازش چندجمله‌ای. نمودار راست خطای آموزش و اعتبارسنجی را برای همه‌ی درجه‌ها روی همین نمونه نشان می‌دهد؛ خط‌چین افقی کف نویز است. مقدارهای بیرون از قاب در لبه‌ی بالا بریده شده‌اند.");
+    let deg=4, n=20, sig=0.3, seed=2, D=null, curve=[];
+    function make(){ const r=rng(seed), tx=[],ty=[],vx=[],vy=[];
+      for(let i=0;i<n;i++){ const x=r(); tx.push(x); ty.push(f(x)+sig*gauss(r)); }
+      for(let i=0;i<400;i++){ const x=r(); vx.push(x); vy.push(f(x)+sig*gauss(r)); }
+      D={tx,ty,vx,vy}; curve=[];
+      for(let d=1;d<=15;d++){ const g=polyfit(tx,ty,d); curve.push([d,mse(g,tx,ty),mse(g,vx,vy)]); }
+    }
+    const ctr=h("div",{class:"controls"});
+    ctr.append(slider("درجه:",1,15,1,deg,v=>{deg=v;draw();},v=>String(v)));
+    ctr.append(slider("تعداد نقطه‌ی آموزش:",10,80,5,n,v=>{n=v;make();draw();},v=>String(v)));
+    ctr.append(slider("انحراف معیار نویز:",0.05,0.6,0.05,sig,v=>{sig=v;make();draw();},v=>v.toFixed(2)));
+    const nb=h("button",{class:"btn ghost",type:"button"},"نمونه‌ی تازه"); nb.onclick=()=>{ seed=(seed*7+13)%9973; make(); draw(); }; ctr.appendChild(nb);
+    el.appendChild(ctr);
+    const grid=h("div",{class:"canvases"}); const cv1=h("canvas"), cv2=h("canvas"); grid.append(cv1,cv2); el.appendChild(grid);
+    el.appendChild(h("div",{class:"legend"},`<span><i style="background:${css("--plot-c1")}"></i>برازش</span><span><i style="background:${css("--plot-fn")}"></i>تابع واقعی</span><span><i style="background:${css("--plot-c3")}"></i>خطای آموزش</span><span><i style="background:${css("--plot-c2")}"></i>خطای اعتبارسنجی</span>`));
+    const ro=h("div",{class:"readout"}); el.appendChild(ro);
+    function draw(){
+      const g=polyfit(D.tx,D.ty,deg);
+      const P=new Plot(cv1,[0,1],[-2,2],{l:34,r:10,t:10,b:26});
+      P.axes("x","y",{xstep:0.25,ystep:1});
+      const xs=[...Array(241)].map((_,i)=>i/240);
+      P.line(xs.map(x=>[x,f(x)]),css("--plot-fn"),1.4,[5,4]);
+      P.line(xs.map(x=>[x,clampY(g(x),2.6)]),css("--plot-c1"),2.4);
+      for(let i=0;i<D.tx.length;i++) P.dot(D.tx[i],D.ty[i],css("--plot-c3"),3.2);
+      const cap=Math.max(0.5,4*sig*sig+0.25);
+      const C=new Plot(cv2,[0.5,15.5],[0,cap],{l:40,r:10,t:10,b:30});
+      C.axes("درجه","MSE",{xstep:2,xfmt:v=>String(Math.round(v))});
+      C.hline(sig*sig,css("--ink-3"),[3,3]);
+      C.line(curve.map(r=>[r[0],Math.min(r[1],cap)]),css("--plot-c3"),2);
+      C.line(curve.map(r=>[r[0],Math.min(r[2],cap)]),css("--plot-c2"),2);
+      for(const r of curve){ C.dot(r[0],Math.min(r[1],cap),css("--plot-c3"),2.6); C.dot(r[0],Math.min(r[2],cap),css("--plot-c2"),2.6); }
+      C.vline(deg,css("--plot-fn"),[6,4]);
+      const cur=curve[deg-1]; let best=curve[0]; for(const r of curve) if(r[2]<best[2]) best=r;
+      const eff=Math.min(deg,n-1);
+      let dx;
+      if(cur[2]<=1.4*best[2]) dx="نزدیک نقطه‌ی شیرین: خطای اعتبارسنجی نزدیک کمترین مقدار ممکن روی این نمونه است.";
+      else if(deg<best[0]) dx="کم‌برازش: هر دو خطا بالاست و شکاف کوچک. مدل برای این رابطه خیلی خشک است.";
+      else dx="بیش‌برازش: خطای آموزش پایین و خطای اعتبارسنجی بالاست. مدل نویزِ همین نمونه را دنبال می‌کند.";
+      ro.textContent=`درجه: ${F(deg)}${eff<deg?" (با این تعداد نقطه عملاً "+F(eff)+")":""} · ${L("train MSE = "+cur[1].toFixed(3)+" , valid MSE = "+(cur[2]>999?cur[2].toExponential(1):cur[2].toFixed(3)))} · کف نویز: ${L((sig*sig).toFixed(3))}\n`+
+        `کمترین خطای اعتبارسنجی روی این نمونه در درجه‌ی ${F(best[0])} است (${L(best[2].toFixed(3))}).\n`+dx;
+    }
+    make(); onResize(cv1,draw); draw();
+  })();
+
+  /* ================= widget 2: bias and variance, seen ================= */
+  (function(){
+    const el=document.getElementById("w-bv"); if(!el) return;
+    ML.shell(el,"🎯 بایاس و واریانس را ببین: چهل آموزش روی چهل نمونه‌ی متفاوت",
+      "هر خط نازک یک برازش روی یک نمونه‌ی آموزشیِ تازه است. خط پررنگ میانگین این چهل برازش و خط‌چین تابع واقعی است. فاصله‌ی خط پررنگ تا خط‌چین بایاس است؛ پهنای دسته‌ی خط‌های نازک واریانس.");
+    let deg=1, n=20, seed=11; const sig=0.3, RR=40;
+    const ctr=h("div",{class:"controls"});
+    ctr.append(slider("درجه:",1,12,1,deg,v=>{deg=v;draw();},v=>String(v)));
+    ctr.append(slider("تعداد نقطه در هر نمونه:",15,100,5,n,v=>{n=v;draw();},v=>String(v)));
+    const nb=h("button",{class:"btn ghost",type:"button"},"چهل نمونه‌ی تازه"); nb.onclick=()=>{ seed=(seed*7+13)%9973; draw(); }; ctr.appendChild(nb);
+    el.appendChild(ctr);
+    const grid=h("div",{class:"canvases one"}); const cv=h("canvas",{class:"wide"}); grid.append(cv); el.appendChild(grid);
+    const ro=h("div",{class:"readout"}); el.appendChild(ro);
+    function draw(){
+      const r=rng(seed), xs=[...Array(121)].map((_,i)=>0.03+0.94*i/120), preds=[];
+      for(let k=0;k<RR;k++){ const tx=[],ty=[]; for(let i=0;i<n;i++){ const x=r(); tx.push(x); ty.push(f(x)+sig*gauss(r)); }
+        const g=polyfit(tx,ty,deg); preds.push(xs.map(g)); }
+      const mean=xs.map((_,j)=>{ let s=0; for(let k=0;k<RR;k++) s+=preds[k][j]; return s/RR; });
+      let b2=0, vr=0; xs.forEach((x,j)=>{ b2+=(mean[j]-f(x))**2; let s=0; for(let k=0;k<RR;k++) s+=(preds[k][j]-mean[j])**2; vr+=s/RR; }); b2/=xs.length; vr/=xs.length;
+      const P=new Plot(cv,[0,1],[-2,2],{l:34,r:10,t:10,b:26});
+      P.axes("x","y",{xstep:0.25,ystep:1});
+      for(let k=0;k<RR;k++) P.line(xs.map((x,j)=>[x,clampY(preds[k][j],2.6)]),alpha(css("--plot-c3"),0.22),1);
+      P.line(xs.map(x=>[x,f(x)]),css("--plot-fn"),1.6,[5,4]);
+      P.line(xs.map((x,j)=>[x,clampY(mean[j],2.6)]),css("--plot-c2"),2.6);
+      const tot=b2+vr+sig*sig, big=v=>v>999?v.toExponential(1):v.toFixed(3);
+      ro.textContent=`درجه: ${F(deg)} · ${L("bias² = "+big(b2)+" , variance = "+big(vr)+" , noise = "+(sig*sig).toFixed(3)+"  →  total = "+big(tot))}\n`+
+        (b2>3*vr?"بایاس غالب است: همه‌ی برازش‌ها شبیه هم‌اند و همه از تابع واقعی دورند. نمونه‌ی بیشتر این را عوض نمی‌کند.":
+         vr>3*b2&&vr>0.03?"واریانس غالب است: میانگین برازش‌ها روی تابع واقعی نشسته ولی هر برازشِ تکی جای دیگری است. تعداد نقطه را زیاد کن و ببین دسته چطور جمع می‌شود.":
+         "هر دو جمله کوچک‌اند؛ خطای کل نزدیک کف نویز است.");
+    }
+    onResize(cv,draw); draw();
+  })();
+
+  /* ================= widget 3: shrinkage on the scalar example ================= */
+  (function(){
+    const el=document.getElementById("w-shrink"); if(!el) return;
+    ML.shell(el,"📉 کوچک‌سازی روی مثال اسکالر اسلاید: Ridge در برابر Lasso",
+      "همان داده‌ی <span class=\"ltr\">x = (−1, 1)</span> و <span class=\"ltr\">y = (−4, 4)</span>. محور افقی شدت جریمه است (α برای Ridge و λ برای Lasso، با همان هدف‌های متن). خط‌چین افقی جواب OLS است.");
+    let lam=2;
+    const ctr=h("div",{class:"controls"});
+    ctr.append(slider("شدت جریمه:",0,12,0.25,lam,v=>{lam=v;draw();},v=>v.toFixed(2)));
+    el.appendChild(ctr);
+    const grid=h("div",{class:"canvases one"}); const cv=h("canvas",{class:"wide"}); grid.append(cv); el.appendChild(grid);
+    el.appendChild(h("div",{class:"legend"},`<span><i style="background:${css("--plot-c3")}"></i>Ridge: w = 8 / (2 + α)</span><span><i style="background:${css("--plot-c2")}"></i>Lasso: w = max(0, 4 − λ/2)</span>`));
+    const ro=h("div",{class:"readout"}); el.appendChild(ro);
+    const wr=a=>8/(2+a), wl=l=>Math.max(0,4-l/2), sse=w=>2*(4-w)*(4-w);
+    function draw(){
+      const P=new Plot(cv,[0,12],[0,4.4],{l:34,r:10,t:10,b:30});
+      P.axes("شدت جریمه","w",{xstep:2,ystep:1});
+      P.hline(4,css("--ink-3"),[3,3]);
+      const xs=[...Array(241)].map((_,i)=>12*i/240);
+      P.line(xs.map(x=>[x,wr(x)]),css("--plot-c3"),2.4);
+      P.line(xs.map(x=>[x,wl(x)]),css("--plot-c2"),2.4);
+      P.vline(lam,css("--plot-fn"),[6,4]);
+      P.dot(lam,wr(lam),css("--plot-c3"),5); P.dot(lam,wl(lam),css("--plot-c2"),5);
+      ro.textContent=`${L("Ridge:  w = "+wr(lam).toFixed(3)+" ,  train SSE = "+sse(wr(lam)).toFixed(2))}\n${L("Lasso:  w = "+wl(lam).toFixed(3)+" ,  train SSE = "+sse(wl(lam)).toFixed(2))}\n`+
+        (lam===0?"بدون جریمه هر دو همان جواب OLS را می‌دهند: w = 4 و خطای آموزش صفر.":
+         lam>=8?"Lasso به صفرِ دقیق رسیده و همان‌جا مانده؛ Ridge هنوز مثبت است و هیچ‌وقت صفر نمی‌شود.":
+         "Lasso با شیب ثابت پایین می‌آید (هر واحد جریمه نیم واحد از ضریب کم می‌کند)؛ Ridge اول تند و بعد کُند.");
+    }
+    onResize(cv,draw); draw();
+  })();
+};
+</script>
+</body>
+</html>

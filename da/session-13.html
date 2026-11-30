@@ -1,0 +1,1149 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>جلسه ۱۳ · کشف ساختار بدون برچسب: K-Means، سلسله‌مراتبی، DBSCAN و ارزیابی خوشه‌ها</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css"><link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/katex/katex.min.js"></script><script defer src="assets/katex/auto-render.min.js"></script><script defer src="assets/app.js"></script>
+<style>
+table.num{font-variant-numeric:tabular-nums}
+table.num td,table.num th{text-align:center;white-space:nowrap}
+table.num td:first-child,table.num th:first-child{text-align:start}
+table.num td.hit{background:var(--accent-soft);font-weight:700}
+table.num td.alt{background:var(--think-bg)}
+table.wrapok td,table.wrapok th{white-space:normal}
+.mono{font-family:ui-monospace,Consolas,monospace;direction:ltr;unicode-bidi:isolate;font-size:.92em}
+.dfig svg{width:100%;height:auto;max-width:660px}
+.dfig .ax{stroke:var(--ink-3);stroke-width:1}
+.dfig .br{stroke:var(--accent);stroke-width:2;fill:none}
+.dfig .cut{stroke:var(--bad);stroke-width:1.4;stroke-dasharray:6 4}
+.dfig text{font-family:Vazirmatn,Tahoma,sans-serif;font-size:12px;fill:var(--ink)}
+.dfig text,.nline text{direction:ltr;unicode-bidi:bidi-override}
+.dfig text.sm{font-size:10.5px;fill:var(--ink-3)}
+.dfig text.cl{fill:var(--bad);font-size:10.5px}
+.dfig circle{fill:var(--plot-c3)}
+.nline svg{width:100%;height:auto;max-width:620px}
+.nline .ax{stroke:var(--ink-3);stroke-width:1.2}
+.nline text{font-family:Vazirmatn,Tahoma,sans-serif;font-size:11.5px;fill:var(--ink)}
+.nline text.sm{font-size:10.5px;fill:var(--ink-3)}
+.nline .core{fill:var(--plot-c1)}
+.nline .border{fill:var(--paper);stroke:var(--plot-c1);stroke-width:2.2}
+.nline .noise{fill:var(--ink-3)}
+.nline .eps{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1;stroke-dasharray:4 3;opacity:.8}
+</style>
+</head>
+<body data-session="13">
+<main>
+<section class="hero">
+  <div class="kicker">جلسه‌ی ۱۳ از ۲۰ · بخش ب</div>
+  <h1>کشف ساختار بدون برچسب: K-Means، خوشه‌بندی سلسله‌مراتبی، DBSCAN و ارزیابی خوشه‌ها</h1>
+  <p class="lead">در جلسه‌ی ۱۲ خوشه‌بندی فقط یک بخش کوتاه بود: الگوریتم لوید و انتخاب $k$. اسلاید ۹ همان بحث را به یک جلسه‌ی کامل تبدیل می‌کند و سه پرسش تازه می‌پرسد: «خوشه» دقیقاً یعنی چه (مرکز، اتصال یا چگالی)؟ وقتی جواب درستی وجود ندارد، از کجا بفهمیم خوشه‌بندی خوب است؟ و چرا سه الگوریتم روی یک داده سه جواب متفاوت می‌دهند؟ این جلسه هر سه الگوریتم را با دست روی چند نقطه اجرا می‌کند، اتحاد $TSS=WCSS+BCSS$ را ثابت می‌کند و پنج معیار ارزیابی را با عدد حساب می‌کند. <b>اسلاید ۹ داخل محدوده‌ی میان‌ترم ۱۰ آذر است.</b></p>
+  <div class="meta"><span>⏱ زمان پیشنهادی: ۳ تا ۴ ساعت</span><span>📚 منبع: اسلاید ۹ «Discovering Structure Without Labels»، ۳۵ صفحه</span><span>🔗 پیش‌نیاز: بخش ۸ جلسه‌ی ۱۲ و مقیاس‌بندی جلسه‌ی ۵</span></div>
+  <div class="goals"><b>بعد از این جلسه باید بتوانی:</b><ul>
+    <li>فرق طبقه‌بندی و خوشه‌بندی را در ورودی، هدف و ارزیابی بگویی و توضیح بدهی چرا «خوشه، کلاس نیست».</li>
+    <li>K-Means را روی چند نقطه با دست اجرا کنی، اینرسی را حساب کنی و اتحاد $TSS=WCSS+BCSS$ را هم ثابت و هم با عدد وارسی کنی.</li>
+    <li>توضیح بدهی چرا اینرسی با زیاد شدن $K$ همیشه کم می‌شود و با آرنج و سیلوئت درباره‌ی $K$ تصمیم بگیری.</li>
+    <li>خوشه‌بندی تجمعی را با پیوند Single، Complete و Average دستی اجرا کنی، دندروگرام بکشی، آن را در یک ارتفاع ببُری و هزینه‌ی ادغام Ward را حساب کنی.</li>
+    <li>در DBSCAN نقطه‌های هسته، مرزی و نویز را از روی <code>eps</code> و <code>min_samples</code> تشخیص بدهی و اثر کوچک یا بزرگ بودن <code>eps</code> را بگویی.</li>
+    <li>سیلوئت، Calinski–Harabasz و Davies–Bouldin را با دست حساب کنی و بدانی کدام بالاترش بهتر است و کدام پایین‌ترش.</li>
+    <li>بگویی ARI و NMI کِی مجازند و چرا نمره‌ی درونیِ بالا «حقیقت» نیست.</li>
+    <li>برای یک داده‌ی تازه، بین K-Means، سلسله‌مراتبی و DBSCAN انتخاب کنی و از انتخابت دفاع کنی.</li>
+  </ul></div>
+  <nav class="toc"></nav>
+</section>
+
+<div class="box think"><div class="bt">✋ قبل از خواندن، ۵ دقیقه فکر کن</div>
+ده هزار مسافر داری و برای هرکدام دو عدد: تعداد سفر در ماه و میانگین کرایه. هیچ ستونی به اسم «نوع مشتری» وجود ندارد. مدیر می‌گوید «مشتری‌ها را گروه‌بندی کن». سه سؤال: ۱) بدون برچسب، از کجا می‌فهمی گروه‌بندی‌ات «درست» است؟ ۲) اگر تعداد گروه‌ها را از ۳ به ۳۰ ببری، آیا گروه‌ها حتماً «بهتر» می‌شوند؟ با چه معیاری؟ ۳) اگر کرایه به ریال باشد و تعداد سفر عددی بین ۰ تا ۳۰، کدام ستون عملاً گروه‌ها را می‌سازد؟ جواب‌هایت را بنویس و با بخش‌های ۳، ۴ و ۵ مقایسه کن.
+</div>
+
+<!-- ============================================================ 1 -->
+<section id="shift">
+<h2><span class="num">۱</span> وقتی برچسب نیست چه چیزی عوض می‌شود <span class="tag core">اسلاید ۲–۴</span></h2>
+
+<p>همه‌ی مدل‌های جلسه‌های ۱۰ تا ۱۲ یک ستون $y$ داشتند که می‌گفت جواب درست چیست. در خوشه‌بندی این ستون وجود ندارد. این فقط یک تفاوت فنی نیست؛ سه چیز هم‌زمان عوض می‌شود:</p>
+
+<div class="tablewrap"><table>
+<tr><th></th><th>طبقه‌بندی بانظارت</th><th>خوشه‌بندی بدون نظارت</th></tr>
+<tr><td><b>ورودی</b></td><td>اندازه‌گیری‌ها + برچسب کلاس</td><td>فقط اندازه‌گیری‌ها</td></tr>
+<tr><td><b>هدف</b></td><td>یادگیری قاعده‌ای برای پیش‌بینی کلاسِ معلوم</td><td>کشف گروه‌ها بر اساس یک <b>تعریف انتخابیِ شباهت</b></td></tr>
+<tr><td><b>ارزیابی</b></td><td>صحت، F1، آزمونِ کنارگذاشته</td><td>ساختار، <b>پایداری</b> و تفسیرپذیری</td></tr>
+</table></div>
+
+<div class="box warn"><div class="bt">⚠ مهم‌ترین جمله‌ی این اسلاید</div>
+<i>«A cluster is not automatically a class. Labels describe meaning; clusters describe structure.»</i> خوشه خودبه‌خود کلاس نیست. برچسب <b>معنا</b> را توصیف می‌کند و خوشه <b>ساختار</b> را. خوشه الگویی است که باید بررسی و تفسیر شود، نه جوابی که الگوریتم «کشف» کرده باشد. در امتحان، هر جا خوشه و کلاس یکی گرفته شده بود، همان‌جا غلط سؤال است.
+</div>
+
+<h3>۱.۱ «شبیه» یعنی چه؟ سه تعریف، سه خانواده</h3>
+<p>هیچ تعریف یکتایی از خوشه وجود ندارد. هر الگوریتم به «شبیه بودن» معنای خودش را می‌دهد و همین انتخاب است که خوشه‌ها را می‌سازد:</p>
+<div class="cards">
+<div><b>مرکزمحور <span class="ltr">(Centroid-based)</span></b>خوشه یعنی نقطه‌هایی که به یک <b>مرکزِ نماینده</b> نزدیک‌اند. نماینده‌ی این خانواده: <span class="ltr">K-Means</span>. فرض پنهان: خوشه‌ها فشرده و تقریباً کروی‌اند.</div>
+<div><b>اتصال‌محور <span class="ltr">(Connectivity-based)</span></b>خوشه یعنی نقطه‌هایی که از راه <b>سلسله‌مراتبی از پیوندها</b> به هم می‌رسند. نماینده: خوشه‌بندی سلسله‌مراتبی. خروجی یک درخت است، نه یک افراز.</div>
+<div><b>چگالی‌محور <span class="ltr">(Density-based)</span></b>خوشه یعنی یک <b>ناحیه‌ی پرتراکمِ به‌هم‌پیوسته</b> که با ناحیه‌ی کم‌تراکم از بقیه جدا شده. نماینده: <span class="ltr">DBSCAN</span>. شکل خوشه آزاد است و نقطه‌ی تنها «نویز» می‌شود.</div>
+</div>
+<p>جمله‌ی اسلاید: <i>«Distance, geometry, density, scaling, and chosen parameters define the clusters.»</i> یعنی پنج چیز خوشه را تعریف می‌کنند: فاصله، هندسه، چگالی، مقیاس‌بندی و پارامترهایی که خودت انتخاب می‌کنی. هیچ‌کدام از این‌ها را داده به تو نمی‌دهد.</p>
+</section>
+
+<!-- ============================================================ 2 -->
+<section id="kmeans">
+<h2><span class="num">۲</span> K-Means: مرکزها را یاد بگیر، نقطه‌ها را دوباره تخصیص بده <span class="tag core">اسلاید ۵–۷</span></h2>
+
+<p>اسلاید الگوریتم را در چهار واژه خلاصه می‌کند: <span class="ltr">initialize → assign → update → repeat</span>.</p>
+<ol class="steps">
+<li><b>Initialize:</b> $K$ مرکز اولیه انتخاب کن.</li>
+<li><b>Assign:</b> هر نقطه را به <b>نزدیک‌ترین مرکز</b> بده.</li>
+<li><b>Update:</b> هر مرکز را برابر <b>میانگینِ نقطه‌های تخصیص‌یافته به خودش</b> بگذار.</li>
+<li><b>Repeat:</b> تا وقتی مرکزها ثابت شوند (هیچ تخصیصی عوض نشود).</li>
+</ol>
+
+<div class="box def"><div class="bt">تعریف: اینرسی <span class="ltr">(Inertia)</span></div>
+چیزی که K-Means کمینه می‌کند مجموع مربع فاصله‌ی اقلیدسی هر نقطه تا مرکز خوشه‌ی خودش است:
+$$J=\sum_{i=1}^{n}\big\lVert \mathbf x_i-\boldsymbol\mu_{c(i)}\big\rVert^2$$
+که $c(i)$ شماره‌ی خوشه‌ی نقطه‌ی $i$ است. همین کمیت با نام‌های <b>WCSS</b> (مجموع مربعات درون‌خوشه‌ای) و <code>inertia_</code> در scikit-learn هم می‌آید. اینرسی کمتر یعنی خوشه‌ها فشرده‌ترند.
+</div>
+
+<h3>۲.۱ اجرای دستی: شش نقطه روی یک خط</h3>
+<p>نقاط $1,2,3,8,9,10$ را با $K=2$ خوشه‌بندی کن. مرکزهای اولیه را عمداً بد می‌گیریم: $c_1=1$ و $c_2=2$.</p>
+<div class="tablewrap"><table class="num wrapok">
+<tr><th>دور</th><th>Assign (هر نقطه به نزدیک‌ترین مرکز)</th><th>Update (میانگین هر خوشه)</th></tr>
+<tr><td>۱</td><td>خوشه‌ی ۱: $\{1\}$ · خوشه‌ی ۲: $\{2,3,8,9,10\}$</td><td>$c_1=1$ · $c_2=\tfrac{32}{5}=6.4$</td></tr>
+<tr><td>۲</td><td>نقطه‌ی $2$: فاصله $1$ تا $c_1$ و $4.4$ تا $c_2$ ⟵ خوشه‌ی ۱<br>نقطه‌ی $3$: فاصله $2$ تا $c_1$ و $3.4$ تا $c_2$ ⟵ خوشه‌ی ۱<br>خوشه‌ی ۱: $\{1,2,3\}$ · خوشه‌ی ۲: $\{8,9,10\}$</td><td class="hit">$c_1=2$ · $c_2=9$</td></tr>
+<tr><td>۳</td><td>هیچ نقطه‌ای جابه‌جا نمی‌شود</td><td><b>همگرا شد</b></td></tr>
+</table></div>
+<p>اینرسی نهایی: $J=(1^2+0^2+1^2)+(1^2+0^2+1^2)=4$.</p>
+<p>دو نکته که از همین مثال کوچک درمی‌آید. اول، در دور ۱ خوشه‌بندی بد بود (یک نقطه‌ی تنها در برابر پنج نقطه) ولی الگوریتم خودش را اصلاح کرد، چون هر دو گام اینرسی را کم یا ثابت نگه می‌دارند (اثباتش در بخش ۸.۱ جلسه‌ی ۱۲ آمده). دوم، مرکز $6.4$ در دور ۱ <b>روی هیچ نقطه‌ای نیست</b>: مرکز K-Means میانگین است و لازم نیست یک مشاهده‌ی واقعی باشد. این همان فرقش با K-Medoids است که در بخش ۵ می‌بینی.</p>
+
+<h3>۲.۲ همان محاسبه در پایتون</h3>
+<pre class="code">import numpy as np
+from sklearn.cluster import KMeans
+
+x = np.array([1, 2, 3, 8, 9, 10], dtype=float).reshape(-1, 1)
+
+# --- Lloyd's algorithm by hand, starting from the two bad centers of the worked example
+c = np.array([1.0, 2.0])
+for it in range(1, 6):
+    lab = np.abs(x - c).argmin(axis=1)            # assign: nearest center
+    new = np.array([x[lab == k].mean() for k in range(2)])   # update: mean of members
+    print(f"iter {it}: labels={lab.tolist()}  centers={new.round(2).tolist()}")
+    if np.allclose(new, c):
+        break
+    c = new
+
+wcss = sum(((x[lab == k] - c[k]) ** 2).sum() for k in range(2))
+tss  = ((x - x.mean()) ** 2).sum()
+bcss = sum((lab == k).sum() * (c[k] - x.mean()) ** 2 for k in range(2))
+print(f"WCSS={wcss:.2f}  BCSS={bcss:.2f}  TSS={tss:.2f}  WCSS+BCSS={wcss + bcss:.2f}")
+
+# --- the same thing with scikit-learn, and inertia for every K
+for k in range(1, 7):
+    km = KMeans(n_clusters=k, n_init=10, random_state=0).fit(x)
+    print(f"K={k}: inertia={km.inertia_:6.2f}  explained={(1 - km.inertia_ / tss) * 100:5.1f}%")</pre>
+<div class="out">iter 1: labels=[0, 1, 1, 1, 1, 1]  centers=[1.0, 6.4]
+iter 2: labels=[0, 0, 0, 1, 1, 1]  centers=[2.0, 9.0]
+iter 3: labels=[0, 0, 0, 1, 1, 1]  centers=[2.0, 9.0]
+WCSS=4.00  BCSS=73.50  TSS=77.50  WCSS+BCSS=77.50
+K=1: inertia= 77.50  explained=  0.0%
+K=2: inertia=  4.00  explained= 94.8%
+K=3: inertia=  2.50  explained= 96.8%
+K=4: inertia=  1.00  explained= 98.7%
+K=5: inertia=  0.50  explained= 99.4%
+K=6: inertia=  0.00  explained=100.0%</div>
+<p>خروجی دقیقاً همان جدول دستی است. دو خط آخر کد را فعلاً نگه دار؛ در بخش ۳ و ۴ به آن‌ها برمی‌گردیم.</p>
+</section>
+
+<!-- ============================================================ 3 -->
+<section id="tss">
+<h2><span class="num">۳</span> انسجام، جدایی و اتحاد $TSS=WCSS+BCSS$ <span class="tag core">اسلاید ۸–۹</span> <span class="tag exam">امتحان</span></h2>
+
+<p>خوشه‌بندی خوب دو هدف <b>متفاوت</b> دارد. <b>انسجام</b> <span class="ltr">(cohesion)</span> یعنی نقطه‌های هر خوشه به هم نزدیک باشند (پراکندگی درون‌خوشه‌ای کم). <b>جدایی</b> <span class="ltr">(separation)</span> یعنی خوشه‌های مختلف از هم دور باشند. سه مجموع مربعات این دو را اندازه می‌گیرند:</p>
+
+<div class="tablewrap"><table>
+<tr><th>نماد</th><th>فرمول</th><th>چه چیزی را می‌سنجد</th></tr>
+<tr><td><b>WCSS</b><br><span class="ltr">within-cluster</span></td><td>$\displaystyle\sum_{k=1}^{K}\sum_{i\in C_k}\lVert \mathbf x_i-\boldsymbol\mu_k\rVert^2$</td><td>پراکندگی <b>درون</b> خوشه‌ها (انسجام)؛ همان اینرسی</td></tr>
+<tr><td><b>BCSS</b><br><span class="ltr">between-cluster</span></td><td>$\displaystyle\sum_{k=1}^{K} n_k\,\lVert \boldsymbol\mu_k-\bar{\mathbf x}\rVert^2$</td><td>پراکندگی <b>بین</b> خوشه‌ها (جدایی)؛ فاصله‌ی مرکزها از میانگین کل، با وزن اندازه‌ی خوشه</td></tr>
+<tr><td><b>TSS</b><br><span class="ltr">total</span></td><td>$\displaystyle\sum_{i=1}^{n}\lVert \mathbf x_i-\bar{\mathbf x}\rVert^2$</td><td>پراکندگی <b>کل</b> داده؛ به خوشه‌بندی بستگی ندارد</td></tr>
+</table></div>
+
+<div class="box thm"><div class="bt">قضیه: تجزیه‌ی پراکندگی</div>
+برای هر افرازِ داده به خوشه‌ها، اگر $\boldsymbol\mu_k$ میانگین خوشه‌ی $k$ باشد:
+$$TSS=WCSS+BCSS$$
+</div>
+<details class="proofd"><summary>اثبات (پنج خط؛ ارزش یک بار نوشتن دارد)</summary>
+<p>برای نقطه‌ی $i$ در خوشه‌ی $k$ بنویس $\mathbf x_i-\bar{\mathbf x}=(\mathbf x_i-\boldsymbol\mu_k)+(\boldsymbol\mu_k-\bar{\mathbf x})$ و مربع نُرم بگیر:</p>
+$$\lVert \mathbf x_i-\bar{\mathbf x}\rVert^2=\lVert \mathbf x_i-\boldsymbol\mu_k\rVert^2+\lVert \boldsymbol\mu_k-\bar{\mathbf x}\rVert^2+2(\mathbf x_i-\boldsymbol\mu_k)^{\!\top}(\boldsymbol\mu_k-\bar{\mathbf x})$$
+<p>حالا روی همه‌ی نقطه‌های خوشه‌ی $k$ جمع بزن. جمله‌ی ضربی صفر می‌شود، چون $\boldsymbol\mu_k-\bar{\mathbf x}$ برای همه‌ی اعضای خوشه ثابت است و $\sum_{i\in C_k}(\mathbf x_i-\boldsymbol\mu_k)=\mathbf 0$ (تعریف میانگین). پس:</p>
+$$\sum_{i\in C_k}\lVert \mathbf x_i-\bar{\mathbf x}\rVert^2=\sum_{i\in C_k}\lVert \mathbf x_i-\boldsymbol\mu_k\rVert^2+n_k\lVert \boldsymbol\mu_k-\bar{\mathbf x}\rVert^2$$
+<p style="margin-bottom:0">با جمع روی $k$ سمت چپ $TSS$، جمله‌ی اول سمت راست $WCSS$ و جمله‌ی دوم $BCSS$ می‌شود. <span class="qed">∎</span> دقت کن اثبات فقط از این استفاده کرد که $\boldsymbol\mu_k$ <b>میانگین</b> خوشه است. اگر مرکز چیز دیگری باشد (مثلاً medoid)، اتحاد دیگر برقرار نیست.</p>
+</details>
+
+<div class="box ex"><div class="bt">وارسی عددی روی همان شش نقطه</div>
+<p>میانگین کل: $\bar x=\tfrac{33}{6}=5.5$.</p>
+<ul>
+<li>$TSS=4.5^2+3.5^2+2.5^2+2.5^2+3.5^2+4.5^2=2(20.25+12.25+6.25)=77.5$</li>
+<li>$WCSS=4$ (از بخش ۲.۱)</li>
+<li>$BCSS=3(2-5.5)^2+3(9-5.5)^2=36.75+36.75=73.5$</li>
+<li>$WCSS+BCSS=4+73.5=77.5=TSS$ ✓</li>
+</ul>
+<p style="margin-bottom:0">سهم جدایی $\tfrac{73.5}{77.5}=94.8\%$ است؛ همان عدد <span class="ltr">explained</span> که کد برای $K=2$ چاپ کرد. این نسبت نقش $R^2$ را برای خوشه‌بندی بازی می‌کند.</p>
+</div>
+
+<div class="box note"><div class="bt">📌 دو نتیجه‌ای که مستقیم از اتحاد درمی‌آید</div>
+<ol style="margin-bottom:0">
+<li>برای داده‌ی ثابت، $TSS$ ثابت است. پس <b>کم شدن WCSS دقیقاً یعنی زیاد شدن BCSS</b>. K-Means که فقط انسجام را بهینه می‌کند، ناخواسته جدایی را هم (به همین معنای مربعی) بیشینه می‌کند.</li>
+<li>ولی جمله‌ی اسلاید را فراموش نکن: <i>«K-Means optimizes WCSS; it does not optimize every notion of clustering quality.»</i> معیارهای دیگر (سیلوئت، پیوستگی چگالی، معنای کسب‌وکاری) چیز دیگری می‌سنجند و ممکن است با WCSS هم‌نظر نباشند. بخش ۸ یک نمونه‌ی واقعی‌اش را نشان می‌دهد.</li>
+</ol>
+</div>
+</section>
+
+<!-- ============================================================ 4 -->
+<section id="choosek">
+<h2><span class="num">۴</span> چند خوشه؟ آرنج، سیلوئت و دام اینرسی <span class="tag core">اسلاید ۱۰–۱۱</span> <span class="tag exam">سؤال ۶۸ کوئیز</span></h2>
+
+<p>به خروجی کد بخش ۲.۲ نگاه کن. اینرسی برای $K=1,2,\dots,6$ می‌شود $77.5,\ 4,\ 2.5,\ 1,\ 0.5,\ 0$. همیشه رو به پایین، و در $K=n$ دقیقاً صفر.</p>
+
+<div class="box mistake"><div class="bt">✗ اشتباه رایج: «K بیشتر، اینرسی کمتر، پس خوشه‌بندی بهتر»</div>
+اسلاید با علامت تعجب نوشته: <i>«Increasing K almost always decreases WCSS!»</i> دلیلش ساده است: اگر یک خوشه را دو تکه کنی و مرکز هر تکه را میانگین خودش بگذاری، فاصله‌ها فقط می‌توانند کمتر شوند. در حد $K=n$ هر نقطه مرکزِ خودش است و اینرسی صفر می‌شود، که بی‌معناترین خوشه‌بندی ممکن است. پس <b>اینرسی کمتر به‌تنهایی نشانه‌ی خوشه‌بندی معنادارتر نیست</b> و «کمترین اینرسی» نمی‌تواند معیار انتخاب $K$ باشد. (این دقیقاً گزینه‌ی درست سؤال ۶۸ کوئیز است.)
+</div>
+
+<div class="vs">
+<div><h4>روش آرنج <span class="ltr">(Elbow)</span></h4>
+<p>اینرسی را بر حسب $K$ رسم کن و جایی را پیدا کن که شیبِ کاهش ناگهان کم می‌شود. در مثال ما افت از $K=1$ به $K=2$ برابر $73.5$ واحد است و بعد از آن فقط $1.5$، $1.5$، $0.5$، $0.5$. آرنج در $K=2$ است.</p>
+<p style="margin-bottom:0"><b>ضعف:</b> ذهنی است و به گفته‌ی اسلاید «ممکن است مبهم باشد»؛ روی داده‌ی واقعی اغلب منحنی نرم است و آرنج واضحی ندارد.</p></div>
+<div><h4>ضریب سیلوئت <span class="ltr">(Silhouette)</span></h4>
+<p>برای هر $K$ میانگین سیلوئت را حساب کن و $K$ با بیشترین مقدار را بردار. سیلوئت برخلاف اینرسی با زیاد شدن $K$ خودبه‌خود بهتر نمی‌شود، چون جدایی را هم می‌بیند. تعریف دقیق و محاسبه‌ی دستی‌اش در بخش ۹ است.</p>
+<p style="margin-bottom:0"><b>ضعف:</b> به فاصله و هندسه‌ی خوشه وابسته است و خوشه‌های محدب را ترجیح می‌دهد.</p></div>
+</div>
+
+<div class="box tip"><div class="bt">💡 جمله‌ای که باید در پاسخ تشریحی بیاید</div>
+<i>«Elbow and silhouette are diagnostic tools, not automatic proofs of the true K. Use domain meaning + multiple metrics + stability together.»</i> آرنج و سیلوئت <b>ابزار تشخیصی</b>‌اند، نه اثبات خودکارِ $K$ «واقعی». انتخاب $K$ از سه چیز با هم می‌آید: معنای دامنه‌ای، چند معیار، و پایداری.
+</div>
+
+<h3>۴.۱ یک نمونه‌ی واقعی‌تر: سه گروه مسافر، دو ویژگی با واحد متفاوت</h3>
+<p>داده‌ی مصنوعی زیر سه گروه رفتاری دارد: کم‌سفر با کرایه‌ی معمولی، پرسفر با کرایه‌ی معمولی و پرسفر با کرایه‌ی بالا. ستون <code>group</code> فقط <b>بعد از</b> برازش و برای وارسی استفاده می‌شود.</p>
+<pre class="code">import numpy as np
+from sklearn.cluster import KMeans
+from sklearn.preprocessing import StandardScaler
+from sklearn.metrics import (silhouette_score, calinski_harabasz_score,
+                             davies_bouldin_score, adjusted_rand_score)
+
+# synthetic riders: 3 behaviour groups, two features on very different units
+rng = np.random.default_rng(7)
+n = 120
+rides = np.r_[rng.normal(4, 1.5, n), rng.normal(12, 2.0, n), rng.normal(11, 2.0, n)]              # rides per month
+fare  = np.r_[rng.normal(900, 150, n), rng.normal(950, 150, n), rng.normal(2600, 300, n)] * 1000  # avg fare (rial)
+group = np.repeat([0, 1, 2], n)            # hidden: used ONLY after fitting
+X = np.c_[rides, fare]
+
+for name, Z in [("raw units", X), ("standardized", StandardScaler().fit_transform(X))]:
+    lab = KMeans(n_clusters=3, n_init=10, random_state=0).fit_predict(Z)
+    print(f"{name:13s} ARI vs hidden groups = {adjusted_rand_score(group, lab):.3f}")
+
+Z = StandardScaler().fit_transform(X)
+print(" K  inertia  silhouette      CH    DBI")
+for k in range(2, 8):
+    km = KMeans(n_clusters=k, n_init=10, random_state=0).fit(Z)
+    print(f"{k:2d}  {km.inertia_:7.1f}  {silhouette_score(Z, km.labels_):10.3f}  "
+          f"{calinski_harabasz_score(Z, km.labels_):6.1f}  {davies_bouldin_score(Z, km.labels_):5.3f}")</pre>
+<div class="out">raw units     ARI vs hidden groups = 0.443
+standardized  ARI vs hidden groups = 0.983
+ K  inertia  silhouette      CH    DBI
+ 2    328.1       0.549   427.6  0.685
+ 3     87.7       0.693  1287.5  0.425
+ 4     69.3       0.604  1114.2  0.567
+ 5     53.6       0.498  1103.4  0.804
+ 6     46.0       0.504  1038.4  0.759
+ 7     38.4       0.397  1044.1  0.885</div>
+
+<div class="box ex"><div class="bt">این خروجی را چطور بخوانیم</div>
+<ul style="margin-bottom:0">
+<li><b>دو خط اول:</b> با واحدهای خام، توافق با گروه‌های واقعی فقط $0.443$ است؛ بعد از استانداردسازی $0.983$. کرایه به ریال عددهایی در حد میلیون دارد و فاصله‌ی اقلیدسی را به‌تنهایی می‌سازد، پس K-Means عملاً فقط کرایه را می‌بیند و دو گروهِ «کم‌سفر» و «پرسفرِ کرایه‌معمولی» را از هم تشخیص نمی‌دهد. همان درس جلسه‌ی ۵ است، این بار بدون برچسبی که خطا را لو بدهد.</li>
+<li><b>ستون inertia:</b> از $328$ تا $38$ یکسره پایین می‌آید. اگر معیار انتخاب این بود، $K=7$ برنده می‌شد.</li>
+<li><b>آرنج:</b> افت از ۲ به ۳ برابر $240$ واحد است و بعد از آن $18$، $16$، $8$، $8$. آرنج واضح در $K=3$.</li>
+<li><b>سه معیار دیگر:</b> سیلوئت ($0.693$) و CH ($1287.5$) در $K=3$ بیشینه و DBI ($0.425$) در همان‌جا کمینه است. وقتی چند معیار مستقل هم‌نظر باشند، شواهد قوی‌تر است؛ ولی هنوز «اثبات» نیست.</li>
+</ul>
+</div>
+</section>
+
+<!-- ============================================================ 5 -->
+<section id="limits">
+<h2><span class="num">۵</span> مقیاس، بازنمایی و جایی که K-Means می‌شکند <span class="tag core">اسلاید ۱۲–۱۴</span></h2>
+
+<h3>۵.۱ قبل از خوشه‌بندی: چهار کار</h3>
+<p>اسلاید می‌گوید خوشه‌بندیِ فاصله‌محور «می‌تواند زیر سلطه‌ی واحدهای اندازه‌گیری برود» و چهار وارسی می‌خواهد:</p>
+<ul>
+<li><b>پرت‌ها را وارسی کن.</b> میانگین به پرت حساس است؛ یک نقطه‌ی دور می‌تواند یک مرکز را به سمت خودش بکشد یا یک خوشه‌ی تک‌عضوی بسازد.</li>
+<li><b>در صورت لزوم نرمال‌سازی کن.</b> خروجی بخش ۴.۱ را دیدی: ARI از $0.443$ به $0.983$.</li>
+<li><b>ویژگی‌های معنادار انتخاب کن.</b> هر ستونی که وارد فاصله شود در تعریف «شباهت» رأی دارد، چه مربوط باشد چه نه.</li>
+<li><b>شناسه‌ها را به‌عنوان فاصله به کار نبر.</b> <code>user_id=1005</code> به <code>user_id=1006</code> «نزدیک» نیست؛ شماره فقط یک نام است.</li>
+</ul>
+<div class="box tip"><div class="bt">💡 جمله‌ی اسلاید</div>
+<i>«The representation choice can matter more than the clustering algorithm.»</i> انتخاب بازنمایی (کدام ویژگی‌ها، با چه مقیاسی، با چه فاصله‌ای) ممکن است از انتخاب خودِ الگوریتم مهم‌تر باشد.
+</div>
+
+<h3>۵.۲ شکست روی خوشه‌های غیرمحدب</h3>
+<p>K-Means هر نقطه را به نزدیک‌ترین مرکز می‌دهد. پس مرز بین دو خوشه همیشه <b>عمودمنصفِ</b> خط واصل دو مرکز است و فضا به سلول‌های محدب (دیاگرام ورونوی) تقسیم می‌شود. نتیجه: K-Means فقط خوشه‌های <b>فشرده و کروی‌شکل</b> را خوب می‌بیند. دو هلالِ درهم‌قفل‌شده <span class="ltr">(two moons)</span> مثال کلاسیک شکست است: هیچ خط راستی دو هلال را از هم جدا نمی‌کند، پس K-Means هر هلال را از وسط نصف می‌کند. DBSCAN که شکل‌های پرتراکمِ به‌هم‌پیوسته را دنبال می‌کند همین داده را درست جدا می‌کند. عددهای واقعی این مقایسه در بخش ۸ است.</p>
+
+<div class="tablewrap"><table>
+<tr><th>ضعف K-Means</th><th>چرا</th><th>چاره</th></tr>
+<tr><td>باید $K$ را از قبل بدهی</td><td>$K$ ورودی الگوریتم است، نه خروجی</td><td>آرنج + سیلوئت + معنا؛ یا روش‌هایی که $K$ نمی‌خواهند</td></tr>
+<tr><td>وابسته به مقداردهی اولیه</td><td>فقط به کمینه‌ی موضعی می‌رسد</td><td><code>n_init=10</code> و <code>k-means++</code></td></tr>
+<tr><td>حساس به پرت</td><td>مرکز = میانگین</td><td>حذف یا مهار پرت؛ K-Medoids</td></tr>
+<tr><td>فقط خوشه‌ی محدب</td><td>مرزها سلول ورونوی‌اند</td><td>DBSCAN، Single linkage، خوشه‌بندی طیفی</td></tr>
+<tr><td>حساس به مقیاس</td><td>فاصله‌ی اقلیدسی</td><td><code>StandardScaler</code> قبل از برازش</td></tr>
+</table></div>
+
+<h3>۵.۳ K-Means در برابر K-Medoids</h3>
+<div class="vs">
+<div><h4>K-Means</h4><p style="margin-bottom:0">مرکز هر خوشه <b>میانگین حسابی</b> اعضاست. ممکن است روی هیچ نقطه‌ی واقعی نیفتد (مثل $6.4$ در بخش ۲.۱). سریع است ولی یک پرت می‌تواند میانگین را جابه‌جا کند.</p></div>
+<div><h4>K-Medoids</h4><p style="margin-bottom:0">مرکز باید <b>یکی از نقطه‌های مشاهده‌شده</b> باشد (medoid: عضوی که مجموع فاصله‌اش تا بقیه‌ی اعضا کمترین است). به پرت مقاوم‌تر است، با هر تابع فاصله‌ای کار می‌کند و نماینده‌ی خوشه یک مشتری یا سندِ واقعی است که می‌شود نشانش داد.</p></div>
+</div>
+<p class="small">نمونه: خوشه‌ی $\{1,2,3,20\}$. میانگین $6.5$ است که از سه عضو از چهار عضو دور است. medoid نقطه‌ی $2$ یا $3$ است (مجموع فاصله‌ها برای $2$: $1+1+18=20$؛ برای $3$: $2+1+17=20$؛ برای $1$: $22$؛ برای $20$: $54$).</p>
+</section>
+
+<!-- ============================================================ 6 -->
+<section id="hier">
+<h2><span class="num">۶</span> خوشه‌بندی سلسله‌مراتبی: درختی از گروه‌ها <span class="tag core">اسلاید ۱۵–۱۹</span> <span class="tag exam">امتحان</span></h2>
+
+<p>K-Means یک افراز می‌دهد و $K$ را از تو می‌خواهد. روش سلسله‌مراتبی <b>تجمعی</b> <span class="ltr">(agglomerative)</span> برعکس عمل می‌کند: همه‌ی افرازها را از $n$ خوشه تا ۱ خوشه یک‌جا می‌سازد و انتخاب را به بعد موکول می‌کند.</p>
+<ol class="steps">
+<li>هر نقطه یک خوشه‌ی تک‌عضوی است ($n$ خوشه).</li>
+<li><b>نزدیک‌ترین دو خوشه</b> را پیدا و ادغام کن.</li>
+<li>فاصله‌ی خوشه‌ی تازه تا بقیه را دوباره حساب کن.</li>
+<li>تکرار کن تا فقط یک خوشه بماند ($n-1$ ادغام).</li>
+</ol>
+
+<h3>۶.۱ دندروگرام را چطور بخوانیم</h3>
+<p>تاریخچه‌ی ادغام‌ها یک درخت است به نام <b>دندروگرام</b>. چهار جزء دارد که اسلاید نام برده:</p>
+<div class="tablewrap"><table>
+<tr><th>جزء</th><th>یعنی</th></tr>
+<tr><td><b>برگ‌ها</b> <span class="ltr">(leaves)</span></td><td>مشاهده‌ها</td></tr>
+<tr><td><b>شاخه‌ها</b> <span class="ltr">(branches)</span></td><td>ادغام‌ها</td></tr>
+<tr><td><b>ارتفاع</b> <span class="ltr">(height)</span></td><td>ناهمسانیِ پیوند: فاصله‌ای که آن ادغام در آن رخ داده</td></tr>
+<tr><td><b>ارتفاع بُرش</b> <span class="ltr">(cut height)</span></td><td>با یک خط افقی درخت را می‌بُری؛ تعداد شاخه‌هایی که خط قطع می‌کند = تعداد خوشه‌ها</td></tr>
+</table></div>
+<p>دو جمله‌ی اسلاید که باید یادت بماند: <i>«There is no unique correct cut height»</i> (ارتفاع بُرشِ یکتای درست وجود ندارد) و <i>«linkage choice changes the hierarchy»</i> (انتخاب پیوند، خودِ درخت را عوض می‌کند).</p>
+
+<h3>۶.۲ «نزدیک‌ترین خوشه» یعنی چه؟ معیار پیوند</h3>
+<p>فاصله‌ی دو <b>نقطه</b> روشن است. ولی فاصله‌ی دو <b>گروه</b> را باید تعریف کرد، و این تعریف همان <span class="ltr">linkage</span> است:</p>
+<div class="tablewrap"><table>
+<tr><th>پیوند</th><th>فاصله‌ی دو خوشه‌ی $A$ و $B$</th><th>رفتار</th></tr>
+<tr><td><b>Single</b></td><td>$\displaystyle\min_{a\in A,\,b\in B} d(a,b)$ — <b>نزدیک‌ترین</b> جفت</td><td>شکل‌های کشیده و غیرمحدب را می‌گیرد؛ عیبش <b>اثر زنجیره‌ای</b> است: دو خوشه با یک رشته‌ی باریک از نقطه‌ها به هم می‌چسبند</td></tr>
+<tr><td><b>Complete</b></td><td>$\displaystyle\max_{a\in A,\,b\in B} d(a,b)$ — <b>دورترین</b> جفت</td><td>خوشه‌های فشرده با قطر مشابه؛ به پرت حساس</td></tr>
+<tr><td><b>Average</b></td><td>$\displaystyle\frac{1}{n_An_B}\sum_{a\in A}\sum_{b\in B} d(a,b)$ — <b>میانگین</b> همه‌ی جفت‌ها</td><td>حد وسط دو حالت بالا</td></tr>
+<tr><td><b>Ward</b></td><td>کمترین <b>افزایش در SSE درون‌خوشه‌ای</b></td><td>به‌شدت خوشه‌های فشرده و هم‌اندازه را ترجیح می‌دهد؛ هم‌خانواده‌ی K-Means</td></tr>
+</table></div>
+
+<h3>۶.۳ اجرای دستی: چهار نقطه، دو پیوند، دو درخت</h3>
+<p>نقاط $1,\ 2,\ 4,\ 8$ روی یک خط. فاصله‌های دوبه‌دو: $d(1,2)=1$، $d(2,4)=2$، $d(1,4)=3$، $d(4,8)=4$، $d(2,8)=6$، $d(1,8)=7$.</p>
+<div class="tablewrap"><table class="num wrapok">
+<tr><th>گام</th><th>Single (کمینه)</th><th>Complete (بیشینه)</th></tr>
+<tr><td>۱</td><td>کوچک‌ترین فاصله $d(1,2)=1$ ⟵ ادغام $\{1,2\}$ در ارتفاع <b>۱</b></td><td>همان: ادغام $\{1,2\}$ در ارتفاع <b>۱</b></td></tr>
+<tr><td>۲</td><td>$\{1,2\}$ تا $4$: $\min(3,2)=2$ · $4$ تا $8$: $4$ · $\{1,2\}$ تا $8$: $6$<br>⟵ ادغام $\{1,2\}$ با $4$ در ارتفاع <b>۲</b></td><td>$\{1,2\}$ تا $4$: $\max(3,2)=3$ · $4$ تا $8$: $4$ · $\{1,2\}$ تا $8$: $7$<br>⟵ ادغام $\{1,2\}$ با $4$ در ارتفاع <b>۳</b></td></tr>
+<tr><td>۳</td><td>$\{1,2,4\}$ تا $8$: $\min(7,6,4)=4$ ⟵ ارتفاع <b>۴</b></td><td>$\{1,2,4\}$ تا $8$: $\max(7,6,4)=7$ ⟵ ارتفاع <b>۷</b></td></tr>
+</table></div>
+
+<figure class="fig dfig">
+<svg viewBox="0 0 660 232" role="img" aria-label="دو دندروگرام برای نقاط ۱ و ۲ و ۴ و ۸: پیوند تکی و پیوند کامل، با خط برش در ارتفاع دو و نیم">
+<!-- panel 1: single -->
+<line class="ax" x1="28" y1="190" x2="28" y2="30"/><line class="ax" x1="28" y1="190" x2="262" y2="190"/>
+<g text-anchor="end"><text class="sm" x="23" y="194">0</text><text class="sm" x="23" y="172">1</text><text class="sm" x="23" y="150">2</text><text class="sm" x="23" y="106">4</text><text class="sm" x="23" y="40">7</text></g>
+<path class="br" d="M50 190 V168 H110 V190"/><path class="br" d="M80 168 V146 H170 V190"/><path class="br" d="M125 146 V102 H230 V190"/>
+<line class="cut" x1="28" y1="135" x2="262" y2="135"/>
+<g text-anchor="middle"><text x="50" y="208">1</text><text x="110" y="208">2</text><text x="170" y="208">4</text><text x="230" y="208">8</text>
+<text x="145" y="18" font-weight="700">Single</text><text class="cl" x="205" y="129">cut = 2.5</text>
+<text class="sm" x="145" y="226">{1, 2, 4}  ·  {8}</text></g>
+<!-- panel 2: complete -->
+<line class="ax" x1="358" y1="190" x2="358" y2="30"/><line class="ax" x1="358" y1="190" x2="592" y2="190"/>
+<g text-anchor="end"><text class="sm" x="353" y="194">0</text><text class="sm" x="353" y="172">1</text><text class="sm" x="353" y="128">3</text><text class="sm" x="353" y="106">4</text><text class="sm" x="353" y="40">7</text></g>
+<path class="br" d="M380 190 V168 H440 V190"/><path class="br" d="M410 168 V124 H500 V190"/><path class="br" d="M455 124 V36 H560 V190"/>
+<line class="cut" x1="358" y1="135" x2="592" y2="135"/>
+<g text-anchor="middle"><text x="380" y="208">1</text><text x="440" y="208">2</text><text x="500" y="208">4</text><text x="560" y="208">8</text>
+<text x="475" y="18" font-weight="700">Complete</text><text class="cl" x="535" y="129">cut = 2.5</text>
+<text class="sm" x="475" y="226">{1, 2}  ·  {4}  ·  {8}</text></g>
+</svg>
+<figcaption>همان چهار نقطه، دو پیوند. خط‌چین قرمز بُرش در ارتفاع ۲٫۵ است: در Single دو شاخه را قطع می‌کند (دو خوشه) و در Complete سه شاخه را (سه خوشه).</figcaption>
+</figure>
+
+<p>ترتیب ادغام‌ها در این مثال یکی است ولی <b>ارتفاع‌ها</b> فرق دارند، و چون خوشه‌ها را با بُرش در یک ارتفاع می‌سازیم، جواب فرق می‌کند: بُرش در $2.5$ با Single می‌دهد $\{1,2,4\},\{8\}$ و با Complete می‌دهد $\{1,2\},\{4\},\{8\}$. با Average ادغام دوم در $\tfrac{3+2}{2}=2.5$ و سوم در $\tfrac{7+6+4}{3}=5.67$ رخ می‌دهد.</p>
+
+<div id="w-linkage"></div>
+
+<h3>۶.۴ پیوند Ward و هزینه‌ی ادغام</h3>
+<div class="box def"><div class="bt">هزینه‌ی ادغام Ward</div>
+ادغام دو خوشه‌ی $A$ و $B$ با اندازه‌های $n_A,n_B$ و میانگین‌های $\boldsymbol\mu_A,\boldsymbol\mu_B$، مجموع مربعات درون‌خوشه‌ای را به این اندازه بالا می‌برد:
+$$\Delta WCSS=\frac{n_A\,n_B}{n_A+n_B}\,\lVert\boldsymbol\mu_A-\boldsymbol\mu_B\rVert^2$$
+Ward در هر گام همه‌ی جفت‌های کاندید را می‌آزماید و جفتی را ادغام می‌کند که <b>کمترین</b> $\Delta WCSS$ را دارد.
+</div>
+<details class="proofd"><summary>این فرمول از کجا می‌آید؟ <span class="tag extra">تکمیلی</span></summary>
+<p>اتحاد بخش ۳ را فقط روی نقطه‌های $A\cup B$ به کار ببر، با «دو خوشه» $A$ و $B$ و میانگین مشترک $\boldsymbol\mu=\frac{n_A\boldsymbol\mu_A+n_B\boldsymbol\mu_B}{n_A+n_B}$. پراکندگی خوشه‌ی ادغام‌شده برابر است با $WCSS_A+WCSS_B$ به‌علاوه‌ی جمله‌ی بین‌خوشه‌ای، پس افزایش همان جمله‌ی بین‌خوشه‌ای است:</p>
+$$\Delta WCSS=n_A\lVert\boldsymbol\mu_A-\boldsymbol\mu\rVert^2+n_B\lVert\boldsymbol\mu_B-\boldsymbol\mu\rVert^2$$
+<p style="margin-bottom:0">با $\boldsymbol\mu_A-\boldsymbol\mu=\frac{n_B}{n_A+n_B}(\boldsymbol\mu_A-\boldsymbol\mu_B)$ و $\boldsymbol\mu_B-\boldsymbol\mu=-\frac{n_A}{n_A+n_B}(\boldsymbol\mu_A-\boldsymbol\mu_B)$ داریم $\Delta WCSS=\frac{n_An_B^2+n_Bn_A^2}{(n_A+n_B)^2}\lVert\boldsymbol\mu_A-\boldsymbol\mu_B\rVert^2=\frac{n_An_B}{n_A+n_B}\lVert\boldsymbol\mu_A-\boldsymbol\mu_B\rVert^2$. <span class="qed">∎</span></p>
+</details>
+<div class="box ex"><div class="bt">مثال عددی اسلاید و ادامه‌اش</div>
+<ul style="margin-bottom:0">
+<li>$A=\{1,2,3\}$ با میانگین $2$ و $B=\{8,9,10\}$ با میانگین $9$: $\ \Delta WCSS=\dfrac{3\times3}{6}(9-2)^2=1.5\times49=73.5$. گران است؛ Ward این را تا آخر عقب می‌اندازد. (و تصادفی نیست که $73.5$ همان $BCSS$ بخش ۳ است: ادغام این دو خوشه دقیقاً همان‌قدر $WCSS$ را بالا می‌برد که جدا بودنشان پایین آورده بود.)</li>
+<li>$\{1\}$ با $\{2\}$: $\ \dfrac{1\times1}{2}(1)^2=0.5$. ارزان؛ Ward اول همین را ادغام می‌کند.</li>
+<li>روی نقاط $1,2,4,8$: بعد از $\{1,2\}$، ادغام با $4$ هزینه‌ی $\dfrac{2\times1}{3}(4-1.5)^2=4.17$ دارد و ادغام $4$ با $8$ هزینه‌ی $\dfrac{1\times1}{2}(4)^2=8$. پس $\{1,2,4\}$ ساخته می‌شود و در پایان ادغام با $8$ هزینه‌ی $\dfrac{3\times1}{4}\big(8-\tfrac73\big)^2=24.08$ دارد.</li>
+</ul>
+</div>
+
+<h3>۶.۵ در پایتون</h3>
+<pre class="code">import numpy as np
+from scipy.cluster.hierarchy import linkage, fcluster
+
+x = np.array([[1.0], [2.0], [4.0], [8.0]])
+for method in ["single", "complete", "average", "ward"]:
+    Zl = linkage(x, method=method)
+    heights = Zl[:, 2].round(3).tolist()
+    cut = fcluster(Zl, t=2.5, criterion="distance")
+    print(f"{method:9s} merge heights = {heights}   clusters when cut at 2.5 -> {cut.tolist()}")
+
+# Ward by hand: increase in within-cluster SS when two clusters are merged
+def ward_cost(a, b):
+    a, b = np.asarray(a, float), np.asarray(b, float)
+    return len(a) * len(b) / (len(a) + len(b)) * (a.mean() - b.mean()) ** 2
+
+print("ward cost {1}+{2}      :", ward_cost([1], [2]))
+print("ward cost {1,2}+{4}    :", round(ward_cost([1, 2], [4]), 3))
+print("ward cost {1,2,4}+{8}  :", round(ward_cost([1, 2, 4], [8]), 3))
+print("ward cost {1,2,3}+{8,9,10}:", ward_cost([1, 2, 3], [8, 9, 10]))</pre>
+<div class="out">single    merge heights = [1.0, 2.0, 4.0]   clusters when cut at 2.5 -> [1, 1, 1, 2]
+complete  merge heights = [1.0, 3.0, 7.0]   clusters when cut at 2.5 -> [1, 1, 2, 3]
+average   merge heights = [1.0, 2.5, 5.667]   clusters when cut at 2.5 -> [1, 1, 1, 2]
+ward      merge heights = [1.0, 2.887, 6.94]   clusters when cut at 2.5 -> [1, 1, 2, 3]
+ward cost {1}+{2}      : 0.5
+ward cost {1,2}+{4}    : 4.167
+ward cost {1,2,4}+{8}  : 24.083
+ward cost {1,2,3}+{8,9,10}: 73.5</div>
+<div class="box note"><div class="bt">📌 چرا ارتفاع‌های Ward در SciPy با $\Delta WCSS$ یکی نیست</div>
+SciPy برای Ward ارتفاع را $\sqrt{2\,\Delta WCSS}$ گزارش می‌کند تا واحدش «فاصله» بماند: $\sqrt{2\times0.5}=1$، $\sqrt{2\times4.167}=2.887$ و $\sqrt{2\times24.083}=6.94$. ترتیب ادغام‌ها یکی است؛ فقط مقیاس محور عمودی فرق می‌کند. در امتحان همان $\Delta WCSS$ اسلاید را بنویس.
+</div>
+</section>
+
+<!-- ============================================================ 7 -->
+<section id="dbscan">
+<h2><span class="num">۷</span> DBSCAN: خوشه یعنی ناحیه‌ی پرتراکمِ به‌هم‌پیوسته <span class="tag core">اسلاید ۲۰–۲۵</span> <span class="tag exam">امتحان</span></h2>
+
+<p><span class="ltr">DBSCAN</span> مخفف <span class="ltr">Density-Based Spatial Clustering of Applications with Noise</span> است. سه فرق اساسی با K-Means دارد: تعداد خوشه را نمی‌خواهد، خوشه‌ی غیرمحدب پیدا می‌کند، و <b>می‌تواند بعضی نقطه‌ها را «نویز» اعلام کند</b> و به هیچ خوشه‌ای ندهد.</p>
+
+<div class="box def"><div class="bt">دو ابرپارامتر و سه نوع نقطه</div>
+<p><code>eps</code> ($\varepsilon$): شعاع همسایگی. <code>min_samples</code> ($MinPts$): آستانه‌ی چگالی محلی. همسایگی نقطه‌ی $p$ یعنی $N_\varepsilon(p)=\{q:\ d(p,q)\le\varepsilon\}$ که <b>خودِ $p$ را هم شامل می‌شود</b>.</p>
+<div class="tablewrap"><table>
+<tr><th>نوع</th><th>تعریف</th></tr>
+<tr><td><b>هسته</b> <span class="ltr">(core)</span></td><td>$|N_\varepsilon(p)|\ge MinPts$: دست‌کم $MinPts$ نقطه (با احتساب خودش) در شعاع $\varepsilon$ دارد</td></tr>
+<tr><td><b>مرزی</b> <span class="ltr">(border)</span></td><td>خودش هسته نیست، ولی در شعاع $\varepsilon$ یک نقطه‌ی هسته قرار دارد</td></tr>
+<tr><td><b>نویز</b> <span class="ltr">(noise)</span></td><td>نه هسته است و نه در همسایگی هیچ هسته‌ای؛ از هیچ هسته‌ای «دسترس‌پذیر چگالی» نیست</td></tr>
+</table></div>
+</div>
+
+<h3>۷.۱ چگالی چطور خوشه می‌شود</h3>
+<ul>
+<li>نقطه‌ی $q$ از $p$ <b>مستقیماً دسترس‌پذیر چگالی</b> <span class="ltr">(directly density-reachable)</span> است اگر $q\in N_\varepsilon(p)$ <b>و</b> $p$ هسته باشد.</li>
+<li>دو نقطه <b>متصل چگالی</b> <span class="ltr">(density-connected)</span>‌اند اگر از راه <b>زنجیره‌ای از نقطه‌های هسته</b> به هم برسند.</li>
+<li>هر خوشه مجموعه‌ی بیشینه‌ای از نقطه‌های متصل چگالی است.</li>
+</ul>
+<div class="box tip"><div class="bt">💡 جمله‌ی سه‌بخشی اسلاید (حفظ کن)</div>
+<i>«Core points expand clusters; border points can join but cannot extend them; unreachable points become noise.»</i> هسته‌ها خوشه را <b>گسترش می‌دهند</b>؛ نقطه‌ی مرزی می‌تواند به خوشه <b>بپیوندد</b> ولی نمی‌تواند آن را ادامه بدهد؛ نقطه‌ی دست‌نیافتنی <b>نویز</b> می‌شود.
+</div>
+
+<h3>۷.۲ اجرای دستی روی یک خط</h3>
+<p>نقاط $1,2,3,7,8,20$ با <span class="ltr">eps = 1.5</span> و <span class="ltr">min_samples = 3</span>:</p>
+<div class="tablewrap"><table class="num wrapok">
+<tr><th>نقطه</th><th>همسایه‌ها در شعاع ۱٫۵ (با خودش)</th><th>تعداد</th><th>نوع</th></tr>
+<tr><td>$1$</td><td>$\{1,2\}$</td><td>۲</td><td>هسته نیست؛ ولی در همسایگی هسته‌ی $2$ است ⟵ <b>مرزی</b></td></tr>
+<tr><td>$2$</td><td>$\{1,2,3\}$</td><td class="hit">۳</td><td><b>هسته</b></td></tr>
+<tr><td>$3$</td><td>$\{2,3\}$</td><td>۲</td><td><b>مرزی</b></td></tr>
+<tr><td>$7$ و $8$</td><td>$\{7,8\}$</td><td>۲</td><td>هسته نیستند و نزدیک هیچ هسته‌ای هم نیستند ⟵ <b>نویز</b></td></tr>
+<tr><td>$20$</td><td>$\{20\}$</td><td>۱</td><td><b>نویز</b></td></tr>
+</table></div>
+
+<figure class="fig nline">
+<svg viewBox="0 0 620 104" role="img" aria-label="شش نقطه روی محور اعداد؛ نقطه‌ی ۲ هسته، ۱ و ۳ مرزی، و ۷ و ۸ و ۲۰ نویز">
+<rect class="eps" x="43.5" y="26" width="81" height="36" rx="18"/>
+<line class="ax" x1="20" y1="44" x2="600" y2="44"/>
+<circle class="border" cx="57" cy="44" r="7"/><circle class="core" cx="84" cy="44" r="8"/><circle class="border" cx="111" cy="44" r="7"/>
+<circle class="noise" cx="219" cy="44" r="6"/><circle class="noise" cx="246" cy="44" r="6"/><circle class="noise" cx="570" cy="44" r="6"/>
+<g text-anchor="middle"><text x="57" y="78">1</text><text x="84" y="78">2</text><text x="111" y="78">3</text><text x="219" y="78">7</text><text x="246" y="78">8</text><text x="570" y="78">20</text>
+<text class="sm" x="84" y="18">eps = 1.5</text>
+<text class="sm" x="84" y="97">border · core · border</text><text class="sm" x="232" y="97">noise</text><text class="sm" x="570" y="97">noise</text></g>
+</svg>
+<figcaption>نوار نقطه‌چین همسایگی نقطه‌ی ۲ است: سه نقطه در آن جا می‌شود، پس ۲ هسته است. نقطه‌های ۷ و ۸ همدیگر را دارند ولی دو تا کمتر از آستانه‌ی سه است.</figcaption>
+</figure>
+
+<p>نتیجه: <b>یک خوشه</b> $\{1,2,3\}$ و <b>سه نقطه‌ی نویز</b>. اگر <span class="ltr">min_samples = 2</span> بود، هر پنج نقطه‌ی $1,2,3,7,8$ هسته می‌شدند و دو خوشه داشتیم: $\{1,2,3\}$ و $\{7,8\}$؛ فقط $20$ نویز می‌ماند.</p>
+<pre class="code">import numpy as np
+from sklearn.cluster import DBSCAN
+
+x = np.array([1, 2, 3, 7, 8, 20], dtype=float).reshape(-1, 1)
+for ms in (3, 2):
+    db = DBSCAN(eps=1.5, min_samples=ms).fit(x)
+    core = np.zeros(len(x), bool); core[db.core_sample_indices_] = True
+    kind = ["core" if c else ("noise" if l == -1 else "border") for c, l in zip(core, db.labels_)]
+    print(f"min_samples={ms}: labels={db.labels_.tolist()}")
+    print("   ", dict(zip(x.ravel().astype(int).tolist(), kind)))</pre>
+<div class="out">min_samples=3: labels=[0, 0, 0, -1, -1, -1]
+    {1: 'border', 2: 'core', 3: 'border', 7: 'noise', 8: 'noise', 20: 'noise'}
+min_samples=2: labels=[0, 0, 0, 1, 1, -1]
+    {1: 'core', 2: 'core', 3: 'core', 7: 'core', 8: 'core', 20: 'noise'}</div>
+<p>در scikit-learn برچسب <span class="ltr">-1</span> یعنی نویز، و <code>min_samples</code> خودِ نقطه را هم می‌شمارد (مثل تعریف اسلاید).</p>
+
+<h3>۷.۳ اثر <code>eps</code> و دو ضعف اصلی</h3>
+<div class="vs">
+<div><h4><span class="ltr">eps</span> خیلی کوچک</h4><p style="margin-bottom:0">کمتر نقطه‌ای هسته می‌شود. خوشه‌ها <b>تکه‌تکه</b> می‌شوند و <b>نقطه‌های زیادی نویز</b> علامت می‌خورند.</p></div>
+<div><h4><span class="ltr">eps</span> خیلی بزرگ</h4><p style="margin-bottom:0">همسایگی‌ها به هم می‌رسند و <b>خوشه‌های جدا در هم ادغام می‌شوند</b>؛ در حد، همه‌ی داده یک خوشه است.</p></div>
+</div>
+<p>همین را روی ۴۰۰ نقطه‌ی «دو هلال» (استانداردشده، <span class="ltr">min_samples = 5</span>) می‌بینی. کد کاملش در بخش ۸ است:</p>
+<div class="tablewrap"><table class="num">
+<tr><th><span class="ltr">eps</span></th><th>0.05</th><th>0.10</th><th>0.20</th><th>0.30</th><th>0.60</th><th>1.00</th></tr>
+<tr><td>تعداد خوشه</td><td>۵</td><td>۲۳</td><td class="hit">۲</td><td class="hit">۲</td><td>۱</td><td>۱</td></tr>
+<tr><td>تعداد نویز</td><td>۳۷۵</td><td>۸۷</td><td>۳</td><td>۰</td><td>۰</td><td>۰</td></tr>
+<tr><td>ARI با دو هلال واقعی</td><td>0.004</td><td>0.070</td><td>0.985</td><td>1.000</td><td>0.000</td><td>0.000</td></tr>
+</table></div>
+<p>با $0.05$ تقریباً همه‌چیز نویز است؛ با $0.10$ داده به ۲۳ تکه خرد شده؛ در بازه‌ی $0.2$ تا $0.3$ جواب درست است؛ از $0.6$ به بعد دو هلال یکی شده‌اند. پنجره‌ی درست باریک است.</p>
+
+<div class="box warn"><div class="bt">⚠ دو ضعفی که اسلاید نام برده</div>
+<ol style="margin-bottom:0">
+<li><b>چگالی‌های متفاوت.</b> یک <code>eps</code> برای کل داده است. اگر یک خوشه فشرده و دیگری پراکنده باشد، <code>eps</code>ی که برای اولی خوب است دومی را نویز می‌کند و <code>eps</code>ی که دومی را بگیرد اولی را با همسایه‌هایش یکی می‌کند.</li>
+<li><b>وابستگی شدید به مقیاس ویژگی‌ها.</b> <code>eps</code> یک فاصله است و فاصله به واحد بستگی دارد. بدون مقیاس‌بندی، <code>eps</code> معنای مشخصی ندارد.</li>
+</ol>
+</div>
+<p class="small"><b>تکمیلی · انتخاب <span class="ltr">eps</span> در عمل:</b> برای هر نقطه فاصله تا $k$امین همسایه‌ی نزدیکش را حساب کن ($k=$ <span class="ltr">min_samples</span>)، این فاصله‌ها را مرتب و رسم کن <span class="ltr">(k-distance plot)</span>. جایی که منحنی ناگهان تند بالا می‌رود مرز بین «نقطه‌های داخل ناحیه‌ی پرتراکم» و «نقطه‌های تنها» است و کاندید خوبی برای <span class="ltr">eps</span>. این هم مثل آرنج یک ابزار تشخیصی است، نه قاعده‌ی قطعی.</p>
+
+<div id="w-dbscan"></div>
+</section>
+
+<!-- ============================================================ 8 -->
+<section id="compare">
+<h2><span class="num">۸</span> یک داده، سه الگوریتم، سه جواب <span class="tag core">اسلاید ۲۶</span></h2>
+
+<p>اسلاید همان نقطه‌های بدون برچسب را به K-Means، سلسله‌مراتبی با پیوند Single و DBSCAN می‌دهد و سه تقسیم‌بندی متفاوت می‌گیرد. همان آزمایش را روی «دو هلال» تکرار می‌کنیم. برچسب واقعیِ هلال‌ها (<code>moon</code>) به هیچ الگوریتمی داده نمی‌شود و فقط آخر کار برای ARI و NMI استفاده می‌شود.</p>
+<pre class="code">import numpy as np
+from sklearn.datasets import make_moons
+from sklearn.preprocessing import StandardScaler
+from sklearn.cluster import KMeans, AgglomerativeClustering, DBSCAN
+from sklearn.metrics import silhouette_score, adjusted_rand_score, normalized_mutual_info_score
+
+X, moon = make_moons(n_samples=400, noise=0.06, random_state=3)   # moon = reference labels, hidden while fitting
+Z = StandardScaler().fit_transform(X)
+
+algos = {
+    "KMeans K=2":            KMeans(n_clusters=2, n_init=10, random_state=0),
+    "Agglomerative ward":    AgglomerativeClustering(n_clusters=2, linkage="ward"),
+    "Agglomerative complete":AgglomerativeClustering(n_clusters=2, linkage="complete"),
+    "Agglomerative single":  AgglomerativeClustering(n_clusters=2, linkage="single"),
+    "DBSCAN eps=0.3":        DBSCAN(eps=0.3, min_samples=5),
+}
+print(f"{'method':24s} clusters noise  silhouette    ARI    NMI")
+for name, a in algos.items():
+    lab = a.fit_predict(Z)
+    k = len(set(lab)) - (1 if -1 in lab else 0)
+    sil = silhouette_score(Z, lab) if k > 1 else float("nan")
+    print(f"{name:24s} {k:8d} {(lab == -1).sum():5d}  {sil:10.3f}  "
+          f"{adjusted_rand_score(moon, lab):5.3f}  {normalized_mutual_info_score(moon, lab):5.3f}")
+
+print("\nDBSCAN sensitivity to eps (min_samples=5):")
+for eps in [0.05, 0.10, 0.20, 0.30, 0.60, 1.00]:
+    lab = DBSCAN(eps=eps, min_samples=5).fit_predict(Z)
+    k = len(set(lab)) - (1 if -1 in lab else 0)
+    print(f"eps={eps:4.2f}  clusters={k:3d}  noise={(lab == -1).sum():3d}  ARI={adjusted_rand_score(moon, lab):.3f}")</pre>
+<div class="out">method                   clusters noise  silhouette    ARI    NMI
+KMeans K=2                      2     0       0.499  0.489  0.390
+Agglomerative ward              2     0       0.457  0.722  0.684
+Agglomerative complete          2     0       0.499  0.489  0.390
+Agglomerative single            2     0       0.387  1.000  1.000
+DBSCAN eps=0.3                  2     0       0.387  1.000  1.000
+
+DBSCAN sensitivity to eps (min_samples=5):
+eps=0.05  clusters=  5  noise=375  ARI=0.004
+eps=0.10  clusters= 23  noise= 87  ARI=0.070
+eps=0.20  clusters=  2  noise=  3  ARI=0.985
+eps=0.30  clusters=  2  noise=  0  ARI=1.000
+eps=0.60  clusters=  1  noise=  0  ARI=0.000
+eps=1.00  clusters=  1  noise=  0  ARI=0.000</div>
+
+<div class="box warn"><div class="bt">⚠ مهم‌ترین جدول این جلسه: سیلوئت ≠ حقیقت</div>
+<p>ستون <span class="ltr">silhouette</span> و ستون <span class="ltr">ARI</span> را کنار هم بخوان:</p>
+<ul>
+<li>K-Means <b>بیشترین سیلوئت</b> را دارد ($0.499$) ولی فقط نیمی از ساختار واقعی را گرفته ($ARI=0.489$). هر هلال را از وسط بریده و دو تکه‌ی «فشرده و جدا» ساخته که سیلوئت دوست دارد.</li>
+<li>Single linkage و DBSCAN <b>کمترین سیلوئت</b> را دارند ($0.387$) ولی دو هلال را بی‌خطا پیدا کرده‌اند ($ARI=1$). هلال‌ها دراز و درهم‌قفل‌اند، پس میانگین فاصله‌ی درون‌خوشه‌ای ($a$) بزرگ و فاصله تا خوشه‌ی دیگر ($b$) کوچک است.</li>
+<li>Ward جایی بین این دو است.</li>
+</ul>
+<p style="margin-bottom:0">اگر برچسب مرجع نداشتی و فقط سیلوئت را نگاه می‌کردی، <b>جواب غلط را انتخاب می‌کردی</b>. این همان هشدار اسلاید است: <i>«A high internal score is useful evidence, not a guarantee of business meaning»</i> و <i>«Silhouette ≠ truth: internal separation is not external validity.»</i> معیار درونی فرضِ خودش را درباره‌ی شکل خوشه دارد (این‌جا: محدب و فشرده)؛ وقتی ساختار واقعی آن شکل را ندارد، معیار گمراه می‌کند.</p>
+</div>
+<p>جمله‌ی جمع‌بندی اسلاید برای این صفحه: <i>«Outputs depend on hyperparameters; check stability and whether the cluster definition matches the application.»</i> خروجی به ابرپارامترها وابسته است؛ پایداری را وارسی کن و ببین <b>تعریف خوشه با کاربرد جور است یا نه</b>.</p>
+</section>
+
+<!-- ============================================================ 9 -->
+<section id="validation">
+<h2><span class="num">۹</span> ارزیابی خوشه‌ها بدون برچسب و با برچسب <span class="tag core">اسلاید ۲۷–۳۱</span> <span class="tag exam">امتحان</span></h2>
+
+<p>دو خانواده معیار داریم. <b>معیارهای درونی</b> <span class="ltr">(internal)</span> فقط از خودِ داده و خوشه‌ها حساب می‌شوند و برچسب نمی‌خواهند: سیلوئت، Calinski–Harabasz، Davies–Bouldin. <b>معیارهای بیرونی</b> <span class="ltr">(external)</span> خوشه‌ها را با یک برچسب مرجع مقایسه می‌کنند: ARI و NMI.</p>
+
+<h3>۹.۱ ضریب سیلوئت برای یک مشاهده</h3>
+<div class="box def"><div class="bt">تعریف</div>
+$$s(i)=\frac{b(i)-a(i)}{\max\{a(i),\,b(i)\}},\qquad -1\le s(i)\le 1$$
+<ul style="margin-bottom:0">
+<li>$a(i)$: میانگین فاصله‌ی $i$ تا <b>بقیه‌ی</b> نقطه‌های خوشه‌ی خودش (انسجام).</li>
+<li>$b(i)$: برای هر خوشه‌ی دیگر میانگین فاصله‌ی $i$ تا اعضای آن را حساب کن و <b>کوچک‌ترینش</b> را بردار (جدایی از نزدیک‌ترین خوشه‌ی همسایه).</li>
+<li>نزدیک $+1$: خوب جدا شده · نزدیک $0$: روی مرز، هم‌پوشانی · منفی: احتمالاً به خوشه‌ی نادرست تخصیص یافته.</li>
+</ul>
+</div>
+<p>مثال اسلاید: $a=1.2$ و $b=3.0$ ⟵ $s=\dfrac{3.0-1.2}{3.0}=+0.60$.</p>
+
+<div class="box ex"><div class="bt">محاسبه‌ی کامل روی شش نقطه‌ی بخش ۲</div>
+<p>خوشه‌ها $\{1,2,3\}$ و $\{8,9,10\}$.</p>
+<div class="tablewrap"><table class="num">
+<tr><th>نقطه</th><th>$a$</th><th>$b$</th><th>$s=(b-a)/\max(a,b)$</th></tr>
+<tr><td>$1$</td><td>$\tfrac{1+2}{2}=1.5$</td><td>$\tfrac{7+8+9}{3}=8$</td><td>$6.5/8=0.8125$</td></tr>
+<tr><td>$2$</td><td>$\tfrac{1+1}{2}=1$</td><td>$\tfrac{6+7+8}{3}=7$</td><td class="hit">$6/7=0.8571$</td></tr>
+<tr><td>$3$</td><td>$\tfrac{2+1}{2}=1.5$</td><td>$\tfrac{5+6+7}{3}=6$</td><td>$4.5/6=0.75$</td></tr>
+<tr><td>$8,\ 9,\ 10$</td><td colspan="2">قرینه‌ی $3,\ 2,\ 1$</td><td>$0.75,\ 0.8571,\ 0.8125$</td></tr>
+</table></div>
+<p>میانگین سیلوئت $=\tfrac{2(0.8125+0.8571+0.75)}{6}=0.807$. نقطه‌ی وسط هر خوشه بهترین نمره را دارد و نقطه‌ای که به خوشه‌ی دیگر نزدیک‌تر است ($3$ و $8$) بدترین را.</p>
+<p style="margin-bottom:0"><b>مقایسه با $K=3$:</b> اگر خوشه‌ها $\{1,2,3\},\{8,9\},\{10\}$ باشند، اینرسی از $4$ به $2.5$ پایین می‌آید ولی سیلوئت‌ها می‌شوند $0.80,\ 0.846,\ 0.727,\ 0.5,\ 0,\ 0$ با میانگین $0.479$. (نقطه‌ی $9$: $a=1$ و $b=1$ پس $s=0$. خوشه‌ی تک‌عضوی هم طبق قرارداد $s=0$ می‌گیرد.) اینرسی $K=3$ را ترجیح می‌دهد؛ سیلوئت با اختلاف زیاد $K=2$ را.</p>
+</div>
+
+<h3>۹.۲ سه معیار درونی در یک نگاه</h3>
+<div class="tablewrap"><table>
+<tr><th>معیار</th><th>بهتر</th><th>چه می‌سنجد</th><th>احتیاط</th></tr>
+<tr><td><b>Silhouette</b></td><td>↑ بالاتر</td><td>انسجام در برابر جدایی، نقطه‌به‌نقطه</td><td>به فاصله و هندسه‌ی خوشه وابسته است</td></tr>
+<tr><td><b>Calinski–Harabasz (CH)</b></td><td>↑ بالاتر</td><td>نسبت پراکندگی بین‌خوشه‌ای به درون‌خوشه‌ای</td><td>گروه‌های محدب و خوب‌جداشده را ترجیح می‌دهد</td></tr>
+<tr><td><b>Davies–Bouldin (DBI)</b></td><td>↓ پایین‌تر</td><td>پراکندگی هر خوشه در برابر فاصله‌ی مرکزها</td><td>معیار جهان‌شمولِ مفید بودن نیست</td></tr>
+</table></div>
+$$CH=\frac{BCSS/(K-1)}{WCSS/(n-K)}\qquad\qquad DBI=\frac1K\sum_{i=1}^{K}\ \max_{j\ne i}\ \frac{S_i+S_j}{M_{ij}}$$
+<p>در $DBI$، $S_i$ میانگین فاصله‌ی اعضای خوشه‌ی $i$ تا مرکز خودش است و $M_{ij}$ فاصله‌ی دو مرکز. CH فقط برای $2\le K&lt;n$ تعریف می‌شود (برای $K=1$ صورت و مخرجِ $K-1$ صفر است و برای $K=n$ مخرج $n-K$).</p>
+<div class="box ex"><div class="bt">هر دو روی همان شش نقطه</div>
+<ul style="margin-bottom:0">
+<li>$CH=\dfrac{73.5/(2-1)}{4/(6-2)}=\dfrac{73.5}{1}=73.5$. تفسیر: پراکندگی بین خوشه‌ها به‌ازای هر درجه‌ی آزادی $73.5$ برابر پراکندگی درون خوشه‌هاست.</li>
+<li>$S_1=\tfrac{1+0+1}{3}=0.667$ و $S_2=0.667$ و $M_{12}=|9-2|=7$ ⟵ $DBI=\dfrac{0.667+0.667}{7}=0.190$.</li>
+<li>برای $K=3$ همان افراز بالا: $CH=45.0$ و $DBI=0.282$. هر دو بدتر از $K=2$، هم‌نظر با سیلوئت.</li>
+</ul>
+</div>
+<div class="box mistake"><div class="bt">✗ اشتباه رایج: جهت معیارها</div>
+سیلوئت و CH <b>بالاترشان</b> بهتر است؛ DBI <b>پایین‌ترش</b>. اینرسی هم پایین‌ترش «فشرده‌تر» است ولی به‌تنهایی معیار انتخاب $K$ نیست. در سؤال‌های چهارگزینه‌ای جابه‌جا کردن همین جهت‌ها رایج‌ترین دام است.
+</div>
+
+<h3>۹.۳ وقتی برچسب مرجع داریم: ARI و NMI</h3>
+<div class="vs">
+<div><h4><span class="ltr">Adjusted Rand Index (ARI)</span></h4>
+<p>همه‌ی <b>جفت‌های</b> مشاهده را نگاه می‌کند: آیا این دو نقطه در هر دو تقسیم‌بندی «با هم»اند یا در هر دو «جدا»؟ بعد سهم توافقی را که <b>شانسی</b> هم به دست می‌آمد کم می‌کند.</p>
+<p style="margin-bottom:0">توافق کامل $=1$ · تقسیم تصادفی $\approx 0$ · <b>می‌تواند منفی شود</b> (بدتر از شانس).</p></div>
+<div><h4><span class="ltr">Normalized Mutual Information (NMI)</span></h4>
+<p><b>اطلاعات مشترک</b> بین تخصیص خوشه‌ها و برچسب‌های مرجع را می‌سنجد و آن را به یک مقیاس مشترک نرمال می‌کند.</p>
+<p style="margin-bottom:0">$0$ = هیچ اطلاعات مشترکی نیست · $1$ = توافق کامل.</p></div>
+</div>
+<p>هر دو به <b>نام‌گذاری خوشه‌ها بی‌تفاوت‌اند</b>: اگر شماره‌ی خوشه‌ها را جابه‌جا کنی عدد عوض نمی‌شود. برای همین «صحت» این‌جا معنا ندارد ولی این دو دارند.</p>
+
+<details class="proofd"><summary>محاسبه‌ی دستی ARI و NMI روی شش نقطه <span class="tag extra">تکمیلی: فرمول‌ها در اسلاید نیست</span></summary>
+<p>برچسب مرجع: $[A,A,A,B,B,B]$ و خوشه‌بندی: $[1,1,1,1,2,2]$ (یکی از $B$ها اشتباهاً کنار $A$ها افتاده).</p>
+<div class="tablewrap"><table class="num">
+<tr><th></th><th>خوشه‌ی ۱</th><th>خوشه‌ی ۲</th><th>جمع</th></tr>
+<tr><td>$A$</td><td>۳</td><td>۰</td><td>۳</td></tr>
+<tr><td>$B$</td><td>۱</td><td>۲</td><td>۳</td></tr>
+<tr><td>جمع</td><td>۴</td><td>۲</td><td>۶</td></tr>
+</table></div>
+<p><b>ARI.</b> تعداد جفت‌ها را بشمار: درون خانه‌ها $\binom32+\binom12+\binom22=3+0+1=4$؛ درون سطرها $\binom32+\binom32=6$؛ درون ستون‌ها $\binom42+\binom22=7$؛ کل $\binom62=15$.</p>
+$$ARI=\frac{4-\frac{6\times7}{15}}{\frac{6+7}{2}-\frac{6\times7}{15}}=\frac{4-2.8}{6.5-2.8}=\frac{1.2}{3.7}=0.324$$
+<p><b>NMI.</b> آنتروپی برچسب‌ها $H(Y)=1$ بیت (۳ و ۳). آنتروپی خوشه‌ها $H(C)=-\tfrac46\log_2\tfrac46-\tfrac26\log_2\tfrac26=0.918$ بیت. آنتروپی شرطی: در خوشه‌ی ۱ ترکیب $3{:}1$ است ($0.811$ بیت) و در خوشه‌ی ۲ خالص ($0$)، پس $H(Y\mid C)=\tfrac46(0.811)=0.541$ و $I(Y;C)=1-0.541=0.459$.</p>
+$$NMI=\frac{I(Y;C)}{\tfrac12\,[H(Y)+H(C)]}=\frac{0.459}{0.959}=0.479$$
+<p style="margin-bottom:0">یک نقطه‌ی جابه‌جا از شش نقطه، ARI را تا $0.32$ پایین آورد. ARI روی داده‌ی کوچک سخت‌گیر است، چون هر نقطه در پنج جفت شرکت دارد.</p>
+</details>
+
+<div class="box warn"><div class="bt">⚠ قاعده‌ی استفاده از معیار بیرونی</div>
+<i>«Use these only when meaningful reference labels exist. Compare clusters after fitting; do not feed labels to clustering.»</i> سه شرط: ۱) برچسب مرجعِ <b>معنادار</b> وجود داشته باشد؛ ۲) مقایسه <b>بعد از برازش</b> انجام شود؛ ۳) برچسب هرگز به خودِ خوشه‌بندی داده نشود. مثال اسلاید Iris است: هنگام برازش ستون گونه را پنهان کن و فقط بعداً برای تفسیر آشکارش کن.
+</div>
+
+<h3>۹.۴ Iris: برچسب را پنهان کن، بعداً نگاه کن؛ و پایداری را بسنج</h3>
+<pre class="code">import numpy as np
+from sklearn.datasets import load_iris
+from sklearn.preprocessing import StandardScaler
+from sklearn.cluster import KMeans, AgglomerativeClustering
+from sklearn.metrics import (silhouette_score, adjusted_rand_score,
+                             normalized_mutual_info_score, confusion_matrix)
+
+iris = load_iris()
+Z = StandardScaler().fit_transform(iris.data)      # species is NOT given to any algorithm
+species = iris.target                              # revealed only for interpretation
+
+km = KMeans(n_clusters=3, n_init=10, random_state=0).fit(Z)
+print("contingency (rows = species, cols = cluster):")
+print(confusion_matrix(species, km.labels_))
+for name, lab in [("KMeans K=3", km.labels_),
+                  ("Ward K=3", AgglomerativeClustering(3, linkage="ward").fit_predict(Z))]:
+    print(f"{name:11s} silhouette={silhouette_score(Z, lab):.3f}  "
+          f"ARI={adjusted_rand_score(species, lab):.3f}  NMI={normalized_mutual_info_score(species, lab):.3f}")
+
+# stability: refit on 20 bootstrap resamples and compare each result with the reference partition
+rng = np.random.default_rng(0)
+for k in (2, 3, 5):
+    ref = KMeans(n_clusters=k, n_init=10, random_state=0).fit(Z)
+    aris = []
+    for b in range(20):
+        idx = rng.choice(len(Z), len(Z), replace=True)
+        kb = KMeans(n_clusters=k, n_init=10, random_state=b).fit(Z[idx])
+        aris.append(adjusted_rand_score(ref.labels_, kb.predict(Z)))
+    print(f"K={k}: mean ARI between bootstrap fits and reference = {np.mean(aris):.3f}  (min {np.min(aris):.3f})")</pre>
+<div class="out">contingency (rows = species, cols = cluster):
+[[ 0 50  0]
+ [39  0 11]
+ [14  0 36]]
+KMeans K=3  silhouette=0.460  ARI=0.620  NMI=0.659
+Ward K=3    silhouette=0.447  ARI=0.615  NMI=0.675
+K=2: mean ARI between bootstrap fits and reference = 1.000  (min 1.000)
+K=3: mean ARI between bootstrap fits and reference = 0.869  (min 0.587)
+K=5: mean ARI between bootstrap fits and reference = 0.718  (min 0.487)</div>
+<div class="box ex"><div class="bt">سه چیزی که این خروجی می‌گوید</div>
+<ol style="margin-bottom:0">
+<li><b>خوشه کلاس نیست، با عدد.</b> یک خوشه دقیقاً ۵۰ گل setosa است، ولی از ۱۰۰ گل دیگر ۲۵ تا در خوشه‌ی «دیگر» افتاده‌اند. $ARI=0.62$ است، نه ۱. برابر بودن تعداد گروه‌ها (۳ خوشه، ۳ گونه) خوشه‌بندی را به طبقه‌بندی تبدیل نمی‌کند.</li>
+<li><b>از ARI برای انتخاب استفاده نشد.</b> ARI و NMI فقط در خط چاپ آمده‌اند، بعد از برازش. اگر $K$ یا الگوریتم را با نگاه به ARI انتخاب می‌کردی، برچسب را از درِ پشتی به خوشه‌بندی خورانده بودی.</li>
+<li><b>پایداری یک شاهد مستقل است.</b> با بازنمونه‌گیری بوت‌استرپ، خوشه‌بندی $K=2$ هر بار عیناً تکرار می‌شود (میانگین ARI برابر ۱)، $K=3$ معمولاً تکرار می‌شود ($0.87$) ولی گاهی خیلی عوض می‌شود (کمینه $0.59$) و $K=5$ ناپایدار است ($0.72$). ساختارِ دوخوشه‌ای محکم است؛ ساختار سه‌خوشه‌ای به نمونه بستگی دارد.</li>
+</ol>
+</div>
+
+<h3>۹.۵ ارزیابی بیش از یک عدد است</h3>
+<div class="cards">
+<div><b>۱ · اعتبار <span class="ltr">(Validity)</span></b>سیلوئت، CH و DBI را با هم ببین. اگر الگوریتم نویز دارد، ببین نقطه‌های نویز در معیار چطور حساب شده‌اند.</div>
+<div><b>۲ · پایداری <span class="ltr">(Stability)</span></b>seed، نمونه یا پارامترها را عوض کن. آیا گروه‌ها به‌شدت تغییر می‌کنند؟</div>
+<div><b>۳ · معنا <span class="ltr">(Meaning)</span></b>نیم‌رخ هر خوشه را بساز (میانگین ویژگی‌ها، اندازه) و بپرس در عمل به چه کاری می‌آید.</div>
+<div><b>۴ · صداقت <span class="ltr">(Honesty)</span></b>حساسیت را بیازما و درباره‌ی گروه‌ها ادعای اضافه نکن. «سه نوع مشتری داریم» ادعای بزرگی است.</div>
+</div>
+</section>
+
+<!-- ============================================================ 10 -->
+<section id="workflow">
+<h2><span class="num">۱۰</span> چهار سوءبرداشت و یک گردش‌کار قابل‌دفاع <span class="tag core">اسلاید ۳۲–۳۵</span></h2>
+
+<div class="tablewrap"><table>
+<tr><th>✗ سوءبرداشت</th><th>درستش</th></tr>
+<tr><td><b>خوشه = کلاس</b></td><td>گروه‌بندیِ بدون برچسب، طبقه‌بندی نیست. خوشه ساختار را می‌گوید، نه معنا را.</td></tr>
+<tr><td><b>kNN = K-Means</b></td><td>kNN یک <b>طبقه‌بندِ بانظارت</b> است که با رأی $k$ همسایه‌ی برچسب‌دار پیش‌بینی می‌کند. K-Means یک <b>خوشه‌بندِ بدون نظارت</b> است که $K$ مرکز می‌سازد. فقط حرف K مشترک است: در اولی تعداد همسایه، در دومی تعداد خوشه.</td></tr>
+<tr><td><b>سیلوئت = حقیقت</b></td><td>جدایی درونی، اعتبار بیرونی نیست (جدول بخش ۸).</td></tr>
+<tr><td><b>DBSCAN = جادو</b></td><td>اختلاف چگالی‌ها و مقیاس‌ها می‌تواند شکستش بدهد، و جوابش به <code>eps</code> بسیار حساس است.</td></tr>
+</table></div>
+
+<h3>۱۰.۱ کدام روش را اول امتحان کنم؟</h3>
+<div class="tablewrap"><table>
+<tr><th>اگر انتظار داری…</th><th>اول این را امتحان کن</th><th>چه چیزی را وارسی کن</th></tr>
+<tr><td>گروه‌های فشرده و تقریباً هم‌اندازه؛ داده‌ی بزرگ</td><td><b>K-Means</b></td><td>مقیاس‌بندی، انتخاب $K$، چند مقداردهی اولیه</td></tr>
+<tr><td>گروه‌های تودرتو؛ می‌خواهی چند سطح جزئیات را ببینی؛ داده‌ی کوچک تا متوسط</td><td><b>سلسله‌مراتبی</b></td><td>نوع پیوند و ارتفاع بُرش</td></tr>
+<tr><td>شکل‌های نامنظم؛ نقطه‌های پرت که نباید به زور عضو خوشه‌ای شوند</td><td><b>DBSCAN</b></td><td><code>eps</code> و <code>min_samples</code>؛ یکنواختی چگالی</td></tr>
+</table></div>
+<p>جمله‌ی اسلاید: <i>«One dataset, different assumptions → different clusters.»</i></p>
+
+<h3>۱۰.۲ گردش‌کار علمی خوشه‌بندی</h3>
+<div class="flow"><span><b>Prepare</b> · ویژگی‌ها، گم‌شده‌ها، مقیاس</span><i>←</i><span><b>Fit</b> · $K$، پیوند، <span class="ltr">eps / MinPts</span></span><i>←</i><span><b>Validate</b> · سیلوئت، CH، DBI، نویز</span><i>←</i><span><b>Stress-test</b> · seedها و زیرنمونه‌ها</span><i>←</i><span><b>Interpret</b> · نیم‌رخ‌ها، برچسب (اگر هست)، دامنه</span></div>
+<div class="box thm"><div class="bt">جمله‌ی پایانی اسلاید</div>
+<i>«Do not choose a solution using only one metric or the most attractive scatter plot. Choose the method that matches the geometry, remains stable, and serves the original question.»</i> راه‌حل را فقط با یک معیار یا با قشنگ‌ترین نمودار پراکنش انتخاب نکن. روشی را بردار که با <b>هندسه</b>‌ی داده جور باشد، <b>پایدار</b> بماند و به <b>پرسش اصلی</b> خدمت کند.
+</div>
+</section>
+
+<!-- ============================================================ 11 -->
+<section id="solved">
+<h2><span class="num">۱۱</span> دو مسئله‌ی حل‌شده به سبک امتحان <span class="tag exam">میان‌ترم</span></h2>
+
+<div class="exercise"><div class="et">مسئله‌ی ۱ · K-Means دوبعدی، تجزیه‌ی پراکندگی و سیلوئت<span class="lvl l2">· 🟡 مهارتی</span></div>
+<p>پنج نقطه داریم: $A(1,1)$، $B(2,1)$، $C(4,3)$، $D(5,4)$، $E(1,2)$. با $K=2$ و مرکزهای اولیه‌ی $\boldsymbol\mu_1=(1,1)$ و $\boldsymbol\mu_2=(5,4)$:</p>
+<p>الف) K-Means را تا همگرایی اجرا کن. ب) $WCSS$، $BCSS$ و $TSS$ را حساب و اتحاد را وارسی کن. ج) $CH$ را حساب کن. د) سیلوئت نقطه‌ی $C$ را به دست بیاور و تفسیر کن.</p>
+<details><summary>راه‌حل</summary>
+<p><b>الف)</b> دور ۱، فاصله‌ها تا دو مرکز:</p>
+<div class="tablewrap"><table class="num">
+<tr><th></th><th>$A$</th><th>$B$</th><th>$C$</th><th>$D$</th><th>$E$</th></tr>
+<tr><td>تا $\mu_1=(1,1)$</td><td>0</td><td>1</td><td>3.606</td><td>5</td><td>1</td></tr>
+<tr><td>تا $\mu_2=(5,4)$</td><td>5</td><td>4.243</td><td>1.414</td><td>0</td><td>4.472</td></tr>
+<tr><td>تخصیص</td><td>۱</td><td>۱</td><td>۲</td><td>۲</td><td>۱</td></tr>
+</table></div>
+<p>به‌روزرسانی: $\boldsymbol\mu_1=\tfrac{(1,1)+(2,1)+(1,2)}{3}=(1.333,\,1.333)$ و $\boldsymbol\mu_2=\tfrac{(4,3)+(5,4)}{2}=(4.5,\,3.5)$. در دور ۲ فاصله‌ی $A,B,E$ تا $\mu_1$ برابر $0.471,\ 0.745,\ 0.745$ و تا $\mu_2$ بیش از $3.5$ است؛ $C$ و $D$ هر دو $0.707$ از $\mu_2$ فاصله دارند. تخصیص‌ها عوض نمی‌شوند ⟵ <b>همگرا</b>.</p>
+<p><b>ب)</b> $WCSS=(0.222+0.556+0.556)+(0.5+0.5)=1.333+1=2.333$.<br>
+میانگین کل $\bar{\mathbf x}=(2.6,\,2.2)$. مربع فاصله‌ی هر نقطه تا آن: $4.0,\ 1.8,\ 2.6,\ 9.0,\ 2.6$ ⟵ $TSS=20$.<br>
+$BCSS=3\big[(1.333-2.6)^2+(1.333-2.2)^2\big]+2\big[(4.5-2.6)^2+(3.5-2.2)^2\big]=3(2.356)+2(5.3)=7.067+10.6=17.667$.<br>
+وارسی: $2.333+17.667=20=TSS$ ✓. سهم جدایی $17.667/20=88.3\%$.</p>
+<p><b>ج)</b> $CH=\dfrac{17.667/(2-1)}{2.333/(5-2)}=\dfrac{17.667}{0.778}=22.7$.</p>
+<p style="margin-bottom:0"><b>د)</b> برای $C$: تنها هم‌خوشه‌ای‌اش $D$ است، پس $a=d(C,D)=\sqrt2=1.414$. فاصله تا اعضای خوشه‌ی دیگر: $d(C,A)=\sqrt{13}=3.606$، $d(C,B)=\sqrt8=2.828$، $d(C,E)=\sqrt{10}=3.162$ ⟵ $b=3.199$.
+$$s(C)=\frac{3.199-1.414}{3.199}=0.558$$
+مثبت و دور از صفر: $C$ در خوشه‌ی درستی است، ولی از بین پنج نقطه کمترین سیلوئت را دارد (بقیه: $0.768,\ 0.659,\ 0.691,\ 0.684$) چون نزدیک‌ترین نقطه به خوشه‌ی مقابل است.</p>
+</details></div>
+
+<div class="exercise"><div class="et">مسئله‌ی ۲ · یک داده، سه روش<span class="lvl l2">· 🟡 مهارتی</span></div>
+<p>شش نقطه روی یک خط: $2,\ 3,\ 5,\ 9,\ 10,\ 16$.</p>
+<p>الف) ارتفاع ادغام‌ها را با پیوند Single و با پیوند Complete به دست بیاور. ب) اگر هر درخت را طوری ببُریم که <b>دو</b> خوشه بماند، هرکدام چه می‌دهند؟ ج) DBSCAN با <span class="ltr">eps = 2</span> و <span class="ltr">min_samples = 3</span> را اجرا کن و نوع هر نقطه را بنویس. د) اگر <span class="ltr">eps = 4</span> شود چه تغییری می‌کند؟ ه) در یک جمله بگو چرا سه جواب فرق دارند.</p>
+<details><summary>راه‌حل</summary>
+<p><b>الف)</b> هر دو روش اول $\{2,3\}$ و $\{9,10\}$ را در ارتفاع ۱ ادغام می‌کنند. بعد:</p>
+<div class="tablewrap"><table class="num wrapok">
+<tr><th>ادغام</th><th>Single</th><th>Complete</th></tr>
+<tr><td>$\{2,3\}$ با $5$</td><td>$\min(3,2)=2$</td><td>$\max(3,2)=3$</td></tr>
+<tr><td>ادغام بعدی</td><td>$\{2,3,5\}$ با $\{9,10\}$: $\min=d(5,9)=4$<br>(کمتر از $d(10,16)=6$)</td><td>$\{9,10\}$ با $16$: $\max=d(9,16)=7$<br>(کمتر از $\{2,3,5\}$ با $\{9,10\}$: $d(2,10)=8$)</td></tr>
+<tr><td>ادغام آخر</td><td>با $16$: $\min=d(10,16)=6$</td><td>$\{2,3,5\}$ با $\{9,10,16\}$: $\max=d(2,16)=14$</td></tr>
+<tr><td>ارتفاع‌ها</td><td>$1,\ 1,\ 2,\ 4,\ 6$</td><td>$1,\ 1,\ 3,\ 7,\ 14$</td></tr>
+</table></div>
+<p><b>ب)</b> Single: $\{2,3,5,9,10\}$ و $\{16\}$. Complete: $\{2,3,5\}$ و $\{9,10,16\}$. Single یک نقطه‌ی دور را تنها می‌گذارد و بقیه را زنجیروار به هم وصل می‌کند؛ Complete دو خوشه با قطر نزدیک به هم می‌سازد (قطرها $3$ و $7$).</p>
+<p><b>ج)</b> همسایگی‌ها با شعاع ۲: نقطه‌ی $2$ ⟵ $\{2,3\}$ (۲ عضو)؛ $3$ ⟵ $\{2,3,5\}$ (۳ عضو، <b>هسته</b>)؛ $5$ ⟵ $\{3,5\}$ (۲ عضو)؛ $9$ و $10$ ⟵ $\{9,10\}$ (۲ عضو)؛ $16$ ⟵ $\{16\}$. تنها هسته $3$ است. $2$ و $5$ در همسایگی آن‌اند ⟵ <b>مرزی</b>. $9$، $10$ و $16$ <b>نویز</b>. یک خوشه: $\{2,3,5\}$.</p>
+<p><b>د)</b> با شعاع ۴: $2$، $3$ و $5$ هر سه هسته می‌شوند، و $9$ هم همسایگی $\{5,9,10\}$ دارد و <b>هسته</b> می‌شود. چون $9$ در همسایگی هسته‌ی $5$ است، زنجیره‌ی هسته‌ها دو گروه را به هم وصل می‌کند. $10$ فقط $\{9,10\}$ را دارد (مرزی). نتیجه: یک خوشه‌ی $\{2,3,5,9,10\}$ و $16$ نویز. <span class="ltr">eps</span> بزرگ‌تر دو گروه را یکی کرد.</p>
+<p style="margin-bottom:0"><b>ه)</b> چون هر روش تعریف خودش را از «با هم بودن» دارد: Single به نزدیک‌ترین جفت نگاه می‌کند، Complete به دورترین جفت، و DBSCAN به تراکم محلی؛ داده یکی است ولی فرض‌ها فرق دارند.</p>
+</details></div>
+</section>
+
+<!-- ============================================================ 12 -->
+<section id="exercises">
+<h2><span class="num">۱۲</span> تمرین‌ها</h2>
+
+<div class="exercise"><div class="et">تمرین ۱<span class="lvl l1">· 🟢 پایه</span></div>
+برای هر مورد بگو طبقه‌بندی بانظارت است یا خوشه‌بندی، و چرا: (الف) از روی سفرهای گذشته که لغوشدنشان ثبت شده، لغو سفر بعدی را حدس می‌زنیم. (ب) نظرهای مشتریان را بدون هیچ برچسبی به چند موضوع تقسیم می‌کنیم. (ج) با ۵ همسایه‌ی نزدیکِ برچسب‌دار، گونه‌ی یک گل تازه را تعیین می‌کنیم. (د) راننده‌ها را بر اساس ساعت کاری و منطقه گروه‌بندی می‌کنیم تا مشوق‌های متفاوت طراحی کنیم.
+<details><summary>راه‌حل</summary>
+<b>الف) طبقه‌بندی:</b> برچسب (لغو / عدم لغو) داریم و هدف پیش‌بینی آن است.<br>
+<b>ب) خوشه‌بندی:</b> برچسبی نیست؛ دنبال ساختار در خودِ متن‌ها هستیم. «موضوع»ها را بعداً خودمان نام‌گذاری می‌کنیم.<br>
+<b>ج) طبقه‌بندی (kNN):</b> همسایه‌ها برچسب دارند و رأی می‌دهند. kNN با K-Means فقط در حرف K مشترک است.<br>
+<b>د) خوشه‌بندی:</b> گروه از پیش تعریف‌شده‌ای وجود ندارد. خروجی «ساختار» است و معنای هر گروه را باید با نیم‌رخ‌سازی فهمید.
+</details></div>
+
+<div class="exercise"><div class="et">تمرین ۲<span class="lvl l1">· 🟢 پایه</span></div>
+نقاط $2,\ 3,\ 4,\ 10,\ 12,\ 20$ را با $K=2$ و مرکزهای اولیه‌ی $3$ و $12$ خوشه‌بندی کن. الف) مرکزهای نهایی و اینرسی؟ ب) چرا مرکز خوشه‌ی دوم روی هیچ‌کدام از نقطه‌ها نیست و به کدام سمت کشیده شده؟ ج) بدون محاسبه‌ی کامل بگو اگر $K=3$ بگیریم احتمالاً چه می‌شود.
+<details><summary>راه‌حل</summary>
+<b>الف)</b> تخصیص: $\{2,3,4\}$ و $\{10,12,20\}$. مرکزها: $3$ و $\tfrac{42}{3}=14$. در دور بعد نقطه‌ی $10$ از $14$ چهار واحد و از $3$ هفت واحد فاصله دارد، پس جابه‌جا نمی‌شود ⟵ همگرا. اینرسی $=(1+0+1)+(16+4+36)=58$.<br>
+<b>ب)</b> مرکز میانگین است و نقطه‌ی دورِ $20$ آن را از $11$ (میانگین $10$ و $12$) به $14$ کشیده. همین حساسیت به پرت است: $36$ واحد از $58$ واحد اینرسی فقط از همان یک نقطه می‌آید.<br>
+<b>ج)</b> $20$ خوشه‌ی خودش را می‌گیرد: $\{2,3,4\},\{10,12\},\{20\}$ با اینرسی $2+2+0=4$. افت از $58$ به $4$ بزرگ است؛ این‌جا آرنج در $K=3$ می‌افتد. ولی «خوشه‌ی تک‌عضوی» را باید تفسیر کرد: یک بخش واقعی است یا فقط یک پرت؟ DBSCAN همان نقطه را نویز اعلام می‌کرد.
+</details></div>
+
+<div class="exercise"><div class="et">تمرین ۳<span class="lvl l1">· 🟢 پایه</span></div>
+درست یا غلط، با یک جمله دلیل: (الف) اگر اینرسی با $K=8$ کمتر از $K=3$ باشد، $K=8$ بهتر است. (ب) DBI کمتر بهتر است. (ج) ARI می‌تواند منفی شود. (د) برای محاسبه‌ی سیلوئت به برچسب واقعی نیاز داریم. (ه) DBSCAN به همه‌ی نقطه‌ها یک خوشه می‌دهد. (و) در خوشه‌بندی سلسله‌مراتبی باید $K$ را قبل از اجرا بدهیم.
+<details><summary>راه‌حل</summary>
+<b>الف) غلط.</b> اینرسی با افزایش $K$ تقریباً همیشه کم می‌شود و در $K=n$ صفر است؛ کاهشش نشانه‌ی معنادارتر شدن نیست.<br>
+<b>ب) درست.</b> DBI نسبت پراکندگی درون خوشه به فاصله‌ی مرکزهاست؛ کوچک‌تر یعنی فشرده‌تر و جداتر. (سیلوئت و CH برعکس: بالاتر بهتر.)<br>
+<b>ج) درست.</b> چون توافق شانسی از آن کم شده؛ توافقِ کمتر از شانس عدد منفی می‌دهد.<br>
+<b>د) غلط.</b> سیلوئت معیار درونی است و فقط فاصله‌ها و خوشه‌ها را می‌خواهد. ARI و NMI برچسب مرجع می‌خواهند.<br>
+<b>ه) غلط.</b> نقطه‌ای که هسته نیست و در همسایگی هیچ هسته‌ای هم نیست نویز می‌شود (برچسب <span class="ltr">-1</span>).<br>
+<b>و) غلط.</b> درخت کامل ساخته می‌شود و تعداد خوشه با ارتفاع بُرش بعداً انتخاب می‌شود.
+</details></div>
+
+<div class="exercise"><div class="et">تمرین ۴<span class="lvl l2">· 🟡 مهارتی</span></div>
+دو خوشه داریم: $C_1=\{1,3\}$ و $C_2=\{6,8,10\}$. الف) $WCSS$، $BCSS$ و $TSS$ را حساب کن و اتحاد را وارسی کن. ب) $CH$ و $DBI$ را به دست بیاور. ج) سیلوئت هر پنج نقطه را حساب کن. کدام نقطه بدترین جایگاه را دارد و چرا؟
+<details><summary>راه‌حل</summary>
+<b>الف)</b> میانگین‌ها $\mu_1=2$، $\mu_2=8$ و میانگین کل $\tfrac{28}{5}=5.6$.<br>
+$WCSS=(1+1)+(4+0+4)=10$ · $BCSS=2(2-5.6)^2+3(8-5.6)^2=25.92+17.28=43.2$ · $TSS=4.6^2+2.6^2+0.4^2+2.4^2+4.4^2=53.2$ ✓.<br>
+<b>ب)</b> $CH=\dfrac{43.2/1}{10/3}=12.96$. برای DBI: $S_1=\tfrac{1+1}{2}=1$، $S_2=\tfrac{2+0+2}{3}=1.333$، $M_{12}=6$ ⟵ $DBI=\tfrac{2.333}{6}=0.389$.<br>
+<b>ج)</b>
+<div class="tablewrap"><table class="num">
+<tr><th>نقطه</th><th>$a$</th><th>$b$</th><th>$s$</th></tr>
+<tr><td>$1$</td><td>2</td><td>$\tfrac{5+7+9}{3}=7$</td><td>0.714</td></tr>
+<tr><td>$3$</td><td>2</td><td>$\tfrac{3+5+7}{3}=5$</td><td>0.600</td></tr>
+<tr><td>$6$</td><td>$\tfrac{2+4}{2}=3$</td><td>$\tfrac{5+3}{2}=4$</td><td class="hit">0.250</td></tr>
+<tr><td>$8$</td><td>2</td><td>$\tfrac{7+5}{2}=6$</td><td>0.667</td></tr>
+<tr><td>$10$</td><td>3</td><td>$\tfrac{9+7}{2}=8$</td><td>0.625</td></tr>
+</table></div>
+نقطه‌ی $6$ با $s=0.25$ نزدیک مرز است: فاصله‌اش تا $3$ (از خوشه‌ی دیگر) همان‌قدر است که تا میانگین هم‌خوشه‌ای‌هایش. اگر $6$ را به $C_1$ ببری، $WCSS$ می‌شود $12.67+2=14.67$ که بدتر از $10$ است؛ پس K-Means آن را همان‌جا نگه می‌دارد، ولی سیلوئت هشدار می‌دهد که این تخصیص محکم نیست.
+</details></div>
+
+<div class="exercise"><div class="et">تمرین ۵<span class="lvl l2">· 🟡 مهارتی</span></div>
+کسی نقاط $0,1,2,7,8,9,10$ را این‌طور خوشه‌بندی کرده: $\{0,1,2,7\}$ و $\{8,9,10\}$. سیلوئت نقطه‌ی $7$ را حساب کن. علامتش چه می‌گوید و با جابه‌جایی $7$ چه تغییری می‌کند؟
+<details><summary>راه‌حل</summary>
+$a=\tfrac{7+6+5}{3}=6$ و $b=\tfrac{1+2+3}{3}=2$ ⟵ $s=\dfrac{2-6}{\max(6,2)}=-0.667$.<br>
+منفی یعنی این نقطه به‌طور میانگین به خوشه‌ی <b>دیگر</b> نزدیک‌تر است تا به خوشه‌ی خودش: به احتمال زیاد اشتباه تخصیص یافته. اگر $7$ را به خوشه‌ی دوم ببری: $a=\tfrac{1+2+3}{3}=2$ و $b=\tfrac{7+6+5}{3}=6$ ⟵ $s=+0.667$. K-Means هم خودش در گام assign همین جابه‌جایی را انجام می‌داد، چون $7$ به مرکز $9$ نزدیک‌تر است تا به مرکز $2.5$.
+</details></div>
+
+<div class="exercise"><div class="et">تمرین ۶<span class="lvl l2">· 🟡 مهارتی</span></div>
+نقاط $0,\ 1,\ 3,\ 7,\ 8$ را با پیوند <b>Average</b> خوشه‌بندی کن. ارتفاع هر ادغام را بنویس. بُرش برای دو خوشه چه می‌دهد؟ ارتفاع‌های Single و Complete را هم (بدون جدول کامل) بگو.
+<details><summary>راه‌حل</summary>
+ادغام ۱ و ۲: $\{0,1\}$ و $\{7,8\}$ هر دو در ارتفاع ۱.<br>
+کاندیدها: $\{0,1\}$ تا $3$: $\tfrac{3+2}{2}=2.5$ · $3$ تا $\{7,8\}$: $\tfrac{4+5}{2}=4.5$ · $\{0,1\}$ تا $\{7,8\}$: $\tfrac{7+8+6+7}{4}=7$ ⟵ ادغام $\{0,1,3\}$ در ارتفاع $2.5$.<br>
+ادغام آخر: $\{0,1,3\}$ تا $\{7,8\}$: $\tfrac{7+8+6+7+4+5}{6}=\tfrac{37}{6}=6.17$.<br>
+ارتفاع‌ها: $1,\ 1,\ 2.5,\ 6.17$. بُرش برای دو خوشه (هر ارتفاعی بین $2.5$ و $6.17$): $\{0,1,3\}$ و $\{7,8\}$.<br>
+Single: $1,\ 1,\ 2,\ 4$ · Complete: $1,\ 1,\ 3,\ 8$. Average همیشه بین این دو می‌افتد. هر سه این‌جا یک افراز می‌دهند، چون فاصله‌ی دو گروه ($4$) از پراکندگی درون گروه‌ها خیلی بیشتر است.
+</details></div>
+
+<div class="exercise"><div class="et">تمرین ۷<span class="lvl l2">· 🟡 مهارتی</span></div>
+هشت نقطه در صفحه: $(0,0),(1,0),(0,1),(1,1),(2,1)$ و $(5,5),(6,5)$ و $(9,0)$. DBSCAN با فاصله‌ی اقلیدسی، <span class="ltr">eps = 1</span> و <span class="ltr">min_samples = 3</span>. نوع هر نقطه و خوشه‌ها را مشخص کن.
+<details><summary>راه‌حل</summary>
+همسایه‌ها در شعاع ۱ (با خودِ نقطه؛ قطرها $\sqrt2\approx1.41$ هستند و حساب نمی‌شوند):
+<div class="tablewrap"><table class="num wrapok">
+<tr><th>نقطه</th><th>همسایگی</th><th>تعداد</th><th>نوع</th></tr>
+<tr><td>$(0,0)$</td><td>$(0,0),(1,0),(0,1)$</td><td>۳</td><td>هسته</td></tr>
+<tr><td>$(1,0)$</td><td>$(1,0),(0,0),(1,1)$</td><td>۳</td><td>هسته</td></tr>
+<tr><td>$(0,1)$</td><td>$(0,1),(0,0),(1,1)$</td><td>۳</td><td>هسته</td></tr>
+<tr><td>$(1,1)$</td><td>$(1,1),(1,0),(0,1),(2,1)$</td><td>۴</td><td>هسته</td></tr>
+<tr><td>$(2,1)$</td><td>$(2,1),(1,1)$</td><td>۲</td><td>مرزی (همسایه‌ی هسته‌ی $(1,1)$)</td></tr>
+<tr><td>$(5,5)$ و $(6,5)$</td><td>همدیگر</td><td>۲</td><td>نویز</td></tr>
+<tr><td>$(9,0)$</td><td>خودش</td><td>۱</td><td>نویز</td></tr>
+</table></div>
+یک خوشه با پنج عضو (چهار هسته و یک مرزی) و سه نقطه‌ی نویز. اگر <span class="ltr">min_samples = 2</span> بود، $(5,5)$ و $(6,5)$ هسته می‌شدند و خوشه‌ی دوم ساخته می‌شد.
+</details></div>
+
+<div class="exercise"><div class="et">تمرین ۸<span class="lvl l3">· 🔴 تحلیلی</span></div>
+ثابت کن بهترین اینرسی ممکن با $K+1$ خوشه هیچ‌وقت از بهترین اینرسی ممکن با $K$ خوشه بیشتر نیست (برای $K&lt;n$). بعد توضیح بده چرا این نتیجه «کمینه کردن اینرسی» را به‌عنوان معیار انتخاب $K$ بی‌اعتبار می‌کند.
+<details><summary>راه‌حل</summary>
+فرض کن $\{C_1,\dots,C_K\}$ بهترین افراز با $K$ خوشه و اینرسی $J_K^*$ باشد. چون $K&lt;n$، دست‌کم یک خوشه، مثلاً $C_1$، بیش از یک عضو دارد. یک نقطه‌ی $\mathbf x_0\in C_1$ را جدا کن و خوشه‌ی تک‌عضوی $\{\mathbf x_0\}$ بساز. سهم این خوشه‌ی تازه صفر است. برای $C_1\setminus\{\mathbf x_0\}$ اگر مرکز را همان $\boldsymbol\mu_1$ قبلی نگه داریم، مجموع مربعاتش برابر سهم قبلی $C_1$ منهای $\lVert\mathbf x_0-\boldsymbol\mu_1\rVert^2\ge0$ است، و با جایگزینی مرکز با میانگین تازه فقط کمتر می‌شود (میانگین کمینه‌کننده‌ی مجموع مربعات فاصله است). پس یک افراز $(K+1)$تایی با اینرسی $\le J_K^*$ ساختیم و بهترین افراز $(K+1)$تایی از آن بدتر نیست: $J_{K+1}^*\le J_K^*$. <span class="qed">∎</span><br><br>
+نتیجه: دنباله‌ی $J_1^*\ge J_2^*\ge\dots\ge J_n^*=0$ نزولی است، پس «$K$ با کمترین اینرسی» همیشه $K=n$ است که هیچ اطلاعی نمی‌دهد. هر معیار انتخاب $K$ باید چیزی را که با $K$ <b>بدتر</b> می‌شود هم وارد کند: جدایی (سیلوئت)، درجه‌ی آزادی (ضریب $\tfrac{n-K}{K-1}$ در CH) یا پایداری.<br>
+<span class="tag extra">نکته</span> خودِ الگوریتم لوید چون فقط به کمینه‌ی موضعی می‌رسد ممکن است در یک اجرا برای $K+1$ عدد بدتری بدهد؛ برای همین اسلاید می‌گوید «تقریباً همیشه».
+</details></div>
+
+<div class="exercise"><div class="et">تمرین ۹<span class="lvl l3">· 🔴 تحلیلی</span></div>
+چهار خوشه روی یک خط داریم: $P$ با ۵۰ نقطه و میانگین $0$؛ $Q$ با ۵۰ نقطه و میانگین $2$؛ $R$ با ۱ نقطه در $5$؛ $S$ با ۱ نقطه در $7.5$. الف) اگر «فاصله‌ی دو خوشه» را فاصله‌ی مرکزها بگیریم، کدام جفت اول ادغام می‌شود؟ ب) Ward کدام جفت را اول ادغام می‌کند؟ ج) این تفاوت چه چیزی درباره‌ی سلیقه‌ی Ward می‌گوید؟
+<details><summary>راه‌حل</summary>
+<b>الف)</b> فاصله‌ی مرکزها: $P$–$Q$ برابر $2$، $R$–$S$ برابر $2.5$، $Q$–$R$ برابر $3$. نزدیک‌ترین $P$ و $Q$ است.<br>
+<b>ب)</b> هزینه‌ی Ward:
+$$P{+}Q:\ \frac{50\times50}{100}(2)^2=100\qquad R{+}S:\ \frac{1\times1}{2}(2.5)^2=3.125\qquad Q{+}R:\ \frac{50\times1}{51}(3)^2=8.82$$
+Ward اول $R$ و $S$ را ادغام می‌کند، با این‌که مرکزهایشان دورترند.<br>
+<b>ج)</b> ضریب $\tfrac{n_An_B}{n_A+n_B}$ برای دو خوشه‌ی بزرگ بزرگ و برای خوشه‌های کوچک کوچک است. Ward ادغام خوشه‌های بزرگ را «گران» می‌بیند، چون تعداد زیادی نقطه از مرکز تازه دور می‌شوند. پس خوشه‌های کوچک و پرت‌ها زودتر جذب می‌شوند و خوشه‌های نهایی به <b>هم‌اندازه و فشرده</b> بودن میل می‌کنند؛ همان سلیقه‌ی K-Means. اگر ساختار واقعی یک خوشه‌ی بزرگ و چند خوشه‌ی کوچکِ معنادار باشد، Ward می‌تواند خوشه‌ی بزرگ را بشکند.
+</details></div>
+
+<div class="exercise"><div class="et">تمرین ۱۰<span class="lvl l3">· 🔴 تحلیلی</span></div>
+روی داده‌ی مشتریان یک فروشگاه (استانداردشده) این جدول به دست آمده:
+<div class="tablewrap"><table class="num">
+<tr><th>$K$</th><th>۲</th><th>۳</th><th>۴</th><th>۵</th><th>۶</th></tr>
+<tr><td>اینرسی</td><td>910</td><td>640</td><td>455</td><td>410</td><td>372</td></tr>
+<tr><td>سیلوئت</td><td>0.52</td><td>0.41</td><td>0.44</td><td>0.33</td><td>0.30</td></tr>
+<tr><td>DBI</td><td>0.71</td><td>0.98</td><td>0.80</td><td>1.15</td><td>1.22</td></tr>
+<tr><td>میانگین ARI بین ۲۰ بازنمونه</td><td>0.99</td><td>0.71</td><td>0.95</td><td>0.62</td><td>0.55</td></tr>
+</table></div>
+تیم بازاریابی می‌تواند حداکثر چهار کمپین جدا اجرا کند. چه $K$ای پیشنهاد می‌کنی؟ استدلالت را در چهار محور اعتبار، پایداری، معنا و صداقت بنویس.
+<details><summary>راه‌حل</summary>
+<b>اعتبار.</b> آرنج: افت‌ها $270,\ 185,\ 45,\ 38$ است؛ بعد از $K=4$ شیب می‌شکند. سیلوئت $K=2$ را اول ($0.52$) و $K=4$ را دوم ($0.44$) می‌گذارد؛ DBI هم همین ترتیب را دارد ($0.71$ و $0.80$). $K=3$ در هر دو از $K=4$ بدتر است.<br>
+<b>پایداری.</b> $K=2$ ($0.99$) و $K=4$ ($0.95$) تکرارپذیرند؛ $K=3$ ($0.71$) ناپایدار است، یعنی بسته به نمونه مرز خوشه‌ها جابه‌جا می‌شود. این نشانه‌ی کلاسیک آن است که $K=3$ دارد یکی از دو خوشه‌ی واقعی را دلبخواهی نصف می‌کند.<br>
+<b>معنا.</b> دو خوشه برای طراحی کمپین کم‌اطلاع است (احتمالاً «فعال» و «غیرفعال»). چهار خوشه در سقف ظرفیت تیم است.<br>
+<b>پیشنهاد.</b> $K=4$، به شرط این‌که نیم‌رخ چهار خوشه (میانگین ویژگی‌ها و اندازه‌ها) از نظر کسب‌وکار قابل نام‌گذاری باشد. $K=2$ را به‌عنوان ساختار «درشت» گزارش می‌کنم و می‌گویم $K=4$ ریزترِ همان است.<br>
+<b>صداقت.</b> در گزارش می‌نویسم که معیارهای درونی $K=2$ را کمی بهتر می‌دانند، انتخاب $K=4$ به دلیل کاربرد و پایداری است، و این چهار گروه «بخش‌بندی مفید» هستند نه «چهار نوع واقعی مشتری». مقایسه با $K=5$ و $6$ را هم می‌آورم تا معلوم باشد چرا بیشتر نرفتیم.
+</details></div>
+
+<div class="exercise"><div class="et">تمرین ۱۱<span class="lvl l4">· 🔵 پژوهشگر</span></div>
+با <code>make_blobs</code> سه توده با انحراف معیارهای خیلی متفاوت بساز (مثلاً $0.3$، $1.0$ و $2.5$) و یک <span class="ltr">eps</span> پیدا کن که DBSCAN هر سه را درست جدا کند. اگر نشد، توضیح بده چرا. بعد <span class="ltr">k-distance plot</span> را رسم کن و ببین چند «زانو» دارد. در آخر همان داده را به <code>HDBSCAN</code> بده و مقایسه کن.
+<details><summary>راهنمایی</summary>
+احتمالاً هیچ <span class="ltr">eps</span> واحدی جواب نمی‌دهد: مقداری که توده‌ی فشرده را یک خوشه نگه می‌دارد بیشترِ توده‌ی پراکنده را نویز می‌کند، و مقداری که توده‌ی پراکنده را می‌گیرد توده‌های نزدیک را یکی می‌کند. این همان ضعف «چگالی‌های متفاوت» اسلاید است. در نمودار <span class="ltr">k-distance</span> به‌جای یک زانو چند پله می‌بینی، هر پله برای یک سطح چگالی. <code>sklearn.cluster.HDBSCAN</code> به‌جای یک <span class="ltr">eps</span> ثابت، سلسله‌مراتبی از چگالی‌ها می‌سازد و خوشه‌های پایدار را در سطح‌های مختلف برمی‌دارد. در گزارشت برای هر روش تعداد خوشه، تعداد نویز و ARI با توده‌های سازنده را بیاور، و بنویس ARI را فقط بعد از برازش نگاه کرده‌ای.
+</details></div>
+</section>
+
+<!-- ============================================================ 13 -->
+<section id="quiz">
+<h2><span class="num">۱۳</span> تست چهارگزینه‌ای</h2>
+<p>دوازده سؤال. گزینه‌ها هر بار درهم می‌شوند، پس می‌توانی چند بار بزنی.</p>
+<div class="quiz"></div>
+</section>
+
+<!-- ============================================================ 14 -->
+<section id="summary">
+<h2><span class="num">۱۴</span> جمع‌بندی و اصطلاح‌نامه</h2>
+
+<div class="box thm"><div class="bt">هفت چیزی که باید یادت بماند</div><ol>
+<li><b>خوشه کلاس نیست.</b> برچسب معنا را توصیف می‌کند، خوشه ساختار را. سه تعریف خوشه داریم: مرکزمحور، اتصال‌محور، چگالی‌محور؛ و فاصله، هندسه، چگالی، مقیاس و پارامترها خوشه را می‌سازند.</li>
+<li><b>K-Means:</b> <span class="ltr">initialize → assign → update → repeat</span>. اینرسی $J=\sum_i\lVert\mathbf x_i-\boldsymbol\mu_{c(i)}\rVert^2$ را کمینه می‌کند و فقط خوشه‌ی فشرده و محدب را خوب می‌بیند.</li>
+<li><b>$TSS=WCSS+BCSS$.</b> انسجام بیشتر یعنی جدایی بیشتر، ولی فقط به معنای مربعی؛ K-Means همه‌ی معیارهای کیفیت را بهینه نمی‌کند.</li>
+<li><b>اینرسی با $K$ همیشه کم می‌شود.</b> آرنج و سیلوئت ابزار تشخیصی‌اند؛ $K$ از معنا + چند معیار + پایداری می‌آید.</li>
+<li><b>سلسله‌مراتبی:</b> دندروگرام و ارتفاع بُرش. Single = نزدیک‌ترین جفت (زنجیره‌ای)، Complete = دورترین جفت (فشرده)، Average = میانگین، Ward = کمترین $\Delta WCSS=\frac{n_An_B}{n_A+n_B}\lVert\boldsymbol\mu_A-\boldsymbol\mu_B\rVert^2$.</li>
+<li><b>DBSCAN:</b> <span class="ltr">eps</span> و <span class="ltr">min_samples</span>؛ هسته، مرزی، نویز. شکل غیرمحدب را می‌گیرد و نویز را جدا می‌کند؛ با چگالی ناهمگون و بدون مقیاس‌بندی می‌شکند.</li>
+<li><b>ارزیابی:</b> $s=\frac{b-a}{\max(a,b)}$. سیلوئت و CH بالاتر بهتر، DBI پایین‌تر بهتر. ARI و NMI فقط با برچسب مرجعِ معنادار و فقط بعد از برازش. نمره‌ی درونیِ بالا شاهد است، نه حقیقت.</li>
+</ol></div>
+
+<div class="box note"><div class="bt">⏭ برای میان‌ترم ۱۰ آذر</div>
+از این جلسه چهار محاسبه‌ی دستی محتمل است: یک دور K-Means با اینرسی، وارسی $TSS=WCSS+BCSS$، سیلوئت یک نقطه، و ارتفاع ادغام‌ها با Single و Complete (یا نوع نقطه‌ها در DBSCAN). سؤال‌های مفهومی هم تقریباً همیشه روی یکی از چهار سوءبرداشت بخش ۱۰ ساخته می‌شوند. اگر وقت کم داری، مسئله‌های ۱ و ۲ بخش ۱۱ را روی کاغذ حل کن و جدول بخش ۸ را یک بار دیگر بخوان.
+</div>
+
+<div class="gloss">
+<div><b>unsupervised learning</b>: یادگیری بدون نظارت</div>
+<div><b>clustering</b>: خوشه‌بندی</div>
+<div><b>centroid-based</b>: مرکزمحور</div>
+<div><b>connectivity-based</b>: اتصال‌محور</div>
+<div><b>density-based</b>: چگالی‌محور</div>
+<div><b>centroid</b>: مرکز خوشه؛ میانگین اعضا</div>
+<div><b>medoid</b>: عضو نماینده؛ نقطه‌ای واقعی با کمترین مجموع فاصله تا بقیه</div>
+<div><b>inertia / WCSS</b>: اینرسی؛ مجموع مربعات درون‌خوشه‌ای</div>
+<div><b>BCSS</b>: مجموع مربعات بین‌خوشه‌ای</div>
+<div><b>TSS</b>: مجموع مربعات کل</div>
+<div><b>cohesion</b>: انسجام (فشردگی درون خوشه)</div>
+<div><b>separation</b>: جدایی (دوری خوشه‌ها از هم)</div>
+<div><b>elbow method</b>: روش آرنج</div>
+<div><b>non-convex cluster</b>: خوشه‌ی غیرمحدب</div>
+<div><b>Voronoi cell</b>: سلول ورونوی؛ ناحیه‌ی نزدیک‌تر به یک مرکز</div>
+<div><b>hierarchical clustering</b>: خوشه‌بندی سلسله‌مراتبی</div>
+<div><b>agglomerative</b>: تجمعی؛ از پایین به بالا</div>
+<div><b>dendrogram</b>: دندروگرام؛ درخت ادغام‌ها</div>
+<div><b>cut height</b>: ارتفاع بُرش</div>
+<div><b>linkage</b>: معیار پیوند؛ فاصله‌ی دو خوشه</div>
+<div><b>single / complete / average linkage</b>: پیوند تکی / کامل / میانگین</div>
+<div><b>chaining effect</b>: اثر زنجیره‌ای در پیوند تکی</div>
+<div><b>Ward linkage</b>: پیوند وارد؛ کمترین افزایش SSE درون‌خوشه‌ای</div>
+<div><b>eps</b>: شعاع همسایگی در DBSCAN</div>
+<div><b>min_samples (MinPts)</b>: آستانه‌ی چگالی</div>
+<div><b>core / border / noise point</b>: نقطه‌ی هسته / مرزی / نویز</div>
+<div><b>density-reachable</b>: دسترس‌پذیر چگالی</div>
+<div><b>density-connected</b>: متصل چگالی</div>
+<div><b>k-distance plot</b>: نمودار فاصله تا kامین همسایه</div>
+<div><b>internal validation</b>: ارزیابی درونی (بدون برچسب)</div>
+<div><b>external validation</b>: ارزیابی بیرونی (با برچسب مرجع)</div>
+<div><b>silhouette coefficient</b>: ضریب سیلوئت</div>
+<div><b>Calinski–Harabasz index</b>: شاخص CH؛ بالاتر بهتر</div>
+<div><b>Davies–Bouldin index</b>: شاخص DBI؛ پایین‌تر بهتر</div>
+<div><b>adjusted Rand index (ARI)</b>: شاخص رند تعدیل‌شده</div>
+<div><b>normalized mutual information (NMI)</b>: اطلاعات متقابل نرمال‌شده</div>
+<div><b>contingency table</b>: جدول توافقی خوشه و برچسب</div>
+<div><b>stability</b>: پایداری زیر تغییر seed، نمونه یا پارامتر</div>
+<div><b>cluster profile</b>: نیم‌رخ خوشه</div>
+</div>
+</section>
+</main>
+<script>
+const R=String.raw;
+window.QUIZ=[
+ {q:`خوشه‌های $\{1,3\}$ و $\{7,9,11\}$ را داریم. اینرسی (WCSS) چقدر است؟`, o:[`10`,`8`,`12`,`20`], a:0, e:R`میانگین‌ها $2$ و $9$ هستند. $WCSS=(1^2+1^2)+(2^2+0^2+2^2)=2+8=10$.`},
+ {q:R`برای یک خوشه‌بندی $TSS=200$ و $WCSS=50$ است. $BCSS$ و سهم جدایی کدام است؟`, o:[R`$150$ و $75\%$`,R`$250$ و $80\%$`,R`$150$ و $25\%$`,R`$4$ و $75\%$`], a:0, e:R`$BCSS=TSS-WCSS=150$ و سهم جدایی $150/200=75\%$. چون $TSS$ برای داده‌ی ثابت عوض نمی‌شود، هر واحدی که از $WCSS$ کم شود به $BCSS$ اضافه می‌شود.`},
+ {q:`چرا نمی‌شود فقط از روی کاهش اینرسی نتیجه گرفت که خوشه‌ی بیشتر همیشه بهتر است؟`, o:[R`چون اینرسی با افزایش $K$ معمولاً زیاد می‌شود`,`چون کاهش اینرسی لزوماً نشانه‌ی خوشه‌بندی معنادارتر نیست`,`چون K-Means از فاصله استفاده نمی‌کند`,`چون تعداد خوشه‌ها باید همیشه دو باشد`], a:1, e:R`اینرسی با افزایش $K$ تقریباً همیشه کم می‌شود و در $K=n$ صفر است؛ این کاهش خاصیت ریاضیِ معیار است، نه شاهد ساختار. (سؤال ۶۸ کوئیز استاد.)`},
+ {q:R`برای یک نقطه $a=2$ و $b=5$ است. ضریب سیلوئت آن چقدر است و چه معنایی دارد؟`, o:[R`$0.6$؛ خوب جدا شده`,R`$1.5$؛ عالی`,R`$-0.6$؛ در خوشه‌ی اشتباه`,R`$0.4$؛ روی مرز`], a:0, e:R`$s=\dfrac{b-a}{\max(a,b)}=\dfrac{3}{5}=0.6$. مثبت و دور از صفر یعنی نقطه به خوشه‌ی خودش خیلی نزدیک‌تر است تا به نزدیک‌ترین خوشه‌ی دیگر. سیلوئت هیچ‌وقت از $1$ بیشتر نمی‌شود.`},
+ {q:R`فاصله‌ی دو خوشه‌ی $\{1,2\}$ و $\{5,9\}$ با پیوند Single و Complete به ترتیب چقدر است؟`, o:[R`$3$ و $8$`,R`$8$ و $3$`,R`$5.5$ و $5.5$`,R`$4$ و $7$`], a:0, e:R`Single نزدیک‌ترین جفت را می‌گیرد: $d(2,5)=3$. Complete دورترین جفت را: $d(1,9)=8$. Average می‌شد $\tfrac{4+8+3+7}{4}=5.5$.`},
+ {q:R`خوشه‌ی $A$ چهار عضو و خوشه‌ی $B$ یک عضو دارد و فاصله‌ی میانگین‌هایشان $5$ است. هزینه‌ی ادغام Ward چقدر است؟`, o:[`20`,`25`,`100`,`5`], a:0, e:R`$\Delta WCSS=\dfrac{n_An_B}{n_A+n_B}\lVert\mu_A-\mu_B\rVert^2=\dfrac{4\times1}{5}\times25=20$.`},
+ {q:R`در DBSCAN با <span class="ltr">min_samples = 4</span>، نقطه‌ای در شعاع <span class="ltr">eps</span> خودش فقط ۲ نقطه (با خودش) دارد، ولی یکی از آن دو، نقطه‌ی هسته است. این نقطه چیست؟`, o:[`هسته`,`مرزی`,`نویز`,`مرکز خوشه`], a:1, e:`خودش هسته نیست (۲ کمتر از ۴ است) ولی در همسایگی یک هسته قرار دارد، پس مرزی است: به خوشه می‌پیوندد ولی نمی‌تواند آن را گسترش بدهد.`},
+ {q:R`اگر <span class="ltr">eps</span> را در DBSCAN خیلی کوچک بگیریم چه می‌شود؟`, o:[`همه‌ی نقطه‌ها یک خوشه می‌شوند`,`خوشه‌ها تکه‌تکه می‌شوند و نقطه‌های زیادی نویز علامت می‌خورند`,`تعداد خوشه‌ها دقیقاً برابر min_samples می‌شود`,`هیچ اثری ندارد چون فقط min_samples مهم است`], a:1, e:R`با شعاع کوچک کمتر نقطه‌ای به آستانه‌ی چگالی می‌رسد. در مثال دو هلال با <span class="ltr">eps = 0.05</span>، ۳۷۵ نقطه از ۴۰۰ نقطه نویز شدند. <span class="ltr">eps</span> خیلی بزرگ برعکس است: خوشه‌ها در هم ادغام می‌شوند.`},
+ {q:`کدام معیار «هرچه پایین‌تر، بهتر» است؟`, o:[`Silhouette`,`Calinski–Harabasz`,`Davies–Bouldin`,`ARI`], a:2, e:`DBI نسبت پراکندگی درون خوشه‌ها به فاصله‌ی مرکزهاست؛ کوچک‌تر یعنی خوشه‌های فشرده‌تر و جداتر. سیلوئت، CH و ARI هر سه بالاترشان بهتر است.`},
+ {q:`روی داده‌ی «دو هلال»، K-Means سیلوئت ۰٫۵۰ و ARI برابر ۰٫۴۹ دارد و DBSCAN سیلوئت ۰٫۳۹ و ARI برابر ۱. بهترین نتیجه‌گیری کدام است؟`, o:[`K-Means بهتر است چون سیلوئت بالاتری دارد`,`سیلوئت خوشه‌های محدب و فشرده را ترجیح می‌دهد و بالا بودنش تضمین درستی ساختار نیست`,`ARI اشتباه محاسبه شده چون نمی‌تواند از سیلوئت بیشتر باشد`,`DBSCAN همیشه از K-Means بهتر است`], a:1, e:`معیار درونی فرض خودش را درباره‌ی شکل خوشه دارد. هلال‌ها دراز و درهم‌قفل‌اند، پس خوشه‌بندی درست سیلوئت پایین‌تری می‌گیرد. «نمره‌ی درونیِ بالا شاهد مفیدی است، نه تضمین.»`},
+ {q:`کدام جمله درباره‌ی ARI و NMI درست است؟`, o:[`برای انتخاب K در داده‌ی بدون برچسب بهترین ابزارند`,`فقط وقتی برچسب مرجع معنادار داریم و فقط بعد از برازش برای مقایسه به کار می‌روند`,`باید برچسب‌ها را هنگام برازش به الگوریتم داد تا ARI بالا برود`,`هر دو همیشه بین ۰ و ۱ هستند`], a:1, e:`این‌ها معیار بیرونی‌اند: برچسب مرجع می‌خواهند و فقط برای تفسیر بعد از برازش مجازند. برچسب را به خوشه‌بندی نمی‌خورانیم. ARI می‌تواند منفی هم بشود.`},
+ {q:`تفاوت kNN و K-Means چیست؟`, o:[`هر دو خوشه‌بندی‌اند و فقط سرعتشان فرق دارد`,`kNN طبقه‌بندِ بانظارت با رأی همسایه‌هاست؛ K-Means خوشه‌بندِ بدون نظارت با مرکزهاست`,`kNN بدون نظارت است و K-Means بانظارت`,`در هر دو، K تعداد خوشه‌هاست`], a:1, e:`در kNN حرف k تعداد همسایه‌های برچسب‌داری است که رأی می‌دهند. در K-Means حرف K تعداد خوشه‌هاست و برچسبی در کار نیست.`}
+];
+
+window.PAGE_INIT=function(ML){
+  const {h,css,alpha,fa,fmt,L,Plot,slider,onResize}=ML;
+  const F=x=>fa(String(x)).replace(/\./g,"٫");
+  function rng(seed){ return function(){ seed|=0; seed=seed+0x6D2B79F5|0; let t=Math.imul(seed^seed>>>15,1|seed); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; }
+  function gauss(r){ const u=Math.max(1e-12,r()), v=r(); return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v); }
+  const PAL=()=>[css("--plot-c3"),css("--plot-c2"),css("--plot-c1"),css("--plot-c4"),css("--plot-diag"),css("--good"),css("--think"),css("--warn")];
+  function mkSel(ctr,lab,opts,val,fn){ const l=h("label"); l.append(lab+" "); const s=h("select"); opts.forEach(o=>{ const op=h("option",{value:o[0]},o[1]); if(o[0]===val) op.selected=true; s.appendChild(op); }); s.onchange=()=>fn(s.value); l.appendChild(s); ctr.appendChild(l); return s; }
+
+  /* ================= widget 1: interactive dendrogram ================= */
+  (function(){
+    const el=document.getElementById("w-linkage"); if(!el) return;
+    ML.shell(el,"🌿 دندروگرام تعاملی: نوع پیوند و ارتفاع بُرش",
+      "دوازده نقطه در صفحه: سه گروه و یک نقطه‌ی «پل» بین دو گروه. نوع پیوند را عوض کن و ببین درخت چه شکلی می‌شود؛ بعد خط بُرش را بالا و پایین ببر. شماره‌ی هر نقطه در هر دو نمودار یکی است. برای Ward محور عمودی همان افزایش WCSS است.");
+    let method="single", seed=5, frac=0.45, pts=[], tree=null, maxH=1, heights=[];
+    function makePts(){
+      const r=rng(seed), P=[];
+      for(const [cx,cy,m] of [[-2.5,-1.3,4],[0.5,1.7,4],[2.7,-0.9,3]])
+        for(let i=0;i<m;i++) P.push([cx+0.5*gauss(r), cy+0.5*gauss(r)]);
+      P.push([-1.0+0.2*gauss(r), 0.2+0.2*gauss(r)]);
+      return P;
+    }
+    const d2=(a,b)=>(a[0]-b[0])*(a[0]-b[0])+(a[1]-b[1])*(a[1]-b[1]);
+    const mean=I=>{ let sx=0,sy=0; for(const k of I){ sx+=pts[k][0]; sy+=pts[k][1]; } return [sx/I.length,sy/I.length]; };
+    function build(){
+      let cl=pts.map((p,i)=>({leaf:true,idx:[i],h:0}));
+      heights=[];
+      while(cl.length>1){
+        let best=null;
+        for(let i=0;i<cl.length;i++) for(let j=i+1;j<cl.length;j++){
+          const A=cl[i].idx, B=cl[j].idx; let v;
+          if(method==="ward"){ v=A.length*B.length/(A.length+B.length)*d2(mean(A),mean(B)); }
+          else{ let mn=Infinity,mx=0,sm=0;
+            for(const a of A) for(const b of B){ const d=Math.sqrt(d2(pts[a],pts[b])); if(d<mn) mn=d; if(d>mx) mx=d; sm+=d; }
+            v=method==="single"?mn:(method==="complete"?mx:sm/(A.length*B.length)); }
+          if(!best||v<best.v) best={i,j,v};
+        }
+        const a=cl[best.i], b=cl[best.j];
+        const node={leaf:false,idx:a.idx.concat(b.idx),h:best.v,Lc:a,Rc:b};
+        heights.push(best.v);
+        cl=cl.filter((_,k)=>k!==best.i&&k!==best.j); cl.push(node);
+      }
+      tree=cl[0]; maxH=tree.h||1;
+      let slot=0; (function lay(nd){ if(nd.leaf){ nd.x=slot++; return; } lay(nd.Lc); lay(nd.Rc); nd.x=(nd.Lc.x+nd.Rc.x)/2; })(tree);
+    }
+    function cutLabels(c){ const lab=new Array(pts.length).fill(0); let k=0;
+      (function go(nd){ if(nd.leaf||nd.h<=c){ for(const i of nd.idx) lab[i]=k; k++; } else { go(nd.Lc); go(nd.Rc); } })(tree);
+      return {lab,k}; }
+
+    const ctr=h("div",{class:"controls"});
+    mkSel(ctr,"پیوند:",[["single","Single (نزدیک‌ترین جفت)"],["complete","Complete (دورترین جفت)"],["average","Average (میانگین)"],["ward","Ward (کمترین ΔWCSS)"]],method,v=>{method=v;build();draw();});
+    ctr.append(slider("ارتفاع بُرش (درصد از بلندترین ادغام):",0,1.05,0.01,frac,v=>{frac=v;draw();},v=>Math.round(v*100)+"%"));
+    const nb=h("button",{class:"btn ghost",type:"button"},"نقطه‌های تازه"); nb.onclick=()=>{ seed=(seed*7+13)%9973; pts=makePts(); build(); draw(); }; ctr.appendChild(nb);
+    el.appendChild(ctr);
+    const grid=h("div",{class:"canvases"}); const cv1=h("canvas"), cv2=h("canvas"); grid.append(cv1,cv2); el.appendChild(grid);
+    const ro=h("div",{class:"readout"}); el.appendChild(ro);
+
+    function draw(){
+      const c=frac*maxH, {lab,k}=cutLabels(c), pal=PAL();
+      const P=new Plot(cv1,[-4.5,4.5],[-4,4],{l:34,r:10,t:10,b:26});
+      P.axes("ویژگی ۱","ویژگی ۲",{xstep:2,ystep:2,xfmt:v=>fa(v),yfmt:v=>fa(v)});
+      pts.forEach((p,i)=>{ P.dot(p[0],p[1],pal[lab[i]%pal.length],5); P.text(p[0],p[1],String(i+1),css("--ink-2"),"center",-8); });
+      const n=pts.length;
+      const D=new Plot(cv2,[-0.7,n-0.3],[0,maxH*1.1],{l:44,r:10,t:10,b:26});
+      D.axes("",method==="ward"?"ΔWCSS":"ارتفاع ادغام",{xstep:100,yfmt:v=>fmt(v,2)});
+      (function seg(nd){ if(nd.leaf) return;
+        D.line([[nd.Lc.x,nd.Lc.h],[nd.Lc.x,nd.h],[nd.Rc.x,nd.h],[nd.Rc.x,nd.Rc.h]],css("--plot-c1"),2); seg(nd.Lc); seg(nd.Rc); })(tree);
+      (function leaf(nd){ if(nd.leaf){ D.text(nd.x,0,String(nd.idx[0]+1),pal[lab[nd.idx[0]]%pal.length],"center",14); return; } leaf(nd.Lc); leaf(nd.Rc); })(tree);
+      D.hline(c,css("--plot-c2"),[6,4]);
+      const names={single:"Single",complete:"Complete",average:"Average",ward:"Ward"};
+      ro.textContent=`پیوند: ${L(names[method])} · ارتفاع بُرش: ${F(c.toFixed(2))} · تعداد خوشه‌ها: ${F(k)}\n`+
+        `ارتفاع ادغام‌ها به ترتیب: ${L(heights.map(v=>v.toFixed(2)).join("  "))}\n`+
+        (method==="single"?"در Single نقطه‌ی پل دو گروه را زودتر از بقیه‌ی پیوندها به هم می‌چسباند (اثر زنجیره‌ای).":
+         method==="complete"?"در Complete ارتفاع ادغام یعنی قطر خوشه‌ی حاصل؛ خوشه‌ها فشرده می‌مانند.":
+         method==="average"?"Average بین Single و Complete می‌افتد.":
+         "در Ward پرش بزرگِ آخر یعنی ادغام دو گروهِ واقعاً جدا؛ همان جایی که باید بُرید.");
+    }
+    pts=makePts(); build(); onResize(cv1,draw); draw();
+  })();
+
+  /* ================= widget 2: DBSCAN explorer ================= */
+  (function(){
+    const el=document.getElementById("w-dbscan"); if(!el) return;
+    ML.shell(el,"🔎 کاوشگر DBSCAN: شعاع همسایگی، آستانه‌ی چگالی و نویز",
+      "نمودار چپ: نقطه‌های توپُر هسته‌اند، حلقه‌ها مرزی و ضربدرهای خاکستری نویز. دایره‌ی گوشه‌ی پایین اندازه‌ی eps را نشان می‌دهد. نمودار راست: تعداد خوشه‌ها (خط) و سهم نویز (سایه؛ سقف نمودار = ۱۰۰٪) برای همه‌ی مقدارهای eps با همین min_samples.");
+    let kind="moons", eps=0.45, ms=5, seed=3, P=[];
+    function make(){
+      const r=rng(seed); P=[];
+      if(kind==="moons"){
+        for(let i=0;i<110;i++){ const t=Math.PI*r(); P.push([2*Math.cos(t)-1+0.14*gauss(r), 2*Math.sin(t)-0.5+0.14*gauss(r)]); }
+        for(let i=0;i<110;i++){ const t=Math.PI*r(); P.push([2*(1-Math.cos(t))-1+0.14*gauss(r), 2*(0.5-Math.sin(t))-0.5+0.14*gauss(r)]); }
+      } else if(kind==="density"){
+        for(let i=0;i<80;i++) P.push([-2.3+0.2*gauss(r), 1.5+0.2*gauss(r)]);
+        for(let i=0;i<80;i++) P.push([0.2+0.5*gauss(r), -1.5+0.5*gauss(r)]);
+        for(let i=0;i<70;i++) P.push([2.3+0.95*gauss(r), 1.7+0.95*gauss(r)]);
+      } else {
+        for(let i=0;i<90;i++) P.push([-1.6+0.36*gauss(r), -0.4+0.36*gauss(r)]);
+        for(let i=0;i<90;i++) P.push([1.6+0.36*gauss(r), 0.9+0.36*gauss(r)]);
+        for(let i=0;i<45;i++) P.push([-3.6+7.2*r(), -3.6+7.2*r()]);
+      }
+    }
+    function run(e,m){
+      const n=P.length, nb=[], e2=e*e;
+      for(let i=0;i<n;i++){ const a=[]; for(let j=0;j<n;j++){ const dx=P[i][0]-P[j][0], dy=P[i][1]-P[j][1]; if(dx*dx+dy*dy<=e2) a.push(j); } nb.push(a); }
+      const core=nb.map(a=>a.length>=m), lab=new Array(n).fill(-1); let k=0;
+      for(let i=0;i<n;i++){ if(!core[i]||lab[i]!==-1) continue; const st=[i]; lab[i]=k;
+        while(st.length){ const u=st.pop(); for(const v of nb[u]){ if(lab[v]===-1){ lab[v]=k; if(core[v]) st.push(v); } } }
+        k++; }
+      return {lab,core,k};
+    }
+    const ctr=h("div",{class:"controls"});
+    mkSel(ctr,"داده:",[["moons","دو هلال"],["density","سه توده با چگالی متفاوت"],["noise","دو توده + نقطه‌های پراکنده"]],kind,v=>{kind=v;make();draw();});
+    ctr.append(slider("eps:",0.05,2,0.05,eps,v=>{eps=v;draw();},v=>v.toFixed(2)));
+    ctr.append(slider("min_samples:",2,15,1,ms,v=>{ms=v;draw();},v=>String(v)));
+    const nb=h("button",{class:"btn ghost",type:"button"},"نمونه‌ی تازه"); nb.onclick=()=>{ seed=(seed*7+13)%9973; make(); draw(); }; ctr.appendChild(nb);
+    el.appendChild(ctr);
+    const grid=h("div",{class:"canvases"}); const cv1=h("canvas"), cv2=h("canvas"); grid.append(cv1,cv2); el.appendChild(grid);
+    el.appendChild(h("div",{class:"legend"},`<span>● هسته</span><span>○ مرزی</span><span>× نویز</span><span><i style="background:${css("--plot-c1")}"></i>تعداد خوشه‌ها</span><span><i style="background:${css("--ink-3")}"></i>سهم نویز</span>`));
+    const ro=h("div",{class:"readout"}); el.appendChild(ro);
+
+    function draw(){
+      const {lab,core,k}=run(eps,ms), pal=PAL(), n=P.length;
+      const S=new Plot(cv1,[-4,4],[-4,4],{l:34,r:10,t:10,b:26});
+      S.axes("ویژگی ۱","ویژگی ۲",{xstep:2,ystep:2,xfmt:v=>fa(v),yfmt:v=>fa(v)});
+      const c=S.ctx; let nc=0, nbd=0, nn=0;
+      for(let i=0;i<n;i++){
+        const X=S.X(P[i][0]), Y=S.Y(P[i][1]);
+        if(lab[i]===-1){ nn++; c.strokeStyle=css("--ink-3"); c.lineWidth=1.2; c.beginPath(); c.moveTo(X-3,Y-3); c.lineTo(X+3,Y+3); c.moveTo(X-3,Y+3); c.lineTo(X+3,Y-3); c.stroke(); }
+        else if(core[i]){ nc++; c.fillStyle=pal[lab[i]%pal.length]; c.beginPath(); c.arc(X,Y,3.4,0,7); c.fill(); }
+        else { nbd++; c.strokeStyle=pal[lab[i]%pal.length]; c.lineWidth=1.8; c.beginPath(); c.arc(X,Y,3.6,0,7); c.stroke(); }
+      }
+      const rpx=Math.abs(S.X(eps)-S.X(0));
+      c.strokeStyle=css("--plot-fn"); c.lineWidth=1.2; c.setLineDash([4,3]); c.beginPath(); c.arc(S.X(-3.1),S.Y(-3.1),rpx,0,7); c.stroke(); c.setLineDash([]);
+      c.fillStyle=css("--plot-fn"); c.beginPath(); c.arc(S.X(-3.1),S.Y(-3.1),2,0,7); c.fill();
+
+      const grid=[]; for(let e=0.05;e<=2.0001;e+=0.05) grid.push(+e.toFixed(2));
+      const res=grid.map(e=>{ const r=run(e,ms); return [e,r.k,r.lab.filter(v=>v===-1).length/n]; });
+      const ymax=Math.max(4,Math.min(14,Math.max(...res.map(r=>r[1]))+1));
+      const C=new Plot(cv2,[0,2.05],[0,ymax],{l:34,r:10,t:10,b:30});
+      C.area(res.map(r=>[r[0],r[2]*ymax]),alpha(css("--ink-3"),0.22));
+      C.axes("eps","تعداد خوشه‌ها",{xstep:0.5,ystep:ymax>8?2:1,yfmt:v=>fa(v)});
+      C.line(res.map(r=>[r[0],Math.min(r[1],ymax)]),css("--plot-c1"),2.2);
+      C.vline(eps,css("--plot-c2"),[6,4]);
+      ro.textContent=`${L("eps = "+eps.toFixed(2)+" , min_samples = "+ms)} · خوشه‌ها: ${F(k)} · هسته: ${F(nc)} · مرزی: ${F(nbd)} · نویز: ${F(nn)} (${F((100*nn/n).toFixed(0))}٪)\n`+
+        (k===0?"هیچ نقطه‌ای به آستانه‌ی چگالی نرسیده؛ همه نویزند. eps را بزرگ‌تر یا min_samples را کوچک‌تر کن.":
+         kind==="density"?"با چگالی‌های متفاوت، مقداری از eps که توده‌ی فشرده را نگه می‌دارد توده‌ی پراکنده را نویز می‌کند؛ یک eps برای هر سه پیدا نمی‌شود.":
+         kind==="noise"?"نقطه‌های پراکنده باید نویز بمانند. eps را آن‌قدر بالا ببر تا دو توده از راه همین نقطه‌ها به هم وصل شوند.":
+         "پنجره‌ای از eps که دقیقاً دو خوشه می‌دهد را در نمودار راست پیدا کن؛ بیرون آن یا تکه‌تکه می‌شود یا یکی.");
+    }
+    make(); onResize(cv1,draw); draw();
+  })();
+};
+</script>
+</body>
+</html>
