@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>جلسه 1 · اعداد مختلط: فرم قطبی، اویلر، دموآور، ریشه‌ها و توابع مقدماتی</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css"><link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/katex/katex.min.js"></script><script defer src="assets/katex/auto-render.min.js"></script><script defer src="assets/app.js"></script>
+<style>
+.mono{font-family:ui-monospace,Consolas,monospace;direction:ltr;unicode-bidi:isolate;font-size:.92em}
+table.num td,table.num th{text-align:center}
+table.num td:first-child,table.num th:first-child{text-align:start}
+.fig svg text{direction:ltr;unicode-bidi:bidi-override;font-family:Vazirmatn,Tahoma,sans-serif}
+.steps2 li{margin:.25em 0}
+</style>
+</head>
+<body data-session="1">
+<main>
+<section class="hero">
+  <div class="kicker">جلسه‌ی ۱ از ۸ · بخش الف · سؤال‌های ۱ تا ۳ نمونه‌سوال استاد از همین جلسه است</div>
+  <h1>اعداد مختلط: فرم قطبی، اویلر، دموآور، ریشه‌ها و توابع مقدماتی</h1>
+  <p class="lead">«بخش اول» نمونه‌سوال‌های استاد سه سؤال دارد: حل $z^3=1+i$، حساب کردن $\mathrm{Re}\big(\frac{2+i}{3-2i}\big)$ و اثبات فرمول مجموع $1+\cos\theta+\dots+\cos n\theta$. هر سه با چهار ابزار این جلسه حل می‌شوند: مزدوج، فرم قطبی، فرمول اویلر و دموآور. این جلسه را کامل بخوان؛ نمره‌ی آسانِ امتحان این‌جاست.</p>
+  <div class="meta"><span>⏱ زمان پیشنهادی: ۱ ساعت و ۱۵ دقیقه</span><span>📚 منبع: جزوه‌ی کلاس ص ۱ تا ۴، فصل ۱ کتاب پورنکی</span><span>🎯 در امتحان: تقریباً قطعی</span></div>
+  <div class="goals"><b>بعد از این جلسه باید بتوانی:</b><ul><li>عدد مختلط را بین فرم جبری $a+bi$ و فرم قطبی $re^{i\theta}$ جابه‌جا کنی و آرگومان را در ربع درست بگذاری.</li><li>تقسیم را با ضرب در مزدوج انجام بدهی و قسمت حقیقی و موهومی را جدا کنی.</li><li>با دموآور توان‌های بزرگ مثل $(1+i)^{20}$ را بدون بسط حساب کنی.</li><li>همه‌ی $n$ ریشه‌ی $z^n=w$ را بنویسی و روی دایره نشان بدهی.</li><li>$e^z$، $\sin z$، $\cos z$، $\sinh$، $\cosh$، $\ln z$ و $a^z$ را برای ورودی مختلط حساب کنی.</li><li>فرمول جمع $\sum\cos k\theta$ را با سری هندسیِ $e^{ik\theta}$ ثابت کنی.</li></ul></div>
+  <nav class="toc"></nav>
+</section>
+
+<section id="algebra">
+<h2><span class="num">۱</span> تعریف و جبر اعداد مختلط <span class="tag core">پایه</span></h2>
+<p>عدد مختلط را به شکل $z=a+bi$ می‌نویسیم که $a,b$ حقیقی‌اند و $i^2=-1$. به $a$ «قسمت حقیقی» ($\mathrm{Re}\,z$) و به $b$ «قسمت موهومی» ($\mathrm{Im}\,z$) می‌گوییم. دقت کن: $\mathrm{Im}\,z$ خودِ عدد $b$ است، نه $bi$.</p>
+
+<div class="box def"><div class="bt">مزدوج و قدرمطلق</div>
+$\bar z=a-bi$ و $|z|=\sqrt{a^2+b^2}$. مهم‌ترین اتحاد: $$z\,\bar z=a^2+b^2=|z|^2 .$$
+از این‌جا: $\mathrm{Re}\,z=\dfrac{z+\bar z}{2}$ و $\mathrm{Im}\,z=\dfrac{z-\bar z}{2i}$، و $\overline{z_1z_2}=\bar z_1\bar z_2$، $|z_1z_2|=|z_1||z_2|$.
+</div>
+
+<div class="box ex"><div class="bt">نمونه‌سوال ۲ استاد: $\mathrm{Re}\left(\dfrac{2+i}{3-2i}\right)$</div>
+صورت و مخرج را در مزدوج مخرج ضرب کن:
+$$\frac{2+i}{3-2i}\cdot\frac{3+2i}{3+2i}=\frac{6+4i+3i+2i^2}{9+4}=\frac{4+7i}{13}.$$
+پس $\mathrm{Re}=\dfrac{4}{13}$ و $\mathrm{Im}=\dfrac{7}{13}$.
+</div>
+
+<div class="box mistake"><div class="bt">✗ اشتباه رایج</div>
+در مخرج بنویسی $9-4$. ضرب در مزدوج همیشه مخرج را به $a^2+b^2$ می‌برد (علامت مثبت)، چون $(3-2i)(3+2i)=9-4i^2=9+4$.
+</div>
+</section>
+
+<section id="polar">
+<h2><span class="num">۲</span> فرم قطبی و فرمول اویلر <span class="tag core">پایه</span></h2>
+<p>نقطه‌ی $(a,b)$ را در صفحه با فاصله تا مبدأ $r=|z|$ و زاویه با محور حقیقی $\theta=\arg z$ مشخص می‌کنیم: $a=r\cos\theta$ و $b=r\sin\theta$.</p>
+<div class="box thm"><div class="bt">فرمول اویلر</div>
+$$e^{i\theta}=\cos\theta+i\sin\theta\qquad\Longrightarrow\qquad z=r(\cos\theta+i\sin\theta)=re^{i\theta}.$$
+(از سری تیلور: $e^{x}=1+x+\frac{x^2}{2!}+\cdots$ با $x=i\theta$؛ جمله‌های زوج $\cos$ و جمله‌های فرد $i\sin$ را می‌سازند.)
+</div>
+
+<div class="box warn"><div class="bt">⚠ آرگومان را در ربع درست بگذار</div>
+$\tan^{-1}(b/a)$ فقط زاویه‌ای بین $-\frac{\pi}{2}$ و $\frac{\pi}{2}$ می‌دهد. اگر $a&lt;0$ باشد، $\pi$ اضافه کن. مثال: $z=-1+i$ در ربع دوم است، پس $\theta=\frac{3\pi}{4}$، نه $-\frac{\pi}{4}$.
+</div>
+
+<div class="tablewrap"><table class="num"><thead><tr><th>عدد</th><th>$r$</th><th>$\theta$</th><th>فرم قطبی</th></tr></thead><tbody>
+<tr><td>$1+i$</td><td>$\sqrt2$</td><td>$\pi/4$</td><td>$\sqrt2\,e^{i\pi/4}$</td></tr>
+<tr><td>$1+\sqrt3\,i$</td><td>$2$</td><td>$\pi/3$</td><td>$2e^{i\pi/3}$</td></tr>
+<tr><td>$\sqrt3-i$</td><td>$2$</td><td>$-\pi/6$</td><td>$2e^{-i\pi/6}$</td></tr>
+<tr><td>$-1$</td><td>$1$</td><td>$\pi$</td><td>$e^{i\pi}$</td></tr>
+<tr><td>$i$</td><td>$1$</td><td>$\pi/2$</td><td>$e^{i\pi/2}$</td></tr>
+<tr><td>$-2i$</td><td>$2$</td><td>$-\pi/2$</td><td>$2e^{-i\pi/2}$</td></tr>
+</tbody></table></div>
+
+<div class="box thm"><div class="bt">ضرب و تقسیم در فرم قطبی</div>
+$$z_1z_2=r_1r_2\,e^{i(\theta_1+\theta_2)},\qquad \frac{z_1}{z_2}=\frac{r_1}{r_2}\,e^{i(\theta_1-\theta_2)}.$$
+قدرمطلق‌ها ضرب می‌شوند و زاویه‌ها جمع. یعنی ضرب در $e^{i\alpha}$ همان دوران به اندازه‌ی $\alpha$ است.
+</div>
+</section>
+
+<section id="demoivre">
+<h2><span class="num">۳</span> دموآور و توان‌های بزرگ <span class="tag exam">امتحانی</span></h2>
+<div class="box thm"><div class="bt">قضیه‌ی دموآور</div>
+$$\big(re^{i\theta}\big)^n=r^ne^{in\theta}\quad\Longleftrightarrow\quad(\cos\theta+i\sin\theta)^n=\cos n\theta+i\sin n\theta.$$
+</div>
+
+<div class="box ex"><div class="bt">مثال کلاس: $(1+i)^{20}$</div>
+راه اول (قطبی): $(1+i)^{20}=(\sqrt2)^{20}e^{i\,20\pi/4}=2^{10}e^{5\pi i}=1024\cdot(-1)=-1024$.<br>
+راه دوم (ترفند کلاس): $(1+i)^2=1+2i-1=2i$، پس $(1+i)^{20}=(2i)^{10}=2^{10}i^{10}=1024\cdot(-1)=-1024$.
+</div>
+
+<div class="box ex"><div class="bt">مثال کلاس: $(1+\sqrt3\,i)^{10}$</div>
+$1+\sqrt3 i=2e^{i\pi/3}$، پس توان دهم $=2^{10}e^{i10\pi/3}=1024\,e^{i4\pi/3}=1024\left(-\tfrac12-\tfrac{\sqrt3}{2}i\right)=-512-512\sqrt3\,i$.
+</div>
+
+<div class="box ex"><div class="bt">اتحادهای مثلثاتی با دموآور</div>
+$(\cos\theta+i\sin\theta)^2=\cos2\theta+i\sin2\theta$. سمت چپ را بسط بده: $\cos^2\theta-\sin^2\theta+2i\sin\theta\cos\theta$. قسمت‌های حقیقی و موهومی را برابر بگذار:
+$\cos2\theta=\cos^2\theta-\sin^2\theta$ و $\sin2\theta=2\sin\theta\cos\theta$. با توان ۳ همین کار $\cos3\theta=4\cos^3\theta-3\cos\theta$ را می‌دهد.
+</div>
+</section>
+
+<section id="roots">
+<h2><span class="num">۴</span> ریشه‌های $n$ام <span class="tag exam">نمونه‌سوال ۱</span></h2>
+<p>معادله‌ی $z^n=w$ با $w=\rho e^{i\varphi}\neq0$ دقیقاً $n$ جواب دارد. $z=re^{i\theta}$ بگذار: $r^ne^{in\theta}=\rho e^{i\varphi}$. قدرمطلق‌ها برابرند و زاویه‌ها تا مضرب $2\pi$:</p>
+$$r=\sqrt[n]{\rho},\qquad n\theta=\varphi+2k\pi\ \Rightarrow\ \theta_k=\frac{\varphi+2k\pi}{n},\quad k=0,1,\dots,n-1.$$
+<p>ریشه‌ها رأس‌های یک $n$ضلعی منتظم روی دایره‌ای به شعاع $\sqrt[n]{\rho}$ هستند و فاصله‌ی زاویه‌ای هر دو ریشه‌ی پشت‌سرهم $\frac{2\pi}{n}$ است. مجموع همه‌ی ریشه‌ها (برای $n\ge2$) صفر است.</p>
+
+<div class="box ex"><div class="bt">نمونه‌سوال ۱ استاد: $z^3=1+i$</div>
+$1+i=\sqrt2\,e^{i\pi/4}$. پس $r^3=\sqrt2\Rightarrow r=2^{1/6}$ و $3\theta=\frac{\pi}{4}+2k\pi\Rightarrow\theta_k=\frac{\pi}{12}+\frac{2k\pi}{3}$.
+$$z_0=2^{1/6}e^{i\pi/12},\quad z_1=2^{1/6}e^{i\,3\pi/4},\quad z_2=2^{1/6}e^{i\,17\pi/12}.$$
+($\frac{\pi}{12}+\frac{8\pi}{12}=\frac{9\pi}{12}=\frac{3\pi}{4}$ و $\frac{\pi}{12}+\frac{16\pi}{12}=\frac{17\pi}{12}$.) $z_1=2^{1/6}\left(-\tfrac{\sqrt2}{2}+\tfrac{\sqrt2}{2}i\right)=2^{-1/3}(-1+i)$ را هم می‌شود جبری نوشت.
+</div>
+
+<div class="box ex"><div class="bt">تمرین آخر (۱-ب): $z^4=1+i$</div>
+$r=2^{1/8}$ و $\theta_k=\frac{\pi}{16}+\frac{k\pi}{2}$ برای $k=0,1,2,3$: یعنی زاویه‌های $\frac{\pi}{16},\frac{9\pi}{16},\frac{17\pi}{16},\frac{25\pi}{16}$.
+</div>
+
+<div class="box mistake"><div class="bt">✗ اشتباه رایج</div>
+نوشتن $\theta=\frac{\pi}{12}+2k\pi$ (تقسیم نکردن $2k\pi$ بر $n$). در این صورت همه‌ی $k$ها یک جواب می‌دهند و فقط یک ریشه پیدا می‌کنی. فرمول درست: $\theta_k=\frac{\varphi}{n}+\frac{2k\pi}{n}$.
+</div>
+
+<div class="box ex"><div class="bt">مثال حل تمرین: ریشه‌های $(z+1)^5=z^5$ روی خط $\mathrm{Re}\,z=-\tfrac12$ هستند</div>
+$\left(\frac{z+1}{z}\right)^5=1\Rightarrow 1+\frac1z=e^{2k\pi i/5}$ با $k=1,2,3,4$ ($k=0$ جواب نمی‌دهد). پس $\frac1z=e^{i\alpha}-1$ با $\alpha=\frac{2k\pi}{5}$ و
+$$z=\frac{1}{e^{i\alpha}-1}=\frac{e^{-i\alpha/2}}{e^{i\alpha/2}-e^{-i\alpha/2}}=\frac{e^{-i\alpha/2}}{2i\sin(\alpha/2)}=-\frac12-\frac{i}{2}\cot\frac{\alpha}{2}.$$
+قسمت حقیقی همیشه $-\tfrac12$ است.
+</div>
+</section>
+
+<section id="elem">
+<h2><span class="num">۵</span> توابع مقدماتی مختلط <span class="tag core">پایه</span></h2>
+<div class="box def"><div class="bt">تعریف‌ها</div>
+<ul>
+<li>$e^{z}=e^{x+iy}=e^x(\cos y+i\sin y)$؛ پس $|e^z|=e^x$ و $e^z$ هیچ‌وقت صفر نیست. $e^z$ با دوره‌ی $2\pi i$ متناوب است.</li>
+<li>$\cos z=\dfrac{e^{iz}+e^{-iz}}{2}$ و $\sin z=\dfrac{e^{iz}-e^{-iz}}{2i}$.</li>
+<li>$\cosh z=\dfrac{e^{z}+e^{-z}}{2}$ و $\sinh z=\dfrac{e^{z}-e^{-z}}{2}$.</li>
+<li>$\ln z=\ln|z|+i\arg z$ (چندمقداری: $+2k\pi i$؛ مقدار اصلی با $-\pi&lt;\arg z\le\pi$).</li>
+<li>$a^{z}=e^{z\ln a}$.</li>
+</ul></div>
+
+<div class="box thm"><div class="bt">پلِ بین مثلثاتی و هذلولوی (کلاس روی آن تأکید کرد)</div>
+$$\cosh(i\theta)=\cos\theta,\qquad \sinh(i\theta)=i\sin\theta,\qquad \sin(i\theta)=i\sinh\theta,\qquad \cos(i\theta)=\cosh\theta .$$
+و با فرمول جمع زاویه‌ها:
+$$\sin(x+iy)=\sin x\cosh y+i\cos x\sinh y,\qquad \cos(x+iy)=\cos x\cosh y-i\sin x\sinh y.$$
+</div>
+
+<div class="box ex"><div class="bt">تمرین آخر (۱-الف): $\mathrm{Im}\big(\cosh(2i)+\sin(1+i)\big)$ و $\mathrm{Re}\big(2^{i}+\frac{5+i}{6-i}\big)$</div>
+$\cosh(2i)=\cos2$ حقیقی است. $\sin(1+i)=\sin1\cosh1+i\cos1\sinh1$. پس $\mathrm{Im}=\cos1\,\sinh1\approx0.635$.<br>
+$2^{i}=e^{i\ln2}=\cos(\ln2)+i\sin(\ln2)$ و $\frac{5+i}{6-i}=\frac{(5+i)(6+i)}{37}=\frac{29+11i}{37}$. پس $\mathrm{Re}=\cos(\ln2)+\frac{29}{37}\approx0.769+0.784=1.553$.
+</div>
+
+<div class="box ex"><div class="bt">مثال کلاس: $i^{i}$ و $2^{i}$</div>
+$i=e^{i\pi/2}$، پس $i^{i}=e^{i\cdot i\pi/2}=e^{-\pi/2}\approx0.208$ (عددی حقیقی!). در حالت کلی $i^i=e^{-\pi/2-2k\pi}$.
+</div>
+
+<div class="box ex"><div class="bt">مثال کلاس: $\sin\left(\frac{i\pi}{4}\right)$</div>
+$\sin(i\theta)=i\sinh\theta$، پس $\sin\left(\frac{i\pi}{4}\right)=i\sinh\frac{\pi}{4}$.
+</div>
+
+<div class="box mistake"><div class="bt">✗ اشتباه رایج</div>
+فکر کنی $|\sin z|\le1$ و $|\cos z|\le1$. برای مختلط درست نیست: $\cos(iy)=\cosh y$ برای $y$ بزرگ هر عددی می‌شود.
+</div>
+</section>
+
+<section id="sum">
+<h2><span class="num">۶</span> مجموع $1+\cos\theta+\dots+\cos n\theta$ <span class="tag exam">نمونه‌سوال ۳</span></h2>
+<div class="box thm"><div class="bt">حکم</div>
+$$1+\cos\theta+\cos2\theta+\dots+\cos n\theta=\frac12+\frac{\sin\left(n+\frac12\right)\theta}{2\sin\frac{\theta}{2}}\qquad(\theta\neq2k\pi).$$
+</div>
+<details class="proofd" open><summary>اثبات (همان چیزی که سر جلسه باید بنویسی)</summary>
+<p>۱) مجموع را قسمت حقیقی یک سری هندسی بنویس: $\displaystyle S=\sum_{k=0}^{n}\cos k\theta=\mathrm{Re}\sum_{k=0}^{n}e^{ik\theta}$.</p>
+<p>۲) سری هندسی با قدر نسبت $q=e^{i\theta}\neq1$: $\displaystyle\sum_{k=0}^{n}q^k=\frac{q^{n+1}-1}{q-1}=\frac{e^{i(n+1)\theta}-1}{e^{i\theta}-1}.$</p>
+<p>۳) ترفند «نصف زاویه»: از صورت $e^{i(n+1)\theta/2}$ و از مخرج $e^{i\theta/2}$ بیرون بکش و از $e^{i\alpha}-e^{-i\alpha}=2i\sin\alpha$ استفاده کن:
+$$\frac{e^{i(n+1)\theta/2}\cdot2i\sin\frac{(n+1)\theta}{2}}{e^{i\theta/2}\cdot2i\sin\frac{\theta}{2}}=e^{in\theta/2}\,\frac{\sin\frac{(n+1)\theta}{2}}{\sin\frac{\theta}{2}}.$$</p>
+<p>۴) قسمت حقیقی: $\displaystyle S=\frac{\cos\frac{n\theta}{2}\,\sin\frac{(n+1)\theta}{2}}{\sin\frac{\theta}{2}}$.</p>
+<p>۵) ضرب به جمع: $2\cos A\sin B=\sin(A+B)-\sin(A-B)$ با $A=\frac{n\theta}{2}$ و $B=\frac{(n+1)\theta}{2}$ می‌دهد $\sin\left(n+\tfrac12\right)\theta+\sin\frac{\theta}{2}$. پس
+$$S=\frac{\sin\left(n+\frac12\right)\theta+\sin\frac\theta2}{2\sin\frac\theta2}=\frac12+\frac{\sin\left(n+\frac12\right)\theta}{2\sin\frac\theta2}.\ \blacksquare$$</p>
+</details>
+<div class="box tip"><div class="bt">💡 همین روش برای سینوس</div>
+قسمت موهومی همان عبارت می‌دهد $\displaystyle\sum_{k=1}^{n}\sin k\theta=\frac{\sin\frac{n\theta}{2}\sin\frac{(n+1)\theta}{2}}{\sin\frac{\theta}{2}}$.
+</div>
+</section>
+
+<section id="exercises">
+<h2><span class="num">۷</span> تمرین (اول خودت حل کن)</h2>
+<div class="exercise"><div class="et">تمرین ۱ <span class="lvl">آسان</span></div>
+همه‌ی جواب‌های $z^4=-16$ را پیدا کن.
+<details class="proofd"><summary>حل</summary>$-16=16e^{i\pi}$، پس $r=2$ و $\theta_k=\frac{\pi}{4}+\frac{k\pi}{2}$: یعنی $z=\pm\sqrt2\pm\sqrt2\,i$ (چهار ترکیب علامت).</details></div>
+
+<div class="exercise"><div class="et">تمرین ۲ <span class="lvl">متوسط</span></div>
+$z=\dfrac{(1+i\sqrt3)^{2026}}{(\sqrt3-i)^{2025}}$ را به فرم جبری بنویس.
+<details class="proofd"><summary>حل</summary>
+صورت: $2^{2026}e^{i\,2026\pi/3}$. مخرج: $2^{2025}e^{-i\,2025\pi/6}$. پس $z=2\,e^{i\left(\frac{2026\pi}{3}+\frac{2025\pi}{6}\right)}=2e^{i\,6077\pi/6}$. $6077=12\cdot506+5$، پس زاویه هم‌ارز $\frac{5\pi}{6}$ است و $z=2\left(-\tfrac{\sqrt3}{2}+\tfrac12 i\right)=-\sqrt3+i$.
+</details></div>
+
+<div class="exercise"><div class="et">تمرین ۳ <span class="lvl">متوسط</span></div>
+معادله‌ی $|z|^2z^3-\bar z=0$ را حل کن (سؤال حل تمرین).
+<details class="proofd"><summary>حل</summary>
+در $z$ ضرب کن: $|z|^2z^4-|z|^2=0\Rightarrow|z|^2(z^4-1)=0$. پس $z=0$ یا $z^4=1$، یعنی $z\in\{0,1,-1,i,-i\}$. (هر پنج را در معادله‌ی اصلی امتحان کن؛ همه درست‌اند.)
+</details></div>
+
+<div class="exercise"><div class="et">تمرین ۴ <span class="lvl">آسان</span></div>
+$\cos(1+i)$ را به فرم $a+bi$ بنویس.
+<details class="proofd"><summary>حل</summary>$\cos1\cosh1-i\sin1\sinh1\approx0.834-0.989i$.</details></div>
+</section>
+
+<section id="quiz">
+<h2><span class="num">۸</span> تست</h2>
+<div class="quiz"></div>
+</section>
+
+<section id="summary">
+<h2><span class="num">۹</span> جمع‌بندی</h2>
+<div class="box thm"><div class="bt">چیزهایی که باید از حفظ باشی</div><ol>
+<li>$z\bar z=|z|^2$؛ تقسیم = ضرب در مزدوج مخرج.</li>
+<li>$e^{i\theta}=\cos\theta+i\sin\theta$؛ $z=re^{i\theta}$؛ در ضرب، $r$ها ضرب و $\theta$ها جمع.</li>
+<li>$z^n=\rho e^{i\varphi}\Rightarrow z_k=\sqrt[n]\rho\,e^{i(\varphi+2k\pi)/n}$، $k=0,\dots,n-1$.</li>
+<li>$\sin(iy)=i\sinh y$، $\cos(iy)=\cosh y$؛ $\sin(x+iy)=\sin x\cosh y+i\cos x\sinh y$.</li>
+<li>$\ln z=\ln|z|+i\arg z$ و $a^z=e^{z\ln a}$.</li>
+<li>مجموع $\cos k\theta$: قسمت حقیقیِ سری هندسی + ترفند نصف زاویه.</li>
+</ol></div>
+</section>
+
+<script>
+window.QUIZ=[
+ {q:String.raw`$\mathrm{Re}\left(\dfrac{2+i}{3-2i}\right)$ کدام است؟`, o:[String.raw`$\frac{4}{13}$`,String.raw`$\frac{4}{5}$`,String.raw`$\frac{7}{13}$`,String.raw`$\frac{8}{13}$`], a:0, e:String.raw`ضرب در $3+2i$: $\frac{4+7i}{13}$.`},
+ {q:String.raw`آرگومان $-1+i$ کدام است؟`, o:[String.raw`$\frac{3\pi}{4}$`,String.raw`$-\frac{\pi}{4}$`,String.raw`$\frac{\pi}{4}$`,String.raw`$\frac{5\pi}{4}$`], a:0, e:String.raw`در ربع دوم است؛ به خروجی $\tan^{-1}$ باید $\pi$ اضافه کرد.`},
+ {q:String.raw`$(1+i)^{8}$ برابر است با`, o:[String.raw`$16$`,String.raw`$-16$`,String.raw`$16i$`,String.raw`$8$`], a:0, e:String.raw`$(1+i)^2=2i$، پس $(2i)^4=16i^4=16$.`},
+ {q:String.raw`معادله‌ی $z^5=w$ (با $w\ne0$) چند جواب دارد و زاویه‌ی بین دو جواب پشت‌سرهم چقدر است؟`, o:[String.raw`۵ جواب، $\frac{2\pi}{5}$`,String.raw`۱ جواب`,String.raw`۵ جواب، $2\pi$`,String.raw`۱۰ جواب، $\frac{\pi}{5}$`], a:0, e:String.raw`n ریشه، رأس‌های یک n‌ضلعی منتظم.`},
+ {q:String.raw`$i^{i}$ (مقدار اصلی) کدام است؟`, o:[String.raw`$e^{-\pi/2}$`,String.raw`$-1$`,String.raw`$e^{\pi/2}$`,String.raw`$i$`], a:0, e:String.raw`$i^i=e^{i\ln i}=e^{i\cdot i\pi/2}=e^{-\pi/2}$.`},
+ {q:String.raw`$\sin(i\theta)$ برابر کدام است؟`, o:[String.raw`$i\sinh\theta$`,String.raw`$\sinh\theta$`,String.raw`$i\sin\theta$`,String.raw`$\cosh\theta$`], a:0, e:String.raw`$\sin(i\theta)=\frac{e^{-\theta}-e^{\theta}}{2i}=i\sinh\theta$.`},
+ {q:String.raw`$|e^{3+4i}|$ کدام است؟`, o:[String.raw`$e^3$`,String.raw`$e^5$`,String.raw`$5$`,String.raw`$e^4$`], a:0, e:String.raw`$|e^{x+iy}|=e^x$.`},
+ {q:String.raw`در اثبات فرمول $\sum_{k=0}^n\cos k\theta$، قدم کلیدی کدام است؟`, o:[String.raw`نوشتن آن به صورت $\mathrm{Re}\sum e^{ik\theta}$ و استفاده از سری هندسی`,String.raw`مشتق‌گیری جمله‌به‌جمله`,String.raw`استقرا روی n بدون اعداد مختلط`,String.raw`انتگرال‌گیری از دو طرف`], a:0, e:String.raw`سری هندسی و بیرون کشیدن نصف زاویه.`}
+];
+</script>
+
+</main>
+</body>
+</html>

@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>جلسه 2 · توابع مختلط: حد، مشتق، کوشی–ریمان، تحلیلی بودن و توابع همساز</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css"><link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/katex/katex.min.js"></script><script defer src="assets/katex/auto-render.min.js"></script><script defer src="assets/app.js"></script>
+<style>
+.mono{font-family:ui-monospace,Consolas,monospace;direction:ltr;unicode-bidi:isolate;font-size:.92em}
+table.num td,table.num th{text-align:center}
+table.num td:first-child,table.num th:first-child{text-align:start}
+.fig svg text{direction:ltr;unicode-bidi:bidi-override;font-family:Vazirmatn,Tahoma,sans-serif}
+.steps2 li{margin:.25em 0}
+</style>
+</head>
+<body data-session="2">
+<main>
+<section class="hero">
+  <div class="kicker">جلسه‌ی ۲ از ۸ · بخش الف · «بخش دوم» و «بخش چهارم» نمونه‌سوال استاد (سؤال‌های ۴ تا ۷ و ۱۰)</div>
+  <h1>توابع مختلط: حد، مشتق، کوشی–ریمان، تحلیلی بودن و توابع همساز</h1>
+  <p class="lead">استاد پنج سؤال از نمونه‌سوال‌ها را به همین جلسه داده: «تابع کجا مشتق‌پذیر یا تحلیلی است؟» برای $\frac1{z^3}$، $e^{2x}\cos3y+ie^{3x}\sin2y$، $\sin\bar z$ و یک تابع دیگر، و «آیا $v$ ای هست که $u+iv$ تحلیلی باشد؟». هر پنج با یک ابزار حل می‌شوند: معادلات کوشی–ریمان. این جلسه آن ابزار را از تعریف مشتق می‌سازد و هر پنج سؤال را کامل حل می‌کند.</p>
+  <div class="meta"><span>⏱ زمان پیشنهادی: ۱ ساعت و ۱۵ دقیقه</span><span>📚 منبع: جزوه‌ی کلاس ص ۵ تا ۱۰</span><span>🎯 در امتحان: تقریباً قطعی (یک سؤال کامل)</span></div>
+  <div class="goals"><b>بعد از این جلسه باید بتوانی:</b><ul><li>تابع $f(z)$ را به صورت $u(x,y)+iv(x,y)$ بنویسی.</li><li>معادلات کوشی–ریمان را در مختصات دکارتی و قطبی بنویسی و بدانی از کجا می‌آیند.</li><li>نقطه‌هایی را که تابع در آن‌ها مشتق‌پذیر است پیدا کنی و فرق «مشتق‌پذیر در یک نقطه» با «تحلیلی» را بگویی.</li><li>$f'(z)$ را از $u_x+iv_x$ حساب کنی.</li><li>همساز بودن $u$ را بررسی کنی و مزدوج همساز $v$ را بسازی.</li></ul></div>
+  <nav class="toc"></nav>
+</section>
+
+<section id="uv">
+<h2><span class="num">۱</span> تابع مختلط و جدا کردن $u$ و $v$ <span class="tag core">پایه</span></h2>
+<p>هر تابع $w=f(z)$ با $z=x+iy$ را می‌شود $f=u(x,y)+i\,v(x,y)$ نوشت. مثال‌های کلاس:</p>
+<ul>
+<li>$f=z^2=(x+iy)^2$ ⟸ $u=x^2-y^2$ و $v=2xy$.</li>
+<li>$f=\bar z^2=(x-iy)^2$ ⟸ $u=x^2-y^2$ و $v=-2xy$.</li>
+<li>$f=e^z$ ⟸ $u=e^x\cos y$ و $v=e^x\sin y$.</li>
+<li>$f=\sin\bar z=\sin(x-iy)$ ⟸ $u=\sin x\cosh y$ و $v=-\cos x\sinh y$.</li>
+</ul>
+<div class="box def"><div class="bt">حد و پیوستگی</div>
+$\lim_{z\to z_0}f(z)=L$ یعنی برای هر $\varepsilon&gt;0$ یک $\delta&gt;0$ هست که $0&lt;|z-z_0|&lt;\delta\Rightarrow|f(z)-L|&lt;\varepsilon$. فرق با حد حقیقی: $z$ می‌تواند <b>از هر جهتی</b> به $z_0$ نزدیک شود. اگر از دو مسیر دو حد متفاوت بگیری، حد وجود ندارد.
+</div>
+<div class="box ex"><div class="bt">مثال: $\lim_{z\to0}\dfrac{\bar z}{z}$</div>
+روی محور حقیقی ($z=x$): $\frac{x}{x}=1$. روی محور موهومی ($z=iy$): $\frac{-iy}{iy}=-1$. دو مقدار متفاوت، پس حد وجود ندارد.
+</div>
+</section>
+
+<section id="cr">
+<h2><span class="num">۲</span> مشتق و معادلات کوشی–ریمان <span class="tag core">قلب جلسه</span></h2>
+<p>تعریف مشتق مثل حالت حقیقی است: $f'(z_0)=\lim_{\Delta z\to0}\dfrac{f(z_0+\Delta z)-f(z_0)}{\Delta z}$، ولی $\Delta z$ از هر جهت می‌تواند به صفر برود.</p>
+<ul>
+<li>اگر $\Delta z=\Delta x$ (افقی): $f'=u_x+i\,v_x$.</li>
+<li>اگر $\Delta z=i\Delta y$ (عمودی): $f'=\dfrac{u_y+iv_y}{i}=v_y-i\,u_y$.</li>
+</ul>
+<p>برای این‌که مشتق وجود داشته باشد این دو باید برابر باشند:</p>
+<div class="box thm"><div class="bt">معادلات کوشی–ریمان (دکارتی)</div>
+$$u_x=v_y,\qquad u_y=-v_x .$$
+اگر $u,v$ و مشتق‌های جزئی‌شان پیوسته باشند و این دو معادله در نقطه‌ای برقرار باشند، $f$ در آن نقطه مشتق‌پذیر است و
+$$f'(z)=u_x+i\,v_x=v_y-i\,u_y .$$
+</div>
+
+<div class="box thm"><div class="bt">کوشی–ریمان در مختصات قطبی ($z=re^{i\theta}$)</div>
+$$u_r=\frac1r\,v_\theta,\qquad v_r=-\frac1r\,u_\theta,\qquad f'(z)=e^{-i\theta}\,(u_r+i\,v_r).$$
+برای تابع‌هایی که با $r$ و $\theta$ راحت‌ترند (مثل $z^n$ و $\frac1{z^n}$) از این فرم استفاده کن.
+</div>
+
+<div class="box def"><div class="bt">تحلیلی (Analytic)</div>
+$f$ در $z_0$ <b>تحلیلی</b> است اگر در یک <b>همسایگی</b> از $z_0$ مشتق‌پذیر باشد. اگر کوشی–ریمان فقط روی چند نقطه‌ی تنها یا روی یک خط برقرار باشد، تابع در آن نقطه‌ها مشتق‌پذیر است ولی <b>هیچ‌جا تحلیلی نیست</b>.
+</div>
+
+<div class="box tip"><div class="bt">💡 تست سریع: تابعی از $\bar z$</div>
+اگر تابع واقعاً به $\bar z$ وابسته باشد (مثل $\bar z$، $|z|^2=z\bar z$، $\sin\bar z$، $\mathrm{Re}\,z$)، تحلیلی نیست. ولی ممکن است در چند نقطه مشتق‌پذیر باشد؛ برای پیدا کردن آن نقطه‌ها باید کوشی–ریمان را حل کنی.
+</div>
+
+<div class="box ex"><div class="bt">مثال کلاس: $f=z^2$</div>
+$u=x^2-y^2$ و $v=2xy$. $u_x=2x=v_y$ و $u_y=-2y=-v_x$. همه‌جا برقرار، پس تحلیلیِ تام (entire) و $f'=u_x+iv_x=2x+2iy=2z$.
+</div>
+<div class="box ex"><div class="bt">مثال: $f=|z|^2=x^2+y^2$</div>
+$u=x^2+y^2$ و $v=0$. $u_x=2x=v_y=0\Rightarrow x=0$ و $u_y=2y=-v_x=0\Rightarrow y=0$. فقط در $z=0$ مشتق‌پذیر است و هیچ‌جا تحلیلی نیست.
+</div>
+</section>
+
+<section id="samples">
+<h2><span class="num">۳</span> حل نمونه‌سوال‌های ۴ تا ۷ استاد <span class="tag exam">امتحانی</span></h2>
+<p>صورت سؤال در هر چهار مورد: «تابع در چه نقطه‌هایی مشتق‌پذیر است و کجا تحلیلی است؟ در صورت وجود، مشتق را حساب کنید.»</p>
+
+<div class="box ex"><div class="bt">سؤال ۴: $f(z)=\dfrac1{z^3}$</div>
+قطبی: $f=r^{-3}e^{-3i\theta}$، پس $u=r^{-3}\cos3\theta$ و $v=-r^{-3}\sin3\theta$.<br>
+$u_r=-3r^{-4}\cos3\theta$ و $\frac1rv_\theta=\frac1r(-3r^{-3}\cos3\theta)=-3r^{-4}\cos3\theta$ ✓.<br>
+$v_r=3r^{-4}\sin3\theta$ و $-\frac1ru_\theta=-\frac1r(-3r^{-3}\sin3\theta)=3r^{-4}\sin3\theta$ ✓.<br>
+پس برای هر $z\neq0$ برقرار است: $f$ روی $\mathbb C\setminus\{0\}$ تحلیلی است و $f'=e^{-i\theta}(u_r+iv_r)=e^{-i\theta}\cdot(-3r^{-4})e^{-3i\theta}=-\dfrac{3}{z^4}$. در $z=0$ تعریف نشده است.
+</div>
+
+<div class="box ex"><div class="bt">سؤال ۶ (و تمرین آخر ۲-ب): $f=e^{2x}\cos3y+i\,e^{3x}\sin2y$</div>
+$u=e^{2x}\cos3y$ و $v=e^{3x}\sin2y$.
+$$u_x=2e^{2x}\cos3y,\quad v_y=2e^{3x}\cos2y,\quad u_y=-3e^{2x}\sin3y,\quad v_x=3e^{3x}\sin2y .$$
+کوشی–ریمان: (۱) $e^{2x}\cos3y=e^{3x}\cos2y$ و (۲) $e^{2x}\sin3y=e^{3x}\sin2y$.<br>
+ترفند: (۱) را با $i\times$(۲) جمع کن: $e^{2x}e^{3iy}=e^{3x}e^{2iy}$، یعنی $e^{iy}=e^{x}$. قدرمطلق دو طرف: $1=e^x\Rightarrow x=0$. بعد $e^{iy}=1\Rightarrow y=2k\pi$.<br>
+<b>جواب:</b> فقط در نقطه‌های $z=2k\pi i$ مشتق‌پذیر است و آن‌جا $f'=u_x+iv_x=2+0i=2$. چون این نقطه‌ها تنها هستند، تابع <b>هیچ‌جا تحلیلی نیست</b>.
+</div>
+<div class="box mistake"><div class="bt">✗ اشتباهی که در برگه‌ی یکی از دانشجوها دیده شد</div>
+جواب را $y=k\pi$ نوشته بود. امتحان کن: در $y=\pi$، $\cos3\pi=-1$ ولی $\cos2\pi=1$؛ معادله‌ی (۱) برقرار نیست. جواب درست $y=2k\pi$ است.
+</div>
+
+<div class="box ex"><div class="bt">سؤال ۷: $f=\sin\bar z$</div>
+$\sin(x-iy)=\sin x\cosh y-i\cos x\sinh y$، پس $u=\sin x\cosh y$ و $v=-\cos x\sinh y$.<br>
+$u_x=\cos x\cosh y$ و $v_y=-\cos x\cosh y$. برابری: $2\cos x\cosh y=0$؛ چون $\cosh y\ge1$، باید $\cos x=0$.<br>
+$u_y=\sin x\sinh y$ و $-v_x=-\sin x\sinh y$. برابری: $2\sin x\sinh y=0$؛ چون $\cos x=0$ پس $\sin x=\pm1$، و باید $\sinh y=0\Rightarrow y=0$.<br>
+<b>جواب:</b> فقط در $z=\frac{\pi}{2}+k\pi$ (روی محور حقیقی) مشتق‌پذیر است و هیچ‌جا تحلیلی نیست. مشتق آن‌جا: $f'=u_x+iv_x=\cos x\cosh y+i\sin x\sinh y=0$.
+</div>
+
+<div class="box ex"><div class="bt">سؤال ۵: $f=x^2-y^2+\dfrac{x}{x^2+y^2}+i(x^2+1)$</div>
+<b>روش:</b> $u=x^2-y^2+\frac{x}{x^2+y^2}$ و $v=x^2+1$ (پس $v_x=2x$ و $v_y=0$).<br>
+$u_x=2x+\dfrac{y^2-x^2}{(x^2+y^2)^2}$ و $u_y=-2y-\dfrac{2xy}{(x^2+y^2)^2}$.<br>
+کوشی–ریمان: $u_x=v_y=0$ و $u_y=-v_x=-2x$. این دو معادله فقط در چند نقطه‌ی تنها برقرارند (حل عددی: تقریباً $(0.72,0.22)$، $(-0.39,0.58)$ و $(-0.38,-0.83)$)، پس تابع <b>هیچ‌جا تحلیلی نیست</b>. نکته‌ای که باید بنویسی: $v=x^2+1$ اصلاً به $y$ بستگی ندارد، پس $v_y\equiv0$ و از $u_x=0$ نمی‌شود فرار کرد.<br>
+<b>اگر صورت سؤال در امتحان</b> $v=2xy-\dfrac{y}{x^2+y^2}$ بود (یعنی $f=z^2+\frac1z$)، تابع همه‌جا به جز $z=0$ تحلیلی است و $f'=2z-\frac1{z^2}$. صورت سؤال را دقیق بخوان.
+</div>
+</section>
+
+<section id="harmonic">
+<h2><span class="num">۴</span> توابع همساز و مزدوج همساز <span class="tag exam">سؤال ۱۰ و تمرین ۲-الف</span></h2>
+<div class="box thm"><div class="bt">قضیه</div>
+اگر $f=u+iv$ تحلیلی باشد، $u$ و $v$ هر دو <b>همساز</b>اند: $u_{xx}+u_{yy}=0$ و $v_{xx}+v_{yy}=0$. ($u_{xx}=v_{yx}$ و $u_{yy}=-v_{xy}$؛ جمعشان صفر است.)<br>
+برعکس: اگر $u$ روی یک ناحیه‌ی همبند ساده همساز باشد، $v$ ای هست (مزدوج همساز) که $u+iv$ تحلیلی است.
+</div>
+<div class="box def"><div class="bt">روش ساختن $v$</div>
+<ol class="steps2">
+<li>همساز بودن $u$ را چک کن: $u_{xx}+u_{yy}=0$.</li>
+<li>از $v_y=u_x$ نسبت به $y$ انتگرال بگیر: $v=\int u_x\,dy+\varphi(x)$.</li>
+<li>از $v_x=-u_y$ تابع $\varphi'(x)$ را پیدا کن.</li>
+<li>(اختیاری ولی شیک) $f=u+iv$ را بر حسب $z$ بنویس.</li>
+</ol></div>
+
+<div class="box ex"><div class="bt">نمونه‌سوال ۱۰ استاد: آیا $v$ ای هست که $u+iv$ تحلیلی باشد، اگر $u=x^2-y^2$؟</div>
+$u_{xx}+u_{yy}=2-2=0$، پس بله. $v_y=u_x=2x\Rightarrow v=2xy+\varphi(x)$. $v_x=2y+\varphi'(x)=-u_y=2y\Rightarrow\varphi'=0$. پس $v=2xy+C$ و $f=z^2+iC$.
+</div>
+
+<div class="box ex"><div class="bt">تمرین آخر ۲-الف: $U=-2-x^3+3xy^2+\sinh x\sin y$</div>
+$U_{xx}=-6x+\sinh x\sin y$ و $U_{yy}=6x-\sinh x\sin y$؛ جمع صفر، پس همساز است.<br>
+$V_y=U_x=-3x^2+3y^2+\cosh x\sin y\Rightarrow V=-3x^2y+y^3-\cosh x\cos y+\varphi(x)$.<br>
+$V_x=-6xy-\sinh x\cos y+\varphi'(x)$ و باید برابر $-U_y=-6xy-\sinh x\cos y$ باشد، پس $\varphi'=0$.<br>
+$$V=-3x^2y+y^3-\cosh x\cos y+C,\qquad f=U+iV=-2-z^3-i\cosh z+iC .$$
+(وارسی: $-z^3$ قسمت حقیقی $-x^3+3xy^2$ و موهومی $-3x^2y+y^3$ دارد و $-i\cosh z=\sinh x\sin y-i\cosh x\cos y$.)
+</div>
+</section>
+
+<section id="exercises">
+<h2><span class="num">۵</span> تمرین</h2>
+<div class="exercise"><div class="et">تمرین ۱ <span class="lvl">آسان</span></div>
+$f(z)=\bar z$ کجا مشتق‌پذیر است؟
+<details class="proofd"><summary>حل</summary>$u=x$، $v=-y$: $u_x=1\neq v_y=-1$. هیچ‌جا.</details></div>
+<div class="exercise"><div class="et">تمرین ۲ <span class="lvl">متوسط</span></div>
+نشان بده $u=e^{x}\cos y$ همساز است و $f$ را پیدا کن.
+<details class="proofd"><summary>حل</summary>$u_{xx}+u_{yy}=e^x\cos y-e^x\cos y=0$. $v_y=e^x\cos y\Rightarrow v=e^x\sin y+\varphi(x)$ و $v_x=e^x\sin y+\varphi'=-u_y=e^x\sin y$، پس $\varphi'=0$. $f=e^z+iC$.</details></div>
+<div class="exercise"><div class="et">تمرین ۳ <span class="lvl">متوسط</span></div>
+$f=x^2+iy^2$ کجا مشتق‌پذیر است؟ مشتق را آن‌جا بنویس.
+<details class="proofd"><summary>حل</summary>$u_x=2x=v_y=2y\Rightarrow y=x$ و $u_y=0=-v_x=0$ همیشه. پس روی خط $y=x$ مشتق‌پذیر است و $f'=2x$. خط ناحیه‌ی باز نیست، پس هیچ‌جا تحلیلی نیست.</details></div>
+</section>
+
+<section id="quiz">
+<h2><span class="num">۶</span> تست</h2>
+<div class="quiz"></div>
+</section>
+
+<section id="summary">
+<h2><span class="num">۷</span> جمع‌بندی</h2>
+<div class="box thm"><div class="bt">برای جلسه‌ی امتحان</div><ol>
+<li>$u_x=v_y$ و $u_y=-v_x$؛ $f'=u_x+iv_x$.</li>
+<li>قطبی: $u_r=\frac1rv_\theta$، $v_r=-\frac1ru_\theta$، $f'=e^{-i\theta}(u_r+iv_r)$.</li>
+<li>مشتق‌پذیر در نقطه‌های تنها یا روی یک خط ⟸ هیچ‌جا تحلیلی نیست.</li>
+<li>ترفند دو معادله: $(1)+i(2)$ را به شکل نمایی بنویس.</li>
+<li>تحلیلی ⟸ $u,v$ همساز. ساختن $v$: $v=\int u_xdy+\varphi(x)$، بعد $v_x=-u_y$.</li>
+</ol></div>
+</section>
+
+<script>
+window.QUIZ=[
+ {q:String.raw`معادلات کوشی–ریمان در مختصات دکارتی کدام است؟`, o:[String.raw`$u_x=v_y,\;u_y=-v_x$`,String.raw`$u_x=-v_y,\;u_y=v_x$`,String.raw`$u_x=v_x,; u_y=v_y$`,String.raw`$u_{xx}+u_{yy}=0$`], a:0, e:String.raw`از برابر گذاشتن مشتق در جهت افقی و عمودی.`},
+ {q:String.raw`$f=\bar z$ کجا تحلیلی است؟`, o:[String.raw`هیچ‌جا`,String.raw`همه‌جا`,String.raw`فقط در $z=0$`,String.raw`روی محور حقیقی`], a:0, e:String.raw`$u_x=1\ne v_y=-1$.`},
+ {q:String.raw`$f=e^{2x}\cos3y+ie^{3x}\sin2y$ در کدام نقطه‌ها مشتق‌پذیر است؟`, o:[String.raw`$z=2k\pi i$`,String.raw`$z=k\pi i$`,String.raw`همه‌جا`,String.raw`هیچ‌جا`], a:0, e:String.raw`$e^{iy}=e^x$ ⟸ $x=0$ و $y=2k\pi$.`},
+ {q:String.raw`$\sin\bar z$ کجا مشتق‌پذیر است؟`, o:[String.raw`$z=\frac{\pi}{2}+k\pi$`,String.raw`$z=k\pi$`,String.raw`هیچ‌جا`,String.raw`همه‌جا`], a:0, e:String.raw`$\cos x\cosh y=0$ و $\sin x\sinh y=0$.`},
+ {q:String.raw`مشتق $f$ تحلیلی برحسب $u,v$:`, o:[String.raw`$u_x+iv_x$`,String.raw`$u_x+iu_y$`,String.raw`$v_x+iu_x$`,String.raw`$u_y+iv_y$`], a:0, e:String.raw`یا معادلش $v_y-iu_y$.`},
+ {q:String.raw`مزدوج همساز $u=x^2-y^2$ کدام است؟`, o:[String.raw`$2xy+C$`,String.raw`$-2xy+C$`,String.raw`$x^2+y^2$`,String.raw`$x^2y$`], a:0, e:String.raw`$f=z^2$.`},
+ {q:String.raw`کدام درست است؟`, o:[String.raw`اگر تابع فقط روی یک خط مشتق‌پذیر باشد، هیچ‌جا تحلیلی نیست`,String.raw`مشتق‌پذیری در یک نقطه یعنی تحلیلی بودن در آن نقطه`,String.raw`هر تابع پیوسته تحلیلی است`,String.raw`$|z|^2$ همه‌جا تحلیلی است`], a:0, e:String.raw`تحلیلی یعنی مشتق‌پذیر در یک همسایگی.`}
+];
+</script>
+
+</main>
+</body>
+</html>

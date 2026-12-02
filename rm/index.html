@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ریاضی مهندسی · فهرست جلسه‌ها و برنامه‌ی ۱۲ ساعته</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css"><link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/katex/katex.min.js"></script><script defer src="assets/katex/auto-render.min.js"></script><script defer src="assets/app.js"></script>
+<style>
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin:12px 0 20px}
+.cards>div.card{padding:12px 16px}
+.card{display:block;text-decoration:none;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 16px;position:relative;box-shadow:var(--shadow);transition:border-color .15s, transform .1s}
+.card:hover{border-color:var(--accent);transform:translateY(-2px)}
+.card .n{font-weight:900;color:var(--accent);font-size:1.3em}
+.card .t{font-weight:700;line-height:1.6;margin-top:4px}
+.card .s{font-size:.82em;color:var(--ink-3);margin-top:6px}
+.card.locked{opacity:.55;box-shadow:none;cursor:default;transform:none}
+.card.done{border-color:var(--good)}
+.card .badge{position:absolute;top:12px;left:14px;font-size:.75em;font-weight:700;border-radius:999px;padding:1px 8px}
+.card.done .badge{background:color-mix(in srgb,var(--good) 18%,transparent);color:var(--good)}
+.card.locked .badge{background:var(--proof-bg);color:var(--ink-3)}
+.bar{height:10px;border-radius:99px;background:var(--line);overflow:hidden;margin:8px 0}
+.bar>i{display:block;height:100%;background:var(--accent);width:0;transition:width .3s}
+.plan td:first-child{white-space:nowrap;font-weight:700}
+.cheat td:first-child{white-space:nowrap;font-weight:700}
+</style>
+</head>
+<body data-session="0">
+<main>
+<section class="hero">
+  <div class="kicker">ریاضی مهندسی · دانشگاه صنعتی شریف · پاییز ۱۴۰۵ · کتاب: ریاضیات مهندسی پورنکی، حصارکی، فتوحی</div>
+  <h1>ریاضی مهندسی: ۸ جلسه + نمونه‌سوال‌های استاد با حل</h1>
+  <p class="lead">این صفحه‌ها از روی جزوه‌ی کلاس (۲۷ صفحه، تا شروع سری فوریه)، فایل‌های حل تمرین، نمونه‌سوال‌های استاد و برگه‌ی تمرین آخر ساخته شده‌اند؛ همه همان فایل‌هایی که در گروه تلگرام درس فرستاده شد. ترتیب جلسه‌ها همان ترتیب کلاس است و هر جلسه می‌گوید کدام نمونه‌سوال از آن می‌آید.</p>
+  <div id="prog"></div>
+</section>
+
+<div class="box warn"><div class="bt">⏳ میان‌ترم</div>
+<b>پنجشنبه ۱۲ آذر ۱۴۰۵، ساعت ۹ صبح</b> (اطلاعیه‌ی دانشکده‌ی علوم ریاضی). برگه‌ی تقلب مجاز نیست.<br>
+<b>محدوده:</b> «تا آخر سری فوریه»؛ از کتاب پورنکی یعنی فصل ۱ و ۲ و سری فوریه. استاد سر کلاس گفت نمونه‌سوال‌ها (عکس ۱۲ سؤالی، برگه‌ی «تمرین» و سؤال‌های CW) «مشابه میان‌ترم»اند و در جلسه‌ی آخر «یک سؤال از فوریه، تیلور و معادلات دیفرانسیل» حل کرد.
+</div>
+
+<div class="box tip"><div class="bt">💡 اگر وقت خیلی کم است</div>
+فقط <a href="review.html"><b>نمونه‌سوال‌های استاد با حل کامل</b></a> را بخوان (۱۹ سؤال + برگه‌ی فرمول + ده دام).
+</div>
+
+<section id="plan">
+<h2><span class="num">◆</span> برنامه‌ی ۱۲ ساعته تا امتحان</h2>
+<p>دوازده بلوک یک‌ساعته؛ هر بلوک ۵۰ دقیقه کار و ۱۰ دقیقه استراحت. پیشنهاد ساعت: بلوک ۱ تا ۸ از ۱۷ تا ۱ بامداد، خواب تا ۵:۳۰، بلوک ۹ تا ۱۲ از ۵:۳۰ تا ۸:۳۰ و بعد راه بیفت. روش هر بلوک: جلسه را بخوان، مثال‌ها را <b>روی کاغذ</b> دوباره حل کن، تست آخر جلسه را بزن.</p>
+<div class="tablewrap"><table class="plan">
+<tr><th>بلوک</th><th>چه کار</th><th>نمونه‌سوال‌های همین بلوک</th></tr>
+<tr><td>۱</td><td><a href="session-01.html">جلسه‌ی ۱</a>: اعداد مختلط، قطبی، ریشه‌ها، توابع مقدماتی</td><td>۱، ۲، ۳؛ تمرین ۱</td></tr>
+<tr><td>۲</td><td><a href="session-02.html">جلسه‌ی ۲</a>: کوشی–ریمان، تحلیلی، همساز</td><td>۴ تا ۷، ۱۰؛ تمرین ۲</td></tr>
+<tr><td>۳</td><td><a href="session-03.html">جلسه‌ی ۳</a>: انتگرال روی مسیر</td><td>۸، ۹؛ CW ۱ تا ۵</td></tr>
+<tr><td>۴</td><td><a href="session-04.html">جلسه‌ی ۴</a>: قضیه و فرمول کوشی</td><td>۱۱؛ تمرین ۳؛ CW ۶ تا ۱۵</td></tr>
+<tr><td>۵</td><td><a href="session-05.html">جلسه‌ی ۵</a>: لوران، مانده، انتگرال مثلثاتی</td><td>۱۲؛ تمرین ۴ و ۵</td></tr>
+<tr><td>۶</td><td><a href="session-08.html">جلسه‌ی ۸</a>: سری فوریه</td><td>تمرین ۷</td></tr>
+<tr><td>۷</td><td><a href="session-06.html">جلسه‌ی ۶</a>: معادله‌ی کامل، خطی، برنولی + <a href="session-07.html">جلسه‌ی ۷</a> (سری توانی، ۲۰ دقیقه)</td><td>تمرین ۶</td></tr>
+<tr><td>۸</td><td><a href="review.html">نمونه‌سوال‌ها</a>: هر ۱۹ سؤال را <b>بدون نگاه به حل</b> روی کاغذ بنویس؛ بعد چک کن</td><td>همه</td></tr>
+<tr><td>—</td><td>خواب (حداقل ۴ ساعت؛ حذفش نکن)</td><td></td></tr>
+<tr><td>۹</td><td>سؤال‌هایی که در بلوک ۸ غلط شد: برگرد به جلسه‌ی همان سؤال</td><td></td></tr>
+<tr><td>۱۰</td><td>حل تمرین‌ها: فایل‌های <span class="ltr">«ta ریضمو تا الآن»</span> و «ادامه ریضمو» در پوشه‌ی درس</td><td>سؤال‌های CW</td></tr>
+<tr><td>۱۱</td><td>تست آخر هر ۸ جلسه، پشت سر هم</td><td></td></tr>
+<tr><td>۱۲</td><td><a href="review.html#formulas">برگه‌ی فرمول</a> و <a href="review.html#traps">ده دام</a>؛ صبحانه</td><td></td></tr>
+</table></div>
+</section>
+
+<section id="sessions">
+<h2><span class="num">◆</span> جلسه‌ها</h2>
+<div id="cards"></div>
+</section>
+
+<section id="sources">
+<h2><span class="num">◆</span> منبع‌ها</h2>
+<div class="box note"><div class="bt">📚 از کجا ساخته شد</div>
+جزوه‌ی دست‌نویس کلاس (۲۷ صفحه، فرستاده‌شده در گروه ۲۰ و ۲۶ آبان) · جزوه‌ی کلاس حل تمرین («ta ریضمو تا الآن» ۲۹ صفحه و «ادامه ریضمو» ۷ صفحه) · عکس نمونه‌سوال‌های امتحان (۱۱ آذر) · برگه‌ی «تمرین» (۱۲ آذر) · برگه‌ی «تمرین‌های انتگرال‌گیری توابع مختلط» از CW · کتاب پورنکی، حصارکی، فتوحی (فصل ۱ تا ۳ برای مرجع).
+</div>
+</section>
+</main>
+<script>
+window.PAGE_INIT = function(ML){
+  const {SESSIONS,PARTS,fa,fileOf,loadProg} = ML;
+  const prog = loadProg();
+  const host = document.getElementById("cards");
+  let built=0, done=0;
+  Object.keys(PARTS).forEach(p=>{
+    const list = SESSIONS.filter(s=>s.part===p);
+    const h3 = document.createElement("h3"); h3.textContent = PARTS[p]; host.appendChild(h3);
+    const grid = document.createElement("div"); grid.className="cards";
+    list.forEach(s=>{
+      const st = prog[s.n]||{};
+      if(s.built) built++; if(st.done) done++;
+      const a = document.createElement(s.built?"a":"div");
+      a.className = "card"+(s.built?"":" locked")+(st.done?" done":"");
+      if(s.built) a.href = fileOf(s.n);
+      const quiz = st.quiz ? `بهترین نمره‌ی تست: ${fa(st.quiz[0])} از ${fa(st.quiz[1])}` : (s.built?"هنوز تست نزده‌ای":"هم‌پای برنامه ساخته می‌شود");
+      a.innerHTML = `<span class="badge">${st.done?"✓ تمام":(s.built?"آماده مطالعه":"به‌زودی")}</span><div class="n">${fa(s.n)}</div><div class="t">${s.title}</div><div class="s">${quiz}</div>`;
+      grid.appendChild(a);
+    });
+    host.appendChild(grid);
+  });
+  document.getElementById("prog").innerHTML = `<div class="bar"><i style="width:${100*done/SESSIONS.length}%"></i></div><div style="font-size:.9em;color:var(--ink-3)">${fa(done)} جلسه از ${fa(SESSIONS.length)} تمام شده · ${fa(built)} جلسه ساخته شده</div>`;
+};
+</script>
+</body>
+</html>

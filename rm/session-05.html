@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>جلسه 5 · سری لوران، قطب و مانده؛ انتگرال‌های مثلثاتی با کمک مختلط</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css"><link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/katex/katex.min.js"></script><script defer src="assets/katex/auto-render.min.js"></script><script defer src="assets/app.js"></script>
+<style>
+.mono{font-family:ui-monospace,Consolas,monospace;direction:ltr;unicode-bidi:isolate;font-size:.92em}
+table.num td,table.num th{text-align:center}
+table.num td:first-child,table.num th:first-child{text-align:start}
+.fig svg text{direction:ltr;unicode-bidi:bidi-override;font-family:Vazirmatn,Tahoma,sans-serif}
+.steps2 li{margin:.25em 0}
+</style>
+</head>
+<body data-session="5">
+<main>
+<section class="hero">
+  <div class="kicker">جلسه‌ی ۵ از ۸ · بخش الف · سؤال ۱۲ نمونه‌سوال استاد و سؤال‌های ۴ و ۵ تمرین آخر</div>
+  <h1>سری لوران، قطب و مانده؛ انتگرال‌های مثلثاتی با کمک مختلط</h1>
+  <p class="lead">دو نوع سؤال از این جلسه می‌آید: «بسط لوران این تابع را بنویس» (تمرین آخر: $\frac{e^{1/z^2}}{z^4}$ و $\frac{\tan z}{z^5}$) و «این انتگرال حقیقی را با کمک مختلط حساب کن» (نمونه‌سوال ۱۲: $\int_0^{2\pi}\frac{dt}{2+\sin t}$). هر دو روی یک ایده سوارند: فقط ضریب $\frac1{z-z_0}$ در بسط (مانده) در انتگرال بسته باقی می‌ماند.</p>
+  <div class="meta"><span>⏱ زمان پیشنهادی: ۱ ساعت</span><span>📚 منبع: جزوه‌ی کلاس ص ۱۹ تا ۲۲، کلاس حل تمرین</span><span>🎯 در امتحان: محتمل (سؤال ۱۲ استاد)</span></div>
+  <div class="goals"><b>بعد از این جلسه باید بتوانی:</b><ul><li>بسط تیلور $e^z$، $\sin z$، $\cos z$ و $\frac1{1-z}$ را از حفظ بنویسی و بسط لوران را با جاگذاری بسازی.</li><li>نوع نقطه‌ی تکین (برداشتنی، قطب مرتبه‌ی $m$، اساسی) را از روی بسط تشخیص بدهی.</li><li>مانده را با فرمول قطب ساده و قطب مرتبه‌ی $m$ حساب کنی.</li><li>$\int_0^{2\pi}R(\cos t,\sin t)\,dt$ را با $z=e^{it}$ به انتگرال روی دایره‌ی واحد تبدیل و حل کنی.</li></ul></div>
+  <nav class="toc"></nav>
+</section>
+
+<section id="taylor">
+<h2><span class="num">۱</span> سری تیلور و لوران <span class="tag core">پایه</span></h2>
+<div class="box def"><div class="bt">بسط‌هایی که باید از حفظ باشی</div>
+$$e^z=\sum_{n\ge0}\frac{z^n}{n!},\quad \sin z=z-\frac{z^3}{3!}+\frac{z^5}{5!}-\cdots,\quad \cos z=1-\frac{z^2}{2!}+\frac{z^4}{4!}-\cdots,\quad \frac1{1-z}=\sum_{n\ge0}z^n\ (|z|&lt;1).$$
+</div>
+<div class="box def"><div class="bt">سری لوران</div>
+اگر $f$ روی حلقه‌ی $0&lt;|z-z_0|&lt;R$ تحلیلی باشد: $\displaystyle f(z)=\sum_{n=-\infty}^{\infty}a_n(z-z_0)^n$. قسمت با توان‌های منفی را «قسمت اصلی» می‌گوییم.
+<ul>
+<li>قسمت اصلی ندارد ⟸ <b>برداشتنی</b> (مثل $\frac{\sin z}{z}$ در $0$).</li>
+<li>متناهی است و منفی‌ترین توان $-m$ ⟸ <b>قطب مرتبه‌ی $m$</b>.</li>
+<li>بی‌نهایت جمله‌ی منفی ⟸ <b>تکین اساسی</b> (مثل $e^{1/z}$ در $0$).</li>
+</ul>
+<b>مانده:</b> $\mathrm{Res}(f,z_0)=a_{-1}$، یعنی ضریب $\frac{1}{z-z_0}$.
+</div>
+
+<div class="box ex"><div class="bt">تمرین آخر ۴-الف: بسط لوران $f(z)=\dfrac{e^{1/z^2}}{z^4}$</div>
+در $e^w$ بگذار $w=\frac1{z^2}$: $e^{1/z^2}=\sum_{n\ge0}\frac{1}{n!\,z^{2n}}$. تقسیم بر $z^4$:
+$$f(z)=\sum_{n=0}^{\infty}\frac{1}{n!\,z^{2n+4}}=\frac1{z^4}+\frac1{z^6}+\frac{1}{2z^8}+\frac{1}{6z^{10}}+\cdots\quad(z\neq0).$$
+$z=0$ تکین اساسی است و چون همه‌ی توان‌ها زوج‌اند، $\mathrm{Res}(f,0)=0$.
+</div>
+
+<div class="box ex"><div class="bt">تمرین آخر ۴-ب: بسط لوران $f(z)=\dfrac{\tan z}{z^5}$</div>
+اول بسط $\tan z$ را با ضرایب مجهول بساز: $\tan z\cdot\cos z=\sin z$ و $\tan z$ فرد است: $\tan z=a_1z+a_3z^3+a_5z^5+\cdots$.
+$$\left(a_1z+a_3z^3+a_5z^5\right)\left(1-\frac{z^2}{2}+\frac{z^4}{24}\right)=z-\frac{z^3}{6}+\frac{z^5}{120}.$$
+ضرایب: $a_1=1$؛ $a_3-\frac{a_1}{2}=-\frac16\Rightarrow a_3=\frac13$؛ $a_5-\frac{a_3}{2}+\frac{a_1}{24}=\frac1{120}\Rightarrow a_5=\frac{2}{15}$.
+$$\tan z=z+\frac{z^3}{3}+\frac{2z^5}{15}+\frac{17z^7}{315}+\cdots\ \Longrightarrow\ \frac{\tan z}{z^5}=\frac1{z^4}+\frac{1}{3z^2}+\frac{2}{15}+\frac{17}{315}z^2+\cdots$$
+قطب مرتبه‌ی ۴ در $0$، و مانده $0$ (جمله‌ی $\frac1z$ ندارد). شعاع همگرایی: تا نزدیک‌ترین تکین بعدی، $0&lt;|z|&lt;\frac\pi2$.
+</div>
+
+<div class="box ex"><div class="bt">مثال کلاس: $\frac{1}{\sin z}$ نزدیک صفر</div>
+$\sin z=z\left(1-\frac{z^2}{6}+\cdots\right)$، پس $\frac1{\sin z}=\frac1z\left(1+\frac{z^2}{6}+\cdots\right)=\frac1z+\frac z6+\cdots$؛ قطب ساده با مانده $1$.
+</div>
+</section>
+
+<section id="res">
+<h2><span class="num">۲</span> حساب کردن مانده و قضیه‌ی مانده <span class="tag core">قلب جلسه</span></h2>
+<div class="box thm"><div class="bt">فرمول‌ها</div>
+<ul>
+<li>قطب ساده: $\mathrm{Res}(f,z_0)=\lim_{z\to z_0}(z-z_0)f(z)$. اگر $f=\frac{p}{q}$ با $q(z_0)=0$ و $q'(z_0)\neq0$: $\mathrm{Res}=\frac{p(z_0)}{q'(z_0)}$.</li>
+<li>قطب مرتبه‌ی $m$: $\displaystyle\mathrm{Res}(f,z_0)=\frac{1}{(m-1)!}\lim_{z\to z_0}\frac{d^{m-1}}{dz^{m-1}}\Big[(z-z_0)^mf(z)\Big]$.</li>
+</ul>
+<b>قضیه‌ی مانده:</b> $\displaystyle\oint_Cf\,dz=2\pi i\sum_{z_k\ \text{inside}}\mathrm{Res}(f,z_k)$.
+</div>
+<p>این همان فرمول انتگرال کوشی است با زبان دیگر: در جلسه‌ی ۴ «سهم هر نقطه» که حساب می‌کردی، دقیقاً مانده‌ی آن نقطه بود.</p>
+<div class="box ex"><div class="bt">مثال کلاس: $\oint_{|z|=1/2}\frac{z^2+1}{\sin z}dz$</div>
+تنها صفرِ $\sin z$ داخل مسیر $z=0$ است. $\mathrm{Res}=\frac{p(0)}{q'(0)}=\frac{1}{\cos0}=1$. جواب: $2\pi i$.
+</div>
+</section>
+
+<section id="trig">
+<h2><span class="num">۳</span> انتگرال‌های مثلثاتی $\int_0^{2\pi}R(\cos t,\sin t)\,dt$ <span class="tag exam">نمونه‌سوال ۱۲</span></h2>
+<div class="box thm"><div class="bt">جاگذاری</div>
+$z=e^{it}$، $t$ از $0$ تا $2\pi$ یعنی دایره‌ی واحد یک دور:
+$$dt=\frac{dz}{iz},\qquad \cos t=\frac12\left(z+\frac1z\right),\qquad \sin t=\frac1{2i}\left(z-\frac1z\right).$$
+(همان راهنمایی تمرین آخر: $f(z)=\frac{1}{iz}R\Big(\tfrac12(z+\tfrac1z),\tfrac1{2i}(z-\tfrac1z)\Big)$.)
+</div>
+<div class="box ex"><div class="bt">نمونه‌سوال ۱۲ استاد: $\displaystyle\int_0^{2\pi}\frac{dt}{2+\sin t}$</div>
+$2+\sin t=2+\frac{z^2-1}{2iz}=\frac{z^2+4iz-1}{2iz}$. پس
+$$I=\oint_{|z|=1}\frac{2iz}{z^2+4iz-1}\cdot\frac{dz}{iz}=\oint_{|z|=1}\frac{2\,dz}{z^2+4iz-1}.$$
+ریشه‌های مخرج: $z=\frac{-4i\pm\sqrt{-16+4}}{2}=i(-2\pm\sqrt3)$. فقط $z_1=i(\sqrt3-2)$ داخل دایره است ($|z_1|\approx0.27$)؛ $z_2=-i(2+\sqrt3)$ بیرون.<br>
+$\mathrm{Res}(z_1)=\frac{2}{z_1-z_2}=\frac{2}{2\sqrt3\,i}=\frac{1}{\sqrt3\,i}$. پس $I=2\pi i\cdot\frac{1}{\sqrt3\,i}=\dfrac{2\pi}{\sqrt3}\approx3.628$.
+</div>
+<div class="box tip"><div class="bt">💡 فرمول کلی برای وارسی (تمرین آخر ۵)</div>
+برای $a&gt;|b|$: $\displaystyle\int_0^{2\pi}\frac{dt}{a+b\sin t}=\int_0^{2\pi}\frac{dt}{a+b\cos t}=\frac{2\pi}{\sqrt{a^2-b^2}}$. با $a=2,b=1$: $\frac{2\pi}{\sqrt3}$ ✓. حل تمرین: $\int_0^{2\pi}\frac{d\theta}{5+4\cos\theta}=\frac{2\pi}{3}$ ✓.
+</div>
+<div class="box ex"><div class="bt">کلاس حل تمرین: $\displaystyle\int_0^{2\pi}\frac{d\theta}{5+4\cos\theta}$</div>
+$5+4\cos\theta=5+2(z+z^{-1})=\frac{2z^2+5z+2}{z}$. $I=\frac1i\oint\frac{dz}{2z^2+5z+2}=\frac1i\oint\frac{dz}{2(z+\frac12)(z+2)}$. فقط $-\frac12$ داخل است؛ $\mathrm{Res}=\frac{1}{2\cdot\frac32}=\frac13$. $I=\frac1i\cdot2\pi i\cdot\frac13=\frac{2\pi}{3}$.
+</div>
+<div class="box note"><div class="bt">📌 فراتر (در حل تمرین آمد)</div>
+$\int_{-\infty}^{\infty}\frac{dx}{x^4+1}$: روی نیم‌دایره‌ی بالایی، مانده‌های $e^{i\pi/4}$ و $e^{3i\pi/4}$ را جمع کن ($\mathrm{Res}=\frac1{4z^3}$) و در $2\pi i$ ضرب کن: جواب $\frac{\pi}{\sqrt2}$. انتگرال روی کمان بزرگ صفر می‌شود چون $\left|\frac1{z^4+1}\right|\le\frac1{R^4-1}$.
+</div>
+</section>
+
+<section id="quiz">
+<h2><span class="num">۴</span> تست</h2>
+<div class="quiz"></div>
+</section>
+
+<section id="summary">
+<h2><span class="num">۵</span> جمع‌بندی</h2>
+<div class="box thm"><div class="bt">از حفظ</div><ol>
+<li>لوران با جاگذاری در بسط‌های معروف؛ مانده = ضریب $\frac1{z-z_0}$.</li>
+<li>قطب ساده: $\frac{p(z_0)}{q'(z_0)}$؛ مرتبه‌ی $m$: $\frac1{(m-1)!}\frac{d^{m-1}}{dz^{m-1}}[(z-z_0)^mf]$.</li>
+<li>$\oint=2\pi i\sum\mathrm{Res}$ (فقط نقطه‌های داخل).</li>
+<li>$z=e^{it}$: $dt=\frac{dz}{iz}$، $\cos t=\frac{z+z^{-1}}2$، $\sin t=\frac{z-z^{-1}}{2i}$.</li>
+<li>$\int_0^{2\pi}\frac{dt}{a+b\sin t}=\frac{2\pi}{\sqrt{a^2-b^2}}$.</li>
+</ol></div>
+</section>
+
+<script>
+window.QUIZ=[
+ {q:String.raw`$z=0$ برای $e^{1/z}$ چه نوع تکینی است؟`, o:[String.raw`اساسی`,String.raw`قطب ساده`,String.raw`برداشتنی`,String.raw`قطب مرتبه‌ی ۲`], a:0, e:String.raw`بی‌نهایت توان منفی.`},
+ {q:String.raw`$\frac{\sin z}{z}$ در $z=0$:`, o:[String.raw`برداشتنی`,String.raw`قطب ساده`,String.raw`اساسی`,String.raw`قطب مرتبه‌ی ۲`], a:0, e:String.raw`$1-\frac{z^2}{6}+\cdots$.`},
+ {q:String.raw`مانده‌ی $\frac{\tan z}{z^5}$ در $0$:`, o:[String.raw`$0$`,String.raw`$\frac13$`,String.raw`$\frac{2}{15}$`,String.raw`$1$`], a:0, e:String.raw`جمله‌ی $\frac1z$ ندارد.`},
+ {q:String.raw`$\mathrm{Res}\left(\frac{e^z}{z^2},0\right)$`, o:[String.raw`$1$`,String.raw`$0$`,String.raw`$\frac12$`,String.raw`$e$`], a:0, e:String.raw`$\frac{1}{z^2}+\frac1z+\frac12+\cdots$.`},
+ {q:String.raw`$\int_0^{2\pi}\frac{dt}{2+\sin t}$`, o:[String.raw`$\frac{2\pi}{\sqrt3}$`,String.raw`$\pi$`,String.raw`$\frac{2\pi}{3}$`,String.raw`$\frac{\pi}{\sqrt3}$`], a:0, e:String.raw`$\frac{2\pi}{\sqrt{a^2-b^2}}$.`},
+ {q:String.raw`در جاگذاری $z=e^{it}$، $dt$ برابر است با`, o:[String.raw`$\frac{dz}{iz}$`,String.raw`$iz\,dz$`,String.raw`$\frac{dz}{z}$`,String.raw`$-i\,dz$`], a:0, e:String.raw`$dz=ie^{it}dt$.`}
+];
+</script>
+
+</main>
+</body>
+</html>

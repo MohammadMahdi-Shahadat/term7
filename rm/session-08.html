@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>جلسه 8 · سری فوریه: تعامد، فرمول ضرایب، تابع زوج و فرد، |x| و x^2</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css"><link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/katex/katex.min.js"></script><script defer src="assets/katex/auto-render.min.js"></script><script defer src="assets/app.js"></script>
+<style>
+.mono{font-family:ui-monospace,Consolas,monospace;direction:ltr;unicode-bidi:isolate;font-size:.92em}
+table.num td,table.num th{text-align:center}
+table.num td:first-child,table.num th:first-child{text-align:start}
+.fig svg text{direction:ltr;unicode-bidi:bidi-override;font-family:Vazirmatn,Tahoma,sans-serif}
+.steps2 li{margin:.25em 0}
+</style>
+</head>
+<body data-session="8">
+<main>
+<section class="hero">
+  <div class="kicker">جلسه‌ی ۸ از ۸ · بخش ب · آخرین مبحث محدوده‌ی میان‌ترم و سؤال ۷ تمرین آخر ($x^2$ روی $[-\pi,\pi]$)</div>
+  <h1>سری فوریه: تعامد، فرمول ضرایب، تابع زوج و فرد، $|x|$ و $x^2$</h1>
+  <p class="lead">محدوده‌ی امتحان «تا آخر سری فوریه» است، ولی کلاس فقط فرمول‌های اصلی و مثال $|x|$ را رسید بگوید و استاد گفت جلسه‌ی آخر یک سؤال فوریه حل می‌کند؛ تمرین آخر هم $x^2$ است. پس سؤال فوریه‌ی امتحان به احتمال زیاد «سری فوریه‌ی یک تابع ساده روی $[-\pi,\pi]$» است. این جلسه فرمول‌ها، میان‌بُرِ زوج و فرد، و چهار مثال کامل را می‌دهد.</p>
+  <div class="meta"><span>⏱ زمان پیشنهادی: ۱ ساعت</span><span>📚 منبع: جزوه‌ی کلاس ص ۲۴ و ۲۷</span><span>🎯 در امتحان: محتمل (یک سؤال)</span></div>
+  <div class="goals"><b>بعد از این جلسه باید بتوانی:</b><ul><li>تعامد $\{1,\cos nx,\sin nx\}$ را بدانی و بگویی فرمول ضرایب از کجا می‌آید.</li><li>$a_0$، $a_n$ و $b_n$ را برای یک تابع روی $[-\pi,\pi]$ حساب کنی.</li><li>با زوج و فرد بودن نصف کار را حذف کنی.</li><li>از سری فوریه مجموع‌هایی مثل $\sum\frac1{n^2}=\frac{\pi^2}{6}$ دربیاوری.</li></ul></div>
+  <nav class="toc"></nav>
+</section>
+
+<section id="ortho">
+<h2><span class="num">۱</span> تعامد و فرمول ضرایب <span class="tag core">پایه</span></h2>
+<div class="box thm"><div class="bt">تعامد روی $[-\pi,\pi]$ (برای $m,n\ge1$)</div>
+$$\int_{-\pi}^{\pi}\cos mx\sin nx\,dx=0,\qquad \int_{-\pi}^{\pi}\cos mx\cos nx\,dx=\int_{-\pi}^{\pi}\sin mx\sin nx\,dx=\begin{cases}\pi&amp;m=n\\0&amp;m\neq n\end{cases}$$
+و $\int_{-\pi}^{\pi}\cos nx\,dx=\int_{-\pi}^{\pi}\sin nx\,dx=0$. (کلاس: «ضرب داخلی» $\langle f,g\rangle=\int f\bar g$ و این توابع مثل بردارهای پایه‌ی عمود بر هم‌اند.)
+</div>
+<div class="box thm"><div class="bt">سری فوریه</div>
+$$f(x)=\frac{a_0}{2}+\sum_{n=1}^{\infty}\big(a_n\cos nx+b_n\sin nx\big)$$
+$$a_0=\frac1\pi\int_{-\pi}^{\pi}f\,dx,\qquad a_n=\frac1\pi\int_{-\pi}^{\pi}f(x)\cos nx\,dx,\qquad b_n=\frac1\pi\int_{-\pi}^{\pi}f(x)\sin nx\,dx .$$
+<b>از کجا:</b> دو طرف را در $\cos mx$ ضرب کن و از $-\pi$ تا $\pi$ انتگرال بگیر؛ با تعامد فقط جمله‌ی $a_m\pi$ باقی می‌ماند.
+</div>
+<div class="box tip"><div class="bt">💡 میان‌بُر زوج و فرد</div>
+<ul>
+<li>$f$ زوج ($|x|$، $x^2$، $\cos$): $b_n=0$ و $a_n=\frac2\pi\int_0^\pi f\cos nx\,dx$.</li>
+<li>$f$ فرد ($x$، $x^3$، $\sin$): $a_n=0$ (و $a_0=0$) و $b_n=\frac2\pi\int_0^\pi f\sin nx\,dx$.</li>
+</ul>
+و همیشه: $\cos n\pi=(-1)^n$ و $\sin n\pi=0$.
+</div>
+<div class="box warn"><div class="bt">⚠ همگرایی (دیریکله)</div>
+در نقطه‌ی پیوستگی، سری به $f(x)$ همگراست؛ در نقطه‌ی پرش به <b>میانگین</b> حد چپ و راست. در $x=\pm\pi$ تابع را متناوب در نظر بگیر.
+</div>
+</section>
+
+<section id="abs">
+<h2><span class="num">۲</span> مثال کلاس: $f(x)=|x|$ روی $[-\pi,\pi]$ <span class="tag exam">حتماً</span></h2>
+<p>زوج است، پس $b_n=0$.</p>
+<p>$a_0=\frac2\pi\int_0^\pi x\,dx=\frac2\pi\cdot\frac{\pi^2}{2}=\pi$.</p>
+<p>$a_n=\frac2\pi\int_0^\pi x\cos nx\,dx$. جزءبه‌جزء ($u=x$، $dv=\cos nx\,dx$):
+$\int_0^\pi x\cos nx\,dx=\left[\frac{x\sin nx}{n}\right]_0^\pi-\int_0^\pi\frac{\sin nx}{n}dx=0+\left[\frac{\cos nx}{n^2}\right]_0^\pi=\frac{(-1)^n-1}{n^2}$.</p>
+<p>پس $a_n=\frac{2\big((-1)^n-1\big)}{\pi n^2}$: برای $n$ زوج صفر و برای $n$ فرد $-\frac{4}{\pi n^2}$.</p>
+$$|x|=\frac\pi2-\frac4\pi\left(\cos x+\frac{\cos3x}{3^2}+\frac{\cos5x}{5^2}+\cdots\right).$$
+<div class="box ex"><div class="bt">نتیجه: با $x=0$</div>
+$0=\frac\pi2-\frac4\pi\sum_{k\ge0}\frac{1}{(2k+1)^2}\Rightarrow 1+\frac1{9}+\frac1{25}+\cdots=\frac{\pi^2}{8}$.
+</div>
+</section>
+
+<section id="sq">
+<h2><span class="num">۳</span> تمرین آخر ۷: $f(x)=x^2$ روی $[-\pi,\pi]$ <span class="tag exam">حتماً</span></h2>
+<p>زوج است، $b_n=0$. $a_0=\frac2\pi\int_0^\pi x^2dx=\frac{2\pi^2}{3}$.</p>
+<p>$a_n=\frac2\pi\int_0^\pi x^2\cos nx\,dx$. دو بار جزءبه‌جزء (یا جدول):
+$\int x^2\cos nx\,dx=\frac{x^2\sin nx}{n}+\frac{2x\cos nx}{n^2}-\frac{2\sin nx}{n^3}$. بین $0$ و $\pi$ فقط جمله‌ی وسط می‌ماند: $\frac{2\pi(-1)^n}{n^2}$.</p>
+<p>پس $a_n=\frac2\pi\cdot\frac{2\pi(-1)^n}{n^2}=\frac{4(-1)^n}{n^2}$.</p>
+$$x^2=\frac{\pi^2}{3}+4\sum_{n=1}^{\infty}\frac{(-1)^n}{n^2}\cos nx=\frac{\pi^2}{3}-4\left(\cos x-\frac{\cos2x}{4}+\frac{\cos3x}{9}-\cdots\right).$$
+<div class="box ex"><div class="bt">نتیجه‌ها</div>
+$x=\pi$: $\pi^2=\frac{\pi^2}{3}+4\sum\frac{1}{n^2}\Rightarrow\displaystyle\sum_{n\ge1}\frac1{n^2}=\frac{\pi^2}{6}$.<br>
+$x=0$: $0=\frac{\pi^2}{3}+4\sum\frac{(-1)^n}{n^2}\Rightarrow\displaystyle1-\frac14+\frac19-\cdots=\frac{\pi^2}{12}$.
+</div>
+<div class="box mistake"><div class="bt">✗ اشتباه رایج</div>
+یادت برود جمله‌ی ثابت $\frac{a_0}{2}$ است، نه $a_0$. برای $x^2$ جمله‌ی ثابت $\frac{\pi^2}{3}$ است (میانگین $x^2$ روی بازه)، نه $\frac{2\pi^2}{3}$.
+</div>
+</section>
+
+<section id="more">
+<h2><span class="num">۴</span> دو مثال دیگر <span class="tag core">تمرین</span></h2>
+<div class="box ex"><div class="bt">$f(x)=x$ روی $(-\pi,\pi)$ (فرد)</div>
+$b_n=\frac2\pi\int_0^\pi x\sin nx\,dx=\frac2\pi\left[-\frac{x\cos nx}{n}\right]_0^\pi=\frac{2(-1)^{n+1}}{n}$.
+$$x=2\left(\sin x-\frac{\sin2x}{2}+\frac{\sin3x}{3}-\cdots\right).$$
+در $x=\pm\pi$ (پرش) سری به میانگین یعنی $0$ همگراست.
+</div>
+<div class="box ex"><div class="bt">موج مربعی: $f=-1$ روی $(-\pi,0)$ و $f=1$ روی $(0,\pi)$ (فرد)</div>
+$b_n=\frac2\pi\int_0^\pi\sin nx\,dx=\frac{2\big(1-(-1)^n\big)}{\pi n}$: برای $n$ فرد $\frac{4}{\pi n}$.
+$$f=\frac4\pi\left(\sin x+\frac{\sin3x}{3}+\frac{\sin5x}{5}+\cdots\right).$$
+</div>
+<div class="box note"><div class="bt">📌 بازه‌ی کلی $[-L,L]$</div>
+$\cos\frac{n\pi x}{L}$ و $\sin\frac{n\pi x}{L}$، و ضرایب $a_n=\frac1L\int_{-L}^{L}f\cos\frac{n\pi x}{L}dx$ (همین‌طور $b_n$).
+</div>
+</section>
+
+<section id="quiz">
+<h2><span class="num">۵</span> تست</h2>
+<div class="quiz"></div>
+</section>
+
+<section id="summary">
+<h2><span class="num">۶</span> جمع‌بندی</h2>
+<div class="box thm"><div class="bt">از حفظ</div><ol>
+<li>$a_n=\frac1\pi\int f\cos nx$، $b_n=\frac1\pi\int f\sin nx$، جمله‌ی ثابت $\frac{a_0}{2}$.</li>
+<li>زوج ⟸ فقط کسینوس؛ فرد ⟸ فقط سینوس.</li>
+<li>$|x|=\frac\pi2-\frac4\pi\sum_{\text{odd}}\frac{\cos nx}{n^2}$؛ $x^2=\frac{\pi^2}3+4\sum\frac{(-1)^n\cos nx}{n^2}$؛ $x=2\sum\frac{(-1)^{n+1}\sin nx}{n}$.</li>
+<li>در پرش ⟸ میانگین.</li>
+</ol></div>
+</section>
+
+<script>
+window.QUIZ=[
+ {q:String.raw`برای $f(x)=x^2$ روی $[-\pi,\pi]$، $b_n$:`, o:[String.raw`$0$`,String.raw`$\frac{4(-1)^n}{n^2}$`,String.raw`$\frac2n$`,String.raw`$\pi$`], a:0, e:String.raw`تابع زوج است.`},
+ {q:String.raw`جمله‌ی ثابت سری فوریه‌ی $|x|$:`, o:[String.raw`$\frac\pi2$`,String.raw`$\pi$`,String.raw`$0$`,String.raw`$\frac{\pi^2}{3}$`], a:0, e:String.raw`$\frac{a_0}{2}$ با $a_0=\pi$.`},
+ {q:String.raw`$a_n$ برای $x^2$:`, o:[String.raw`$\frac{4(-1)^n}{n^2}$`,String.raw`$\frac{2(-1)^n}{n^2}$`,String.raw`$\frac{-4}{\pi n^2}$`,String.raw`$0$`], a:0, e:String.raw`$\frac2\pi\cdot\frac{2\pi(-1)^n}{n^2}$.`},
+ {q:String.raw`سری فوریه‌ی $x$ در $x=\pi$ به چه همگراست؟`, o:[String.raw`$0$`,String.raw`$\pi$`,String.raw`$-\pi$`,String.raw`واگراست`], a:0, e:String.raw`میانگین $\pi$ و $-\pi$.`},
+ {q:String.raw`از سری $x^2$ در $x=\pi$ کدام نتیجه می‌شود؟`, o:[String.raw`$\sum\frac1{n^2}=\frac{\pi^2}{6}$`,String.raw`$\sum\frac{1}{n^2}=\frac{\pi^2}{8}$`,String.raw`$\sum\frac{(-1)^n}{n}=\ln2$`,String.raw`$\sum\frac1n=\infty$`], a:0, e:String.raw`$\pi^2=\frac{\pi^2}{3}+4\sum\frac1{n^2}$.`},
+ {q:String.raw`$\int_{-\pi}^{\pi}\sin3x\sin5x\,dx$`, o:[String.raw`$0$`,String.raw`$\pi$`,String.raw`$2\pi$`,String.raw`$\frac\pi2$`], a:0, e:String.raw`تعامد.`}
+];
+</script>
+
+</main>
+</body>
+</html>

@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>جلسه 4 · قضیه‌ی کوشی و فرمول انتگرال کوشی (و مشتق‌ها)</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css"><link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/katex/katex.min.js"></script><script defer src="assets/katex/auto-render.min.js"></script><script defer src="assets/app.js"></script>
+<style>
+.mono{font-family:ui-monospace,Consolas,monospace;direction:ltr;unicode-bidi:isolate;font-size:.92em}
+table.num td,table.num th{text-align:center}
+table.num td:first-child,table.num th:first-child{text-align:start}
+.fig svg text{direction:ltr;unicode-bidi:bidi-override;font-family:Vazirmatn,Tahoma,sans-serif}
+.steps2 li{margin:.25em 0}
+</style>
+</head>
+<body data-session="4">
+<main>
+<section class="hero">
+  <div class="kicker">جلسه‌ی ۴ از ۸ · بخش الف · «بخش پنجم» نمونه‌سوال استاد (سؤال ۱۱)، تمرین آخر (سؤال ۳) و بخش‌های ۲ و ۳ برگه‌ی CW</div>
+  <h1>قضیه‌ی کوشی و فرمول انتگرال کوشی (و مشتق‌ها)</h1>
+  <p class="lead">بیشترِ انتگرال‌های بسته‌ی امتحان بدون پارامتری‌سازی و در دو خط حل می‌شوند، به شرط این‌که بدانی کدام نقطه‌ی تکین داخل مسیر است و از کدام فرمول استفاده کنی. این جلسه سه ابزار می‌دهد: قضیه‌ی کوشی (جواب صفر)، فرمول انتگرال کوشی (قطب ساده) و فرمول مشتق‌ها (قطب مکرر)، به‌اضافه‌ی روش «شکستن» وقتی چند نقطه‌ی تکین داخل مسیر است.</p>
+  <div class="meta"><span>⏱ زمان پیشنهادی: ۱ ساعت و ۱۵ دقیقه</span><span>📚 منبع: جزوه‌ی کلاس ص ۱۰ تا ۱۶</span><span>🎯 در امتحان: تقریباً قطعی</span></div>
+  <div class="goals"><b>بعد از این جلسه باید بتوانی:</b><ul><li>تشخیص بدهی کدام نقطه‌های تکین داخل مسیرند.</li><li>با قضیه‌ی کوشی بگویی کِی انتگرال صفر است.</li><li>$\oint\frac{f(z)}{z-z_0}dz=2\pi if(z_0)$ و $\oint\frac{f(z)}{(z-z_0)^{n+1}}dz=\frac{2\pi i}{n!}f^{(n)}(z_0)$ را به کار ببری.</li><li>وقتی چند نقطه‌ی تکین داخل است، انتگرال را به چند تکه بشکنی.</li><li>انتگرال روی مسیری که مرکزش مبدأ نیست (مثل $|z-i|=2$) را درست حل کنی.</li></ul></div>
+  <nav class="toc"></nav>
+</section>
+
+<section id="cauchy">
+<h2><span class="num">۱</span> قضیه‌ی کوشی <span class="tag core">پایه</span></h2>
+<div class="box thm"><div class="bt">قضیه‌ی کوشی (کوشی–گورسا)</div>
+اگر $f$ روی یک ناحیه‌ی همبند ساده و روی مرز آن (منحنی بسته‌ی $C$) تحلیلی باشد، آن‌وقت $\displaystyle\oint_Cf(z)\,dz=0$.
+</div>
+<p>ایده (کلاس): $\oint f\,dz=\oint(u\,dx-v\,dy)+i\oint(v\,dx+u\,dy)$. با گرین، اولی $\iint(-v_x-u_y)$ و دومی $\iint(u_x-v_y)$ می‌شود و کوشی–ریمان هر دو را صفر می‌کند.</p>
+<div class="box ex"><div class="bt">مثال‌ها</div>
+<ul>
+<li>CW ۶: $\oint_C(3z^4-2z^2+5z-7)\,dz=0$ (چندجمله‌ای همه‌جا تحلیلی است).</li>
+<li>$\oint_C\sin z\,dz=0$ و $\oint_Ce^{z^2}dz=0$ برای هر منحنی بسته.</li>
+<li>CW ۷: $\oint_{|z|=2}\frac{z^2+1}{z-3i}dz=0$ چون $|3i|=3&gt;2$ و نقطه‌ی تکین بیرون است.</li>
+<li>CW ۸: $\oint_{|z|=1}\frac{z^2+1}{z^2+4}dz=0$ چون ریشه‌های $z^2+4$ یعنی $\pm2i$ بیرون دایره‌ی واحدند.</li>
+</ul></div>
+<div class="box warn"><div class="bt">⚠ قدم اول همیشه همین است</div>
+ریشه‌های مخرج را پیدا کن و برای هر کدام فاصله تا <b>مرکز مسیر</b> را با شعاع مقایسه کن. برای $|z-i|=2$، نقطه‌ی $z_0$ داخل است اگر $|z_0-i|&lt;2$، نه $|z_0|&lt;2$.
+</div>
+<div class="box thm"><div class="bt">تغییر شکل مسیر و ناحیه‌ی حلقوی</div>
+اگر بین دو منحنی هیچ نقطه‌ی تکینی نباشد، انتگرال روی هر دو یکی است. برای ناحیه‌ی حلقوی با مرز بیرونی پادساعتگرد و درونی ساعتگرد: CW ۱۰: $\oint\frac{dz}{z}$ اگر مبدأ <b>داخل خود حلقه</b> باشد $2\pi i$ (فقط دایره‌ی بیرونی آن را دور می‌زند)، و اگر مبدأ <b>در حفره</b> باشد $2\pi i-2\pi i=0$.
+</div>
+</section>
+
+<section id="cif">
+<h2><span class="num">۲</span> فرمول انتگرال کوشی <span class="tag core">قلب جلسه</span></h2>
+<div class="box thm"><div class="bt">فرمول انتگرال کوشی و فرمول مشتق‌ها</div>
+اگر $f$ داخل و روی $C$ تحلیلی باشد و $z_0$ داخل $C$:
+$$\oint_C\frac{f(z)}{z-z_0}\,dz=2\pi i\,f(z_0),\qquad \oint_C\frac{f(z)}{(z-z_0)^{n+1}}\,dz=\frac{2\pi i}{n!}\,f^{(n)}(z_0).$$
+</div>
+<div class="box tip"><div class="bt">💡 حفظ کردن آسان</div>
+توان مخرج را $m$ بگیر: $\oint\frac{f}{(z-z_0)^m}=\frac{2\pi i}{(m-1)!}f^{(m-1)}(z_0)$. یعنی $m=1$: خودِ $f$؛ $m=2$: $f'$؛ $m=3$: $\frac{f''}{2}$.
+</div>
+<div class="box ex"><div class="bt">نمونه‌ها (برگه‌ی CW، بخش ۳)</div>
+<ul>
+<li>CW ۱۱: $\oint_{|z|=2}\frac{e^z}{z-i}dz=2\pi i\,e^{i}$.</li>
+<li>CW ۱۲: $\oint_{|z|=3}\frac{\sin z}{(z-1)^2}dz=2\pi i\,(\sin)'(1)=2\pi i\cos1$.</li>
+<li>CW ۱۳: $\oint_{|z-1|=2}\frac{z^2+3z+1}{(z-1)^3}dz=\frac{2\pi i}{2!}f''(1)=\pi i\cdot2=2\pi i$.</li>
+<li>CW ۱۵: $\oint_{|z-2i|=1}\frac{\cos z}{z-2i}dz=2\pi i\cos(2i)=2\pi i\cosh2$.</li>
+<li>CW ۹: $\oint_{|z|=3}\frac{e^z}{z-4}dz=0$ (بیرون) و $\oint_{|z|=3}\frac{e^z}{z-1}dz=2\pi i\,e$.</li>
+<li>کلاس: $\oint_{|z|=1}\frac{\sin z}{z^2}dz=2\pi i\cos0=2\pi i$ و $\oint_{|z|=3}\frac{e^z+z}{z-2}dz=2\pi i(e^2+2)$.</li>
+</ul></div>
+</section>
+
+<section id="split">
+<h2><span class="num">۳</span> چند نقطه‌ی تکین داخل مسیر: شکستن <span class="tag exam">امتحانی</span></h2>
+<p>برای هر نقطه‌ی تکینِ داخل، یک دایره‌ی کوچک دورش بکش. انتگرال = مجموع انتگرال‌ها روی این دایره‌های کوچک. روی هر دایره‌ی کوچک، عاملِ مربوط به همان نقطه را در مخرج نگه دار و بقیه را $f$ بگیر.</p>
+<div class="box ex"><div class="bt">مثال کلاس: $\oint_{|z|=2}\frac{z+1}{z(z-1)}dz$</div>
+دور $0$: $f=\frac{z+1}{z-1}$، $f(0)=-1$ ⟸ $-2\pi i$. دور $1$: $g=\frac{z+1}{z}$، $g(1)=2$ ⟸ $4\pi i$. جمع: $2\pi i$.
+</div>
+<div class="box ex"><div class="bt">مثال کلاس: $\oint_{|z|=2}\frac{3z+1}{z(z^2-1)}dz$</div>
+سه نقطه: $0$: $\frac{3z+1}{z^2-1}\big|_0=-1$. $1$: $\frac{3z+1}{z(z+1)}\big|_1=2$. $-1$: $\frac{3z+1}{z(z-1)}\big|_{-1}=\frac{-2}{2}=-1$. جمع $=0$، پس انتگرال $0$.
+</div>
+<div class="box ex"><div class="bt">تمرین آخر ۳-الف: $\displaystyle\oint_{|z-i|=2}\frac{z^2+1}{z(z^2+4)}dz$</div>
+نقطه‌ها: $0$ ($|0-i|=1&lt;2$ داخل)، $2i$ ($|2i-i|=1$ داخل)، $-2i$ ($|-3i|=3$ بیرون).<br>
+دور $0$: $\frac{z^2+1}{z^2+4}\big|_0=\frac14$. دور $2i$: $\frac{z^2+1}{z(z+2i)}\big|_{2i}=\frac{-3}{2i\cdot4i}=\frac38$.<br>
+$$\oint=2\pi i\left(\frac14+\frac38\right)=\frac{5\pi i}{4}.$$
+</div>
+<div class="box ex"><div class="bt">تمرین آخر ۳-ب: $\displaystyle\oint_{|z-1|=2}\frac{\bar z+z^2}{z-1}dz$</div>
+$\bar z$ دارد، پس اول ترفند دایره: روی $|z-1|=2$ داریم $\bar z=1+\frac{4}{z-1}$. پس انتگرالده
+$$\frac{1+z^2}{z-1}+\frac{4}{(z-1)^2}.$$
+اولی با فرمول کوشی $2\pi i\,(1+1^2)=4\pi i$؛ دومی ($n=-2$) صفر. جواب: $4\pi i$.
+</div>
+<div class="box ex"><div class="bt">نمونه‌سوال ۱۱ استاد: $\displaystyle\oint_{|z|=3}\frac{z^2+1}{z^2(z^2+4)}dz$</div>
+هر سه نقطه‌ی $0$ (مضاعف)، $2i$ و $-2i$ داخل‌اند.<br>
+دور $0$ (توان ۲): $f=\frac{z^2+1}{z^2+4}$، $f'(z)=\frac{2z(z^2+4)-2z(z^2+1)}{(z^2+4)^2}=\frac{6z}{(z^2+4)^2}$، $f'(0)=0$ ⟸ سهم $0$.<br>
+دور $2i$: $\frac{z^2+1}{z^2(z+2i)}\big|_{2i}=\frac{-3}{(-4)(4i)}=\frac{3}{16i}$. دور $-2i$: $\frac{-3}{(-4)(-4i)}=-\frac{3}{16i}$.<br>
+جمع صفر: $\oint=0$.<br>
+<b>راه سریع:</b> وقتی همه‌ی نقطه‌های تکین داخل‌اند و تابع در بی‌نهایت مثل $\frac{1}{z^2}$ رفتار می‌کند، مجموع مانده‌ها صفر است.
+</div>
+<div class="box ex"><div class="bt">CW ۱۴: $\displaystyle\oint_{|z|=2}\frac{z^3+2z+1}{z(z-i)^2}dz$</div>
+دور $0$: $\frac{z^3+2z+1}{(z-i)^2}\big|_0=\frac{1}{-1}=-1$. دور $i$ (توان ۲): $g=\frac{z^3+2z+1}{z}=z^2+2+\frac1z$، $g'=2z-\frac1{z^2}$، $g'(i)=2i+1$. جمع: $2i$ ⟸ $\oint=2\pi i\cdot2i=-4\pi$.
+</div>
+<div class="box mistake"><div class="bt">✗ اشتباه رایج</div>
+در قطب مکرر $f(z_0)$ را بگذاری به جای $f'(z_0)$، یا $\frac{1}{n!}$ را فراموش کنی. یک مثال کلاس: $\oint_{|z|=2}\frac{z^2+1}{z(z-1)^2}dz$. دور $0$: $\frac{1}{1}=1$. دور $1$: $g=z+\frac1z$، $g'(1)=1-1=0$. جواب $2\pi i$ (نه $4\pi i$).
+</div>
+</section>
+
+<section id="more">
+<h2><span class="num">۴</span> نتیجه‌های فرمول کوشی <span class="tag extra">مفهومی</span></h2>
+<ul>
+<li><b>تابع تحلیلی بی‌نهایت بار مشتق‌پذیر است</b> و همه‌ی مشتق‌هایش تحلیلی‌اند.</li>
+<li><b>اصل ماکسیمم:</b> قدرمطلق تابع تحلیلیِ غیرثابت، بیشینه‌اش را روی مرز ناحیه می‌گیرد، نه داخل. مثال کلاس: بیشینه‌ی $|e^z|=e^{x}$ روی یک ناحیه، در نقطه‌ای از مرز با بیشترین $x$ است.</li>
+<li><b>لیوویل:</b> تابع تحلیلیِ تام و کران‌دار، ثابت است.</li>
+<li><b>موررا:</b> اگر $f$ پیوسته باشد و روی هر منحنی بسته $\oint f=0$، آن‌وقت $f$ تحلیلی است.</li>
+</ul>
+</section>
+
+<section id="quiz">
+<h2><span class="num">۵</span> تست</h2>
+<div class="quiz"></div>
+</section>
+
+<section id="summary">
+<h2><span class="num">۶</span> جمع‌بندی</h2>
+<div class="box thm"><div class="bt">الگوریتم انتگرال بسته</div><ol>
+<li>$\bar z$ دارد؟ روی دایره $\bar z=\bar z_0+\frac{r^2}{z-z_0}$ بگذار.</li>
+<li>ریشه‌های مخرج: کدام داخل‌اند؟ (فاصله تا مرکز مسیر.)</li>
+<li>هیچ‌کدام داخل نیست ⟸ $0$.</li>
+<li>برای هر نقطه‌ی داخل، بقیه‌ی عبارت را $f$ بگیر: توان ۱ ⟸ $2\pi if(z_0)$؛ توان $m$ ⟸ $\frac{2\pi i}{(m-1)!}f^{(m-1)}(z_0)$.</li>
+<li>جمع کن.</li>
+</ol></div>
+</section>
+
+<script>
+window.QUIZ=[
+ {q:String.raw`$\oint_{|z|=1}\frac{e^z}{z}dz$`, o:[String.raw`$2\pi i$`,String.raw`$0$`,String.raw`$2\pi ie$`,String.raw`$\pi i$`], a:0, e:String.raw`$2\pi i\,e^0$.`},
+ {q:String.raw`$\oint_{|z|=1}\frac{\cos z}{z-2}dz$`, o:[String.raw`$0$`,String.raw`$2\pi i\cos2$`,String.raw`$2\pi i$`,String.raw`$-2\pi i\sin2$`], a:0, e:String.raw`نقطه‌ی $2$ بیرون است.`},
+ {q:String.raw`$\oint_{|z|=2}\frac{e^{z}}{(z-1)^3}dz$`, o:[String.raw`$\pi i\,e$`,String.raw`$2\pi i\,e$`,String.raw`$\frac{\pi i e}{3}$`,String.raw`$0$`], a:0, e:String.raw`$\frac{2\pi i}{2!}e^1$.`},
+ {q:String.raw`برای $\oint_{|z-i|=2}$، کدام نقطه داخل است؟`, o:[String.raw`$2i$`,String.raw`$-2i$`,String.raw`$3i+1$`,String.raw`$-3$`], a:0, e:String.raw`$|2i-i|=1<2$.`},
+ {q:String.raw`$\oint_{|z|=3}\frac{z^2+1}{z^2(z^2+4)}dz$`, o:[String.raw`$0$`,String.raw`$2\pi i$`,String.raw`$\frac{\pi i}{2}$`,String.raw`$-\frac{3\pi}{8}$`], a:0, e:String.raw`سهم $0$ صفر و دو سهم دیگر هم را خنثی می‌کنند.`},
+ {q:String.raw`$\oint_{|z-1|=2}\frac{\bar z+z^2}{z-1}dz$`, o:[String.raw`$4\pi i$`,String.raw`$2\pi i$`,String.raw`$0$`,String.raw`$8\pi i$`], a:0, e:String.raw`$\bar z=1+\frac4{z-1}$.`}
+];
+</script>
+
+</main>
+</body>
+</html>

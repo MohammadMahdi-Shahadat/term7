@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>جلسه 6 · معادلات دیفرانسیل مرتبه‌ی اول: کامل، عامل انتگرال‌ساز، خطی و برنولی</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css"><link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/katex/katex.min.js"></script><script defer src="assets/katex/auto-render.min.js"></script><script defer src="assets/app.js"></script>
+<style>
+.mono{font-family:ui-monospace,Consolas,monospace;direction:ltr;unicode-bidi:isolate;font-size:.92em}
+table.num td,table.num th{text-align:center}
+table.num td:first-child,table.num th:first-child{text-align:start}
+.fig svg text{direction:ltr;unicode-bidi:bidi-override;font-family:Vazirmatn,Tahoma,sans-serif}
+.steps2 li{margin:.25em 0}
+</style>
+</head>
+<body data-session="6">
+<main>
+<section class="hero">
+  <div class="kicker">جلسه‌ی ۶ از ۸ · بخش ب · سؤال ۶ تمرین آخر (الف: کامل، ب: برنولی)</div>
+  <h1>معادلات دیفرانسیل مرتبه‌ی اول: کامل، عامل انتگرال‌ساز، خطی و برنولی</h1>
+  <p class="lead">استاد گفته در جلسه‌ی آخر «یک سؤال از فوریه، تیلور و معادلات دیفرانسیل» حل می‌کند، و تمرین آخری که فرستاده دو معادله دارد: یکی کامل و یکی برنولی. این جلسه چهار روش را فقط تا جایی که برای این دو نوع سؤال لازم است می‌دهد و هر دو را کامل حل می‌کند.</p>
+  <div class="meta"><span>⏱ زمان پیشنهادی: ۴۵ دقیقه</span><span>📚 منبع: جزوه‌ی کلاس ص ۲۳</span><span>🎯 در امتحان: محتمل</span></div>
+  <div class="goals"><b>بعد از این جلسه باید بتوانی:</b><ul><li>کامل بودن $M\,dx+N\,dy=0$ را با $M_y=N_x$ چک کنی و جواب $F(x,y)=C$ را بسازی.</li><li>اگر کامل نبود، عامل انتگرال‌ساز $\mu(x)$ یا $\mu(y)$ را پیدا کنی.</li><li>معادله‌ی خطی $y'+P(x)y=Q(x)$ را با $\mu=e^{\int P}$ حل کنی.</li><li>معادله‌ی برنولی را با $v=y^{1-n}$ به خطی تبدیل کنی.</li></ul></div>
+  <nav class="toc"></nav>
+</section>
+
+<section id="exact">
+<h2><span class="num">۱</span> معادله‌ی کامل <span class="tag exam">تمرین ۶-الف</span></h2>
+<div class="box def"><div class="bt">تعریف و روش</div>
+$M(x,y)\,dx+N(x,y)\,dy=0$ <b>کامل</b> است اگر $M_y=N_x$. آن‌وقت $F$ ای هست که $F_x=M$ و $F_y=N$، و جواب عمومی $F(x,y)=C$ است.
+<ol class="steps2"><li>$F=\int M\,dx+g(y)$.</li><li>$F_y=N$ را بنویس و $g'(y)$ را پیدا کن.</li><li>$F(x,y)=C$.</li></ol>
+</div>
+<div class="box ex"><div class="bt">تمرین آخر ۶-الف: $(2x^3y+3x^2y^2+4y)\,dy+(3x^2y^2+2xy^3+4x)\,dx=0$</div>
+$M=3x^2y^2+2xy^3+4x$ (ضریب $dx$) و $N=2x^3y+3x^2y^2+4y$ (ضریب $dy$).<br>
+$M_y=6x^2y+6xy^2$ و $N_x=6x^2y+6xy^2$؛ برابرند، پس کامل است.<br>
+$F=\int M\,dx=x^3y^2+x^2y^3+2x^2+g(y)$. $F_y=2x^3y+3x^2y^2+g'(y)=N\Rightarrow g'(y)=4y\Rightarrow g=2y^2$.<br>
+$$x^3y^2+x^2y^3+2x^2+2y^2=C .$$
+</div>
+<div class="box mistake"><div class="bt">✗ اشتباه رایج</div>
+جابه‌جا گرفتن $M$ و $N$ وقتی صورت سؤال اول $dy$ را نوشته. همیشه $M$ ضریب $dx$ است.
+</div>
+</section>
+
+<section id="mu">
+<h2><span class="num">۲</span> عامل انتگرال‌ساز <span class="tag core">پایه</span></h2>
+<div class="box thm"><div class="bt">دو حالت قابل حل</div>
+<ul>
+<li>اگر $\dfrac{M_y-N_x}{N}$ فقط تابع $x$ باشد: $\mu(x)=e^{\int\frac{M_y-N_x}{N}dx}$.</li>
+<li>اگر $\dfrac{N_x-M_y}{M}$ فقط تابع $y$ باشد: $\mu(y)=e^{\int\frac{N_x-M_y}{M}dy}$.</li>
+</ul>
+بعد از ضرب در $\mu$ معادله کامل می‌شود.
+</div>
+<div class="box ex"><div class="bt">مثال: $(3xy+y^2)\,dx+(x^2+xy)\,dy=0$</div>
+$M_y=3x+2y$ و $N_x=2x+y$؛ کامل نیست. $\frac{M_y-N_x}{N}=\frac{x+y}{x(x+y)}=\frac1x$ ⟸ $\mu=x$.<br>
+$(3x^2y+xy^2)dx+(x^3+x^2y)dy=0$ کامل است: $F=x^3y+\frac{x^2y^2}{2}=C$.
+</div>
+</section>
+
+<section id="linear">
+<h2><span class="num">۳</span> معادله‌ی خطی مرتبه‌ی اول <span class="tag core">پایه</span></h2>
+<div class="box thm"><div class="bt">روش</div>
+$y'+P(x)y=Q(x)$. عامل $\mu=e^{\int P\,dx}$ را ضرب کن؛ سمت چپ می‌شود $(\mu y)'$:
+$$(\mu y)'=\mu Q\ \Longrightarrow\ y=\frac{1}{\mu}\left(\int\mu Q\,dx+C\right).$$
+(کلاس این را از حالت «$\mu(x)$» عامل انتگرال‌ساز درآورد: $M=Py-Q$، $N=1$، $\frac{M_y-N_x}{N}=P$.)
+</div>
+<div class="box ex"><div class="bt">مثال: $y'+2xy=x$</div>
+$\mu=e^{x^2}$. $(e^{x^2}y)'=xe^{x^2}\Rightarrow e^{x^2}y=\frac12e^{x^2}+C\Rightarrow y=\frac12+Ce^{-x^2}$.
+</div>
+</section>
+
+<section id="bern">
+<h2><span class="num">۴</span> معادله‌ی برنولی <span class="tag exam">تمرین ۶-ب</span></h2>
+<div class="box thm"><div class="bt">روش</div>
+$y'+P(x)y=Q(x)\,y^n$ ($n\neq0,1$). بگذار $v=y^{1-n}$؛ آن‌وقت $v'=(1-n)y^{-n}y'$ و معادله خطی می‌شود:
+$$v'+(1-n)P\,v=(1-n)Q .$$
+</div>
+<div class="box ex"><div class="bt">تمرین آخر ۶-ب: $y'+\dfrac{2x}{1+x^2}\,y=\dfrac{y^3}{1+x^2}$</div>
+$n=3$، پس $v=y^{-2}$ و $v'=-2y^{-3}y'$. معادله را در $-2y^{-3}$ ضرب کن:
+$$v'-\frac{4x}{1+x^2}\,v=-\frac{2}{1+x^2}.$$
+$\mu=e^{-\int\frac{4x}{1+x^2}dx}=e^{-2\ln(1+x^2)}=(1+x^2)^{-2}$.
+$$\left(\frac{v}{(1+x^2)^2}\right)'=-\frac{2}{(1+x^2)^3}.$$
+با فرمول $\int\frac{dx}{(1+x^2)^3}=\frac{x}{4(1+x^2)^2}+\frac{3x}{8(1+x^2)}+\frac38\arctan x$:
+$$\frac{1}{y^2}=v=(1+x^2)^2\left[C-\frac{x}{2(1+x^2)^2}-\frac{3x}{4(1+x^2)}-\frac34\arctan x\right].$$
+(در امتحان اگر انتگرال آخر را باز نکردی و به شکل $C-2\int\frac{dx}{(1+x^2)^3}$ نوشتی هم بیشتر نمره را می‌گیری؛ قدم‌های اصلی تبدیل به خطی و $\mu$ است.)
+</div>
+</section>
+
+<section id="quiz">
+<h2><span class="num">۵</span> تست</h2>
+<div class="quiz"></div>
+</section>
+
+<section id="summary">
+<h2><span class="num">۶</span> جمع‌بندی</h2>
+<div class="box thm"><div class="bt">جدول تصمیم</div><ol>
+<li>$M_y=N_x$ ⟸ کامل: $F=\int M\,dx+g(y)$.</li>
+<li>نه ⟸ $\frac{M_y-N_x}{N}$ فقط $x$؟ $\mu(x)$. $\frac{N_x-M_y}{M}$ فقط $y$؟ $\mu(y)$.</li>
+<li>$y'+Py=Q$ ⟸ $\mu=e^{\int P}$.</li>
+<li>$y'+Py=Qy^n$ ⟸ $v=y^{1-n}$، بعد خطی.</li>
+</ol></div>
+</section>
+
+<script>
+window.QUIZ=[
+ {q:String.raw`$(2xy)\,dx+(x^2+1)\,dy=0$ کامل است؟ جواب عمومی:`, o:[String.raw`بله؛ $x^2y+y=C$`,String.raw`نه`,String.raw`بله؛ $x^2y=C$`,String.raw`بله؛ $xy^2=C$`], a:0, e:String.raw`$M_y=2x=N_x$.`},
+ {q:String.raw`عامل انتگرال‌ساز $y'+\frac{1}{x}y=x$:`, o:[String.raw`$x$`,String.raw`$\frac1x$`,String.raw`$e^x$`,String.raw`$\ln x$`], a:0, e:String.raw`$e^{\int dx/x}=x$.`},
+ {q:String.raw`برای $y'+y=y^4$، جاگذاری مناسب:`, o:[String.raw`$v=y^{-3}$`,String.raw`$v=y^4$`,String.raw`$v=y^{3}$`,String.raw`$v=\ln y$`], a:0, e:String.raw`$v=y^{1-n}$ با $n=4$.`},
+ {q:String.raw`اگر $\frac{M_y-N_x}{N}=\frac2x$ باشد، $\mu$:`, o:[String.raw`$x^2$`,String.raw`$e^{2x}$`,String.raw`$2x$`,String.raw`$\frac1{x^2}$`], a:0, e:String.raw`$e^{2\ln x}$.`}
+];
+</script>
+
+</main>
+</body>
+</html>

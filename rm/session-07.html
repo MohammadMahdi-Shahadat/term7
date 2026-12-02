@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>جلسه 7 · سری توانی و تابع مولد: سری هندسی، مشتق‌گیری از سری و فیبوناچی</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css"><link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/katex/katex.min.js"></script><script defer src="assets/katex/auto-render.min.js"></script><script defer src="assets/app.js"></script>
+<style>
+.mono{font-family:ui-monospace,Consolas,monospace;direction:ltr;unicode-bidi:isolate;font-size:.92em}
+table.num td,table.num th{text-align:center}
+table.num td:first-child,table.num th:first-child{text-align:start}
+.fig svg text{direction:ltr;unicode-bidi:bidi-override;font-family:Vazirmatn,Tahoma,sans-serif}
+.steps2 li{margin:.25em 0}
+</style>
+</head>
+<body data-session="7">
+<main>
+<section class="hero">
+  <div class="kicker">جلسه‌ی ۷ از ۸ · بخش ب · «تیلور» در فهرست جلسه‌ی آخر استاد</div>
+  <h1>سری توانی و تابع مولد: سری هندسی، مشتق‌گیری از سری و فیبوناچی</h1>
+  <p class="lead">کلاس قبل از فوریه یک جلسه روی سری توانی گذاشت: بسط $\frac1{1-x}$ و هرچه از آن درمی‌آید (با جاگذاری، مشتق‌گیری و ضرب)، شعاع همگرایی، و «تابع مولد» یک دنباله مثل فیبوناچی. این ابزارها در بسط لوران (جلسه‌ی ۵) هم لازم‌اند. جلسه کوتاه است؛ روی مثال‌ها وقت بگذار.</p>
+  <div class="meta"><span>⏱ زمان پیشنهادی: ۴۰ دقیقه</span><span>📚 منبع: جزوه‌ی کلاس ص ۲۵ تا ۲۷</span><span>🎯 در امتحان: ممکن (به‌عنوان بخشی از یک سؤال)</span></div>
+  <div class="goals"><b>بعد از این جلسه باید بتوانی:</b><ul><li>از $\frac1{1-x}=\sum x^n$ با جاگذاری بسط $\frac1{a-x}$، $\frac1{1+x^2}$ و مشابه‌ها را بنویسی و شعاع همگرایی را بگویی.</li><li>با مشتق‌گیری جمله‌به‌جمله $\frac1{(1-x)^2}$ و $\frac{1}{(1-x)^3}$ را بسط بدهی.</li><li>تابع مولد یک دنباله‌ی بازگشتی (فیبوناچی) را پیدا کنی.</li></ul></div>
+  <nav class="toc"></nav>
+</section>
+
+<section id="geo">
+<h2><span class="num">۱</span> سری هندسی و جاگذاری <span class="tag core">پایه</span></h2>
+<div class="box thm"><div class="bt">پایه‌ی همه‌چیز</div>
+$$\frac1{1-u}=1+u+u^2+u^3+\cdots=\sum_{n\ge0}u^n,\qquad |u|&lt;1 .$$
+</div>
+<div class="box ex"><div class="bt">مثال‌های کلاس</div>
+<ul>
+<li>$\dfrac{1}{2-x}=\dfrac12\cdot\dfrac{1}{1-\frac x2}=\dfrac12\left(1+\dfrac x2+\dfrac{x^2}{4}+\dfrac{x^3}{8}+\cdots\right)$، برای $\left|\frac x2\right|&lt;1$ یعنی $|x|&lt;2$.</li>
+<li>$\dfrac{1}{2+x}=\dfrac12\cdot\dfrac{1}{1-(-\frac x2)}=\dfrac12-\dfrac x4+\dfrac{x^2}{8}-\cdots$، $|x|&lt;2$.</li>
+<li>$\dfrac1{1+x^2}=1-x^2+x^4-\cdots$، $|x|&lt;1$.</li>
+</ul></div>
+<div class="box tip"><div class="bt">💡 شعاع همگرایی</div>
+فاصله تا نزدیک‌ترین نقطه‌ای که تابع تعریف نشده (در صفحه‌ی مختلط). برای $\frac1{1+x^2}$ ریشه‌ها $\pm i$اند، پس $R=1$؛ حتی با این‌که روی محور حقیقی مشکلی ندیده نمی‌شود. آزمون نسبت: $R=\lim\left|\frac{a_n}{a_{n+1}}\right|$.
+</div>
+</section>
+
+<section id="diff">
+<h2><span class="num">۲</span> مشتق‌گیری و انتگرال‌گیری جمله‌به‌جمله <span class="tag core">پایه</span></h2>
+<div class="box ex"><div class="bt">مثال کلاس</div>
+$\dfrac{d}{dx}\dfrac1{1-x}=\dfrac1{(1-x)^2}=1+2x+3x^2+4x^3+\cdots=\sum(n+1)x^n$.<br>
+یک بار دیگر: $\dfrac{2}{(1-x)^3}=2+6x+12x^2+\cdots$، پس $\dfrac1{(1-x)^3}=\sum\dfrac{(n+1)(n+2)}{2}x^n=1+3x+6x^2+\cdots$.<br>
+انتگرال: $-\ln(1-x)=x+\dfrac{x^2}2+\dfrac{x^3}3+\cdots$ و $\arctan x=x-\dfrac{x^3}3+\dfrac{x^5}5-\cdots$.
+</div>
+</section>
+
+<section id="gen">
+<h2><span class="num">۳</span> تابع مولد و فیبوناچی <span class="tag exam">مثال کلاس</span></h2>
+<div class="box def"><div class="bt">تعریف</div>
+تابع مولد دنباله‌ی $a_0,a_1,a_2,\dots$ یعنی $G(x)=\sum a_nx^n$. ضریب $x^n$ در بسط $G$ همان جمله‌ی $n$ام است.
+</div>
+<div class="box ex"><div class="bt">فیبوناچی: $a_0=a_1=1$، $a_n=a_{n-1}+a_{n-2}$</div>
+$G=1+x+2x^2+3x^3+5x^4+\cdots$. $xG$ و $x^2G$ را بنویس و کم کن:
+$$G-xG-x^2G=a_0+(a_1-a_0)x+\sum_{n\ge2}(a_n-a_{n-1}-a_{n-2})x^n=1 .$$
+پس $G(x)=\dfrac{1}{1-x-x^2}$. برعکس، برای بسط $\frac{1}{1-x-x^2}$ بگذار $u=x+x^2$ در $\frac1{1-u}$، یا ضرایب مجهول: $(1-x-x^2)(a_0+a_1x+\cdots)=1$ می‌دهد $a_0=1$، $a_1-a_0=0$، $a_n=a_{n-1}+a_{n-2}$.
+</div>
+<div class="box ex"><div class="bt">مثال کلاس: $\dfrac{1}{x^2-x-1}$</div>
+$=-\dfrac{1}{1+x-x^2}$. با ضرایب مجهول: $(1+x-x^2)\sum a_nx^n=-1$ ⟸ $a_0=-1$، $a_1=-a_0=1$، $a_n=-a_{n-1}+a_{n-2}$: $-1+x-2x^2+3x^3-5x^4+\cdots$.
+</div>
+<div class="box note"><div class="bt">📌 فرم ماتریسی (اشاره‌ی کلاس)</div>
+$\begin{pmatrix}a_{n+1}\\a_n\end{pmatrix}=\begin{pmatrix}1&amp;1\\1&amp;0\end{pmatrix}\begin{pmatrix}a_n\\a_{n-1}\end{pmatrix}$، پس $\begin{pmatrix}a_{n+1}\\a_n\end{pmatrix}=A^n\begin{pmatrix}1\\1\end{pmatrix}$.
+</div>
+</section>
+
+<section id="quiz">
+<h2><span class="num">۴</span> تست</h2>
+<div class="quiz"></div>
+</section>
+
+<section id="summary">
+<h2><span class="num">۵</span> جمع‌بندی</h2>
+<div class="box thm"><div class="bt">از حفظ</div><ol>
+<li>$\frac1{1-u}=\sum u^n$، $|u|&lt;1$؛ بقیه با جاگذاری.</li>
+<li>$\frac{1}{(1-x)^2}=\sum(n+1)x^n$.</li>
+<li>شعاع = فاصله تا نزدیک‌ترین تکین مختلط.</li>
+<li>بازگشتی ⟸ $G$ را در توان‌های $x$ ضرب کن و کم کن.</li>
+</ol></div>
+</section>
+
+<script>
+window.QUIZ=[
+ {q:String.raw`شعاع همگرایی بسط $\frac{1}{3-x}$ حول صفر:`, o:[String.raw`$3$`,String.raw`$1$`,String.raw`$\frac13$`,String.raw`$\infty$`], a:0, e:String.raw`$\frac13\cdot\frac{1}{1-x/3}$.`},
+ {q:String.raw`ضریب $x^3$ در $\frac1{(1-x)^2}$:`, o:[String.raw`$4$`,String.raw`$3$`,String.raw`$6$`,String.raw`$1$`], a:0, e:String.raw`$(n+1)$ با $n=3$.`},
+ {q:String.raw`تابع مولد فیبوناچی ($a_0=a_1=1$):`, o:[String.raw`$\frac1{1-x-x^2}$`,String.raw`$\frac1{1-x}$`,String.raw`$\frac{x}{1-x-x^2}$`,String.raw`$\frac{1}{1+x+x^2}$`], a:0, e:String.raw`$G(1-x-x^2)=1$.`},
+ {q:String.raw`شعاع همگرایی $\frac{1}{1+x^2}$ حول صفر:`, o:[String.raw`$1$`,String.raw`$\infty$`,String.raw`$2$`,String.raw`$\frac12$`], a:0, e:String.raw`تکین‌ها در $\pm i$.`}
+];
+</script>
+
+</main>
+</body>
+</html>

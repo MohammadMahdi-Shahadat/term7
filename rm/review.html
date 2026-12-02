@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ریاضی مهندسی · نمونه‌سوال‌های استاد با حل کامل</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css"><link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/katex/katex.min.js"></script><script defer src="assets/katex/auto-render.min.js"></script><script defer src="assets/app.js"></script>
+<style>.q h3{margin:.2em 0 .4em}.ans{border-top:1px dashed var(--line-2);margin-top:8px;padding-top:6px}</style>
+</head>
+<body data-session="0">
+<main>
+<section class="hero">
+  <div class="kicker">میان‌ترم ریاضی مهندسی · پنجشنبه ۱۲ آذر ۱۴۰۵، ساعت ۹ صبح · بدون برگه‌ی تقلب</div>
+  <h1>نمونه‌سوال‌های استاد با حل کامل</h1>
+  <p class="lead">استاد سر کلاس گفت این سؤال‌ها «مشابه میان‌ترم» هستند: ۱۲ سؤال در پنج بخش (عکس دفتر دانشجوها، ۱۱ آذر در گروه) و برگه‌ی «تمرین» با ۷ سؤال که آخرین نمونه‌سوال است (۱۲ آذر در گروه؛ در کلاس حل تمرین حل شد). اگر وقت فقط برای یک صفحه داری، همین صفحه است. اول هر سؤال را خودت روی کاغذ شروع کن، بعد حل را باز کن.</p>
+  <div class="meta"><span>⏱ ۲ تا ۳ ساعت</span><span>📚 منبع: نمونه‌سوال‌های استاد، تمرین آخر، کلاس حل تمرین</span><span>🔗 هر حل به جلسه‌ی مربوط لینک دارد</span></div>
+  <nav class="toc"></nav>
+</section>
+
+<section id="p1">
+<h2><span class="num">۱</span> بخش اول: اعداد مختلط</h2>
+<div class="exercise q"><div class="et">سؤال ۱ · $z^3=1+i$ را حل کنید.</div>
+<details class="proofd"><summary>حل</summary>
+$1+i=\sqrt2e^{i\pi/4}$. $r^3=\sqrt2\Rightarrow r=2^{1/6}$ و $3\theta=\frac\pi4+2k\pi$:
+$$z_k=2^{1/6}e^{i\left(\frac{\pi}{12}+\frac{2k\pi}{3}\right)},\ k=0,1,2:\quad 2^{1/6}e^{i\pi/12},\ 2^{1/6}e^{3i\pi/4},\ 2^{1/6}e^{17i\pi/12}.$$
+<a href="session-01.html#roots">جلسه‌ی ۱، بخش ۴</a></details></div>
+<div class="exercise q"><div class="et">سؤال ۲ · $\mathrm{Re}\left(\dfrac{2+i}{3-2i}\right)$ (و $2^i$)</div>
+<details class="proofd"><summary>حل</summary>
+$\frac{(2+i)(3+2i)}{13}=\frac{4+7i}{13}$ ⟸ $\mathrm{Re}=\frac4{13}$. و $2^{i}=e^{i\ln2}=\cos(\ln2)+i\sin(\ln2)$.
+<a href="session-01.html#algebra">جلسه‌ی ۱</a></details></div>
+<div class="exercise q"><div class="et">سؤال ۳ · ثابت کنید $1+\cos\theta+\cos2\theta+\dots+\cos n\theta=\frac12+\dfrac{\sin\left(n+\frac12\right)\theta}{2\sin\frac\theta2}$</div>
+<details class="proofd"><summary>حل</summary>
+$S=\mathrm{Re}\sum_{k=0}^ne^{ik\theta}=\mathrm{Re}\frac{e^{i(n+1)\theta}-1}{e^{i\theta}-1}=\mathrm{Re}\left(e^{in\theta/2}\frac{\sin\frac{(n+1)\theta}2}{\sin\frac\theta2}\right)=\frac{\cos\frac{n\theta}2\sin\frac{(n+1)\theta}2}{\sin\frac\theta2}$. با $2\cos A\sin B=\sin(A+B)-\sin(A-B)$: $S=\frac{\sin(n+\frac12)\theta+\sin\frac\theta2}{2\sin\frac\theta2}$. <a href="session-01.html#sum">جلسه‌ی ۱، بخش ۶</a></details></div>
+</section>
+
+<section id="p2">
+<h2><span class="num">۲</span> بخش دوم: کوشی–ریمان («کجا مشتق‌پذیر/تحلیلی است؟»)</h2>
+<div class="exercise q"><div class="et">سؤال ۴ · $f(z)=\dfrac1{z^3}$</div>
+<details class="proofd"><summary>حل</summary>قطبی: $u=r^{-3}\cos3\theta$، $v=-r^{-3}\sin3\theta$؛ $u_r=\frac1rv_\theta$ و $v_r=-\frac1ru_\theta$ برای هر $r&gt;0$. تحلیلی روی $\mathbb C\setminus\{0\}$، $f'=-\frac{3}{z^4}$. <a href="session-02.html#samples">جلسه‌ی ۲</a></details></div>
+<div class="exercise q"><div class="et">سؤال ۵ · $f=x^2-y^2+\dfrac{x}{x^2+y^2}+i(x^2+1)$</div>
+<details class="proofd"><summary>حل</summary>$v=x^2+1$ ⟸ $v_y=0$، $v_x=2x$. کوشی–ریمان: $2x+\frac{y^2-x^2}{(x^2+y^2)^2}=0$ و $-2y-\frac{2xy}{(x^2+y^2)^2}=-2x$. فقط در چند نقطه‌ی تنها برقرار است ⟸ هیچ‌جا تحلیلی نیست. (اگر قسمت موهومی $2xy-\frac{y}{x^2+y^2}$ بود: $f=z^2+\frac1z$، تحلیلی جز در $0$.) <a href="session-02.html#samples">جلسه‌ی ۲</a></details></div>
+<div class="exercise q"><div class="et">سؤال ۶ · $f=e^{2x}\cos3y+ie^{3x}\sin2y$</div>
+<details class="proofd"><summary>حل</summary>$u_x=v_y$: $e^{2x}\cos3y=e^{3x}\cos2y$. $u_y=-v_x$: $e^{2x}\sin3y=e^{3x}\sin2y$. ترکیب: $e^{2x}e^{3iy}=e^{3x}e^{2iy}$ ⟸ $e^{iy}=e^x$ ⟸ $x=0$، $y=2k\pi$. مشتق‌پذیر فقط در $z=2k\pi i$ (با $f'=2$)؛ هیچ‌جا تحلیلی نیست. <b>نه $y=k\pi$.</b> <a href="session-02.html#samples">جلسه‌ی ۲</a></details></div>
+<div class="exercise q"><div class="et">سؤال ۷ · $f=\sin\bar z$</div>
+<details class="proofd"><summary>حل</summary>$u=\sin x\cosh y$، $v=-\cos x\sinh y$. $u_x=v_y$ ⟸ $\cos x\cosh y=0$ ⟸ $\cos x=0$. $u_y=-v_x$ ⟸ $\sin x\sinh y=0$ ⟸ $y=0$. مشتق‌پذیر فقط در $z=\frac\pi2+k\pi$ (مشتق صفر)؛ هیچ‌جا تحلیلی نیست. <a href="session-02.html#samples">جلسه‌ی ۲</a></details></div>
+</section>
+
+<section id="p3">
+<h2><span class="num">۳</span> بخش سوم: انتگرال‌گیری (پارامتری)</h2>
+<div class="exercise q"><div class="et">سؤال ۸ · $\displaystyle\int_C\frac{z^2+1}{\bar z+1}dz$، $C$: پاره‌خط $0$ تا $1+i$</div>
+<details class="proofd"><summary>حل</summary>روی $y=x$: $\bar z=-iz$، پس $\bar z+1=1-iz$ و $z^2+1=(1-iz)(1+iz)$. انتگرالده $=1+iz$: $\left[z+\frac{iz^2}2\right]_0^{1+i}=1+i-1=i$. (پارامتری با $z=(1+i)t$ هم همین می‌شود.) <a href="session-03.html#samples">جلسه‌ی ۳</a></details></div>
+<div class="exercise q"><div class="et">سؤال ۹ · $\oint\sin\bar z\,dz$ روی مرز مربع $0,1,1+i,i$</div>
+<details class="proofd"><summary>حل</summary>چهار ضلع را جدا پارامتری کن (پادساعتگرد): $(1-\cos1)+(\cos(1-i)-\cos1)+(\cos(1-i)-\cosh1)+(1-\cosh1)=2[\cos(1-i)-\cos1-\cosh1+1]\approx-0.50+1.98i$. ساعتگرد: منفی همین. یا با $\oint f\,dz=2i\iint\frac{\partial f}{\partial\bar z}dA$. <a href="session-03.html#samples">جلسه‌ی ۳</a></details></div>
+</section>
+
+<section id="p4">
+<h2><span class="num">۴</span> بخش چهارم: همساز</h2>
+<div class="exercise q"><div class="et">سؤال ۱۰ · آیا $v$ ای هست که $u+iv$ تحلیلی باشد، با $u=x^2-y^2$؟</div>
+<details class="proofd"><summary>حل</summary>$u_{xx}+u_{yy}=2-2=0$ ⟸ همساز ⟸ بله. $v_y=u_x=2x$ ⟸ $v=2xy+\varphi(x)$؛ $v_x=2y+\varphi'=-u_y=2y$ ⟸ $\varphi=C$. $v=2xy+C$، $f=z^2+iC$. <a href="session-02.html#harmonic">جلسه‌ی ۲</a></details></div>
+</section>
+
+<section id="p5">
+<h2><span class="num">۵</span> بخش پنجم: انتگرال بسته و انتگرال حقیقی با مختلط</h2>
+<div class="exercise q"><div class="et">سؤال ۱۱ · $\displaystyle\oint_{|z|=3}\frac{z^2+1}{z^2(z^2+4)}dz$</div>
+<details class="proofd"><summary>حل</summary>$0$ (مرتبه ۲)، $\pm2i$ همه داخل. $0$: $f=\frac{z^2+1}{z^2+4}$، $f'(0)=0$. $2i$: $\frac{-3}{(-4)(4i)}=\frac{3}{16i}$. $-2i$: $-\frac{3}{16i}$. جمع $0$ ⟸ $\oint=0$. <a href="session-04.html#split">جلسه‌ی ۴</a></details></div>
+<div class="exercise q"><div class="et">سؤال ۱۲ · $\displaystyle\int_0^{2\pi}\frac{dt}{2+\sin t}$ با کمک مختلط</div>
+<details class="proofd"><summary>حل</summary>$z=e^{it}$: $\oint_{|z|=1}\frac{2\,dz}{z^2+4iz-1}$. ریشه‌ها $i(-2\pm\sqrt3)$؛ داخل: $i(\sqrt3-2)$. مانده $\frac{2}{2\sqrt3i}$. جواب $2\pi i\cdot\frac1{\sqrt3 i}=\frac{2\pi}{\sqrt3}$. <a href="session-05.html#trig">جلسه‌ی ۵</a></details></div>
+</section>
+
+<section id="t">
+<h2><span class="num">۶</span> برگه‌ی «تمرین» (آخرین نمونه‌سوال)</h2>
+<div class="exercise q"><div class="et">۱-الف · $\mathrm{Im}\big(\cosh(2i)+\sin(1+i)\big)$ و $\mathrm{Re}\big(2^i+\frac{5+i}{6-i}\big)$</div>
+<details class="proofd"><summary>حل</summary>$\cosh2i=\cos2$ (حقیقی)، $\sin(1+i)=\sin1\cosh1+i\cos1\sinh1$ ⟸ $\mathrm{Im}=\cos1\sinh1\approx0.635$. $\frac{5+i}{6-i}=\frac{29+11i}{37}$ ⟸ $\mathrm{Re}=\cos(\ln2)+\frac{29}{37}\approx1.553$.</details></div>
+<div class="exercise q"><div class="et">۱-ب · $z^4=1+i$ و ۱-ج · فرم بسته‌ی $1+\cos\theta+\dots+\cos n\theta$</div>
+<details class="proofd"><summary>حل</summary>$z_k=2^{1/8}e^{i(\frac\pi{16}+\frac{k\pi}2)}$، $k=0..3$. ۱-ج همان سؤال ۳ است.</details></div>
+<div class="exercise q"><div class="et">۲-الف · همساز بودن $U=-2-x^3+3xy^2+\sinh x\sin y$ و مزدوج همساز</div>
+<details class="proofd"><summary>حل</summary>$U_{xx}+U_{yy}=(-6x+\sinh x\sin y)+(6x-\sinh x\sin y)=0$. $V=-3x^2y+y^3-\cosh x\cos y+C$؛ $f=-2-z^3-i\cosh z+iC$. <a href="session-02.html#harmonic">جلسه‌ی ۲</a></details></div>
+<div class="exercise q"><div class="et">۲-ب · نقطه‌هایی که $e^{2x}\cos3y+ie^{3x}\sin2y$ مشتق دارد</div>
+<details class="proofd"><summary>حل</summary>همان سؤال ۶: $z=2k\pi i$.</details></div>
+<div class="exercise q"><div class="et">۳ · $\oint_{|z-i|=2}\frac{z^2+1}{z(z^2+4)}dz$ و $\oint_{|z-1|=2}\frac{\bar z+z^2}{z-1}dz$</div>
+<details class="proofd"><summary>حل</summary>الف) داخل: $0$ و $2i$ (نه $-2i$). $2\pi i(\frac14+\frac38)=\frac{5\pi i}4$. ب) $\bar z=1+\frac{4}{z-1}$ ⟸ $\oint\frac{1+z^2}{z-1}+\oint\frac{4}{(z-1)^2}=4\pi i+0=4\pi i$. <a href="session-04.html#split">جلسه‌ی ۴</a></details></div>
+<div class="exercise q"><div class="et">۴ · بسط لوران $\frac{e^{1/z^2}}{z^4}$ و $\frac{\tan z}{z^5}$</div>
+<details class="proofd"><summary>حل</summary>$\sum_{n\ge0}\frac{1}{n!z^{2n+4}}$ (تکین اساسی، مانده ۰). $\frac1{z^4}+\frac1{3z^2}+\frac2{15}+\frac{17}{315}z^2+\cdots$ (قطب مرتبه‌ی ۴، مانده ۰). <a href="session-05.html#taylor">جلسه‌ی ۵</a></details></div>
+<div class="exercise q"><div class="et">۵ · $\int_0^{2\pi}\frac{dT}{a+b\sin T}$</div>
+<details class="proofd"><summary>حل</summary>برای $a&gt;|b|$: $\frac{2\pi}{\sqrt{a^2-b^2}}$ (همان روش سؤال ۱۲).</details></div>
+<div class="exercise q"><div class="et">۶ · معادله‌ی کامل و برنولی</div>
+<details class="proofd"><summary>حل</summary>الف) $M_y=N_x=6x^2y+6xy^2$: $x^3y^2+x^2y^3+2x^2+2y^2=C$. ب) $v=y^{-2}$: $v'-\frac{4x}{1+x^2}v=-\frac{2}{1+x^2}$، $\mu=(1+x^2)^{-2}$، $\frac1{y^2}=(1+x^2)^2\left[C-2\int\frac{dx}{(1+x^2)^3}\right]$. <a href="session-06.html">جلسه‌ی ۶</a></details></div>
+<div class="exercise q"><div class="et">۷ · سری فوریه‌ی $x^2$ روی $[-\pi,\pi]$</div>
+<details class="proofd"><summary>حل</summary>$x^2=\frac{\pi^2}3+4\sum_{n\ge1}\frac{(-1)^n}{n^2}\cos nx$. <a href="session-08.html#sq">جلسه‌ی ۸</a></details></div>
+</section>
+
+<section id="formulas">
+<h2><span class="num">۷</span> برگه‌ی فرمول (برای ۱۰ دقیقه‌ی آخر)</h2>
+<div class="tablewrap"><table><tbody>
+<tr><td>مختلط</td><td>$z\bar z=|z|^2$؛ $e^{i\theta}=\cos\theta+i\sin\theta$؛ $z^n=w\Rightarrow z_k=\sqrt[n]{|w|}e^{i(\arg w+2k\pi)/n}$؛ $\sin(iy)=i\sinh y$، $\cos(iy)=\cosh y$؛ $\ln z=\ln|z|+i\arg z$؛ $a^z=e^{z\ln a}$</td></tr>
+<tr><td>کوشی–ریمان</td><td>$u_x=v_y$، $u_y=-v_x$؛ $f'=u_x+iv_x$؛ قطبی $u_r=\frac1rv_\theta$، $v_r=-\frac1ru_\theta$</td></tr>
+<tr><td>انتگرال</td><td>$\int_Cf\,dz=\int f(z(t))z'(t)dt$؛ $\oint(z-z_0)^ndz=2\pi i$ فقط برای $n=-1$؛ روی $|z-z_0|=r$: $\bar z=\bar z_0+\frac{r^2}{z-z_0}$</td></tr>
+<tr><td>کوشی</td><td>$\oint\frac{f}{(z-z_0)^{m}}dz=\frac{2\pi i}{(m-1)!}f^{(m-1)}(z_0)$؛ $\oint=2\pi i\sum\mathrm{Res}$</td></tr>
+<tr><td>مثلثاتی</td><td>$z=e^{it}$: $dt=\frac{dz}{iz}$، $\cos t=\frac{z+z^{-1}}2$، $\sin t=\frac{z-z^{-1}}{2i}$؛ $\int_0^{2\pi}\frac{dt}{a+b\sin t}=\frac{2\pi}{\sqrt{a^2-b^2}}$</td></tr>
+<tr><td>معادله</td><td>کامل $M_y=N_x$؛ خطی $\mu=e^{\int P}$؛ برنولی $v=y^{1-n}$</td></tr>
+<tr><td>فوریه</td><td>$a_n=\frac1\pi\int f\cos nx$، $b_n=\frac1\pi\int f\sin nx$، ثابت $\frac{a_0}2$؛ $|x|=\frac\pi2-\frac4\pi\sum_{\text{odd}}\frac{\cos nx}{n^2}$؛ $x^2=\frac{\pi^2}3+4\sum\frac{(-1)^n\cos nx}{n^2}$</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="traps">
+<h2><span class="num">۸</span> ده دام که نمره می‌برند</h2>
+<ol>
+<li>$2k\pi$ را در ریشه‌ها بر $n$ تقسیم نکردن.</li>
+<li>آرگومان در ربع دوم و سوم (به $\tan^{-1}$ باید $\pi$ اضافه کرد).</li>
+<li>مخرج مزدوج: $a^2+b^2$ نه $a^2-b^2$.</li>
+<li>«مشتق‌پذیر در نقطه‌های تنها» را «تحلیلی» نوشتن.</li>
+<li>$y=k\pi$ به جای $y=2k\pi$ در سؤال ۶.</li>
+<li>پادمشتق گرفتن برای تابعی که $\bar z$ دارد.</li>
+<li>داخل بودن نقطه را با $|z_0|$ سنجیدن وقتی مرکز مسیر مبدأ نیست.</li>
+<li>در قطب مکرر $f(z_0)$ به جای $f'(z_0)$، یا جا انداختن $\frac{1}{(m-1)!}$.</li>
+<li>در انتگرال مثلثاتی، ریشه‌ی بیرون دایره را هم شمردن.</li>
+<li>در فوریه، $a_0$ به جای $\frac{a_0}2$.</li>
+</ol>
+</section>
+</main>
+</body>
+</html>

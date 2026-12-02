@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>جلسه 3 · انتگرال مختلط روی مسیر: پارامتری‌سازی، انتگرال خطی و استقلال از مسیر</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css"><link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/katex/katex.min.js"></script><script defer src="assets/katex/auto-render.min.js"></script><script defer src="assets/app.js"></script>
+<style>
+.mono{font-family:ui-monospace,Consolas,monospace;direction:ltr;unicode-bidi:isolate;font-size:.92em}
+table.num td,table.num th{text-align:center}
+table.num td:first-child,table.num th:first-child{text-align:start}
+.fig svg text{direction:ltr;unicode-bidi:bidi-override;font-family:Vazirmatn,Tahoma,sans-serif}
+.steps2 li{margin:.25em 0}
+</style>
+</head>
+<body data-session="3">
+<main>
+<section class="hero">
+  <div class="kicker">جلسه‌ی ۳ از ۸ · بخش الف · «بخش سوم» نمونه‌سوال استاد (سؤال‌های ۸ و ۹) و بخش اول برگه‌ی تمرین انتگرال CW</div>
+  <h1>انتگرال مختلط روی مسیر: پارامتری‌سازی، انتگرال خطی و استقلال از مسیر</h1>
+  <p class="lead">وقتی تابع تحلیلی نیست (مثلاً $\bar z$ دارد)، قضیه‌ی کوشی و پادمشتق کمکی نمی‌کنند و تنها راه این است که مسیر را پارامتری کنی و انتگرال را مستقیم حساب کنی. سؤال‌های ۸ و ۹ استاد دقیقاً همین‌اند: $\int\frac{z^2+1}{\bar z+1}dz$ روی پاره‌خط $0$ تا $1+i$ و $\int\sin\bar z\,dz$ روی یک مربع. این جلسه روش را قدم‌به‌قدم می‌دهد و هر دو را حل می‌کند.</p>
+  <div class="meta"><span>⏱ زمان پیشنهادی: ۱ ساعت</span><span>📚 منبع: جزوه‌ی کلاس ص ۶ تا ۱۲، تمرین انتگرال‌گیری توابع مختلط (CW)</span><span>🎯 در امتحان: یک سؤال کامل</span></div>
+  <div class="goals"><b>بعد از این جلسه باید بتوانی:</b><ul><li>پاره‌خط، دایره، کمان و نمودار $y=f(x)$ را پارامتری کنی.</li><li>$\int_Cf\,dz=\int_a^bf(z(t))\,z'(t)\,dt$ را برای تابع غیرتحلیلی حساب کنی.</li><li>$\oint_{|z-z_0|=r}(z-z_0)^n\,dz$ را برای همه‌ی $n$ از حفظ بدانی.</li><li>وقتی تابع تحلیلی است، با پادمشتق و بدون پارامتری‌سازی انتگرال بگیری.</li><li>انتگرال خطی حقیقی، میدان پایستار و قضیه‌ی گرین را بشناسی.</li></ul></div>
+  <nav class="toc"></nav>
+</section>
+
+<section id="real">
+<h2><span class="num">۱</span> یادآوری: انتگرال خطی حقیقی و گرین <span class="tag core">پیش‌نیاز</span></h2>
+<p>کلاس با انتگرال خطی حقیقی شروع کرد: جرم سیم $m=\int_C\sigma\,ds$ با $ds=\sqrt{dx^2+dy^2}=\sqrt{1+y'^2}\,dx$، و کار میدان $\int_C\vec F\cdot d\vec r=\int_C P\,dx+Q\,dy$.</p>
+<div class="box thm"><div class="bt">میدان پایستار و قضیه‌ی گرین</div>
+<ul>
+<li>اگر $P_y=Q_x$ (روی ناحیه‌ی همبند ساده)، میدان پایستار است: $\vec F=\nabla\varphi$ و $\int_C\vec F\cdot d\vec r=\varphi(B)-\varphi(A)$ به مسیر بستگی ندارد و روی هر مسیر بسته صفر است.</li>
+<li>گرین: $\displaystyle\oint_C P\,dx+Q\,dy=\iint_D\left(Q_x-P_y\right)dx\,dy$ (جهت پادساعتگرد).</li>
+</ul></div>
+<div class="box ex"><div class="bt">مثال کلاس: $\vec F=(x^2+y^2)\hat i+2xy\,\hat j$</div>
+$P_y=2y=Q_x$، پس پایستار است. $\varphi_x=x^2+y^2\Rightarrow\varphi=\frac{x^3}{3}+xy^2+g(y)$ و $\varphi_y=2xy+g'=2xy\Rightarrow g'=0$. پس $\varphi=\frac{x^3}{3}+xy^2$.
+</div>
+</section>
+
+<section id="def">
+<h2><span class="num">۲</span> تعریف انتگرال مختلط و روش پارامتری <span class="tag core">قلب جلسه</span></h2>
+<div class="box def"><div class="bt">تعریف</div>
+اگر $C$ با $z(t)$، $a\le t\le b$ پارامتری شده باشد:
+$$\int_Cf(z)\,dz=\int_a^b f\big(z(t)\big)\,z'(t)\,dt .$$
+معادل: با $f=u+iv$ و $dz=dx+i\,dy$، $\displaystyle\int_Cf\,dz=\int_C(u\,dx-v\,dy)+i\int_C(v\,dx+u\,dy)$.
+</div>
+<div class="tablewrap"><table class="num"><thead><tr><th>مسیر</th><th>پارامتری‌سازی</th><th>$dz$</th></tr></thead><tbody>
+<tr><td>پاره‌خط از $A$ تا $B$</td><td>$z=A+t(B-A),\ 0\le t\le1$</td><td>$(B-A)\,dt$</td></tr>
+<tr><td>دایره به مرکز $z_0$ و شعاع $r$ (پادساعتگرد)</td><td>$z=z_0+re^{i\theta},\ 0\le\theta\le2\pi$</td><td>$ire^{i\theta}d\theta$</td></tr>
+<tr><td>نمودار $y=g(x)$</td><td>$z=x+i\,g(x)$</td><td>$(1+i\,g'(x))\,dx$</td></tr>
+<tr><td>پاره‌خط افقی $y=c$</td><td>$z=x+ic$</td><td>$dx$</td></tr>
+<tr><td>پاره‌خط عمودی $x=c$</td><td>$z=c+iy$</td><td>$i\,dy$</td></tr>
+</tbody></table></div>
+<div class="box tip"><div class="bt">💡 ترفند طلایی روی دایره</div>
+روی $|z-z_0|=r$ داریم $(z-z_0)\overline{(z-z_0)}=r^2$، پس $\bar z=\bar z_0+\dfrac{r^2}{z-z_0}$. روی $|z|=r$ یعنی $\bar z=\frac{r^2}{z}$. این $\bar z$ را به تابع تحلیلی تبدیل می‌کند و بعد از قضیه‌های کوشی استفاده می‌کنی.
+</div>
+<div class="box thm"><div class="bt">مهم‌ترین انتگرال درس</div>
+$$\oint_{|z-z_0|=r}(z-z_0)^n\,dz=\begin{cases}2\pi i&amp;n=-1\\0&amp;n\neq-1\end{cases}$$
+اثبات: $z-z_0=re^{i\theta}$ ⟸ $\int_0^{2\pi}r^ne^{in\theta}\cdot ire^{i\theta}d\theta=ir^{n+1}\int_0^{2\pi}e^{i(n+1)\theta}d\theta$ که برای $n+1\neq0$ صفر و برای $n=-1$ برابر $2\pi i$ است.
+</div>
+</section>
+
+<section id="indep">
+<h2><span class="num">۳</span> استقلال از مسیر و پادمشتق <span class="tag core">پایه</span></h2>
+<div class="box thm"><div class="bt">قضیه</div>
+اگر $f$ روی یک ناحیه‌ی همبند ساده تحلیلی باشد و $F'=f$، آن‌وقت $\displaystyle\int_{z_1}^{z_2}f\,dz=F(z_2)-F(z_1)$ برای هر مسیری داخل ناحیه.
+</div>
+<div class="box ex"><div class="bt">مثال کلاس: $\int_0^{1+i}z^2\,dz$</div>
+$\left[\frac{z^3}{3}\right]_0^{1+i}=\frac{(1+i)^3}{3}=\frac{-2+2i}{3}$. (کلاس همین را با پارامتری $z=t+it$ هم حساب کرد و همین شد.)
+</div>
+<div class="box ex"><div class="bt">CW سؤال ۳: $\int_C(z^2-2z)\,dz$ از $0$ تا $1+i$ و بعد تا $2+i$</div>
+تابع چندجمله‌ای است، پس مسیر مهم نیست: $\left[\frac{z^3}{3}-z^2\right]_0^{2+i}=\frac{2+11i}{3}-(3+4i)=\frac{-7-i}{3}$.
+</div>
+<div class="box mistake"><div class="bt">✗ اشتباه رایج</div>
+استفاده از پادمشتق برای تابعی که $\bar z$، $\mathrm{Re}\,z$ یا $|z|$ دارد. چنین تابعی تحلیلی نیست؛ جوابش به مسیر بستگی دارد و باید پارامتری حساب شود.
+</div>
+</section>
+
+<section id="samples">
+<h2><span class="num">۴</span> حل نمونه‌سوال‌های ۸ و ۹ استاد <span class="tag exam">امتحانی</span></h2>
+<div class="box ex"><div class="bt">سؤال ۸: $\displaystyle\int_C\frac{z^2+1}{\bar z+1}\,dz$، $C$ پاره‌خط $0$ تا $1+i$</div>
+<b>راه پارامتری:</b> $z=(1+i)t$، $\bar z=(1-i)t$، $dz=(1+i)dt$، $z^2=2it^2$:
+$$I=(1+i)\int_0^1\frac{1+2it^2}{1+(1-i)t}\,dt .$$
+تقسیم چندجمله‌ای: $1+2it^2=\big(1+(1-i)t\big)\big(1+(i-1)t\big)$ (چون $(1-i)(i-1)=2i$)، پس کسر ساده می‌شود:
+$$I=(1+i)\int_0^1\big(1+(i-1)t\big)dt=(1+i)\left(1+\frac{i-1}{2}\right)=\frac{(1+i)^2}{2}=i .$$
+<b>راه شیک:</b> روی خط $y=x$ داریم $\bar z=-iz$ (چون $(1-i)=-i(1+i)$). پس $\bar z+1=1-iz$ و $z^2+1=(1-iz)(1+iz)$؛ انتگرالده $=1+iz$ و $I=\left[z+\frac{iz^2}{2}\right]_0^{1+i}=1+i+\frac{i\cdot2i}{2}=i$.
+</div>
+
+<div class="box ex"><div class="bt">سؤال ۹: $\oint\sin\bar z\,dz$ روی مرز مربع با رأس‌های $0,1,1+i,i$</div>
+<b>روش ۱ (پارامتری، چهار ضلع):</b> روی هر ضلع $z$ را بنویس و $\sin\bar z$ را جاگذاری کن:<br>
+ضلع ۱: $z=x$، $\bar z=x$: $\int_0^1\sin x\,dx=1-\cos1$.<br>
+ضلع ۲: $z=1+iy$، $\bar z=1-iy$، $dz=i\,dy$: $\int_0^1\sin(1-iy)\,i\,dy=\big[\cos(1-iy)\big]_0^1=\cos(1-i)-\cos1$.<br>
+ضلع ۳: $z=x+i$ از $x=1$ تا $0$، $\bar z=x-i$: $\int_1^0\sin(x-i)dx=\big[-\cos(x-i)\big]_1^0=\cos(1-i)-\cos(-i)=\cos(1-i)-\cosh1$.<br>
+ضلع ۴: $z=iy$ از $y=1$ تا $0$، $\bar z=-iy$: $\int_1^0\sin(-iy)\,i\,dy=\big[\cos(-iy)\big]_1^0=1-\cosh1$.<br>
+جمع: $$\oint=2\big[\cos(1-i)-\cos1-\cosh1+1\big]\approx-0.499+1.978\,i .$$
+<b>روش ۲ (گرین مختلط):</b> $\oint_Cf\,dz=2i\iint_D\frac{\partial f}{\partial\bar z}\,dA$. برای $f=\sin\bar z$، $\frac{\partial f}{\partial\bar z}=\cos\bar z$ و همان جواب درمی‌آید.<br>
+<b>دقت:</b> اگر در امتحان جهت ساعتگرد بود (اول بالا، بعد راست)، جواب منفیِ همین است. و اگر مسیر بسته نبود، فقط ضلع‌های گفته‌شده را جمع کن.
+</div>
+</section>
+
+<section id="cw">
+<h2><span class="num">۵</span> برگه‌ی تمرین انتگرال CW، بخش اول <span class="tag exam">نمونه‌سوال</span></h2>
+<div class="exercise"><div class="et">CW ۱ · $\int_C(\bar z+z^2)\,dz$ روی پاره‌خط $0$ تا $2+i$</div>
+<details class="proofd"><summary>حل</summary>$z=(2+i)t$: $\int\bar z\,dz=(2-i)(2+i)\int_0^1t\,dt=\frac52$ و $\int z^2dz=\frac{(2+i)^3}{3}=\frac{2+11i}{3}$. جمع: $\frac{19}{6}+\frac{11}{3}i$.</details></div>
+<div class="exercise"><div class="et">CW ۲ · $\int_C\bar z\,dz$ روی نیم‌دایره‌ی بالایی $|z|=2$ از $-2$ تا $2$</div>
+<details class="proofd"><summary>حل</summary>$z=2e^{i\theta}$ با $\theta$ از $\pi$ تا $0$: $\bar z\,dz=2e^{-i\theta}\cdot2ie^{i\theta}d\theta=4i\,d\theta$. $\int_\pi^04i\,d\theta=-4\pi i$. (اگر انتگرالده $z$ بود، تحلیلی است و جواب $\frac{2^2-(-2)^2}{2}=0$.)</details></div>
+<div class="exercise"><div class="et">CW ۴ · $\oint_{|z|=1}\big(z^2+\bar z^2+z\bar z\big)dz$</div>
+<details class="proofd"><summary>حل</summary>روی دایره‌ی واحد $\bar z=\frac1z$: انتگرالده $z^2+\frac1{z^2}+1$. هیچ جمله‌ی $\frac1z$ ندارد، پس جواب $0$.</details></div>
+<div class="exercise"><div class="et">CW ۵ · $\oint_C\big[\mathrm{Re}\,z+i(\mathrm{Im}\,z)^2\big]dz$ روی مرز مربع $[0,2]\times[0,2]$</div>
+<details class="proofd"><summary>حل</summary>ضلع پایین ($z=x$، $dz=dx$): $\int_0^2x\,dx=2$. ضلع راست ($z=2+iy$، $dz=i\,dy$): $\int_0^2(2+iy^2)i\,dy=4i-\frac83$. ضلع بالا ($z=x+2i$، $x$ از ۲ تا ۰): $\int_2^0(x+4i)dx=-2-8i$. ضلع چپ ($z=iy$، $y$ از ۲ تا ۰): $\int_2^0iy^2\cdot i\,dy=\frac83$. جمع: $-4i$.</details></div>
+<div class="exercise"><div class="et">کلاس · $\oint_{|z|=2}(\bar z+z)\,dz$</div>
+<details class="proofd"><summary>حل</summary>$\bar z=\frac4z$: $\oint\frac4z\,dz+\oint z\,dz=8\pi i+0=8\pi i$.</details></div>
+</section>
+
+<section id="quiz">
+<h2><span class="num">۶</span> تست</h2>
+<div class="quiz"></div>
+</section>
+
+<section id="summary">
+<h2><span class="num">۷</span> جمع‌بندی</h2>
+<div class="box thm"><div class="bt">الگوریتم سر جلسه</div><ol>
+<li>تابع تحلیلی است؟ بله ⟸ مسیر بسته: صفر (یا کوشی، جلسه‌ی ۴)؛ مسیر باز: پادمشتق.</li>
+<li>نه ($\bar z$ دارد) ⟸ روی دایره: $\bar z=\bar z_0+\frac{r^2}{z-z_0}$. روی خط و چندضلعی: پارامتری.</li>
+<li>$\oint(z-z_0)^ndz$: فقط $n=-1$ می‌دهد $2\pi i$.</li>
+<li>جهت را چک کن: ساعتگرد یعنی علامت منفی.</li>
+</ol></div>
+</section>
+
+<script>
+window.QUIZ=[
+ {q:String.raw`$\oint_{|z|=3}\frac{dz}{z}$ برابر است با`, o:[String.raw`$2\pi i$`,String.raw`$0$`,String.raw`$6\pi i$`,String.raw`$\pi i$`], a:0, e:String.raw`$n=-1$.`},
+ {q:String.raw`$\oint_{|z|=1}\frac{dz}{z^2}$ برابر است با`, o:[String.raw`$0$`,String.raw`$2\pi i$`,String.raw`$-2\pi i$`,String.raw`$4\pi i$`], a:0, e:String.raw`$n=-2\ne-1$.`},
+ {q:String.raw`روی دایره‌ی $|z|=2$، $\bar z$ برابر است با`, o:[String.raw`$\frac4z$`,String.raw`$\frac2z$`,String.raw`$-z$`,String.raw`$\frac1z$`], a:0, e:String.raw`$z\bar z=4$.`},
+ {q:String.raw`$\int_0^{1+i}z^2dz$ کدام است؟`, o:[String.raw`$\frac{-2+2i}{3}$`,String.raw`$\frac{2+2i}{3}$`,String.raw`$\frac{2i}{3}$`,String.raw`به مسیر بستگی دارد`], a:0, e:String.raw`$z^2$ تحلیلی است: $\frac{(1+i)^3}{3}$.`},
+ {q:String.raw`$\int\frac{z^2+1}{\bar z+1}dz$ روی پاره‌خط $0$ تا $1+i$:`, o:[String.raw`$i$`,String.raw`$1+i$`,String.raw`$0$`,String.raw`$2i$`], a:0, e:String.raw`روی $y=x$، $\bar z=-iz$ و انتگرالده $1+iz$ می‌شود.`},
+ {q:String.raw`کدام انتگرال حتماً به مسیر بستگی ندارد؟`, o:[String.raw`$\int e^z\,dz$`,String.raw`$\int\bar z\,dz$`,String.raw`$\int|z|^2dz$`,String.raw`$\int\mathrm{Re}\,z\,dz$`], a:0, e:String.raw`فقط تابع تحلیلی پادمشتق دارد.`}
+];
+</script>
+
+</main>
+</body>
+</html>
