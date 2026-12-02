@@ -78,12 +78,109 @@ $$\frac{2+i}{3-2i}\cdot\frac{3+2i}{3+2i}=\frac{6+4i+3i+2i^2}{9+4}=\frac{4+7i}{13
 <section id="polar">
 <h2><span class="num">۲</span> فرم قطبی و فرمول اویلر <span class="tag core">پایه</span></h2>
 <p>نقطه‌ی $(a,b)$ را در صفحه با فاصله تا مبدأ $r=|z|$ و زاویه با محور حقیقی $\theta=\arg z$ مشخص می‌کنیم: $a=r\cos\theta$ و $b=r\sin\theta$.</p>
+
+<div class="fig" style="text-align:center;margin:14px 0">
+<svg viewBox="0 0 380 320" style="max-width:440px;width:100%;height:auto" role="img" aria-label="z in the complex plane">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--ink-3)"/></marker></defs>
+<line x1="20" y1="170" x2="360" y2="170" style="stroke:var(--ink-3)" stroke-width="1.5" marker-end="url(#ah)"/>
+<line x1="70" y1="305" x2="70" y2="15" style="stroke:var(--ink-3)" stroke-width="1.5" marker-end="url(#ah)"/>
+<text x="352" y="160" font-size="14" style="fill:var(--ink-2)">Re</text>
+<text x="78" y="22" font-size="14" style="fill:var(--ink-2)">Im</text>
+<text x="56" y="188" font-size="13" style="fill:var(--ink-3)">0</text>
+<line x1="220" y1="70" x2="220" y2="170" style="stroke:var(--warn)" stroke-width="1.6" stroke-dasharray="5 4"/>
+<line x1="70" y1="70" x2="220" y2="70" style="stroke:var(--ink-3)" stroke-width="1" stroke-dasharray="3 4"/>
+<line x1="220" y1="170" x2="220" y2="270" style="stroke:var(--ink-3)" stroke-width="1" stroke-dasharray="3 4"/>
+<line x1="70" y1="170" x2="220" y2="270" style="stroke:var(--ink-3)" stroke-width="1.2" stroke-dasharray="6 4"/>
+<line x1="70" y1="170" x2="220" y2="70" style="stroke:var(--accent)" stroke-width="2.6"/>
+<path d="M 115 170 A 45 45 0 0 0 107.4 145.0" fill="none" style="stroke:var(--bad)" stroke-width="2"/>
+<text x="120" y="160" font-size="16" font-style="italic" style="fill:var(--bad)">θ</text>
+<circle cx="220" cy="70" r="5.5" style="fill:var(--accent)"/>
+<circle cx="220" cy="270" r="5" style="fill:var(--ink-3)"/>
+<text x="230" y="64" font-size="15" style="fill:var(--accent)">z = a + bi</text>
+<text x="230" y="284" font-size="14" style="fill:var(--ink-2)">z̄ = a − bi</text>
+<text x="104" y="104" font-size="14" style="fill:var(--accent)">r = |z|</text>
+<text x="228" y="126" font-size="13" style="fill:var(--warn)">b = r sin θ</text>
+<text x="112" y="188" font-size="13" style="fill:var(--warn)">a = r cos θ</text>
+<line x1="70" y1="176" x2="220" y2="176" style="stroke:var(--warn)" stroke-width="1.6"/>
+<text x="36" y="74" font-size="13" style="fill:var(--ink-3)">b</text>
+<text x="34" y="274" font-size="13" style="fill:var(--ink-3)">−b</text>
+<line x1="66" y1="270" x2="74" y2="270" style="stroke:var(--ink-3)"/><line x1="66" y1="70" x2="74" y2="70" style="stroke:var(--ink-3)"/>
+</svg>
+<div style="font-size:.88em;color:var(--ink-3)">شکل ۱: عدد مختلط $z$ نقطه‌ای در صفحه است. $r$ طول پاره‌خط از مبدأ تا $z$ است و $\theta$ زاویه‌ی آن با جهت مثبت محور حقیقی (پادساعتگرد). $\bar z$ قرینه‌ی $z$ نسبت به محور حقیقی است: همان $r$، زاویه‌ی $-\theta$.</div>
+</div>
+
+<details class="proofd" open><summary>چرا $a=r\cos\theta$، $b=r\sin\theta$ و $r=\sqrt{a^2+b^2}$؟</summary>
+<p>در شکل ۱ یک مثلث قائم‌الزاویه داریم: رأس‌ها مبدأ، نقطه‌ی $(a,0)$ روی محور حقیقی، و خود $z$. وتر این مثلث $r$ است، ضلع افقی $a$ و ضلع عمودی $b$.</p>
+<ul>
+<li><b>فیثاغورس:</b> $r^2=a^2+b^2$، پس $r=|z|=\sqrt{a^2+b^2}$.</li>
+<li><b>تعریف کسینوس و سینوس در مثلث قائم‌الزاویه:</b> کسینوس = ضلع مجاور تقسیم بر وتر، سینوس = ضلع روبه‌رو تقسیم بر وتر. این‌جا یعنی $\cos\theta=\frac ar$ و $\sin\theta=\frac br$. ضرب در $r$ می‌دهد $a=r\cos\theta$ و $b=r\sin\theta$.</li>
+<li>پس $z=a+bi=r\cos\theta+i\,r\sin\theta=r(\cos\theta+i\sin\theta)$. این «فرم قطبی» است.</li>
+<li>تقسیم دو رابطه: $\tan\theta=\frac ba$. این فرمولِ پیدا کردن $\theta$ است، با یک دقت که در بخش بعد می‌آید.</li>
+</ul>
+<p>در ربع‌های دیگر هم همین فرمول‌ها درست‌اند، چون $\cos$ و $\sin$ روی دایره تعریف شده‌اند و علامتشان خودبه‌خود علامت $a$ و $b$ را می‌سازد.</p>
+</details>
 <div class="box thm"><div class="bt">فرمول اویلر</div>
 $$e^{i\theta}=\cos\theta+i\sin\theta\qquad\Longrightarrow\qquad z=r(\cos\theta+i\sin\theta)=re^{i\theta}.$$
 (از سری تیلور: $e^{x}=1+x+\frac{x^2}{2!}+\cdots$ با $x=i\theta$؛ جمله‌های زوج $\cos$ و جمله‌های فرد $i\sin$ را می‌سازند.)
 </div>
 
-<div class="box warn"><div class="bt">⚠ آرگومان را در ربع درست بگذار</div>
+<details class="proofd"><summary>اثبات اویلر با سری تیلور، و چرا در ضرب زاویه‌ها جمع می‌شوند</summary>
+<p><b>اویلر:</b> در $e^x=\sum\frac{x^n}{n!}$ بگذار $x=i\theta$. توان‌های $i$ تکرار می‌شوند: $i^2=-1$، $i^3=-i$، $i^4=1$. پس
+$$e^{i\theta}=1+i\theta-\frac{\theta^2}{2!}-i\frac{\theta^3}{3!}+\frac{\theta^4}{4!}+i\frac{\theta^5}{5!}-\cdots=\Big(1-\frac{\theta^2}{2!}+\frac{\theta^4}{4!}-\cdots\Big)+i\Big(\theta-\frac{\theta^3}{3!}+\frac{\theta^5}{5!}-\cdots\Big).$$
+پرانتز اول سری $\cos\theta$ و دومی سری $\sin\theta$ است.</p>
+<p><b>ضرب = جمع زاویه‌ها:</b> 
+$e^{i\alpha}e^{i\beta}=(\cos\alpha+i\sin\alpha)(\cos\beta+i\sin\beta)=(\cos\alpha\cos\beta-\sin\alpha\sin\beta)+i(\sin\alpha\cos\beta+\cos\alpha\sin\beta)$. طبق فرمول‌های جمع زاویه، این همان $\cos(\alpha+\beta)+i\sin(\alpha+\beta)=e^{i(\alpha+\beta)}$ است. پس $r_1e^{i\theta_1}\cdot r_2e^{i\theta_2}=r_1r_2e^{i(\theta_1+\theta_2)}$. دموآور ($n$ بار ضرب در خودش) و قاعده‌ی ریشه‌ها مستقیم از همین می‌آیند.</p>
+</details>
+
+<h3>پیدا کردن $\theta$ (آرگومان) قدم‌به‌قدم</h3>
+<div class="fig" style="text-align:center;margin:14px 0">
+<svg viewBox="0 0 380 300" style="max-width:440px;width:100%;height:auto" role="img" aria-label="four quadrants">
+<line x1="20" y1="150" x2="360" y2="150" style="stroke:var(--ink-3)" stroke-width="1.4"/>
+<line x1="190" y1="285" x2="190" y2="15" style="stroke:var(--ink-3)" stroke-width="1.4"/>
+<circle cx="190" cy="150" r="100" fill="none" style="stroke:var(--line-2)" stroke-dasharray="4 4"/>
+<text x="345" y="142" font-size="13" style="fill:var(--ink-2)">Re</text><text x="197" y="24" font-size="13" style="fill:var(--ink-2)">Im</text>
+<line x1="190" y1="150" x2="260.7" y2="79.3" style="stroke:var(--accent)" stroke-width="2"/>
+<line x1="190" y1="150" x2="119.3" y2="79.3" style="stroke:var(--warn)" stroke-width="2"/>
+<line x1="190" y1="150" x2="119.3" y2="220.7" style="stroke:var(--bad)" stroke-width="2"/>
+<line x1="190" y1="150" x2="260.7" y2="220.7" style="stroke:var(--good)" stroke-width="2"/>
+<circle cx="260.7" cy="79.3" r="5" style="fill:var(--accent)"/><circle cx="119.3" cy="79.3" r="5" style="fill:var(--warn)"/>
+<circle cx="119.3" cy="220.7" r="5" style="fill:var(--bad)"/><circle cx="260.7" cy="220.7" r="5" style="fill:var(--good)"/>
+<text x="266" y="72" font-size="13" style="fill:var(--accent)">1 + i : π/4</text>
+<text x="20" y="72" font-size="13" style="fill:var(--warn)">−1 + i : 3π/4</text>
+<text x="14" y="240" font-size="13" style="fill:var(--bad)">−1 − i : −3π/4</text>
+<text x="266" y="240" font-size="13" style="fill:var(--good)">1 − i : −π/4</text>
+<text x="300" y="112" font-size="12" style="fill:var(--ink-3)">I</text><text x="72" y="112" font-size="12" style="fill:var(--ink-3)">II</text>
+<text x="68" y="196" font-size="12" style="fill:var(--ink-3)">III</text><text x="300" y="196" font-size="12" style="fill:var(--ink-3)">IV</text>
+</svg>
+<div style="font-size:.88em;color:var(--ink-3)">شکل ۲: چهار عدد با $|z|=\sqrt2$، یکی در هر ربع. $\frac ba$ برای $1+i$ و $-1-i$ هر دو $1$ است، ولی زاویه‌هایشان $\pi$ فرق دارد.</div>
+</div>
+
+<div class="box warn"><div class="bt">⚠ چرا $\theta=\tan^{-1}\frac ba$ همیشه درست نیست</div>
+ماشین‌حساب و $\tan^{-1}$ فقط زاویه‌ای بین $-\frac\pi2$ و $\frac\pi2$ برمی‌گردانند، یعنی همیشه یک نقطه در ربع اول یا چهارم. ولی $\tan$ با دوره‌ی $\pi$ تکرار می‌شود: نقطه‌ی $(a,b)$ و نقطه‌ی روبه‌رویش $(-a,-b)$ یک $\frac ba$ دارند (شکل ۲). پس وقتی $a&lt;0$ است (ربع دوم یا سوم)، جواب $\tan^{-1}$ نقطه‌ی روبه‌رو را نشان می‌دهد و باید $\pi$ به آن اضافه یا از آن کم کنی.
+</div>
+
+<div class="tablewrap"><table class="num"><thead><tr><th>جای $z$</th><th>علامت‌ها</th><th>$\theta$ (مقدار اصلی)</th></tr></thead><tbody>
+<tr><td>ربع اول</td><td>$a&gt;0,\ b&gt;0$</td><td>$\tan^{-1}\frac ba$</td></tr>
+<tr><td>ربع چهارم</td><td>$a&gt;0,\ b&lt;0$</td><td>$\tan^{-1}\frac ba$ (منفی می‌شود)</td></tr>
+<tr><td>ربع دوم</td><td>$a&lt;0,\ b\ge0$</td><td>$\tan^{-1}\frac ba+\pi$</td></tr>
+<tr><td>ربع سوم</td><td>$a&lt;0,\ b&lt;0$</td><td>$\tan^{-1}\frac ba-\pi$</td></tr>
+<tr><td>روی محور موهومی</td><td>$a=0$</td><td>$\frac\pi2$ اگر $b&gt;0$، $-\frac\pi2$ اگر $b&lt;0$</td></tr>
+<tr><td>مبدأ</td><td>$z=0$</td><td>تعریف نشده</td></tr>
+</tbody></table></div>
+
+<div class="box tip"><div class="bt">💡 روش بی‌دردسر سر جلسه</div>
+۱) نقطه را تقریبی روی صفحه بکش و ربعش را ببین. ۲) زاویه‌ی تیز $\alpha=\tan^{-1}\left|\frac ba\right|$ را حساب کن (زاویه با نزدیک‌ترین قسمتِ محور حقیقی). ۳) با توجه به ربع: اول $\alpha$، دوم $\pi-\alpha$، سوم $-(\pi-\alpha)$، چهارم $-\alpha$.<br>
+مثال: $z=-\sqrt3+i$ در ربع دوم است و $\alpha=\tan^{-1}\frac1{\sqrt3}=\frac\pi6$، پس $\theta=\pi-\frac\pi6=\frac{5\pi}6$.
+</div>
+
+<div class="box def"><div class="bt">$\arg$ و $\mathrm{Arg}$</div>
+زاویه یکتا نیست: اگر $2\pi$ (یک دور کامل) اضافه کنی به همان نقطه می‌رسی. برای همین:
+<ul>
+<li>$\mathrm{Arg}\,z$ (با A بزرگ) <b>مقدار اصلی</b> است و همیشه در بازه‌ی $-\pi&lt;\mathrm{Arg}\,z\le\pi$ انتخاب می‌شود. جدول بالا همین را می‌دهد.</li>
+<li>$\arg z$ (با a کوچک) <b>همه‌ی</b> زاویه‌های ممکن است: $\arg z=\mathrm{Arg}\,z+2k\pi$، $k\in\mathbb Z$.</li>
+</ul>
+مثال: $\mathrm{Arg}(-1+i)=\frac{3\pi}4$ و $\arg(-1+i)=\frac{3\pi}4+2k\pi$. همین «$+2k\pi$» است که در حل $z^n=w$ (بخش ۴) $n$ جواب مختلف می‌سازد.
+</div>
 $\tan^{-1}(b/a)$ فقط زاویه‌ای بین $-\frac{\pi}{2}$ و $\frac{\pi}{2}$ می‌دهد. اگر $a&lt;0$ باشد، $\pi$ اضافه کن. مثال: $z=-1+i$ در ربع دوم است، پس $\theta=\frac{3\pi}{4}$، نه $-\frac{\pi}{4}$.
 </div>
 
@@ -95,6 +192,17 @@ $\tan^{-1}(b/a)$ فقط زاویه‌ای بین $-\frac{\pi}{2}$ و $\frac{\pi}
 <tr><td>$i$</td><td>$1$</td><td>$\pi/2$</td><td>$e^{i\pi/2}$</td></tr>
 <tr><td>$-2i$</td><td>$2$</td><td>$-\pi/2$</td><td>$2e^{-i\pi/2}$</td></tr>
 </tbody></table></div>
+<details class="proofd"><summary>هر ردیف جدول از کجا آمد؟</summary>
+<ul>
+<li>$1+i$: $r=\sqrt{1+1}=\sqrt2$. ربع اول و $\frac ba=1$، پس $\theta=\frac\pi4$.</li>
+<li>$1+\sqrt3\,i$: $r=\sqrt{1+3}=2$. ربع اول و $\frac ba=\sqrt3$، پس $\theta=\frac\pi3$ (چون $\tan\frac\pi3=\sqrt3$).</li>
+<li>$\sqrt3-i$: $r=\sqrt{3+1}=2$. ربع چهارم ($a&gt;0$، $b&lt;0$) و $\frac ba=-\frac1{\sqrt3}$، پس $\theta=-\frac\pi6$.</li>
+<li>$-1$: روی قسمت منفی محور حقیقی، $r=1$ و $\theta=\pi$. (پس $e^{i\pi}=-1$.)</li>
+<li>$i$: روی قسمت مثبت محور موهومی، $r=1$ و $\theta=\frac\pi2$.</li>
+<li>$-2i$: روی قسمت منفی محور موهومی، $r=2$ و $\theta=-\frac\pi2$.</li>
+</ul>
+<p>وارسی: $2e^{-i\pi/6}=2\left(\cos\frac\pi6-i\sin\frac\pi6\right)=2\left(\frac{\sqrt3}2-\frac i2\right)=\sqrt3-i$ ✓.</p>
+</details>
 
 <div class="box thm"><div class="bt">ضرب و تقسیم در فرم قطبی</div>
 $$z_1z_2=r_1r_2\,e^{i(\theta_1+\theta_2)},\qquad \frac{z_1}{z_2}=\frac{r_1}{r_2}\,e^{i(\theta_1-\theta_2)}.$$
