@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>جلسه ۱۶ · جابه‌جایی توزیع داده: انواع، تشخیص، مقابله</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css"><link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/katex/katex.min.js"></script><script defer src="assets/katex/auto-render.min.js"></script><script defer src="assets/app.js"></script>
+<style>main{contain:paint}.tablewrap{contain:paint}</style>
+</head>
+<body data-session="16">
+<main>
+<section class="hero">
+  <div class="kicker">جلسه‌ی ۱۶ از ۲۰ · بخش ب: مدل‌سازی، استقرار و پایش</div>
+  <h1>جابه‌جایی توزیع داده: انواع، تشخیص، مقابله</h1>
+  <p class="lead">دنیا ثابت نمی‌ماند: کاربران تازه می‌آیند، قیمت‌ها عوض می‌شوند، یک همه‌گیری رفتار خرید را برمی‌گرداند. مدلی که روی توزیع دیروز آموزش دیده، روی توزیع امروز ارزیابی نشده است. این جلسه سه نوع جابه‌جایی را با زبان احتمال تعریف می‌کند، روش‌های آماری تشخیصشان (آزمون دونمونه‌ای، KS، MMD) را می‌دهد و می‌گوید بعد از تشخیص چه کنیم.</p>
+  <div class="meta"><span>⏱ زمان پیشنهادی: ۹۰ دقیقه</span><span>📚 منبع: Huyen فصل ۸ (بخش دوم)، طبق تقویم درس</span></div>
+  <div class="goals"><b>بعد از این جلسه باید بتوانی:</b>
+    <ul>
+      <li>جابه‌جایی کوواریت، برچسب و مفهوم را با تجزیه‌ی $P(X,Y)$ تعریف کنی و برای هرکدام مثال بزنی.</li>
+      <li>خروجی یک مدل را برای تغییر نرخ پایه‌ی برچسب (label shift) اصلاح کنی.</li>
+      <li>آماره‌ی KS را حساب کنی و بگویی چرا با نمونه‌ی خیلی بزرگ هر تغییر ناچیزی «معنادار» می‌شود.</li>
+      <li>پنجره‌ی زمانی پایش و راه‌های مقابله (بازآموزی، وزن‌دهی اهمیت، ویژگی‌های پایدار) را انتخاب کنی.</li>
+    </ul></div>
+  <nav class="toc"></nav>
+</section>
+
+<section id="types">
+<h2><span class="num">۱</span> سه نوع جابه‌جایی <span class="tag core">هسته</span></h2>
+<p>توزیع آموزش را $P_s$ (source) و توزیع production را $P_t$ (target) بنامیم. توزیع مشترک را دو جور می‌شود تجزیه کرد:
+$$P(X,Y)=P(Y\mid X)\,P(X)=P(X\mid Y)\,P(Y).$$</p>
+<div class="box def"><div class="bt">تعریف ۱۶.۱</div>
+  <b>جابه‌جایی کوواریت</b> (covariate shift): $P(X)$ عوض می‌شود ولی $P(Y\mid X)$ ثابت است.<br>
+  <b>جابه‌جایی برچسب</b> (label/prior shift): $P(Y)$ عوض می‌شود ولی $P(X\mid Y)$ ثابت است.<br>
+  <b>جابه‌جایی مفهوم</b> (concept drift): $P(Y\mid X)$ عوض می‌شود؛ همان ورودی حالا جواب دیگری دارد.
+</div>
+<div class="tablewrap"><table>
+<tr><th>نوع</th><th>مثال</th></tr>
+<tr><td>کوواریت</td><td>مدل سرطان سینه روی داده‌ی بیمارستانی آموزش دیده که بیشترش زنان بالای ۴۰ سال‌اند؛ در استفاده‌ی عمومی سن جوان‌تر است. رابطه‌ی «تصویر ⇐ سرطان» عوض نشده. همچنین: کمپین تبلیغاتی که کاربران تازه از یک کشور دیگر می‌آورد.</td></tr>
+<tr><td>برچسب</td><td>در فصل آنفلوانزا نسبت بیماران مبتلا بالا می‌رود؛ علائم هر بیمار مبتلا (P(X|Y)) همان است. جابه‌جایی کوواریت معمولاً جابه‌جایی برچسب هم می‌آورد و برعکس.</td></tr>
+<tr><td>مفهوم</td><td>قیمت یک آپارتمان با همان ویژگی‌ها قبل و بعد از تورم شدید؛ یا تعریف «تقلب» وقتی متقلب‌ها روششان را عوض می‌کنند. اغلب چرخه‌ای یا فصلی است (قیمت تاکسی آخر هفته).</td></tr>
+</table></div>
+<p><b>تغییرهای عمومی‌تر</b> که در عمل بیشتر رخ می‌دهند: <b>تغییر ویژگی</b> (ویژگی تازه اضافه شد، واحدش عوض شد، خط لوله‌ی ساختش خراب شد) و <b>تغییر طرح برچسب</b> (کلاس «خنثی» به دسته‌بندی احساس اضافه شد، یا بازه‌ی امتیاز اعتبار از ۳۰۰–۸۵۰ به ۲۵۰–۹۰۰ رفت). Huyen تأکید می‌کند بیشتر «جابه‌جایی»ها که پایش هشدار می‌دهد در واقع <b>خطای داخلی</b>‌اند، نه تغییر دنیا.</p>
+</section>
+
+<section id="label">
+<h2><span class="num">۲</span> اصلاح جابه‌جایی برچسب <span class="tag core">هسته</span></h2>
+<div class="box thm"><div class="bt">قضیه ۱۶.۱</div>
+اگر $P_t(X\mid Y)=P_s(X\mid Y)$ و فقط $P(Y)$ عوض شده باشد، آن‌گاه
+$$P_t(y\mid x)\ \propto\ P_s(y\mid x)\,\frac{P_t(y)}{P_s(y)}.$$
+</div>
+<details class="proofd"><summary>اثبات</summary>با بیز: $P_t(y\mid x)=\dfrac{P(x\mid y)P_t(y)}{P_t(x)}$ و $P(x\mid y)=\dfrac{P_s(y\mid x)P_s(x)}{P_s(y)}$. جایگذاری کن؛ $P_s(x)/P_t(x)$ به $y$ وابسته نیست و در ثابت نرمال‌سازی می‌رود. ∎</details>
+<div class="box ex"><div class="bt">مثال ۱۶.۱</div>
+مدلی روی داده‌ای با شیوع بیماری ۱٪ آموزش دیده و برای یک بیمار احتمال ۰٫۳ می‌دهد. در فصلی که شیوع ۱۰٪ است، احتمال اصلاح‌شده چقدر است؟ با شانس (odds) ساده‌تر است:
+$$\frac{0.3}{0.7}\times\frac{0.10/0.90}{0.01/0.99}=0.4286\times11=4.714\ \Rightarrow\ p=\frac{4.714}{5.714}\approx0.825.$$
+همان مدل، بدون آموزش دوباره، فقط با به‌روز کردن نرخ پایه خروجی بسیار متفاوتی می‌دهد. $P_t(y)$ را خودش چطور بدانیم؟ اگر برچسب دیر می‌رسد، با روش BBSE (Lipton و همکاران ۲۰۱۸) از ماتریس درهم‌ریختگی روی داده‌ی اعتبارسنجی و توزیع پیش‌بینی‌های امروز تخمین زده می‌شود.
+</div>
+</section>
+
+<section id="detect">
+<h2><span class="num">۳</span> تشخیص <span class="tag core">هسته</span></h2>
+<p><b>اگر برچسب داری</b> (برچسب طبیعی و سریع، مثل کلیک): دقت/زیان را در طول زمان پایش کن؛ این مستقیم‌ترین سیگنال است. <b>اگر برچسب دیر یا هرگز نمی‌رسد</b>: توزیع ورودی‌ها $P(X)$ و پیش‌بینی‌ها $P(\hat Y)$ را پایش کن. ساده‌ترین کار مقایسه‌ی آماره‌هاست (میانگین، میانه، واریانس، درصد مقدار گم‌شده، کمینه/بیشینه). ولی آماره‌ها کافی نیستند: دو توزیع کاملاً متفاوت می‌توانند میانگین و واریانس یکسان داشته باشند. ابزار دقیق‌تر <b>آزمون دونمونه‌ای</b> است.</p>
+<div class="box def"><div class="bt">تعریف ۱۶.۲ (آزمون Kolmogorov–Smirnov دونمونه‌ای)</div>
+با توابع توزیع تجربی $F_n$ (پنجره‌ی مرجع) و $G_m$ (پنجره‌ی فعلی)،
+$$D=\sup_x\,|F_n(x)-G_m(x)|.$$
+در سطح $\alpha=0.05$ و تحت فرض «توزیع یکسان» (برای $n,m$ بزرگ)، فرض صفر رد می‌شود اگر
+$$D>c(\alpha)\sqrt{\tfrac{n+m}{nm}},\qquad c(0.05)\approx1.358.$$
+</div>
+<ul>
+  <li><b>مزیت KS</b>: ناپارامتری است و به شکل توزیع فرضی نیاز ندارد.</li>
+  <li><b>محدودیت</b>: فقط برای داده‌ی <b>یک‌بعدی</b>. برای ده‌ها ویژگی یا embedding، یا روی هر ویژگی جدا آزمون می‌زنی (و با آزمون‌های متعدد، اصلاح Bonferroni لازم است)، یا اول بعد را کم می‌کنی، یا آزمون چندبعدی مثل <b>MMD</b> (فاصله‌ی میانگین‌ها در فضای کرنل) به کار می‌بری. کتابخانه‌ی <span class="ltr">alibi-detect</span> این‌ها را دارد.</li>
+  <li><b>معنادار آماری ≠ مهم</b>: با یک میلیون نمونه، تغییر ۰٫۰۱ انحراف معیار هم «معنادار» است. آستانه را با اثرش بر کیفیت مدل تنظیم کن، و آزمون را روی نمونه‌های با اندازه‌ی ثابت بزن.</li>
+</ul>
+<div class="box ex"><div class="bt">مثال ۱۶.۲ (محاسبه‌ی D با دست)</div>
+مرجع: $\{1,2,3,4\}$، فعلی: $\{3,4,5,6\}$. در $x=2$: $F=2/4$، $G=0$؛ در $x=4$: $F=1$، $G=2/4$. بیشترین فاصله $D=0.5$ است (مثلاً در $x=2$). آستانه با $n=m=4$: $1.358\sqrt{8/16}=0.96$. پس با این‌قدر کم نمونه حتی چنین جابه‌جایی آشکاری رد نمی‌شود (البته فرمول مجانبی برای $n=4$ تقریبی است؛ نکته‌ی اصلی این است که نمونه‌ی کم توان کمی دارد).
+</div>
+<h3>پنجره‌ی زمانی</h3>
+<p>جابه‌جایی ممکن است ناگهانی (انتشار نسخه‌ی تازه‌ی اپ) یا تدریجی باشد. پنجره‌ی کوتاه تغییر ناگهانی را زود می‌بیند ولی هشدار کاذب فصلی (روز/شب، آخر هفته) زیاد می‌دهد؛ پنجره‌ی بلند برعکس. معمولاً پنجره‌ی مرجع را «همان بازه در هفته‌ی قبل» می‌گیرند. پنجره‌های <b>تجمعی</b> (از ابتدای روز) تغییر ناگهانی را در میانگین گم می‌کنند؛ <b>پنجره‌ی لغزان</b> بهتر است.</p>
+</section>
+
+<section id="tool">
+<h2><span class="num">۴</span> ابزار: KS در برابر اندازه‌ی جابه‌جایی و اندازه‌ی نمونه <span class="tag core">تعاملی</span></h2>
+<p>پنجره‌ی مرجع از $\mathcal N(0,1)$ و پنجره‌ی فعلی از $\mathcal N(\delta,\sigma^2)$ نمونه‌گیری می‌شوند ($n$ نمونه در هرکدام). نمودار چپ: دو تابع توزیع تجربی و جای $D$. نمودار راست: <b>توان</b> آزمون (احتمال تشخیص) بر حسب $\delta$ برای $n$ فعلی، با ۲۰۰ تکرار.</p>
+<div class="widget" id="w-ks"></div>
+<div class="box tip"><div class="bt">چه ببینی</div>با $n=50$، جابه‌جایی $\delta=0.3$ فقط حدود یک‌چهارم وقت‌ها تشخیص داده می‌شود؛ با $n=1000$ تقریباً همیشه. حالا $\delta=0$ و $\sigma=1.3$ بگذار: میانگین یکسان است ولی KS تغییر پراکندگی را هم می‌بیند. در $\delta=0,\sigma=1$ نرخ هشدار باید نزدیک ۵٪ (همان $\alpha$) باشد.</div>
+</section>
+
+<section id="fix">
+<h2><span class="num">۵</span> مقابله <span class="tag core">هسته</span></h2>
+<ol>
+  <li><b>آموزش با داده‌ی بزرگ و متنوع</b> تا توزیع production «داخل» توزیع آموزش باشد (مدل‌های پایه همین ایده‌اند).</li>
+  <li><b>تطبیق بدون برچسب تازه</b>: برای جابه‌جایی کوواریت، <b>وزن‌دهی اهمیت</b>: زیان هر نمونه‌ی آموزش را در $w(x)=P_t(x)/P_s(x)$ ضرب کن. نسبت را مستقیم تخمین نمی‌زنند؛ یک طبقه‌بند «آموزش یا production؟» آموزش می‌دهند و $w(x)=\frac{p(\text{prod}\mid x)}{p(\text{train}\mid x)}\cdot\frac{n_s}{n_t}$. برای جابه‌جایی برچسب، قضیه‌ی ۱۶.۱.</li>
+  <li><b>بازآموزی با داده‌ی تازه‌ی برچسب‌دار</b>، که رایج‌ترین راه در صنعت است. دو تصمیم: از صفر (stateless) یا ادامه از وزن‌های قبلی (stateful/fine-tune)؛ و با کدام داده (فقط ماه گذشته؟ همه؟ از لحظه‌ی شروع جابه‌جایی؟). جلسه‌ی ۱۷.</li>
+  <li><b>طراحی سیستم مقاوم</b>: ویژگی‌هایی انتخاب کن که کمتر جابه‌جا می‌شوند. مثال Huyen: «رتبه‌ی برنامه در فروشگاه اپ» سریع تغییر می‌کند؛ نسخه‌ی سطل‌بندی‌شده‌اش (۱–۱۰، ۱۱–۱۰۰، …) پایدارتر است. یا برای هر بازار مدل جدا بساز تا هرکدام با سرعت خودش به‌روز شود.</li>
+</ol>
+<div class="box ex"><div class="bt">مثال ۱۶.۳ (وزن اهمیت)</div>
+طبقه‌بند «production؟» برای نمونه‌ای احتمال ۰٫۸ می‌دهد، و داده‌ی آموزش طبقه‌بند ۱۰۰۰۰ نمونه‌ی آموزش و ۵۰۰۰ نمونه‌ی production داشت. وزن: $w=\frac{0.8}{0.2}\cdot\frac{10000}{5000}=8$. این نمونه در production هشت برابر شایع‌تر از آموزش است و زیانش در بازآموزی هشت برابر حساب می‌شود. وزن‌های خیلی بزرگ واریانس را منفجر می‌کنند؛ معمولاً بریده (clip) می‌شوند.
+</div>
+</section>
+
+<section id="ex">
+<h2><span class="num">۶</span> تمرین‌ها</h2>
+<div class="exercise"><div class="et">تمرین ۱ <span class="lvl">· سطح ۱</span></div>
+  نوع جابه‌جایی را بگو: (الف) اپ تاکسی وارد شهر تازه‌ای می‌شود؛ رابطه‌ی مسافت و زمان سفر همان است. (ب) بعد از قانون تازه، تراکنش‌هایی که قبلاً عادی بودند تقلب حساب می‌شوند. (ج) نسبت ایمیل‌های هرزنامه در تعطیلات دو برابر می‌شود ولی شکل هرزنامه‌ها همان است.
+  <details><summary>راه‌حل</summary>(الف) کوواریت (توزیع مسیرها عوض شد، $P(Y|X)$ تقریباً همان). البته اگر ترافیک شهر تازه فرق دارد، مفهوم هم عوض می‌شود. (ب) مفهوم: همان $x$، برچسب دیگر. (ج) برچسب.</details>
+</div>
+<div class="exercise"><div class="et">تمرین ۲ <span class="lvl">· سطح ۲</span></div>
+  مدل اسپم با شیوع ۲۰٪ آموزش دیده و برای ایمیلی ۰٫۵ می‌دهد. اگر شیوع به ۴۰٪ برسد، احتمال اصلاح‌شده چیست؟
+  <details><summary>راه‌حل</summary>شانس: $1\times\frac{0.4/0.6}{0.2/0.8}=\frac{0.667}{0.25}=2.667$ ⇒ $p=2.667/3.667\approx0.727$.</details>
+</div>
+<div class="exercise"><div class="et">تمرین ۳ <span class="lvl">· سطح ۲</span></div>
+  با $n=m=400$، آستانه‌ی KS در $\alpha=0.05$ چقدر است؟ اگر $D=0.08$ باشد، هشدار می‌دهی؟
+  <details><summary>راه‌حل</summary>$1.358\sqrt{800/160000}=1.358\times0.0707\approx0.096$. $0.08<0.096$ ⇒ رد نمی‌شود، هشدار نه. (با ابزار ببین که برای جابه‌جایی کوچک توان در این $n$ پایین است.)</details>
+</div>
+<div class="exercise"><div class="et">تمرین ۴ <span class="lvl">· سطح ۳</span></div>
+  سیستمی ۲۰۰ ویژگی دارد و هر ساعت روی هر ویژگی KS با $\alpha=0.05$ می‌زند. اگر هیچ جابه‌جایی واقعی نباشد، به‌طور متوسط چند هشدار کاذب در روز می‌آید؟ چه می‌کنی؟
+  <details><summary>راه‌حل</summary>$200\times24\times0.05=240$ هشدار کاذب در روز؛ خستگی از هشدار قطعی است. راه‌ها: اصلاح Bonferroni ($\alpha/200$) یا کنترل FDR (Benjamini–Hochberg)؛ هشدار فقط وقتی چند پنجره‌ی پشت سر هم رد شوند؛ آستانه بر اساس اندازه‌ی اثر (مثلاً $D>0.1$) نه فقط p-value؛ اولویت به ویژگی‌های مهم مدل؛ یا پایش توزیع پیش‌بینی و چند ویژگی کلیدی به‌جای همه.</details>
+</div>
+</section>
+
+<section id="quiz">
+<h2><span class="num">۷</span> آزمون</h2>
+<div class="quiz"></div>
+</section>
+
+<section id="summary">
+<h2><span class="num">۸</span> اصطلاح‌نامه</h2>
+<div class="tablewrap"><table>
+<tr><th>فارسی</th><th>English</th></tr>
+<tr><td>جابه‌جایی کوواریت / برچسب / مفهوم</td><td><span class="ltr">covariate / label (prior) shift / concept drift</span></td></tr>
+<tr><td>آزمون دونمونه‌ای</td><td><span class="ltr">two-sample test (KS, MMD)</span></td></tr>
+<tr><td>تابع توزیع تجربی</td><td><span class="ltr">empirical CDF</span></td></tr>
+<tr><td>توان آزمون</td><td><span class="ltr">statistical power</span></td></tr>
+<tr><td>وزن‌دهی اهمیت</td><td><span class="ltr">importance weighting</span></td></tr>
+<tr><td>پنجره‌ی لغزان / تجمعی</td><td><span class="ltr">sliding / cumulative window</span></td></tr>
+<tr><td>آزمون‌های متعدد</td><td><span class="ltr">multiple testing (Bonferroni, FDR)</span></td></tr>
+</table></div>
+</section>
+</main>
+<script>
+const R=String.raw;
+window.QUIZ=[
+ {q:R`در جابه‌جایی کوواریت کدام ثابت می‌ماند؟`, o:[R`$P(X)$`,R`$P(Y\mid X)$`,R`$P(Y)$`,`هیچ‌کدام`], a:1, e:`فقط توزیع ورودی عوض می‌شود.`},
+ {q:`قیمت همان خانه بعد از تورم بالا رفته. این…`, o:[`جابه‌جایی کوواریت`,`جابه‌جایی برچسب`,`جابه‌جایی مفهوم`,`داده‌ی پرت`], a:2, e:R`$P(Y\mid X)$ عوض شده.`},
+ {q:`بیشتر هشدارهای «جابه‌جایی» در عمل از کجا می‌آیند؟`, o:[`تغییر واقعی رفتار کاربران`,`خطای داخلی خط لوله‌ی داده (واحد، ویژگی خراب، باگ)`,`حمله‌ی خصمانه`,`تغییر سخت‌افزار`], a:1, e:`طبق Huyen.`},
+ {q:R`برای ۱۰۰ ویژگی عددی مستقل، کدام آزمون مستقیم قابل استفاده نیست؟`, o:[`KS روی هر ویژگی جدا`,`KS چندبعدی روی بردار ۱۰۰تایی (KS فقط یک‌بعدی است)`,`MMD`,`مقایسه‌ی میانگین‌ها`], a:1, e:`KS تعریف یک‌بعدی دارد.`},
+ {q:R`$n=m=10^6$ و $D=0.003$؛ آستانه $\approx0.0019$. نتیجه؟`, o:[`جابه‌جایی مهمی رخ داده`,`از نظر آماری معنادار است ولی شاید از نظر عملی بی‌اهمیت`,`آزمون غلط است`,`باید n را بیشتر کرد`], a:1, e:`معنادار آماری ≠ مهم.`},
+ {q:`مدل با شیوع ۵٪ آموزش دیده، شیوع امروز ۵٪ است. اصلاح جابه‌جایی برچسب…`, o:[`خروجی را دو برابر می‌کند`,`هیچ تغییری نمی‌دهد`,`خروجی را نصف می‌کند`,`تعریف‌نشده است`], a:1, e:`نسبت $P_t(y)/P_s(y)=1$.`},
+ {q:`وزن اهمیت در جابه‌جایی کوواریت برابر است با:`, o:[R`$P_s(x)/P_t(x)$`,R`$P_t(x)/P_s(x)$`,R`$P_t(y)/P_s(y)$`,R`$P(y\mid x)$`], a:1, e:`نمونه‌هایی که در production شایع‌ترند وزن بیشتر.`},
+ {q:`عیب پنجره‌ی تجمعی (از اول روز) در پایش:`, o:[`محاسبه‌ی سنگین`,`تغییر ناگهانی وسط روز در میانگین گم می‌شود`,`هشدار کاذب زیاد`,`نیاز به برچسب`], a:1, e:`پنجره‌ی لغزان بهتر است.`},
+];
+window.PAGE_INIT=function(ML){
+  const el=document.getElementById("w-ks"); if(!el) return; const {h,slider,css,Plot}=ML;
+  let d=0.3, sg=1, n=200, seed=1;
+  el.innerHTML='<div class="wt">🔧 ابزار: آزمون KS دونمونه‌ای</div><div class="wd">چپ: توابع توزیع تجربی مرجع (سبز) و فعلی (قرمز)، و خط عمودی در جایی که فاصله بیشینه است. راست: توان آزمون بر حسب δ (برای σ و n فعلی).</div>';
+  const row=h("div"); row.style.cssText="display:flex;gap:10px;flex-wrap:wrap;direction:ltr";
+  const cv=h("canvas",{class:"wide"}), cv2=h("canvas",{class:"wide"}); cv.style.cssText="flex:1 1 300px;min-width:0"; cv2.style.cssText="flex:1 1 300px;min-width:0";
+  row.append(cv,cv2); el.append(row);
+  const c1=h("div",{class:"controls"}), c2=h("div",{class:"controls"}); el.append(c1,c2); const out=h("div",{class:"readout"}); el.append(out);
+  c1.append(slider("δ (جابه‌جایی میانگین)",0,1,0.05,d,v=>{d=v;draw();}), slider("σ (انحراف معیار فعلی)",0.5,2,0.05,sg,v=>{sg=v;draw();}));
+  c2.append(slider("n (نمونه در هر پنجره)",10,2000,10,n,v=>{n=v;draw();}), slider("بذر تصادفی",1,30,1,seed,v=>{seed=v;draw();}));
+  function mul(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+  const gauss=r=>Math.sqrt(-2*Math.log(r()+1e-12))*Math.cos(6.283185307*r());
+  function ks(a,b){ a.sort((x,y)=>x-y); b.sort((x,y)=>x-y); let i=0,j=0,D=0,at=0; const na=a.length,nb=b.length;
+    while(i<na&&j<nb){ const x=Math.min(a[i],b[j]); while(i<na&&a[i]<=x) i++; while(j<nb&&b[j]<=x) j++; const g=Math.abs(i/na-j/nb); if(g>D){D=g;at=x;} } return {D,at}; }
+  function pval(D,n1,n2){ const ne=n1*n2/(n1+n2), l=Math.sqrt(ne)*D; if(l<0.2) return 1; let s=0; for(let k=1;k<=100;k++){ s+=2*((k%2)?1:-1)*Math.exp(-2*k*k*l*l); } return Math.max(0,Math.min(1,s)); }
+  const powCache={};
+  function power(sgm,nn){ const key=sgm+"|"+nn; if(powCache[key]) return powCache[key];
+    const r=mul(4242+nn), thr=1.358*Math.sqrt(2/nn), reps=nn>1000?100:200, res=[];
+    for(let dd=0;dd<=1.0001;dd+=0.05){ let hit=0; for(let k=0;k<reps;k++){ const a=[],b=[]; for(let i=0;i<nn;i++){a.push(gauss(r)); b.push(dd+sgm*gauss(r));} if(ks(a,b).D>thr) hit++; } res.push([dd,hit/reps]); }
+    return powCache[key]=res; }
+  function draw(){
+    const r=mul(seed*104729+n), a=[], b=[]; for(let i=0;i<n;i++){a.push(gauss(r)); b.push(d+sg*gauss(r));}
+    const {D,at}=ks(a,b), thr=1.358*Math.sqrt(2/n), p=pval(D,n,n);
+    const P=new Plot(cv,[-4,5],[0,1]); P.axes("x","F(x)",{xstep:1,ystep:0.25});
+    const ec=arr=>{const pts=[[-4,0]]; arr.forEach((x,i)=>{pts.push([x,i/arr.length]); pts.push([x,(i+1)/arr.length]);}); pts.push([5,1]); return pts;};
+    P.line(ec(a),css("--plot-c1"),1.8); P.line(ec(b),css("--plot-c2"),1.8); P.vline(at,css("--warn"),[3,3]);
+    const pw=power(sg,n), P2=new Plot(cv2,[0,1],[0,1]); P2.axes("δ","توان",{xstep:0.2,ystep:0.2});
+    P2.hline(0.05,css("--ink-3"),[2,3]); P2.line(pw,css("--plot-c3"),2.2); P2.vline(d,css("--ink-3"),[4,3]);
+    const cur=pw.reduce((best,q)=>Math.abs(q[0]-d)<Math.abs(best[0]-d)?q:best,pw[0]); P2.dot(cur[0],cur[1],css("--plot-c2"),5);
+    const L=t=>'<bdi dir="ltr">'+t+'</bdi>';
+    out.innerHTML="این نمونه: "+L("D = "+D.toFixed(3))+" ، آستانه "+L("1.358·√(2/n) = "+thr.toFixed(3))+" ، "+L("p ≈ "+(p<1e-4?"<0.0001":p.toFixed(4)))+" ⇐ "+(D>thr?"<b>جابه‌جایی تشخیص داده شد</b>":"تشخیص داده نشد")+"\n"+
+      "توان در این δ و σ و n (۲۰۰ تکرار، σ ثابت): "+L((100*cur[1]).toFixed(0)+"%")+(d===0&&sg===1?" ؛ این همان نرخ هشدار کاذب است و باید نزدیک ۵٪ باشد.":"");
+  }
+  ML.onResize(el,draw); draw();
+};
+</script>
+</body>
+</html>

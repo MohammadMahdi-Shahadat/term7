@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>جلسه ۱۴ · سرویس‌دهی عملی: از GPU تا API</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css"><link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/katex/katex.min.js"></script><script defer src="assets/katex/auto-render.min.js"></script><script defer src="assets/app.js"></script>
+<style>main{contain:paint}.tablewrap{contain:paint}</style>
+</head>
+<body data-session="14">
+<main>
+<section class="hero">
+  <div class="kicker">جلسه‌ی ۱۴ از ۲۰ · بخش ب: مدل‌سازی، استقرار و پایش</div>
+  <h1>سرویس‌دهی عملی: از GPU تا API (vLLM، Triton، مسیریابی، پایش)</h1>
+  <p class="lead">این جلسه بر اساس جلسه‌ی توتوریال کلاس، «Serving AI Models in Production: LLM, ASR &amp; TTS on Self-Hosted GPUs» (۱۲ آذر) است: تجربه‌ی واقعی سرویس‌دادن مدل‌های زبانی، گفتار و مدل‌های کوچک روی ۲۴ کارت A100 و ۲۰ کارت RTX 3090. پیام اصلی: <b>آموزش یک بار اتفاق می‌افتد، استنتاج میلیون‌ها بار</b>؛ و هر ابزار این جلسه (batching، کش، کامپایل، بسته‌بندی چند مدل روی یک GPU، مسیریابی) یک جابه‌جایی در مثلث «تأخیر، توان عملیاتی، هزینه» است.</p>
+  <div class="meta"><span>⏱ زمان پیشنهادی: ۱۰۰ دقیقه</span><span>📚 منبع: اسلاید توتوریال Serving AI Models (۴۱ صفحه، در <code>sorce/</code>)، و Huyen فصل ۷ برای پایه</span></div>
+  <div class="goals"><b>بعد از این جلسه باید بتوانی:</b>
+    <ul>
+      <li>p99، TTFT و ITL را تعریف کنی و دو فاز prefill و decode را از نظر گلوگاه (محاسبه در برابر حافظه) مقایسه کنی.</li>
+      <li>حجم KV cache را برای یک مدل حساب کنی و بگویی چرا بعد از وزن‌ها همین تعیین می‌کند چند کاربر جا می‌شوند.</li>
+      <li>continuous batching، PagedAttention و prefix caching را توضیح دهی.</li>
+      <li>dynamic batching در Triton را با پارامتر max_queue_delay تحلیل کنی و فرق «batching جعلی» و «واقعی» را بگویی.</li>
+      <li>فرمول Peak EWMA را برای انتخاب سرور به کار ببری و طراحی «دو استخر» تأخیر/توان را توضیح دهی.</li>
+      <li>روش پیدا کردن «زانو» با بنچمارک، و سه روش اشتراک GPU (time-slicing، MPS، MIG) را بگویی.</li>
+    </ul></div>
+  <nav class="toc"></nav>
+</section>
+
+<section id="tri">
+<h2><span class="num">۱</span> مثلث تأخیر، توان، هزینه <span class="tag core">هسته</span></h2>
+<div class="box def"><div class="bt">تعریف ۱۴.۱</div>
+  <b>تأخیر</b>: زمانی که یک کاربر منتظر می‌ماند؛ با صدک گزارش می‌شود (p99 = کندترین ۱٪). برای LLM: <b>TTFT</b> (زمان تا اولین توکن) و <b>ITL</b> (فاصله‌ی بین توکن‌ها، یعنی سرعت استریم).<br>
+  <b>توان عملیاتی</b> (throughput): درخواست یا توکن تمام‌شده در ثانیه، به ازای هر GPU.<br>
+  <b>هزینه</b>: چند GPU برای این ترافیک لازم است.
+</div>
+<p>بهتر کردن یکی معمولاً دیگری را بدتر می‌کند: batch بزرگ‌تر ⇒ توان بیشتر، ولی هر درخواست بیشتر در صف می‌ماند. «تعادل را برای هر کاربرد جداگانه انتخاب کن.»</p>
+</section>
+
+<section id="llm">
+<h2><span class="num">۲</span> سرویس LLM: prefill، decode و KV cache <span class="tag core">هسته</span></h2>
+<div class="tablewrap"><table>
+<tr><th></th><th>فاز ۱: prefill</th><th>فاز ۲: decode</th></tr>
+<tr><td>چه می‌کند</td><td>همه‌ی توکن‌های prompt را موازی و در یک گذر پردازش می‌کند</td><td>هر گام یک توکن تولید می‌کند و به گام قبل وابسته است</td></tr>
+<tr><td>گلوگاه</td><td>محاسبه (compute-bound)</td><td>حافظه: برای یک توکن کل وزن‌ها خوانده می‌شود (memory-bound)</td></tr>
+<tr><td>تعیین می‌کند</td><td>TTFT</td><td>ITL و سرعت استریم</td></tr>
+</table></div>
+
+<h3>KV cache: حافظه‌ی کوتاه‌مدت مدل</h3>
+<p>برای هر توکن گذشته، توجه به بردارهای Key و Value همه‌ی لایه‌ها نیاز دارد؛ به‌جای محاسبه‌ی دوباره ذخیره‌شان می‌کنیم:</p>
+$$\text{بایت به ازای هر توکن}=2\,(\text{K و V})\times\text{لایه‌ها}\times\text{سرهای KV}\times\text{اندازه‌ی سر}\times\text{بایت هر عدد}.$$
+<div class="box ex"><div class="bt">مثال حل‌شده ۱۴.۱ (از اسلاید)</div>
+  Gemma 3 27B: $2\times62\times16\times128\times2\approx507{,}904$ بایت ≈ <b>۰٫۵ MB به ازای هر توکن</b> (با فرض توجه کامل در همه‌ی لایه‌ها). یک گفت‌وگوی ۸k توکنی ≈ <b>۴ GB</b>. ۳۲ گفت‌وگوی هم‌زمان ≈ ۱۳۰ GB: بیشتر از یک A100 ۸۰ گیگی.<br>
+  <b>نتیجه:</b> بعد از وزن‌ها، KV cache تعیین می‌کند چند کاربر جا می‌شوند. ترفندهایی که به همین عدد حمله می‌کنند: sliding-window attention، grouped-query attention (سرهای KV کمتر)، KV cache کوانتیزه، و صفحه‌بندی.
+</div>
+<div class="box ex"><div class="bt">برنامه‌ریزی حافظه روی یک A100 ۸۰GB (اعداد تقریبی اسلاید)</div>
+  اول وزن‌ها (پارامتر × بایت)، بعد ~۶GB سربار، باقی KV cache. مثلاً Gemma 4 31B در BF16: ۶۲GB وزن + ~۱۲GB کش. GPT-OSS-120B با MXFP4: ~۶۵GB + ~۹GB. A100 از FP8 پشتیبانی سخت‌افزاری ندارد؛ پس BF16 یا قالب‌های وزن ۴ بیتی (MXFP4، AWQ) که جای بیشتری برای کاربر می‌گذارند. (ارتباط با جلسه‌ی ۱۳.)
+</div>
+
+<h3>سه ویژگی کلیدی vLLM</h3>
+<ol>
+  <li><b>Continuous (in-flight) batching:</b> در batching ایستا، batch تا تمام شدن طولانی‌ترین پاسخ صبر می‌کند و درخواست‌های تازه بیرون می‌مانند. در continuous، زمان‌بند در <b>هر گام decode</b> اجرا می‌شود و به محض تمام شدن یک پاسخ، درخواست منتظر جایش را می‌گیرد. «مهم‌ترین ویژگی برای ما.»</li>
+  <li><b>PagedAttention:</b> به‌جای رزرو یک تکه‌ی پیوسته به اندازه‌ی حداکثر طول برای هر درخواست (۶۰ تا ۸۰٪ هدررفت)، بلوک‌های کوچک (۱۶ توکن) را در صورت نیاز تخصیص بده و با یک «جدول بلوک» نگاشت منطقی→فیزیکی کن، دقیقاً مثل حافظه‌ی مجازی سیستم‌عامل. هدررفت زیر ۴٪.</li>
+  <li><b>Prefix caching:</b> هر صفحه‌ی کامل KV یک hash از همه‌ی توکن‌های تا آن‌جا می‌گیرد؛ درخواست تازه با همان پیشوند صفحه‌ها را دوباره استفاده می‌کند. TTFT کمتر برای چت‌بات، RAG و agent. <b>نکته‌ی طراحی:</b> بخش ثابت (system prompt، ابزارها، اسناد) را اول بگذار و بخش متغیر را آخر.</li>
+</ol>
+<div class="box tip"><div class="bt">عادت‌های عملیاتی از اسلاید</div>
+  نسخه‌ی image را پین کن (<code>vllm/vllm-openai:v0.x</code>)، هرگز <code>:latest</code> در production؛ <code>--gpu-memory-utilization</code> حافظه را از اول رزرو می‌کند و بعداً رشد نمی‌کند (قابل پیش‌بینی)؛ <code>/health</code> برای probe و <code>/metrics</code> برای Prometheus؛ API سازگار با OpenAI تا کلاینت فقط URL را عوض کند.
+</div>
+</section>
+
+<section id="triton">
+<h2><span class="num">۳</span> گفتار و مدل‌های کوچک: TensorRT و Triton <span class="tag core">هسته</span></h2>
+<ul>
+  <li>مدل‌های گفتار (ASR، TTS) <b>pipeline</b> هستند، نه یک مدل: چند مدل در هر درخواست، طول متغیر (۲ ثانیه تا ۲ دقیقه صدا)، و کد پژوهشی که اغلب batch=1 فرض کرده.</li>
+  <li><b>TensorRT</b> یک کامپایلر است: PyTorch → ONNX → موتور (<code>.plan</code>) <b>برای یک نوع GPU</b>. لایه‌ها را ادغام می‌کند، دقت را کم می‌کند (FP16/INT8 با کالیبراسیون)، هسته‌ها را روی همان GPU autotune می‌کند، و برای شکل‌های پویا «پروفایل» min/opt/max می‌گیرد — سریع‌ترین نزدیک opt است، پس opt را برابر ترافیک واقعی بگذار.</li>
+  <li><b>Triton Inference Server</b>: یک سرور برای چند مدل و چند چارچوب (TensorRT، ONNX، PyTorch، Python، vLLM)، با <b>dynamic batching</b>، چند نمونه از مدل روی یک GPU، ensemble و منطق Python (BLS)، و متریک Prometheus.</li>
+</ul>
+<div class="box def"><div class="bt">تعریف ۱۴.۲ (dynamic batching)</div>
+  سرور درخواست‌ها را حداکثر به اندازه‌ی <code>max_queue_delay</code> نگه می‌دارد تا batch بزرگ‌تری جمع شود و بعد یک اجرای GPU می‌زند. <b>چرا کار می‌کند:</b> یک اجرا با ۶ ورودی تقریباً هم‌هزینه‌ی یک اجرا با ۱ ورودی است (باز هم دیوار حافظه). <b>بها:</b> هر درخواست ممکن است تا همان مقدار صبر کند.
+</div>
+<div class="box mistake"><div class="bt">✗ batching جعلی</div>
+  Triton ۸ درخواست را به یک مدل Python می‌دهد که داخلش <code>for r in requests: model(r)</code> دارد: ۸ اجرای پشت‌سرهم، توان هیچ بهتر نمی‌شود. batching واقعی: ورودی‌ها را در یک تنسور <code>[8, …]</code> بچین و یک گذر رو به جلو بزن. لازمه‌ها: padding + mask برای طول‌های متفاوت، بازنویسی مسیرهای batch=1، توقف زودهنگام جداگانه برای هر آیتم در TTS، و گروه‌بندی بر اساس طول تا padding کم شود. نتیجه در اسلاید: توان تقریباً خطی با اندازه‌ی batch تا جایی که GPU پر شود، و میانگین پاسخ زیر ۲۰۰ms برای ASR و TTS.
+</div>
+<div class="widget" id="w-db"></div>
+</section>
+
+<section id="route">
+<h2><span class="num">۴</span> مسیریابی: gateway و Peak EWMA <span class="tag core">هسته</span></h2>
+<p><b>Gateway به Go:</b> Triton پروتکل KServe v2 (تنسورهای نام‌دار) را می‌فهمد ولی کلاینت‌ها <code>/v1/audio/transcriptions</code> و <code>/v1/embeddings</code> مثل vLLM می‌خواهند؛ یک gateway سبک ترجمه می‌کند. چرا Go: goroutineهای ارزان برای هزاران درخواست هم‌زمان، یک فایل اجرایی، کلاینت gRPC سریع؛ تأخیر اضافه ناچیز.</p>
+<div class="box def"><div class="bt">تعریف ۱۴.۳ (Peak EWMA در Envoy)</div>
+  $$\text{cost}=\text{RTT}_{\text{peak-EWMA}}\times(\text{درخواست‌های فعال}+1).$$
+  دو سرور تصادفی انتخاب کن و به آن‌که هزینه‌ی کمتری دارد بفرست («قدرت دو انتخاب»). «Peak» یعنی پاسخ کُند فوراً تخمین را بالا می‌برد و سپس آهسته (پیش‌فرض ۱۰ ثانیه) فروکش می‌کند.
+</div>
+<div class="box ex"><div class="bt">مثال ۱۴.۲ (از اسلاید)</div>
+  A100: $80\text{ms}\times(3+1)=320$. RTX 3090: $150\text{ms}\times(1+1)=300$ ⇒ این بار <b>3090 برنده است</b>. round robin یا least-request یک A100 و یک 3090 را برابر می‌گیرند و صف روی 3090 جمع می‌شود؛ Peak EWMA سرعت اندازه‌گیری‌شده را هم وزن می‌دهد: GPU سریع ترافیک بیشتری می‌گیرد ولی نه آن‌قدر که صف بسازد.
+</div>
+<p><b>دو استخر برای هر مدل:</b> «استخر تأخیر» (چت، صدای زنده: batch کوچک، تأخیر صف کم، بار سبک) و «استخر توان» (کارهای batch آفلاین: batch بزرگ، تأخیر بیشتر، کار نزدیک زانو). مدل و موتور یکی، تنظیمات متفاوت؛ مسیر را header درخواست انتخاب می‌کند و هر استخر جداگانه مقیاس می‌گیرد.</p>
+</section>
+
+<section id="ops">
+<h2><span class="num">۵</span> اجرا: بنچمارک، پایش و GPU <span class="tag core">هسته</span></h2>
+<h3>پیدا کردن «زانو»</h3>
+<ol>
+  <li>گرم کن (کامپایل و کش دقیقه‌ی اول را خراب می‌کنند).</li>
+  <li>هم‌زمانی را ۱، ۲، ۴، ۸، … بالا ببر و p50، p99 و توان را ثبت کن. «زانو» جایی است که توان دیگر زیاد نمی‌شود ولی p99 تند بالا می‌رود.</li>
+  <li>شکل داده‌ی واقعی (طول prompt، مدت صدا) را استفاده کن.</li>
+  <li>کل مسیر را تست کن (Envoy + gateway + مدل)، نه فقط مدل.</li>
+  <li>آزمون «soak» چندساعته برای نشت حافظه و رانش کُند.</li>
+</ol>
+<p>ابزار: <code>vllm bench serve</code>، <code>perf_analyzer</code>/GenAI-Perf، k6، Locust. پایش: همه متریک صادر می‌کنند (node_exporter، DCGM برای GPU، <code>/metrics</code> vLLM و Triton، Envoy، gateway)، Prometheus هر ۱۵ ثانیه جمع می‌کند، Grafana نشان می‌دهد و هشدار وقتی SLO شکست.</p>
+<h3>چند مدل روی یک GPU</h3>
+<div class="tablewrap"><table>
+<tr><th>روش</th><th>چه اتفاقی می‌افتد</th><th>کجا</th></tr>
+<tr><td>Time-slicing (پیش‌فرض)</td><td>هر پردازه context خودش را دارد؛ GPU در هر لحظه یک context را اجرا می‌کند و بینشان جابه‌جا می‌شود. هیچ‌وقت هم‌پوشانی ندارند.</td><td>هر GPU</td></tr>
+<tr><td>MPS</td><td>یک daemon همه را در یک context مشترک می‌ریزد؛ هسته‌های A و B هم‌زمان روی SMهای مختلف اجرا می‌شوند.</td><td>اختیاری، لینوکس، Volta به بعد</td></tr>
+<tr><td>MIG</td><td>تراشه به‌صورت سخت‌افزاری تا ۷ GPU کوچک با SM و حافظه‌ی جدا تقسیم می‌شود؛ کاملاً ایزوله.</td><td>A100/H100</td></tr>
+</table></div>
+<div class="box note"><div class="bt">چرا بسته‌بندی ۴ کانتینر روی A100 جواب داد ولی روی 3090 نه</div>
+  با همان time-slicing: (۱) حافظه ۸۰GB در برابر ۲۴GB؛ (۲) هر «نوبت» روی A100 کوتاه‌تر است (حدود ۲ برابر پهنای باند، ۱۰۸ در برابر ۸۲ SM، چند برابر توان FP16 تنسوری) پس بقیه کمتر منتظر می‌مانند؛ (۳) یک مدل گفتار A100 را اشباع نمی‌کند ولی 3090 را تقریباً چرا. هر کانتینر ۰٫۳ تا ۰٫۵GB context CUDA دارد، و بخش‌هایی مثل pre/post-processing پایتون و کش PyTorch رشد می‌کنند؛ پس همه را با هم load-test کن و حاشیه بگذار.
+</div>
+</section>
+
+<section id="ex">
+<h2><span class="num">۶</span> تمرین‌ها</h2>
+<div class="exercise"><div class="et">تمرین ۱ <span class="lvl">· سطح ۱</span></div>
+  مدلی با ۳۲ لایه، ۸ سر KV، اندازه‌ی سر ۱۲۸ و KV cache در FP16. بایت به ازای هر توکن؟ با ۲۰GB حافظه‌ی آزاد چند گفت‌وگوی ۴k توکنی هم‌زمان جا می‌شود؟
+  <details><summary>راه‌حل</summary>$2\times32\times8\times128\times2=131{,}072$ بایت = ۱۲۸ KiB. هر گفت‌وگو $4096\times128\text{KiB}=512$ MiB. $20\text{GB}/0.5\text{GiB}\approx37$ گفت‌وگو (با صفحه‌بندی تقریباً همین؛ با رزرو حداکثر طول خیلی کمتر).</details>
+</div>
+<div class="exercise"><div class="et">تمرین ۲ <span class="lvl">· سطح ۲</span></div>
+  سرور A: RTT ۶۰ms و ۵ درخواست فعال. سرور B: RTT ۱۲۰ms و ۱ درخواست فعال. Peak EWMA به کدام می‌فرستد؟ round robin چه می‌کرد؟
+  <details><summary>راه‌حل</summary>A: $60\times6=360$؛ B: $120\times2=240$ ⇒ B. round robin بدون نگاه به بار و سرعت نوبتی می‌فرستاد.</details>
+</div>
+<div class="exercise"><div class="et">تمرین ۳ <span class="lvl">· سطح ۲</span></div>
+  چت‌باتی با system prompt ۳۰۰۰ توکنی ثابت و سؤال کاربر ~۵۰ توکن. اگر تاریخ و ساعت فعلی را <b>اول</b> system prompt بگذاری، prefix caching چه می‌شود؟
+  <details><summary>راه‌حل</summary>چون hash هر صفحه به همه‌ی توکن‌های قبلش بستگی دارد، تغییر توکن‌های اول همه‌ی صفحه‌ها را عوض می‌کند و کش هرگز استفاده نمی‌شود: prefill ۳۰۰۰ توکن در هر درخواست. تاریخ را آخر (کنار سؤال) بگذار.</details>
+</div>
+<div class="exercise"><div class="et">تمرین ۴ <span class="lvl">· سطح ۳</span></div>
+  با ابزار dynamic batching: با نرخ ۴۰۰ درخواست در ثانیه، چه max_queue_delay و max batch را برای «استخر تأخیر» (p99 &lt; ۳۰ms) و چه را برای «استخر توان» انتخاب می‌کنی؟ چرا اگر نرخ ۱۰۰۰ شود، batch=1 ناپایدار است؟
+  <details><summary>راه‌حل</summary>با مدل پیش‌فرض ابزار ($t(b)=4+0.5b$ ms) و batch=1 هر اجرا ۴٫۵ms، پس حداکثر ~۲۲۲ درخواست در ثانیه: در ۴۰۰ یا ۱۰۰۰ صف بی‌کران رشد می‌کند. با batch تا ۱۶ و تأخیر صف ۲ms، ظرفیت ≈ $16/(4+8)\text{ms}\approx1333$/s و p99 چند ده میلی‌ثانیه. استخر توان: batch ۶۴ و تأخیر صف ۱۰ms، توان بیشتر و تأخیر بیشتر. عددها را در ابزار ببین.</details>
+</div>
+</section>
+
+<section id="quiz">
+<h2><span class="num">۷</span> آزمون</h2>
+<div class="quiz"></div>
+</section>
+
+<section id="summary">
+<h2><span class="num">۸</span> اصطلاح‌نامه</h2>
+<div class="tablewrap"><table>
+<tr><th>فارسی</th><th>English</th></tr>
+<tr><td>زمان تا اولین توکن / فاصله‌ی توکن‌ها</td><td><span class="ltr">TTFT / ITL</span></td></tr>
+<tr><td>پیش‌پر / رمزگشایی</td><td><span class="ltr">prefill / decode</span></td></tr>
+<tr><td>کش کلید–مقدار</td><td><span class="ltr">KV cache</span></td></tr>
+<tr><td>batching پیوسته / پویا</td><td><span class="ltr">continuous / dynamic batching</span></td></tr>
+<tr><td>کش پیشوند</td><td><span class="ltr">prefix caching</span></td></tr>
+<tr><td>متعادل‌کننده‌ی بار</td><td><span class="ltr">load balancer (Peak EWMA)</span></td></tr>
+<tr><td>آزمون بار / آزمون طولانی</td><td><span class="ltr">load test / soak test</span></td></tr>
+<tr><td>اشتراک GPU</td><td><span class="ltr">time-slicing, MPS, MIG</span></td></tr>
+</table></div>
+</section>
+</main>
+<script>
+const R=String.raw;
+window.QUIZ=[
+ {q:`فاز decode در LLM معمولاً گلوگاهش چیست؟`, o:[`محاسبه`,`پهنای باند حافظه (خواندن همه‌ی وزن‌ها برای هر توکن)`,`شبکه`,`دیسک`], a:1, e:`prefill محاسبه‌محور است، decode حافظه‌محور.`},
+ {q:`TTFT را بیشتر کدام تعیین می‌کند؟`, o:[`طول prompt و prefill`,`طول پاسخ`,`تعداد GPUها`,`نرخ یادگیری`], a:0, e:`زمان تا اولین توکن = صف + prefill.`},
+ {q:`PagedAttention چه مشکلی را حل می‌کند؟`, o:[`سرعت ضرب ماتریس`,`هدررفت حافظه‌ی KV به خاطر رزرو پیوسته برای حداکثر طول`,`دقت مدل`,`امنیت`], a:1, e:`بلوک‌های ۱۶ توکنی و جدول بلوک.`},
+ {q:`مزیت continuous batching بر static batching:`, o:[`batch هرگز تغییر نمی‌کند`,`جای خالی یک پاسخ تمام‌شده بلافاصله با درخواست منتظر پر می‌شود`,`حافظه‌ی کمتر برای وزن‌ها`,`نیاز به GPU ندارد`], a:1, e:`زمان‌بندی در هر گام decode.`},
+ {q:`بهای dynamic batching در Triton:`, o:[`دقت کمتر`,`هر درخواست ممکن است تا max_queue_delay در صف بماند`,`مصرف برق`,`هیچ`], a:1, e:`مبادله‌ی تأخیر با توان.`},
+ {q:`مدل Python که داخلش روی درخواست‌ها حلقه می‌زند:`, o:[`batching واقعی است`,`batching جعلی است و توان بهتر نمی‌شود`,`سریع‌تر از TensorRT است`,`ممنوع است`], a:1, e:`باید ورودی‌ها در یک تنسور چیده شوند.`},
+ {q:R`Peak EWMA: A: RTT ۱۰۰ms، ۱ فعال؛ B: RTT ۴۰ms، ۴ فعال. انتخاب؟`, o:[`A (۲۰۰ < ۲۰۰؟)`,`B`,`هر دو هزینه‌ی ۲۰۰ دارند`,`A`], a:2, e:R`A: $100\times2=200$؛ B: $40\times5=200$. مساوی.`},
+ {q:`کدام روش اشتراک GPU ایزولاسیون سخت‌افزاری کامل می‌دهد؟`, o:[`time-slicing`,`MPS`,`MIG`,`Docker`], a:2, e:`MIG تراشه را به حداکثر ۷ GPU مستقل تقسیم می‌کند.`},
+ {q:`«زانو» در بنچمارک یعنی:`, o:[`جایی که توان دیگر زیاد نمی‌شود ولی p99 تند بالا می‌رود`,`کمترین تأخیر`,`شروع گرم شدن`,`حداکثر حافظه`], a:0, e:`نقطه‌ی کار خوب کمی قبل از زانوست.`},
+];
+window.PAGE_INIT=function(ML){
+  const el=document.getElementById("w-db"); if(!el) return; const {h,slider,css,Plot}=ML;
+  let lam=400, D=2, Bm=16, a=4, c=0.5;
+  el.innerHTML='<div class="wt">🔧 ابزار: شبیه‌سازی dynamic batching (یک GPU)</div><div class="wd">درخواست‌ها با نرخ λ (پواسون) می‌رسند. وقتی GPU آزاد است، سرور صبر می‌کند تا یا batch به حداکثر برسد یا قدیمی‌ترین درخواست به اندازه‌ی «تأخیر صف» صبر کرده باشد. زمان اجرای یک batch به اندازه‌ی b: t(b) = a + c·b میلی‌ثانیه.</div>';
+  const cv=h("canvas",{class:"wide"}); el.append(cv); const c1=h("div",{class:"controls"}), c2=h("div",{class:"controls"}); el.append(c1,c2); const out=h("div",{class:"readout"}); el.append(out);
+  c1.append(slider("λ (درخواست/ثانیه)",20,2000,10,lam,v=>{lam=v;draw();}), slider("max_queue_delay (ms)",0,30,0.5,D,v=>{D=v;draw();}), slider("حداکثر batch",1,128,1,Bm,v=>{Bm=v;draw();}));
+  c2.append(slider("a: سربار ثابت هر اجرا (ms)",0.5,20,0.5,a,v=>{a=v;draw();}), slider("c: هزینه‌ی هر آیتم (ms)",0.05,5,0.05,c,v=>{c=v;draw();}));
+  function sim(lamv){
+    let seed=12345; const rnd=()=>{ seed=(seed*16807)%2147483647; return seed/2147483647; };
+    const N=6000, arr=[]; let t=0; for(let i=0;i<N;i++){ t+=-Math.log(1-rnd())/lamv*1000; arr.push(t); }
+    let free=0, i=0; const lat=[], bs=[]; let busy=0;
+    while(i<N){
+      const start0=Math.max(free,arr[i]);
+      // wait until batch full or oldest waited D
+      const deadline=Math.max(start0, arr[i]+D);
+      let j=i; while(j<N && j-i<Bm && arr[j]<=deadline) j++;
+      let start = (j-i>=Bm)? Math.max(start0, arr[j-1]) : deadline;
+      if(j-i<Bm){ while(j<N && j-i<Bm && arr[j]<=start) j++; }
+      const b=j-i, dur=a+c*b, end=start+dur; busy+=dur;
+      for(let k=i;k<j;k++) lat.push(end-arr[k]); bs.push(b); free=end; i=j;
+      if(end-arr[i<N?i:N-1]>60000) break;
+    }
+    lat.sort((x,y)=>x-y); const q=p=>lat[Math.min(lat.length-1,Math.floor(p*lat.length))];
+    const T=(free-arr[0])/1000;
+    return {p50:q(0.5),p99:q(0.99),mean:lat.reduce((s,x)=>s+x,0)/lat.length,thr:lat.length/T,util:busy/(free-arr[0]),avgB:bs.reduce((s,x)=>s+x,0)/bs.length,done:lat.length};
+  }
+  function draw(){
+    const xs=[]; for(let l=20;l<=2000;l+=40) xs.push(l);
+    const res=xs.map(l=>[l,sim(l)]); const cur=sim(lam);
+    const ymax=Math.min(200,Math.max(20,...res.map(r=>r[1].p99).filter(isFinite))*1.05);
+    const P=new Plot(cv,[0,2000],[0,ymax]); P.axes("نرخ ورود λ (درخواست/ثانیه)","تأخیر (ms)",{xstep:250});
+    P.line(res.map(r=>[r[0],Math.min(ymax*1.2,r[1].p50)]),css("--plot-c1"),2.2);
+    P.line(res.map(r=>[r[0],Math.min(ymax*1.2,r[1].p99)]),css("--plot-c2"),2.2);
+    P.vline(lam,css("--ink-3")); const cap=1000*Bm/(a+c*Bm); if(cap<2000) P.vline(cap,css("--warn"),[2,3]);
+    P.text(1980,ymax*0.95,"p99",css("--plot-c2"),"right"); P.text(1980,ymax*0.88,"p50",css("--plot-c1"),"right");
+    const L=t=>'<bdi dir="ltr">'+t+'</bdi>';
+    out.innerHTML="در "+L("λ = "+lam)+" : "+L("p50 = "+cur.p50.toFixed(1)+" ms")+" ، "+L("p99 = "+cur.p99.toFixed(1)+" ms")+" ، میانگین اندازه‌ی batch = "+L(cur.avgB.toFixed(1))+" ، بهره‌وری GPU = "+L((100*Math.min(1,cur.util)).toFixed(0)+"%")+"\n"+
+      "توان اندازه‌گیری‌شده ≈ "+L(cur.thr.toFixed(0))+" درخواست در ثانیه؛ ظرفیت نظری با batch کامل "+L("1000·B/(a+c·B) = "+cap.toFixed(0))+" (خط‌چین نارنجی)\n"+
+      (lam>cap?"⚠ نرخ ورود از ظرفیت بیشتر است: صف بی‌کران رشد می‌کند و تأخیرها با طول شبیه‌سازی بزرگ‌تر می‌شوند.":"پایدار. «زانو» جایی است که منحنی p99 ناگهان بالا می‌رود.");
+  }
+  ML.onResize(el,draw); draw();
+};
+</script>
+</body>
+</html>

@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>جلسه ۱۳ · استقرار (۲): فشرده‌سازی مدل، edge و cloud</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css"><link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/katex/katex.min.js"></script><script defer src="assets/katex/auto-render.min.js"></script><script defer src="assets/app.js"></script>
+<style>main{contain:paint}.tablewrap{contain:paint}</style>
+</head>
+<body data-session="13">
+<main>
+<section class="hero">
+  <div class="kicker">جلسه‌ی ۱۳ از ۲۰ · بخش ب: مدل‌سازی، استقرار و پایش</div>
+  <h1>استقرار (۲): فشرده‌سازی مدل، edge و cloud</h1>
+  <p class="lead">مدل بزرگ دقیق است ولی کُند، گران و پرحافظه. اگر قرار است روی گوشی، خودرو یا یک GPU ارزان اجرا شود — یا فقط می‌خواهی تأخیر و هزینه‌ی cloud را نصف کنی — باید آن را <b>کوچک</b> کنی بی‌آن‌که دقتش زیاد افت کند. این جلسه چهار خانواده‌ی فشرده‌سازی را با حساب دقیق می‌بیند (کوانتیزه‌سازی، تجزیه‌ی کم‌رتبه، تقطیر دانش، هرس) و بعد سؤال «کجا اجرا کنیم: cloud یا edge؟» و نقش کامپایلرهای ML را.</p>
+  <div class="meta"><span>⏱ زمان پیشنهادی: ۱۰۰ دقیقه</span><span>📚 منبع: تقویم درس (Model compression، ۷ آذر)، Huyen فصل ۷ «Model Compression» و «ML on the Cloud and on the Edge». اسلاید کلاس در پوشه نبود؛ با آن تطبیق بده.</span></div>
+  <div class="goals"><b>بعد از این جلسه باید بتوانی:</b>
+    <ul>
+      <li>حافظه‌ی وزن‌های یک مدل را برای FP32/FP16/INT8/INT4 حساب کنی.</li>
+      <li>کوانتیزه‌سازی affine را با scale و zero-point روی یک عدد انجام دهی و خطایش را تخمین بزنی؛ PTQ و QAT را مقایسه کنی.</li>
+      <li>صرفه‌جویی پارامتر در تجزیه‌ی کم‌رتبه و کانولوشن depthwise-separable را حساب کنی.</li>
+      <li>تابع زیان تقطیر دانش با دمای $T$ را بنویسی و نقش «برچسب نرم» را توضیح دهی.</li>
+      <li>هرس ساخت‌یافته و بی‌ساختار را مقایسه کنی و بگویی چرا اولی معمولاً سرعت واقعی می‌دهد.</li>
+      <li>مزایا و محدودیت‌های edge و cloud را بشماری و نقش کامپایلر (IR، ادغام عملگر، autotuning) را بگویی.</li>
+    </ul></div>
+  <nav class="toc"></nav>
+</section>
+
+<div class="box think"><div class="bt">✋ قبل از خواندن فکر کن</div>
+  یک مدل زبانی ۷ میلیارد پارامتری داری و یک GPU با ۲۴ گیگابایت حافظه. با FP32 جا می‌شود؟ با FP16؟ با INT4؟ (هر پارامتر FP32 = ۴ بایت.)
+</div>
+
+<section id="memory">
+<h2><span class="num">۱</span> حساب حافظه و چهار خانواده‌ی فشرده‌سازی <span class="tag core">هسته</span></h2>
+$$\text{حافظه‌ی وزن‌ها}=\#\text{پارامتر}\times\text{بایت به ازای پارامتر}.$$
+<div class="tablewrap"><table>
+<tr><th>دقت</th><th>بایت</th><th>مدل ۷B</th><th>روی GPU ۲۴GB؟</th></tr>
+<tr><td>FP32</td><td>۴</td><td>۲۸ GB</td><td>نه</td></tr>
+<tr><td>FP16 / BF16</td><td>۲</td><td>۱۴ GB</td><td>بله (با ~۱۰GB برای KV cache و سربار)</td></tr>
+<tr><td>INT8</td><td>۱</td><td>۷ GB</td><td>بله</td></tr>
+<tr><td>INT4</td><td>۰٫۵</td><td>۳٫۵ GB</td><td>بله، با جای زیاد برای کاربران</td></tr>
+</table></div>
+<p>این فقط وزن‌هاست؛ در جلسه‌ی ۱۴ می‌بینیم برای LLM بعد از وزن‌ها <b>KV cache</b> تعیین می‌کند چند کاربر جا می‌شوند. چهار راه برای کوچک‌کردن:</p>
+<ol>
+  <li><b>کوانتیزه‌سازی</b>: بیت کمتر برای هر عدد.</li>
+  <li><b>تجزیه‌ی کم‌رتبه / معماری فشرده</b>: عملگر بزرگ را با چند عملگر کوچک‌تر جایگزین کن.</li>
+  <li><b>تقطیر دانش</b>: مدل کوچکی بساز که از مدل بزرگ تقلید کند.</li>
+  <li><b>هرس</b>: وزن‌ها یا کانال‌های کم‌اثر را حذف کن.</li>
+</ol>
+</section>
+
+<section id="quant">
+<h2><span class="num">۲</span> کوانتیزه‌سازی <span class="tag core">هسته</span></h2>
+<div class="box def"><div class="bt">تعریف ۱۳.۱ (کوانتیزه‌سازی affine با $b$ بیت)</div>
+  برای بازه‌ی $[x_{\min},x_{\max}]$:
+  $$s=\frac{x_{\max}-x_{\min}}{2^b-1},\qquad z=\operatorname{round}\!\Bigl(-\frac{x_{\min}}{s}\Bigr),\qquad q=\operatorname{clip}\!\Bigl(\operatorname{round}\bigl(\tfrac xs\bigr)+z,\ 0,\ 2^b-1\Bigr),\qquad \hat x=s\,(q-z).$$
+  $s$ = scale (طول هر پله)، $z$ = zero-point (عدد صحیحی که صفر واقعی را نشان می‌دهد).
+</div>
+<div class="box ex"><div class="bt">مثال حل‌شده ۱۳.۱</div>
+  وزن‌ها در $[-1.2,\ 0.8]$، $b=8$. $s=\frac{2}{255}\approx0.007843$، $z=\operatorname{round}(1.2/0.007843)=\operatorname{round}(153.0)=153$.<br>
+  برای $x=0.5$: $x/s=63.75\to64$، پس $q=64+153=217$ و $\hat x=0.007843\times64=0.50196$. خطا $\approx0.002$. بیشینه‌ی خطای گرد کردن $s/2\approx0.0039$ است.
+</div>
+<div class="box warn"><div class="bt">⚠ دام: داده‌ی پرت</div>
+  اگر ۹۹٫۹٪ وزن‌ها در $[-0.1,0.1]$ باشند ولی یک وزن $5$ باشد، min–max بازه را $[-0.1,5]$ می‌گیرد و پله‌ها $20$ برابر درشت می‌شوند؛ تقریباً همه‌ی وزن‌های کوچک به یکی دو سطح می‌افتند. راه‌حل‌ها: <b>بریدن</b> (clipping) در صدک ۹۹٫۹، کوانتیزه‌سازی <b>به ازای هر کانال</b> (per-channel) یا هر گروه (group-wise، مثل GPTQ/AWQ برای LLM)، و نگه داشتن مقادیر پرت در دقت بالاتر. در ابزار پایین امتحان کن.
+</div>
+<div class="tablewrap"><table>
+<tr><th></th><th>PTQ (پس از آموزش)</th><th>QAT (آگاه از کوانتیزه در آموزش)</th></tr>
+<tr><td>چه می‌کند</td><td>مدل آموزش‌دیده را مستقیم کوانتیزه می‌کند؛ با چند صد نمونه‌ی «کالیبراسیون» بازه‌ی فعال‌سازی‌ها را تخمین می‌زند</td><td>در آموزش (یا fine-tune) کوانتیزه را شبیه‌سازی می‌کند (fake quant) تا مدل به خطای گرد کردن عادت کند؛ گرادیان با straight-through estimator</td></tr>
+<tr><td>هزینه</td><td>دقیقه‌ها</td><td>یک دور آموزش</td></tr>
+<tr><td>دقت در ۸ بیت</td><td>معمولاً نزدیک به FP32</td><td>تقریباً برابر</td></tr>
+<tr><td>دقت در ۴ بیت یا کمتر</td><td>ممکن است افت کند</td><td>بهتر</td></tr>
+</table></div>
+<p>چرا سریع‌تر می‌شود؟ (۱) حافظه‌ی کمتر برای خواندن — در decode مدل‌های زبانی گلوگاه پهنای باند حافظه است، پس نصف بایت ≈ نزدیک دو برابر توکن در ثانیه؛ (۲) ضرب صحیح روی سخت‌افزار مناسب ارزان‌تر است. ولی فقط اگر سخت‌افزار و هسته‌ها آن قالب را پشتیبانی کنند (مثلاً A100 FP8 ندارد).</p>
+<div class="widget" id="w-q"></div>
+</section>
+
+<section id="lowrank">
+<h2><span class="num">۳</span> تجزیه‌ی کم‌رتبه و معماری‌های فشرده <span class="tag core">هسته</span></h2>
+<p>ماتریس وزن $W\in\mathbb R^{m\times n}$ را با $W\approx UV$ ($U\in\mathbb R^{m\times r}$، $V\in\mathbb R^{r\times n}$) جایگزین کن:</p>
+$$mn\ \longrightarrow\ r(m+n),\qquad\text{صرفه‌جویی اگر } r<\frac{mn}{m+n}.$$
+<div class="box ex"><div class="bt">مثال ۱۳.۲</div>
+  $m=n=1024,\ r=64$: از $1{,}048{,}576$ به $64\times2048=131{,}072$ پارامتر: <b>۸ برابر</b> کوچک‌تر. بهترین $UV$ با رتبه‌ی $r$ از SVD بریده‌شده به دست می‌آید (قضیه‌ی اکارت–یانگ). همین ایده در LoRA برای fine-tune ارزان استفاده می‌شود: فقط $\Delta W=UV$ آموزش می‌بیند.
+</div>
+<div class="box ex"><div class="bt">مثال ۱۳.۳ — کانولوشن depthwise-separable (MobileNet)</div>
+  کانولوشن معمولی با هسته‌ی $k\times k$، $C_{in}$ کانال ورودی و $C_{out}$ خروجی: $k^2C_{in}C_{out}$ پارامتر. نسخه‌ی depthwise ($k^2C_{in}$) + pointwise $1\times1$ ($C_{in}C_{out}$):<br>
+  $k=3,\ C_{in}=C_{out}=256$: $589{,}824\to2{,}304+65{,}536=67{,}840$، حدود <b>۸٫۷ برابر</b> کمتر. نسبت کلی $\frac1{C_{out}}+\frac1{k^2}$. (SqueezeNet با ماژول‌های fire به دقت AlexNet با ۵۰ برابر پارامتر کمتر رسید.)
+</div>
+</section>
+
+<section id="distill">
+<h2><span class="num">۴</span> تقطیر دانش <span class="tag core">هسته</span></h2>
+<p>یک مدل کوچک (<b>شاگرد</b>) را طوری آموزش بده که خروجی مدل بزرگ (<b>معلم</b>) را تقلید کند، نه فقط برچسب‌های سخت را.</p>
+<div class="box def"><div class="bt">تعریف ۱۳.۲ (زیان تقطیر، هینتون ۲۰۱۵)</div>
+  با لاجیت‌های معلم $z^t$ و شاگرد $z^s$ و دمای $T$:
+  $$\mathcal L=\alpha\,\mathrm{CE}\bigl(y,\ \sigma(z^s)\bigr)+(1-\alpha)\,T^2\,\mathrm{KL}\bigl(\sigma(z^t/T)\ \|\ \sigma(z^s/T)\bigr).$$
+  $\sigma$ = softmax. $T>1$ توزیع را «نرم» می‌کند؛ ضریب $T^2$ اندازه‌ی گرادیان را با جمله‌ی اول هم‌مقیاس نگه می‌دارد.
+</div>
+<div class="box ex"><div class="bt">مثال ۱۳.۴ — چرا برچسب نرم اطلاعات بیشتری دارد</div>
+  تصویر یک «۷». برچسب سخت: $(0,\dots,1_{7},\dots,0)$. معلم با $T=4$ شاید بگوید ۷: ۰٫۷۵، ۱: ۰٫۱۲، ۹: ۰٫۰۸، بقیه ناچیز. این «شباهت ۷ به ۱ و ۹» دانشی است که برچسب سخت ندارد (به آن «دانش تاریک» می‌گویند). شاگرد با همین داده بهتر از آموزش روی برچسب سخت یاد می‌گیرد. نمونه‌ی معروف: <b>DistilBERT</b> حدود ۴۰٪ کوچک‌تر و ۶۰٪ سریع‌تر از BERT با حفظ ~۹۷٪ کارایی در GLUE.
+</div>
+<p>عیب: باید معلم را داشته باشی (و اجرایش در آموزش هزینه دارد)، و اگر معلم عوض شود باید دوباره تقطیر کنی.</p>
+</section>
+
+<section id="prune">
+<h2><span class="num">۵</span> هرس <span class="tag core">هسته</span></h2>
+<ul>
+  <li><b>هرس بی‌ساختار</b>: وزن‌های تکی با کوچک‌ترین $|w|$ صفر می‌شوند. می‌تواند ۹۰٪ وزن‌ها را با افت کم حذف کند، ولی ماتریس «پراکنده» می‌شود و روی سخت‌افزار معمولی <b>سریع‌تر نمی‌شود</b> مگر با قالب‌های sparse خاص (مثل الگوی 2:4 در Ampere).</li>
+  <li><b>هرس ساخت‌یافته</b>: کل نورون/کانال/سر توجه/لایه حذف می‌شود ⇒ ماتریس‌ها واقعاً کوچک‌تر و سرعت واقعی. معمولاً بعدش fine-tune لازم است.</li>
+  <li><b>فرضیه‌ی بلیت بخت‌آزمایی</b> (Frankle &amp; Carbin ۲۰۱۹): داخل شبکه‌ی بزرگ زیرشبکه‌ای هست که اگر با همان مقداردهی اولیه از نو آموزش ببیند، به دقت کل شبکه می‌رسد. بحث: آیا هرس بیشتر «جستجوی معماری» است تا فشرده‌سازی؟</li>
+</ul>
+<div class="box mistake"><div class="bt">✗ اشتباه رایج</div>
+  «۹۰٪ وزن‌ها صفر شد، پس ۱۰ برابر سریع‌تر.» سرعت به سخت‌افزار و هسته بستگی دارد؛ حذف بی‌ساختار معمولاً فقط حجم فایل (با فشرده‌سازی) را کم می‌کند. همیشه تأخیر واقعی را روی سخت‌افزار هدف <b>اندازه بگیر</b>.
+</div>
+</section>
+
+<section id="edge">
+<h2><span class="num">۶</span> cloud یا edge؟ و کامپایلرهای ML <span class="tag core">هسته</span></h2>
+<div class="tablewrap"><table>
+<tr><th></th><th>cloud</th><th>edge (گوشی، مرورگر، خودرو، دوربین)</th></tr>
+<tr><td>هزینه</td><td>به ازای هر درخواست/ساعت GPU؛ با رشد کاربر رشد می‌کند</td><td>محاسبه روی دستگاه کاربر؛ هزینه‌ی سرور کمتر</td></tr>
+<tr><td>تأخیر</td><td>شبکه + صف</td><td>بدون رفت‌وبرگشت شبکه</td></tr>
+<tr><td>اتصال</td><td>لازم</td><td>آفلاین هم کار می‌کند</td></tr>
+<tr><td>حریم خصوصی</td><td>داده از دستگاه خارج می‌شود</td><td>داده روی دستگاه می‌ماند (البته خود مدل در معرض استخراج است)</td></tr>
+<tr><td>محدودیت</td><td>تقریباً بی‌نهایت منابع</td><td>حافظه، توان محاسباتی، باتری، گرما؛ سخت‌افزارهای ناهمگون</td></tr>
+<tr><td>به‌روزرسانی مدل</td><td>آسان</td><td>دشوار (نسخه‌های قدیمی روی دستگاه‌ها می‌مانند)</td></tr>
+</table></div>
+<h3>از چارچوب تا سخت‌افزار: کامپایلر</h3>
+<p>مدل در PyTorch/TF نوشته می‌شود ولی باید روی CPU، GPUهای مختلف، TPU، NPU گوشی و WebAssembly اجرا شود. به‌جای نوشتن هسته برای هر جفت «چارچوب × سخت‌افزار»، کامپایلرها مدل را به یک <b>نمایش میانی (IR)</b> می‌برند (high-level IR مثل گراف محاسبات، low-level IR نزدیک سخت‌افزار) و از آن‌جا برای هر سخت‌افزار کد می‌سازند: TVM، XLA، TensorRT، ONNX Runtime، MLIR.</p>
+<ul>
+  <li><b>بهینه‌سازی محلی</b>: برداری‌سازی، موازی‌سازی، کاشی‌کاری حلقه (loop tiling) برای استفاده‌ی بهتر از کش، <b>ادغام عملگرها</b> (operator fusion): مثلاً «matmul → bias → GELU» در یک هسته تا داده بین گام‌ها به VRAM برنگردد.</li>
+  <li><b>بهینه‌سازی سراسری</b>: بازچینی گراف (مثلاً ادغام عمودی و افقی بلاک‌های conv).</li>
+  <li><b>جستجوی خودکار</b> (autotuning): کامپایلر چند پیاده‌سازی را روی سخت‌افزار واقعی امتحان می‌کند و سریع‌ترین را نگه می‌دارد (AutoTVM، و همین کاری که TensorRT در «build» می‌کند).</li>
+</ul>
+</section>
+
+<section id="ex">
+<h2><span class="num">۷</span> تمرین‌ها</h2>
+<div class="exercise"><div class="et">تمرین ۱ <span class="lvl">· سطح ۱</span></div>
+  با $b=4$ و بازه‌ی $[-1,1]$: $s$، $z$ و مقدار کوانتیزه‌شده‌ی $x=0.3$ و $\hat x$ را حساب کن.
+  <details><summary>راه‌حل</summary>$s=2/15\approx0.1333$، $z=\operatorname{round}(7.5)=8$ (گرد کردن به زوج یا بالا؛ با ۸). $x/s=2.25\to2$، $q=10$، $\hat x=0.1333\times(10-8)=0.2667$. خطا $0.033$ (حداکثر $s/2=0.067$).</details>
+</div>
+<div class="exercise"><div class="et">تمرین ۲ <span class="lvl">· سطح ۲</span></div>
+  لایه‌ی کاملاً متصل $4096\times4096$. با چه رتبه‌ای پارامترها ۱۰ برابر کم می‌شود؟ با INT8 همان لایه‌ی اصلی چند مگابایت است؟
+  <details><summary>راه‌حل</summary>$r\cdot8192=4096^2/10\Rightarrow r\approx204.8$، پس $r=204$. اصلی: $16{,}777{,}216$ پارامتر × ۱ بایت ≈ ۱۶ MiB (FP32: ۶۴ MiB).</details>
+</div>
+<div class="exercise"><div class="et">تمرین ۳ <span class="lvl">· سطح ۲</span></div>
+  لاجیت‌های معلم $(4,2,0)$. احتمال‌ها را با $T=1$ و $T=4$ حساب کن. کدام برای شاگرد آموزنده‌تر است؟
+  <details><summary>راه‌حل</summary>$T=1$: $e^4,e^2,1$ ⇒ $(0.867,0.117,0.016)$. $T=4$: $e^{1},e^{0.5},1$ ⇒ $(0.506,0.307,0.186)$. دومی ترتیب و فاصله‌ی نسبی کلاس‌ها را بهتر منتقل می‌کند.</details>
+</div>
+<div class="exercise"><div class="et">تمرین ۴ <span class="lvl">· سطح ۳</span></div>
+  اپ تشخیص بیماری پوست از روی عکس برای روستاهایی با اینترنت ضعیف. edge یا cloud؟ کدام روش‌های فشرده‌سازی را به ترتیب امتحان می‌کنی و چه چیزی را اندازه می‌گیری؟
+  <details><summary>راه‌حل</summary>edge (اتصال ضعیف، حریم خصوصی عکس پزشکی). ترتیب: (۱) معماری فشرده (MobileNet/EfficientNet-Lite) + تقطیر از مدل بزرگ؛ (۲) PTQ INT8، اگر افت داشت QAT؛ (۳) هرس ساخت‌یافته اگر هنوز کند بود. اندازه‌گیری روی گوشی واقعی هدف: تأخیر p90، حافظه، مصرف باتری، و دقت/recall به تفکیک برش‌ها (نوع پوست — جلسه‌ی ۱۱).</details>
+</div>
+</section>
+
+<section id="quiz">
+<h2><span class="num">۸</span> آزمون</h2>
+<div class="quiz"></div>
+</section>
+
+<section id="summary">
+<h2><span class="num">۹</span> جمع‌بندی و اصطلاح‌نامه</h2>
+<div class="tablewrap"><table>
+<tr><th>فارسی</th><th>English</th></tr>
+<tr><td>کوانتیزه‌سازی (پس از آموزش / آگاه از کوانتیزه)</td><td><span class="ltr">quantization (PTQ / QAT)</span></td></tr>
+<tr><td>مقیاس، نقطه‌ی صفر</td><td><span class="ltr">scale, zero-point</span></td></tr>
+<tr><td>تجزیه‌ی کم‌رتبه</td><td><span class="ltr">low-rank factorization</span></td></tr>
+<tr><td>تقطیر دانش، معلم/شاگرد، دما</td><td><span class="ltr">knowledge distillation, teacher/student, temperature</span></td></tr>
+<tr><td>هرس (ساخت‌یافته/بی‌ساختار)</td><td><span class="ltr">(structured / unstructured) pruning</span></td></tr>
+<tr><td>محاسبه‌ی لبه</td><td><span class="ltr">edge computing</span></td></tr>
+<tr><td>نمایش میانی، ادغام عملگر</td><td><span class="ltr">IR, operator fusion</span></td></tr>
+</table></div>
+</section>
+</main>
+<script>
+const R=String.raw;
+window.QUIZ=[
+ {q:`مدل ۱۳ میلیارد پارامتری در FP16 چقدر حافظه برای وزن‌ها می‌خواهد؟`, o:[`۱۳ GB`,`۲۶ GB`,`۵۲ GB`,`۶٫۵ GB`], a:1, e:`۲ بایت × ۱۳B.`},
+ {q:R`در کوانتیزه‌سازی affine، $z$ نقش چه را دارد؟`, o:[`طول پله`,`عدد صحیحی که صفر حقیقی را نمایش می‌دهد`,`تعداد بیت`,`نرخ یادگیری`], a:1, e:`تا صفر (مثلاً padding یا ReLU) دقیق نمایش داده شود.`},
+ {q:`چرا یک وزن پرت برای کوانتیزه‌سازی min–max بد است؟`, o:[`چون صفر می‌شود`,`چون بازه را بزرگ و پله‌ها را درشت می‌کند`,`چون INT8 منفی ندارد`,`مشکلی ندارد`], a:1, e:`راه‌حل: clipping یا per-channel.`},
+ {q:`QAT در برابر PTQ:`, o:[`ارزان‌تر است`,`در بیت‌های خیلی کم معمولاً دقت بهتری می‌دهد ولی آموزش لازم دارد`,`نیاز به داده ندارد`,`فقط برای CNN است`], a:1, e:`fake quant در آموزش.`},
+ {q:R`لایه‌ی $2000\times500$ با رتبه‌ی $r=50$ چند پارامتر دارد؟`, o:[`۱٬۰۰۰٬۰۰۰`,`۱۲۵٬۰۰۰`,`۱۰۰٬۰۰۰`,`۲۵٬۰۰۰`], a:1, e:R`$50\times(2000+500)=125{,}000$.`},
+ {q:`ضریب T² در زیان تقطیر برای چیست؟`, o:[`نرم کردن برچسب‌ها`,`هم‌مقیاس کردن گرادیان جمله‌ی نرم با جمله‌ی سخت`,`کاهش حافظه`,`سرعت`], a:1, e:`گرادیان‌های soft با 1/T² کوچک می‌شوند.`},
+ {q:`کدام هرس معمولاً روی GPU معمولی سرعت واقعی می‌دهد؟`, o:[`بی‌ساختار`,`ساخت‌یافته (حذف کانال/سر/لایه)`,`هیچ‌کدام`,`هر دو به یک اندازه`], a:1, e:`ماتریس‌ها واقعاً کوچک‌تر می‌شوند.`},
+ {q:`کدام مزیت edge نیست؟`, o:[`کار بدون اینترنت`,`حریم خصوصی بیشتر`,`به‌روزرسانی ساده‌تر مدل`,`تأخیر کمتر شبکه`], a:2, e:`به‌روزرسانی روی هزاران دستگاه سخت‌تر است.`},
+ {q:`ادغام عملگرها (operator fusion) چرا سرعت می‌دهد؟`, o:[`تعداد پارامتر را کم می‌کند`,`داده بین گام‌ها در حافظه‌ی سریع می‌ماند و رفت‌وبرگشت به VRAM و سربار اجرا کم می‌شود`,`دقت را بالا می‌برد`,`فقط روی CPU کار می‌کند`], a:1, e:`گلوگاه اغلب حافظه است نه محاسبه.`},
+];
+window.PAGE_INIT=function(ML){
+  const el=document.getElementById("w-q"); if(!el) return; const {h,slider,css,Plot}=ML;
+  let bits=4, clipP=100, outl=1, per=false;
+  // deterministic pseudo-random normal weights
+  let seed=7; const rnd=()=>{ seed=(seed*16807)%2147483647; return seed/2147483647; };
+  const W=[]; for(let i=0;i<4000;i++){ const u=rnd(),v=rnd(); W.push(0.05*Math.sqrt(-2*Math.log(u+1e-12))*Math.cos(2*Math.PI*v)); }
+  el.innerHTML='<div class="wt">🔧 ابزار: کوانتیزه‌سازی وزن‌ها و اثر داده‌ی پرت</div><div class="wd">۴۰۰۰ وزن با توزیع نرمال (σ = ۰٫۰۵) به‌علاوه‌ی چند وزن پرت. تعداد بیت و روش انتخاب بازه را عوض کن و خطا را ببین.</div>';
+  const cv=h("canvas",{class:"wide"}); el.append(cv);
+  const c1=h("div",{class:"controls"}); el.append(c1); const out=h("div",{class:"readout"}); el.append(out);
+  c1.append(slider("بیت b",2,8,1,bits,v=>{bits=v;draw();}), slider("تعداد وزن پرت",0,5,1,outl,v=>{outl=v;draw();}), slider("بریدن در صدک",90,100,0.1,clipP,v=>{clipP=v;draw();},v=>v.toFixed(1)));
+  function draw(){
+    const w=W.concat([0.9,-0.7,1.2,0.8,-1.1].slice(0,outl));
+    const srt=w.slice().sort((a,b)=>a-b); const q=p=>srt[Math.min(srt.length-1,Math.max(0,Math.round(p/100*(srt.length-1))))];
+    const lo=clipP>=100?srt[0]:q(100-clipP), hi=clipP>=100?srt[srt.length-1]:q(clipP);
+    const L=Math.pow(2,bits)-1, s=(hi-lo)/L, z=Math.round(-lo/s);
+    let mse=0, mseIn=0, nIn=0; const levels=new Set();
+    w.forEach(x=>{ let qq=Math.round(x/s)+z; qq=Math.max(0,Math.min(L,qq)); levels.add(qq); const xh=s*(qq-z); mse+=(x-xh)**2; if(Math.abs(x)<0.2){ mseIn+=(x-xh)**2; nIn++; } });
+    mse/=w.length; mseIn/=nIn;
+    const P=new Plot(cv,[-0.3,0.3],[0,1]); P.axes("مقدار وزن (بازه‌ی نمایش ±۰٫۳)","",{xstep:0.1});
+    const B=60, cnt=new Array(B).fill(0); w.forEach(x=>{ const k=Math.floor((x+0.3)/0.6*B); if(k>=0&&k<B) cnt[k]++; }); const mx=Math.max(...cnt);
+    cnt.forEach((c,k)=>P.bar(-0.3+(k+0.5)*0.6/B,0.6/B*0.9,0,0.85*c/mx,css("--plot-c1")+"88"));
+    for(let k=0;k<=L;k++){ const xv=s*(k-z); if(xv>=-0.3&&xv<=0.3) P.line([[xv,0],[xv,0.95]],css("--plot-c2"),1); }
+    out.textContent="بازه = ["+lo.toFixed(4)+" , "+hi.toFixed(4)+"] ، s = "+s.toExponential(3)+" ، z = "+z+" ، سطح‌ها = "+(L+1)+" (استفاده‌شده: "+levels.size+")\n"+
+      "MSE کل = "+mse.toExponential(3)+" ، MSE وزن‌های عادی (|w|<0.2) = "+mseIn.toExponential(3)+" ، نسبت سیگنال به نویز ≈ "+(10*Math.log10(0.0025/mseIn)).toFixed(1)+" dB\n"+
+      "حافظه نسبت به FP32: "+(bits/32*100).toFixed(1)+"٪  (خطوط قرمز = سطح‌های کوانتیزه در بازه‌ی نمایش)";
+  }
+  ML.onResize(el,draw); draw();
+};
+</script>
+</body>
+</html>
