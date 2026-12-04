@@ -152,6 +152,7 @@ a.sc:hover{border-color:var(--accent);color:var(--ink);transform:translateY(-2px
 <ul style="color:var(--ink-2)">
 <li><span class="ltr">Banks, Carson, Nelson, Nicol — Discrete-Event System Simulation, 5th ed.</span> (کتاب اصلی)</li>
 <li>جزوه‌ی کلاس: <span class="ltr">Sim(22889)@14051 — Part 1: Introduction to Simulation, Part 2: Simulation Examples</span> (بر پایه‌ی اسلایدهای Mesut Güneş)</li>
+<li>جزوه PART6 (Ch.7 · Random-Variate Generation) و PART7 (Ch.8 · Queueing Models) — جلسه‌ی ۱۴ تا ۱۶</li>
 <li>تمرین سری اول، طراح: محمدرضا رحمانی</li>
 </ul>
 </section>
@@ -176,7 +177,7 @@ window.PAGE_INIT = function(ML){
   SESSIONS.forEach(s=>{
     const d=document.createElement("div"); const st=prog[s.n]||{};
     let cls = st.done?"d": s.built?"b":"u", tag="";
-    if(s.n===12){ cls="m"; tag='<small>میان‌ترم</small>'; }
+    if(s.n===16){ cls="m"; tag='<small>میان‌ترم ۱۵ آذر</small>'; }
     if(s.n===20){ cls="m"; tag='<small>پایان‌ترم</small>'; }
     if(s.n===lastBuilt+1){ cls="n"; tag='<small class="now">کلاس این‌جاست</small>'; }
     d.innerHTML = tag+`<i class="${cls}"></i>`; dots.appendChild(d);

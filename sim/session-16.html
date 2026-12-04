@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>جلسه ۱۶ · مدل‌های صف (۲): M/M/c، ظرفیت محدود، جمعیت محدود، شبکه‌ی صف و مرور میان‌ترم</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css"><link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/katex/katex.min.js"></script><script defer src="assets/katex/auto-render.min.js"></script><script defer src="assets/app.js"></script>
+<style>
+.kstab td,.kstab th{text-align:center;font-family:var(--mono);font-size:.86em;white-space:nowrap;padding:6px 8px}
+.kstab th{background:var(--ink);color:var(--bg);font-family:"Vazirmatn",Tahoma,sans-serif;font-weight:700}
+.kstab td.mx{background:var(--event-soft);color:var(--event);font-weight:800}
+.kstab td:first-child{font-family:"Vazirmatn",Tahoma,sans-serif}
+.sheet td{vertical-align:top}
+.sheet td:first-child{white-space:nowrap;font-weight:700}
+</style>
+</head>
+<body data-session="16">
+<main>
+<section class="hero">
+  <div class="kicker">جلسه‌ی ۱۶ از ۲۰ · بخش ج · برای میان‌ترم ۱۵ آذر</div>
+  <h1>مدل‌های صف (۲): <span class="hl">چندسرور، ظرفیت و جمعیت محدود، شبکه</span> + برگه‌ی مرور میان‌ترم</h1>
+  <p class="lead">نیمه‌ی دوم فصل ۸: وقتی چند سرور موازی داریم، وقتی جا محدود است و بعضی ورودی‌ها پس زده می‌شوند، وقتی جمعیت کوچک است، و وقتی صف‌ها به هم وصل‌اند. آخر صفحه یک برگه‌ی فرمول برای کل میان‌ترم هست.</p>
+  <div class="meta"><span>⏱ زمان پیشنهادی: ۹۰ دقیقه + ۳۰ دقیقه مرور</span><span>📚 منبع: جزوه PART7 (Ch.8) ص ۴۵ تا ۶۹ · Banks ویرایش ۵ فصل ۶</span><span class="hot">در مباحث میان‌ترم</span></div>
+  <div class="goals"><b>بعد از این جلسه باید بتوانی:</b>
+    <ul>
+      <li>$P_0$، احتمال انتظار، $L_Q$ و بقیه‌ی معیارهای M/M/c را حساب کنی و درباره‌ی تعداد سرور تصمیم بگیری.</li>
+      <li>M/G/∞ را برای «چند سرور کافی است» به کار ببری.</li>
+      <li>در M/M/c/N نرخ ورود مؤثر $\lambda_e$ را حساب کنی و در لیتل جای $\lambda$ بگذاری.</li>
+      <li>مدل جمعیت محدود M/M/c/K/K (تعمیر ماشین) را حل کنی.</li>
+      <li>نرخ ورود به هر گره‌ی شبکه‌ی صف را با معادله‌های جریان پیدا کنی.</li>
+    </ul></div>
+  <nav class="toc"></nav>
+</section>
+
+<!-- ===================================================== 01 -->
+<section id="mmc">
+<h2 data-short="M/M/c"><span class="num">01</span> صف چندسرور M/M/c <span class="tag core">جزوه</span> <span class="tag exam">امتحانی</span></h2>
+<p>$c$ سرور موازی، هر کدام نمایی با نرخ $\mu$، ورود پواسون با نرخ $\lambda$. شرط تعادل: $\lambda/\mu&lt;c$، یعنی $\rho=\frac{\lambda}{c\mu}&lt;1$. با $a=\lambda/\mu=c\rho$ (بار پیشنهادی):</p>
+$$P_0=\left[\sum_{n=0}^{c-1}\frac{a^n}{n!}+\frac{a^c}{c!}\cdot\frac{1}{1-\rho}\right]^{-1}$$
+$$P(L\ge c)=\frac{a^c\,P_0}{c!\,(1-\rho)}\quad(\text{احتمال این‌که همه‌ی سرورها مشغول باشند = احتمال انتظار})$$
+$$L_Q=\frac{\rho\,P(L\ge c)}{1-\rho},\qquad L=c\rho+L_Q,\qquad w_Q=\frac{L_Q}{\lambda},\qquad w=w_Q+\frac1\mu.$$
+<p>جزوه $\frac{1}{1-\rho}$ را به شکل $\frac{c\mu}{c\mu-\lambda}$ نوشته؛ یکی‌اند. و $L-L_Q=c\rho=\lambda/\mu$ میانگین تعداد سرورهای مشغول است.</p>
+<div class="box ex"><div class="bt">مثال ۱ — $\lambda=10$، $\mu=4$ در ساعت، $c=3$</div>
+<p>$a=2.5$، $\rho=0.833$.</p>
+$$P_0=\Big[1+2.5+\tfrac{2.5^2}{2}+\tfrac{2.5^3}{6}\cdot\tfrac{1}{1/6}\Big]^{-1}=\big[1+2.5+3.125+15.625\big]^{-1}=\frac{1}{22.25}=0.0449$$
+<p>$P(L\ge3)=\frac{15.625\times0.0449}{6\times(1/6)}=0.702$. یعنی ۷۰٪ مشتری‌ها منتظر می‌مانند.</p>
+<p>$L_Q=\frac{0.833\times0.702}{1/6}=3.51$، $w_Q=0.351$ ساعت (۲۱ دقیقه)، $w=0.351+0.25=0.601$ ساعت، $L=2.5+3.51=6.01$.</p>
+<p><b>با ۴ سرور:</b> $\rho=0.625$، $P_0=0.0737$، $P(\text{انتظار})=0.320$، $L_Q=0.533$، $w_Q=3.2$ دقیقه. یک سرور اضافه انتظار را از ۲۱ به ۳ دقیقه می‌برد.</p></div>
+<div class="box tip"><div class="bt">💡 یک سرور سریع یا سه سرور کند؟</div>
+<p>همان ظرفیت کل ($\mu=12$) با یک سرور (M/M/1): $w=0.5$ ساعت، $w_Q=0.417$ ساعت (۲۵ دقیقه). پس سرور سریع <b>زمان کل در سیستم</b> کم‌تری دارد (۳۰ در برابر ۳۶ دقیقه)، ولی سه سرور کند <b>انتظار در صف</b> کم‌تری (۲۱ در برابر ۲۵ دقیقه). کدام بهتر است بستگی دارد به این‌که هزینه روی کدام است.</p></div>
+<div class="box mistake"><div class="bt">❌ اشتباه رایج</div>
+<ol><li>در $P_0$ جمله‌ی آخر را جزو مجموع $n=0..c-1$ حساب کردن یا ضریب $\frac{1}{1-\rho}$ را جا انداختن.</li>
+<li>$\rho=\lambda/\mu$ گذاشتن (این برای تک‌سرور است). در M/M/c، $\rho=\lambda/(c\mu)$ و $a=\lambda/\mu$ را جدا نگه دار.</li></ol></div>
+</section>
+
+<!-- ===================================================== 02 -->
+<section id="mginf">
+<h2 data-short="M/G/∞"><span class="num">02</span> M/G/∞: سلف‌سرویس و «چند سرور کافی است؟» <span class="tag core">جزوه</span></h2>
+<p>هر مشتری سرور خودش است. هیچ‌کس منتظر نمی‌ماند و تعداد در سیستم پواسون با میانگین $\lambda/\mu$ است:</p>
+$$P_n=e^{-\lambda/\mu}\frac{(\lambda/\mu)^n}{n!},\qquad L=\frac{\lambda}{\mu},\qquad w=\frac1\mu,\qquad L_Q=w_Q=0.$$
+<div class="box ex"><div class="bt">مثال ۲ (اسلاید) — کاربران هم‌زمان</div>
+<p>ساعتی ۵۰۰ ورود، هر کاربر میانگین ۳ ساعت وصل است. $L=500\times3=1500$. برای این‌که ۹۵٪ وقت ظرفیت کافی باشد، کوچک‌ترین $c$ با $\sum_{n=0}^{c}P_n\ge0.95$ را می‌خواهیم: $c=1564$. (تقریب نرمال: $1500+1.645\sqrt{1500}\approx1563.7$.)</p></div>
+</section>
+
+<!-- ===================================================== 03 -->
+<section id="mmcn">
+<h2 data-short="M/M/c/N"><span class="num">03</span> ظرفیت محدود M/M/c/N <span class="tag core">جزوه</span> <span class="tag exam">امتحانی</span></h2>
+<p>حداکثر $N\ge c$ نفر در سیستم. ورودی که سیستم را پر ببیند پس زده می‌شود. با $a=\lambda/\mu$ و $\rho=\lambda/(c\mu)$ (این‌جا $\rho$ می‌تواند بیشتر از ۱ هم باشد چون سیستم هیچ‌وقت منفجر نمی‌شود):</p>
+$$P_0=\left[1+\sum_{n=1}^{c}\frac{a^n}{n!}+\frac{a^c}{c!}\sum_{n=c+1}^{N}\rho^{\,n-c}\right]^{-1},\qquad P_N=\frac{a^N}{c!\,c^{N-c}}P_0$$
+$$L_Q=\frac{P_0\,a^c\rho}{c!\,(1-\rho)^2}\Big[1-\rho^{N-c}-(N-c)\rho^{N-c}(1-\rho)\Big]$$
+$$\lambda_e=\lambda(1-P_N),\qquad w_Q=\frac{L_Q}{\lambda_e},\qquad w=w_Q+\frac1\mu,\qquad L=\lambda_e w.$$
+<div class="box warn"><div class="bt">⚠ دو نکته‌ی کلیدی</div>
+<ol><li>$(1-\rho)$ در مخرج $L_Q$ <b>به توان ۲</b> است (در متن استخراج‌شده‌ی اسلاید توان ممکن است دیده نشود؛ با مثال آرایشگاه چک شد).</li>
+<li>در لیتل همیشه $\lambda_e$، نه $\lambda$. $1-P_N$ احتمال پیدا کردن جا است.</li></ol></div>
+<div class="box ex"><div class="bt">مثال ۳ (اسلاید) — آرایشگاه، جا برای ۳ نفر (M/M/1/3)، $\lambda=2$، $\mu=3$</div>
+<p>$a=\rho=\frac23$: $P_0=\big[1+\frac23+\frac49+\frac8{27}\big]^{-1}=\frac{27}{65}=0.415$.</p>
+<p>$P_3=\frac{(2/3)^3}{1}\cdot\frac{27}{65}=\frac{8}{65}=0.123$. یعنی ۱۲٫۳٪ مشتری‌ها برمی‌گردند.</p>
+<p>$\lambda_e=2(1-\frac{8}{65})=\frac{114}{65}=1.754$. $L_Q=P_2\cdot1+P_3\cdot2=\frac{12}{65}+\frac{16}{65}=\frac{28}{65}=0.431$.</p>
+<p>$w_Q=\frac{28}{114}=0.246$ ساعت، $w=0.246+\frac13=0.579$ ساعت، $L=\lambda_e w=\frac{66}{65}=1.015$. بهره‌وری $1-P_0=\frac{\lambda_e}{\mu}=0.585$.</p>
+<p>مقایسه با M/M/1 نامحدود (جلسه‌ی ۱۵): $L$ از ۲ به ۱ رسید، به قیمت از دست دادن ۱۲٪ مشتری.</p></div>
+</section>
+
+<!-- ===================================================== 04 -->
+<section id="finite">
+<h2 data-short="جمعیت محدود"><span class="num">04</span> جمعیت محدود M/M/c/K/K <span class="tag core">جزوه</span> <span class="tag exam">امتحانی</span></h2>
+<p>$K$ مشتری (مثلاً ماشین). هر کدام بعد از خدمت به‌طور نمایی با میانگین $1/\lambda$ «کار می‌کند» و دوباره خدمت می‌خواهد. $c$ سرور نمایی با نرخ $\mu$. ظرفیت $K$ (هیچ‌کس پس زده نمی‌شود).</p>
+$$P_n=\begin{cases}\dbinom{K}{n}\Big(\dfrac\lambda\mu\Big)^nP_0&n=0,\dots,c-1\\[8pt]\dfrac{K!}{(K-n)!\,c!\,c^{\,n-c}}\Big(\dfrac\lambda\mu\Big)^nP_0&n=c,\dots,K\end{cases}$$
+$$L=\sum_{n=0}^{K}nP_n,\qquad\lambda_e=\sum_{n=0}^{K}(K-n)\lambda P_n=\lambda(K-L),\qquad w=\frac{L}{\lambda_e},\qquad\rho=\frac{\lambda_e}{c\mu}.$$
+<p>شهود $\lambda_e=\lambda(K-L)$: فقط $K-L$ ماشین بیرون از سیستم‌اند و هر کدام با نرخ $\lambda$ خراب می‌شوند.</p>
+<div class="box ex"><div class="bt">مثال ۴ (اسلاید) — ۲ تعمیرکار، ۱۰ ماشین فرز</div>
+<p>هر ماشین میانگین ۲۰ دقیقه کار می‌کند، تعمیر میانگین ۵ دقیقه: $\lambda=\frac1{20}$، $\mu=\frac15$، $\lambda/\mu=\frac14$.</p>
+<p>$P_0=0.065$، و از آن $L=3.17$ ماشین در سیستم (خراب)، پس به‌طور میانگین $10-3.17=6.83$ ماشین کار می‌کنند.</p>
+<p>تکمیل (خارج از اسلاید): $\lambda_e=\frac{1}{20}(10-3.17)=0.342$ در دقیقه، $w=\frac{3.17}{0.342}=9.26$ دقیقه، $\rho=\frac{0.342}{2\times0.2}=0.854$.</p></div>
+<div class="box ex"><div class="bt">مثال ۵ — یک تعمیرکار، ۳ ماشین (M/M/1/3/3) با حل کامل دستی</div>
+<p>میانگین زمان کار ۱۰ ساعت ($\lambda=0.1$)، تعمیر ۲ ساعت ($\mu=0.5$)، $\lambda/\mu=0.2$. با $c=1$ ضریب‌ها $\frac{K!}{(K-n)!}0.2^n$:</p>
+<div class="tablewrap"><table class="kstab">
+<tr><th>n</th><td>0</td><td>1</td><td>2</td><td>3</td><td>جمع</td></tr>
+<tr><th>ضریب</th><td>1</td><td>3(0.2)=0.6</td><td>6(0.04)=0.24</td><td>6(0.008)=0.048</td><td>1.888</td></tr>
+<tr><th>$P_n$</th><td>0.530</td><td>0.318</td><td>0.127</td><td>0.025</td><td>1</td></tr>
+</table></div>
+<p>$L=0.318+2(0.127)+3(0.025)=0.648$، $\lambda_e=0.1(3-0.648)=0.235$ در ساعت، $w=0.648/0.235=2.76$ ساعت، $\rho=0.235/0.5=0.470=1-P_0$ ✓.</p></div>
+</section>
+
+<!-- ===================================================== 05 -->
+<section id="net">
+<h2 data-short="شبکه‌ی صف"><span class="num">05</span> شبکه‌ی صف <span class="tag core">جزوه</span> <span class="tag exam">امتحانی</span></h2>
+<p><b>باز</b>: ورود و خروج از بیرون، تعداد مشتری متغیر. <b>بسته</b>: بدون ورود و خروج، تعداد ثابت.</p>
+<p>در حالت پایدار، با جمعیت نامحدود و ظرفیت نامحدود:</p>
+<ul>
+<li>نرخ خروج هر گره = نرخ ورودش (کسی ساخته یا نابود نمی‌شود).</li>
+<li>اگر کسر $p_{ij}$ از خروجی گره $i$ به گره $j$ برود، نرخ آن مسیر $\lambda_ip_{ij}$ است.</li>
+</ul>
+$$\lambda_j=a_j+\sum_{i}\lambda_ip_{ij},\qquad\rho_j=\frac{\lambda_j}{c_j\mu_j}&lt;1.$$
+<p>اگر ورود بیرونی پواسون و خدمت‌ها نمایی باشند، هر گره در حالت پایا مثل یک $M/M/c_j$ با نرخ $\lambda_j$ رفتار می‌کند (شبکه‌ی جکسون)، پس فرمول‌های قبلی را گره به گره می‌زنی.</p>
+<div class="box ex"><div class="bt">مثال ۶ (اسلاید) — فروشگاه تخفیفی</div>
+<p>ساعتی ۸۰ مشتری؛ ۴۰٪ سلف‌سرویس (مرکز ۱، $c=\infty$)، ۶۰٪ با فروشنده (مرکز ۲، ۳ فروشنده، $\mu_2=20$)، و همه بعد به صندوق (مرکز ۳، $\mu_3=90$).</p>
+<p>$\lambda_1=32$، $\lambda_2=48$، $\rho_2=\frac{48}{60}=0.8$. $\lambda_3=32+48=80$، $\rho_3=\frac{80}{90}=0.89$.</p></div>
+<div class="box ex"><div class="bt">مثال ۷ — بازخورد (feedback)</div>
+<p>ساعتی ۸ قطعه به ایستگاه ۱ ($\mu_1=12$) می‌آید، همه به ایستگاه ۲ ($\mu_2=15$) می‌روند، و ۲۰٪ خروجی ایستگاه ۲ برای کار دوباره به ایستگاه ۱ برمی‌گردد.</p>
+<p>$\lambda_1=8+0.2\lambda_2$ و $\lambda_2=\lambda_1$ ⇒ $\lambda_1=\lambda_2=10$. پس $\rho_1=0.833$، $\rho_2=0.667$. هر کدام M/M/1: $L_1=5$، $L_2=2$. کل $L=7$ و با لیتل روی کل شبکه (نرخ ورود بیرونی ۸): $w=7/8$ ساعت.</p>
+<p>دام: با $\lambda=8$ برای هر گره حساب کردن. بازخورد نرخ داخلی را بالا می‌برد.</p></div>
+</section>
+
+<!-- ===================================================== 06 -->
+<section id="lab">
+<h2 data-short="ماشین‌حساب"><span class="num">06</span> ماشین‌حساب M/M/c و M/M/c/N <span class="tag book">تکمیلی</span></h2>
+<p>برای $N$ مقدار «∞» (بالاترین مقدار لغزنده) را انتخاب کن تا M/M/c نامحدود بشود. نمودار توزیع $P_n$ را نشان می‌دهد.</p>
+<div id="w-mmc"></div>
+</section>
+
+<!-- ===================================================== 07 -->
+<section id="exam">
+<h2 data-short="مسئله‌های امتحانی"><span class="num">07</span> مسئله‌های امتحانی <span class="tag exam">امتحانی</span></h2>
+<div class="exercise"><div class="et">تمرین ۱<span class="lvl l2">🟡 متوسط</span></div>
+بانکی با ۲ باجه، هر باجه $\mu=10$ در ساعت، $\lambda=15$ در ساعت (M/M/2). $P_0$، احتمال انتظار، $L_Q$ و $w_Q$ را حساب کن.
+<details><summary>راه‌حل</summary>$a=1.5$، $\rho=0.75$. $P_0=\big[1+1.5+\frac{2.25}{2}\cdot4\big]^{-1}=\frac{1}{7}=0.143$.
+$P(L\ge2)=\frac{2.25\times(1/7)}{2\times0.25}=0.643$. $L_Q=\frac{0.75\times0.643}{0.25}=1.929$. $w_Q=1.929/15=0.129$ ساعت (۷٫۷ دقیقه). $L=1.929+1.5=3.429$.</details></div>
+
+<div class="exercise"><div class="et">تمرین ۲<span class="lvl l2">🟡 متوسط</span></div>
+پارکینگی فقط برای ۴ ماشین جا دارد و یک متصدی دارد (M/M/1/4). $\lambda=6$، $\mu=6$ در ساعت. چند درصد مشتری‌ها از دست می‌روند و $\lambda_e$ چقدر است؟
+<details><summary>راه‌حل</summary>$\rho=1$ ⇒ همه‌ی $P_n$ برابرند: $P_n=\frac15$ برای $n=0..4$. پس ۲۰٪ از دست می‌روند و $\lambda_e=6(0.8)=4.8$. ($L=2$، $w=2/4.8=0.417$ ساعت.) با $\rho=1$ فرمول بسته‌ی $L_Q$ صفر بر صفر می‌شود؛ مستقیم از $P_n$ حساب کن: $L_Q=\frac15(1+2+3)=1.2$.</details></div>
+
+<div class="exercise"><div class="et">تمرین ۳<span class="lvl l3">🟠 امتحانی</span></div>
+دو ماشین و یک تعمیرکار. هر ماشین میانگین ۴ ساعت کار می‌کند، تعمیر میانگین ۱ ساعت (M/M/1/2/2). $P_0,P_1,P_2$، $L$، $\lambda_e$ و $w$ را حساب کن.
+<details><summary>راه‌حل</summary>$\lambda/\mu=0.25$. ضریب‌ها: $1$، $2(0.25)=0.5$، $2(0.0625)=0.125$؛ جمع $1.625$.
+$P_0=0.615$، $P_1=0.308$، $P_2=0.077$. $L=0.308+0.154=0.462$. $\lambda_e=0.25(2-0.462)=0.385$ در ساعت. $w=0.462/0.385=1.2$ ساعت.</details></div>
+
+<div class="exercise"><div class="et">تمرین ۴<span class="lvl l3">🟠 امتحانی</span></div>
+شبکه: ورود بیرونی ۲۰ در ساعت به گره A. از A، ۳۰٪ به B و ۷۰٪ خارج. از B همه به A برمی‌گردند. $\mu_A=40$، $\mu_B=10$، هر دو تک‌سرور. نرخ هر گره و بهره‌وری‌ها؟
+<details><summary>راه‌حل</summary>$\lambda_A=20+\lambda_B$، $\lambda_B=0.3\lambda_A$ ⇒ $0.7\lambda_A=20$ ⇒ $\lambda_A=28.57$، $\lambda_B=8.57$. $\rho_A=0.714$، $\rho_B=0.857$. (هر قطعه به‌طور میانگین $1/0.7=1.43$ بار از A رد می‌شود.)</details></div>
+</section>
+
+<!-- ===================================================== 08 -->
+<section id="sheet">
+<h2 data-short="برگه‌ی مرور میان‌ترم"><span class="num">08</span> برگه‌ی مرور میان‌ترم (فصل ۱ تا ۸) <span class="tag exam">امتحانی</span></h2>
+<p>میان‌ترم: <b>یکشنبه ۱۵ آذر، ۱۶:۳۰، تالارها</b>. مباحث: فصل‌های ۱، ۲، ۳، ۵، ۶، ۷ و ۸ (Banks ویرایش ۵ تا ص ۳۳۰). غیبت = کسر ۴ نمره.</p>
+<div class="tablewrap"><table class="sheet">
+<tr><th>فصل</th><th>چه بلد باشی</th><th>جلسه</th></tr>
+<tr><td>۱ · مقدمه</td><td>کی شبیه‌سازی (و کی نه)، سیستم/مدل، موجودیت، ویژگی، فعالیت، رویداد، حالت؛ ایستا/پویا، قطعی/تصادفی، پیوسته/گسسته؛ مراحل مطالعه.</td><td><a href="session-01.html">۱</a> تا <a href="session-03.html">۳</a></td></tr>
+<tr><td>۲ · مثال‌ها</td><td>جدول شبیه‌سازی دستی صف تک‌سرور (ورود، شروع خدمت، انتظار، بیکاری سرور)، مرکز تماس دو کارمند، موجودی (M,N).</td><td><a href="session-04.html">۴</a>، <a href="session-05.html">۵</a></td></tr>
+<tr><td>۳ · اصول کلی</td><td>ساعت شبیه‌سازی، FEL، الگوریتم زمان‌بندی رویداد، اجرای دستی با FEL، دیدگاه‌های رویداد/فرایند/فعالیت، تأخیر در برابر فعالیت.</td><td><a href="session-06.html">۶</a> تا <a href="session-08.html">۸</a></td></tr>
+<tr><td>۵ · مدل‌های آماری</td><td>امید، واریانس، توزیع‌ها (دوجمله‌ای، هندسی، پواسون، یکنواخت، نمایی، ارلانگ، نرمال، وایبول، مثلثی)، بی‌حافظگی، فرایند پواسون، توزیع تجربی.</td><td><a href="session-09.html">۹</a> تا <a href="session-11.html">۱۱</a></td></tr>
+<tr><td>۶ · اعداد تصادفی</td><td>LCG و دوره (هال–دوبل)، مولد ترکیبی؛ KS ($D^+,D^-$)، خی‌دو ($n-1$ درجه)، خودهمبستگی ($M$، $\hat\rho$، $Z_0$).</td><td><a href="session-12.html">۱۲</a>، <a href="session-13.html">۱۳</a></td></tr>
+<tr><td>۷ · تولید متغیر</td><td>$F^{-1}(R)$ برای نمایی، یکنواخت، وایبول، مثلثی، تجربی، گسسته؛ پذیرش–رد و پواسون؛ Box–Muller؛ ارلانگ.</td><td><a href="session-14.html">۱۴</a></td></tr>
+<tr><td>۸ · صف</td><td>کندال، $\hat L$ زمان‌وزن، لیتل، $\rho$؛ M/G/1، M/M/1، M/M/c، M/G/∞، M/M/c/N، جمعیت محدود، شبکه.</td><td><a href="session-15.html">۱۵</a>، ۱۶</td></tr>
+</table></div>
+
+<div class="box note"><div class="bt">فرمول‌های فصل ۷ و ۸ در یک نگاه</div>
+<div class="tablewrap"><table class="kstab">
+<tr><th>مورد</th><th>فرمول</th></tr>
+<tr><td>نمایی</td><td>$X=-\frac1\lambda\ln(1-R)$</td></tr>
+<tr><td>وایبول</td><td>$X=\alpha[-\ln(1-R)]^{1/\beta}$</td></tr>
+<tr><td>تجربی</td><td>$X=x_{(i-1)}+a_i(R-c_{i-1})$، $a_i=\frac{x_{(i)}-x_{(i-1)}}{c_i-c_{i-1}}$</td></tr>
+<tr><td>پواسون</td><td>$\prod_{1}^{n}R_i\ge e^{-\alpha}&gt;\prod_{1}^{n+1}R_i\Rightarrow N=n$</td></tr>
+<tr><td>Box–Muller</td><td>$Z=\sqrt{-2\ln R_1}\cos(2\pi R_2)$، $X=\mu+\sigma Z$</td></tr>
+<tr><td>لیتل</td><td>$L=\lambda w$، $L_Q=\lambda w_Q$، $w=w_Q+\frac1\mu$</td></tr>
+<tr><td>M/G/1</td><td>$L_Q=\frac{\rho^2(1+\sigma^2\mu^2)}{2(1-\rho)}$</td></tr>
+<tr><td>M/M/1</td><td>$L=\frac{\rho}{1-\rho}$، $w=\frac{1}{\mu-\lambda}$، $L_Q=\frac{\rho^2}{1-\rho}$، $P_n=(1-\rho)\rho^n$</td></tr>
+<tr><td>M/M/c</td><td>$P_0=[\sum_{0}^{c-1}\frac{a^n}{n!}+\frac{a^c}{c!(1-\rho)}]^{-1}$، $L_Q=\frac{\rho}{1-\rho}\cdot\frac{a^cP_0}{c!(1-\rho)}$</td></tr>
+<tr><td>M/M/c/N</td><td>$\lambda_e=\lambda(1-P_N)$؛ لیتل با $\lambda_e$</td></tr>
+<tr><td>جمعیت محدود</td><td>$\lambda_e=\lambda(K-L)$، $w=L/\lambda_e$</td></tr>
+<tr><td>شبکه</td><td>$\lambda_j=a_j+\sum_i\lambda_ip_{ij}$، $\rho_j=\lambda_j/(c_j\mu_j)$</td></tr>
+</table></div></div>
+<div class="box tip"><div class="bt">💡 برنامه‌ی پیشنهادی تا امتحان</div>
+<ol><li>امشب: جلسه‌ی ۱۴، ۱۵ و ۱۶ (هر کدام ۹۰ دقیقه) و تست‌هایشان.</li>
+<li>شنبه: مسئله‌های امتحانی جلسه‌ی ۴، ۷، ۱۳ (جدول دستی، FEL، KS) دوباره بدون نگاه به حل.</li>
+<li>یکشنبه صبح: این برگه + دام‌های هر جلسه. ماشین‌حساب روی رادیان.</li></ol></div>
+</section>
+
+<section id="quiz"><h2><span class="num">09</span> تست</h2><div class="quiz"></div></section>
+
+<section id="summary">
+<h2><span class="num">10</span> جمع‌بندی و اصطلاح‌نامه</h2>
+<div class="box note"><div class="bt">۵ چیزی که باید یادت بماند</div>
+<ol>
+<li>M/M/c: $a=\lambda/\mu$ و $\rho=a/c$ را قاطی نکن؛ $P(\text{انتظار})=\frac{a^cP_0}{c!(1-\rho)}$.</li>
+<li>M/G/∞: هیچ صفی نیست، $L=\lambda/\mu$، تعداد در سیستم پواسون.</li>
+<li>ظرفیت محدود: $\lambda_e=\lambda(1-P_N)$ و همه‌ی لیتل‌ها با $\lambda_e$.</li>
+<li>جمعیت محدود: $\lambda_e=\lambda(K-L)$؛ $\rho=\lambda_e/(c\mu)$.</li>
+<li>شبکه: اول معادله‌ی جریان برای $\lambda_j$، بعد هر گره جدا.</li>
+</ol></div>
+<div class="gloss">
+<div><b>offered load</b>: بار پیشنهادی ($\lambda/\mu$)</div>
+<div><b>effective arrival rate</b>: نرخ ورود مؤثر</div>
+<div><b>finite calling population</b>: جمعیت فراخوان محدود</div>
+<div><b>runtime / time to failure</b>: زمان کار / زمان تا خرابی</div>
+<div><b>open / closed network</b>: شبکه‌ی باز / بسته</div>
+<div><b>routing probability</b>: احتمال مسیریابی</div>
+<div><b>feedback</b>: بازخورد (برگشت به گره قبلی)</div>
+</div>
+</section>
+</main>
+
+<script>
+const R=String.raw;
+window.QUIZ=[
+{q:R`M/M/2 با $\lambda=6$، $\mu=4$. بهره‌وری هر سرور؟`,
+ o:[`0.75`,`1.5`,`0.667`,`0.375`],a:0,
+ e:R`$\rho=\lambda/(c\mu)=6/8=0.75$. $a=1.5$ میانگین سرورهای مشغول است.`},
+{q:R`در M/M/c، $P(L\ge c)$ یعنی چه؟`,
+ o:[`احتمال این‌که مشتری تازه‌وارد منتظر بماند`,`احتمال پر بودن ظرفیت`,`احتمال بیکاری همه`,`بهره‌وری`],a:0,
+ e:`همه‌ی c سرور مشغول‌اند، پس ورودی جدید (با ورود پواسون) باید صبر کند.`},
+{q:R`در M/G/∞ مقدار $w_Q$؟`,
+ o:[`0`,R`$1/\mu$`,R`$\lambda/\mu$`,`بی‌نهایت`],a:0,
+ e:`هر مشتری سرور خودش است؛ هیچ انتظاری نیست.`},
+{q:R`در M/M/1/3 با $P_3=0.1$ و $\lambda=5$، $\lambda_e$؟`,
+ o:[`4.5`,`5`,`0.5`,`5.5`],a:0,
+ e:R`$\lambda_e=\lambda(1-P_N)=5\times0.9=4.5$.`},
+{q:R`در مدل جمعیت محدود با $K=10$، $L=3$، $\lambda=0.1$، $\lambda_e$؟`,
+ o:[`0.7`,`1`,`0.3`,`7`],a:0,
+ e:R`$\lambda_e=\lambda(K-L)=0.1\times7=0.7$.`},
+{q:R`ورود بیرونی ۱۰ به گره ۱؛ گره ۱ همه را به گره ۲ می‌فرستد؛ گره ۲ نصف را به گره ۱ برمی‌گرداند. $\lambda_1$؟`,
+ o:[`20`,`10`,`15`,`5`],a:0,
+ e:R`$\lambda_1=10+0.5\lambda_2$ و $\lambda_2=\lambda_1$ ⇒ $\lambda_1=20$.`},
+{q:R`در M/M/c/N چرا $\rho$ می‌تواند بیشتر از ۱ باشد؟`,
+ o:[`چون ورودی‌های اضافه پس زده می‌شوند و صف بی‌نهایت نمی‌شود`,`چون سرورها سریع‌ترند`,`نمی‌تواند`,`چون $\lambda_e&gt;\lambda$`],a:0,
+ e:R`ظرفیت محدود صف را کراندار نگه می‌دارد؛ بهره‌وری واقعی $\lambda_e/(c\mu)$ همیشه کم‌تر از ۱ است.`},
+{q:R`کدام برای M/M/c همیشه درست است؟`,
+ o:[R`$L-L_Q=\lambda/\mu$`,R`$L-L_Q=\rho$`,R`$L=\rho/(1-\rho)$`,R`$w=1/(\mu-\lambda)$`],a:0,
+ e:R`تفاوت $L$ و $L_Q$ تعداد مشغول در خدمت است: $c\rho=\lambda/\mu$. گزینه‌های ۳ و ۴ فقط برای M/M/1.`}
+];
+
+window.PAGE_INIT=function(ML){
+  const fa=ML.fa, c=v=>ML.css(v);
+  const el=document.getElementById("w-mmc");
+  ML.shell(el,"🔧 ماشین‌حساب M/M/c/N","نرخ‌ها در ساعت. N بزرگ‌ترین مقدار لغزنده یعنی بی‌نهایت.");
+  const S={lam:10,mu:4,c:3,N:41};
+  const ctr=ML.h("div",{class:"controls"});
+  ctr.append(
+    ML.slider("λ",1,40,0.5,S.lam,v=>{S.lam=v;draw();},v=>fa(v)),
+    ML.slider("μ هر سرور",1,20,0.5,S.mu,v=>{S.mu=v;draw();},v=>fa(v)),
+    ML.slider("c",1,8,1,S.c,v=>{S.c=v;draw();},v=>fa(v)),
+    ML.slider("N",1,41,1,S.N,v=>{S.N=v;draw();},v=>v>=41?"∞":fa(v)));
+  const row=ML.h("div",{class:"canvases one"}); const cv=ML.h("canvas",{class:"wide"}); row.append(cv);
+  const ro=ML.h("div",{class:"readout"});
+  el.append(ctr,row,ro);
+  const fact=n=>{let r=1;for(let i=2;i<=n;i++) r*=i;return r;};
+  function draw(){
+    const lam=S.lam, mu=S.mu, cc=S.c, a=lam/mu, rho=a/cc, inf=S.N>=41, N=Math.max(S.N,cc);
+    let P=[], txt="";
+    if(inf){
+      if(rho>=1){ ro.innerHTML=`ρ = ${fa(rho.toFixed(3))} ≥ ۱ ⇒ بدون محدودیت ظرفیت، صف ناپایدار است.`; const Pl=new ML.Plot(cv,[0,1],[0,1]); Pl.axes("n","P_n"); return; }
+      let s=0; for(let n=0;n<cc;n++) s+=Math.pow(a,n)/fact(n);
+      const P0=1/(s+Math.pow(a,cc)/fact(cc)/(1-rho));
+      const Pw=Math.pow(a,cc)*P0/(fact(cc)*(1-rho)), LQ=rho*Pw/(1-rho), wQ=LQ/lam;
+      for(let n=0;n<=40;n++) P.push(n<cc?Math.pow(a,n)/fact(n)*P0:Math.pow(a,cc)/fact(cc)*Math.pow(rho,n-cc)*P0);
+      txt=`M/M/${fa(cc)} · a = ${fa(a.toFixed(3))} · ρ = ${fa(rho.toFixed(3))} · P₀ = ${fa(P0.toFixed(4))} · P(انتظار) = ${fa(Pw.toFixed(4))} · L_Q = ${fa(LQ.toFixed(3))} · L = ${fa((LQ+a).toFixed(3))} · w_Q = ${fa((wQ*60).toFixed(2))} دقیقه · w = ${fa(((wQ+1/mu)*60).toFixed(2))} دقیقه`;
+    } else {
+      const t=[]; for(let n=0;n<=N;n++) t.push(n<=cc?Math.pow(a,n)/fact(n):Math.pow(a,cc)/fact(cc)*Math.pow(rho,n-cc));
+      const sum=t.reduce((x,y)=>x+y,0); P=t.map(x=>x/sum);
+      const PN=P[N], le=lam*(1-PN); let LQ=0; P.forEach((p,n)=>{ if(n>cc) LQ+=(n-cc)*p; });
+      const wQ=LQ/le, w=wQ+1/mu;
+      txt=`M/M/${fa(cc)}/${fa(N)} · P₀ = ${fa(P[0].toFixed(4))} · P_N = ${fa(PN.toFixed(4))} · λe = ${fa(le.toFixed(3))} · L_Q = ${fa(LQ.toFixed(3))} · L = ${fa((le*w).toFixed(3))} · w_Q = ${fa((wQ*60).toFixed(2))} دقیقه · w = ${fa((w*60).toFixed(2))} دقیقه · بهره‌وری = ${fa((le/(cc*mu)).toFixed(3))}`;
+    }
+    const n=P.length, ymax=Math.max(...P)*1.15;
+    const Pl=new ML.Plot(cv,[-0.6,n-0.4],[0,ymax],{l:44,b:30,t:12,r:10});
+    Pl.axes("n (تعداد در سیستم)","P_n",{xstep:n>20?5:1,xfmt:x=>fa(Math.round(x)),yfmt:y=>fa(y.toFixed(2))});
+    P.forEach((p,k)=>Pl.bar(k,0.75,0,p,ML.alpha(k<cc?c("--plot-c1"):c("--plot-c2"),0.75)));
+    ro.innerHTML=txt+" · (ستون‌های n &lt; c: کسی منتظر نیست)";
+  }
+  ML.onResize(cv,draw); draw();
+};
+</script>
+</body></html>

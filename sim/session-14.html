@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>جلسه ۱۴ · تولید متغیر تصادفی: تبدیل معکوس، پذیرش–رد و خواص ویژه</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css"><link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/katex/katex.min.js"></script><script defer src="assets/katex/auto-render.min.js"></script><script defer src="assets/app.js"></script>
+<style>
+.kstab td,.kstab th{text-align:center;font-family:var(--mono);font-size:.86em;white-space:nowrap;padding:6px 8px}
+.kstab th{background:var(--ink);color:var(--bg);font-family:"Vazirmatn",Tahoma,sans-serif;font-weight:700}
+.kstab td.mx{background:var(--event-soft);color:var(--event);font-weight:800}
+.recipe{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin:12px 0}
+.recipe>div{border:1px solid var(--line);border-radius:14px;padding:10px 14px;background:var(--paper);min-width:0}
+.recipe h4{margin:0 0 6px}
+</style>
+</head>
+<body data-session="14">
+<main>
+<section class="hero">
+  <div class="kicker">جلسه‌ی ۱۴ از ۲۰ · بخش ج · برای میان‌ترم ۱۵ آذر</div>
+  <h1>تولید متغیر تصادفی: <span class="hl">تبدیل معکوس، پذیرش–رد و خواص ویژه</span></h1>
+  <p class="lead">تا این‌جا فقط $R\sim U(0,1)$ داشتیم. شبیه‌سازی اما زمان بین ورود نمایی، زمان خدمت وایبول، تقاضای گسسته و زمان نرمال می‌خواهد. این جلسه سه راه می‌دهد که از همان $R$ها هر توزیعی را بسازی. سؤال‌های امتحانی این فصل تقریباً همیشه «فرمول مولد را بساز و با این $R$ها سه عدد تولید کن» است.</p>
+  <div class="meta"><span>⏱ زمان پیشنهادی: ۹۰ دقیقه</span><span>📚 منبع: جزوه PART6 (Ch.7 · Random-Variate Generation) · Banks ویرایش ۵ فصل ۸</span><span class="hot">در مباحث میان‌ترم</span></div>
+  <div class="goals"><b>بعد از این جلسه باید بتوانی:</b>
+    <ul>
+      <li>با چهار قدم تبدیل معکوس، مولد نمایی، یکنواخت، وایبول و مثلثی را خودت دربیاوری و با $R$ داده‌شده عدد بسازی.</li>
+      <li>از روی داده‌ی خام یا جدول فراوانی، توزیع تجربی پیوسته بسازی (شیب $a_i$) و $X$ را با درون‌یابی پیدا کنی.</li>
+      <li>متغیر گسسته را با جدول جست‌وجو (table lookup) و هندسی را با فرمول بسازی.</li>
+      <li>روش پذیرش–رد را اجرا کنی، کارایی‌اش را حساب کنی و مولد پواسون را قدم‌به‌قدم با جدول اجرا کنی.</li>
+      <li>با Box–Muller نرمال و لگ‌نرمال، و با کانولوشن ارلانگ و دوجمله‌ای بسازی.</li>
+    </ul></div>
+  <nav class="toc"></nav>
+</section>
+
+<div class="box think"><div class="bt">✋ قبل از خواندن، ۳ دقیقه فکر کن</div>
+<p>۱. اگر $R\sim U(0,1)$ باشد، $X=10R$ چه توزیعی دارد؟ $X=R^2$ چطور؟ کدام‌یک یکنواخت است و چرا آن یکی نه؟</p>
+<p>۲. تاسی سالم می‌خواهی ولی فقط $R$ داری. ساده‌ترین راه چیست؟ (جوابت همان روش «جدول جست‌وجو» است.)</p>
+</div>
+
+<!-- ===================================================== 01 -->
+<section id="idea">
+<h2 data-short="ایده‌ی تبدیل معکوس"><span class="num">01</span> ایده‌ی تبدیل معکوس <span class="tag core">جزوه</span></h2>
+<p>جزوه (اسلاید ۷٫۴) فرض می‌کند یک منبع $R\sim U[0,1]$ داریم (همان LCG جلسه‌ی ۱۲) با
+$$f_R(x)=\begin{cases}1&0\le x\le1\\0&\text{otherwise}\end{cases}\qquad F_R(x)=\begin{cases}0&x&lt;0\\x&0\le x\le1\\1&x&gt;1\end{cases}$$</p>
+<div class="box def"><div class="bt">تعریف · تبدیل معکوس (inverse-transform)</div>
+<p>$R\sim U(0,1)$ را تولید کن و $X=F^{-1}(R)$ بگذار. روی نمودار $F$: عدد $R$ را روی محور عمودی بگذار، افقی برو تا به منحنی بخوری، پایین بیا؛ آن‌جا $X$ است.</p>
+</div>
+<div class="box thm"><div class="bt">چرا درست است؟ (اسلاید ۷٫۱۲)</div>
+$$P(X\le x_0)=P\big(F^{-1}(R)\le x_0\big)=P\big(R\le F(x_0)\big)=F(x_0).$$
+<p>تساوی وسط از صعودی بودن $F$ می‌آید و آخری از این‌که برای یکنواخت $P(R\le u)=u$. پس $X$ دقیقاً CDF دلخواه را دارد.</p>
+</div>
+<div class="box note"><div class="bt">چهار قدم (اسلاید ۷٫۷) — در امتحان همین‌ها را بنویس</div>
+<ol>
+<li>CDF متغیر را حساب کن: $F(x)$.</li>
+<li>روی برد $X$ بنویس $F(X)=R$.</li>
+<li>معادله را برای $X$ بر حسب $R$ حل کن: $X=F^{-1}(R)$.</li>
+<li>$R_1,R_2,\dots$ تولید کن و $X_i=F^{-1}(R_i)$.</li>
+</ol></div>
+<p>این روش «در اصل» برای هر توزیعی کار می‌کند، ولی فقط وقتی <b>عملی</b> است که $F^{-1}$ فرم بسته‌ی ساده داشته باشد. نرمال، گاما و بتا CDF بسته ندارند (اسلاید ۷٫۲۱) و باید یا تقریب زد یا از روش دیگر رفت.</p>
+</section>
+
+<!-- ===================================================== 02 -->
+<section id="cont">
+<h2 data-short="توزیع‌های پیوسته"><span class="num">02</span> نمایی، یکنواخت، وایبول، مثلثی <span class="tag core">جزوه</span> <span class="tag exam">امتحانی</span></h2>
+
+<h3>نمایی با نرخ $\lambda$</h3>
+$$F(x)=1-e^{-\lambda x}\;(x\ge0)\;\Rightarrow\;1-e^{-\lambda X}=R\;\Rightarrow\;X=-\frac{1}{\lambda}\ln(1-R).$$
+<p>چون $1-R$ هم $U(0,1)$ است، ساده‌شده‌ی رایج $X=-\frac1\lambda\ln R$ هم درست است (اسلاید ۷٫۸). فقط یادت باشد این دو با <b>یک $R$ مشخص</b> عدد متفاوت می‌دهند؛ در امتحان همان فرمولی را به کار ببر که نوشته‌ای.</p>
+<div class="box ex"><div class="bt">مثال ۱</div>
+<p>زمان بین ورود نمایی با میانگین ۲ دقیقه است، پس $\lambda=0.5$. با $R=0.3$:</p>
+$$X=-\frac{1}{0.5}\ln(1-0.3)=-2\ln0.7=0.713\ \text{دقیقه}\qquad(\text{با } -2\ln R:\ 2.408)$$
+</div>
+<div class="box warn"><div class="bt">⚠ نرخ یا میانگین؟</div>
+<p>«نمایی با میانگین ۴» یعنی $\lambda=1/4$ و $X=-4\ln(1-R)$. «نمایی با نرخ ۴» یعنی $X=-\frac14\ln(1-R)$. نصف اشتباه‌های این فصل همین است.</p></div>
+
+<h3>یکنواخت روی $[a,b]$</h3>
+$$F(x)=\frac{x-a}{b-a}\;\Rightarrow\;X=a+(b-a)R.$$
+
+<h3>وایبول با مقیاس $\alpha$ و شکل $\beta$ (مکان $\nu=0$)</h3>
+$$F(x)=1-e^{-(x/\alpha)^\beta}\;\Rightarrow\;e^{-(X/\alpha)^\beta}=1-R\;\Rightarrow\;X=\alpha\big[-\ln(1-R)\big]^{1/\beta}.$$
+<div class="box ex"><div class="bt">مثال ۲</div>
+<p>$\alpha=2$، $\beta=1.5$، $R=0.6$: $-\ln0.4=0.9163$، به توان $1/1.5$ می‌شود $0.9434$، پس $X=1.887$.</p>
+<p>بررسی: با $\beta=1$ وایبول همان نمایی با میانگین $\alpha$ می‌شود و فرمول هم به $-\alpha\ln(1-R)$ برمی‌گردد ✓.</p></div>
+
+<h3>مثلثی روی $(0,2)$ با مُد ۱ (اسلاید ۷٫۱۵)</h3>
+$$F(x)=\begin{cases}\dfrac{x^2}{2}&0\le x\le1\\[4pt]1-\dfrac{(2-x)^2}{2}&1&lt;x\le2\end{cases}\quad\Rightarrow\quad X=\begin{cases}\sqrt{2R}&0\le R\le\tfrac12\\[2pt]2-\sqrt{2(1-R)}&\tfrac12&lt;R\le1\end{cases}$$
+<p>مرز $R=\tfrac12$ از $F(1)=\tfrac12$ می‌آید. با $R=0.3$: $X=\sqrt{0.6}=0.775$. با $R=0.9$: $X=2-\sqrt{0.2}=1.553$.</p>
+
+<div class="box mistake"><div class="bt">❌ اشتباه‌های رایج</div>
+<ol>
+<li>برای مثلثی یک فرمول نوشتن. CDF دو تکه است، پس $F^{-1}$ هم دو تکه است و مرزش $F(\text{mode})$ است، نه خود mode.</li>
+<li>در وایبول جای $\alpha$ و $\beta$ را عوض کردن. $\alpha$ پشت براکت ضرب می‌شود (مقیاس)، $\beta$ در توان $1/\beta$ است (شکل). در جلسه‌ی ۱۰ دیدیم جزوه در اسلاید ۵٫۴۴ نقش این دو را جابه‌جا نوشته؛ این‌جا اسلاید ۷٫۱۴ درست است.</li>
+<li>جذر منفی گرفتن: $2-\sqrt{2(1-R)}$ را با $\sqrt{2-2R}$ یکی نگیر؛ اولی درست است.</li>
+</ol></div>
+</section>
+
+<!-- ===================================================== 03 -->
+<section id="emp">
+<h2 data-short="توزیع تجربی پیوسته"><span class="num">03</span> توزیع تجربی پیوسته <span class="tag core">جزوه</span> <span class="tag exam">امتحانی</span></h2>
+<p>وقتی هیچ توزیع نظری به داده نمی‌خورد، خود داده را با درون‌یابی خطی به CDF تبدیل می‌کنیم.</p>
+
+<h3>نمونه‌ی کوچک (n داده)</h3>
+<ol>
+<li>مرتب کن: $x_{(1)}\le\dots\le x_{(n)}$ و $x_{(0)}=0$ (یا کمینه‌ی منطقی) بگذار.</li>
+<li>به هر بازه‌ی $[x_{(i-1)},x_{(i)}]$ احتمال $1/n$ بده.</li>
+<li>شیب: $a_i=\dfrac{x_{(i)}-x_{(i-1)}}{1/n}$.</li>
+<li>اگر $\frac{i-1}{n}&lt;R\le\frac in$: $\;X=x_{(i-1)}+a_i\big(R-\frac{i-1}{n}\big)$.</li>
+</ol>
+<div class="box ex"><div class="bt">مثال ۳ (اسلاید ۷٫۱۸) — پنج زمان تعمیر: 2.76، 1.83، 0.8، 1.45، 1.24</div>
+<div class="tablewrap"><table class="kstab">
+<tr><th>i</th><th>بازه</th><th>احتمال</th><th>تجمعی $i/n$</th><th>$a_i$</th></tr>
+<tr><td>1</td><td>0.0 – 0.80</td><td>0.2</td><td>0.2</td><td>4.00</td></tr>
+<tr><td>2</td><td>0.80 – 1.24</td><td>0.2</td><td>0.4</td><td>2.20</td></tr>
+<tr><td>3</td><td>1.24 – 1.45</td><td>0.2</td><td>0.6</td><td>1.05</td></tr>
+<tr><td class="mx">4</td><td class="mx">1.45 – 1.83</td><td>0.2</td><td class="mx">0.8</td><td class="mx">1.90</td></tr>
+<tr><td>5</td><td>1.83 – 2.76</td><td>0.2</td><td>1.0</td><td>4.65</td></tr>
+</table></div>
+<p>$R_1=0.71$ بین $0.6$ و $0.8$ است، پس $i=4$: $\;X_1=1.45+1.90(0.71-0.6)=1.66$.</p></div>
+
+<h3>نمونه‌ی بزرگ (جدول فراوانی)</h3>
+<p>اول داده را در چند بازه خلاصه کن. $c_i$ احتمال تجمعی تا آخر بازه‌ی $i$ است و
+$$a_i=\frac{x_{(i)}-x_{(i-1)}}{c_i-c_{i-1}},\qquad X=x_{(i-1)}+a_i(R-c_{i-1})\quad\text{وقتی } c_{i-1}&lt;R\le c_i.$$</p>
+<div class="box ex"><div class="bt">مثال ۴ (اسلاید ۷٫۲۰) — ۱۰۰ زمان تعمیر</div>
+<div class="tablewrap"><table class="kstab">
+<tr><th>بازه (ساعت)</th><th>فراوانی</th><th>نسبی</th><th>$c_i$</th><th>$a_i$</th></tr>
+<tr><td>0.25 – 0.5</td><td>31</td><td>0.31</td><td>0.31</td><td>0.81</td></tr>
+<tr><td>0.5 – 1.0</td><td>10</td><td>0.10</td><td>0.41</td><td>5.00</td></tr>
+<tr><td>1.0 – 1.5</td><td>25</td><td>0.25</td><td>0.66</td><td>2.00</td></tr>
+<tr><td class="mx">1.5 – 2.0</td><td>34</td><td>0.34</td><td class="mx">1.00</td><td class="mx">1.47</td></tr>
+</table></div>
+<p>$R_1=0.83$ بین $c_3=0.66$ و $c_4=1$ است: $\;X_1=1.5+1.47(0.83-0.66)=1.75$ ساعت.</p>
+<p>دقت کن $x_{(0)}=0.25$ است (شروع بازه‌ی اول)، نه صفر: $a_1=(0.5-0.25)/0.31=0.81$.</p></div>
+<div class="box warn"><div class="bt">⚠ محدودیت</div>
+<p>توزیع تجربی هیچ‌وقت عددی بیرون از بازه‌ی داده (این‌جا $[0.25,2]$) نمی‌دهد، در حالی که توزیع واقعی ممکن است دُم بلندتری داشته باشد. به همین دلیل جزوه می‌گوید اول سعی کن توزیع نظری پیدا کنی، و اگر تجربی ساختی، بازه‌ها را کوتاه بگیر.</p></div>
+</section>
+
+<!-- ===================================================== 04 -->
+<section id="disc">
+<h2 data-short="توزیع گسسته"><span class="num">04</span> توزیع گسسته: جدول جست‌وجو و فرمول <span class="tag core">جزوه</span> <span class="tag exam">امتحانی</span></h2>
+<p>هر توزیع گسسته را می‌شود با تبدیل معکوس ساخت: $X=x_i$ اگر $F(x_{i-1})&lt;R\le F(x_i)$. یعنی CDF پلکانی را از محور عمودی می‌خوانی.</p>
+<div class="box ex"><div class="bt">مثال ۵ (اسلاید ۷٫۲۳) — تعداد محموله‌ها</div>
+<div class="tablewrap"><table class="kstab">
+<tr><th>x</th><th>p(x)</th><th>F(x)</th><th>بازه‌ی R</th></tr>
+<tr><td>0</td><td>0.50</td><td>0.50</td><td>$R\le0.5$</td></tr>
+<tr><td class="mx">1</td><td>0.30</td><td>0.80</td><td class="mx">$0.5&lt;R\le0.8$</td></tr>
+<tr><td>2</td><td>0.20</td><td>1.00</td><td>$0.8&lt;R\le1$</td></tr>
+</table></div>
+<p>$R_1=0.73$ ⇒ $X_1=1$. ($R=0.5$ دقیقاً به $X=0$ می‌رود؛ مرز را با «$\le$» از بالا ببند.)</p></div>
+
+<div class="recipe">
+<div><h4>یکنواخت گسسته روی $\{1,\dots,k\}$</h4>$X=\lceil kR\rceil$. تاس: $X=\lceil6R\rceil$؛ با $R=0.42$ ⇒ $\lceil2.52\rceil=3$.</div>
+<div><h4>هندسی (تعداد آزمایش تا اولین موفقیت، $x=1,2,\dots$)</h4>$F(x)=1-(1-p)^x$ ⇒ $X=\left\lceil\dfrac{\ln(1-R)}{\ln(1-p)}\right\rceil$. با $p=0.25$، $R=0.6$: $\lceil3.185\rceil=4$.</div>
+<div><h4>برنولی</h4>$X=1$ اگر $R\le p$، وگرنه $0$.</div>
+</div>
+<div class="box tip"><div class="bt">💡 نکته‌ی هندسی</div>
+<p>اگر هندسی روی $0,1,2,\dots$ (تعداد شکست‌ها) تعریف شده باشد، از فرمول بالا یکی کم کن. اول ببین تکیه‌گاه چیست؛ جزوه در اسلاید ۵٫۳۳ همین را اشتباه نوشته بود (جلسه‌ی ۱۰).</p></div>
+</section>
+
+<!-- ===================================================== 05 -->
+<section id="ar">
+<h2 data-short="پذیرش–رد و پواسون"><span class="num">05</span> پذیرش–رد و مولد پواسون <span class="tag core">جزوه</span> <span class="tag exam">امتحانی</span></h2>
+<p>وقتی $F^{-1}$ فرم بسته ندارد، می‌شود عددی «ساده» تولید کرد و فقط آن‌هایی را که شرطی را برقرار می‌کنند نگه داشت.</p>
+<div class="box ex"><div class="bt">مثال ۶ (اسلاید ۷٫۲۸) — $X\sim U(1/4,1)$</div>
+<ol><li>$R\sim U(0,1)$ تولید کن.</li><li>اگر $R\ge\frac14$، $X=R$ را بپذیر.</li><li>وگرنه رد کن و به قدم ۱ برگرد.</li></ol>
+<p>$R$ خودش توزیع درست را ندارد، ولی <b>$R$ به شرط $R\ge\frac14$</b> دارد. احتمال پذیرش $\frac34$ است، پس به‌طور میانگین $\frac{1}{3/4}=\frac43$ عدد تصادفی برای هر $X$ مصرف می‌شود. کارایی یعنی همین: هرچه ردها کم‌تر، بهتر.</p></div>
+
+<div class="box def"><div class="bt">شکل کلی (Banks ۸٫۲) <span class="tag book">تکمیلی</span></div>
+<p>تابع $t(x)\ge f(x)$ را بگیر با $c=\int t$، و $g=t/c$ را که نمونه‌گیری‌اش آسان است. $Y\sim g$ و $R\sim U(0,1)$ مستقل تولید کن؛ اگر $R\le f(Y)/t(Y)$ بود $X=Y$ را بپذیر. احتمال پذیرش $1/c$ است.</p>
+<p>مثال: $f(x)=2x$ روی $[0,1]$، $t(x)=2$، $c=2$، $g$ یکنواخت. شرط پذیرش: $R_2\le Y$. با $(Y,R_2)=(0.4,0.7)$ رد؛ با $(0.8,0.5)$ می‌پذیریم $X=0.8$. کارایی ۵۰٪.</p></div>
+
+<h3>مولد پواسون با میانگین $\alpha$ (اسلاید ۷٫۲۹ تا ۷٫۳۳)</h3>
+<p>اگر زمان‌های بین ورود $A_i=-\frac{\ln R_i}{\alpha}$ نمایی باشند، تعداد ورود در یک واحد زمان، $N$، پواسون است و دقیقاً $n$ ورود یعنی
+$$\sum_{i=1}^{n}A_i\le1&lt;\sum_{i=1}^{n+1}A_i\iff\prod_{i=1}^{n}R_i\ge e^{-\alpha}&gt;\prod_{i=1}^{n+1}R_i.$$
+(ضرب در $-\alpha$ جهت نامساوی را برمی‌گرداند و جمع لگاریتم‌ها، لگاریتم ضرب است.)</p>
+<div class="box note"><div class="bt">الگوریتم</div>
+<ol><li>$n=0$، $P=1$.</li><li>$R_{n+1}$ را تولید کن و $P\leftarrow P\cdot R_{n+1}$.</li><li>اگر $P&lt;e^{-\alpha}$، $N=n$ را بپذیر. وگرنه $n\leftarrow n+1$ و برو به ۲.</li></ol></div>
+<div class="box ex"><div class="bt">مثال ۷ — سه متغیر پواسون با $\alpha=0.2$، $e^{-0.2}=0.8187$</div>
+<div class="tablewrap"><table class="kstab">
+<tr><th>n</th><th>$R_{n+1}$</th><th>P</th><th>مقایسه</th><th>نتیجه</th></tr>
+<tr><td>0</td><td>0.4357</td><td>0.4357</td><td>&lt; 0.8187</td><td class="mx">N = 0</td></tr>
+<tr><td>0</td><td>0.4146</td><td>0.4146</td><td>&lt; 0.8187</td><td class="mx">N = 0</td></tr>
+<tr><td>0</td><td>0.8353</td><td>0.8353</td><td>≥ 0.8187</td><td>رد</td></tr>
+<tr><td>1</td><td>0.9952</td><td>0.8313</td><td>≥ 0.8187</td><td>رد</td></tr>
+<tr><td>2</td><td>0.8004</td><td>0.6654</td><td>&lt; 0.8187</td><td class="mx">N = 2</td></tr>
+</table></div>
+<p>پنج عدد تصادفی برای سه متغیر. به‌طور میانگین برای هر $N$ تعداد $\alpha+1$ عدد مصرف می‌شود (چون $N+1$ ضرب لازم است).</p></div>
+<div class="box mistake"><div class="bt">❌ دام جدول پواسون</div>
+<ol><li>$P$ را برای متغیر بعدی به ۱ برنگرداندن.</li><li>نتیجه را $n+1$ گزارش کردن. اگر بعد از ضرب $(n+1)$اُمین $R$ شرط برقرار شد، جواب <b>$n$</b> است.</li><li>مقایسه با $\alpha$ به‌جای $e^{-\alpha}$.</li></ol></div>
+</section>
+
+<!-- ===================================================== 06 -->
+<section id="special">
+<h2 data-short="خواص ویژه"><span class="num">06</span> خواص ویژه: Box–Muller و کانولوشن <span class="tag core">جزوه</span> <span class="tag exam">امتحانی</span></h2>
+<h3>نرمال با تبدیل مستقیم (Box–Muller)</h3>
+<p>دو نرمال استاندارد مستقل $(Z_1,Z_2)$ را در مختصات قطبی بنویس: $Z_1=B\cos\theta$، $Z_2=B\sin\theta$. می‌دانیم $B^2=Z_1^2+Z_2^2\sim\chi^2_2$ که همان نمایی با میانگین ۲ است، پس $B=\sqrt{-2\ln R_1}$، و زاویه یکنواخت روی $[0,2\pi)$ و مستقل از $B$ است:
+$$Z_1=\sqrt{-2\ln R_1}\,\cos(2\pi R_2),\qquad Z_2=\sqrt{-2\ln R_1}\,\sin(2\pi R_2).$$</p>
+<p>برای $N(\mu,\sigma^2)$: $X=\mu+\sigma Z$. برای لگ‌نرمال: $Y=e^X$.</p>
+<div class="box ex"><div class="bt">مثال ۸ (اسلاید ۷٫۴۰)</div>
+<p>$R_1=0.1758$، $R_2=0.1489$: $\sqrt{-2\ln0.1758}=1.865$، $2\pi(0.1489)=0.9356$ رادیان.</p>
+$$Z_1=1.865\cos(0.9356)=1.11,\qquad Z_2=1.865\sin(0.9356)=1.50$$
+<p>برای $\mu=10$، $\sigma^2=4$ (پس $\sigma=2$): $X_1=12.22$، $X_2=13.00$.</p></div>
+<div class="box warn"><div class="bt">⚠ دو دام</div>
+<p>ماشین‌حساب را روی <b>رادیان</b> بگذار. و $\sigma$ را در $Z$ ضرب کن، نه $\sigma^2$ را (این‌جا $2$، نه $4$).</p></div>
+
+<h3>کانولوشن: جمع متغیرهای مستقل</h3>
+<div class="recipe">
+<div><h4>ارلانگ $(k,\theta)$، میانگین $1/\theta$</h4>جمع $k$ نمایی مستقل، هر کدام با میانگین $\frac{1}{k\theta}$:
+$$X=-\frac{1}{k\theta}\ln\Big(\prod_{i=1}^{k}R_i\Big)$$
+یک لگاریتم به‌جای $k$ تا. مثال: $k=3$، میانگین ۶ (هر نمایی میانگین ۲)، $R=0.2,0.5,0.9$: $X=-2\ln(0.09)=4.816$.</div>
+<div><h4>دوجمله‌ای $(n,p)$</h4>جمع $n$ برنولی: $X=$ تعداد $R_i$هایی که $\le p$ هستند. مثال: $n=5$، $p=0.3$، $R$ها $0.12, 0.77, 0.29, 0.31, 0.05$ ⇒ $X=3$.</div>
+</div>
+</section>
+
+<!-- ===================================================== 07 -->
+<section id="lab">
+<h2 data-short="آزمایشگاه"><span class="num">07</span> آزمایشگاه تبدیل معکوس <span class="tag book">تکمیلی</span></h2>
+<p>توزیع را انتخاب کن. نمودار چپ CDF است: عدد $R$ (لغزنده) را از محور عمودی به منحنی و بعد به محور افقی ببر. نمودار راست هیستوگرام $N$ عدد تولیدشده با همین فرمول را روی چگالی نظری نشان می‌دهد.</p>
+<div id="w-inv"></div>
+</section>
+
+<!-- ===================================================== 08 -->
+<section id="slides">
+<h2 data-short="خطاهای جزوه"><span class="num">08</span> نکته‌ها و خطاهای جزوه <span class="tag core">جزوه</span></h2>
+<div class="box mistake"><div class="bt">❌ در PART6</div>
+<ol>
+<li><b>اسلاید ۷٫۳۲:</b> عنوان «Generate three Poisson variates with mean α=0.» ناقص چاپ شده؛ مقدار درست $\alpha=0.2$ است (و $e^{-0.2}=0.8187$).</li>
+<li><b>اسلاید ۷٫۲۹ به بعد:</b> مولد پواسون زیر عنوان «Acceptance-Rejection» آمده (مثل Banks)، ولی در واقع شبیه‌سازی مستقیم فرایند پواسون است، نه پذیرش–رد کلاسیک با $t(x)$. در امتحان اگر پرسیدند «با روش پذیرش–رد پواسون بساز»، همین الگوریتم ضرب $R$ها منظور است.</li>
+<li><b>اسلاید ۷٫۱۴ (وایبول):</b> متن روی هم افتاده ولی فرمول نهایی $X=\alpha[-\ln(1-R)]^{1/\beta}$ است.</li>
+<li><b>اسلاید ۷٫۴۲ (ارلانگ):</b> متن روی هم افتاده؛ فرمول نهایی $X=-\frac{1}{k\theta}\ln\prod R_i$.</li>
+</ol></div>
+</section>
+
+<!-- ===================================================== 09 -->
+<section id="exam">
+<h2 data-short="مسئله‌های امتحانی"><span class="num">09</span> مسئله‌های امتحانی <span class="tag exam">امتحانی</span></h2>
+
+<div class="exercise"><div class="et">تمرین ۱<span class="lvl l1">🟢 پایه</span></div>
+زمان خدمت نمایی با میانگین ۴ دقیقه است. با $R=0.25$ و فرمول $X=-\mu\ln(1-R)$ زمان خدمت را بساز.
+<details><summary>راه‌حل</summary>$\lambda=1/4$ ⇒ $X=-4\ln(0.75)=1.151$ دقیقه.</details></div>
+
+<div class="exercise"><div class="et">تمرین ۲<span class="lvl l2">🟡 متوسط</span></div>
+چگالی $f(x)=\frac{x}{8}$ روی $0\le x\le4$ است. مولد تبدیل معکوس را بساز و برای $R=0.25$ و $R=0.81$ عدد تولید کن.
+<details><summary>راه‌حل</summary>$F(x)=x^2/16$ ⇒ $X=4\sqrt R$. با $R=0.25$: $X=2$؛ با $R=0.81$: $X=3.6$.</details></div>
+
+<div class="exercise"><div class="et">تمرین ۳<span class="lvl l2">🟡 متوسط</span></div>
+تقاضای روزانه: ۰ با احتمال ۰٫۱، ۱ با ۰٫۲۵، ۲ با ۰٫۴، ۳ با ۰٫۲۵. با $R=0.09, 0.62, 0.35, 0.91$ چهار روز تقاضا بساز.
+<details><summary>راه‌حل</summary>$F$: ۰٫۱۰، ۰٫۳۵، ۰٫۷۵، ۱٫۰۰. پس $0.09\to0$، $0.62\to2$، $0.35\to1$ (مرز $\le0.35$)، $0.91\to3$.</details></div>
+
+<div class="exercise"><div class="et">تمرین ۴<span class="lvl l2">🟡 متوسط</span></div>
+با $\alpha=1$ و عددهای $0.65, 0.91, 0.30, 0.12, 0.80$ تا جایی که می‌شود متغیر پواسون بساز.
+<details><summary>راه‌حل</summary>$e^{-1}=0.3679$.
+متغیر اول: $P=0.65$ (≥) ⇒ $P=0.65\times0.91=0.5915$ (≥) ⇒ $P=0.5915\times0.30=0.1775$ (&lt;) ⇒ $N_1=2$.
+متغیر دوم: $P=0.12$ (&lt;) ⇒ $N_2=0$. متغیر سوم: $P=0.80$ (≥) و عدد تمام شد، پس نیمه‌کاره می‌ماند.</details></div>
+
+<div class="exercise"><div class="et">تمرین ۵<span class="lvl l3">🟠 امتحانی</span></div>
+مثلثی با $a=1$، مُد $c=3$، $b=7$. $F^{-1}$ را بنویس و برای $R=0.2$ و $R=0.7$ عدد بساز.
+<details><summary>راه‌حل</summary>$F(c)=\frac{c-a}{b-a}=\frac{2}{6}=\frac13$.
+برای $R\le\frac13$: $F(x)=\frac{(x-a)^2}{(b-a)(c-a)}$ ⇒ $X=1+\sqrt{12R}$؛ با $R=0.2$: $X=1+\sqrt{2.4}=2.549$.
+برای $R&gt;\frac13$: $F(x)=1-\frac{(b-x)^2}{(b-a)(b-c)}$ ⇒ $X=7-\sqrt{24(1-R)}$؛ با $R=0.7$: $X=7-\sqrt{7.2}=4.317$.</details></div>
+
+<div class="exercise"><div class="et">تمرین ۶<span class="lvl l3">🟠 امتحانی</span></div>
+با $R_1=0.5$، $R_2=0.25$ دو متغیر $N(5,9)$ بساز.
+<details><summary>راه‌حل</summary>$B=\sqrt{-2\ln0.5}=1.1774$، زاویه $2\pi(0.25)=\pi/2$. $Z_1=1.1774\cos(\pi/2)=0$، $Z_2=1.1774$. با $\sigma=3$: $X_1=5$، $X_2=5+3(1.1774)=8.532$.</details></div>
+
+<div class="exercise"><div class="et">تمرین ۷<span class="lvl l3">🟠 امتحانی</span></div>
+در روش پذیرش–رد برای $f(x)=\frac32x^2$ روی $[-1,1]$ با $t(x)=\frac32$، احتمال پذیرش و میانگین تعداد زوج $(R_1,R_2)$ برای هر $X$ چقدر است؟ شرط پذیرش را بنویس.
+<details><summary>راه‌حل</summary>$c=\int_{-1}^{1}\frac32dx=3$، پس احتمال پذیرش $1/3$ و میانگین ۳ زوج. $Y=-1+2R_1$، شرط: $R_2\le f(Y)/t(Y)=Y^2$.</details></div>
+</section>
+
+<section id="quiz"><h2><span class="num">10</span> تست</h2><div class="quiz"></div></section>
+
+<!-- ===================================================== 11 -->
+<section id="summary">
+<h2><span class="num">11</span> جمع‌بندی و اصطلاح‌نامه</h2>
+<div class="box note"><div class="bt">۶ چیزی که باید یادت بماند</div>
+<ol>
+<li>تبدیل معکوس: $X=F^{-1}(R)$. چهار قدم: CDF، $F(X)=R$، حل، تولید.</li>
+<li>نمایی $-\frac1\lambda\ln(1-R)$ · یکنواخت $a+(b-a)R$ · وایبول $\alpha[-\ln(1-R)]^{1/\beta}$ · مثلثی دو تکه با مرز $F(\text{mode})$.</li>
+<li>تجربی پیوسته: $a_i=\frac{x_{(i)}-x_{(i-1)}}{c_i-c_{i-1}}$ و $X=x_{(i-1)}+a_i(R-c_{i-1})$.</li>
+<li>گسسته: $X=x_i$ وقتی $F(x_{i-1})&lt;R\le F(x_i)$. هندسی $\lceil\ln(1-R)/\ln(1-p)\rceil$.</li>
+<li>پذیرش–رد: کارایی = احتمال پذیرش. پواسون: $R$ها را ضرب کن تا زیر $e^{-\alpha}$ برود؛ جواب = تعداد ضرب‌ها منهای یک.</li>
+<li>Box–Muller: $\sqrt{-2\ln R_1}\cos/\sin(2\pi R_2)$، بعد $\mu+\sigma Z$. ارلانگ: $-\frac{1}{k\theta}\ln\prod R_i$.</li>
+</ol></div>
+<div class="box tip"><div class="bt">⏭ جلسه‌ی بعد</div>جلسه‌ی ۱۵ (جزوه PART7، فصل ۸): مدل‌های صف. همان متغیرهای نمایی که امروز ساختی، ورودی صف M/M/1 می‌شوند.</div>
+<div class="gloss">
+<div><b>random variate</b>: متغیر تصادفی تولیدشده (نمونه از یک توزیع)</div>
+<div><b>inverse-transform technique</b>: روش تبدیل معکوس</div>
+<div><b>acceptance-rejection technique</b>: روش پذیرش–رد</div>
+<div><b>thinning</b>: تُنُک‌سازی (حذف بخشی از نمونه‌ها)</div>
+<div><b>table-lookup</b>: جدول جست‌وجو</div>
+<div><b>empirical distribution</b>: توزیع تجربی</div>
+<div><b>slope</b>: شیب</div>
+<div><b>direct transformation</b>: تبدیل مستقیم</div>
+<div><b>convolution</b>: کانولوشن (جمع متغیرهای مستقل)</div>
+<div><b>efficiency</b>: کارایی</div>
+</div>
+</section>
+</main>
+
+<script>
+const R=String.raw;
+window.QUIZ=[
+{q:R`مولد تبدیل معکوس نمایی با نرخ $\lambda$ کدام است؟`,
+ o:[R`$X=-\frac{1}{\lambda}\ln(1-R)$`,R`$X=-\lambda\ln(1-R)$`,R`$X=\frac{1}{\lambda}e^{-R}$`,R`$X=1-e^{-\lambda R}$`],a:0,
+ e:R`$1-e^{-\lambda X}=R$ ⇒ $X=-\ln(1-R)/\lambda$. گزینه‌ی دوم برای «میانگین $\lambda$» درست است.`},
+{q:R`چرا می‌شود به‌جای $\ln(1-R)$ نوشت $\ln R$؟`,
+ o:[R`چون $1-R$ هم $U(0,1)$ است`,`چون این دو عدد برابرند`,`چون لگاریتم زوج است`,`نمی‌شود`],a:0,
+ e:R`توزیع $1-R$ همان توزیع $R$ است، پس توزیع خروجی عوض نمی‌شود؛ ولی با یک $R$ مشخص عدد متفاوت درمی‌آید.`},
+{q:R`در مثال ۵ (محموله‌ها، $F$: 0.5، 0.8، 1)، $R=0.8$ به کدام $X$ می‌رود؟`,
+ o:[`1`,`2`,`0`,`تعریف‌نشده`],a:0,
+ e:R`قاعده $F(x_{i-1})&lt;R\le F(x_i)$ است؛ $0.5&lt;0.8\le0.8$ ⇒ $X=1$.`},
+{q:R`در روش پذیرش–رد برای $U(1/4,1)$، به‌طور میانگین چند $R$ برای هر $X$ مصرف می‌شود؟`,
+ o:[`4/3`,`3/4`,`4`,`1`],a:0,
+ e:R`احتمال پذیرش $3/4$؛ تعداد تلاش هندسی با میانگین $1/(3/4)=4/3$.`},
+{q:R`در مولد پواسون با $\alpha=0.2$: $R_1=0.9$، $R_2=0.95$، $R_3=0.5$. $N$ چند است؟`,
+ o:[`2`,`3`,`1`,`0`],a:0,
+ e:R`$P$: ۰٫۹ (≥۰٫۸۱۸۷) ⇒ ۰٫۸۵۵ (≥) ⇒ ۰٫۴۲۸ (<) ⇒ بعد از ۳ ضرب پذیرفته شد، پس $N=3-1=2$.`},
+{q:R`در Box–Muller، $B^2=Z_1^2+Z_2^2$ چه توزیعی دارد؟`,
+ o:[R`نمایی با میانگین ۲ ($\chi^2_2$)`,`نرمال استاندارد`,`یکنواخت`,`نمایی با میانگین ۱/۲`],a:0,
+ e:R`$\chi^2$ با ۲ درجه آزادی همان نمایی با $\lambda=1/2$ (میانگین ۲) است، پس $B^2=-2\ln R$.`},
+{q:R`برای $N(10,4)$ از $Z=1.11$ چه $X$ی درمی‌آید؟`,
+ o:[`12.22`,`14.44`,`11.11`,`10.55`],a:0,
+ e:R`$\sigma=2$ ⇒ $X=10+2(1.11)=12.22$. ضرب در واریانس (۴) اشتباه رایج است.`},
+{q:R`ارلانگ با $k=2$ و میانگین کل ۸. فرمول مولد؟`,
+ o:[R`$X=-4\ln(R_1R_2)$`,R`$X=-8\ln(R_1R_2)$`,R`$X=-2\ln(R_1R_2)$`,R`$X=-4\ln R_1-8\ln R_2$`],a:0,
+ e:R`هر نمایی میانگین $8/2=4$ دارد؛ $-4\ln R_1-4\ln R_2=-4\ln(R_1R_2)$.`},
+{q:`کدام توزیع با تبدیل معکوس «فرم بسته» ندارد؟`,
+ o:[`نرمال`,`وایبول`,`مثلثی`,`یکنواخت`],a:0,
+ e:R`CDF نرمال انتگرال بسته ندارد (اسلاید ۷٫۲۱)؛ برای همین Box–Muller.`},
+{q:R`توزیع تجربی پیوسته از ۱۰۰ داده بین ۰٫۲۵ و ۲ ساخته شده. بیشترین عددی که می‌تواند تولید کند؟`,
+ o:[`2`,`بی‌نهایت`,`بزرگ‌ترین داده به‌علاوه‌ی یک شیب`,`1`],a:0,
+ e:R`درون‌یابی هیچ‌وقت از بازه‌ی داده بیرون نمی‌رود؛ همین محدودیت توزیع تجربی است.`}
+];
+
+window.PAGE_INIT=function(ML){
+  const fa=ML.fa, c=v=>ML.css(v);
+  const el=document.getElementById("w-inv");
+  ML.shell(el,"🔧 تبدیل معکوس، زنده","R را تغییر بده و ببین روی CDF به کدام X می‌رسد. N عدد با همین فرمول تولید می‌شود و هیستوگرامشان روی چگالی نظری می‌نشیند.");
+  const D={
+    exp:{name:"نمایی λ=0.5",lo:0,hi:10,F:x=>1-Math.exp(-0.5*x),inv:r=>-Math.log(1-r)/0.5,f:x=>0.5*Math.exp(-0.5*x),txt:"X = −ln(1−R)/0.5"},
+    uni:{name:"یکنواخت [3,7]",lo:2,hi:8,F:x=>Math.min(1,Math.max(0,(x-3)/4)),inv:r=>3+4*r,f:x=>(x>=3&&x<=7)?0.25:0,txt:"X = 3 + 4R"},
+    wei:{name:"وایبول α=2، β=1.5",lo:0,hi:6,F:x=>1-Math.exp(-Math.pow(x/2,1.5)),inv:r=>2*Math.pow(-Math.log(1-r),1/1.5),f:x=>x<=0?0:1.5/2*Math.pow(x/2,0.5)*Math.exp(-Math.pow(x/2,1.5)),txt:"X = 2·(−ln(1−R))^(1/1.5)"},
+    tri:{name:"مثلثی (0,1,2)",lo:0,hi:2,F:x=>x<=0?0:x<=1?x*x/2:x<=2?1-(2-x)*(2-x)/2:1,inv:r=>r<=0.5?Math.sqrt(2*r):2-Math.sqrt(2*(1-r)),f:x=>x<0||x>2?0:x<=1?x:2-x,txt:"X = √(2R)  یا  2 − √(2(1−R))"},
+    emp:{name:"تجربی (مثال ۳)",lo:0,hi:3,xs:[0,0.8,1.24,1.45,1.83,2.76],txt:"X = x(i−1) + aᵢ(R − (i−1)/5)"}
+  };
+  const E=D.emp;
+  E.F=x=>{const xs=E.xs; if(x<=0) return 0; if(x>=xs[5]) return 1; for(let i=1;i<=5;i++) if(x<=xs[i]) return (i-1)/5+(x-xs[i-1])/(xs[i]-xs[i-1])*0.2; return 1;};
+  E.inv=r=>{const i=Math.max(1,Math.ceil(r*5)); return E.xs[i-1]+(E.xs[i]-E.xs[i-1])/0.2*(r-(i-1)/5);};
+  E.f=x=>{const xs=E.xs; for(let i=1;i<=5;i++) if(x>xs[i-1]&&x<=xs[i]) return 0.2/(xs[i]-xs[i-1]); return 0;};
+  const S={d:"exp",r:0.71,N:500,seed:3};
+  function rng(seed){ let a=seed>>>0; return ()=>{ a|=0; a=a+0x6D2B79F5|0; let t=Math.imul(a^a>>>15,1|a); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; }
+  const ctr=ML.h("div",{class:"controls"});
+  const lab=ML.h("label",{},"توزیع: "); const s=ML.h("select");
+  for(const k in D){ const o=ML.h("option",{value:k},D[k].name); s.append(o); }
+  s.value=S.d; s.onchange=()=>{S.d=s.value; draw();}; lab.append(s);
+  ctr.append(lab,
+    ML.slider("R",0.01,0.99,0.01,S.r,v=>{S.r=v;draw();},v=>fa(v.toFixed(2))),
+    ML.slider("تعداد N",50,5000,50,S.N,v=>{S.N=v;draw();},v=>fa(v)));
+  const b=ML.h("button",{class:"btn ghost",type:"button"},"🎲 بذر تازه"); b.onclick=()=>{S.seed++;draw();}; ctr.append(b);
+  const row=ML.h("div",{class:"canvases"}); const cv1=ML.h("canvas"), cv2=ML.h("canvas"); row.append(cv1,cv2);
+  const ro=ML.h("div",{class:"readout"});
+  el.append(ctr,row,ro);
+  function draw(){
+    const d=D[S.d];
+    const P=new ML.Plot(cv1,[d.lo,d.hi],[0,1],{l:40,b:30,t:12,r:10});
+    P.axes("x","F(x)",{ystep:0.25,yfmt:v=>fa(v.toFixed(2)),xfmt:v=>fa(+v.toFixed(1))});
+    const pts=[]; for(let i=0;i<=300;i++){const x=d.lo+(d.hi-d.lo)*i/300; pts.push([x,d.F(x)]);}
+    P.line(pts,c("--plot-c1"),2.2);
+    const X=d.inv(S.r);
+    P.line([[d.lo,S.r],[X,S.r]],c("--plot-c2"),2,[5,4]);
+    P.line([[X,S.r],[X,0]],c("--plot-c2"),2,[5,4]);
+    P.dot(X,S.r,c("--plot-c2"),5);
+    P.text(X,0.06,"X = "+X.toFixed(3),c("--plot-c2"),"center",0);
+    const g=rng(S.seed*7919+11), xs=[]; for(let i=0;i<S.N;i++) xs.push(d.inv(g()));
+    const nb=30, w=(d.hi-d.lo)/nb, cnt=new Array(nb).fill(0);
+    xs.forEach(x=>{const j=Math.floor((x-d.lo)/w); if(j>=0&&j<nb) cnt[j]++;});
+    const dens=cnt.map(k=>k/(S.N*w));
+    let fmax=0; for(let i=0;i<=300;i++){const x=d.lo+(d.hi-d.lo)*i/300; fmax=Math.max(fmax,d.f(x));}
+    const ymax=Math.max(fmax,...dens)*1.15;
+    const Q=new ML.Plot(cv2,[d.lo,d.hi],[0,ymax],{l:40,b:30,t:12,r:10});
+    Q.axes("x","چگالی",{xfmt:v=>fa(+v.toFixed(1)),yfmt:v=>fa(+v.toFixed(2))});
+    dens.forEach((h,j)=>Q.bar(d.lo+(j+0.5)*w,w*0.92,0,h,ML.alpha(c("--plot-c1"),0.55)));
+    const fp=[]; for(let i=0;i<=300;i++){const x=d.lo+(d.hi-d.lo)*i/300; fp.push([x,d.f(x)]);}
+    Q.line(fp,c("--plot-c2"),2.2);
+    const mean=xs.reduce((a,b)=>a+b,0)/xs.length;
+    ro.innerHTML=`فرمول: <span class="ltr mono">${d.txt}</span> · با R = ${fa(S.r.toFixed(2))} ⇒ X = ${fa(X.toFixed(3))} · میانگین نمونه‌ی ${fa(S.N)}تایی: ${fa(mean.toFixed(3))}`;
+  }
+  ML.onResize(cv1,draw); ML.onResize(cv2,draw);
+  draw();
+};
+</script>
+</body></html>

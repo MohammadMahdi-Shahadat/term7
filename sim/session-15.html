@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>جلسه ۱۵ · مدل‌های صف (۱): نمادگذاری کندال، معیارها، قانون لیتل، M/G/1 و M/M/1</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css"><link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/katex/katex.min.js"></script><script defer src="assets/katex/auto-render.min.js"></script><script defer src="assets/app.js"></script>
+<style>
+.kstab td,.kstab th{text-align:center;font-family:var(--mono);font-size:.86em;white-space:nowrap;padding:6px 8px}
+.kstab th{background:var(--ink);color:var(--bg);font-family:"Vazirmatn",Tahoma,sans-serif;font-weight:700}
+.kstab td.mx{background:var(--event-soft);color:var(--event);font-weight:800}
+.kstab td:first-child{font-family:"Vazirmatn",Tahoma,sans-serif}
+</style>
+</head>
+<body data-session="15">
+<main>
+<section class="hero">
+  <div class="kicker">جلسه‌ی ۱۵ از ۲۰ · بخش ج · برای میان‌ترم ۱۵ آذر</div>
+  <h1>مدل‌های صف (۱): <span class="hl">کندال، قانون لیتل، M/G/1 و M/M/1</span></h1>
+  <p class="lead">فصل ۸ جزوه دو کار می‌کند: یاد می‌دهد از خروجی یک شبیه‌سازی معیارهای عملکرد صف ($L$، $L_Q$، $w$، $w_Q$، $\rho$) را <b>تخمین</b> بزنی، و برای صف‌های ساده فرمول بسته می‌دهد تا جواب شبیه‌سازی را با آن چک کنی. این جلسه نیمه‌ی اول است: مشخصات صف، معیارها از روی نمودار، قانون لیتل، بهره‌وری، و صف‌های تک‌سرور.</p>
+  <div class="meta"><span>⏱ زمان پیشنهادی: ۹۰ دقیقه</span><span>📚 منبع: جزوه PART7 (Ch.8 · Queueing Models) ص ۱ تا ۴۵ · Banks ویرایش ۵ فصل ۶</span><span class="hot">در مباحث میان‌ترم</span></div>
+  <div class="goals"><b>بعد از این جلسه باید بتوانی:</b>
+    <ul>
+      <li>اجزای یک صف را نام ببری (جمعیت، ظرفیت، فرایند ورود، رفتار و نظم صف، مکانیزم خدمت) و نماد $A/B/c/N/K$ را بخوانی و بنویسی.</li>
+      <li>از نمودار $L(t)$ مقدارهای $\hat L$ و $\hat L_Q$ را با میانگین زمان‌وزن، و از زمان‌های ورود و خروج $\hat w$ و $\hat w_Q$ را حساب کنی.</li>
+      <li>قانون لیتل را روی کل سیستم، صف و سرور به کار ببری.</li>
+      <li>فرمول‌های M/G/1 و M/M/1 را بدون اشتباه استفاده کنی و اثر $\rho$ و واریانس خدمت را توضیح بدهی.</li>
+    </ul></div>
+  <nav class="toc"></nav>
+</section>
+
+<!-- ===================================================== 01 -->
+<section id="chars">
+<h2 data-short="مشخصات صف"><span class="num">01</span> مشخصات یک سیستم صف <span class="tag core">جزوه</span></h2>
+<p><b>مشتری</b> هر چیزی است که برای خدمت می‌آید (آدم، ماشین، بسته‌ی شبکه، کار CPU) و <b>سرور</b> هر منبعی که خدمت می‌دهد (صندوق‌دار، تعمیرکار، باند فرودگاه، روتر).</p>
+<div class="tablewrap"><table>
+<tr><th>مشخصه</th><th>معنی و مثال</th></tr>
+<tr><td><b>جمعیت فراخوان</b> (calling population)</td><td><b>نامحدود</b>: آمدن یک نفر نرخ ورود بقیه را عوض نمی‌کند (مشتری‌های بانک). <b>محدود</b>: جمعیت کوچک است و هرچه بیشتر داخل سیستم باشند، نرخ ورود کم‌تر می‌شود (۵ ماشین و یک تعمیرکار). در مدل محدود، مشتری بیرون از سیستم «در انتظار» (pending) است و «زمان کار» (runtime) فاصله‌ی خروج تا ورود بعدی است.</td></tr>
+<tr><td><b>ظرفیت سیستم</b></td><td>محدود (کارواش با جای ۱۰ ماشین؛ وقتی پر است، ورودی برمی‌گردد) یا نامحدود (صف بلیت کنسرت).</td></tr>
+<tr><td><b>فرایند ورود</b></td><td>تصادفی (مهم‌ترین: پواسون با نرخ $\lambda$، یعنی زمان بین ورود نمایی با میانگین $1/\lambda$)، زمان‌بندی‌شده (نوبت دکتر، پروازها)، یا «همیشه یک مشتری هست» (ماشینی که مواد اولیه‌اش تمام نمی‌شود).</td></tr>
+<tr><td><b>رفتار صف</b></td><td><b>Balk</b>: صف را می‌بیند و نمی‌آید. <b>Renege</b>: وارد می‌شود ولی خسته می‌شود و می‌رود. <b>Jockey</b>: از صفی به صف کوتاه‌تر می‌پرد.</td></tr>
+<tr><td><b>نظم صف</b></td><td>FIFO، LIFO، SIRO (ترتیب تصادفی)، SPT (کوتاه‌ترین خدمت اول)، PR (اولویت).</td></tr>
+<tr><td><b>مکانیزم خدمت</b></td><td>زمان‌های خدمت $S_1,S_2,\dots$ معمولاً IID (نمایی، وایبول، گاما، لگ‌نرمال، نرمال بریده)؛ هر مرکز خدمت $c$ سرور موازی دارد و مشتری سر صف اولین سرور آزاد را می‌گیرد.</td></tr>
+</table></div>
+<div class="box warn"><div class="bt">⚠ Balk در برابر Renege</div><p>تفاوت در لحظه‌ی تصمیم است: balk <b>قبل از ورود</b> (صف را دید و رفت)، renege <b>بعد از ورود</b> (مدتی ماند و رفت). سؤال تستی محبوب.</p></div>
+</section>
+
+<!-- ===================================================== 02 -->
+<section id="kendall">
+<h2 data-short="نماد کندال"><span class="num">02</span> نمادگذاری کندال <span class="tag core">جزوه</span> <span class="tag exam">امتحانی</span></h2>
+$$A\,/\,B\,/\,c\,/\,N\,/\,K$$
+<p>$A$ توزیع زمان بین ورود، $B$ توزیع زمان خدمت، $c$ تعداد سرور موازی، $N$ ظرفیت سیستم (صف + در حال خدمت)، $K$ اندازه‌ی جمعیت. $N$ و $K$ اگر بی‌نهایت باشند نوشته نمی‌شوند.</p>
+<p>نمادهای $A$ و $B$: <b>M</b> نمایی (مارکوف)، <b>D</b> ثابت، <b>$E_k$</b> ارلانگ مرتبه‌ی $k$، <b>H</b> ابرنمایی، <b>G</b> دلخواه.</p>
+<ul>
+<li>$M/M/1/\infty/\infty=M/M/1$: یک سرور، ورود و خدمت نمایی، ظرفیت و جمعیت نامحدود.</li>
+<li>$G/G/1/5/5$: یک سرور، ظرفیت ۵، جمعیت ۵.</li>
+<li>$M/M/5/20/1500/\text{FIFO}$: پنج سرور، ظرفیت ۲۰، جمعیت ۱۵۰۰، نظم FIFO.</li>
+</ul>
+<div class="box tip"><div class="bt">💡 دام ظرفیت</div><p>$N$ ظرفیت <b>کل سیستم</b> است، نه طول صف. در $M/M/1/3$ حداکثر ۲ نفر در صف می‌ایستند و یک نفر در خدمت است. همیشه $N\ge c$ و همیشه $N\le K$ معنی دارد.</p></div>
+</section>
+
+<!-- ===================================================== 03 -->
+<section id="measures">
+<h2 data-short="معیارها از شبیه‌سازی"><span class="num">03</span> معیارهای بلندمدت و تخمینشان <span class="tag core">جزوه</span> <span class="tag exam">امتحانی</span></h2>
+<div class="tablewrap"><table class="kstab">
+<tr><th>نماد</th><th>معنی</th><th>نوع تخمین</th></tr>
+<tr><td>$L$</td><td>میانگین زمانیِ تعداد در سیستم</td><td>میانگین زمان‌وزن</td></tr>
+<tr><td>$L_Q$</td><td>میانگین زمانیِ تعداد در صف</td><td>میانگین زمان‌وزن</td></tr>
+<tr><td>$w$</td><td>میانگین زمان هر مشتری در سیستم</td><td>میانگین نمونه‌ای</td></tr>
+<tr><td>$w_Q$</td><td>میانگین زمان هر مشتری در صف</td><td>میانگین نمونه‌ای</td></tr>
+<tr><td>$\rho$</td><td>بهره‌وری سرور (کسر زمان مشغول)</td><td>میانگین زمان‌وزن</td></tr>
+</table></div>
+
+<h3>میانگین زمان‌وزن</h3>
+<p>اگر $T_i$ کل زمانی در $[0,T]$ باشد که دقیقاً $i$ مشتری در سیستم بوده‌اند:
+$$\hat L=\frac1T\sum_{i=0}^{\infty}iT_i=\frac1T\int_0^TL(t)\,dt\;\xrightarrow{T\to\infty}\;L.$$
+یعنی سطح زیر نمودار پله‌ای $L(t)$ تقسیم بر طول بازه. برای صف: $L_Q(t)=0$ اگر $L(t)=0$، و $L(t)-1$ اگر $L(t)\ge1$ (در صف تک‌سرور).</p>
+
+<h3>میانگین نمونه‌ای</h3>
+$$\hat w=\frac1N\sum_{i=1}^{N}W_i,\qquad W_i=D_i-A_i;\qquad \hat w_Q=\frac1N\sum_{i=1}^{N}W_i^Q.$$
+
+<div class="box ex"><div class="bt">مثال ۱ (اسلاید‌های G/G/1/N/K) — ۵ مشتری در ۲۰ واحد زمان</div>
+<p>از نمودار: $T_0=3$، $T_1=12$، $T_2=4$، $T_3=1$ (جمع ۲۰).</p>
+$$\hat L=\frac{0(3)+1(12)+2(4)+3(1)}{20}=\frac{23}{20}=1.15$$
+<p>برای صف: وقتی ۲ نفرند ۱ نفر در صف است (۴ واحد)، وقتی ۳ نفرند ۲ نفر (۱ واحد):
+$\hat L_Q=\frac{0(15)+1(4)+2(1)}{20}=0.3$.</p>
+<p>زمان در سیستم ($D_i-A_i$): $2,\ 8-3,\ 10-5,\ 14-7,\ 20-16$، یعنی $2,5,5,7,4$:
+$\hat w=\frac{23}{5}=4.6$. زمان در صف: $0,0,3,3,0$ ⇒ $\hat w_Q=1.2$.</p>
+<p>کنترل با لیتل: $\hat\lambda=5/20=0.25$، $\hat\lambda\hat w=0.25\times4.6=1.15=\hat L$ ✓ و $0.25\times1.2=0.3=\hat L_Q$ ✓.</p></div>
+<div class="box mistake"><div class="bt">❌ اشتباه رایج</div><p>$\hat L$ را با میانگین ساده‌ی مقدارهای $L(t)$ در لحظه‌های رویداد حساب کردن. باید هر سطح را در <b>مدت</b> ماندن در آن سطح ضرب کنی.</p></div>
+</section>
+
+<!-- ===================================================== 04 -->
+<section id="little">
+<h2 data-short="قانون لیتل"><span class="num">04</span> قانون لیتل (معادله‌ی بقا) <span class="tag core">جزوه</span> <span class="tag exam">امتحانی</span></h2>
+<div class="box thm"><div class="bt">قانون لیتل</div>
+$$L=\lambda\,w\qquad\text{(و به‌همین ترتیب } L_Q=\lambda w_Q\text{)}$$
+<p>میانگین تعداد در سیستم = نرخ ورود × میانگین زمان در سیستم. برای تقریباً هر سیستم یا زیرسیستمی برقرار است، مستقل از تعداد سرور، نظم صف و توزیع‌ها. سیستم را جعبه‌ی سیاه ببین: فقط ورود و خروج مهم است.</p></div>
+<p>از لیتل و $w=w_Q+\frac1\mu$ همه‌ی معیارها از یکی به دست می‌آیند:
+$$w=\frac{L}{\lambda},\qquad w_Q=w-\frac1\mu,\qquad L_Q=\lambda w_Q,\qquad L-L_Q=\frac{\lambda}{\mu}.$$</p>
+<div class="box warn"><div class="bt">⚠ کدام λ؟</div><p>در سیستم با ظرفیت محدود، باید نرخ <b>ورود مؤثر</b> $\lambda_e$ (کسانی که واقعاً وارد می‌شوند) را بگذاری، نه $\lambda$. جلسه‌ی ۱۶.</p></div>
+</section>
+
+<!-- ===================================================== 05 -->
+<section id="util">
+<h2 data-short="بهره‌وری و هزینه"><span class="num">05</span> بهره‌وری سرور و هزینه <span class="tag core">جزوه</span></h2>
+<p>برای هر صف تک‌سرور پایدار ($G/G/1$): میانگین تعداد در سرور $L_s=\rho$ و
+$$\rho=\lambda\,E(S)=\frac{\lambda}{\mu}&lt;1.$$
+اگر $\lambda&gt;\mu$ صف ناپایدار است و بهره‌وری بلندمدت ۱ می‌شود.</p>
+<p>برای $c$ سرور موازی ($G/G/c$): میانگین تعداد سرورهای مشغول $L_s=\lambda/\mu$ با $0\le L_s\le c$، و
+$$\rho=\frac{L_s}{c}=\frac{\lambda}{c\mu},\qquad\text{پایداری: }\lambda&lt;c\mu.$$</p>
+<div class="box ex"><div class="bt">مثال ۲ — دکتر (D/G/1)</div>
+<p>بیماران دقیقاً هر ۱۰ دقیقه می‌آیند. زمان ویزیت ۹ دقیقه با احتمال ۰٫۹ و ۱۲ دقیقه با احتمال ۰٫۱. $E(S)=9.3$، $V(S)=0.81$، $\rho=0.93&lt;1$.</p>
+<p>با این‌که $\rho&lt;1$ است، یک ویزیت ۱۲ دقیقه‌ای صف موقت می‌سازد. در D/D/1 با همین $\rho$ صف هیچ‌وقت شکل نمی‌گرفت: <b>تغییرپذیری</b> صف می‌سازد، نه فقط $\rho$.</p></div>
+<div class="box note"><div class="bt">هزینه</div>
+<p>اگر هر مشتری در صف ساعتی ۱۰ دلار هزینه داشته باشد: هزینه‌ی هر مشتری $10\,\hat w_Q$ و هزینه‌ی هر ساعت $10\hat\lambda\hat w_Q=10\hat L_Q$ (باز هم لیتل). اگر هر سرور مشغول ساعتی ۵ دلار هزینه داشته باشد: کل $5c\rho$.</p></div>
+</section>
+
+<!-- ===================================================== 06 -->
+<section id="mg1">
+<h2 data-short="M/G/1"><span class="num">06</span> صف M/G/1 <span class="tag core">جزوه</span> <span class="tag exam">امتحانی</span></h2>
+<p>ورود پواسون با نرخ $\lambda$، خدمت با میانگین $1/\mu$ و واریانس $\sigma^2$ (توزیع دلخواه)، $\rho=\lambda/\mu&lt;1$:</p>
+$$P_0=1-\rho,\qquad L_Q=\frac{\rho^2(1+\sigma^2\mu^2)}{2(1-\rho)}=\frac{\lambda^2(1/\mu^2+\sigma^2)}{2(1-\rho)},$$
+$$L=\rho+L_Q,\qquad w_Q=\frac{\lambda(1/\mu^2+\sigma^2)}{2(1-\rho)},\qquad w=\frac1\mu+w_Q.$$
+<p>(فرمول پولاچک–خینچین.) برای $P_1,P_2,\dots$ فرمول ساده‌ای نیست.</p>
+<div class="box ex"><div class="bt">مثال ۳ (اسلاید Able و Baker)</div>
+<p>$\lambda=2$ در ساعت $=1/30$ در دقیقه.</p>
+<p><b>Able</b>: $1/\mu=24$، $\sigma^2=400$، $\rho=0.8$:
+$L_Q=\frac{(1/30)^2(24^2+400)}{2(0.2)}=\frac{976/900}{0.4}=2.711$. احتمال این‌که مشتری Able را بیکار ببیند: $P_0=20\%$.</p>
+<p><b>Baker</b>: $1/\mu=25$، $\sigma^2=4$، $\rho=5/6$:
+$L_Q=\frac{(1/30)^2(625+4)}{2(1/6)}=2.097$. $P_0=16.7\%$.</p>
+<p>Able سریع‌تر است ولی صفش حدود ۳۰٪ بلندتر است، چون واریانسش خیلی بیشتر است.</p></div>
+
+<h3>اثر تغییرپذیری: ضریب تغییرات</h3>
+<p>$(cv)^2=\frac{V(S)}{E(S)^2}=\sigma^2\mu^2$. برای نمایی $cv=1$. پس
+$$L_Q=\underbrace{\frac{\rho^2}{1-\rho}}_{L_Q\text{ در }M/M/1}\cdot\underbrace{\frac{1+(cv)^2}{2}}_{\text{اصلاح برای خدمت غیرنمایی}}.$$</p>
+<div class="box ex"><div class="bt">مثال ۴ — همان $\rho$، سه واریانس</div>
+<p>$\lambda=4$ در ساعت، میانگین خدمت ۱۲ دقیقه ($\rho=0.8$):</p>
+<div class="tablewrap"><table class="kstab">
+<tr><th>خدمت</th><th>$cv$</th><th>$L_Q$</th><th>$w_Q$ (دقیقه)</th></tr>
+<tr><td>ثابت (M/D/1)</td><td>0</td><td>1.6</td><td>24</td></tr>
+<tr><td>انحراف معیار ۶ دقیقه</td><td>0.5</td><td>2.0</td><td>30</td></tr>
+<tr><td>نمایی (M/M/1)</td><td>1</td><td class="mx">3.2</td><td class="mx">48</td></tr>
+</table></div>
+<p>M/D/1 دقیقاً نصف M/M/1 است. برای کوتاه کردن صف یا $\rho$ را کم کن یا واریانس خدمت را.</p></div>
+</section>
+
+<!-- ===================================================== 07 -->
+<section id="mm1">
+<h2 data-short="M/M/1"><span class="num">07</span> صف M/M/1 <span class="tag core">جزوه</span> <span class="tag exam">امتحانی</span></h2>
+<p>M/G/1 با $\sigma^2=1/\mu^2$:</p>
+$$P_n=(1-\rho)\rho^n,\qquad L=\frac{\lambda}{\mu-\lambda}=\frac{\rho}{1-\rho},\qquad w=\frac{1}{\mu-\lambda},$$
+$$L_Q=\frac{\lambda^2}{\mu(\mu-\lambda)}=\frac{\rho^2}{1-\rho},\qquad w_Q=\frac{\lambda}{\mu(\mu-\lambda)}.$$
+<p>کی مناسب است؟ وقتی انحراف معیار زمان خدمت تقریباً برابر میانگینش باشد.</p>
+<div class="box ex"><div class="bt">مثال ۵ (اسلاید آرایشگاه تک‌صندلی) — $\lambda=2$، $\mu=3$ در ساعت</div>
+<p>$\rho=\frac23$، $P_0=\frac13$، $P_1=\frac13\cdot\frac23=\frac29$، $P_2=\frac{4}{27}$، $P_3=\frac{8}{81}$ ⇒ $P(L\ge4)=1-\sum_{0}^{3}P_n=\frac{16}{81}$.</p>
+<p>$L=\frac{2}{3-2}=2$، $w=\frac L\lambda=1$ ساعت، $w_Q=1-\frac13=\frac23$ ساعت، $L_Q=\frac{4}{3}$. کنترل: $L_Q+\rho=\frac43+\frac23=2=L$ ✓.</p></div>
+<div class="box ex"><div class="bt">مثال ۶ — رشد غیرخطی ($\mu=10$ در ساعت)</div>
+<div class="tablewrap"><table class="kstab">
+<tr><th>$\lambda$</th><td>5</td><td>6</td><td>7.2</td><td>8.64</td><td>10</td></tr>
+<tr><th>$\rho$</th><td>0.5</td><td>0.6</td><td>0.72</td><td>0.864</td><td>1</td></tr>
+<tr><th>$L$</th><td>1.0</td><td>1.5</td><td>2.57</td><td>6.35</td><td>∞</td></tr>
+<tr><th>$w$</th><td>0.2</td><td>0.25</td><td>0.36</td><td class="mx">0.735</td><td>∞</td></tr>
+</table></div>
+<p>هر بار ۲۰٪ به $\lambda$ اضافه شده، ولی $L$ از ۲٫۵۷ به ۶٫۳۵ پریده. نزدیک $\rho=1$ هر ذره بار اضافه صف را منفجر می‌کند. (جزوه در این جدول $w=0.730$ نوشته؛ دقیقش $1/(10-8.64)=0.735$ است.)</p></div>
+</section>
+
+<!-- ===================================================== 08 -->
+<section id="lab">
+<h2 data-short="ماشین‌حساب"><span class="num">08</span> ماشین‌حساب M/G/1 <span class="tag book">تکمیلی</span></h2>
+<p>$\lambda$، میانگین خدمت و ضریب تغییرات را عوض کن. منحنی $L_Q$ بر حسب $\rho$ را برای $cv$ فعلی و برای نمایی ($cv=1$) و ثابت ($cv=0$) ببین. با $cv=1$ عددها همان M/M/1 است.</p>
+<div id="w-mg1"></div>
+</section>
+
+<!-- ===================================================== 09 -->
+<section id="slides">
+<h2 data-short="خطاهای جزوه"><span class="num">09</span> نکته‌ها و خطاهای جزوه <span class="tag core">جزوه</span></h2>
+<div class="box mistake"><div class="bt">❌ در PART7 (نیمه‌ی اول)</div>
+<ol>
+<li><b>اسلاید Steady-State Markovian:</b> نوشته «mean arrival rate = 1/λ». نرخ ورود $\lambda$ است؛ $1/\lambda$ <b>میانگین زمان بین ورود</b> است.</li>
+<li><b>جدول M/M/1 با $\mu=10$:</b> برای $\lambda=8.64$ نوشته $w=0.730$ و $L=6.350$؛ دقیقش $0.735$ و $6.353$.</li>
+<li><b>اسلاید Server Utilization (G/G/c):</b> «$L_S=\lambda E(S)=\lambda/\mu$» درست است ولی بهره‌وری هر سرور $\rho=L_S/c$ است؛ $L_S$ را با $\rho$ یکی نگیر.</li>
+</ol></div>
+</section>
+
+<!-- ===================================================== 10 -->
+<section id="exam">
+<h2 data-short="مسئله‌های امتحانی"><span class="num">10</span> مسئله‌های امتحانی <span class="tag exam">امتحانی</span></h2>
+
+<div class="exercise"><div class="et">تمرین ۱<span class="lvl l1">🟢 پایه</span></div>
+نماد صفی را بنویس: ورود پواسون، خدمت ثابت، ۲ سرور، حداکثر ۱۰ نفر در کل سیستم، جمعیت نامحدود.
+<details><summary>راه‌حل</summary>$M/D/2/10$ (یا $M/D/2/10/\infty$).</details></div>
+
+<div class="exercise"><div class="et">تمرین ۲<span class="lvl l2">🟡 متوسط</span></div>
+در ۱۰ دقیقه‌ی اول یک صف تک‌سرور: ۰ تا ۲ خالی، ۲ تا ۵ یک نفر، ۵ تا ۶ دو نفر، ۶ تا ۹ سه نفر، ۹ تا ۱۰ یک نفر. $\hat L$، $\hat L_Q$ و $\hat\rho$ را حساب کن.
+<details><summary>راه‌حل</summary>$T_0=2,T_1=3+1=4,T_2=1,T_3=3$.
+$\hat L=\frac{0+4+2+9}{10}=1.5$. $\hat L_Q=\frac{1(1)+2(3)}{10}=0.7$. $\hat\rho=\frac{10-2}{10}=0.8$. کنترل: $\hat L-\hat L_Q=0.8=\hat\rho$ ✓.</details></div>
+
+<div class="exercise"><div class="et">تمرین ۳<span class="lvl l2">🟡 متوسط</span></div>
+به یک فروشگاه به‌طور میانگین ساعتی ۳۰ مشتری می‌آید و به‌طور میانگین ۱۲ نفر داخل‌اند. هر مشتری میانگین چقدر داخل می‌ماند؟
+<details><summary>راه‌حل</summary>لیتل: $w=L/\lambda=12/30=0.4$ ساعت = ۲۴ دقیقه. هیچ فرضی درباره‌ی توزیع لازم نیست.</details></div>
+
+<div class="exercise"><div class="et">تمرین ۴<span class="lvl l3">🟠 امتحانی</span></div>
+M/M/1 با $\lambda=4$ و $\mu=5$ در ساعت. $\rho$، $L$، $L_Q$، $w$، $w_Q$ و احتمال این‌که مشتری بدون انتظار خدمت بگیرد را حساب کن.
+<details><summary>راه‌حل</summary>$\rho=0.8$، $L=\frac{4}{1}=4$، $L_Q=\frac{16}{5}=3.2$، $w=1$ ساعت، $w_Q=0.8$ ساعت، $P_0=0.2$.</details></div>
+
+<div class="exercise"><div class="et">تمرین ۵<span class="lvl l3">🟠 امتحانی</span></div>
+در تمرین ۴ اگر زمان خدمت به‌جای نمایی <b>ثابت</b> ۱۲ دقیقه شود، $L_Q$ و $w$ چه می‌شوند؟
+<details><summary>راه‌حل</summary>M/D/1: $\sigma^2=0$ ⇒ $L_Q=\frac{0.64}{2(0.2)}=1.6$، $w_Q=1.6/4=0.4$ ساعت، $w=0.4+0.2=0.6$ ساعت. نصف شدن $L_Q$ فقط با حذف واریانس.</details></div>
+
+<div class="exercise"><div class="et">تمرین ۶<span class="lvl l3">🟠 امتحانی</span></div>
+در M/M/1 با $\mu=12$ در ساعت، حداکثر $\lambda$ چقدر باشد تا $w_Q\le5$ دقیقه بماند؟
+<details><summary>راه‌حل</summary>$w_Q=\frac{\lambda}{12(12-\lambda)}\le\frac{1}{12}$ ⇒ $\lambda\le12-\lambda$ ⇒ $\lambda\le6$ در ساعت ($\rho\le0.5$).</details></div>
+</section>
+
+<section id="quiz"><h2><span class="num">11</span> تست</h2><div class="quiz"></div></section>
+
+<section id="summary">
+<h2><span class="num">12</span> جمع‌بندی و اصطلاح‌نامه</h2>
+<div class="box note"><div class="bt">۶ چیزی که باید یادت بماند</div>
+<ol>
+<li>$A/B/c/N/K$: ورود، خدمت، سرور، ظرفیت کل سیستم، جمعیت. M نمایی، D ثابت، G دلخواه.</li>
+<li>$\hat L$ و $\hat L_Q$ و $\hat\rho$ میانگین <b>زمان‌وزن</b>اند (سطح زیر نمودار تقسیم بر $T$)؛ $\hat w$ و $\hat w_Q$ میانگین <b>نمونه‌ای</b>.</li>
+<li>لیتل: $L=\lambda w$، $L_Q=\lambda w_Q$، و $w=w_Q+1/\mu$، $L=L_Q+\lambda/\mu$.</li>
+<li>تک‌سرور: $\rho=\lambda/\mu&lt;1$؛ $c$ سرور: $\rho=\lambda/(c\mu)&lt;1$.</li>
+<li>M/G/1: $L_Q=\frac{\rho^2(1+\sigma^2\mu^2)}{2(1-\rho)}$. M/M/1: $L=\frac{\rho}{1-\rho}$، $w=\frac{1}{\mu-\lambda}$، $P_n=(1-\rho)\rho^n$.</li>
+<li>صف با $\rho$ غیرخطی و با واریانس خدمت خطی رشد می‌کند؛ M/D/1 نصف M/M/1.</li>
+</ol></div>
+<div class="gloss">
+<div><b>calling population</b>: جمعیت فراخوان</div>
+<div><b>system capacity</b>: ظرفیت سیستم</div>
+<div><b>balk / renege / jockey</b>: منصرف شدن پیش از ورود / ترک صف / جابه‌جایی بین صف‌ها</div>
+<div><b>queue discipline</b>: نظم صف</div>
+<div><b>Kendall notation</b>: نمادگذاری کندال</div>
+<div><b>time-weighted average</b>: میانگین زمان‌وزن</div>
+<div><b>conservation equation (Little's law)</b>: معادله‌ی بقا (قانون لیتل)</div>
+<div><b>server utilization</b>: بهره‌وری سرور</div>
+<div><b>coefficient of variation</b>: ضریب تغییرات</div>
+<div><b>statistical equilibrium / steady state</b>: تعادل آماری / حالت پایا</div>
+</div>
+</section>
+</main>
+
+<script>
+const R=String.raw;
+window.QUIZ=[
+{q:R`در نماد $M/D/3/8$، عدد ۸ یعنی چه؟`,
+ o:[`ظرفیت کل سیستم`,`طول حداکثر صف`,`اندازه‌ی جمعیت`,`تعداد سرور`],a:0,
+ e:R`چهارمین جایگاه $N$ است: ظرفیت سیستم (صف + در حال خدمت). پس حداکثر ۵ نفر در صف.`},
+{q:`مشتری صف را می‌بیند و اصلاً وارد نمی‌شود. اسمش؟`,
+ o:[`Balk`,`Renege`,`Jockey`,`SIRO`],a:0,
+ e:`Balk قبل از ورود؛ Renege بعد از ورود و مدتی انتظار.`},
+{q:R`در یک بازه‌ی ۲۰ دقیقه‌ای $T_0=5$، $T_1=10$، $T_2=5$. $\hat L$؟`,
+ o:[`1`,`1.5`,`0.75`,`2`],a:0,
+ e:R`$(0\cdot5+1\cdot10+2\cdot5)/20=20/20=1$.`},
+{q:R`قانون لیتل $L=\lambda w$ به چه شرطی نیاز دارد؟`,
+ o:[`فقط پایداری بلندمدت (نه توزیع خاص)`,`ورود پواسون`,`خدمت نمایی`,`یک سرور`],a:0,
+ e:`برای تقریباً هر سیستم و زیرسیستم پایدار برقرار است، مستقل از تعداد سرور، نظم و توزیع.`},
+{q:R`M/M/1 با $\lambda=3$، $\mu=4$. $w$ چند ساعت است؟`,
+ o:[`1`,`0.75`,`3`,`0.25`],a:0,
+ e:R`$w=1/(\mu-\lambda)=1/(4-3)=1$.`},
+{q:R`M/M/1 با $\rho=0.5$. احتمال این‌که دقیقاً ۲ نفر در سیستم باشند؟`,
+ o:[`0.125`,`0.25`,`0.5`,`0.0625`],a:0,
+ e:R`$P_2=(1-\rho)\rho^2=0.5\times0.25=0.125$.`},
+{q:R`در M/G/1 با $\lambda,\mu$ ثابت، اگر واریانس زمان خدمت صفر شود، $L_Q$ نسبت به M/M/1 چند برابر می‌شود؟`,
+ o:[`نصف`,`برابر`,`صفر`,`دو برابر`],a:0,
+ e:R`ضریب اصلاح $(1+cv^2)/2$: با $cv=0$ می‌شود $1/2$.`},
+{q:R`سه سرور، هر کدام $\mu=5$، و $\lambda=12$. بهره‌وری هر سرور؟`,
+ o:[`0.8`,`2.4`,`0.4`,`1.25`],a:0,
+ e:R`$\rho=\lambda/(c\mu)=12/15=0.8$. میانگین سرورهای مشغول $L_s=2.4$ است.`},
+{q:R`کدام تخمین «میانگین نمونه‌ای» (نه زمان‌وزن) است؟`,
+ o:[R`$\hat w_Q$`,R`$\hat L$`,R`$\hat L_Q$`,R`$\hat\rho$`],a:0,
+ e:R`$\hat w$ و $\hat w_Q$ روی مشتری‌ها میانگین می‌گیرند؛ بقیه روی زمان.`},
+{q:R`Able ($1/\mu=24$، $\sigma=20$) و Baker ($1/\mu=25$، $\sigma=2$) با $\lambda=1/30$. کدام صف کوتاه‌تر است؟`,
+ o:[`Baker`,`Able`,`برابرند`,`بستگی به FIFO دارد`],a:0,
+ e:R`$L_Q$ برای Able ۲٫۷۱ و برای Baker ۲٫۱۰؛ واریانس کم Baker سرعت کم‌ترش را جبران می‌کند.`}
+];
+
+window.PAGE_INIT=function(ML){
+  const fa=ML.fa, c=v=>ML.css(v);
+  const el=document.getElementById("w-mg1");
+  ML.shell(el,"🔧 ماشین‌حساب M/G/1","نرخ‌ها بر حسب ساعت. میانگین خدمت بر حسب دقیقه.");
+  const S={lam:4,ms:12,cv:1};
+  const ctr=ML.h("div",{class:"controls"});
+  ctr.append(
+    ML.slider("λ (در ساعت)",0.5,20,0.5,S.lam,v=>{S.lam=v;draw();},v=>fa(v)),
+    ML.slider("میانگین خدمت (دقیقه)",1,30,1,S.ms,v=>{S.ms=v;draw();},v=>fa(v)),
+    ML.slider("ضریب تغییرات cv",0,2,0.1,S.cv,v=>{S.cv=v;draw();},v=>fa(v.toFixed(1))));
+  const row=ML.h("div",{class:"canvases one"}); const cv=ML.h("canvas",{class:"wide"}); row.append(cv);
+  const ro=ML.h("div",{class:"readout"});
+  el.append(ctr,row,ro);
+  const LQ=(r,k)=>r*r/(1-r)*(1+k*k)/2;
+  function draw(){
+    const mu=60/S.ms, rho=S.lam/mu;
+    const P=new ML.Plot(cv,[0,1],[0,20],{l:40,b:30,t:12,r:12});
+    P.axes("ρ","L_Q",{xstep:0.1,ystep:5,xfmt:v=>fa(v.toFixed(1)),yfmt:v=>fa(Math.round(v))});
+    const curve=k=>{const p=[];for(let i=0;i<=300;i++){const r=i/300*0.985;p.push([r,LQ(r,k)]);}return p;};
+    P.line(curve(0),c("--plot-c3"),1.6,[5,4]);
+    P.line(curve(1),c("--plot-c4"),1.6,[5,4]);
+    P.line(curve(S.cv),c("--plot-c1"),2.6);
+    if(rho<1){ const y=LQ(rho,S.cv); P.dot(rho,Math.min(y,20),c("--plot-c2"),6); }
+    P.text(0.12,18,"cv=0 (پایین) و cv=1 خط‌چین · cv فعلی پررنگ",c("--ink-3"),"left",0);
+    if(rho>=1){ ro.innerHTML=`ρ = ${fa(rho.toFixed(3))} ≥ ۱ ⇒ صف ناپایدار است و بی‌نهایت رشد می‌کند.`; return; }
+    const lq=LQ(rho,S.cv), wq=lq/S.lam, w=wq+1/mu, L=lq+rho;
+    ro.innerHTML=`μ = ${fa(mu.toFixed(2))} در ساعت · ρ = ${fa(rho.toFixed(3))} · P₀ = ${fa((1-rho).toFixed(3))} · L_Q = ${fa(lq.toFixed(3))} · L = ${fa(L.toFixed(3))} · w_Q = ${fa((wq*60).toFixed(2))} دقیقه · w = ${fa((w*60).toFixed(2))} دقیقه`;
+  }
+  ML.onResize(cv,draw); draw();
+};
+</script>
+</body></html>
