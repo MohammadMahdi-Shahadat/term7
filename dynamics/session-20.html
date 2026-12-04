@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>جلسه ۲۰ · دیورژانس، مقطع پوانکاره و لورنتز + مرور میان‌ترم</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css"><link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/katex/katex.min.js"></script><script defer src="assets/katex/auto-render.min.js"></script><script defer src="assets/flow.js"></script><script defer src="assets/app.js"></script>
+<style>
+main{contain:paint}
+.tablewrap{contain:paint}
+.ptable td,.ptable th{text-align:center}
+.widget canvas{direction:ltr}
+#w-ret .canvases,#w-lor .canvases{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#w-ret canvas,#w-lor canvas{aspect-ratio:1/1;width:100%}
+@media (max-width:640px){ #w-ret .canvases,#w-lor .canvases{grid-template-columns:1fr} }
+.minibox{border:1px dashed var(--line-2);border-radius:10px;padding:6px 12px;margin:10px 0;font-size:.93em;color:var(--ink-2)}
+</style>
+</head>
+<body data-session="20">
+<main>
+<section class="hero">
+  <div class="kicker">جلسه‌ی ۲۰ از ۲۰ · بخش د: دینامیک زمان پیوسته</div>
+  <h1>دیورژانس، مقطع پوانکاره و جاذب لورنتز (+ مرور میان‌ترم)</h1>
+  <p class="lead">آخرین ابزار کلاس «تغییر حجم» است: دیورژانس میدان، نرخ لحظه‌ای تغییر مساحت زیر شار است. با همین یک عدد سه کار می‌کنیم: (۱) با معیار بندیکسون–دولاک وجود مدار تناوبی را <b>رد</b> می‌کنیم، (۲) پایداری یک مدار تناوبی را با انتگرال دیورژانس روی آن می‌خوانیم، و (۳) در سه‌بعد می‌بینیم که جاذب لورنتز با وجود انقباض حجم شدید، آشوبی است. آخر جلسه یک برگه‌ی مرور و امتحان آزمایشی برای کل بخش زمان پیوسته (جلسه‌های ۱۶ تا ۲۰) آمده است.</p>
+  <div class="meta"><span>⏱ زمان پیشنهادی: ۳ ساعت + ۱٫۵ ساعت امتحان آزمایشی</span><span>📚 منبع: نقشه‌ی یادگیری کلاس (دیورژانس، لیوویل، ناحیه‌ی دام، بندیکسون، پایداری مدار تناوبی، مقطع پوانکاره، لورنتز)</span></div>
+  <div class="goals"><b>بعد از این جلسه باید بتوانی:</b>
+    <ul>
+      <li>فرمول لیوویل $\det D\Phi^t(x)=\exp\int_0^t\operatorname{div}F(\Phi^sx)\,ds$ را ثابت کنی.</li>
+      <li>ناحیه‌ی تله‌ای را با شرط $F\cdot n<0$ روی مرز بسازی.</li>
+      <li>معیار بندیکسون و دولاک را با قضیه‌ی گرین ثابت کنی و برای رد مدار تناوبی به کار ببری.</li>
+      <li>نگاشت بازگشت روی خم متقاطع را تعریف کنی و ثابت کنی $P'(p)=\exp\int_0^T\operatorname{div}F$.</li>
+      <li>بگویی چرا مقطع پوانکاره در $\mathbb R^3$ دوبعدی است و چرا این جا را برای آشوب باز می‌کند.</li>
+      <li>تقارن، دیورژانس، تعادل‌ها و بیضی‌گون تله‌ای لورنتز را حساب کنی.</li>
+    </ul></div>
+  <nav class="toc"></nav>
+</section>
+
+<section id="div">
+<h2 data-short="دیورژانس و لیوویل"><span class="num">۱</span> دیورژانس و فرمول لیوویل <span class="tag core">هسته‌ی اصلی</span></h2>
+<div class="box def"><div class="bt">تعریف ۱</div>
+  برای $F=(F_1,\dots,F_n)$: $\quad\operatorname{div}F=\sum_i\frac{\partial F_i}{\partial x_i}=\operatorname{tr}DF.$
+</div>
+<p>در جلسه‌ی ۱۷ برای میدان خطی $F(x)=Ax$ دیدیم $\det e^{tA}=e^{t\operatorname{tr}A}$. حالا همین برای میدان غیرخطی، با این تفاوت که «اثر» در هر نقطه فرق می‌کند و باید روی مدار انتگرال بگیریم.</p>
+<div class="box thm"><div class="bt">قضیه‌ی ۱ (لیوویل)</div>
+  اگر $F$ از کلاس $C^1$ باشد:
+  $$\det D\Phi^t(x)=\exp\int_0^t\operatorname{div}F\bigl(\Phi^s(x)\bigr)\,ds .$$
+  در نتیجه برای هر ناحیه‌ی $D$: $\ \displaystyle\frac{d}{dt}\Big|_{t=0}\operatorname{Vol}(\Phi^t(D))=\int_D\operatorname{div}F\,dV$.
+</div>
+<div class="box proof"><div class="bt">اثبات</div>
+  <p><b>معادله‌ی وردشی.</b> $J(t)=D\Phi^t(x)$ را بگیر. با مشتق‌گیری از $\frac{d}{dt}\Phi^t(x)=F(\Phi^t(x))$ نسبت به $x$ (جابه‌جایی مشتق‌ها مجاز است چون $F\in C^1$):
+  $$\dot J(t)=DF\bigl(\Phi^t(x)\bigr)\,J(t),\qquad J(0)=I.$$</p>
+  <p><b>فرمول ژاکوبی.</b> برای ماتریس وارون‌پذیر $J(t)$: $\frac{d}{dt}\det J=\det J\cdot\operatorname{tr}(J^{-1}\dot J)$. (با $J(t+h)=J(t)(I+hJ^{-1}\dot J+o(h))$ و $\det(I+hM)=1+h\operatorname{tr}M+o(h)$.) پس
+  $$\frac{d}{dt}\det J=\det J\cdot\operatorname{tr}\bigl(J^{-1}DF\,J\bigr)=\det J\cdot\operatorname{div}F(\Phi^t x).$$
+  این یک معادله‌ی خطی اسکالر با $\det J(0)=1$ است و جوابش همان فرمول ادعاشده.</p>
+  <p><b>حجم.</b> $\operatorname{Vol}(\Phi^t D)=\int_D\det D\Phi^t(x)\,dx$ (تغییر متغیر؛ $\det>0$). مشتق در $t=0$ زیر انتگرال $\operatorname{div}F(x)$ است. <span class="qed">∎</span></p>
+</div>
+<ul>
+  <li>$\operatorname{div}F\equiv0$ ⇒ شار <b>حافظ حجم</b> (مثلاً هر سیستم همیلتونی $\dot x=H_y,\ \dot y=-H_x$: $\operatorname{div}=H_{yx}-H_{xy}=0$).</li>
+  <li>$\operatorname{div}F<0$ همه‌جا ⇒ حجم هر ناحیه اکیداً کم می‌شود.</li>
+  <li>در تعادل $p$: $\operatorname{div}F(p)=\operatorname{tr}DF(p)=$ <b>مجموع قسمت‌های حقیقی مقادیر ویژه</b>. پس اگر $\operatorname{div}F(p)>0$ تعادل نمی‌تواند جاذب باشد.</li>
+</ul>
+</section>
+
+<section id="trap">
+<h2 data-short="ناحیه‌ی تله‌ای"><span class="num">۲</span> ناحیه‌ی تله‌ای (دام) <span class="tag core">هسته‌ی اصلی</span></h2>
+<div class="box thm"><div class="bt">گزاره‌ی ۲</div>
+  فرض کن $D$ فشرده با مرز هموار و $n$ بردار قائم بیرونی باشد. اگر $F\cdot n<0$ روی $\partial D$، آنگاه $\Phi^t(D)\subset\operatorname{int}D$ برای $t>0$. اگر $D=\{V\le c\}$ باشد این شرط یعنی $\dot V=\nabla V\cdot F<0$ روی $\{V=c\}$.
+</div>
+<div class="box proof"><div class="bt">اثبات</div>
+  $D=\{V\le c\}$ با $\nabla V\ne0$ روی مرز. اگر مداری از $D$ خارج شود، اولین زمان خروج $t^*$ را بگیر: $V(\Phi^{t^*}x)=c$ و $V(\Phi^tx)\le c$ برای $t<t^*$ ولی $>c$ کمی بعد از آن. پس $\frac{d}{dt}V(\Phi^tx)|_{t^*}\ge0$. ولی این مشتق $\nabla V\cdot F<0$ است؛ تناقض. <span class="qed">∎</span>
+</div>
+<p>کلاس اشاره کرد که شرط $F\cdot n\le0$ هم برای ناوردایی پیش‌رو کافی است (با یک استدلال تقریب)، ولی برای «تله‌ای اکید» و استفاده در پوانکاره–بندیکسون، شرط اکید راحت‌تر است. مثال: برای $\dot r=r(1-r^2)$، $V=r^2$ و $\dot V=2r^2(1-r^2)<0$ روی $r=2$: قرص $r\le2$ تله‌ای است.</p>
+</section>
+
+<section id="bend">
+<h2 data-short="بندیکسون–دولاک"><span class="num">۳</span> معیار بندیکسون و دولاک: رد مدار تناوبی <span class="tag core">هسته‌ی اصلی</span></h2>
+<div class="box thm"><div class="bt">قضیه‌ی ۳ (بندیکسون)</div>
+  اگر $D\subset\mathbb R^2$ <b>همبند ساده</b> باشد و $\operatorname{div}F$ روی $D$ علامت ثابت داشته باشد و روی هیچ زیرمجموعه‌ی بازی متحد با صفر نباشد، آنگاه $D$ هیچ مدار تناوبی ندارد.
+</div>
+<div class="box proof"><div class="bt">اثبات</div>
+  فرض کن $\Gamma\subset D$ مدار تناوبی باشد و $\Omega$ درونش. چون $D$ همبند ساده است $\Omega\subset D$. طبق قضیه‌ی گرین (صورت شار):
+  $$\iint_\Omega\operatorname{div}F\,dA=\oint_\Gamma F\cdot n\,ds=0,$$
+  چون $F$ روی $\Gamma$ مماس است، پس $F\cdot n=0$. اما انتگرال تابع پیوسته با علامت ثابت که روی هیچ باز صفر نیست، روی ناحیه‌ی باز $\Omega$ صفر نیست. تناقض. <span class="qed">∎</span>
+</div>
+<div class="box thm"><div class="bt">تعمیم دولاک</div>
+  اگر تابع $g>0$ از کلاس $C^1$ باشد و $\operatorname{div}(gF)$ علامت ثابت داشته باشد، باز هم مدار تناوبی نیست. دلیل: $gF$ همان مدارها را با سرعت دیگری دارد (تغییر زمان)، و بندیکسون را روی $gF$ اعمال کن.
+</div>
+<div class="box ex"><div class="bt">مثال ۱</div>
+  آونگ با اصطکاک $\dot x=y,\ \dot y=-\sin x-\gamma y$: $\operatorname{div}=-\gamma<0$. پس در صفحه هیچ مدار تناوبی نیست. (روی استوانه، که $x$ زاویه است، همبند ساده نیست و بندیکسون مستقیم کار نمی‌کند.)
+</div>
+<div class="box ex"><div class="bt">مثال ۲ (دولاک): رقابت دو گونه</div>
+  $\dot x=x(3-x-2y),\ \dot y=y(2-x-y)$ روی ربع باز. با $g=\frac1{xy}$: $gF=\bigl(\frac{3-x-2y}{y},\ \frac{2-x-y}{x}\bigr)$ و
+  $\operatorname{div}(gF)=-\frac1y-\frac1x<0$. پس هیچ مدار تناوبی در ربع اول نیست؛ با پوانکاره–بندیکسون، هر مدار کراندار به یک تعادل یا اتصال تعادل‌ها می‌رود.
+</div>
+<div class="box mistake"><div class="bt">✗ اشتباه رایج</div>
+  «$\operatorname{div}F$ در یک نقطه صفر می‌شود، پس مدار تناوبی هست.» بندیکسون فقط <b>رد</b> می‌کند و هرگز وجود را ثابت نمی‌کند. در لوتکا–ولترا با همان $g=1/(xy)$ داریم $\operatorname{div}(gF)=0$ و واقعاً مدارهای بسته هست، ولی این از یک انتگرال اول می‌آید، نه از بندیکسون.
+</div>
+</section>
+
+<section id="ret">
+<h2 data-short="پایداری مدار تناوبی"><span class="num">۴</span> نگاشت بازگشت و پایداری مدار تناوبی <span class="tag core">هسته‌ی اصلی</span></h2>
+<p>فرض کن $\Gamma$ مدار تناوبی با دوره‌ی $T$ باشد، $p\in\Gamma$ و $\Sigma$ خم متقاطع از $p$. برای $q\in\Sigma$ نزدیک $p$ (طبق جعبه‌ی شار و پیوستگی) مدار $q$ بعد از زمانی نزدیک $T$ دوباره به $\Sigma$ برمی‌گردد؛ اولین نقطه‌ی بازگشت را $P(q)$ می‌نامیم: <b>نگاشت بازگشت پوانکاره</b>. $P(p)=p$.</p>
+<p>پس پایداری $\Gamma$ برای شار = پایداری نقطه‌ی ثابت $p$ برای نگاشت یک‌بعدی $P$: یعنی دقیقاً ابزار جلسه‌ی ۴! $|P'(p)|<1$ ⇒ جاذب، $|P'(p)|>1$ ⇒ دافع. (در صفحه $P$ صعودی است — لم یکنوایی — پس $P'(p)>0$.)</p>
+<div class="box thm"><div class="bt">قضیه‌ی ۴ (پایداری از روی دیورژانس)</div>
+  در صفحه
+  $$P'(p)=\exp\int_0^T\operatorname{div}F\bigl(\gamma(t)\bigr)\,dt,$$
+  که $\gamma(t)=\Phi^t(p)$ پارامتری‌سازی $\Gamma$ است. پس اگر انتگرال دیورژانس روی $\Gamma$ منفی باشد، $\Gamma$ چرخه‌ی حدی جاذب است.
+</div>
+<div class="box proof"><div class="bt">اثبات</div>
+  <p>$M=D\Phi^T(p)$. از $\Phi^T(\Phi^s p)=\Phi^s(\Phi^T p)$ با مشتق نسبت به $s$ در $s=0$: $MF(p)=F(p)$. پس $F(p)$ بردار ویژه با مقدار ویژه‌ی $1$ است.</p>
+  <p>در پایه‌ی $\{F(p),\,v\}$ که $v$ مماس بر $\Sigma$ است، $M=\begin{pmatrix}1&*\\0&\mu\end{pmatrix}$. مقدار ویژه‌ی دیگر $\mu=\det M$، و طبق لیوویل $\det M=\exp\int_0^T\operatorname{div}F$.</p>
+  <p>از طرف دیگر $P(q)=\Phi^{\tau(q)}(q)$ با $\tau(p)=T$. مشتق: $DP(p)v=Mv+\tau'(p)v\,F(p)$؛ مؤلفه‌ی در راستای $v$ (با تصویر روی $\Sigma$ در امتداد $F$) دقیقاً $\mu$ است. پس $P'(p)=\mu$. <span class="qed">∎</span></p>
+</div>
+<div class="box ex"><div class="bt">مثال ۳ (کلاس)</div>
+  $\dot x=x-y-x(x^2+y^2),\ \dot y=x+y-y(x^2+y^2)$: $\operatorname{div}F=2-4(x^2+y^2)$. روی $\Gamma=\{r=1\}$: $\operatorname{div}=-2$، $T=2\pi$، پس $\int=-4\pi$ و $P'(p)=e^{-4\pi}\approx3.5\times10^{-6}$: به‌شدت جاذب. بررسی مستقل: خطی‌سازی $\dot r=r-r^3$ در $r=1$ ضریب $1-3=-2$ می‌دهد و بعد از $2\pi$: $e^{-4\pi}$ ✓.
+</div>
+</section>
+
+<section id="3d">
+<h2 data-short="سه‌بعد"><span class="num">۵</span> سه‌بعد: مقطع پوانکاره و چرا آشوب ممکن می‌شود <span class="tag extra">مسیر تکمیلی</span></h2>
+<ul>
+  <li>در $\mathbb R^n$ «خم متقاطع» یک <b>سطح متقاطع</b> (مقطع پوانکاره) با بُعد $n-1$ است، و نگاشت بازگشت $P:\Sigma\to\Sigma$ یک دیفئومورفیسم $(n-1)$-بعدی است. مدارهای تناوبی ↔ نقاط تناوبی $P$.</li>
+  <li>در $\mathbb R^2$: $P$ یک‌بعدی، صعودی و وارون‌پذیر است؛ چنین نگاشتی آشوبی نیست (هر مدارش یکنواست). این همان پوانکاره–بندیکسون از زاویه‌ی دیگر است.</li>
+  <li>در $\mathbb R^3$: $P$ دوبعدی است و می‌تواند مثل هنون یا نعل اسب (جلسه‌ی ۱۵) رفتار کند. برعکس، <b>تعلیق</b> (suspension): هر دیفئومورفیسم $f$ از $M$، نگاشت بازگشت یک شار روی «چنبره‌ی نگاشت» $M\times[0,1]/(x,1)\sim(f(x),0)$ است. پس هر آشوب گسسته‌ی $k$-بعدی وارون‌پذیر یک آشوب پیوسته‌ی $(k+1)$-بعدی می‌سازد.</li>
+</ul>
+<div class="box thm"><div class="bt">گزاره‌ی ۵ (تابع لیاپانوف بازگشت را منع می‌کند)</div>
+  اگر $V$ پیوسته باشد و در طول هر مدار غیرتعادلی اکیداً نزولی، آنگاه شار هیچ مدار تناوبی ندارد و هر $\omega^+(x)$ (اگر ناتهی) فقط از تعادل‌ها تشکیل شده است.
+</div>
+<div class="box proof"><div class="bt">اثبات</div>
+  مدار تناوبی: $V(\Phi^T p)=V(p)$ با نزولی بودن اکید تناقض دارد. برای $\omega$: $V(\Phi^tx)$ نزولی است و (اگر مدار کراندار) به حد $c$ می‌رسد؛ پس $V\equiv c$ روی $\omega^+(x)$. چون $\omega$ ناورداست، برای $y\in\omega$ داریم $V(\Phi^ty)=c$ برای همه‌ی $t$ — پس $y$ تعادل است. <span class="qed">∎</span>
+</div>
+</section>
+
+<section id="lorenz">
+<h2 data-short="لورنتز"><span class="num">۶</span> شار لورنتز و جاذب لورنتز <span class="tag extra">مسیر تکمیلی</span></h2>
+$$\dot x=\sigma(y-x),\qquad \dot y=x(\rho-z)-y,\qquad \dot z=xy-\beta z,\qquad \sigma=10,\ \rho=28,\ \beta=\tfrac83 .$$
+<div class="tablewrap"><table class="ptable">
+<thead><tr><th>ویژگی</th><th>محاسبه</th><th>نتیجه</th></tr></thead>
+<tbody>
+<tr><td>تقارن</td><td>$(x,y,z)\mapsto(-x,-y,z)$ میدان را حفظ می‌کند</td><td>محور $z$ ناورداست؛ تصویر فاز متقارن</td></tr>
+<tr><td>دیورژانس</td><td>$-\sigma-1-\beta=-\frac{41}3$</td><td>حجم مثل $e^{-41t/3}$ کم می‌شود؛ جاذب حجم صفر دارد</td></tr>
+<tr><td>تعادل‌ها</td><td>$y=x$، $z=x^2/\beta$، $x(\rho-1-x^2/\beta)=0$</td><td>$0$ و $C_\pm=(\pm\sqrt{\beta(\rho-1)},\pm\sqrt{\beta(\rho-1)},\rho-1)=(\pm6\sqrt2,\pm6\sqrt2,27)$</td></tr>
+<tr><td>تله</td><td>$V=\rho x^2+\sigma y^2+\sigma(z-2\rho)^2$</td><td>$\dot V=-2\sigma(\rho x^2+y^2+\beta z^2-2\beta\rho z)<0$ بیرون یک بیضی‌گون کراندار</td></tr>
+<tr><td>$\rho<1$</td><td>$V=x^2/\sigma+y^2+z^2$</td><td>$\dot V=-2[x^2-(1+\rho)xy+y^2+\beta z^2]<0$: مبدأ جاذب سراسری</td></tr>
+<tr><td>$\rho>\rho_H$</td><td>$\rho_H=\frac{\sigma(\sigma+\beta+3)}{\sigma-\beta-1}=\frac{470}{19}\approx24.74$</td><td>$C_\pm$ ناپایدار (هوپف زیربحرانی)؛ برای $\rho=28$ جاذب عجیب</td></tr>
+</tbody></table></div>
+<div class="box proof"><div class="bt">بررسی $\dot V$ برای بیضی‌گون تله‌ای</div>
+  $\dot V=2\rho x\sigma(y-x)+2\sigma y\bigl(x(\rho-z)-y\bigr)+2\sigma(z-2\rho)(xy-\beta z)$. جمله‌های $xy$: $2\sigma\rho+2\sigma\rho-4\sigma\rho=0$؛ جمله‌های $xyz$: $-2\sigma+2\sigma=0$؛ باقی: $-2\sigma\rho x^2-2\sigma y^2-2\sigma\beta z^2+4\sigma\beta\rho z$ ✓. عبارت داخل پرانتز بیرون بیضی‌گون $\rho x^2+y^2+\beta(z-\rho)^2\le\beta\rho^2$ مثبت است، پس یک تراز بزرگ $\{V\le c\}$ که این بیضی‌گون را در بر دارد تله‌ای است (گزاره‌ی ۲).
+</div>
+<p>پس همه‌ی مدارها در یک ناحیه‌ی کراندار گیر می‌افتند، حجم با نرخ ثابت $e^{-41t/3}$ صفر می‌شود، ولی مدار به هیچ تعادل یا مدار تناوبی‌ای نمی‌رود: دور $C_+$ و $C_-$ می‌چرخد و تعداد دورها پیش از پرش به طرف دیگر به‌طور «نامنظم» عوض می‌شود. لورنتز (۱۹۶۳) با رسم $z_{n+1}$ بر حسب $z_n$ (بیشینه‌های متوالی $z$) یک نگاشت یک‌بعدی شبیه نگاشت خیمه (جلسه‌ی ۱۰) با شیب بیشتر از ۱ دید — شاهد آشوب. اثبات دقیق وجود جاذب عجیب برای $\rho=28$ را تاکر (۲۰۰۲) با محاسبه‌ی بازه‌ای کامپیوتری داد.</p>
+</section>
+
+<section id="tool">
+<h2 data-short="ابزارهای تعاملی"><span class="num">۷</span> ابزارهای تعاملی</h2>
+<h3>۷-الف · نگاشت بازگشت روی خم متقاطع (تار عنکبوتی)</h3>
+<div class="widget" id="w-ret"></div>
+<div class="minibox">چپ/بالا: مدار و خم متقاطع (نیم‌محور مثبت $x$). نمودار دیگر: نگاشت بازگشت $P(s)$، قطر، و تار عنکبوتی از $s_0$ (با کلیک روی نمودار $P$ انتخاب می‌شود). نقطه‌ی ثابت $s^*$، $P'(s^*)$ عددی و $\exp\int\operatorname{div}$ با هم مقایسه می‌شوند. در «دو چرخه» دو نقطه‌ی ثابت داری: یکی با $P'>1$ (دافع) و یکی با $P'<1$.</div>
+<h3>۷-ب · لورنتز و نگاشت بیشینه‌ها</h3>
+<div class="widget" id="w-lor"></div>
+<div class="minibox">$\rho$ را از $0.5$ به $14$، $20$، $24$ و $28$ ببر: مبدأ جاذب ← $C_\pm$ جاذب ← آشوب گذرا ← جاذب عجیب. نمودار دوم نگاشت $z_n\mapsto z_{n+1}$ است؛ برای $\rho=28$ یک «خیمه»‌ی تیز می‌بینی.</div>
+</section>
+
+<section id="review">
+<h2 data-short="مرور میان‌ترم"><span class="num">۸</span> مرور میان‌ترم: جلسه‌های ۱۶ تا ۲۰ <span class="tag exam">امتحان</span></h2>
+<div class="box exam"><div class="bt">چک‌لیست «باید بلد باشم»</div>
+  <ol>
+    <li>تعریف شار، وارون‌پذیری، دوره‌ی کمینه (زیرگروه بسته‌ی $\mathbb R$)، شار روی مجموعه‌ی متناهی.</li>
+    <li>از شار به میدان: $F=\partial_t\Phi|_0$ و $\dot x=F(x)$. خط فاز، $\dot x=\mu x-x^3$، فرار $\dot x=x^2$ (ترفند دوتایی).</li>
+    <li>$e^{tA}$: تعریف، خواص، سه فرم نرمال، فرمول بسته؛ رده‌بندی trace–det؛ $\det e^{tA}=e^{t\operatorname{tr}A}$.</li>
+    <li>سه سؤال: مثال $\pm1$ (داربو)، $\sqrt{|x|}$، لیپشیتس + گرونوال، ادامه، ساخت شار از یکتایی.</li>
+    <li>مثال قطبی $\dot r=r(1-r^2)$ دکارتی و تحلیل؛ هذلولوی، هارتمن–گروبمن، $\dot r=\mp r^3$.</li>
+    <li>حوضه‌ی جذب، $\omega^+$ و خواصش، خم متقاطع، یکنوایی با ژوردن، اثبات PB ساده، صورت کامل.</li>
+    <li>دیورژانس، لیوویل، ناحیه‌ی تله‌ای، بندیکسون/دولاک، $P'(p)=\exp\int\operatorname{div}$، لورنتز.</li>
+  </ol>
+</div>
+<h3>امتحان آزمایشی (۹۰ دقیقه، بدون جزوه)</h3>
+<div class="exercise"><div class="et">سؤال ۱ <span class="lvl">· ۱۰ نمره</span></div>
+  (آ) ثابت کن هر شار روی مجموعه‌ای با ۴ عضو بدیهی است. (ب) آیا $\Phi^t(x)=\frac{x}{1-tx}$ یک شار روی $\mathbb R$ است؟ میدانش چیست؟
+  <details><summary>راه‌حل</summary>
+   (آ) $\Phi^t=(\Phi^{t/24})^{24}$ و هر جایگشت ۴ عضو به توان $24=4!$ همانی است. (ب) قاعده‌ی گروهی صوری برقرار است ($\frac{x/(1-sx)}{1-tx/(1-sx)}=\frac{x}{1-(s+t)x}$) و میدان $\frac{d}{dt}|_0=x^2$؛ ولی $\Phi^t(x)$ برای $tx=1$ تعریف نشده است، پس شار سراسری روی $\mathbb R$ <b>نیست</b>، فقط شار موضعی.
+  </details>
+</div>
+<div class="exercise"><div class="et">سؤال ۲ <span class="lvl">· ۱۵ نمره</span></div>
+  $A=\begin{pmatrix}-3&4\\-2&3\end{pmatrix}$. (آ) $e^{tA}$ را حساب کن. (ب) نوع تعادل؟ (ج) مساحت تصویر مربع واحد در زمان $t=5$؟
+  <details><summary>راه‌حل</summary>
+   $\operatorname{tr}=0$، $\det=-9+8=-1$، $\lambda=\pm1$. فرمول بسته: $e^{tA}=\frac{e^t(A+I)-e^{-t}(A-I)}{2}$ با $A+I=\begin{pmatrix}-2&4\\-2&4\end{pmatrix}$، $A-I=\begin{pmatrix}-4&4\\-2&2\end{pmatrix}$، پس $e^{tA}=\begin{pmatrix}-e^t+2e^{-t}&2e^t-2e^{-t}\\-e^t+e^{-t}&2e^t-e^{-t}\end{pmatrix}$ (بررسی: در $t=0$ برابر $I$ ✓). (ب) زینی ($\det<0$). (ج) $\det e^{5A}=e^{0}=1$: مساحت $1$.
+  </details>
+</div>
+<div class="exercise"><div class="et">سؤال ۳ <span class="lvl">· ۱۵ نمره</span></div>
+  (آ) دو جواب متمایز برای $\dot x=3x^{2/3},\ x(0)=0$ بنویس. (ب) با گرونوال ثابت کن اگر $|F(x)-F(y)|\le L|x-y|$ جواب یکتاست.
+  <details><summary>راه‌حل</summary>
+   (آ) $x\equiv0$ و $x=t^3$ (چون $3(t^3)^{2/3}=3t^2$). (ب) متن جلسه‌ی ۱۸، بخش ۲.
+  </details>
+</div>
+<div class="exercise"><div class="et">سؤال ۴ <span class="lvl">· ۲۰ نمره</span></div>
+  دستگاه $\dot r=-r(r-1)(r-2),\ \dot\theta=1$ را در نظر بگیر. (آ) شکل دکارتی را بنویس. (ب) همه‌ی مدارهای تناوبی و پایداری‌شان را با قضیه‌ی ۴ (انتگرال دیورژانس) تعیین کن. (ج) $\omega^+$ نقطه‌ی $(3,0)$؟
+  <details><summary>راه‌حل</summary>
+   بگذار $g(r)=-(r-1)(r-2)$؛ آنگاه $\dot x=g x-y,\ \dot y=gy+x$. مدارهای تناوبی: $r=1$ و $r=2$ با دوره‌ی $2\pi$. دیورژانس میدان $(gx-y,gy+x)$ برابر $2g+rg'(r)$ است. روی $r=1$: $g=0$، $g'(1)=-(2r-3)|_1=1$، پس $\operatorname{div}=1$ و $P'=e^{2\pi}>1$: دافع. روی $r=2$: $g'(2)=-1$، $\operatorname{div}=-2$، $P'=e^{-4\pi}<1$: جاذب. (سازگار با خط فاز شعاعی: مشتق $rg(r)$ در $r^*$ برابر $g(r^*)+r^*g'(r^*)=r^*g'(r^*)$ است، یعنی همان $\operatorname{div}$ روی چرخه.) (ج) $r_0=3>2$ و $\dot r<0$ پس $\omega^+=\{r=2\}$.
+  </details>
+</div>
+<div class="exercise"><div class="et">سؤال ۵ <span class="lvl">· ۲۰ نمره</span></div>
+  صورت ساده‌ی پوانکاره–بندیکسون را بنویس و لم یکنوایی را (با شکل) ثابت کن. بعد نشان بده $\dot x=y,\ \dot y=-x-y(1+x^2)$ هیچ مدار تناوبی ندارد.
+  <details><summary>راه‌حل</summary>
+   بخش ۴ و ۵ جلسه‌ی ۱۹. برای دستگاه: $\operatorname{div}=-(1+x^2)<0$ همه‌جا؛ بندیکسون روی $\mathbb R^2$ ⇒ مدار تناوبی نیست.
+  </details>
+</div>
+<div class="exercise"><div class="et">سؤال ۶ <span class="lvl">· ۲۰ نمره</span></div>
+  برای لورنتز: (آ) دیورژانس و حجم تصویر مکعب واحد بعد از زمان ۱. (ب) تعادل‌ها برای $\rho=10$. (ج) چرا برای $\rho<1$ مبدأ جاذب سراسری است؟
+  <details><summary>راه‌حل</summary>
+   (آ) $-41/3$؛ حجم $e^{-41/3}\approx1.2\times10^{-6}$. (ب) $\beta(\rho-1)=\frac83\cdot9=24$: $C_\pm=(\pm2\sqrt6,\pm2\sqrt6,9)$ و مبدأ. (ج) $V=x^2/\sigma+y^2+z^2$ با $\dot V<0$ (جدول بخش ۶) و گزاره‌ی ۵: هر $\omega$ فقط تعادل است و تنها تعادل مبدأ است؛ کرانداری از کاهش $V$.
+  </details>
+</div>
+</section>
+
+<section id="quiz">
+<h2 data-short="آزمون"><span class="num">۹</span> آزمون ۱۲ سؤالی (کل بخش زمان پیوسته)</h2>
+<div class="quiz"></div>
+</section>
+
+<section id="lf">
+<h2 data-short="فایل یادگیری"><span class="num">۱۰</span> برای فایل یادگیری‌ات</h2>
+<div class="box note"><div class="bt">تغییر حجم و سه‌بعد — سه بخش فایل</div>
+  <div class="lf">
+    <div class="q"><h4>۱) سؤال‌ها و حدس‌ها</h4><ul>
+      <li>اگر $\int_\Gamma\operatorname{div}F=0$ دقیقاً، مدار تناوبی جاذب است یا دافع؟ (مثل نقطه‌ی ثابت غیرهذلولوی.)</li>
+      <li>آیا شاری حافظ حجم در $\mathbb R^3$ می‌تواند جاذب داشته باشد؟ (حدس: نه. چرا؟)</li>
+      <li>نگاشت بیشینه‌های لورنتز واقعاً تابع است یا «ضخامت» دارد؟</li>
+    </ul></div>
+    <div class="p"><h4>۲) تصویر کلی</h4><ul>
+      <li>$\operatorname{div}F$ = نرخ لحظه‌ای تغییر لگاریتم حجم؛ لیوویل = انتگرالش روی مدار.</li>
+      <li>گرین + مماس بودن ⇒ بندیکسون (رد مدار تناوبی). دولاک = تغییر زمان.</li>
+      <li>پایداری مدار تناوبی = پایداری نقطه‌ی ثابت نگاشت بازگشت؛ $P'=\exp\int\operatorname{div}$.</li>
+      <li>سه‌بعد: مقطع دوبعدی ⇒ نعل اسب ممکن ⇒ لورنتز.</li>
+    </ul></div>
+    <div class="s"><h4>۳) به «فهم تثبیت‌شده» منتقل شود</h4><ul>
+      <li>اثبات لیوویل (معادله‌ی وردشی + ژاکوبی).</li>
+      <li>اثبات بندیکسون با گرین + مثال دولاک.</li>
+      <li>اثبات $P'(p)=\exp\int\operatorname{div}$ و مثال $-4\pi$.</li>
+      <li>جدول لورنتز (تقارن، $-41/3$، $C_\pm$، بیضی‌گون).</li>
+    </ul></div>
+  </div>
+</div>
+</section>
+
+<section id="gloss">
+<h2 data-short="اصطلاح‌نامه"><span class="num">۱۱</span> اصطلاح‌نامه‌ی فارسی–انگلیسی</h2>
+<div class="lf">
+  <div><h4>حجم</h4><ul>
+    <li>دیورژانس — <span class="ltr">divergence</span></li>
+    <li>فرمول لیوویل — <span class="ltr">Liouville's formula</span></li>
+    <li>معادله‌ی وردشی — <span class="ltr">variational equation</span></li>
+    <li>حافظ حجم — <span class="ltr">volume-preserving</span></li>
+    <li>همیلتونی — <span class="ltr">Hamiltonian</span></li>
+  </ul></div>
+  <div><h4>رد و پایداری</h4><ul>
+    <li>معیار بندیکسون — <span class="ltr">Bendixson criterion</span></li>
+    <li>معیار دولاک — <span class="ltr">Dulac criterion</span></li>
+    <li>نگاشت بازگشت — <span class="ltr">first-return (Poincaré) map</span></li>
+    <li>ضریب فلوکه — <span class="ltr">Floquet multiplier</span></li>
+  </ul></div>
+  <div><h4>سه‌بعد</h4><ul>
+    <li>مقطع پوانکاره — <span class="ltr">Poincaré section</span></li>
+    <li>تعلیق — <span class="ltr">suspension</span></li>
+    <li>جاذب لورنتز — <span class="ltr">Lorenz attractor</span></li>
+    <li>نگاشت لورنتز (بیشینه‌ها) — <span class="ltr">Lorenz map</span></li>
+  </ul></div>
+</div>
+</section>
+</main>
+
+<script>
+const R=String.raw;
+window.QUIZ=[
+ {q:R`$\operatorname{div}F$ در یک تعادل برابر است با:`, o:[R`مجموع قسمت‌های حقیقی مقادیر ویژه‌ی $DF(p)$`,R`$\det DF(p)$`,R`حاصل‌ضرب مقادیر ویژه`,R`همیشه صفر`], a:0, e:R`$\operatorname{tr}DF(p)$.`},
+ {q:R`فرمول لیوویل:`, o:[R`$\det D\Phi^t(x)=\exp\int_0^t\operatorname{div}F(\Phi^sx)ds$`,R`$\det D\Phi^t=e^{t\det DF}$`,R`$\operatorname{tr}D\Phi^t=\int\operatorname{div}F$`,R`$D\Phi^t=e^{tDF(x)}$`], a:0, e:R`بخش ۱.`},
+ {q:R`بندیکسون: اگر $\operatorname{div}F<0$ روی ناحیه‌ی همبند ساده‌ی $D$:`, o:[R`در $D$ مدار تناوبی نیست`,R`در $D$ دقیقاً یک مدار تناوبی هست`,R`همه‌ی مدارها به یک تعادل می‌روند`,R`$D$ تله‌ای است`], a:0, e:R`گزینه‌ی سوم بدون کرانداری و PB درست نیست.`},
+ {q:R`$P'(p)$ برای چرخه‌ی $r=1$ در $\dot r=r(1-r^2),\dot\theta=1$:`, o:[R`$e^{-4\pi}$`,R`$e^{-2}$`,R`$-4\pi$`,R`$1$`], a:0, e:R`$\operatorname{div}=-2$ روی چرخه، $T=2\pi$.`},
+ {q:R`دیورژانس لورنتز:`, o:[R`$-(\sigma+1+\beta)$`,R`$\sigma+\rho+\beta$`,R`$-\rho$`,R`به نقطه بستگی دارد`], a:0, e:R`$-\sigma-1-\beta$، ثابت.`},
+ {q:R`تعادل‌های غیرصفر لورنتز با $\rho=28,\beta=8/3$:`, o:[R`$(\pm6\sqrt2,\pm6\sqrt2,27)$`,R`$(\pm\sqrt{28},\pm\sqrt{28},28)$`,R`$(\pm27,\pm27,6\sqrt2)$`,R`ندارد`], a:0, e:R`$\beta(\rho-1)=72$.`},
+ {q:R`مقطع پوانکاره برای شار در $\mathbb R^3$:`, o:[R`یک سطح (دوبعدی)`,R`یک خم`,R`یک نقطه`,R`سه‌بعدی`], a:0, e:R`بُعد $n-1$.`},
+ {q:R`کدام شرط تضمین می‌کند $\{V\le c\}$ ناوردای پیش‌رو است؟`, o:[R`$\nabla V\cdot F<0$ روی $\{V=c\}$`,R`$V$ محدب باشد`,R`$\operatorname{div}F<0$`,R`$V>0$`], a:0, e:R`گزاره‌ی ۲.`},
+ {q:R`$\det e^{tA}$ برای $A$ با $\operatorname{tr}A=-1$ در $t=2$:`, o:[R`$e^{-2}$`,R`$-2$`,R`$e^{2}$`,R`بستگی به $\det A$ دارد`], a:0, e:R`جلسه‌ی ۱۷.`},
+ {q:R`زمان فرار $\dot x=x^2,\ x(0)=4$:`, o:[R`$1/4$`,R`$4$`,R`$1/16$`,R`هرگز`], a:0, e:R`$x=\frac{4}{1-4t}$.`},
+ {q:R`کدام در $\mathbb R^2$ ممکن <b>نیست</b>؟`, o:[R`مداری کراندار که $\omega^+$ آن جاذبی عجیب باشد`,R`چرخه‌ی حدی جاذب`,R`حلقه‌ی هموکلینیک به‌عنوان $\omega$-لیمیت`,R`تعادل غیرهذلولوی جاذب`], a:0, e:R`پوانکاره–بندیکسون.`},
+ {q:R`تعادل هذلولوی $p$ با $DF(p)$: $\operatorname{tr}=1,\det=-3$:`, o:[R`زینی`,R`کانون دافع`,R`گره‌ی دافع`,R`مرکز`], a:0, e:R`$\det<0$.`},
+];
+window.PAGE_INIT=function(DS){
+  const FL=window.FLOW; if(!FL) return; const {h,css,fmt}=DS;
+  /* ---------- return map widget ---------- */
+  (function(){
+    const el=document.getElementById("w-ret"); if(!el) return;
+    const P={
+      lc:{name:"ṙ = k r(1−r²)",F:(x,y,p)=>{const g=p.k*(1-x*x-y*y); return [g*x-y,g*y+x];},par:{k:0.15},smax:2,view:2.2,dir:1},
+      two:{name:"دو چرخه: ṙ = −r(r−1)(r−2)/4",F:(x,y)=>{const r=Math.hypot(x,y),g=-(r-1)*(r-2)/4; return [g*x-y,g*y+x];},par:{},smax:2.8,view:3,dir:1},
+      vdp:{name:"ون‌در‌پل μ = 0.5",F:(x,y)=>[y,0.5*(1-x*x)*y-x],par:{},smax:3.5,view:3.5,dir:-1},
+    };
+    let key="lc", s0=0.3;
+    el.innerHTML='<div class="wt">نگاشت بازگشت پوانکاره</div><div class="wd">نمودار اول: مدار از (s₀, 0). نمودار دوم: P(s) (قطر خط‌چین) و تار عنکبوتی؛ برای انتخاب s₀ روی نمودار دوم کلیک کن.</div><div class="canvases"><canvas class="a"></canvas><canvas class="b"></canvas></div><div class="controls c1"></div><div class="readout fa"></div>';
+    const ca=el.querySelector(".a"), cb=el.querySelector(".b"), c1=el.querySelector(".c1"), ro=el.querySelector(".readout");
+    const pa=new DS.Plot(ca,{xmin:-2,xmax:2,ymin:-2,ymax:2}), pb=new DS.Plot(cb,{xmin:0,xmax:2,ymin:0,ymax:2});
+    const div=(F,x,y,p)=>{const e=1e-5; return (F(x+e,y,p)[0]-F(x-e,y,p)[0]+F(x,y+e,p)[1]-F(x,y-e,p)[1])/(2*e);};
+    function ret(s){ const c=P[key], F=c.F, p=c.par; let z=[s,0], t=0, I=0; const dt=0.004; const pts=[z];
+      for(let i=0;i<20000;i++){ const zn=FL.rk4(F,z,dt,p); I+=div(F,z[0],z[1],p)*dt; t+=dt;
+        if(t>0.5 && z[1]*c.dir<0 && zn[1]*c.dir>=0 && zn[0]>0){ const lam=z[1]/(z[1]-zn[1]); const xs=z[0]+lam*(zn[0]-z[0]); pts.push([xs,0]); return {s:xs,T:t-dt+lam*dt,I,pts}; }
+        if(!isFinite(zn[0])||Math.hypot(zn[0],zn[1])>50) return null; z=zn; pts.push(z); }
+      return null; }
+    function draw(){
+      const c=P[key]; const V=c.view; pa.v={xmin:-V,xmax:V,ymin:-V,ymax:V}; pa.resize(); pa.clear(); pa.axes({xl:"x",yl:"y"});
+      FL.field(pa,c.F,c.par,15,css("--ink-3")); pa.line(0.01,0,V,0,css("--think")||"#7b4bb7",2.4,0.9,[6,4]);
+      // orbit of s0, several returns
+      let s=s0; const seq=[s]; for(let k=0;k<12;k++){ const r=ret(s); if(!r) break; FL.path(pa,r.pts,css(k%2?"--plot-c2":"--plot-c1"),1.6,0.9); s=r.s; seq.push(s); }
+      // P graph
+      const N=60, sm=c.smax, G=[]; for(let i=1;i<=N;i++){ const x=sm*i/N; const r=ret(x); if(r) G.push([x,r.s]); }
+      pb.v={xmin:0,xmax:sm,ymin:0,ymax:sm}; pb.resize(); pb.clear(); pb.axes({xl:"s",yl:"P(s)"}); pb.diag();
+      FL.path(pb,G,css("--plot-fn"),2);
+      // cobweb
+      const g=pb.ctx; pb.clip(); g.strokeStyle=css("--warn"); g.lineWidth=1.2; g.beginPath(); g.moveTo(pb.X(seq[0]),pb.Y(0));
+      for(let k=0;k<seq.length-1;k++){ g.lineTo(pb.X(seq[k]),pb.Y(seq[k+1])); g.lineTo(pb.X(seq[k+1]),pb.Y(seq[k+1])); } g.stroke(); pb.unclip();
+      // fixed points
+      const fx=[]; for(let i=1;i<G.length;i++){ const a=G[i-1],b=G[i]; if((a[1]-a[0])*(b[1]-b[0])<0){ let lo=a[0],hi=b[0],flo=a[1]-a[0];
+          for(let k=0;k<40;k++){ const m=(lo+hi)/2, r=ret(m); if(!r) break; const fm=r.s-m; if(fm*flo<=0) hi=m; else {lo=m;flo=fm;} }
+          const m=(lo+hi)/2, r=ret(m), e=1e-4, rp=ret(m+e), rm=ret(m-e); if(r&&rp&&rm) fx.push({s:m,T:r.T,I:r.I,d:(rp.s-rm.s)/(2*e)}); } }
+      fx.forEach(q=>pb.dot(q.s,q.s,5,q.d<1?css("--good"):css("--bad"),css("--paper")));
+      ro.innerHTML="<b>دنباله‌ی تقاطع‌ها:</b> <span class='ltr'>"+seq.slice(0,9).map(v=>v.toFixed(5)).join(" → ")+"</span><br>"+
+        (fx.length?fx.map(q=>"نقطه‌ی ثابت <span class='ltr'>s* = "+q.s.toFixed(5)+"</span> · دوره <span class='ltr'>T = "+q.T.toFixed(4)+"</span> · <span class='ltr'>P′(s*) ≈ "+q.d.toExponential(3)+"</span> · <span class='ltr'>exp∫div = "+Math.exp(q.I).toExponential(3)+"</span> ⇒ "+(q.d<1?"چرخه‌ی جاذب":"چرخه‌ی دافع")).join("<br>"):"نقطه‌ی ثابتی در این بازه پیدا نشد.");
+    }
+    const L=h("label",null,"دستگاه: "); L.appendChild(DS.select(Object.keys(P).map(k=>[k,P[k].name]),key,v=>{key=v; s0=Math.min(s0,P[key].smax*0.9); draw();})); c1.appendChild(L);
+    c1.appendChild(DS.slider("k (فقط برای اولی) =",0.05,0.6,0.01,0.15,v=>{P.lc.par.k=v; if(key==="lc") draw();}));
+    cb.addEventListener("click",ev=>{ const r=cb.getBoundingClientRect(); s0=Math.max(0.01,pb.invX(ev.clientX-r.left)); draw(); });
+    DS.onResize(el,draw); draw();
+  })();
+  /* ---------- Lorenz widget ---------- */
+  (function(){
+    const el=document.getElementById("w-lor"); if(!el) return;
+    let rho=28, sig=10, bet=8/3, phi=0;
+    el.innerHTML='<div class="wt">شار لورنتز</div><div class="wd">نمودار اول: تصویر مدار روی صفحه‌ی (x cosφ + y sinφ , z). نمودار دوم: بیشینه‌های متوالی z (نگاشت لورنتز).</div><div class="canvases"><canvas class="a"></canvas><canvas class="b"></canvas></div><div class="controls c1"></div><div class="readout fa"></div>';
+    const ca=el.querySelector(".a"), cb=el.querySelector(".b"), c1=el.querySelector(".c1"), ro=el.querySelector(".readout");
+    const pa=new DS.Plot(ca,{xmin:-25,xmax:25,ymin:0,ymax:50}), pb=new DS.Plot(cb,{xmin:25,xmax:50,ymin:25,ymax:50});
+    function F(u){ return [sig*(u[1]-u[0]), u[0]*(rho-u[2])-u[1], u[0]*u[1]-bet*u[2]]; }
+    function step(u,dt){ const k1=F(u),a=u.map((v,i)=>v+dt/2*k1[i]),k2=F(a),b=u.map((v,i)=>v+dt/2*k2[i]),k3=F(b),c=u.map((v,i)=>v+dt*k3[i]),k4=F(c); return u.map((v,i)=>v+dt/6*(k1[i]+2*k2[i]+2*k3[i]+k4[i])); }
+    function draw(){
+      let u=[1,1,1]; const dt=0.005, N=24000, pts=[], mx=[]; let zp=u[2], zpp=u[2];
+      for(let i=0;i<N;i++){ u=step(u,dt); if(i>400){ pts.push(u); if(zp>zpp&&zp>u[2]) mx.push(zp); } zpp=zp; zp=u[2]; }
+      const zmax=Math.max(10,rho*1.9), W=Math.max(8,Math.sqrt(Math.max(1,bet*(rho-1)))*2.6);
+      pa.v={xmin:-W,xmax:W,ymin:0,ymax:zmax}; pa.resize(); pa.clear(); pa.axes({xl:"",yl:"z"});
+      const g=pa.ctx; pa.clip(); g.strokeStyle=css("--plot-c1"); g.lineWidth=0.6; g.globalAlpha=0.8; g.beginPath();
+      const c=Math.cos(phi), s=Math.sin(phi);
+      pts.forEach((q,i)=>{ const X=pa.X(q[0]*c+q[1]*s), Y=pa.Y(q[2]); i?g.lineTo(X,Y):g.moveTo(X,Y); }); g.stroke(); g.globalAlpha=1; pa.unclip();
+      if(rho>1){ const e=Math.sqrt(bet*(rho-1)); [[e,e],[-e,-e]].forEach(q=>pa.dot(q[0]*c+q[1]*s,rho-1,5,css("--warn"),css("--paper"))); }
+      pa.dot(0,0,4,css("--ink-3"));
+      const lo=mx.length?Math.min(...mx)-1:0, hi=mx.length?Math.max(...mx)+1:1;
+      pb.v={xmin:lo,xmax:hi,ymin:lo,ymax:hi}; pb.resize(); pb.clear(); pb.axes({xl:"z_n",yl:"z_n+1"}); pb.diag();
+      for(let i=0;i+1<mx.length;i++) pb.dot(mx[i],mx[i+1],1.8,css("--plot-c2"));
+      const rH=sig*(sig+bet+3)/(sig-bet-1);
+      ro.innerHTML="<span class='ltr'>ρ = "+fmt(rho,3)+"</span> · <span class='ltr'>div = −(σ+1+β) = "+fmt(-(sig+1+bet),4)+"</span>"+
+        (rho>1?" · <span class='ltr'>C± = (±"+fmt(Math.sqrt(bet*(rho-1)),4)+", ±"+fmt(Math.sqrt(bet*(rho-1)),4)+", "+fmt(rho-1,4)+")</span>":" · فقط مبدأ (جاذب سراسری)")+
+        "<br><span class='ltr'>ρ_H = "+fmt(rH,5)+"</span> · "+(rho<1?"ρ < 1: همه به مبدأ":rho<rH?"ρ < ρ_H: C± جاذب‌اند (شاید پس از آشوب گذرا)":"ρ > ρ_H: C± ناپایدار؛ جاذب عجیب")+" · تعداد بیشینه‌ها: "+mx.length;
+    }
+    c1.appendChild(DS.slider("ρ =",0.5,60,0.5,rho,v=>{rho=v;draw();}));
+    c1.appendChild(DS.slider("φ (زاویه‌ی دید) =",0,3.14,0.02,phi,v=>{phi=v;draw();}));
+    DS.onResize(el,draw); draw();
+  })();
+};
+</script>
+</body>
+</html>

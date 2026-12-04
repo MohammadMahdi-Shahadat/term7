@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>جلسه ۱۸ · معادلات غیرخطی: وجود، یکتایی، خطی‌سازی</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css"><link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/katex/katex.min.js"></script><script defer src="assets/katex/auto-render.min.js"></script><script defer src="assets/flow.js"></script><script defer src="assets/app.js"></script>
+<style>
+main{contain:paint}
+.tablewrap{contain:paint}
+.ptable td,.ptable th{text-align:center}
+#w-nl canvas{direction:ltr}
+#w-nl canvas.ph{aspect-ratio:4/3}
+.minibox{border:1px dashed var(--line-2);border-radius:10px;padding:6px 12px;margin:10px 0;font-size:.93em;color:var(--ink-2)}
+</style>
+</head>
+<body data-session="18">
+<main>
+<section class="hero">
+  <div class="kicker">جلسه‌ی ۱۸ از ۲۰ · بخش د: دینامیک زمان پیوسته</div>
+  <h1>معادلات غیرخطی: وجود، یکتایی، ادامه و خطی‌سازی</h1>
+  <p class="lead">برای $\dot x=Ax$ همه‌چیز با یک فرمول حل شد. برای $\dot x=F(x)$ با $F$ غیرخطی معمولاً فرمولی نیست؛ پس اول باید مطمئن شویم اصلاً «شار» داریم. کلاس این را با <b>سه سؤال</b> شروع کرد: آیا جواب وجود دارد؟ یکتاست؟ تا کِی ادامه پیدا می‌کند؟ برای هر سؤال مثال نقض می‌بینیم، شرط کافی را می‌گوییم، و بعد سراغ ابزار اصلی تحلیل محلی می‌رویم: خطی‌سازی حول تعادل و قضیه‌ی هارتمن–گروبمن. مثال محوری: $\dot r=r(1-r^2),\ \dot\theta=1$ که یک مدار تناوبی جاذب دارد.</p>
+  <div class="meta"><span>⏱ زمان پیشنهادی: ۳ ساعت</span><span>📚 منبع: نقشه‌ی یادگیری کلاس، Hasselblatt–Katok بخش ۲٫۴ و ۹٫۲</span></div>
+  <div class="goals"><b>بعد از این جلسه باید بتوانی:</b>
+    <ul>
+      <li>با مثال نشان دهی بدون نظم کافی جواب ممکن است وجود نداشته باشد (میدان $\pm1$ روی گویا/گنگ) یا یکتا نباشد ($\dot x=\sqrt{|x|}$).</li>
+      <li>شرط لیپشیتس موضعی و قضیه‌ی وجود و یکتایی را دقیق بگویی و یکتایی را با نامساوی گرونوال ثابت کنی.</li>
+      <li>بگویی جواب بیشینه چرا فقط با فرار به بی‌نهایت متوقف می‌شود، و از جواب‌های یکتای سراسری یک شار بسازی.</li>
+      <li>دستگاه قطبی $\dot r=r(1-r^2),\dot\theta=1$ را به دکارتی ببری، حل کنی و مدار تناوبی جاذب را نشان دهی.</li>
+      <li>تعادل هذلولوی را تعریف کنی، صورت هارتمن–گروبمن را بگویی و با ژاکوبین تعادل‌ها را رده‌بندی کنی.</li>
+      <li>با $\dot r=\mp r^3$ نشان دهی چرا برای تعادل غیرهذلولوی خطی‌سازی چیزی نمی‌گوید.</li>
+    </ul></div>
+  <nav class="toc"></nav>
+</section>
+
+<section id="three">
+<h2 data-short="سه سؤال"><span class="num">۱</span> سه سؤال اصلی و دو مثال نقض <span class="tag core">هسته‌ی اصلی</span></h2>
+<p>برای $\dot x=F(x)$ با $F:U\subset\mathbb R^n\to\mathbb R^n$ و شرط اولیه‌ی $x(0)=x_0$:</p>
+<ol>
+  <li><b>وجود:</b> آیا جوابی روی یک بازه‌ی $(-\varepsilon,\varepsilon)$ هست؟</li>
+  <li><b>یکتایی:</b> آیا دو جواب با یک شرط اولیه روی اشتراک دامنه‌شان برابرند؟</li>
+  <li><b>ادامه:</b> جواب تا چه زمانی ادامه پیدا می‌کند؟ همه‌ی $t\in\mathbb R$؟</li>
+</ol>
+<p>برای ساختن شار هر سه باید «بله» باشند. جلسه‌ی ۱۶ دیدیم $\dot x=x^2$ در سؤال ۳ شکست می‌خورد. حالا دو سؤال دیگر.</p>
+
+<div class="box ex"><div class="bt">مثال ۱ (وجود نیست)</div>
+  $F(x)=1$ اگر $x\in\mathbb Q$، و $F(x)=-1$ اگر $x\notin\mathbb Q$. معادله‌ی $\dot x=F(x)$ با هیچ شرط اولیه‌ای جوابی روی هیچ بازه‌ای ندارد.
+</div>
+<div class="box proof"><div class="bt">اثبات</div>
+  <p>فرض کن $x(t)$ روی بازه‌ی $I$ جواب باشد. پس $x$ مشتق‌پذیر است و $\dot x(t)\in\{1,-1\}$. طبق <b>قضیه‌ی داربو</b> مشتق هر تابع مشتق‌پذیر خاصیت مقدار میانی دارد؛ پس $\dot x$ نمی‌تواند هم $1$ و هم $-1$ را بگیرد (آنگاه $0$ را هم می‌گرفت). پس $\dot x\equiv1$ یا $\dot x\equiv-1$ روی $I$، یعنی $x(t)=x_0\pm t$.</p>
+  <p>ولی $x_0\pm t$ روی هر بازه هم مقادیر گویا و هم گنگ می‌گیرد؛ در زمانی که $x(t)$ گنگ است باید $\dot x=-1$ و وقتی گویاست $\dot x=+1$ — با ثابت بودن $\dot x$ تناقض دارد. <span class="qed">∎</span></p>
+</div>
+<div class="box thm"><div class="bt">قضیه‌ی پئانو (وجود)</div>
+  اگر $F$ روی مجموعه‌ی باز $U$ <b>پیوسته</b> باشد، برای هر $x_0\in U$ جوابی روی یک بازه‌ی $(-\varepsilon,\varepsilon)$ وجود دارد. (اثبات با تقریب اویلر و قضیه‌ی آرزلا–آسکولی؛ در این درس فقط صورت لازم است.)
+</div>
+
+<div class="box ex"><div class="bt">مثال ۲ (یکتایی نیست): $\dot x=\sqrt{|x|}$</div>
+  <p>$F$ پیوسته است، پس طبق پئانو جواب هست. ولی با $x(0)=0$ دست‌کم این‌ها همه جواب‌اند: $x\equiv0$، و برای هر $c\ge0$
+  $$x_c(t)=\begin{cases}0 & t\le c\\ \frac{(t-c)^2}4 & t\ge c\end{cases}$$
+  بررسی: برای $t>c$، $\dot x_c=\frac{t-c}2=\sqrt{\frac{(t-c)^2}4}=\sqrt{x_c}$ ✓؛ در $t=c$ مشتق از دو طرف صفر است ✓.</p>
+  <p>تعبیر دینامیکی: نقطه می‌تواند هر قدر بخواهد در تعادل $0$ «صبر کند» و بعد بی‌دلیل راه بیفتد. هیچ شاری با این میدان سازگار نیست، چون $\Phi^t(0)$ تعریف یکتایی ندارد.</p>
+</div>
+<p>ریشه‌ی مشکل: نزدیک $0$ شیب $\sqrt{|x|}$ بی‌نهایت است. شرطی که این را منع می‌کند لیپشیتس است.</p>
+</section>
+
+<section id="lip">
+<h2 data-short="لیپشیتس و یکتایی"><span class="num">۲</span> شرط لیپشیتس، وجود و یکتایی <span class="tag core">هسته‌ی اصلی</span></h2>
+<div class="box def"><div class="bt">تعریف ۱</div>
+  $F$ روی $U$ <b>لیپشیتس موضعی</b> است اگر هر نقطه همسایگی $V$ و ثابت $L$ داشته باشد که $\|F(x)-F(y)\|\le L\|x-y\|$ برای $x,y\in V$.
+</div>
+<p>هر $F$ از کلاس $C^1$ لیپشیتس موضعی است: روی یک گوی بسته $\|DF\|\le L$ و قضیه‌ی مقدار میانگین $\|F(x)-F(y)\|\le L\|x-y\|$ می‌دهد. $\sqrt{|x|}$ نزدیک $0$ لیپشیتس نیست ($\sqrt{h}/h\to\infty$)؛ $|x|$ لیپشیتس است ولی $C^1$ نیست.</p>
+<div class="box thm"><div class="bt">قضیه‌ی ۱ (پیکار–لیندلوف)</div>
+  اگر $F$ روی $U$ لیپشیتس موضعی باشد، برای هر $x_0\in U$ یک $\varepsilon>0$ و جواب یکتای $x:(-\varepsilon,\varepsilon)\to U$ هست. علاوه بر این، هر دو جواب با یک شرط اولیه روی اشتراک دامنه‌شان برابرند، و جواب به‌طور پیوسته به $x_0$ بستگی دارد.
+</div>
+<div class="box note"><div class="bt">ایده‌ی اثبات وجود</div>
+  معادله معادل معادله‌ی انتگرالی $x(t)=x_0+\int_0^tF(x(s))\,ds$ است. عملگر $(Tx)(t)=x_0+\int_0^tF(x(s))ds$ روی فضای توابع پیوسته‌ی نزدیک $x_0$ برای $\varepsilon<1/L$ یک <b>انقباض</b> است: $\|Tx-Ty\|_\infty\le L\varepsilon\|x-y\|_\infty$. پس طبق قضیه‌ی نقطه‌ی ثابت باناخ نقطه‌ی ثابت یکتا دارد؛ تکرارهای $x_{k+1}=Tx_k$ (تکرار پیکار) به آن هم‌گرا می‌شوند.
+</div>
+<div class="box thm"><div class="bt">لم گرونوال</div>
+  اگر $u\ge0$ پیوسته باشد و $u(t)\le C+L\int_0^tu(s)\,ds$ برای $t\ge0$، آنگاه $u(t)\le Ce^{Lt}$.
+</div>
+<div class="box proof"><div class="bt">اثبات لم و یکتایی</div>
+  <p>بگذار $w(t)=C+L\int_0^tu$. پس $\dot w=Lu\le Lw$، یعنی $\frac{d}{dt}(e^{-Lt}w)\le0$ و $w(t)\le w(0)e^{Lt}=Ce^{Lt}$؛ و $u\le w$.</p>
+  <p><b>یکتایی:</b> اگر $x,y$ دو جواب با $x(0)=y(0)$ باشند و $u=\|x-y\|$، از فرم انتگرالی $u(t)\le\int_0^t\|F(x)-F(y)\|\le L\int_0^tu$. گرونوال با $C=0$: $u\equiv0$. <b>وابستگی پیوسته:</b> با $x(0)=x_0$ و $y(0)=y_0$ همین استدلال $\|x(t)-y(t)\|\le\|x_0-y_0\|e^{L|t|}$ می‌دهد. <span class="qed">∎</span></p>
+</div>
+<div class="box warn"><div class="bt">⚠ فاصله‌ی دو جواب حداکثر نمایی رشد می‌کند</div>
+  نامساوی $\|x(t)-y(t)\|\le\|x_0-y_0\|e^{L|t|}$ را به خاطر بسپار. یعنی در زمان متناهی جواب‌های نزدیک نزدیک می‌مانند. «آشوب» در زمان پیوسته یعنی این رشد نمایی <b>واقعاً</b> رخ دهد (نمای لیاپانوف مثبت)، نه این‌که پیوستگی خراب شود.
+</div>
+</section>
+
+<section id="cont">
+<h2 data-short="ادامه و ساخت شار"><span class="num">۳</span> جواب بیشینه، ادامه و ساخت شار <span class="tag core">هسته‌ی اصلی</span></h2>
+<p>با یکتایی می‌توان همه‌ی جواب‌های با شرط اولیه‌ی $x_0$ را به هم چسباند و یک <b>جواب بیشینه</b> روی بازه‌ی باز $(\alpha(x_0),\beta(x_0))$ گرفت که هیچ جواب دیگری آن را گسترش نمی‌دهد.</p>
+<div class="box thm"><div class="bt">قضیه‌ی ۲ (ادامه)</div>
+  فرض کن $F$ روی کل $\mathbb R^n$ لیپشیتس موضعی باشد. اگر $\beta(x_0)<\infty$ آنگاه $\|x(t)\|\to\infty$ وقتی $t\to\beta^-$. به‌طور معادل: اگر جواب برای $t\ge0$ در یک مجموعه‌ی فشرده بماند، برای همه‌ی $t\ge0$ تعریف شده است.
+</div>
+<div class="box proof"><div class="bt">ایده‌ی اثبات</div>
+  فرض کن $\beta<\infty$ ولی جواب در زمان‌های $t_k\to\beta$ در گوی فشرده‌ی $K$ بماند. در قضیه‌ی ۱ طول بازه‌ی وجود $\varepsilon$ را می‌توان به‌طور <b>یکنواخت</b> برای همه‌ی شرط‌های اولیه در $K$ انتخاب کرد (فقط به $\sup_K\|F\|$ و ثابت لیپشیتس روی یک همسایگی $K$ بستگی دارد). وقتی $\beta-t_k<\varepsilon$، جواب از $x(t_k)$ را تا $t_k+\varepsilon>\beta$ ادامه بده؛ تناقض با بیشینه بودن. (این استدلال فقط حد پایین $\limsup$ را می‌دهد؛ با کمی دقت $\|x(t)\|\to\infty$ هم درمی‌آید.) <span class="qed">∎</span>
+</div>
+<div class="box thm"><div class="bt">شرط کافی برای سراسری بودن</div>
+  اگر $\|F(x)\|\le a+b\|x\|$ (رشد حداکثر خطی)، همه‌ی جواب‌ها برای همه‌ی $t\in\mathbb R$ تعریف شده‌اند. (اثبات: گرونوال روی $\|x(t)\|\le\|x_0\|+\int_0^t(a+b\|x\|)$ می‌دهد $\|x(t)\|\le(\|x_0\|+a|t|)e^{b|t|}$، پس فرار در زمان متناهی ممکن نیست.) مثال: $\dot x=\sin x$، $\dot x=Ax$، آونگ $\ddot\theta=-\sin\theta$.
+</div>
+
+<div class="box thm"><div class="bt">قضیه‌ی ۳ (ساخت شار از جواب‌ها)</div>
+  اگر $F$ لیپشیتس موضعی باشد و همه‌ی جواب‌های بیشینه روی $\mathbb R$ تعریف شده باشند، آنگاه $\Phi^t(x_0):=x(t;x_0)$ (مقدار جواب با شرط اولیه‌ی $x_0$ در زمان $t$) یک شار پیوسته است و میدان سرعتش $F$ است.
+</div>
+<div class="box proof"><div class="bt">اثبات</div>
+  $\Phi^0(x_0)=x_0$ از تعریف. برای $s$ ثابت دو تابع $t\mapsto\Phi^{t+s}(x_0)$ و $t\mapsto\Phi^t(\Phi^s(x_0))$ را در نظر بگیر. هر دو جواب $\dot y=F(y)$ هستند (اولی چون انتقال زمانی جواب یک معادله‌ی <b>خودمختار</b> باز هم جواب است) و در $t=0$ هر دو برابر $\Phi^s(x_0)$ اند. طبق یکتایی برای همه‌ی $t$ برابرند. پیوستگی از وابستگی پیوسته به شرط اولیه. <span class="qed">∎</span>
+</div>
+<div class="box tip"><div class="bt">ترفند: همیشه می‌شود شار سراسری گرفت</div>
+  اگر جواب‌ها فرار کنند، میدان $\tilde F=F/(1+\|F\|^2)$ را بگیر. $\tilde F$ همان جهت‌ها را دارد (فقط سرعت عوض شده)، پس <b>همان مدارها با همان جهت</b>؛ ولی $\|\tilde F\|\le\frac12$ کراندار است و جواب‌هایش سراسری‌اند. برای پرسش‌های کیفی (تصویر فاز، $\omega$-لیمیت، پایداری) این «تغییر زمان» هیچ چیزی را عوض نمی‌کند.
+</div>
+</section>
+
+<section id="polar">
+<h2 data-short="مثال قطبی"><span class="num">۴</span> مثال کلاس: مدار تناوبی جاذب در مختصات قطبی <span class="tag core">هسته‌ی اصلی</span></h2>
+<p>دستگاه را در مختصات قطبی تعریف می‌کنیم:
+$$\dot r=r(1-r^2),\qquad \dot\theta=1.$$</p>
+<h3>شکل دکارتی</h3>
+<p>با $x=r\cos\theta,\ y=r\sin\theta$: $\dot x=\dot r\cos\theta-r\sin\theta\,\dot\theta=(1-r^2)x-y$ و به همین ترتیب $\dot y=x+(1-r^2)y$. پس
+$$\dot x=x-y-x(x^2+y^2),\qquad \dot y=x+y-y(x^2+y^2).$$
+این میدانی چندجمله‌ای (پس $C^\infty$) است و نقطه‌ی $0$ را هم در بر می‌گیرد، جایی که مختصات قطبی تعریف نمی‌شود.</p>
+<h3>حل و تحلیل</h3>
+<ul>
+  <li>معادله‌ی شعاع از زاویه جداست: همان $\dot r=\mu r-r^3$ جلسه‌ی ۱۶ با $\mu=1$! پس $r=0$ دافع و $r=1$ جاذب روی خط فاز شعاعی، و
+  $r(t)^2=\dfrac{r_0^2e^{2t}}{1+r_0^2(e^{2t}-1)}\to1$.</li>
+  <li>$\theta(t)=\theta_0+t$: هر نقطه با سرعت زاویه‌ای ثابت می‌چرخد.</li>
+  <li>نتیجه: دایره‌ی واحد $\Gamma=\{r=1\}$ یک <b>مدار تناوبی</b> با دوره‌ی $2\pi$ است و همه‌ی مدارها جز تعادل $0$ به‌صورت مارپیچ به آن نزدیک می‌شوند — از بیرون و از درون. چنین مداری را <b>چرخه‌ی حدی</b> جاذب می‌نامیم.</li>
+</ul>
+<div class="box ex"><div class="bt">مثال ۳: خطی‌سازی در مبدأ</div>
+  $DF(0)=\begin{pmatrix}1&-1\\1&1\end{pmatrix}$، $\operatorname{tr}=2$، $\det=2$، $\lambda=1\pm i$: کانون دافع. سازگار با $\dot r\approx r$.
+</div>
+<div class="box warn"><div class="bt">⚠ چیزی که دستگاه خطی هرگز ندارد</div>
+  در $\dot x=Ax$ مدار بسته فقط در حالت مرکز هست، و آن‌وقت <b>همه‌ی</b> مدارها بسته‌اند (یک خانواده‌ی پیوسته). یک مدار بسته‌ی <b>منزوی</b> که بقیه به آن جذب شوند پدیده‌ای کاملاً غیرخطی است. این‌که در صفحه دقیقاً چه چیزهایی می‌توانند مقصد مدارها باشند، موضوع پوانکاره–بندیکسون در جلسه‌ی ۱۹ است.
+</div>
+<div class="box ex"><div class="bt">مثال ۴: انشعاب هوپف</div>
+  $\dot r=r(\mu-r^2),\ \dot\theta=1$. برای $\mu<0$: مبدأ کانون جاذب ($\lambda=\mu\pm i$)، بدون چرخه. برای $\mu>0$: مبدأ کانون دافع و یک چرخه‌ی حدی جاذب به شعاع $\sqrt\mu$. در $\mu=0$ دو مقدار ویژه‌ی مزدوج از محور موهومی رد می‌شوند و یک مدار تناوبی متولد می‌شود. (در ابزار پایین با لغزنده‌ی $\mu$ امتحان کن.)
+</div>
+</section>
+
+<section id="lin">
+<h2 data-short="خطی‌سازی"><span class="num">۵</span> خطی‌سازی و قضیه‌ی هارتمن–گروبمن <span class="tag core">هسته‌ی اصلی</span></h2>
+<p>اگر $F(p)=0$، با بسط تیلور $F(p+u)=DF(p)u+o(\|u\|)$. پس انتظار داریم نزدیک $p$ رفتار $\dot u=DF(p)u$ را ببینیم.</p>
+<div class="box def"><div class="bt">تعریف ۲</div>
+  تعادل $p$ را <b>هذلولوی</b> می‌نامیم اگر هیچ مقدار ویژه‌ی $DF(p)$ روی محور موهومی نباشد ($\operatorname{Re}\lambda\ne0$ برای همه). در صفحه: $\det DF(p)\ne0$ و اگر $\det>0$ آنگاه $\operatorname{tr}\ne0$.
+</div>
+<div class="box thm"><div class="bt">قضیه‌ی ۴ (هارتمن–گروبمن برای شارها)</div>
+  اگر $p$ تعادل هذلولوی میدان $C^1$ مثل $F$ باشد، همسایگی‌های $U\ni p$ و $V\ni0$ و همسان‌ریختی $h:U\to V$ با $h(p)=0$ وجود دارند که
+  $$h\bigl(\Phi^t(x)\bigr)=e^{tDF(p)}h(x)$$
+  برای هر $x$ و $t$ که $\Phi^s(x)\in U$ برای $s$ بین $0$ و $t$. یعنی نزدیک $p$ شار <b>به‌طور توپولوژیک مزدوج</b> شار خطی‌اش است.
+</div>
+<p>نتیجه‌ی عملی: برای تعادل هذلولوی در صفحه، نوع «جاذب / دافع / زینی» را مستقیم از $\operatorname{tr}$ و $\det$ ژاکوبین بخوان (جدول جلسه‌ی ۱۷). نکته: مزدوجی توپولوژیک فرق «گره» و «کانون» را نمی‌بیند (هر دو جاذب‌اند)؛ ولی اگر $DF(p)$ کانون باشد مدارها واقعاً می‌چرخند (این را مزدوجی $C^1$ تضمین می‌کند که شرط بیشتری لازم دارد). همتای گسسته‌اش را در جلسه‌ی ۱۴ برای نگاشت‌ها دیدیم.</p>
+<div class="box thm"><div class="bt">همراه: قضیه‌ی خمینه‌ی پایدار</div>
+  اگر $p$ زینی هذلولوی در صفحه باشد، مجموعه‌ی $W^s(p)=\{x:\Phi^t(x)\to p,\ t\to+\infty\}$ نزدیک $p$ یک خم هموار مماس بر بردار ویژه‌ی پایدار است («خم پایدار زین»)، و $W^u(p)$ همین برای $t\to-\infty$. این خم‌ها در جلسه‌ی ۱۹ مرز حوضه‌های جذب را می‌سازند.
+</div>
+
+<div class="box ex"><div class="bt">مثال ۵: رقابت دو گونه</div>
+  $\dot x=x(3-x-2y),\ \dot y=y(2-x-y)$ روی $x,y\ge0$. $DF=\begin{pmatrix}3-2x-2y&-2x\\-y&2-x-2y\end{pmatrix}$.
+  <div class="tablewrap"><table class="ptable">
+  <thead><tr><th>تعادل</th><th>$DF$</th><th>$\operatorname{tr},\det$</th><th>نوع</th></tr></thead>
+  <tbody>
+  <tr><td>$(0,0)$</td><td>$\operatorname{diag}(3,2)$</td><td>$5,\ 6$</td><td>گره‌ی دافع</td></tr>
+  <tr><td>$(0,2)$</td><td>$\begin{pmatrix}-1&0\\-2&-2\end{pmatrix}$</td><td>$-3,\ 2$</td><td>گره‌ی جاذب</td></tr>
+  <tr><td>$(3,0)$</td><td>$\begin{pmatrix}-3&-6\\0&-1\end{pmatrix}$</td><td>$-4,\ 3$</td><td>گره‌ی جاذب</td></tr>
+  <tr><td>$(1,1)$</td><td>$\begin{pmatrix}-1&-2\\-1&-1\end{pmatrix}$</td><td>$-2,\ -1$</td><td>زینی</td></tr>
+  </tbody></table></div>
+  همه هذلولوی‌اند. خم پایدار زین $(1,1)$ ربع اول را به دو حوضه‌ی جذب تقسیم می‌کند: کدام گونه می‌ماند فقط به شرط اولیه بستگی دارد («اصل طرد رقابتی»).
+</div>
+<div class="box ex"><div class="bt">مثال ۶: آونگ</div>
+  $\dot x=y,\ \dot y=-\sin x$. تعادل‌ها $(k\pi,0)$. در $(\pi,0)$: $DF=\begin{pmatrix}0&1\\1&0\end{pmatrix}$، $\det=-1$: زینی (آونگ وارونه). در $(0,0)$: $DF=\begin{pmatrix}0&1\\-1&0\end{pmatrix}$، $\operatorname{tr}=0$: <b>غیرهذلولوی</b>؛ خطی‌سازی مرکز می‌گوید ولی هارتمن–گروبمن چیزی تضمین نمی‌کند. این‌جا با یک انتگرال اول درست است: $E=\frac12y^2-\cos x$ پایسته است ($\dot E=y\dot y+\sin x\,\dot x=0$) و منحنی‌های تراز نزدیک $(0,0)$ بسته‌اند. پس واقعاً مرکز است. با اصطکاک $\dot y=-\sin x-\gamma y$: $\operatorname{tr}=-\gamma<0$ و $(0,0)$ کانون جاذب هذلولوی می‌شود.
+</div>
+</section>
+
+<section id="nonhyp">
+<h2 data-short="غیرهذلولوی"><span class="num">۶</span> وقتی خطی‌سازی ساکت است: $\dot r=\mp r^3$ <span class="tag core">هسته‌ی اصلی</span></h2>
+<p>دو دستگاه $\dot r=-r^3,\ \dot\theta=1$ و $\dot r=+r^3,\ \dot\theta=1$ را مقایسه کن. شکل دکارتی:
+$$\dot x=-y\mp x(x^2+y^2),\qquad \dot y=x\mp y(x^2+y^2).$$
+هر دو در مبدأ <b>یک</b> ژاکوبین دارند: $DF(0)=\begin{pmatrix}0&-1\\1&0\end{pmatrix}$ (مرکز). اما:</p>
+<ul>
+  <li>$\dot r=-r^3$: $r(t)=\dfrac{r_0}{\sqrt{1+2r_0^2t}}\to0$، پس مبدأ <b>جاذب</b> است (مارپیچ کُند).</li>
+  <li>$\dot r=+r^3$: $r(t)=\dfrac{r_0}{\sqrt{1-2r_0^2t}}$، پس مبدأ <b>دافع</b> است و حتی در زمان $\frac1{2r_0^2}$ فرار می‌کند.</li>
+</ul>
+<div class="box warn"><div class="bt">⚠ درس</div>
+  وقتی $\operatorname{Re}\lambda=0$، جمله‌های غیرخطی (هرچند کوچک) تصمیم می‌گیرند. هر استدلال «ژاکوبین مرکز است پس مدارها بسته‌اند» غلط است مگر با ابزار اضافه (انتگرال اول، تقارن، تابع لیاپانوف).
+</div>
+<div class="box tip"><div class="bt">ابزار: تابع لیاپانوف</div>
+  اگر $V\ge0$ با $V(p)=0$ و $V>0$ جای دیگر، و $\dot V=\nabla V\cdot F<0$ در همسایگی سوراخ‌دار $p$، آنگاه $p$ جاذب است. برای $\dot r=-r^3$: $V=x^2+y^2$ و $\dot V=2r\dot r=-2r^4<0$. این روش به ژاکوبین نیاز ندارد.
+</div>
+</section>
+
+<section id="tool">
+<h2 data-short="ابزار تعاملی"><span class="num">۷</span> ابزار تعاملی: تصویر فاز دستگاه‌های غیرخطی</h2>
+<div class="widget" id="w-nl"></div>
+<div class="minibox">پیشنهاد کاوش: (۱) «چرخه‌ی حدی» را با $\mu=1$ ببین؛ یک نقطه داخل و یک نقطه بیرون دایره بزن. (۲) $\mu$ را منفی کن: چرخه ناپدید و مبدأ جاذب می‌شود (هوپف). (۳) «$\dot r=s r^3$» را با $s=-1$ و $s=+1$ مقایسه کن: ژاکوبین یکی، رفتار مخالف. (۴) در «رقابت» روی خط‌های نزدیک خم پایدار زین کلیک کن تا ببینی کدام طرف به کدام گره می‌رود. (۵) در «آونگ» اصطکاک را صفر و مثبت کن.</div>
+</section>
+
+<section id="ex">
+<h2 data-short="تمرین‌ها"><span class="num">۸</span> تمرین‌ها</h2>
+<div class="exercise"><div class="et">تمرین ۱ <span class="lvl">· سطح ۱ · ۱۰ دقیقه</span></div>
+  همه‌ی جواب‌های $\dot x=x^{2/3}$ با $x(0)=0$ را پیدا کن. $F$ کجا لیپشیتس نیست؟
+  <details><summary>راه‌حل</summary>
+   $x\equiv0$ و برای هر $a\le0\le b$: $x(t)=\frac{(t-b)^3}{27}$ برای $t\ge b$، صفر روی $[a,b]$، و $\frac{(t-a)^3}{27}$ برای $t\le a$. بررسی: $\frac{d}{dt}\frac{(t-b)^3}{27}=\frac{(t-b)^2}9=\bigl(\frac{(t-b)^3}{27}\bigr)^{2/3}$ ✓. $F'(x)=\frac23x^{-1/3}$ در $0$ بی‌کران است؛ فقط در $0$ لیپشیتس نیست.
+  </details>
+</div>
+<div class="exercise"><div class="et">تمرین ۲ <span class="lvl">· سطح ۱ · ۱۰ دقیقه</span></div>
+  شکل دکارتی $\dot r=r(\mu-r^2),\ \dot\theta=\omega$ را بنویس و $DF(0)$ را حساب کن.
+  <details><summary>راه‌حل</summary>
+   $\dot x=\mu x-\omega y-x(x^2+y^2)$، $\dot y=\omega x+\mu y-y(x^2+y^2)$. $DF(0)=\begin{pmatrix}\mu&-\omega\\ \omega&\mu\end{pmatrix}$، $\lambda=\mu\pm i\omega$.
+  </details>
+</div>
+<div class="exercise"><div class="et">تمرین ۳ <span class="lvl">· سطح ۲ · ۲۰ دقیقه</span></div>
+  تعادل‌های $\dot x=y,\ \dot y=x-x^3-\gamma y$ (دافینگ) را پیدا و رده‌بندی کن، برای $\gamma=0$ و $\gamma=0.3$.
+  <details><summary>راه‌حل</summary>
+   تعادل‌ها $(0,0)$، $(\pm1,0)$. $DF=\begin{pmatrix}0&1\\1-3x^2&-\gamma\end{pmatrix}$. در $(0,0)$: $\det=-1$ زینی (همیشه). در $(\pm1,0)$: $\det=2$، $\operatorname{tr}=-\gamma$. $\gamma=0$: غیرهذلولوی؛ انرژی $E=\frac{y^2}2-\frac{x^2}2+\frac{x^4}4$ پایسته است و $(\pm1,0)$ کمینه‌ی موضعی اکید $E$ هستند، پس واقعاً مرکزند. $\gamma=0.3$: $\Delta=0.09-8<0$، کانون جاذب. (در جلسه‌ی ۱۹: در $\gamma=0$ خم پایدار و ناپایدار زین یکی می‌شوند و دو حلقه‌ی هموکلینیک می‌سازند.)
+  </details>
+</div>
+<div class="exercise"><div class="et">تمرین ۴ <span class="lvl">· سطح ۲ · ۱۵ دقیقه</span></div>
+  نشان بده جواب‌های $\dot x=\frac{x}{1+x^2}+\sin y,\ \dot y=\cos x - y$ برای همه‌ی زمان‌ها وجود دارند.
+  <details><summary>راه‌حل</summary>
+   $\|F(x,y)\|\le|\tfrac{x}{1+x^2}|+1+1+|y|\le\tfrac52+\|(x,y)\|$. رشد حداکثر خطی ⇒ سراسری (شرط کافی بخش ۳). $F$ هم $C^1$ است پس لیپشیتس موضعی.
+  </details>
+</div>
+<div class="exercise"><div class="et">تمرین ۵ <span class="lvl">· سطح ۳ · اثبات · ۲۰ دقیقه</span></div>
+  ثابت کن در شار $\dot x=F(x)$ (با $F$ لیپشیتس موضعی) یک مدار نمی‌تواند در زمان متناهی به تعادل برسد: اگر $F(x_0)\ne0$ آنگاه $F(\Phi^t(x_0))\ne0$ برای همه‌ی $t$. چرا این برای $\dot x=-\sqrt{|x|}$ غلط است؟
+  <details><summary>راه‌حل</summary>
+   اگر $\Phi^{t_0}(x_0)=p$ و $F(p)=0$، هم $t\mapsto\Phi^t(x_0)$ و هم تابع ثابت $p$ با شرط «در زمان $t_0$ در $p$» جواب‌اند. یکتایی ⇒ برابرند ⇒ $x_0=p$ و $F(x_0)=0$، تناقض. برای $-\sqrt{|x|}$: $x(t)=\frac{(c-t)^2}4$ برای $t\le c$ و $0$ بعد از آن جواب است و در زمان $c$ به تعادل می‌رسد؛ یکتایی (رو به عقب) خراب است.
+  </details>
+</div>
+<div class="exercise"><div class="et">تمرین ۶ <span class="lvl">· سطح ۳ · ۲۰ دقیقه</span></div>
+  برای $\dot x=-x+y^2,\ \dot y=-2y+x^2$ تعادل مبدأ را رده‌بندی کن. آیا با $V=x^2+y^2$ می‌توانی یک همسایگی صریح در حوضه‌ی جذب پیدا کنی؟
+  <details><summary>راه‌حل</summary>
+   $DF(0)=\operatorname{diag}(-1,-2)$، گره‌ی جاذب هذلولوی. $\dot V=2x(-x+y^2)+2y(-2y+x^2)=-2x^2-4y^2+2xy^2+2x^2y$. با $r=\|(x,y)\|$ داریم $|x|,|y|\le r$، پس $|2xy^2+2x^2y|\le4r^3$، و $-2x^2-4y^2\le-2r^2$. پس $\dot V\le-2r^2+4r^3<0$ برای $0<r<\frac12$. چون $V$ در طول مدار کم می‌شود، قرص $r<\frac12$ ناوردای پیش‌رو است و در آن $V\to0$ (تمرین: چرا دقیقاً به صفر؟). پس قرص $r<1/2$ داخل حوضه‌ی جذب است.
+  </details>
+</div>
+</section>
+
+<section id="quiz">
+<h2 data-short="آزمون"><span class="num">۹</span> آزمون ۱۰ سؤالی</h2>
+<div class="quiz"></div>
+</section>
+
+<section id="lf">
+<h2 data-short="فایل یادگیری"><span class="num">۱۰</span> برای فایل یادگیری‌ات</h2>
+<div class="box note"><div class="bt">غیرخطی — سه بخش فایل</div>
+  <div class="lf">
+    <div class="q"><h4>۱) سؤال‌ها و حدس‌ها</h4><ul>
+      <li>آیا میدانی پیوسته روی $\mathbb R$ هست که از <b>هر</b> نقطه بی‌نهایت جواب بگذرد؟</li>
+      <li>در مثال میدان $\pm1$، اگر به‌جای $\mathbb Q$ یک مجموعه‌ی کانتور بگذارم چه می‌شود؟</li>
+      <li>هارتمن–گروبمن کانون و گره را یکی می‌کند؛ پس چه ناوردایی آن‌ها را جدا می‌کند؟</li>
+      <li>در هوپف، شعاع چرخه $\sqrt\mu$ است؛ آیا این قاعده‌ی کلی است (هوپف فوق‌بحرانی)؟</li>
+    </ul></div>
+    <div class="p"><h4>۲) تصویر کلی</h4><ul>
+      <li>سه سؤال: وجود (پیوستگی کافی است)، یکتایی (لیپشیتس)، ادامه (فقط با فرار خراب می‌شود).</li>
+      <li>یکتایی + سراسری بودن ⇒ شار؛ قاعده‌ی گروهی از یکتایی می‌آید.</li>
+      <li>چرخه‌ی حدی منزوی پدیده‌ای غیرخطی است.</li>
+      <li>نزدیک تعادل هذلولوی: غیرخطی ≈ خطی (توپولوژیک). غیرهذلولوی: هیچ تضمینی.</li>
+    </ul></div>
+    <div class="s"><h4>۳) به «فهم تثبیت‌شده» منتقل شود</h4><ul>
+      <li>اثبات مثال $\pm1$ با داربو.</li>
+      <li>خانواده‌ی جواب‌های $\dot x=\sqrt{|x|}$.</li>
+      <li>گرونوال و اثبات یکتایی + کران $e^{L|t|}$.</li>
+      <li>اثبات قاعده‌ی گروهی از یکتایی (قضیه‌ی ۳).</li>
+      <li>تحلیل کامل $\dot r=r(1-r^2)$ و شکل دکارتی.</li>
+      <li>صورت دقیق هارتمن–گروبمن + مثال $\dot r=\mp r^3$.</li>
+    </ul></div>
+  </div>
+</div>
+</section>
+
+<section id="gloss">
+<h2 data-short="اصطلاح‌نامه"><span class="num">۱۱</span> اصطلاح‌نامه‌ی فارسی–انگلیسی</h2>
+<div class="lf">
+  <div><h4>نظریه‌ی ODE</h4><ul>
+    <li>وجود و یکتایی — <span class="ltr">existence and uniqueness</span></li>
+    <li>لیپشیتس موضعی — <span class="ltr">locally Lipschitz</span></li>
+    <li>تکرار پیکار — <span class="ltr">Picard iteration</span></li>
+    <li>نامساوی گرونوال — <span class="ltr">Grönwall's inequality</span></li>
+    <li>جواب بیشینه — <span class="ltr">maximal solution</span></li>
+    <li>قضیه‌ی داربو — <span class="ltr">Darboux's theorem</span></li>
+  </ul></div>
+  <div><h4>رفتار محلی</h4><ul>
+    <li>خطی‌سازی — <span class="ltr">linearization</span></li>
+    <li>تعادل هذلولوی — <span class="ltr">hyperbolic equilibrium</span></li>
+    <li>هارتمن–گروبمن — <span class="ltr">Hartman–Grobman</span></li>
+    <li>مزدوجی توپولوژیک — <span class="ltr">topological conjugacy</span></li>
+    <li>تابع لیاپانوف — <span class="ltr">Lyapunov function</span></li>
+  </ul></div>
+  <div><h4>مدارها</h4><ul>
+    <li>چرخه‌ی حدی — <span class="ltr">limit cycle</span></li>
+    <li>انشعاب هوپف — <span class="ltr">Hopf bifurcation</span></li>
+    <li>خم پایدار — <span class="ltr">stable curve / manifold</span></li>
+    <li>رقابت دو گونه — <span class="ltr">competing species</span></li>
+    <li>آونگ — <span class="ltr">pendulum</span></li>
+  </ul></div>
+</div>
+</section>
+</main>
+
+<script>
+const R=String.raw;
+window.QUIZ=[
+ {q:R`برای $\dot x=\sqrt{|x|},\ x(0)=0$ کدام درست است؟`, o:[R`بی‌نهایت جواب دارد`,R`جوابی ندارد`,R`دقیقاً یک جواب دارد`,R`جواب در زمان متناهی فرار می‌کند`], a:0, e:R`$x\equiv0$ و $x_c$ برای هر $c\ge0$.`},
+ {q:R`در مثال میدان $F=1$ روی $\mathbb Q$ و $-1$ روی گنگ‌ها، ابزار کلیدی اثبات عدم وجود:`, o:[R`خاصیت مقدار میانی مشتق (داربو)`,R`قضیه‌ی پئانو`,R`گرونوال`,R`کیلی–همیلتون`], a:0, e:R`مشتق نمی‌تواند فقط $\pm1$ بگیرد مگر ثابت باشد.`},
+ {q:R`کدام تابع روی $\mathbb R$ لیپشیتس موضعی <b>نیست</b>؟`, o:[R`$x^{1/3}$`,R`$|x|$`,R`$\sin x$`,R`$x^3$`], a:0, e:R`شیب $x^{1/3}$ در صفر بی‌کران است.`},
+ {q:R`اگر جواب بیشینه در $\beta<\infty$ تمام شود (با $F$ لیپشیتس موضعی روی $\mathbb R^n$):`, o:[R`$\|x(t)\|\to\infty$ وقتی $t\to\beta^-$`,R`$x(t)$ به یک تعادل می‌رسد`,R`$x$ ناپیوسته می‌شود`,R`ممکن نیست`], a:0, e:R`قضیه‌ی ۲.`},
+ {q:R`قاعده‌ی $\Phi^{t+s}=\Phi^t\circ\Phi^s$ برای شار ساخته‌شده از جواب‌ها از کجا می‌آید؟`, o:[R`یکتایی جواب + خودمختار بودن معادله`,R`پیوستگی $F$`,R`خطی بودن`,R`پئانو`], a:0, e:R`دو جواب با یک مقدار در $t=0$.`},
+ {q:R`در $\dot r=r(1-r^2),\dot\theta=1$ مدار نقطه‌ی $(0.1,0)$:`, o:[R`به‌صورت مارپیچ به دایره‌ی واحد نزدیک می‌شود`,R`به مبدأ می‌رود`,R`فرار می‌کند`,R`بسته است`], a:0, e:R`$r\to1$ و $\theta=t$.`},
+ {q:R`$DF(0)$ برای $\dot x=x-y-x(x^2+y^2),\ \dot y=x+y-y(x^2+y^2)$:`, o:[R`$\begin{pmatrix}1&-1\\1&1\end{pmatrix}$`,R`$\begin{pmatrix}1&0\\0&1\end{pmatrix}$`,R`$\begin{pmatrix}0&-1\\1&0\end{pmatrix}$`,R`$\begin{pmatrix}-1&-1\\1&-1\end{pmatrix}$`], a:0, e:R`جمله‌های درجه‌سوم در مشتق صفرند.`},
+ {q:R`تعادل هذلولوی در صفحه یعنی:`, o:[R`هیچ مقدار ویژه‌ی $DF(p)$ قسمت حقیقی صفر ندارد`,R`$\det DF(p)<0$`,R`$DF(p)$ قطری‌شدنی است`,R`$\operatorname{tr}DF(p)\ne0$`], a:0, e:R`زینی هم هذلولوی است؛ $\operatorname{tr}\ne0$ کافی نیست (مثلاً $\det=0$).`},
+ {q:R`$\dot r=-r^3,\dot\theta=1$ و $\dot r=r^3,\dot\theta=1$ در مبدأ:`, o:[R`ژاکوبین یکسان، رفتار مخالف`,R`هر دو مرکزند`,R`ژاکوبین‌های متفاوت`,R`هر دو جاذب‌اند`], a:0, e:R`بخش ۶.`},
+ {q:R`در آونگ بی‌اصطکاک، تعادل $(\pi,0)$:`, o:[R`زینی`,R`مرکز`,R`کانون جاذب`,R`غیرهذلولوی`], a:0, e:R`$DF=\begin{pmatrix}0&1\\1&0\end{pmatrix}$، $\det=-1$.`},
+];
+window.PAGE_INIT=function(DS){
+  const el=document.getElementById("w-nl"); if(!el||!window.FLOW) return;
+  const presets=[
+   {id:"lc",name:"چرخه‌ی حدی / هوپف: ṙ = r(μ − r²)",tex:R`\dot x=\mu x-y-x(x^2+y^2),\ \dot y=x+\mu y-y(x^2+y^2)`,
+    F:(x,y,p)=>{const r2=x*x+y*y; return [p.mu*x-y-x*r2, x+p.mu*y-y*r2];}, params:[{k:"mu",label:"μ",min:-1,max:2,step:0.01,val:1}],
+    view:{xmin:-2,xmax:2,ymin:-1.6,ymax:1.6}, seeds:[[0.05,0],[1.9,1.5],[-1.9,-0.2]], T:20},
+   {id:"cub",name:"ṙ = s·r³ ، θ̇ = 1 (غیرهذلولوی)",tex:R`\dot x=-y+s\,x(x^2+y^2),\ \dot y=x+s\,y(x^2+y^2)`,
+    F:(x,y,p)=>{const r2=x*x+y*y; return [-y+p.s*x*r2, x+p.s*y*r2];}, params:[{k:"s",label:"s",min:-1,max:1,step:0.1,val:-1}],
+    view:{xmin:-1.5,xmax:1.5,ymin:-1.2,ymax:1.2}, seeds:[[1,0],[0.4,0]], T:30},
+   {id:"comp",name:"رقابت دو گونه",tex:R`\dot x=x(3-x-2y),\ \dot y=y(2-x-y)`,
+    F:(x,y)=>[x*(3-x-2*y), y*(2-x-y)], params:[], view:{xmin:-0.3,xmax:3.6,ymin:-0.3,ymax:2.8},
+    seeds:[[0.5,0.3],[0.3,0.5],[2.5,2.5],[3.4,1.2],[0.1,2.6],[1.6,0.1]], T:15},
+   {id:"pend",name:"آونگ با اصطکاک",tex:R`\dot x=y,\ \dot y=-\sin x-\gamma y`,
+    F:(x,y,p)=>[y,-Math.sin(x)-p.g*y], params:[{k:"g",label:"γ",min:0,max:1.5,step:0.01,val:0}],
+    view:{xmin:-7,xmax:7,ymin:-3.5,ymax:3.5}, seeds:[[0.5,0],[2,0],[3,0],[-7,2.4],[7,-2.4]], T:20},
+   {id:"duff",name:"دافینگ",tex:R`\dot x=y,\ \dot y=x-x^3-\gamma y`,
+    F:(x,y,p)=>[y,x-x*x*x-p.g*y], params:[{k:"g",label:"γ",min:0,max:1,step:0.01,val:0.25}],
+    view:{xmin:-2,xmax:2,ymin:-1.5,ymax:1.5}, seeds:[[0.05,0.05],[-0.05,-0.05],[1.8,0.6],[-1.6,1.2]], T:25},
+   {id:"lv",name:"شکار و شکارچی (لوتکا–ولترا)",tex:R`\dot x=x(1-y),\ \dot y=y(x-1)`,
+    F:(x,y)=>[x*(1-y), y*(x-1)], params:[], view:{xmin:-0.2,xmax:3.5,ymin:-0.2,ymax:3},
+    seeds:[[1.5,1],[2,1],[0.6,1]], T:15},
+  ];
+  window.FLOW.phasePortrait(el,presets,{title:"تصویر فاز دستگاه‌های غیرخطی",start:"lc"});
+};
+</script>
+</body>
+</html>

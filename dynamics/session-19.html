@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>جلسه ۱۹ · رفتار سراسری، امگا‌لیمیت و قضیه‌ی پوانکاره–بندیکسون</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css"><link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/katex/katex.min.js"></script><script defer src="assets/katex/auto-render.min.js"></script><script defer src="assets/flow.js"></script><script defer src="assets/app.js"></script>
+<style>
+main{contain:paint}
+.tablewrap{contain:paint}
+.ptable td,.ptable th{text-align:center}
+#w-pb canvas{direction:ltr}
+#w-pb canvas.ph{aspect-ratio:4/3}
+.minibox{border:1px dashed var(--line-2);border-radius:10px;padding:6px 12px;margin:10px 0;font-size:.93em;color:var(--ink-2)}
+.flow-chart{display:grid;gap:6px;max-width:620px;margin:12px auto;font-size:.93em}
+.flow-chart div{border:1px solid var(--line);border-radius:10px;padding:6px 12px;background:var(--paper)}
+.flow-chart .arr{border:none;background:none;text-align:center;padding:0;color:var(--ink-3)}
+</style>
+</head>
+<body data-session="19">
+<main>
+<section class="hero">
+  <div class="kicker">جلسه‌ی ۱۹ از ۲۰ · بخش د: دینامیک زمان پیوسته</div>
+  <h1>رفتار سراسری در صفحه: حوضه‌ی جذب، امگا‌لیمیت و پوانکاره–بندیکسون</h1>
+  <p class="lead">خطی‌سازی فقط می‌گوید نزدیک یک تعادل چه می‌گذرد. سؤال سراسری این است: <b>هر مدار در بلندمدت به کجا می‌رود؟</b> روی خط جواب ساده بود (به یک تعادل یا بی‌نهایت). در صفحه یک امکان تازه داریم: مدار تناوبی. قضیه‌ی پوانکاره–بندیکسون می‌گوید در صفحه <b>تقریباً فقط همین</b> امکان تازه است؛ یعنی در شارهای دوبعدی آشوب نداریم. اثبات این قضیه از قضیه‌ی خم ژوردن استفاده می‌کند و دقیقاً همان‌جاست که «دوبعدی بودن» مصرف می‌شود.</p>
+  <div class="meta"><span>⏱ زمان پیشنهادی: ۳ تا ۴ ساعت</span><span>📚 منبع: نقشه‌ی یادگیری کلاس (بخش‌های حوضه‌ی جذب، امگا‌لیمیت، خم متقاطع، اثبات پوانکاره–بندیکسون)</span></div>
+  <div class="goals"><b>بعد از این جلسه باید بتوانی:</b>
+    <ul>
+      <li>حوضه‌ی جذب $B(p)=\bigcup_{t\ge0}\Phi^{-t}(U)$ را تعریف کنی و ثابت کنی باز و ناورداست.</li>
+      <li>$\omega^+(x)$ را تعریف کنی، خواصش (بسته، ناوردا، و برای مدار کراندار: ناتهی، فشرده، همبند) را ثابت کنی و برای مثال‌ها حسابش کنی.</li>
+      <li>خم متقاطع و جعبه‌ی شار را تعریف کنی و لم یکنوایی تقاطع‌ها را با خم ژوردن اثبات کنی.</li>
+      <li>صورت ساده‌ی پوانکاره–بندیکسون را بگویی و اثبات چهارمرحله‌ای‌اش را بازسازی کنی.</li>
+      <li>صورت کامل‌تر (با تعادل‌ها و مدارهای هموکلینیک/هتروکلینیک) را با مثال توضیح دهی.</li>
+      <li>با یک ناحیه‌ی تله‌ای حلقوی وجود مدار تناوبی را ثابت کنی.</li>
+    </ul></div>
+  <nav class="toc"></nav>
+</section>
+
+<section id="RvsR2">
+<h2 data-short="R در برابر R²"><span class="num">۱</span> رفتار سراسری در $\mathbb R$ و $\mathbb R^2$ <span class="tag core">هسته‌ی اصلی</span></h2>
+<p>یادآوری جلسه‌ی ۱۶: روی $\mathbb R$ هر جواب غیرثابت یکنواست، پس هر مدار پیش‌رو یا (۱) در زمان متناهی فرار می‌کند، یا (۲) برای همیشه هست ولی بی‌کران می‌شود، یا (۳) کراندار است و به یک تعادل همگرا می‌شود. سه نوع مدار در صفحه هم همین تفکیک را دارند:</p>
+<div class="flow-chart">
+  <div><b>مدار پیش‌رو</b> $\{\Phi^t(x):t\ge0\}$</div>
+  <div class="arr">↓</div>
+  <div>آیا $\beta(x)<\infty$؟ ⟵ بله: <b>فراری</b> (مثل $\dot r=r^3$)</div>
+  <div class="arr">↓ نه</div>
+  <div>آیا $\{\Phi^t(x)\}_{t\ge0}$ کراندار است؟ ⟵ نه: <b>نامحدود</b> (مثل زینی خطی)</div>
+  <div class="arr">↓ بله</div>
+  <div><b>کراندار</b>: $\omega^+(x)$ ناتهی، فشرده، همبند ⟵ در $\mathbb R$: یک تعادل. در $\mathbb R^2$: تعادل، مدار تناوبی، یا «حلقه‌ای از تعادل‌ها و مدارهای اتصال» (پوانکاره–بندیکسون)</div>
+</div>
+<p>در $\mathbb R^3$ به بعد فهرست تمام نمی‌شود: جاذب لورنتز (جلسه‌ی ۲۰) یک مجموعه‌ی $\omega$-لیمیت است که هیچ‌کدام از این‌ها نیست.</p>
+</section>
+
+<section id="basin">
+<h2 data-short="حوضه‌ی جذب"><span class="num">۲</span> حوضه‌ی جذب، دافع و خم پایدار زین <span class="tag core">هسته‌ی اصلی</span></h2>
+<div class="box def"><div class="bt">تعریف ۱</div>
+  تعادل $p$ <b>جاذب</b> است اگر همسایگی باز $U\ni p$ باشد که $\Phi^t(U)\subset U$ برای $t\ge0$ و $\Phi^t(x)\to p$ برای هر $x\in U$. <b>حوضه‌ی جذب</b>:
+  $$B(p)=\{x:\ \Phi^t(x)\to p\ \text{وقتی}\ t\to\infty\}.$$
+</div>
+<div class="box thm"><div class="bt">گزاره‌ی ۱</div>
+  $B(p)=\bigcup_{t\ge0}\Phi^{-t}(U)$. در نتیجه $B(p)$ باز است و تحت شار ناورداست.
+</div>
+<div class="box proof"><div class="bt">اثبات</div>
+  اگر $x\in\Phi^{-t}(U)$ آنگاه $\Phi^t(x)\in U$ و پس $\Phi^{t+s}(x)\to p$؛ پس $x\in B(p)$. برعکس، اگر $\Phi^t(x)\to p$، چون $U$ همسایگی $p$ است، برای $t$ بزرگ $\Phi^t(x)\in U$، یعنی $x\in\Phi^{-t}(U)$. هر $\Phi^{-t}$ همسان‌ریختی است پس $\Phi^{-t}(U)$ باز است و اجتماع بازها باز است. ناوردایی: $\Phi^s(x)$ هم به $p$ می‌رود. <span class="qed">∎</span>
+</div>
+<ul>
+  <li><b>دافع</b> = جاذب شار با زمان برعکس ($\Phi^{-t}$). مثال: مبدأ در $\dot r=r(1-r^2)$؛ «حوضه‌ی دفع» آن قرص باز واحد است.</li>
+  <li><b>زینی</b>: نه جاذب نه دافع. مجموعه‌ی نقاطی که به زین می‌روند خم پایدار $W^s(p)$ است — یک خم، نه یک مجموعه‌ی باز. در مثال رقابت دو گونه (جلسه‌ی ۱۸) $W^s$ زینِ $(1,1)$ <b>مرز</b> دو حوضه است.</li>
+</ul>
+<div class="box tip"><div class="bt">قاعده‌ی کلی (بدون اثبات کامل)</div>
+  حوضه‌ها بازند، پس صفحه را نمی‌توانند بدون مرز پر کنند (صفحه همبند است). مرز حوضه‌ها ناورداست و معمولاً از خم‌های پایدار زین‌ها، تعادل‌های دافع و مدارهای تناوبی دافع ساخته شده است.
+</div>
+</section>
+
+<section id="omega">
+<h2 data-short="امگا‌لیمیت"><span class="num">۳</span> مجموعه‌ی $\omega$-لیمیت <span class="tag core">هسته‌ی اصلی</span></h2>
+<div class="box def"><div class="bt">تعریف ۲</div>
+  $$\omega^+(x)=\bigl\{y:\ \exists\,t_n\to+\infty\ \text{با}\ \Phi^{t_n}(x)\to y\bigr\}=\bigcap_{T\ge0}\overline{\{\Phi^t(x):t\ge T\}}.$$
+  $\alpha$-لیمیت ($\omega^-$) همین با $t_n\to-\infty$ است.
+</div>
+<div class="box thm"><div class="bt">قضیه‌ی ۲ (خواص)</div>
+  <ol>
+    <li>$\omega^+(x)$ بسته و ناورداست ($\Phi^s(\omega^+(x))=\omega^+(x)$)، و $\omega^+(\Phi^s x)=\omega^+(x)$.</li>
+    <li>اگر مدار پیش‌رو کراندار باشد: $\omega^+(x)$ ناتهی، فشرده و همبند است، و $\operatorname{dist}(\Phi^t(x),\omega^+(x))\to0$.</li>
+  </ol>
+</div>
+<div class="box proof"><div class="bt">اثبات</div>
+  <p>(۱) بسته: اشتراک بسته‌ها. ناوردا: اگر $\Phi^{t_n}(x)\to y$ آنگاه با پیوستگی $\Phi^s$: $\Phi^{t_n+s}(x)\to\Phi^s(y)$ و $t_n+s\to\infty$.</p>
+  <p>(۲) $K_T=\overline{\{\Phi^t(x):t\ge T\}}$ فشرده‌های ناتهیِ تودرتو هستند، پس اشتراکشان ناتهی و فشرده است. فاصله: اگر $t_n\to\infty$ با $\operatorname{dist}(\Phi^{t_n}x,\omega)\ge\varepsilon$، یک زیردنباله‌ی هم‌گرا (فشردگی) حدی در $\omega$ می‌دهد؛ تناقض. همبندی: اگر $\omega=A\cup B$ با $A,B$ فشرده‌ی جدا به فاصله‌ی $3\delta$، مدار بی‌نهایت بار به $\delta$-همسایگی $A$ و $B$ می‌رود و (پیوستگی $t\mapsto\Phi^t x$) بین آن‌ها از نوار «فاصله دست‌کم $\delta$ از هر دو» رد می‌شود؛ این نقاط در یک فشرده‌اند و نقطه‌ی حدی‌شان در $\omega$ است ولی نه در $A$ و نه در $B$. <span class="qed">∎</span></p>
+</div>
+<div class="tablewrap"><table class="ptable">
+<thead><tr><th>دستگاه و نقطه</th><th>$\omega^+(x)$</th><th>$\alpha(x)$</th></tr></thead>
+<tbody>
+<tr><td>هر $x$ در $B(p)$</td><td>$\{p\}$</td><td>بستگی دارد</td></tr>
+<tr><td>$\dot r=r(1-r^2)$، $0<|x|<1$</td><td>دایره‌ی واحد</td><td>$\{0\}$</td></tr>
+<tr><td>$\dot r=r(1-r^2)$، $|x|>1$</td><td>دایره‌ی واحد</td><td>$\emptyset$ (در زمان منفی فرار)</td></tr>
+<tr><td>$x$ روی مدار تناوبی $\Gamma$</td><td>$\Gamma$</td><td>$\Gamma$</td></tr>
+<tr><td>شار خطی زینی، $x\notin E^s$</td><td>$\emptyset$</td><td>$\emptyset$ یا … (اگر $x\in E^u$ آنگاه $\{0\}$)</td></tr>
+<tr><td>شار روی چنبره با شیب گنگ</td><td>کل چنبره</td><td>کل چنبره</td></tr>
+</tbody></table></div>
+<p>مثال آخر (روی چنبره، نه صفحه) نشان می‌دهد $\omega^+$ می‌تواند بسیار بزرگ باشد. پوانکاره–بندیکسون می‌گوید این در صفحه رخ نمی‌دهد.</p>
+
+<div class="box thm"><div class="bt">قضیه‌ی ۳ (مدارها خودشان را قطع نمی‌کنند)</div>
+  هر مدار یک شار پیوسته (در هر فضای هاوسدورف) دقیقاً یکی از این‌هاست: یک نقطه (تعادل)، یک خم بسته‌ی ساده (مدار تناوبی، همسان‌ریخت با دایره)، یا تصویر یک‌به‌یک $\mathbb R$. و دو مدار متمایز هیچ نقطه‌ی مشترکی ندارند.
+</div>
+<p>این مستقیم از رده‌بندی $H_x$ در جلسه‌ی ۱۶ (قضیه‌ی ۳) می‌آید: $H_x=\mathbb R$، $T\mathbb Z$ یا $\{0\}$. در صفحه، با قضیه‌ی خم ژوردن، این یعنی یک مدار تناوبی صفحه را به «درون» و «بیرون» تقسیم می‌کند و هیچ مدار دیگری نمی‌تواند از آن رد شود.</p>
+</section>
+
+<section id="trans">
+<h2 data-short="خم متقاطع و یکنوایی"><span class="num">۴</span> خم متقاطع، جعبه‌ی شار و یکنوایی تقاطع‌ها <span class="tag core">هسته‌ی اصلی</span></h2>
+<div class="box def"><div class="bt">تعریف ۳ (خم متقاطع)</div>
+  پاره‌خط (یا قوس $C^1$) $\Sigma=\{\gamma(s):s\in[0,1]\}$ را <b>متقاطع</b> (ترانسورسال) می‌نامیم اگر روی آن هیچ تعادلی نباشد و $F$ هیچ‌جا بر آن مماس نباشد:
+  $$\det\bigl(\gamma'(s),\,F(\gamma(s))\bigr)\ne0\qquad\forall s.$$
+  این دترمینان پیوسته است و صفر نمی‌شود، پس علامتش ثابت است: <b>همه‌ی مدارها $\Sigma$ را در یک جهت قطع می‌کنند</b>.
+</div>
+<div class="box thm"><div class="bt">لم ۴ (جعبه‌ی شار)</div>
+  اگر $F(p)\ne0$، یک خم متقاطع کوچک $\Sigma$ از $p$ می‌گذرد و برای $\varepsilon>0$ کوچک نگاشت $(t,s)\mapsto\Phi^t(\gamma(s))$ از $(-\varepsilon,\varepsilon)\times(-\delta,\delta)$ یک همسان‌ریختی روی یک همسایگی $p$ است. یعنی نزدیک $p$ مدارها مثل خطوط موازی‌اند، و <b>هر مداری که به اندازه‌ی کافی نزدیک $p$ بیاید، $\Sigma$ را در زمانی کوتاه قطع می‌کند</b>.
+</div>
+<p>(ایده: مشتق این نگاشت در $(0,0)$ ستون‌های $F(p)$ و $\gamma'(0)$ را دارد که مستقل‌اند؛ قضیه‌ی تابع وارون.)</p>
+
+<div class="box thm"><div class="bt">لم ۵ (یکنوایی — جایی که صفحه مهم است)</div>
+  فرض کن مدار $x$ خم متقاطع $\Sigma$ را در زمان‌های متوالی $t_1<t_2<t_3<\cdots$ در نقاط $y_1,y_2,y_3,\dots$ قطع کند. آنگاه دنباله‌ی $y_k$ روی $\Sigma$ <b>یکنواست</b> (به ترتیب پارامتر $s$ روی $\Sigma$: یا $s_1<s_2<s_3<\cdots$ یا $s_1>s_2>\cdots$، یا همه برابرند و مدار تناوبی است).
+</div>
+<div class="box proof"><div class="bt">اثبات (با قضیه‌ی خم ژوردن)</div>
+  <p>اگر $y_1=y_2$ مدار تناوبی است و همه‌ی $y_k$ برابرند. فرض کن $y_1\ne y_2$. خم بسته‌ی $C$ را بساز: قوس مدار از $y_1$ تا $y_2$ (یعنی $\Phi^{[t_1,t_2]}(x)$) و بعد پاره‌ی $[y_2,y_1]$ روی $\Sigma$. این خم ساده است (مدار خودش را قطع نمی‌کند و بین $t_1$ و $t_2$ به $\Sigma$ برنمی‌خورد). طبق <b>قضیه‌ی خم ژوردن</b> $C$ صفحه را به ناحیه‌ی کراندار $D$ و ناحیه‌ی بی‌کران تقسیم می‌کند.</p>
+  <p>مدارها نمی‌توانند از قسمت «مدار» مرز $C$ رد شوند (مدارهای متمایز جدا هستند) و از قسمت پاره‌خط فقط در <b>یک جهت</b> رد می‌شوند (متقاطع بودن). پس یا همه‌ی مدارها از پاره‌خط وارد $D$ می‌شوند (و $D$ ناوردای پیش‌رو است) یا همه خارج (و بیرون $D$ ناوردای پیش‌رو است).</p>
+  <p>در حالت اول: درست بعد از $t_2$ مدار $x$ وارد $D$ می‌شود و برای همیشه در $\overline D$ می‌ماند؛ پس تقاطع بعدی $y_3$ روی $\Sigma\cap\overline D$ است که (با بررسی جهت عبور) آن طرفِ $y_2$ است که از $y_1$ دور است. حالت دوم مشابه. پس $y_2$ بین $y_1$ و $y_3$ است و با استقرا دنباله یکنواست. <span class="qed">∎</span></p>
+</div>
+<div class="box warn"><div class="bt">⚠ چرا در سه‌بعد کار نمی‌کند</div>
+  در $\mathbb R^3$ یک خم بسته فضا را جدا نمی‌کند (قضیه‌ی ژوردن ندارد)، پس مدار می‌تواند از «دور» برگردد و بعد از $y_2$ دوباره به سمت $y_1$ بیاید. مقطع پوانکاره در سه‌بعد یک <b>سطح</b> است و نگاشت بازگشت دوبعدی است — جا برای نعل اسب و آشوب (جلسه‌ی ۲۰).
+</div>
+<div class="box thm"><div class="bt">نتیجه‌ی ۶</div>
+  برای هر $x$ و هر خم متقاطع $\Sigma$، مجموعه‌ی $\omega^+(x)\cap\Sigma$ حداکثر <b>یک</b> نقطه دارد.
+</div>
+<div class="box proof"><div class="bt">اثبات</div>
+  فرض کن $y\ne y'$ هر دو در $\omega^+(x)\cap\Sigma$. طبق جعبه‌ی شار، مدار $x$ که بی‌نهایت بار به $y$ نزدیک می‌شود، $\Sigma$ را بی‌نهایت بار نزدیک $y$ قطع می‌کند، و همین‌طور نزدیک $y'$. پس دنباله‌ی تقاطع‌ها (به ترتیب زمان) بی‌نهایت بار نزدیک $y$ و بی‌نهایت بار نزدیک $y'$ است. ولی طبق لم ۵ این دنباله یکنوا و کراندار است، پس به <b>یک</b> نقطه هم‌گراست. تناقض. <span class="qed">∎</span>
+</div>
+</section>
+
+<section id="pb">
+<h2 data-short="پوانکاره–بندیکسون"><span class="num">۵</span> قضیه‌ی پوانکاره–بندیکسون و اثباتش <span class="tag core">هسته‌ی اصلی</span></h2>
+<div class="box thm"><div class="bt">قضیه‌ی ۷ (صورت ساده)</div>
+  فرض کن $F$ یک میدان $C^1$ روی ناحیه‌ای از $\mathbb R^2$ باشد، مدار پیش‌روی $x$ کراندار (و داخل دامنه) باشد و $\omega^+(x)$ <b>هیچ تعادلی</b> نداشته باشد. آنگاه $\omega^+(x)$ یک مدار تناوبی است.
+</div>
+<div class="box proof"><div class="bt">اثبات در ۴ گام</div>
+  <p><b>گام ۱ (فشرده و دور از تعادل).</b> طبق قضیه‌ی ۲، $\Omega:=\omega^+(x)$ ناتهی، فشرده و ناورداست، و طبق فرض تعادلی در آن نیست.</p>
+  <p><b>گام ۲ (یک نقطه‌ی بازگشتی).</b> نقطه‌ی $y\in\Omega$ را بگیر. چون $\Omega$ بسته و ناورداست، مدار $y$ در $\Omega$ می‌ماند و $\omega^+(y)\subset\Omega$؛ این هم ناتهی است (فشردگی). نقطه‌ی $z\in\omega^+(y)$ را بگیر. $z$ تعادل نیست، پس خم متقاطع کوچک $\Sigma$ از $z$ می‌گذرد. (در صورت کلاس: «مجموعه‌ی کمینه و نقطه‌ی بازگشتی» — به‌جای $y$ می‌توان نقطه‌ای گرفت که در $\omega$-لیمیت خودش است.)</p>
+  <p><b>گام ۳ (برگشت روی خم متقاطع ⇒ تناوبی).</b> چون $z\in\omega^+(y)$، طبق جعبه‌ی شار مدار $y$ خم $\Sigma$ را بی‌نهایت بار (نزدیک $z$) قطع می‌کند. ولی همه‌ی این نقاط تقاطع در $\Omega\cap\Sigma$ هستند (مدار $y$ داخل $\Omega$ است) که طبق نتیجه‌ی ۶ حداکثر یک نقطه است. پس مدار $y$ دو بار از <b>یک نقطه</b> رد شده: $y$ تناوبی است. مدارش را $\Gamma\subset\Omega$ بنام. (به‌علاوه $z\in\Gamma$.)</p>
+  <p><b>گام ۴ ($\Omega=\Gamma$).</b> خم متقاطع $\Sigma'$ از یک نقطه‌ی $q\in\Gamma$ بگیر. چون $q\in\Omega$، تقاطع‌های مدار $x$ با $\Sigma'$ یک دنباله‌ی یکنوا می‌سازند که (نتیجه‌ی ۶) به $q$ هم‌گراست، و زمان بین دو تقاطع متوالی به دوره‌ی $T$ مدار $\Gamma$ هم‌گراست (پیوستگی شار). با وابستگی پیوسته به شرط اولیه روی بازه‌ی زمانی تقریباً $[0,T]$، مدار $x$ بین دو تقاطع نزدیک $\Gamma$ می‌ماند و این نزدیکی به صفر می‌رود. پس $\operatorname{dist}(\Phi^t x,\Gamma)\to0$ و هر نقطه‌ی حدی در $\Gamma$ است: $\Omega\subset\Gamma$. با $\Gamma\subset\Omega$ نتیجه می‌گیریم $\Omega=\Gamma$. <span class="qed">∎</span></p>
+</div>
+<div class="box ex"><div class="bt">کاربرد اصلی: ناحیه‌ی تله‌ای بدون تعادل</div>
+  اگر $K$ فشرده باشد، $\Phi^t(K)\subset K$ برای $t\ge0$ (تله‌ای)، و $K$ هیچ تعادلی نداشته باشد، آنگاه $K$ دست‌کم یک مدار تناوبی دارد. (هر $x\in K$ مدار کراندار دارد و $\omega^+(x)\subset K$ بی‌تعادل است.) معمولاً $K$ یک <b>حلقه</b> (آنولوس) است، چون قرصِ ناوردا طبق قضیه‌ی شاخص/نقطه‌ی ثابت بروئر همیشه یک تعادل دارد.
+</div>
+<div class="box ex"><div class="bt">مثال ۱</div>
+  $\dot r=r(1-r^2)+\mu r\cos\theta,\ \dot\theta=1$ با $0<\mu<1$. چون $-\mu r\le\mu r\cos\theta\le\mu r$:
+  $\dot r\ge r(1-\mu-r^2)>0$ اگر $r<\sqrt{1-\mu}$، و $\dot r\le r(1+\mu-r^2)<0$ اگر $r>\sqrt{1+\mu}$. پس حلقه‌ی $\sqrt{1-\mu}-\varepsilon\le r\le\sqrt{1+\mu}+\varepsilon$ تله‌ای است و (چون $\dot\theta=1\ne0$) تعادلی ندارد. پوانکاره–بندیکسون: یک مدار تناوبی در آن هست — هرچند دیگر دایره نیست و فرمول ندارد.
+</div>
+
+<h3>صورت کامل‌تر</h3>
+<div class="box thm"><div class="bt">قضیه‌ی ۸ (پوانکاره–بندیکسون، صورت کلی)</div>
+  اگر $F$ از کلاس $C^1$ با تعداد متناهی تعادل باشد و مدار پیش‌روی $x$ کراندار باشد، آنگاه $\omega^+(x)$ یکی از این سه است:
+  <ol>
+    <li>یک تعادل؛</li>
+    <li>یک مدار تناوبی؛</li>
+    <li>تعدادی متناهی تعادل به‌همراه مدارهایی که $\alpha$- و $\omega$-لیمیتشان از همین تعادل‌هاست (<b>حلقه‌ی هموکلینیک</b> اگر یک تعادل به خودش وصل شود، <b>چرخه‌ی هتروکلینیک</b> اگر چند تعادل به هم).</li>
+  </ol>
+</div>
+<div class="box ex"><div class="bt">مثال ۲: هموکلینیک — $\dot x=y,\ \dot y=x-x^3$</div>
+  انرژی $E=\frac{y^2}2-\frac{x^2}2+\frac{x^4}4$ پایسته است. تراز $E=0$ یک «هشت» است: زینِ $(0,0)$ و دو حلقه که از زین خارج و به همان برمی‌گردند (مدار هموکلینیک). اگر میدان را به $\dot y=x-x^3-yE$ تغییر دهیم، $\dot E=-y^2E$؛ پس $E\to0$ از هر دو طرف و مدارهای داخل یک حلقه به همان حلقه، و مدارهای بیرونی به کل «هشت» میل می‌کنند. $\omega$-لیمیت در این حالت دقیقاً حالت ۳ قضیه است (در ابزار: «حلقه‌ی هموکلینیک جاذب»).
+</div>
+<div class="box ex"><div class="bt">مثال ۳: هتروکلینیک — آونگ</div>
+  $\dot x=y,\ \dot y=-\sin x$ با $E=\frac{y^2}2-\cos x$. تراز $E=1$ شامل زین‌های $(\pm\pi,0)$ و دو مدار است که یکی را به دیگری وصل می‌کنند (مدارهای جداکننده‌ی «نوسان» از «چرخش کامل»). منبع کلاس همین را با $\dot y=\sin x$ (تعادل‌ها جابه‌جا) نوشته است.
+</div>
+<div class="box tip"><div class="bt">پیام نهایی</div>
+  در شار دوبعدی، دنباله‌ی «$\omega$-لیمیت‌های ممکن» بسته است و ساده؛ پس <b>شار پیوسته در صفحه آشوبی نیست</b>. برای آشوب در زمان پیوسته حداقل سه بعد لازم است (لورنتز). مقایسه کن با نگاشت‌ها: نگاشت لجستیک در <b>یک</b> بعد آشوبی است، چون نگاشت لازم نیست وارون‌پذیر یا «پیوسته در زمان» باشد.
+</div>
+</section>
+
+<section id="tool">
+<h2 data-short="ابزار تعاملی"><span class="num">۶</span> ابزار تعاملی: تقاطع‌ها با خم متقاطع</h2>
+<div class="widget" id="w-pb"></div>
+<div class="minibox">پاره‌خط خط‌چین بنفش خم متقاطع $\Sigma$ است. برای <b>آخرین</b> مداری که رسم کرده‌ای، نقاط تقاطع پیش‌رو با $\Sigma$ شماره‌گذاری و فاصله‌شان از ابتدای $\Sigma$ فهرست می‌شود. ببین دنباله یکنواست (لم ۵) و به نقطه‌ی برخورد مدار تناوبی با $\Sigma$ هم‌گراست. در «دو چرخه» یک نقطه بین دو دایره و یک نقطه داخل دایره‌ی کوچک بزن: $\omega$-لیمیت‌ها متفاوت‌اند. در «ون‌در‌پل» هر شرط اولیه‌ای به همان چرخه می‌رسد.</div>
+</section>
+
+<section id="ex">
+<h2 data-short="تمرین‌ها"><span class="num">۷</span> تمرین‌ها</h2>
+<div class="exercise"><div class="et">تمرین ۱ <span class="lvl">· سطح ۱ · ۱۰ دقیقه</span></div>
+  برای $\dot r=r(r-1)(2-r),\ \dot\theta=1$، $\omega^+$ و $\alpha$ را برای نقاطی با $r_0=0.5$، $1.5$ و $3$ بگو.
+  <details><summary>راه‌حل</summary>
+   خط فاز شعاعی: $\dot r<0$ روی $(0,1)$، $>0$ روی $(1,2)$، $<0$ روی $(2,\infty)$. پس $r=0$ جاذب، $r=1$ چرخه‌ی دافع، $r=2$ چرخه‌ی جاذب. $r_0=0.5$: $\omega=\{0\}$، $\alpha=\{r=1\}$. $r_0=1.5$: $\omega=\{r=2\}$، $\alpha=\{r=1\}$. $r_0=3$: $\omega=\{r=2\}$، $\alpha=\emptyset$ (در زمان منفی فرار، چون $\dot r\sim -r^3$ برای $r$ بزرگ).
+  </details>
+</div>
+<div class="exercise"><div class="et">تمرین ۲ <span class="lvl">· سطح ۲ · ۱۵ دقیقه</span></div>
+  نشان بده نیم‌خط $\{(s,0):s>0\}$ برای $\dot x=x-y-x(x^2+y^2),\ \dot y=x+y-y(x^2+y^2)$ متقاطع است و جهت عبور را بگو.
+  <details><summary>راه‌حل</summary>
+   $\gamma(s)=(s,0)$، $\gamma'=(1,0)$، $F(s,0)=(s-s^3,\ s)$. $\det\begin{pmatrix}1&s-s^3\\0&s\end{pmatrix}=s>0$. پس متقاطع است و مدارها از پایین به بالا ($\dot y=s>0$) رد می‌شوند.
+  </details>
+</div>
+<div class="exercise"><div class="et">تمرین ۳ <span class="lvl">· سطح ۲ · ۱۵ دقیقه</span></div>
+  ثابت کن اگر $\Gamma$ مدار تناوبی یک شار در صفحه باشد، ناحیه‌ی درون $\Gamma$ دست‌کم یک تعادل دارد. (از نقطه‌ی ثابت بروئر استفاده کن: $\overline{\operatorname{int}\Gamma}$ همسان‌ریخت با قرص بسته است.)
+  <details><summary>راه‌حل</summary>
+   $D=\overline{\operatorname{int}\Gamma}$ ناورداست (مدارها از $\Gamma$ رد نمی‌شوند). برای هر $n$، $\Phi^{1/2^n}:D\to D$ پیوسته است و طبق بروئر نقطه‌ی ثابت $p_n$ دارد؛ پس $p_n$ تناوبی با دوره‌ی $2^{-n}$ است و $p_m$ برای $m\ge n$ نقطه‌ی ثابت $\Phi^{1/2^n}$ هم هست. یک زیردنباله‌ی $p_{n_k}\to p\in D$. برای هر $k$ ثابت، $\Phi^{j/2^{k}}(p_n)=p_n$ برای همه‌ی $n\ge k$ و همه‌ی $j$؛ با حد: $\Phi^{j/2^k}(p)=p$. زمان‌های دوتایی چگال‌اند و $H_p$ بسته است، پس $H_p=\mathbb R$: $p$ تعادل است.
+  </details>
+</div>
+<div class="exercise"><div class="et">تمرین ۴ <span class="lvl">· سطح ۲ · ۲۰ دقیقه</span></div>
+  برای $\dot x=-y+x(1-2x^2-y^2),\ \dot y=x+y(1-x^2-y^2)$ نشان بده یک مدار تناوبی در حلقه‌ی $\frac1{\sqrt2}\le r\le1$ هست.
+  <details><summary>راه‌حل</summary>
+   <p><b>شعاع.</b> $r\dot r=x\dot x+y\dot y=x^2+y^2-2x^4-2x^2y^2-y^4=r^2-r^4-x^4$. چون $0\le x^4\le r^4$: روی $r=1$ داریم $r\dot r=-x^4\le0$ و روی $r=\frac1{\sqrt2}$ داریم $r\dot r=\frac14-x^4\ge0$. پس میدان روی هر دو مرز به داخل حلقه یا مماس است و حلقه ناوردای پیش‌روست (کلاس: شرط $F\cdot n\le0$ کافی است؛ یا حلقه‌ی کمی بزرگ‌ترِ $[\frac1{\sqrt2}-\varepsilon,1+\varepsilon]$ را بگیر که روی آن نامساوی‌ها اکیدند).</p>
+   <p><b>بدون تعادل.</b> $x\dot y-y\dot x=r^2+x^3y$ و $|x^3y|=r^4|\cos^3\theta\sin\theta|\le\frac{3\sqrt3}{16}r^4<r^2$ برای $0<r\le1$. پس $\dot\theta=\frac{x\dot y-y\dot x}{r^2}>0$ و در حلقه تعادلی نیست.</p>
+   <p>طبق پوانکاره–بندیکسون (کاربرد ناحیه‌ی تله‌ای) دست‌کم یک مدار تناوبی در حلقه هست.</p>
+  </details>
+</div>
+<div class="exercise"><div class="et">تمرین ۵ <span class="lvl">· سطح ۳ · ۲۰ دقیقه</span></div>
+  چرا پوانکاره–بندیکسون روی چنبره درست نیست؟ کدام گام اثبات خراب می‌شود؟
+  <details><summary>راه‌حل</summary>
+   شار $\dot\theta_1=1,\ \dot\theta_2=\alpha$ با $\alpha$ گنگ روی چنبره: هر مدار چگال است، پس $\omega^+=$ کل چنبره، که نه تعادل دارد نه مدار تناوبی است. گام خراب: لم یکنوایی. روی چنبره یک خم بسته (مثلاً یک مدار از $y_1$ تا $y_2$ + پاره‌خط) لزوماً سطح را دو تکه نمی‌کند (چنبره قضیه‌ی ژوردن ندارد).
+  </details>
+</div>
+<div class="exercise"><div class="et">تمرین ۶ <span class="lvl">· سطح ۳ · اثبات · ۲۰ دقیقه</span></div>
+  ثابت کن اگر $\omega^+(x)$ یک مدار تناوبی $\Gamma$ باشد و $x\notin\Gamma$، آنگاه $\Gamma$ از دست‌کم یک طرف «جاذب» است: یک همسایگی یک‌طرفه هست که همه‌ی نقاطش $\omega^+=\Gamma$ دارند.
+  <details><summary>راه‌حل (طرح)</summary>
+   خم متقاطع $\Sigma$ از $q\in\Gamma$. تقاطع‌های مدار $x$: $y_1,y_2,\dots$ یکنوا و $\to q$ از یک طرف. نوار بین قوس مدار $[y_k,y_{k+1}]$ و پاره‌ی $[y_{k+1},y_k]$ از $\Sigma$ یک ناحیه‌ی ناوردای پیش‌رو با مرز ژوردن می‌سازد؛ ناحیه‌ی بین این مرز و $\Gamma$ ناورداست. برای هر نقطه $z$ در آن، تقاطع‌هایش با $\Sigma$ بین $y_{k}$ ها و $q$ گیر می‌افتند و یکنوا هستند؛ $\omega^+(z)$ با $\Sigma$ در یک نقطه برخورد می‌کند که باید $q$ باشد (در غیر این صورت یک مدار تناوبی دیگر بین $\Gamma$ و مدار $x$ بود که مدار $x$ از آن رد نمی‌شد — با $y_k\to q$ تناقض). پس $\omega^+(z)=\Gamma$.
+  </details>
+</div>
+</section>
+
+<section id="quiz">
+<h2 data-short="آزمون"><span class="num">۸</span> آزمون ۱۰ سؤالی</h2>
+<div class="quiz"></div>
+</section>
+
+<section id="lf">
+<h2 data-short="فایل یادگیری"><span class="num">۹</span> برای فایل یادگیری‌ات</h2>
+<div class="box note"><div class="bt">پوانکاره–بندیکسون — سه بخش فایل</div>
+  <div class="lf">
+    <div class="q"><h4>۱) سؤال‌ها و حدس‌ها</h4><ul>
+      <li>آیا مدار هموکلینیک می‌تواند $\omega$-لیمیت یک مدار باشد اگر میدان پایسته باشد؟</li>
+      <li>تعداد مدارهای تناوبی یک میدان چندجمله‌ای درجه‌ی $n$ متناهی است؟ (مسئله‌ی شانزدهم هیلبرت — هنوز باز!)</li>
+      <li>کدام گام اثبات از $C^1$ بودن $F$ استفاده می‌کند؟ با $F$ فقط پیوسته (بدون یکتایی) چه می‌شود؟</li>
+    </ul></div>
+    <div class="p"><h4>۲) تصویر کلی</h4><ul>
+      <li>سرنوشت مدار: فراری / نامحدود / کراندار. کراندار ⇒ $\omega^+$ ناتهی، فشرده، همبند، ناوردا.</li>
+      <li>صفحه + خم ژوردن ⇒ تقاطع‌ها با خم متقاطع یکنوا ⇒ $\omega\cap\Sigma$ حداکثر یک نقطه.</li>
+      <li>⇒ اگر تعادلی در $\omega$ نباشد، $\omega$ یک مدار تناوبی است.</li>
+      <li>کاربرد: حلقه‌ی تله‌ای بی‌تعادل ⇒ مدار تناوبی. پیام: شار دوبعدی آشوب ندارد.</li>
+    </ul></div>
+    <div class="s"><h4>۳) به «فهم تثبیت‌شده» منتقل شود</h4><ul>
+      <li>$B(p)=\bigcup\Phi^{-t}(U)$ و باز بودنش.</li>
+      <li>تعریف $\omega^+$ و اثبات خواص قضیه‌ی ۲.</li>
+      <li>لم یکنوایی با ژوردن (شکل را بکش!).</li>
+      <li>نتیجه‌ی ۶ و اثبات ۴ گامی قضیه‌ی ۷.</li>
+      <li>مثال حلقه‌ی تله‌ای $\dot r=r(1-r^2)+\mu r\cos\theta$.</li>
+      <li>صورت کامل + مثال هموکلینیک دافینگ و هتروکلینیک آونگ.</li>
+    </ul></div>
+  </div>
+</div>
+</section>
+
+<section id="gloss">
+<h2 data-short="اصطلاح‌نامه"><span class="num">۱۰</span> اصطلاح‌نامه‌ی فارسی–انگلیسی</h2>
+<div class="lf">
+  <div><h4>سرنوشت مدار</h4><ul>
+    <li>حوضه‌ی جذب — <span class="ltr">basin of attraction</span></li>
+    <li>امگا‌لیمیت — <span class="ltr">ω-limit set</span></li>
+    <li>آلفا‌لیمیت — <span class="ltr">α-limit set</span></li>
+    <li>ناوردای پیش‌رو — <span class="ltr">forward invariant</span></li>
+    <li>ناحیه‌ی تله‌ای — <span class="ltr">trapping region</span></li>
+  </ul></div>
+  <div><h4>ابزارها</h4><ul>
+    <li>خم متقاطع — <span class="ltr">transversal</span></li>
+    <li>جعبه‌ی شار — <span class="ltr">flow box</span></li>
+    <li>قضیه‌ی خم ژوردن — <span class="ltr">Jordan curve theorem</span></li>
+    <li>نقطه‌ی ثابت بروئر — <span class="ltr">Brouwer fixed point</span></li>
+  </ul></div>
+  <div><h4>قضیه و مدارها</h4><ul>
+    <li>پوانکاره–بندیکسون — <span class="ltr">Poincaré–Bendixson</span></li>
+    <li>مدار هموکلینیک — <span class="ltr">homoclinic orbit</span></li>
+    <li>چرخه‌ی هتروکلینیک — <span class="ltr">heteroclinic cycle</span></li>
+    <li>جداکننده — <span class="ltr">separatrix</span></li>
+    <li>ون‌در‌پل — <span class="ltr">van der Pol oscillator</span></li>
+  </ul></div>
+</div>
+</section>
+</main>
+
+<script>
+const R=String.raw;
+window.QUIZ=[
+ {q:R`حوضه‌ی جذب یک تعادل جاذب همیشه:`, o:[R`باز است`,R`بسته است`,R`کراندار است`,R`کل صفحه است`], a:0, e:R`اجتماع $\Phi^{-t}(U)$های باز.`},
+ {q:R`اگر مدار پیش‌روی $x$ کراندار باشد، کدام لزوماً درست <b>نیست</b>؟`, o:[R`$\omega^+(x)$ یک تعادل است`,R`$\omega^+(x)$ ناتهی است`,R`$\omega^+(x)$ همبند است`,R`$\omega^+(x)$ فشرده است`], a:0, e:R`می‌تواند مدار تناوبی یا حلقه‌ی هموکلینیک باشد.`},
+ {q:R`$\omega^+(x)$ برای $x=(0.3,0)$ در $\dot r=r(1-r^2),\dot\theta=1$:`, o:[R`دایره‌ی واحد`,R`$\{0\}$`,R`$\emptyset$`,R`قرص واحد`], a:0, e:R`$r\to1$.`},
+ {q:R`خم متقاطع یعنی:`, o:[R`$F$ هیچ‌جا بر آن مماس نیست و تعادلی روی آن نیست`,R`بر همه‌ی مدارها عمود است`,R`یک مدار تناوبی است`,R`از یک تعادل می‌گذرد`], a:0, e:R`$\det(\gamma',F)\ne0$.`},
+ {q:R`لم یکنوایی تقاطع‌ها از کدام قضیه استفاده می‌کند؟`, o:[R`خم ژوردن`,R`هارتمن–گروبمن`,R`پئانو`,R`کیلی–همیلتون`], a:0, e:R`خم بسته‌ی «قوس مدار + پاره‌خط» صفحه را دو تکه می‌کند.`},
+ {q:R`$\omega^+(x)\cap\Sigma$ برای خم متقاطع $\Sigma$:`, o:[R`حداکثر یک نقطه`,R`حداکثر دو نقطه`,R`همیشه تهی`,R`می‌تواند یک بازه باشد`], a:0, e:R`نتیجه‌ی ۶.`},
+ {q:R`ناحیه‌ی تله‌ای فشرده بدون تعادل در صفحه:`, o:[R`دست‌کم یک مدار تناوبی دارد`,R`حتماً یک تعادل دارد`,R`هیچ مدار تناوبی ندارد`,R`باید قرص باشد`], a:0, e:R`پوانکاره–بندیکسون.`},
+ {q:R`چرا یک قرص ناوردا نمی‌تواند بی‌تعادل باشد؟`, o:[R`نقطه‌ی ثابت بروئر برای $\Phi^t$ + بسته بودن $H_p$`,R`چون قرص فشرده است`,R`هارتمن–گروبمن`,R`لم یکنوایی`], a:0, e:R`تمرین ۳.`},
+ {q:R`$\omega$-لیمیت در $\dot x=y,\ \dot y=x-x^3-yE$ برای نقطه‌ای بیرون «هشت»:`, o:[R`کل «هشت» (زین + دو حلقه‌ی هموکلینیک)`,R`زین $(0,0)$`,R`یک مدار تناوبی`,R`$(1,0)$`], a:0, e:R`$\dot E=-y^2E$ پس $E\to0^+$.`},
+ {q:R`پوانکاره–بندیکسون در کدام فضا درست است؟`, o:[R`صفحه (و کره)`,R`چنبره`,R`$\mathbb R^3$`,R`همه‌ی سطوح`], a:0, e:R`روی چنبره مدار چگال داریم؛ در $\mathbb R^3$ لورنتز.`},
+];
+window.PAGE_INIT=function(DS){
+  const el=document.getElementById("w-pb"); if(!el||!window.FLOW) return;
+  const FL=window.FLOW, fmt=DS.fmt;
+  const presets=[
+   {id:"lc",name:"چرخه‌ی حدی (قطبی، کُند)",tex:R`\dot r=k\,r(1-r^2),\ \dot\theta=1`,
+    F:(x,y,p)=>{const g=p.k*(1-x*x-y*y); return [g*x-y, g*y+x];}, params:[{k:"k",label:"k",min:0.05,max:1,step:0.01,val:0.12}], view:{xmin:-2,xmax:2,ymin:-1.6,ymax:1.6}, seeds:[[1.9,0.4],[0.08,0]], T:60, tr:[[0.02,0],[1.95,0]]},
+   {id:"two",name:"دو چرخه: ṙ = r(r−1)(2−r)",tex:R`\dot r=r(r-1)(2-r),\ \dot\theta=1`,
+    F:(x,y)=>{const r=Math.hypot(x,y), g=(r-1)*(2-r); return [g*x-y, g*y+x];}, params:[], view:{xmin:-3,xmax:3,ymin:-2.4,ymax:2.4}, seeds:[[0.9,0],[1.1,0]], T:30, tr:[[0.02,0],[2.9,0]]},
+   {id:"vdp",name:"ون‌در‌پل",tex:R`\dot x=y,\ \dot y=\mu(1-x^2)y-x`,
+    F:(x,y,p)=>[y, p.mu*(1-x*x)*y-x], params:[{k:"mu",label:"μ",min:0.1,max:3,step:0.05,val:1}], view:{xmin:-4,xmax:4,ymin:-4,ymax:4}, seeds:[[0.1,0]], T:40, tr:[[0.02,0],[3.9,0]]},
+   {id:"hom",name:"حلقه‌ی هموکلینیک جاذب",tex:R`\dot x=y,\ \dot y=x-x^3-yE,\ E=\tfrac{y^2}2-\tfrac{x^2}2+\tfrac{x^4}4`,
+    F:(x,y)=>{const E=y*y/2-x*x/2+x*x*x*x/4; return [y, x-x*x*x-y*E];}, params:[], view:{xmin:-2,xmax:2,ymin:-1.5,ymax:1.5}, seeds:[[1,0.1],[1.6,1.2]], T:60, tr:[[1,0.02],[1,1.45]]},
+   {id:"pend",name:"آونگ (هتروکلینیک)",tex:R`\dot x=y,\ \dot y=-\sin x`,
+    F:(x,y)=>[y,-Math.sin(x)], params:[], view:{xmin:-4,xmax:4,ymin:-3,ymax:3}, seeds:[[0,1.99],[0,2.01],[0,1.2]], T:25, tr:[[0,0.02],[0,2.9]]},
+  ];
+  const after=(P,cur,p,css,seeds)=>{
+    const [a,b]=cur.tr; P.line(a[0],a[1],b[0],b[1],css("--think")||"#7b4bb7",2.4,0.9,[6,4]);
+    if(!seeds.length) return "";
+    const s=seeds[seeds.length-1], F=(x,y)=>cur.F(x,y,p);
+    const dx=b[0]-a[0], dy=b[1]-a[1], L=Math.hypot(dx,dy);
+    const side=(z)=>dx*(z[1]-a[1])-dy*(z[0]-a[0]);
+    let z=s.slice(), t=0; const dt=0.005, hits=[];
+    for(let i=0;i<Math.round(cur.T/dt)&&hits.length<14;i++){
+      const zn=FL.rk4(F,z,dt,p); if(!isFinite(zn[0])||Math.abs(zn[0])>1e3) break;
+      const s0=side(z), s1=side(zn);
+      if(s0*s1<0){ const lam=s0/(s0-s1), q=[z[0]+lam*(zn[0]-z[0]), z[1]+lam*(zn[1]-z[1])];
+        const u=((q[0]-a[0])*dx+(q[1]-a[1])*dy)/(L*L); if(u>=0&&u<=1) hits.push({u:u*L,t:t+lam*dt,q}); }
+      z=zn; t+=dt; }
+    hits.forEach((hh,i)=>{ P.dot(hh.q[0],hh.q[1],4,css("--warn"),css("--paper")); const g=P.ctx; g.fillStyle=css("--ink"); g.font="11px sans-serif"; g.fillText(String(i+1),P.X(hh.q[0])+5,P.Y(hh.q[1])-5); });
+    if(!hits.length) return "<br><b>Σ:</b> مدار آخر در این بازه‌ی زمان خم متقاطع را قطع نکرد.";
+    let mono=true, dir=0; for(let i=1;i<hits.length;i++){ const d=Math.sign(hits[i].u-hits[i-1].u); if(Math.abs(hits[i].u-hits[i-1].u)<1e-7*L) continue; if(d&&dir&&d!==dir) mono=false; if(d) dir=d; }
+    return "<br><b>تقاطع‌های مدار آخر با Σ</b> (فاصله از ابتدای Σ):<br><span class='ltr'>"+hits.map((hh,i)=>(i+1)+": "+hh.u.toFixed(6)).join(" · ")+"</span><br>"+
+      (mono?"دنباله یکنواست ✓ (لم ۵)":"⚠ دنباله یکنوا نیست — احتمالاً Σ از یک تعادل یا نقطه‌ی مماس می‌گذرد")+
+      (hits.length>1?" · زمان بین دو تقاطع آخر ≈ <span class='ltr'>"+fmt(hits[hits.length-1].t-hits[hits.length-2].t,4)+"</span>":"");
+  };
+  FL.phasePortrait(el,presets,{title:"خم متقاطع و یکنوایی تقاطع‌ها",start:"lc",after});
+};
+</script>
+</body>
+</html>

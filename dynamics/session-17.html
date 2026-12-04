@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>جلسه ۱۷ · دستگاه خطی ẋ = Ax و نمایی ماتریسی</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css"><link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/katex/katex.min.js"></script><script defer src="assets/katex/auto-render.min.js"></script><script defer src="assets/flow.js"></script><script defer src="assets/app.js"></script>
+<style>
+main{contain:paint}
+.tablewrap{contain:paint}
+.ptable td,.ptable th{text-align:center}
+#w-lin canvas{direction:ltr}
+#w-lin .canvases{display:grid;grid-template-columns:3fr 2fr;gap:8px}
+#w-lin canvas.ph{aspect-ratio:1/1;width:100%}
+#w-lin canvas.td{aspect-ratio:1/1;width:100%}
+@media (max-width:640px){ #w-lin .canvases{grid-template-columns:1fr} }
+.minibox{border:1px dashed var(--line-2);border-radius:10px;padding:6px 12px;margin:10px 0;font-size:.93em;color:var(--ink-2)}
+</style>
+</head>
+<body data-session="17">
+<main>
+<section class="hero">
+  <div class="kicker">جلسه‌ی ۱۷ از ۲۰ · بخش د: دینامیک زمان پیوسته</div>
+  <h1>دستگاه خطی $\dot x=Ax$، نمایی ماتریسی و تغییر مساحت</h1>
+  <p class="lead">ساده‌ترین شارهای صفحه از معادله‌ی خطی $\dot x=Ax$ می‌آیند. جوابشان یک فرمول بسته دارد: $x(t)=e^{tA}x_0$. در این جلسه نمایی ماتریسی را دقیق تعریف و محاسبه می‌کنیم، همه‌ی تصویرهای فاز ممکن را با دو عدد $\operatorname{tr}A$ و $\det A$ رده‌بندی می‌کنیم (همان صفحه‌ی <span class="ltr">trace–det</span> جلسه‌ی ۱۳، ولی با مرزهای تازه)، و ثابت می‌کنیم شار مساحت را دقیقاً با ضریب $e^{t\operatorname{tr}A}$ تغییر می‌دهد. این جلسه پایه‌ی خطی‌سازی در جلسه‌ی ۱۸ است.</p>
+  <div class="meta"><span>⏱ زمان پیشنهادی: ۳ ساعت</span><span>📚 منبع: نقشه‌ی یادگیری کلاس، Hasselblatt–Katok بخش ۳٫۲ (ص ۸۶) و ۳٫۳ (ص ۹۰)</span></div>
+  <div class="goals"><b>بعد از این جلسه باید بتوانی:</b>
+    <ul>
+      <li>$e^{tA}$ را با سری تعریف کنی، هم‌گرایی را ثابت کنی و ثابت کنی $\frac{d}{dt}e^{tA}=Ae^{tA}$ و $x(t)=e^{tA}x_0$ <b>تنها</b> جواب است.</li>
+      <li>$e^{tA}$ را برای هر ماتریس $2\times2$ صریح حساب کنی (قطری‌شدنی، مختلط، ژوردن، و فرمول بسته).</li>
+      <li>با $\operatorname{tr}A$، $\det A$ و $\Delta=\operatorname{tr}^2-4\det$ نوع تعادل را بگویی و تصویر فاز را بکشی.</li>
+      <li>تفاوت مرزهای پایداری در زمان پیوسته (محور موهومی) و گسسته (دایره‌ی واحد) را توضیح دهی.</li>
+      <li>ثابت کنی $\det e^{tA}=e^{t\operatorname{tr}A}$ و نتیجه بگیری $\operatorname{Area}(\Phi^t(D))=e^{t\operatorname{tr}A}\operatorname{Area}(D)$.</li>
+    </ul></div>
+  <nav class="toc"></nav>
+</section>
+
+<section id="vf">
+<h2 data-short="میدان برداری در صفحه"><span class="num">۱</span> میدان‌های برداری ساده روی $\mathbb R^2$ <span class="tag core">هسته‌ی اصلی</span></h2>
+<p>در صفحه، معادله‌ی $\dot{\mathbf x}=F(\mathbf x)$ یعنی به هر نقطه یک پیکان سرعت چسبانده‌ایم و جواب‌ها خم‌هایی هستند که در هر نقطه بر پیکان مماس‌اند. سه مثال اول کلاس:</p>
+<div class="tablewrap"><table class="ptable">
+<thead><tr><th>میدان</th><th>جواب</th><th>تصویر</th></tr></thead>
+<tbody>
+<tr><td>$\dot x=1,\ \dot y=0$</td><td>$(x_0+t,\ y_0)$</td><td>خطوط افقی موازی؛ بدون تعادل</td></tr>
+<tr><td>$\dot x=-y,\ \dot y=x$</td><td>$\begin{pmatrix}\cos t&-\sin t\\ \sin t&\cos t\end{pmatrix}\begin{pmatrix}x_0\\y_0\end{pmatrix}$</td><td>دایره‌های هم‌مرکز، دوره‌ی $2\pi$ (مرکز)</td></tr>
+<tr><td>$\dot x=x,\ \dot y=-y$</td><td>$(e^tx_0,\ e^{-t}y_0)$</td><td>هذلولی‌های $xy=c$ (زینی)</td></tr>
+</tbody></table></div>
+<p>در مثال دوم $\frac{d}{dt}(x^2+y^2)=2x(-y)+2y(x)=0$؛ پس $x^2+y^2$ در طول جواب ثابت است. چنین تابعی را <b>انتگرال اول</b> (کمیت پایسته) می‌نامیم و در جلسه‌ی ۱۹ دوباره می‌بینیم. در مثال سوم $\frac{d}{dt}(xy)=xy-xy=0$.</p>
+</section>
+
+<section id="exp">
+<h2 data-short="نمایی ماتریسی"><span class="num">۲</span> نمایی ماتریسی و جواب $\dot x=Ax$ <span class="tag core">هسته‌ی اصلی</span></h2>
+<p>در یک‌بعدی جواب $\dot x=ax$ برابر $e^{ta}x_0$ بود. ایده: همین فرمول را با سری توانی برای ماتریس بنویسیم.</p>
+<div class="box def"><div class="bt">تعریف ۱</div>
+  برای ماتریس $n\times n$ مثل $A$،
+  $$e^{A}=\sum_{k=0}^{\infty}\frac{A^k}{k!}=I+A+\frac{A^2}{2!}+\frac{A^3}{3!}+\cdots$$
+</div>
+<div class="box thm"><div class="bt">قضیه ۱ (هم‌گرایی و خواص)</div>
+  <ol>
+    <li>سری بالا برای هر $A$ به‌طور مطلق هم‌گراست، و $\|e^A\|\le e^{\|A\|}$.</li>
+    <li>اگر $AB=BA$ آنگاه $e^{A+B}=e^Ae^B$. به‌خصوص $e^{(t+s)A}=e^{tA}e^{sA}$ و $(e^{tA})^{-1}=e^{-tA}$.</li>
+    <li>$e^{PBP^{-1}}=Pe^BP^{-1}$.</li>
+    <li>$\dfrac{d}{dt}e^{tA}=Ae^{tA}=e^{tA}A$.</li>
+  </ol>
+</div>
+<div class="box proof"><div class="bt">اثبات</div>
+  <p>(۱) با نُرم عملگری $\|A^k\|\le\|A\|^k$، پس $\sum\|A^k\|/k!\le\sum\|A\|^k/k!=e^{\|A\|}<\infty$. در فضای کامل ماتریس‌ها هم‌گرایی مطلق هم‌گرایی را می‌دهد.</p>
+  <p>(۲) چون $A,B$ جابه‌جا می‌شوند، بسط دوجمله‌ای برقرار است: $(A+B)^m=\sum_k\binom mk A^kB^{m-k}$. پس
+  $e^{A+B}=\sum_m\sum_{k}\frac{A^k}{k!}\frac{B^{m-k}}{(m-k)!}=e^Ae^B$ (ضرب کوشی دو سری مطلقاً هم‌گرا). $tA$ و $sA$ همیشه جابه‌جا می‌شوند.</p>
+  <p>(۳) $(PBP^{-1})^k=PB^kP^{-1}$ و جمع جمله‌به‌جمله.</p>
+  <p>(۴) با (۲): $\frac{e^{(t+h)A}-e^{tA}}h=e^{tA}\frac{e^{hA}-I}h$ و $\frac{e^{hA}-I}h=A+\frac{h}{2}A^2+\cdots\to A$ (باقی‌مانده با نُرم $\le\|A\|(e^{|h|\|A\|}-1)$ کنترل می‌شود). <span class="qed">∎</span></p>
+</div>
+<div class="box thm"><div class="bt">قضیه ۲ (جواب یکتا)</div>
+  برای هر $x_0\in\mathbb R^n$، تابع $x(t)=e^{tA}x_0$ جواب $\dot x=Ax,\ x(0)=x_0$ برای <b>همه‌ی</b> $t\in\mathbb R$ است و تنها جواب است. پس $\Phi^t=e^{tA}$ یک شار خطی روی $\mathbb R^n$ تعریف می‌کند.
+</div>
+<div class="box proof"><div class="bt">اثبات</div>
+  وجود از خاصیت (۴). یکتایی: اگر $y(t)$ جواب دیگری باشد، $z(t)=e^{-tA}y(t)$ را بگیر. $\dot z=-Ae^{-tA}y+e^{-tA}Ay=0$ (چون $A$ و $e^{-tA}$ جابه‌جا می‌شوند). پس $z$ ثابت است: $z(t)=z(0)=x_0$ و $y(t)=e^{tA}x_0$. خواص شار از $e^{0}=I$ و $e^{(t+s)A}=e^{tA}e^{sA}$. <span class="qed">∎</span>
+</div>
+<div class="box mistake"><div class="bt">✗ اشتباه رایج: $e^{A+B}=e^Ae^B$ همیشه</div>
+  با $A=\begin{pmatrix}0&1\\0&0\end{pmatrix}$ و $B=\begin{pmatrix}0&0\\1&0\end{pmatrix}$: $e^A=\begin{pmatrix}1&1\\0&1\end{pmatrix}$، $e^B=\begin{pmatrix}1&0\\1&1\end{pmatrix}$، پس $e^Ae^B=\begin{pmatrix}2&1\\1&1\end{pmatrix}$. ولی $A+B=\begin{pmatrix}0&1\\1&0\end{pmatrix}$ و $e^{A+B}=\begin{pmatrix}\cosh1&\sinh1\\ \sinh1&\cosh1\end{pmatrix}\approx\begin{pmatrix}1.543&1.175\\1.175&1.543\end{pmatrix}$. متفاوت‌اند.
+</div>
+</section>
+
+<section id="compute">
+<h2 data-short="محاسبه‌ی e^{tA}"><span class="num">۳</span> محاسبه‌ی $e^{tA}$ برای ماتریس‌های $2\times2$ <span class="tag core">هسته‌ی اصلی</span></h2>
+<p>طبق جلسه‌ی ۱۲ هر ماتریس حقیقی $2\times2$ با یک تغییر پایه‌ی حقیقی به یکی از سه فرم زیر مزدوج است، و خاصیت (۳) می‌گوید کافی است نمایی همین سه را بدانیم.</p>
+<div class="tablewrap"><table class="ptable">
+<thead><tr><th>فرم نرمال</th><th>مقادیر ویژه</th><th>$e^{tB}$</th></tr></thead>
+<tbody>
+<tr><td>$\begin{pmatrix}\lambda&0\\0&\mu\end{pmatrix}$</td><td>حقیقی متمایز (یا برابر و قطری)</td><td>$\begin{pmatrix}e^{\lambda t}&0\\0&e^{\mu t}\end{pmatrix}$</td></tr>
+<tr><td>$\begin{pmatrix}a&-b\\b&a\end{pmatrix}$</td><td>$a\pm ib$، $b\ne0$</td><td>$e^{at}\begin{pmatrix}\cos bt&-\sin bt\\ \sin bt&\cos bt\end{pmatrix}$</td></tr>
+<tr><td>$\begin{pmatrix}\lambda&1\\0&\lambda\end{pmatrix}$</td><td>تکراری، قطری‌نشدنی</td><td>$e^{\lambda t}\begin{pmatrix}1&t\\0&1\end{pmatrix}$</td></tr>
+</tbody></table></div>
+<div class="box proof"><div class="bt">چرا</div>
+  <p>فرم دوم: $B=aI+bJ$ با $J=\begin{pmatrix}0&-1\\1&0\end{pmatrix}$، و $aI$ با همه جابه‌جا می‌شود. $J^2=-I$ پس $e^{tbJ}=\sum\frac{(bt)^k J^k}{k!}=\cos(bt)I+\sin(bt)J$ (جمله‌های زوج و فرد را جدا کن، مثل $e^{i\theta}=\cos\theta+i\sin\theta$).</p>
+  <p>فرم سوم: $B=\lambda I+N$ با $N=\begin{pmatrix}0&1\\0&0\end{pmatrix}$، $N^2=0$؛ پس $e^{tN}=I+tN$.</p>
+</div>
+<div class="box thm"><div class="bt">فرمول بسته (بدون پیدا کردن پایه)</div>
+  اگر $\lambda_{1,2}$ مقادیر ویژه‌ی $A$ باشند:
+  $$e^{tA}=\begin{cases}
+  \dfrac{e^{\lambda_1t}(A-\lambda_2I)-e^{\lambda_2t}(A-\lambda_1I)}{\lambda_1-\lambda_2} & \lambda_1\ne\lambda_2\in\mathbb R\\[2mm]
+  e^{at}\Bigl(\cos(bt)\,I+\dfrac{\sin bt}{b}(A-aI)\Bigr) & \lambda=a\pm ib\\[2mm]
+  e^{\lambda t}\bigl(I+t(A-\lambda I)\bigr) & \lambda_1=\lambda_2=\lambda
+  \end{cases}$$
+</div>
+<div class="box proof"><div class="bt">اثبات (با کیلی–همیلتون)</div>
+  <p>حالت مختلط: با $N=A-aI$ داریم $N^2=-b^2I$ (چون طبق کیلی–همیلتون $A^2-2aA+(a^2+b^2)I=0$). پس مانند بالا $e^{tN}=\cos(bt)I+\frac{\sin bt}{b}N$ و $e^{tA}=e^{at}e^{tN}$.</p>
+  <p>حالت تکراری: $(A-\lambda I)^2=0$ طبق کیلی–همیلتون. حالت متمایز: دو طرف را روی بردار ویژه‌ی $v_1$ امتحان کن: طرف راست $\frac{e^{\lambda_1t}(\lambda_1-\lambda_2)v_1-0}{\lambda_1-\lambda_2}=e^{\lambda_1t}v_1=e^{tA}v_1$ ✓؛ همین برای $v_2$، و $v_1,v_2$ پایه‌اند. <span class="qed">∎</span></p>
+</div>
+<div class="box ex"><div class="bt">مثال ۱</div>
+  $A=\begin{pmatrix}-1&-2\\2&-1\end{pmatrix}$: $\operatorname{tr}=-2$، $\det=5$، $\lambda=-1\pm2i$. پس
+  $e^{tA}=e^{-t}\begin{pmatrix}\cos2t&-\sin2t\\ \sin2t&\cos2t\end{pmatrix}$. هر جواب با سرعت زاویه‌ای $2$ می‌چرخد و شعاعش مثل $e^{-t}$ کم می‌شود: <b>کانون جاذب</b>.
+</div>
+<div class="box ex"><div class="bt">مثال ۲</div>
+  $A=\begin{pmatrix}1&3\\1&-1\end{pmatrix}$: $\operatorname{tr}=0$، $\det=-4$، $\lambda=\pm2$. فرمول بسته:
+  $e^{tA}=\frac{e^{2t}(A+2I)-e^{-2t}(A-2I)}{4}=\begin{pmatrix}\cosh2t+\frac12\sinh2t&\frac32\sinh2t\\ \frac12\sinh2t&\cosh2t-\frac12\sinh2t\end{pmatrix}$. زینی، با راستای ناپایدار $v_1=(3,1)$ و پایدار $v_2=(1,-1)$.
+</div>
+<div class="box ex"><div class="bt">مثال ۳: نوسان‌گر میرا</div>
+  $\ddot u+2\zeta\dot u+u=0$ را با $x=u,\ y=\dot u$ به دستگاه $\dot x=y,\ \dot y=-x-2\zeta y$ تبدیل کن: $A=\begin{pmatrix}0&1\\-1&-2\zeta\end{pmatrix}$، $\operatorname{tr}=-2\zeta$، $\det=1$، $\Delta=4(\zeta^2-1)$. پس $\zeta=0$ مرکز (بی‌اصطکاک)، $0<\zeta<1$ کانون جاذب (میرایی نوسانی)، $\zeta=1$ گره‌ی تباهیده (میرایی بحرانی)، $\zeta>1$ گره‌ی جاذب (فرامیرا). همین چهار رژیم در فیزیک هم همین نام‌ها را دارند.
+</div>
+</section>
+
+<section id="class">
+<h2 data-short="رده‌بندی trace–det"><span class="num">۴</span> رده‌بندی تصویرهای فاز با $\operatorname{tr}$ و $\det$ <span class="tag core">هسته‌ی اصلی</span></h2>
+<p>چندجمله‌ای مشخصه $\chi(\lambda)=\lambda^2-\tau\lambda+\delta$ با $\tau=\operatorname{tr}A$ و $\delta=\det A$؛ مقادیر ویژه $\lambda=\frac{\tau\pm\sqrt{\tau^2-4\delta}}2$. رفتار $e^{tA}$ را $\operatorname{Re}\lambda$ تعیین می‌کند، چون $|e^{\lambda t}|=e^{t\operatorname{Re}\lambda}$.</p>
+<div class="tablewrap"><table class="ptable">
+<thead><tr><th>ناحیه</th><th>مقادیر ویژه</th><th>نام</th><th>رفتار</th></tr></thead>
+<tbody>
+<tr><td>$\delta<0$</td><td>حقیقی، علامت مخالف</td><td>زینی</td><td>همه‌جز روی راستای پایدار فرار می‌کنند</td></tr>
+<tr><td>$\delta>0,\ \tau<0,\ \tau^2>4\delta$</td><td>حقیقی منفی</td><td>گره‌ی جاذب</td><td>بدون چرخش به $0$؛ مماس بر راستای کُندتر</td></tr>
+<tr><td>$\delta>0,\ \tau<0,\ \tau^2<4\delta$</td><td>مختلط، $\operatorname{Re}<0$</td><td>کانون جاذب</td><td>مارپیچ به $0$</td></tr>
+<tr><td>$\delta>0,\ \tau=0$</td><td>$\pm i\sqrt\delta$</td><td>مرکز</td><td>بیضی‌های بسته با دوره‌ی $2\pi/\sqrt\delta$</td></tr>
+<tr><td>$\delta>0,\ \tau>0$</td><td>$\operatorname{Re}>0$</td><td>گره/کانون دافع</td><td>مثل بالا، با زمان برعکس</td></tr>
+<tr><td>$\delta=0$</td><td>یک مقدار ویژه صفر</td><td>تباهیده</td><td>یک خط کامل تعادل</td></tr>
+</tbody></table></div>
+<div class="box thm"><div class="bt">قضیه ۳ (جاذب سراسری)</div>
+  این چهار شرط معادل‌اند: (آ) $e^{tA}x\to0$ برای هر $x$ وقتی $t\to\infty$؛ (ب) همه‌ی مقادیر ویژه $\operatorname{Re}\lambda<0$؛ (ج) برای $2\times2$: $\operatorname{tr}A<0$ و $\det A>0$؛ (د) ثابت‌های $C,\alpha>0$ هست که $\|e^{tA}\|\le Ce^{-\alpha t}$.
+</div>
+<div class="box proof"><div class="bt">اثبات (برای $2\times2$)</div>
+  (ب)⇔(ج): $\lambda_1+\lambda_2=\tau$ و $\lambda_1\lambda_2=\delta$. اگر حقیقی‌اند، هر دو منفی ⇔ جمع منفی و ضرب مثبت. اگر مزدوج‌اند، $\operatorname{Re}=\tau/2$ و $\delta=|\lambda|^2>0$ خودبه‌خود. (ب)⇒(د): از جدول فرم‌های نرمال، هر درایه‌ی $e^{tB}$ حداکثر $(1+|t|)e^{t\max\operatorname{Re}\lambda}$ است؛ $\alpha$ را کمی کوچک‌تر از $-\max\operatorname{Re}\lambda$ بگیر تا $t$ هم جذب شود. (د)⇒(آ) بدیهی. (آ)⇒(ب): اگر $\operatorname{Re}\lambda\ge0$ با بردار ویژه‌ی (مختلط) $v$، قسمت حقیقی یا موهومی $e^{\lambda t}v$ یک جواب حقیقی است که به صفر نمی‌رود. <span class="qed">∎</span>
+</div>
+
+<div class="box warn"><div class="bt">⚠ گسسته در برابر پیوسته</div>
+  <p>جلسه‌ی ۱۳: نگاشت خطی $L$ جاذب است اگر همه‌ی مقادیر ویژه <b>داخل دایره‌ی واحد</b> باشند، و در صفحه‌ی <span class="ltr">trace–det</span> ناحیه‌ی جاذب یک <b>مثلث</b> بود: $|\operatorname{tr}L|<1+\det L<2$.</p>
+  <p>این‌جا شرط <b>نیم‌صفحه‌ی چپ</b> است و ناحیه‌ی جاذب یک <b>ربع</b> است: $\tau<0,\delta>0$. پل بین این دو: زمان ۱ شار، $L=e^{A}$، مقادیر ویژه‌ی $e^{\lambda}$ دارد و $|e^\lambda|<1\iff\operatorname{Re}\lambda<0$. نگاشت نمایی نیم‌صفحه‌ی چپ را روی قرص واحد (منهای صفر) می‌برد و محور موهومی را روی دایره.</p>
+  <p>نتیجه‌ی جالب: $\det e^{A}=e^{\operatorname{tr}A}>0$ همیشه؛ پس زمان ۱ یک شار <b>هرگز</b> جهت را برنمی‌گرداند، و مقدار ویژه‌ی حقیقی منفی (نوع «برگردان»/زینی جهت‌گردان) برای $e^A$ فقط به‌صورت جفت تکراری ممکن است.</p>
+</div>
+<div class="box note"><div class="bt">زیرفضاهای پایدار و ناپایدار</div>
+  $E^s$ = مجموع فضاهای ویژه‌ی (تعمیم‌یافته‌ی) مقادیر ویژه با $\operatorname{Re}<0$، $E^u$ برای $\operatorname{Re}>0$، $E^c$ برای $\operatorname{Re}=0$. هر سه زیر $e^{tA}$ ناوردا هستند و $\mathbb R^n=E^s\oplus E^c\oplus E^u$. $A$ را <b>هذلولوی</b> می‌گوییم اگر $E^c=\{0\}$. برای زینی بالا: $E^u=\operatorname{span}(3,1)$، $E^s=\operatorname{span}(1,-1)$.
+</div>
+</section>
+
+<section id="area">
+<h2 data-short="تغییر مساحت"><span class="num">۵</span> تغییر مساحت: $\det e^{tA}=e^{t\operatorname{tr}A}$ <span class="tag core">هسته‌ی اصلی</span></h2>
+<div class="box thm"><div class="bt">قضیه ۴</div>
+  برای هر ماتریس مربعی $A$: $\ \det e^{tA}=e^{t\operatorname{tr}A}$. در نتیجه برای هر ناحیه‌ی اندازه‌پذیر $D\subset\mathbb R^2$:
+  $$\operatorname{Area}\bigl(\Phi^t(D)\bigr)=e^{t\operatorname{tr}A}\operatorname{Area}(D).$$
+  (در $\mathbb R^n$ همین برای حجم.)
+</div>
+<div class="box proof"><div class="bt">اثبات اول (مثلثی‌سازی)</div>
+  روی $\mathbb C$ ماتریس $P$ هست که $A=PTP^{-1}$ با $T$ بالامثلثی و قطر $\lambda_1,\dots,\lambda_n$. توان‌های $T$ بالامثلثی‌اند با قطر $\lambda_i^k$، پس $e^{tT}$ بالامثلثی با قطر $e^{t\lambda_i}$. پس
+  $\det e^{tA}=\det e^{tT}=\prod e^{t\lambda_i}=e^{t\sum\lambda_i}=e^{t\operatorname{tr}A}$. مساحت: $\Phi^t$ خطی است و قضیه‌ی تغییر متغیر می‌گوید مساحت در $|\det|$ ضرب می‌شود. <span class="qed">∎</span>
+</div>
+<div class="box proof"><div class="bt">اثبات دوم (معادله‌ی دیفرانسیل برای دترمینان — همان ایده‌ی فرمول لیوویل در جلسه‌ی ۲۰)</div>
+  بگذار $d(t)=\det e^{tA}$. با $e^{(t+h)A}=e^{hA}e^{tA}$: $d(t+h)=\det(e^{hA})\,d(t)$ و $\det(e^{hA})=\det(I+hA+O(h^2))=1+h\operatorname{tr}A+O(h^2)$ (فقط حاصل‌ضرب قطری در مرتبه‌ی اول سهم دارد). پس $\dot d=\operatorname{tr}A\cdot d$ و $d(0)=1$، یعنی $d(t)=e^{t\operatorname{tr}A}$. <span class="qed">∎</span>
+</div>
+<p>پیام: <b>اثر</b> ماتریس، نرخ لحظه‌ای تغییر لگاریتم مساحت است. $\operatorname{tr}A<0$: انقباض؛ $=0$: حفظ مساحت (مثل مرکز و زینیِ $\operatorname{tr}=0$)؛ $>0$: انبساط. در جلسه‌ی ۲۰ برای میدان غیرخطی همین نقش را <b>دیورژانس</b> بازی می‌کند.</p>
+<div class="box ex"><div class="bt">مثال ۴</div>
+  برای $A$ مثال ۱ ($\operatorname{tr}=-2$) قرص واحد پس از زمان $t=1$ به بیضی‌ای (در واقع دایره‌ای، چون $e^{tA}$ ضرب در دوران است) با مساحت $\pi e^{-2}\approx0.425$ تبدیل می‌شود. در مثال ۲ ($\operatorname{tr}=0$) قرص به بیضی‌های هرچه کشیده‌تر ولی <b>با مساحت ثابت</b> $\pi$ تبدیل می‌شود.
+</div>
+</section>
+
+<section id="tool">
+<h2 data-short="ابزار تعاملی"><span class="num">۶</span> ابزار تعاملی: ماتریس، تصویر فاز و صفحه‌ی trace–det</h2>
+<div class="widget" id="w-lin"></div>
+<div class="minibox">پیشنهاد کاوش: (۱) روی صفحه‌ی <span class="ltr">trace–det</span> از ربع جاذب به سمت محور $\tau=0$ برو و ببین کانون جاذب چطور مرکز و بعد کانون دافع می‌شود. (۲) روی سهمی $\tau^2=4\delta$ کلیک کن: گره‌ی تباهیده. (۳) «قرص و تصویرش» را روشن کن و $t$ را زیاد کن؛ نسبت مساحت را با $e^{t\tau}$ مقایسه کن. (۴) ماتریس مثال ۲ را با لغزنده‌ها بساز و مساحت ثابت را ببین.</div>
+</section>
+
+<section id="ex">
+<h2 data-short="تمرین‌ها"><span class="num">۷</span> تمرین‌ها</h2>
+<div class="exercise"><div class="et">تمرین ۱ <span class="lvl">· سطح ۱ · ۱۰ دقیقه</span></div>
+  $e^{tA}$ را برای $A=\begin{pmatrix}2&0\\0&-3\end{pmatrix}$، $\begin{pmatrix}0&-3\\3&0\end{pmatrix}$ و $\begin{pmatrix}-2&1\\0&-2\end{pmatrix}$ بنویس و نوع هر کدام را بگو.
+  <details><summary>راه‌حل</summary>
+   $\operatorname{diag}(e^{2t},e^{-3t})$ زینی. $\begin{pmatrix}\cos3t&-\sin3t\\ \sin3t&\cos3t\end{pmatrix}$ مرکز با دوره‌ی $2\pi/3$. $e^{-2t}\begin{pmatrix}1&t\\0&1\end{pmatrix}$ گره‌ی تباهیده‌ی جاذب (یک راستای ویژه، محور $x$).
+  </details>
+</div>
+<div class="exercise"><div class="et">تمرین ۲ <span class="lvl">· سطح ۲ · ۱۵ دقیقه</span></div>
+  جواب $\dot x=x+y,\ \dot y=4x+y$ با $(x_0,y_0)=(1,0)$ را با فرمول بسته پیدا کن.
+  <details><summary>راه‌حل</summary>
+   $A=\begin{pmatrix}1&1\\4&1\end{pmatrix}$، $\tau=2$، $\delta=-3$، $\lambda=3,-1$. $e^{tA}=\frac{e^{3t}(A+I)-e^{-t}(A-3I)}4=\frac14\begin{pmatrix}2e^{3t}+2e^{-t}&e^{3t}-e^{-t}\\4e^{3t}-4e^{-t}&2e^{3t}+2e^{-t}\end{pmatrix}$. پس $x=\frac{e^{3t}+e^{-t}}2$ و $y=e^{3t}-e^{-t}$. بررسی: $\dot x=\frac{3e^{3t}-e^{-t}}2=x+y$ ✓.
+  </details>
+</div>
+<div class="exercise"><div class="et">تمرین ۳ <span class="lvl">· سطح ۲ · ۱۰ دقیقه</span></div>
+  ماتریس $A$ با $\operatorname{tr}A=-1$. قرص واحد پس از زمان $t=3$ چه مساحتی دارد؟ آیا می‌توانی بدون دانستن $\det A$ بگویی $0$ جاذب است؟
+  <details><summary>راه‌حل</summary>
+   $\pi e^{-3}\approx0.156$. نه: اگر $\det A<0$ زینی است (مثلاً $\operatorname{diag}(1,-2)$) که مساحت را کم می‌کند ولی جاذب نیست. انقباض مساحت ≠ جذب.
+  </details>
+</div>
+<div class="exercise"><div class="et">تمرین ۴ <span class="lvl">· سطح ۲ · ۱۵ دقیقه</span></div>
+  نشان بده هیچ ماتریس حقیقی $A$ نیست که $e^A=\begin{pmatrix}-1&0\\0&-2\end{pmatrix}$. ولی $\begin{pmatrix}-1&0\\0&-1\end{pmatrix}=e^{A}$ برای یک $A$ حقیقی هست.
+  <details><summary>راه‌حل</summary>
+   مقادیر ویژه‌ی $e^A$ برابر $e^{\lambda}$ اند. اگر $\lambda$ حقیقی باشد $e^\lambda>0$؛ اگر مختلط باشد، $\lambda,\bar\lambda$ با هم می‌آیند و $e^\lambda,e^{\bar\lambda}$ مزدوج‌اند. پس $-1$ و $-2$ (دو عدد حقیقی منفی متفاوت) ممکن نیستند. اما $A=\begin{pmatrix}0&-\pi\\ \pi&0\end{pmatrix}$ می‌دهد $e^A=\cos\pi\, I+\sin\pi\, J=-I$.
+  </details>
+</div>
+<div class="exercise"><div class="et">تمرین ۵ <span class="lvl">· سطح ۳ · ۲۰ دقیقه</span></div>
+  برای $A=\begin{pmatrix}0&1\\-\omega^2&0\end{pmatrix}$ (فنر بی‌اصطکاک) $e^{tA}$ را حساب کن و انتگرال اولی پیدا کن که مدارها را بیضی نشان دهد. دوره چقدر است؟
+  <details><summary>راه‌حل</summary>
+   $\tau=0,\ \delta=\omega^2$، $\lambda=\pm i\omega$. فرمول بسته با $a=0,b=\omega$: $e^{tA}=\cos\omega t\,I+\frac{\sin\omega t}{\omega}A=\begin{pmatrix}\cos\omega t&\frac{\sin\omega t}\omega\\-\omega\sin\omega t&\cos\omega t\end{pmatrix}$. انتگرال اول $E=\frac12y^2+\frac12\omega^2x^2$ (انرژی): $\dot E=y(-\omega^2x)+\omega^2xy=0$. دوره $2\pi/\omega$.
+  </details>
+</div>
+<div class="exercise"><div class="et">تمرین ۶ <span class="lvl">· سطح ۳ · اثبات · ۲۰ دقیقه</span></div>
+  ثابت کن اگر $\operatorname{tr}A=0$ و $\det A>0$، هر مدار غیرصفر بسته است، ولی اگر $\operatorname{tr}A=0$ و $\det A<0$ هیچ مدار بسته‌ی غیرصفری نیست. (راهنما: یک فرم درجه‌دوم $Q(x)=x^\top Sx$ پیدا کن که پایسته باشد: شرط $A^\top S+SA=0$.)
+  <details><summary>راه‌حل</summary>
+   $A=\begin{pmatrix}a&b\\c&-a\end{pmatrix}$. $Q=cx^2-2axy-by^2$ را امتحان کن: $\dot Q=2cx\dot x-2a(\dot xy+x\dot y)-2by\dot y$ و با جای‌گذاری $\dot x=ax+by,\ \dot y=cx-ay$ همه‌ی جمله‌ها حذف می‌شوند (حساب کن!). مبیّن فرم $Q$: $a^2+bc=-\det A$. اگر $\det A>0$ فرم معین است (بیضی) و مدارها روی بیضی‌های بسته‌اند؛ چون تعادل دیگری روی بیضی نیست ($\det\ne0$)، مدار کل بیضی را می‌پیماید. اگر $\det A<0$ منحنی‌های تراز هذلولی‌اند (بی‌کران) و $e^{tA}$ زینی است: هیچ مدار غیرصفری کراندار در هر دو جهت نیست.
+  </details>
+</div>
+</section>
+
+<section id="quiz">
+<h2 data-short="آزمون"><span class="num">۸</span> آزمون ۱۰ سؤالی</h2>
+<div class="quiz"></div>
+</section>
+
+<section id="lf">
+<h2 data-short="فایل یادگیری"><span class="num">۹</span> برای فایل یادگیری‌ات</h2>
+<div class="box note"><div class="bt">دستگاه خطی — سه بخش فایل</div>
+  <div class="lf">
+    <div class="q"><h4>۱) سؤال‌ها و حدس‌ها</h4><ul>
+      <li>کدام ماتریس‌های $2\times2$ لگاریتم حقیقی دارند (یعنی $=e^A$)؟ حدس: $\det>0$ و اگر مقدار ویژه‌ی منفی دارد، تکراری و قطری باشد.</li>
+      <li>تصویر فاز در $\delta=0$ دقیقاً چه شکلی است؟ چند حالت دارد؟</li>
+      <li>اگر $A$ و $B$ هر دو جاذب باشند، آیا $A+B$ جاذب است؟ (حدس: نه همیشه — مثال نقض بساز.)</li>
+    </ul></div>
+    <div class="p"><h4>۲) تصویر کلی</h4><ul>
+      <li>$\dot x=Ax\Rightarrow x=e^{tA}x_0$؛ شار خطی سراسری.</li>
+      <li>سه فرم نرمال ⇒ سه نوع نمایی؛ فرمول بسته از کیلی–همیلتون.</li>
+      <li>پایداری = نیم‌صفحه‌ی چپ (نه دایره‌ی واحد)؛ ناحیه‌ی جاذب در trace–det یک ربع است.</li>
+      <li>اثر = نرخ تغییر لگاریتم مساحت: $\det e^{tA}=e^{t\operatorname{tr}A}$.</li>
+    </ul></div>
+    <div class="s"><h4>۳) به «فهم تثبیت‌شده» منتقل شود</h4><ul>
+      <li>تعریف $e^A$، هم‌گرایی، $e^{A+B}=e^Ae^B$ برای جابه‌جاپذیرها، مشتق.</li>
+      <li>اثبات یکتایی با $z=e^{-tA}y$.</li>
+      <li>نمایی سه فرم نرمال + فرمول بسته.</li>
+      <li>جدول رده‌بندی trace–det + قضیه‌ی ۳.</li>
+      <li>دو اثبات $\det e^{tA}=e^{t\operatorname{tr}A}$.</li>
+    </ul></div>
+  </div>
+</div>
+</section>
+
+<section id="gloss">
+<h2 data-short="اصطلاح‌نامه"><span class="num">۱۰</span> اصطلاح‌نامه‌ی فارسی–انگلیسی</h2>
+<div class="lf">
+  <div><h4>خطی</h4><ul>
+    <li>نمایی ماتریسی — <span class="ltr">matrix exponential</span></li>
+    <li>چندجمله‌ای مشخصه — <span class="ltr">characteristic polynomial</span></li>
+    <li>کیلی–همیلتون — <span class="ltr">Cayley–Hamilton</span></li>
+    <li>فرم نرمال ژوردن — <span class="ltr">Jordan normal form</span></li>
+  </ul></div>
+  <div><h4>تصویر فاز</h4><ul>
+    <li>گره — <span class="ltr">node</span></li>
+    <li>کانون (مارپیچ) — <span class="ltr">focus / spiral</span></li>
+    <li>مرکز — <span class="ltr">center</span></li>
+    <li>زین — <span class="ltr">saddle</span></li>
+    <li>انتگرال اول — <span class="ltr">first integral</span></li>
+  </ul></div>
+  <div><h4>زیرفضاها و حجم</h4><ul>
+    <li>زیرفضای پایدار/ناپایدار/مرکزی — <span class="ltr">stable / unstable / center subspace</span></li>
+    <li>هذلولوی — <span class="ltr">hyperbolic</span></li>
+    <li>اثر — <span class="ltr">trace</span></li>
+    <li>میرایی بحرانی — <span class="ltr">critical damping</span></li>
+  </ul></div>
+</div>
+</section>
+</main>
+
+<script>
+const R=String.raw;
+window.QUIZ=[
+ {q:R`جواب $\dot x=Ax,\ x(0)=x_0$:`, o:[R`$e^{tA}x_0$`,R`$e^{t}Ax_0$`,R`$x_0+tAx_0$`,R`$Ae^{t}x_0$`], a:0, e:R`قضیه‌ی ۲.`},
+ {q:R`$e^{tJ}$ برای $J=\begin{pmatrix}0&-1\\1&0\end{pmatrix}$:`, o:[R`دوران به زاویه‌ی $t$`,R`$\operatorname{diag}(e^t,e^{-t})$`,R`$I+tJ$`,R`$e^tI$`], a:0, e:R`$J^2=-I$ پس $\cos t\,I+\sin t\,J$.`},
+ {q:R`$\operatorname{tr}A=-3,\ \det A=2$:`, o:[R`گره‌ی جاذب`,R`کانون جاذب`,R`زینی`,R`مرکز`], a:0, e:R`$\tau^2-4\delta=1>0$، $\lambda=-1,-2$.`},
+ {q:R`$\operatorname{tr}A=-1,\ \det A=2$:`, o:[R`کانون جاذب`,R`گره‌ی جاذب`,R`کانون دافع`,R`زینی`], a:0, e:R`$\tau^2-4\delta=-7<0$ و $\tau<0$.`},
+ {q:R`ناحیه‌ی جاذب در صفحه‌ی trace–det برای <b>شار</b> خطی:`, o:[R`$\tau<0,\ \delta>0$`,R`$|\tau|<1+\delta<2$`,R`$\delta<0$`,R`$\tau^2<4\delta$`], a:0, e:R`گزینه‌ی دوم مثلث مربوط به <b>نگاشت</b> خطی است (جلسه‌ی ۱۳).`},
+ {q:R`$\det e^{tA}$ برابر است با:`, o:[R`$e^{t\operatorname{tr}A}$`,R`$e^{t\det A}$`,R`$t\det A$`,R`$(\det A)^t$`], a:0, e:R`قضیه‌ی ۴.`},
+ {q:R`اگر $\operatorname{tr}A=0$، شار $e^{tA}$:`, o:[R`مساحت را حفظ می‌کند`,R`حتماً مرکز است`,R`حتماً زینی است`,R`مساحت را دو برابر می‌کند`], a:0, e:R`$\det e^{tA}=1$. می‌تواند مرکز یا زینی (یا تباهیده) باشد.`},
+ {q:R`کدام ماتریس می‌تواند زمان ۱ یک شار خطی باشد؟`, o:[R`$\begin{pmatrix}2&0\\0&3\end{pmatrix}$`,R`$\begin{pmatrix}-1&0\\0&2\end{pmatrix}$`,R`$\begin{pmatrix}0&0\\0&1\end{pmatrix}$`,R`$\begin{pmatrix}1&0\\0&-1\end{pmatrix}$`], a:0, e:R`$\det e^A>0$ لازم است؛ بقیه دترمینان نامثبت دارند. اولی $=e^{\operatorname{diag}(\ln2,\ln3)}$.`},
+ {q:R`$e^{t\left(\begin{smallmatrix}\lambda&1\\0&\lambda\end{smallmatrix}\right)}$:`, o:[R`$e^{\lambda t}\begin{pmatrix}1&t\\0&1\end{pmatrix}$`,R`$\begin{pmatrix}e^{\lambda t}&e^t\\0&e^{\lambda t}\end{pmatrix}$`,R`$e^{\lambda t}I$`,R`$\begin{pmatrix}e^{\lambda t}&1\\0&e^{\lambda t}\end{pmatrix}$`], a:0, e:R`$N^2=0$ پس $e^{tN}=I+tN$.`},
+ {q:R`نوسان‌گر $\ddot u+2\zeta\dot u+u=0$ با $\zeta=0.5$:`, o:[R`کانون جاذب`,R`گره‌ی جاذب`,R`مرکز`,R`زینی`], a:0, e:R`$\tau=-1$، $\delta=1$، $\tau^2-4\delta=-3<0$.`},
+];
+window.PAGE_INIT=function(DS){
+  const el=document.getElementById("w-lin"); if(!el||!window.FLOW) return;
+  const FL=window.FLOW, {h,css,fmt}=DS;
+  let A=[[-1,-2],[2,-1]], seeds=[[2,0],[-1.5,1.5],[0.5,-2.2],[-2.4,-0.4]], showBlob=false, tb=1, T=12;
+  el.innerHTML='<div class="wt">دستگاه خطی ẋ = Ax</div><div class="wd">نمودار بزرگ: تصویر فاز (کلیک = مدار تازه). نمودار کوچک: صفحه‌ی trace–det با ربع جاذبِ رنگی؛ با کلیک روی آن ماتریسی با همان τ و δ انتخاب می‌شود. لغزنده‌ها درایه‌های A را تنظیم می‌کنند.</div>'+
+   '<div class="canvases"><canvas class="ph"></canvas><canvas class="td"></canvas></div><div class="controls c1"></div><div class="controls c2"></div><div class="readout fa"></div>';
+  const cv=el.querySelector(".ph"), ct=el.querySelector(".td"), c1=el.querySelector(".c1"), c2=el.querySelector(".c2"), ro=el.querySelector(".readout");
+  const P=new DS.Plot(cv,{xmin:-3,xmax:3,ymin:-3,ymax:3}), Q=new DS.Plot(ct,{xmin:-4,xmax:4,ymin:-2,ymax:6});
+  const F=(x,y)=>[A[0][0]*x+A[0][1]*y, A[1][0]*x+A[1][1]*y];
+  function expm(t){ const tr=A[0][0]+A[1][1], det=A[0][0]*A[1][1]-A[0][1]*A[1][0], D=tr*tr-4*det, I=[[1,0],[0,1]];
+    const lin=(c1,M1,c2,M2)=>[[c1*M1[0][0]+c2*M2[0][0],c1*M1[0][1]+c2*M2[0][1]],[c1*M1[1][0]+c2*M2[1][0],c1*M1[1][1]+c2*M2[1][1]]];
+    const sub=l=>[[A[0][0]-l,A[0][1]],[A[1][0],A[1][1]-l]];
+    if(D>1e-12){ const s=Math.sqrt(D),l1=(tr+s)/2,l2=(tr-s)/2; return lin(Math.exp(l1*t)/(l1-l2),sub(l2),-Math.exp(l2*t)/(l1-l2),sub(l1)); }
+    if(D<-1e-12){ const a=tr/2,b=Math.sqrt(-D)/2,e=Math.exp(a*t); return lin(e*Math.cos(b*t),I,e*Math.sin(b*t)/b,sub(a)); }
+    const l=tr/2,e=Math.exp(l*t); return lin(e,I,e*t,sub(l)); }
+  const sl={};
+  function setA(M){ A=M; ["a","b","c","d"].forEach((k,i)=>sl[k].set(+A[i>>1][i&1].toFixed(2))); draw(); }
+  function draw(){
+    P.resize(); P.clear(); P.axes({xl:"x",yl:"y"}); FL.field(P,F,null,17,css("--ink-3"));
+    const tr=A[0][0]+A[1][1], det=A[0][0]*A[1][1]-A[0][1]*A[1][0];
+    const cl=FL.classify(A), e=cl.e;
+    // eigen-lines
+    if(e.im[0]===0){ [0,1].forEach(i=>{ const l=e.re[i]; let v=Math.abs(A[0][1])>1e-9?[A[0][1],l-A[0][0]]:Math.abs(A[1][0])>1e-9?[l-A[1][1],A[1][0]]:(i?[0,1]:[1,0]); const m=Math.hypot(v[0],v[1]); if(m<1e-12) return; v=[v[0]/m,v[1]/m];
+      P.line(-6*v[0],-6*v[1],6*v[0],6*v[1],l<0?css("--good"):l>0?css("--bad"):css("--ink-3"),1.4,0.7,[6,4]); }); }
+    seeds.forEach((s,i)=>{ const col=css(i%2?"--plot-c2":"--plot-c1"); const fw=FL.orbit(F,s,T,0.01,null,60); FL.path(P,fw,col,1.9); FL.midArrow(P,fw,col); const bw=FL.orbit(F,s,-T,-0.01,null,60); FL.path(P,bw,col,1.2,0.4); P.dot(s[0],s[1],3,col); });
+    P.dot(0,0,5,FL.colorOf(cl.kind),css("--paper"));
+    let areaTxt="";
+    if(showBlob){ const E=expm(tb), N=160, c0=[], c1p=[]; for(let i=0;i<N;i++){ const th=2*Math.PI*i/N, x=Math.cos(th), y=Math.sin(th); c0.push([x,y]); c1p.push([E[0][0]*x+E[0][1]*y,E[1][0]*x+E[1][1]*y]); }
+      c0.push(c0[0]); c1p.push(c1p[0]); FL.path(P,c0,css("--ink-2"),1.2,0.6);
+      const g=P.ctx; P.clip(); g.fillStyle=css("--plot-c3")||css("--warn"); g.globalAlpha=0.25; g.beginPath(); c1p.forEach((q,j)=>j?g.lineTo(P.X(q[0]),P.Y(q[1])):g.moveTo(P.X(q[0]),P.Y(q[1]))); g.fill(); g.globalAlpha=1; P.unclip(); FL.path(P,c1p,css("--warn"),2);
+      let ar=0; for(let i=0;i<c1p.length-1;i++) ar+=c1p[i][0]*c1p[i+1][1]-c1p[i+1][0]*c1p[i][1]; ar=Math.abs(ar)/2; const ar0=N/2*Math.sin(2*Math.PI/N);
+      areaTxt="<br><b>قرص واحد در زمان <span class='ltr'>t = "+fmt(tb,2)+"</span>:</b> نسبت مساحت (عددی) = <span class='ltr'>"+fmt(ar/ar0,5)+"</span> ، پیش‌بینی <span class='ltr'>e^{tτ} = "+fmt(Math.exp(tb*tr),5)+"</span>";
+      areaTxt+="<br><span class='ltr'>e^{tA} = [["+fmt(E[0][0],3)+", "+fmt(E[0][1],3)+"], ["+fmt(E[1][0],3)+", "+fmt(E[1][1],3)+"]]</span>"; }
+    // trace-det plane
+    Q.resize(); Q.clear(); Q.axes({xl:"τ",yl:"δ"}); Q.fn(t=>t*t/4,css("--plot-fn"),1.8);
+    const g=Q.ctx; Q.clip(); g.fillStyle=css("--good"); g.globalAlpha=0.08; g.fillRect(Q.X(-4),Q.Y(6),Q.X(0)-Q.X(-4),Q.Y(0)-Q.Y(6)); g.globalAlpha=1; Q.unclip();
+    Q.dot(Math.max(-3.95,Math.min(3.95,tr)),Math.max(-1.95,Math.min(5.95,det)),6,FL.colorOf(cl.kind),css("--paper"));
+    const lam=e.im[0]? fmt(e.re[0],3)+" ± "+fmt(Math.abs(e.im[0]),3)+"i" : fmt(e.re[0],3)+" , "+fmt(e.re[1],3);
+    ro.innerHTML="ماتریس <b>A</b> = <span class='ltr'>[["+fmt(A[0][0],2)+", "+fmt(A[0][1],2)+"], ["+fmt(A[1][0],2)+", "+fmt(A[1][1],2)+"]]</span> · τ = <span class='ltr'>"+fmt(tr,3)+"</span> · δ = <span class='ltr'>"+fmt(det,3)+"</span> · Δ = τ² − 4δ = <span class='ltr'>"+fmt(tr*tr-4*det,3)+"</span><br>مقادیر ویژه: <span class='ltr'>"+lam+"</span> ⇒ <b>"+cl.fa+"</b>"+(e.im[0]&&Math.abs(tr)<1e-9?" · دوره = <span class='ltr'>"+fmt(2*Math.PI/Math.abs(e.im[0]),4)+"</span>":"")+areaTxt;
+  }
+  ["a","b","c","d"].forEach((k,i)=>{ sl[k]=DS.slider(k+" =",-3,3,0.05,A[i>>1][i&1],v=>{ A[i>>1][i&1]=v; draw(); }); c1.appendChild(sl[k]); });
+  const pre=[["ex1","مثال ۱: کانون جاذب",[[-1,-2],[2,-1]]],["ex2","مثال ۲: زینی tr=0",[[1,3],[1,-1]]],["cen","مرکز",[[0,-1],[2,0]]],["node","گره‌ی جاذب",[[-1,0],[0,-2.5]]],["jor","گره‌ی تباهیده",[[-1,1],[0,-1]]],["deg","تباهیده det=0",[[1,1],[1,1]]]];
+  const L=h("label",null,"نمونه: "); L.appendChild(DS.select(pre.map(q=>[q[0],q[1]]),"ex1",v=>{ const q=pre.find(z=>z[0]===v); setA(q[2].map(r=>r.slice())); })); c2.appendChild(L);
+  const ck=h("label"); ck.innerHTML='<input type="checkbox"> قرص واحد و تصویرش'; ck.querySelector("input").onchange=e=>{ showBlob=e.target.checked; draw(); }; c2.appendChild(ck);
+  c2.appendChild(DS.slider("t =",0,3,0.05,tb,v=>{tb=v;draw();}));
+  const bc=h("button",{class:"btn ghost",type:"button"},"پاک کردن مدارها"); bc.onclick=()=>{ seeds=[]; draw(); }; c2.appendChild(bc);
+  cv.addEventListener("click",ev=>{ const r=cv.getBoundingClientRect(); seeds.push([P.invX(ev.clientX-r.left),P.invY(ev.clientY-r.top)]); if(seeds.length>10) seeds.shift(); draw(); });
+  ct.addEventListener("click",ev=>{ const r=ct.getBoundingClientRect(); const tau=+Q.invX(ev.clientX-r.left).toFixed(2), del=+Q.invY(ev.clientY-r.top).toFixed(2); setA([[0,1],[-del,tau]]); });
+  DS.onResize(el,draw); draw();
+};
+</script>
+</body>
+</html>

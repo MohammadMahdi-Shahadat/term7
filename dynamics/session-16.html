@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>جلسه ۱۶ · شار، مدار و معادله‌ی دیفرانسیل روی خط</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css"><link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/katex/katex.min.js"></script><script defer src="assets/katex/auto-render.min.js"></script><script defer src="assets/flow.js"></script><script defer src="assets/app.js"></script>
+<style>
+main{contain:paint}
+.tablewrap{contain:paint}
+.ptable td,.ptable th{text-align:center}
+#w-line canvas{direction:ltr}
+#w-line canvas.fx{aspect-ratio:16/8}
+#w-line canvas.tx{aspect-ratio:16/8}
+.minibox{border:1px dashed var(--line-2);border-radius:10px;padding:6px 12px;margin:10px 0;font-size:.93em;color:var(--ink-2)}
+</style>
+</head>
+<body data-session="16">
+<main>
+<section class="hero">
+  <div class="kicker">جلسه‌ی ۱۶ از ۲۰ · بخش د: دینامیک زمان پیوسته</div>
+  <h1>شار، مدار و معادله‌ی دیفرانسیل روی خط</h1>
+  <p class="lead">تا این‌جا زمان گسسته بود: $f, f^2, f^3,\dots$. حالا زمان پیوسته می‌شود و به‌جای یک نگاشت، یک خانواده‌ی پیوسته از نگاشت‌ها $\Phi^t$ داریم که با هم «جمع» می‌شوند. این جلسه پایه‌ی کل بخش «دینامیک‌های زمان پیوسته» است: تعریف شار، مدار، تعادل و تناوب، و این‌که چطور از «دانستن مسیر» به «دانستن سرعت» یعنی معادله‌ی دیفرانسیل $\dot x=F(x)$ می‌رسیم. بعد روی خط حقیقی همه‌چیز را کامل حل می‌کنیم: خط فاز، $\dot x=\mu x-x^3$ و فرار در زمان متناهی در $\dot x=x^2$.</p>
+  <div class="meta"><span>⏱ زمان پیشنهادی: ۲٫۵ تا ۳ ساعت</span><span>📚 منبع: نقشه‌ی یادگیری «دینامیک‌های زمان پیوسته» (کلاس، ۲۵ آبان)، Hasselblatt–Katok بخش ۲٫۴ (ص ۴۹)</span></div>
+  <div class="goals"><b>بعد از این جلسه باید بتوانی:</b>
+    <ul>
+      <li>تعریف دقیق شار $\Phi:\mathbb R\times X\to X$ را بنویسی و ثابت کنی هر $\Phi^t$ وارون‌پذیر است و $(\Phi^t)^{-1}=\Phi^{-t}$.</li>
+      <li>مدار، نقطه‌ی تعادل و نقطه‌ی تناوبی را تعریف کنی و ثابت کنی هر نقطه‌ی تناوبیِ غیرتعادلی یک <b>دوره‌ی کمینه</b> دارد.</li>
+      <li>ثابت کنی هر شار روی یک مجموعه‌ی متناهی بدیهی است ($\Phi^t=\mathrm{id}$).</li>
+      <li>از یک شار مشتق‌پذیر میدان سرعت $F$ را بسازی و نشان دهی مدارها جواب $\dot x=F(x)$ اند.</li>
+      <li>برای $\dot x=F(x)$ روی $\mathbb R$ خط فاز بکشی، تعادل‌ها را با علامت $F'$ رده‌بندی کنی و انشعاب چنگالی $\dot x=\mu x-x^3$ را تحلیل کنی.</li>
+      <li>ثابت کنی جواب $\dot x=x^2$ با $x(0)=1$ در زمان متناهی بی‌کران می‌شود، هم با جواب صریح و هم با «ترفند بازه‌های دوتایی».</li>
+    </ul></div>
+  <nav class="toc"></nav>
+</section>
+
+<section id="flow">
+<h2 data-short="تعریف شار"><span class="num">۱</span> تعریف شار <span class="tag core">هسته‌ی اصلی</span></h2>
+<p>در زمان گسسته، سیستم دینامیکی یعنی یک نگاشت $f:X\to X$ و «زمان $n$» یعنی $f^n$. خاصیت پایه این بود که $f^{m+n}=f^m\circ f^n$. در زمان پیوسته همین خاصیت را برای هر زمان حقیقی می‌خواهیم.</p>
+<div class="box def"><div class="bt">تعریف ۱ (شار)</div>
+  فرض کن $X$ یک مجموعه باشد. یک <b>شار</b> روی $X$ تابعی است
+  $$\Phi:\mathbb R\times X\to X,\qquad (t,x)\mapsto \Phi(t,x)=\Phi^t(x)$$
+  به‌طوری که برای هر $s,t\in\mathbb R$:
+  $$\Phi^0=\mathrm{id}_X,\qquad \Phi^{t+s}=\Phi^t\circ\Phi^s .$$
+  اگر $X$ فضای توپولوژیک باشد، معمولاً پیوستگی $\Phi$ (به‌عنوان تابعی از <b>دو</b> متغیر $(t,x)$) را هم جزو تعریف می‌گیریم.
+</div>
+<p>کلاس از نماد $\Phi_t$ استفاده کرد و کتاب Hasselblatt–Katok از $\varphi^t$؛ همه یکی‌اند. تعبیر: $\Phi^t(x)$ «جایی است که نقطه‌ای که الان در $x$ است، بعد از $t$ ثانیه به آن می‌رسد».</p>
+
+<div class="box thm"><div class="bt">گزاره ۱ (وارون‌پذیری)</div>
+  برای هر $t$، نگاشت $\Phi^t$ دوسویی است و $(\Phi^t)^{-1}=\Phi^{-t}$. علاوه بر این $\Phi^t\circ\Phi^s=\Phi^s\circ\Phi^t$ (زمان‌ها جابه‌جا می‌شوند).
+</div>
+<div class="box proof"><div class="bt">اثبات</div>
+  از قاعده‌ی دوم با $s=-t$: $\Phi^t\circ\Phi^{-t}=\Phi^{0}=\mathrm{id}$، و با جابه‌جا کردن نقش‌ها $\Phi^{-t}\circ\Phi^{t}=\mathrm{id}$. پس $\Phi^{-t}$ وارون دوطرفه‌ی $\Phi^t$ است. جابه‌جایی: $\Phi^t\circ\Phi^s=\Phi^{t+s}=\Phi^{s+t}=\Phi^s\circ\Phi^t$. اگر $\Phi$ پیوسته باشد، $\Phi^t$ و وارونش $\Phi^{-t}$ هر دو پیوسته‌اند، پس هر $\Phi^t$ یک <b>همسان‌ریختی</b> است. <span class="qed">∎</span>
+</div>
+
+<div class="box tip"><div class="bt">زبان جبری</div>
+  تعریف شار دقیقاً یعنی «یک <b>عمل گروه</b> $(\mathbb R,+)$ روی $X$»؛ و $t\mapsto\Phi^t$ یک هم‌ریختی از $(\mathbb R,+)$ به گروه دوسویی‌های $X$ است. سیستم زمان‌گسسته‌ی وارون‌پذیر هم عمل $(\mathbb Z,+)$ است. پس تفاوت اصلی فقط گروه زمان است.
+</div>
+
+<div class="box mistake"><div class="bt">✗ اشتباه رایج</div>
+  «هر نگاشت $f$ را می‌شود به یک شار تبدیل کرد.» نه! اگر $f=\Phi^1$ برای یک شار پیوسته روی $\mathbb R$ باشد، $f$ باید وارون‌پذیر و <b>صعودی</b> باشد (چون $t\mapsto\Phi^t$ یک مسیر پیوسته از $\mathrm{id}$ به $f$ در همسان‌ریختی‌هاست و هیچ همسان‌ریختیِ نزولی روی این مسیر نیست). مثلاً $f(x)=-x$ یا نگاشت لجستیک هیچ‌کدام «زمان ۱» یک شار روی $\mathbb R$ نیستند. به همین دلیل دینامیک پیوسته در بعدِ پایین خیلی محدودتر از گسسته است.
+</div>
+</section>
+
+<section id="orbit">
+<h2 data-short="مدار، تعادل، تناوب"><span class="num">۲</span> مدار، نقطه‌ی تعادل و نقطه‌ی تناوبی <span class="tag core">هسته‌ی اصلی</span></h2>
+<div class="box def"><div class="bt">تعریف ۲</div>
+  <ul>
+    <li><b>مدار</b> $x$: $\ \mathcal O(x)=\{\Phi^t(x):t\in\mathbb R\}$. مدار پیش‌رو: $\mathcal O^+(x)=\{\Phi^t(x):t\ge0\}$.</li>
+    <li>$x$ <b>نقطه‌ی تعادل</b> (ثابت) است اگر $\Phi^t(x)=x$ برای <b>همه‌ی</b> $t$.</li>
+    <li>$x$ <b>تناوبی</b> است اگر $T\ne0$ باشد که $\Phi^T(x)=x$.</li>
+  </ul>
+</div>
+<p>دو مدار یا برابرند یا جدا از هم: اگر $\Phi^s(x)=\Phi^u(y)$ آنگاه $y=\Phi^{s-u}(x)$ و $\mathcal O(y)=\mathcal O(x)$. پس فضای $X$ به مدارها <b>افراز</b> می‌شود؛ این همان تصویر فاز است.</p>
+
+<p>برای نقطه‌ی $x$ مجموعه‌ی زمان‌های بازگشت را در نظر بگیر:
+$$H_x=\{t\in\mathbb R:\ \Phi^t(x)=x\}.$$</p>
+<div class="box thm"><div class="bt">لم ۲</div>
+  $H_x$ یک زیرگروه $(\mathbb R,+)$ است. اگر $\Phi$ پیوسته و $X$ هاوسدورف (مثلاً یک فضای متریک) باشد، $H_x$ بسته هم هست.
+</div>
+<div class="box proof"><div class="bt">اثبات</div>
+  $0\in H_x$. اگر $t,s\in H_x$: $\Phi^{t+s}(x)=\Phi^t(\Phi^s(x))=\Phi^t(x)=x$، و $\Phi^{-t}(x)=\Phi^{-t}(\Phi^t(x))=x$. بسته بودن: $H_x$ پیش‌تصویر نقطه‌ی $x$ زیر نگاشت پیوسته‌ی $t\mapsto\Phi^t(x)$ است و در فضای هاوسدورف نقطه بسته است. <span class="qed">∎</span>
+</div>
+<div class="box thm"><div class="bt">قضیه ۳ (زیرگروه‌های بسته‌ی $\mathbb R$ و دوره‌ی کمینه)</div>
+  هر زیرگروه بسته‌ی $\mathbb R$ دقیقاً یکی از این سه است: $\{0\}$، $\ T\mathbb Z$ برای یک $T>0$، یا $\mathbb R$. در نتیجه:
+  <ul>
+    <li>$H_x=\mathbb R$ یعنی $x$ تعادل است؛</li>
+    <li>$H_x=T\mathbb Z$ یعنی $x$ تناوبیِ غیرتعادلی با <b>دوره‌ی کمینه‌ی</b> $T$ است و هر دوره‌ی دیگرش مضرب صحیح $T$ است؛</li>
+    <li>$H_x=\{0\}$ یعنی $t\mapsto\Phi^t(x)$ یک‌به‌یک است (مدار خودش را قطع نمی‌کند).</li>
+  </ul>
+</div>
+<div class="box proof"><div class="bt">اثبات</div>
+  <p>فرض کن $H\ne\{0\}$. چون $H=-H$، $H$ عضو مثبت دارد؛ بگذار $T=\inf\bigl(H\cap(0,\infty)\bigr)\ge0$.</p>
+  <p><b>حالت $T>0$.</b> چون $H$ بسته است $T\in H$ (اینفیمم حد دنباله‌ای از اعضای $H$ است). اگر $h\in H$، بگذار $k=\lfloor h/T\rfloor$؛ آنگاه $r=h-kT\in H$ و $0\le r<T$. از تعریف $T$ باید $r=0$، پس $h=kT$. بنابراین $H=T\mathbb Z$.</p>
+  <p><b>حالت $T=0$.</b> برای هر $\varepsilon>0$ عضو $h\in H$ با $0<h<\varepsilon$ هست، پس مضرب‌های $h$ (که در $H$اند) هر بازه‌ای به طول $\varepsilon$ را قطع می‌کنند: $H$ در $\mathbb R$ چگال است. چگال و بسته یعنی $H=\mathbb R$. <span class="qed">∎</span></p>
+</div>
+<div class="box warn"><div class="bt">⚠ چرا بسته بودن لازم است</div>
+  بدون پیوستگی می‌توانست $H_x=\mathbb Q$ باشد (چگال ولی نه همه‌ی $\mathbb R$) و آن‌وقت «دوره‌ی کمینه» وجود نداشت. پس جمله‌ی «هر نقطه‌ی تناوبی دوره‌ی کمینه دارد» در زمان پیوسته یک قضیه است که پیوستگی شار را مصرف می‌کند؛ در زمان گسسته بدیهی بود (کوچک‌ترین عدد طبیعی).
+</div>
+
+<h3>شار روی مجموعه‌ی متناهی</h3>
+<div class="box thm"><div class="bt">قضیه ۴</div>
+  اگر $|X|=n<\infty$ آنگاه هر شار روی $X$ بدیهی است: $\Phi^t=\mathrm{id}_X$ برای همه‌ی $t$. (هیچ فرض پیوستگی لازم نیست!)
+</div>
+<div class="box proof"><div class="bt">اثبات</div>
+  هر $\Phi^s$ دوسویی است، پس جایگشتی از $n$ عنصر است. گروه جایگشت‌ها $S_n$ از مرتبه‌ی $n!$ است، پس طبق لاگرانژ برای هر جایگشت $\sigma$ داریم $\sigma^{n!}=\mathrm{id}$. حال برای $t$ دلخواه قرار بده $s=t/n!$:
+  $$\Phi^t=\Phi^{n!\cdot s}=\underbrace{\Phi^s\circ\cdots\circ\Phi^s}_{n!}=(\Phi^s)^{n!}=\mathrm{id}.$$
+  <span class="qed">∎</span>
+</div>
+<p>مقایسه کن با جلسه‌ی ۲: در زمان گسسته روی مجموعه‌ی متناهی دینامیک‌های جالبی (دورها، درخت‌های پیش‌تصویر) داشتیم. «تقسیم‌پذیری زمان» در شار همه را می‌کشد: هر $\Phi^t$ یک ریشه‌ی $n!$ام دارد.</p>
+</section>
+
+<section id="R">
+<h2 data-short="دو شار روی R"><span class="num">۳</span> دو شار ساده روی $\mathbb R$ و رسیدن به سرعت <span class="tag core">هسته‌ی اصلی</span></h2>
+<div class="box ex"><div class="bt">مثال ۱ (انتقال)</div>
+  $\Phi^t(x)=x+ct$. بررسی: $\Phi^0(x)=x$ و $\Phi^t(\Phi^s(x))=x+cs+ct=\Phi^{t+s}(x)$ ✓. اگر $c\ne0$ هیچ تعادل و هیچ نقطه‌ی تناوبی نیست؛ اگر $c=0$ همه تعادل‌اند.
+</div>
+<div class="box ex"><div class="bt">مثال ۲ (نمایی)</div>
+  $\Phi^t(x)=e^{ct}x$. بررسی: $e^{ct}e^{cs}x=e^{c(t+s)}x$ ✓. تنها تعادل $0$ است (اگر $c\ne0$). سه مدار داریم: $\{0\}$، $(0,\infty)$ و $(-\infty,0)$. برای $c<0$ همه‌ی نقاط به $0$ می‌روند، برای $c>0$ از آن دور می‌شوند.
+</div>
+
+<h3>از مسیر به سرعت</h3>
+<p>فرض کن $\Phi$ نسبت به $t$ مشتق‌پذیر باشد (مثلاً $C^1$ روی $\mathbb R\times\mathbb R^n$). <b>میدان سرعت</b> شار را تعریف می‌کنیم:
+$$F(x)=\frac{d}{dt}\Big|_{t=0}\Phi^t(x).$$</p>
+<div class="box thm"><div class="bt">گزاره ۵</div>
+  برای هر $x$، تابع $x(t)=\Phi^t(x)$ در معادله‌ی دیفرانسیل خودمختار $\dot x(t)=F(x(t))$ با شرط اولیه‌ی $x(0)=x$ صدق می‌کند.
+</div>
+<div class="box proof"><div class="bt">اثبات</div>
+  با قاعده‌ی گروهی $\Phi^{t+h}(x)=\Phi^h\bigl(\Phi^t(x)\bigr)$، پس
+  $$\frac{\Phi^{t+h}(x)-\Phi^t(x)}{h}=\frac{\Phi^h(y)-\Phi^0(y)}{h}\Big|_{y=\Phi^t(x)}\xrightarrow[h\to0]{} F\bigl(\Phi^t(x)\bigr). $$
+  <span class="qed">∎</span>
+</div>
+<p>نکته‌ی کلیدی: سرعت فقط به <b>مکان</b> بستگی دارد، نه به زمان. چون قانون تحول در طول زمان عوض نمی‌شود، معادله <b>خودمختار</b> است. برای دو مثال بالا: انتقال $\leftrightarrow \dot x=c$ و نمایی $\leftrightarrow \dot x=cx$.</p>
+<div class="box note"><div class="bt">جهت برعکس</div>
+  مسئله‌ی جدی جهت برعکس است: از $F$ شروع کنیم و بخواهیم یک شار بسازیم. برای این باید جواب $\dot x=F(x)$ <b>وجود داشته باشد، یکتا باشد و برای همه‌ی زمان‌ها ادامه پیدا کند</b>. این «سه سؤال» موضوع جلسه‌ی ۱۸ است. همین الان در بخش ۵ می‌بینیم که سؤال سوم (ادامه) حتی برای $F(x)=x^2$ جواب منفی دارد.
+</div>
+</section>
+
+<section id="line">
+<h2 data-short="خط فاز"><span class="num">۴</span> خط فاز: تحلیل کیفی روی $\mathbb R$ <span class="tag core">هسته‌ی اصلی</span></h2>
+<p>برای $\dot x=F(x)$ با $F$ از کلاس $C^1$ روی $\mathbb R$ (پس جواب‌ها یکتا هستند — جلسه‌ی ۱۸) تصویر کیفی بسیار ساده است:</p>
+<ul>
+  <li>تعادل‌ها ریشه‌های $F$ اند.</li>
+  <li>روی هر بازه‌ی بین دو ریشه‌ی متوالی، علامت $F$ ثابت است، پس جواب در آن‌جا یکنوا حرکت می‌کند: راست اگر $F>0$، چپ اگر $F<0$.</li>
+</ul>
+<div class="box thm"><div class="bt">قضیه ۶ (بدون نوسان روی خط)</div>
+  اگر $x(t)$ جواب غیرثابتِ $\dot x=F(x)$ باشد ($F\in C^1$)، آنگاه $x(t)$ اکیداً یکنواست. در نتیجه روی $\mathbb R$ هیچ مدار تناوبیِ غیرتعادلی وجود ندارد، و هر جوابِ پیش‌روی کراندار به یک تعادل همگرا می‌شود.
+</div>
+<div class="box proof"><div class="bt">اثبات</div>
+  <p>اگر برای یک $t_0$ داشته باشیم $F(x(t_0))=0$، آنگاه $p=x(t_0)$ تعادل است و هم $x(t)$ و هم تابع ثابت $p$ از نقطه‌ی $(t_0,p)$ می‌گذرند؛ با یکتایی $x\equiv p$، تناقض. پس $\dot x(t)=F(x(t))\ne0$ برای همه‌ی $t$، و چون پیوسته است علامتش ثابت است: $x$ اکیداً یکنواست. تابع یکنوا نمی‌تواند به مقدار قبلی‌اش برگردد، پس تناوبی نیست.</p>
+  <p>اگر $x(t)$ برای $t\ge0$ کراندار و (مثلاً) صعودی باشد، حد $L=\lim_{t\to\infty}x(t)$ وجود دارد. اگر $F(L)\ne0$، مثلاً $F(L)=2\delta>0$، برای $t$ بزرگ $\dot x\ge\delta$ و $x(t)\to\infty$؛ تناقض. پس $F(L)=0$. <span class="qed">∎</span></p>
+</div>
+
+<div class="box thm"><div class="bt">محک مشتق برای تعادل (مقایسه با جلسه‌ی ۴)</div>
+  اگر $F(p)=0$ و $F'(p)<0$، تعادل $p$ <b>جاذب</b> است؛ اگر $F'(p)>0$، <b>دافع</b>. اگر $F'(p)=0$ محک ساکت است (غیرهذلولوی).
+</div>
+<p>دلیل: نزدیک $p$ داریم $F(x)\approx F'(p)(x-p)$؛ اگر $F'(p)<0$ سمت راستِ $p$ منفی و سمت چپش مثبت است، یعنی جریان از دو طرف به سوی $p$ است. مقایسه: در زمان گسسته شرط $|f'(p)|<1$ بود. ارتباط: زمان ۱ شار نزدیک $p$ تقریباً $x\mapsto p+e^{F'(p)}(x-p)$ است و $e^{F'(p)}<1\iff F'(p)<0$. یعنی <b>دایره‌ی واحد گسسته $\leftrightarrow$ محور موهومی پیوسته</b>؛ این جمله در جلسه‌ی ۱۷ برای ماتریس‌ها تکرار می‌شود.</p>
+
+<h3>مثال اصلی کلاس: $\dot x=\mu x-x^3$</h3>
+<p>$F(x)=x(\mu-x^2)$ و $F'(x)=\mu-3x^2$.</p>
+<div class="tablewrap"><table class="ptable">
+<thead><tr><th>پارامتر</th><th>تعادل‌ها</th><th>نوع</th><th>خط فاز</th></tr></thead>
+<tbody>
+<tr><td>$\mu<0$</td><td>$0$</td><td>$F'(0)=\mu<0$: جاذب</td><td><span class="ltr">→ • ←</span></td></tr>
+<tr><td>$\mu=0$</td><td>$0$</td><td>$F'(0)=0$؛ ولی $\dot x=-x^3$ هنوز جاذب (کندتر)</td><td><span class="ltr">→ • ←</span></td></tr>
+<tr><td>$\mu>0$</td><td>$-\sqrt\mu,\ 0,\ \sqrt\mu$</td><td>$F'(0)=\mu>0$: دافع؛ $F'(\pm\sqrt\mu)=-2\mu<0$: جاذب</td><td><span class="ltr">→ • ← • → • ←</span></td></tr>
+</tbody></table></div>
+<p>این یک <b>انشعاب چنگالی</b> است: در $\mu=0$ تعادل جاذب صفر دافع می‌شود و دو تعادل جاذب تازه از آن بیرون می‌زنند. حوضه‌ی جذب $\sqrt\mu$ برای $\mu>0$ دقیقاً $(0,\infty)$ است.</p>
+<div class="box ex"><div class="bt">مثال ۳ (جواب صریح — برای تمرین جداسازی متغیر)</div>
+  برای $\mu>0$ با $u=x^2$ داریم $\dot u=2x\dot x=2\mu u-2u^2$، یک معادله‌ی لجستیک پیوسته. جوابش
+  $$x(t)^2=\frac{\mu\,x_0^2\,e^{2\mu t}}{\mu+x_0^2\bigl(e^{2\mu t}-1\bigr)}\ \xrightarrow[t\to\infty]{}\ \mu\quad(x_0\ne0).$$
+  پس هر $x_0>0$ به $\sqrt\mu$ و هر $x_0<0$ به $-\sqrt\mu$ می‌رود، و هیچ جوابی بی‌کران نمی‌شود (مخرج برای $t\ge0$ مثبت است).
+</div>
+<div class="box ex"><div class="bt">مثال ۴: $\mu=0$ و کندی جذب</div>
+  $\dot x=-x^3$ را جدا کن: $x(t)=\dfrac{x_0}{\sqrt{1+2x_0^2t}}$. همگرایی به $0$ مثل $t^{-1/2}$ است، نه نمایی. همین تفاوت «جاذب هذلولوی = نمایی» و «جاذب غیرهذلولوی = چندجمله‌ای» در دوبعدی هم برمی‌گردد.
+</div>
+</section>
+
+<section id="blowup">
+<h2 data-short="فرار در زمان متناهی"><span class="num">۵</span> $\dot x=x^2$ و فرار در زمان متناهی <span class="tag core">هسته‌ی اصلی</span></h2>
+<p>معادله ساده و میدان هموار است، ولی جواب‌ها برای همه‌ی زمان‌ها وجود ندارند.</p>
+<div class="box thm"><div class="bt">گزاره ۷</div>
+  جواب $\dot x=x^2,\ x(0)=1$ پیش از زمان $t=2$ بی‌کران می‌شود. در واقع $x(t)=\dfrac1{1-t}$ و فرار دقیقاً در $t^*=1$ رخ می‌دهد.
+</div>
+<div class="box proof"><div class="bt">اثبات بدون حل معادله (ترفند بازه‌های دوتایی — روش کلاس)</div>
+  <p>جواب صعودی است چون $\dot x=x^2>0$. فرض کن در زمان $t_n$ برای اولین بار به $2^n$ می‌رسد ($t_0=0$). روی بازه‌ی $[2^n,2^{n+1}]$ سرعت دست‌کم $x^2\ge 4^n$ است و طولی که باید طی شود $2^n$ است، پس
+  $$t_{n+1}-t_n\le\frac{2^n}{4^n}=2^{-n}.$$
+  با جمع زدن $t_n\le\sum_{k=0}^{n-1}2^{-k}<2$. پس جواب قبل از زمان $2$ از هر $2^n$ رد می‌شود، یعنی نمی‌تواند تا $t=2$ ادامه داشته باشد.</p>
+  <p><b>با حل:</b> $\frac{dx}{x^2}=dt\Rightarrow -\frac1x=t-1\Rightarrow x=\frac1{1-t}$ که در $t\to1^-$ به $\infty$ می‌رود. در حالت کلی $x(t)=\dfrac{x_0}{1-x_0t}$ و زمان فرار $1/x_0$ برای $x_0>0$. <span class="qed">∎</span></p>
+</div>
+<div class="box thm"><div class="bt">محک کلی (روی $\mathbb R$)</div>
+  برای $\dot x=F(x)$ با $F>0$ روی $[x_0,\infty)$، زمانِ رسیدن به بی‌نهایت
+  $$t^*=\int_{x_0}^{\infty}\frac{dx}{F(x)}$$
+  است. پس فرار در زمان متناهی رخ می‌دهد اگر و فقط اگر این انتگرال متناهی باشد. $F=x$: $\int dx/x=\infty$، بدون فرار. $F=x^2$ یا $F=x^{1+\varepsilon}$: متناهی، فرار.
+</div>
+<div class="box warn"><div class="bt">⚠ پیامد برای تعریف شار</div>
+  $\dot x=x^2$ یک شار روی $\mathbb R$ تعریف <b>نمی‌کند</b>: $\Phi^t(x)$ برای $x>0$ فقط تا $t<1/x$ معنا دارد. چنین چیزی را «شار موضعی» می‌گویند. در جلسه‌ی ۱۸ می‌بینیم که این تنها راه خراب شدن است: یک جواب بیشینه فقط با فرار به بی‌نهایت متوقف می‌شود.
+</div>
+<div class="box ex"><div class="bt">مثال ۵: زمان‌ها در جهت منفی</div>
+  برای $x_0=1$ و $t\to-\infty$: $x(t)=\frac1{1-t}\to0^+$. پس در گذشته جواب برای همیشه وجود دارد و به تعادل غیرهذلولوی $0$ می‌رسد. $0$ برای $\dot x=x^2$ «نیمه‌پایدار» است: از چپ جذب و از راست دفع.
+</div>
+</section>
+
+<section id="tool">
+<h2 data-short="ابزار تعاملی"><span class="num">۶</span> ابزار تعاملی: خط فاز و جواب‌ها</h2>
+<div class="widget" id="w-line"></div>
+<div class="minibox">پیشنهاد کاوش: (۱) $\mu x-x^3$ را با $\mu$ منفی شروع کن و آرام از صفر رد کن؛ لحظه‌ی تولد دو تعادل جاذب را در خط فاز ببین. (۲) $x^2$ را بگیر، روی $x_0=1$ کلیک کن و زمان فرار را با عدد $1$ مقایسه کن. (۳) $\sin x$: تعادل‌های جاذب و دافع یکی‌درمیان‌اند، چرا؟ (۴) $x^{1.2}$ را امتحان کن: زمان فرار طبق محک انتگرال باید $5$ باشد.</div>
+</section>
+
+<section id="ex">
+<h2 data-short="تمرین‌ها"><span class="num">۷</span> تمرین‌ها</h2>
+<div class="exercise"><div class="et">تمرین ۱ <span class="lvl">· سطح ۱ · ۱۰ دقیقه</span></div>
+  کدام‌یک شار روی $\mathbb R$ هستند؟ (آ) $\Phi^t(x)=x+t^2$ (ب) $\Phi^t(x)=e^{-t}x+(1-e^{-t})$ (ج) $\Phi^t(x)=x^{e^t}$ روی $(0,\infty)$ (د) $\Phi^t(x)=(1+t)x$.
+  <details><summary>راه‌حل</summary>
+   (آ) نه: $\Phi^1\circ\Phi^1(x)=x+2\ne x+4=\Phi^2(x)$. (ب) بله: این شار $\dot x=1-x$ است، تعادل $1$؛ بررسی: $e^{-t}(e^{-s}x+1-e^{-s})+1-e^{-t}=e^{-(t+s)}x+1-e^{-(t+s)}$ ✓. (ج) بله روی $(0,\infty)$: $(x^{e^s})^{e^t}=x^{e^{t+s}}$ ✓؛ با $y=\log x$ مزدوجِ $y\mapsto e^ty$ است. (د) نه: $\Phi^{-1}$ صفر است و وارون‌پذیر نیست؛ هم $(1+t)(1+s)\ne1+t+s$.
+  </details>
+</div>
+<div class="exercise"><div class="et">تمرین ۲ <span class="lvl">· سطح ۱ · ۱۰ دقیقه</span></div>
+  میدان سرعت شارهای (ب) و (ج) تمرین ۱ را از تعریف $F(x)=\frac{d}{dt}\big|_0\Phi^t(x)$ حساب کن.
+  <details><summary>راه‌حل</summary>
+   (ب) $\frac{d}{dt}(e^{-t}x+1-e^{-t})|_0=-x+1$. (ج) $\frac{d}{dt}x^{e^t}|_0=x^{e^t}\ln x\cdot e^t|_0=x\ln x$. پس (ج) شار معادله‌ی $\dot x=x\ln x$ روی $(0,\infty)$ است؛ تنها تعادل $x=1$ با $F'(1)=1>0$ دافع.
+  </details>
+</div>
+<div class="exercise"><div class="et">تمرین ۳ <span class="lvl">· سطح ۲ · ۱۵ دقیقه</span></div>
+  خط فاز $\dot x=x(1-x)(x-a)$ را برای $0<a<1$ بکش. حوضه‌ی جذب هر تعادل جاذب چیست؟ چه اتفاقی برای $x_0<0$ می‌افتد؟
+  <details><summary>راه‌حل</summary>
+   ریشه‌ها $0<a<1$. $F'(0)=-a<0$ جاذب؛ $F'(a)=a(1-a)>0$ دافع؛ $F'(1)=-(1-a)<0$ جاذب. علامت: برای $x<0$: $x<0$، $1-x>0$، $x-a<0$ ⇒ $F>0$، پس $x_0<0$ به $0$ می‌رود. حوضه‌ها: $B(0)=(-\infty,a)$، $B(1)=(a,\infty)$. (برای $x_0>1$ هم $F<0$ و به $1$ برمی‌گردد.) این «اثر آلی» در جمعیت‌شناسی است: زیر آستانه‌ی $a$ جمعیت منقرض می‌شود.
+  </details>
+</div>
+<div class="exercise"><div class="et">تمرین ۴ <span class="lvl">· سطح ۳ · اثبات · ۲۰ دقیقه</span></div>
+  نشان بده اگر $\Phi$ شاری پیوسته روی $\mathbb R$ باشد (بدون هیچ فرض مشتق‌پذیری) و $x$ تناوبی باشد، آنگاه $x$ تعادل است.
+  <details><summary>راهنما</summary> اول نشان بده همه‌ی $\Phi^t$ صعودی‌اند؛ بعد به بیشینه‌ی تابع تناوبی $\gamma(t)=\Phi^t(x)$ نگاه کن.</details>
+  <details><summary>راه‌حل</summary>
+   <p><b>گام ۱.</b> هر $\Phi^t$ همسان‌ریختی $\mathbb R$ است، پس اکیداً یکنواست. تابع $d(t)=\Phi^t(1)-\Phi^t(0)$ پیوسته است، هرگز صفر نمی‌شود (یک‌به‌یکی) و $d(0)=1>0$؛ پس طبق مقدار میانی همیشه مثبت است: همه‌ی $\Phi^t$ <b>صعودی</b>‌اند.</p>
+   <p><b>گام ۲.</b> فرض کن $\Phi^T(x)=x$ با $T>0$ ولی $x$ تعادل نباشد. پس $s$ هست با $\Phi^s(x)\ne x$؛ مثلاً $\Phi^s(x)>x$ (حالت دیگر قرینه است). تابع $\gamma(t)=\Phi^t(x)$ پیوسته و $T$-تناوبی است، پس بیشینه‌اش را در $t_1$ می‌گیرد. اما چون $\Phi^{t_1}$ صعودی است:
+   $$\gamma(t_1+s)=\Phi^{t_1}\bigl(\Phi^s(x)\bigr)>\Phi^{t_1}(x)=\gamma(t_1)=\max\gamma,$$
+   تناقض. <span class="qed">∎</span></p>
+   <p>درس: «بدون نوسان روی خط» حتی بدون معادله‌ی دیفرانسیل درست است؛ فقط از ترتیب $\mathbb R$ و پیوستگی استفاده شد. روی دایره (که ترتیب ندارد) دوران یک شار تناوبی است.</p>
+  </details>
+</div>
+<div class="exercise"><div class="et">تمرین ۵ <span class="lvl">· سطح ۲ · ۱۵ دقیقه</span></div>
+  برای $\dot x=x^3$ با $x(0)=x_0>0$ زمان فرار را با محک انتگرال و با جواب صریح حساب کن. برای $\dot x=x\ln(1+x)$ با $x_0=1$ آیا فرار رخ می‌دهد؟
+  <details><summary>راه‌حل</summary>
+   $\int_{x_0}^\infty x^{-3}dx=\frac1{2x_0^2}$. صریح: $x^{-2}=x_0^{-2}-2t$ پس $x=\frac{x_0}{\sqrt{1-2x_0^2t}}$ و فرار در $t^*=\frac1{2x_0^2}$ ✓. برای $x\ln(1+x)$: $\int_1^\infty\frac{dx}{x\ln(1+x)}\ge\int_1^\infty\frac{dx}{x\ln(2x)}=\infty$ (با $u=\ln 2x$)؛ پس فرار رخ نمی‌دهد: رشد سریع‌تر از نمایی ولی متناهی در هر زمان.
+  </details>
+</div>
+<div class="exercise"><div class="et">تمرین ۶ <span class="lvl">· سطح ۳ · ۲۰ دقیقه</span></div>
+  نمودار انشعاب $\dot x=\mu x-x^3$ را (محور افقی $\mu$، عمودی تعادل‌ها) بکش و شاخه‌های جاذب را پر و دافع را خط‌چین کن. همین کار را برای $\dot x=\mu+x^2$ (زینی–گره) و $\dot x=\mu x-x^2$ (ترابحرانی) تکرار کن.
+  <details><summary>راه‌حل</summary>
+   چنگالی: محور $x=0$ پر برای $\mu<0$ و خط‌چین برای $\mu>0$؛ سهمی $\mu=x^2$ ($x=\pm\sqrt\mu$) پر. زینی–گره: تعادل‌ها $x=\pm\sqrt{-\mu}$ برای $\mu<0$؛ $F'=2x$ پس $-\sqrt{-\mu}$ جاذب (پر) و $+\sqrt{-\mu}$ دافع؛ برای $\mu>0$ هیچ تعادلی نیست. ترابحرانی: تعادل‌ها $0$ و $\mu$، $F'(0)=\mu$ و $F'(\mu)=-\mu$؛ دو خط $x=0$ و $x=\mu$ در $\mu=0$ همدیگر را قطع می‌کنند و پایداری را «مبادله» می‌کنند. مقایسه با جلسه‌ی ۷: همان سه نوع انشعاب نگاشت‌ها، ولی نوع «برگردان» (دوبرابرشدن دوره) در شارِ یک‌بعدی ممکن نیست، چون مقدار ویژه‌ی $e^{F'}$ هرگز منفی نمی‌شود.
+  </details>
+</div>
+<div class="exercise"><div class="et">تمرین ۷ <span class="lvl">· سطح ۳ · اثبات · ۲۰ دقیقه</span></div>
+  ثابت کن اگر $X$ متناهی نباشد ولی $\Phi$ یک شار با $\Phi^{1}=\mathrm{id}$ باشد، لزوماً $\Phi^t=\mathrm{id}$ برای همه‌ی $t$ <b>نیست</b> (مثال بزن)، ولی اگر $X$ گسسته (با توپولوژی گسسته) و $\Phi$ پیوسته باشد، هست.
+  <details><summary>راه‌حل</summary>
+   مثال: شار دوران روی دایره $\Phi^t(\theta)=\theta+2\pi t\pmod{2\pi}$؛ $\Phi^1=\mathrm{id}$ ولی $\Phi^{1/2}\ne\mathrm{id}$. برای $X$ گسسته: $t\mapsto\Phi^t(x)$ پیوسته از $\mathbb R$ (همبند) به فضای گسسته است، پس ثابت است: $\Phi^t(x)=\Phi^0(x)=x$.
+  </details>
+</div>
+</section>
+
+<section id="quiz">
+<h2 data-short="آزمون"><span class="num">۸</span> آزمون ۱۰ سؤالی</h2>
+<div class="quiz"></div>
+</section>
+
+<section id="lf">
+<h2 data-short="فایل یادگیری"><span class="num">۹</span> برای فایل یادگیری‌ات</h2>
+<div class="box note"><div class="bt">شار و خط فاز — سه بخش فایل</div>
+  <div class="lf">
+    <div class="q"><h4>۱) سؤال‌ها و حدس‌ها</h4>
+      <ul>
+        <li>کدام همسان‌ریختی‌های $\mathbb R$ زمان ۱ یک شار پیوسته‌اند؟ حدس: دقیقاً صعودی‌ها. (اولی لازم است؛ آیا کافی هم هست؟)</li>
+        <li>آیا شاری پیوسته روی $\mathbb R$ با $H_x=\mathbb Q$ وجود دارد اگر پیوستگی را برداریم؟</li>
+        <li>اگر $F$ فقط پیوسته باشد (نه $C^1$)، قضیه‌ی «بدون نوسان» هنوز درست است؟</li>
+        <li>چرا انشعاب دوبرابرشدن دوره در شار یک‌بعدی ممکن نیست ولی در نگاشت‌ها هست؟</li>
+      </ul></div>
+    <div class="p"><h4>۲) تصویر کلی</h4>
+      <ul>
+        <li>شار = عمل $(\mathbb R,+)$؛ پس وارون‌پذیر و تقسیم‌پذیر در زمان.</li>
+        <li>تقسیم‌پذیری زمان همه‌چیز را روی مجموعه‌ی متناهی می‌کشد و روی $\mathbb R$ نوسان را ممنوع می‌کند.</li>
+        <li>از مسیر به سرعت: $F=\partial_t\Phi|_{t=0}$، و قاعده‌ی گروهی معادله‌ی $\dot x=F(x)$ را می‌دهد.</li>
+        <li>روی خط: تعادل‌ها + علامت $F$ = کل تصویر. جاذب $\iff F'(p)<0$.</li>
+        <li>میدان هموار هم می‌تواند در زمان متناهی فرار کند؛ پس شار گاهی فقط موضعی است.</li>
+      </ul></div>
+    <div class="s"><h4>۳) به «فهم تثبیت‌شده» منتقل شود</h4>
+      <ul>
+        <li>تعریف شار و اثبات $(\Phi^t)^{-1}=\Phi^{-t}$.</li>
+        <li>$H_x$ زیرگروه بسته است + رده‌بندی زیرگروه‌های بسته‌ی $\mathbb R$ با اثبات کامل.</li>
+        <li>اثبات بدیهی بودن شار روی مجموعه‌ی متناهی ($\sigma^{n!}=\mathrm{id}$).</li>
+        <li>گزاره‌ی ۵ (مدارها جواب ODE اند).</li>
+        <li>تحلیل کامل $\dot x=\mu x-x^3$ و ترفند بازه‌های دوتایی برای $\dot x=x^2$.</li>
+      </ul></div>
+  </div>
+</div>
+</section>
+
+<section id="gloss">
+<h2 data-short="اصطلاح‌نامه"><span class="num">۱۰</span> اصطلاح‌نامه‌ی فارسی–انگلیسی</h2>
+<div class="lf">
+  <div><h4>شار</h4><ul>
+    <li>شار — <span class="ltr">flow</span></li>
+    <li>شار موضعی — <span class="ltr">local flow</span></li>
+    <li>عمل گروه — <span class="ltr">group action</span></li>
+    <li>مدار پیش‌رو — <span class="ltr">forward orbit</span></li>
+    <li>دوره‌ی کمینه — <span class="ltr">minimal period</span></li>
+  </ul></div>
+  <div><h4>معادله</h4><ul>
+    <li>میدان برداری / سرعت — <span class="ltr">vector field / velocity</span></li>
+    <li>معادله‌ی خودمختار — <span class="ltr">autonomous ODE</span></li>
+    <li>خط فاز — <span class="ltr">phase line</span></li>
+    <li>فرار در زمان متناهی — <span class="ltr">finite-time blow-up</span></li>
+    <li>جداسازی متغیرها — <span class="ltr">separation of variables</span></li>
+  </ul></div>
+  <div><h4>انشعاب</h4><ul>
+    <li>انشعاب چنگالی — <span class="ltr">pitchfork bifurcation</span></li>
+    <li>زینی–گره — <span class="ltr">saddle-node</span></li>
+    <li>ترابحرانی — <span class="ltr">transcritical</span></li>
+    <li>نیمه‌پایدار — <span class="ltr">semistable</span></li>
+    <li>غیرهذلولوی — <span class="ltr">non-hyperbolic</span></li>
+  </ul></div>
+</div>
+</section>
+</main>
+
+<script>
+const R=String.raw;
+window.QUIZ=[
+ {q:R`کدام شرط جزو تعریف شار نیست؟`, o:[R`$\Phi^t$ برای هر $t$ مشتق‌پذیر باشد`,R`$\Phi^0=\mathrm{id}$`,R`$\Phi^{t+s}=\Phi^t\circ\Phi^s$`,R`$\Phi$ تابعی از $\mathbb R\times X$ به $X$ باشد`], a:0,
+  e:R`مشتق‌پذیری فقط برای ساختن میدان سرعت لازم است؛ در تعریف کلی (و حتی وقتی $X$ فقط مجموعه است) نیست.`},
+ {q:R`وارون $\Phi^t$ برابر است با:`, o:[R`$\Phi^{-t}$`,R`$\Phi^{1/t}$`,R`$-\Phi^t$`,R`همیشه وجود ندارد`], a:0, e:R`$\Phi^t\circ\Phi^{-t}=\Phi^0=\mathrm{id}$.`},
+ {q:R`اگر $|X|=5$، چند شار متفاوت روی $X$ وجود دارد؟`, o:[R`فقط یکی (همانی)`,R`$5!$`,R`$120$ به ازای هر $t$`,R`بی‌نهایت`], a:0, e:R`$\Phi^t=(\Phi^{t/120})^{120}=\mathrm{id}$.`},
+ {q:R`زیرگروه بسته‌ی $\mathbb R$ نمی‌تواند باشد:`, o:[R`$\mathbb Q$`,R`$\{0\}$`,R`$2\pi\mathbb Z$`,R`$\mathbb R$`], a:0, e:R`$\mathbb Q$ زیرگروه است ولی بسته نیست (بستارش $\mathbb R$ است).`},
+ {q:R`میدان سرعت شار $\Phi^t(x)=e^{-2t}x$:`, o:[R`$F(x)=-2x$`,R`$F(x)=e^{-2x}$`,R`$F(x)=-2$`,R`$F(x)=x^{-2}$`], a:0, e:R`$\frac{d}{dt}e^{-2t}x|_0=-2x$.`},
+ {q:R`در $\dot x=\mu x-x^3$ با $\mu=4$، تعادل $x=2$:`, o:[R`جاذب، چون $F'(2)=-8<0$`,R`دافع، چون $F'(2)=8$`,R`غیرهذلولوی`,R`وجود ندارد`], a:0, e:R`$F'(x)=\mu-3x^2=4-12=-8$.`},
+ {q:R`جواب $\dot x=x^2,\ x(0)=2$ در چه زمانی فرار می‌کند؟`, o:[R`$t=1/2$`,R`$t=2$`,R`$t=1$`,R`هرگز`], a:0, e:R`$x=\frac{2}{1-2t}$.`},
+ {q:R`کدام معادله در زمان متناهی فرار <b>ندارد</b>؟`, o:[R`$\dot x=x$`,R`$\dot x=x^2$`,R`$\dot x=x^3$`,R`$\dot x=1+x^2$`], a:0, e:R`$\int^\infty dx/x=\infty$. برای $1+x^2$ جواب $\tan(t+c)$ است و فرار دارد.`},
+ {q:R`چرا روی $\mathbb R$ (با $F\in C^1$) مدار تناوبی غیرتعادلی نیست؟`, o:[R`چون جواب غیرثابت اکیداً یکنواست`,R`چون $\mathbb R$ فشرده نیست`,R`چون هر تعادل جاذب است`,R`چون $F$ کراندار است`], a:0, e:R`علامت $\dot x=F(x)$ ثابت می‌ماند (یکتایی).`},
+ {q:R`همتای شرط $|f'(p)|<1$ (زمان گسسته) در زمان پیوسته‌ی یک‌بعدی:`, o:[R`$F'(p)<0$`,R`$|F'(p)|<1$`,R`$F'(p)>0$`,R`$F(p)<0$`], a:0, e:R`زمان ۱ تقریباً ضرب در $e^{F'(p)}$ است و $e^{F'(p)}<1\iff F'(p)<0$.`},
+];
+window.PAGE_INIT=function(DS){
+  const el=document.getElementById("w-line"); if(!el) return;
+  const {h,css,fmt}=DS;
+  const P={
+    pitch:{name:"μx − x³",f:(x,m)=>m*x-x*x*x,param:true,view:[-3,3]},
+    sq:{name:"x²",f:x=>x*x,view:[-3,3]},
+    sin:{name:"sin x",f:x=>Math.sin(x),view:[-7,7]},
+    allee:{name:"x(1−x)(x−a), a=0.3",f:x=>x*(1-x)*(x-0.3),view:[-0.6,1.6]},
+    pow:{name:"x^1.2 (x>0)",f:x=>x>0?Math.pow(x,1.2):0,view:[-0.5,6]},
+    lin:{name:"−x + 1",f:x=>1-x,view:[-2,4]},
+  };
+  let key="pitch", mu=1, seeds=[0.1,-0.1,1.8,-1.8,0.6], Tmax=6;
+  el.innerHTML='<div class="wt">خط فاز و جواب‌ها</div><div class="wd">بالا: نمودار $F(x)$ و خط فاز (پیکان‌ها روی محور). پایین: جواب‌های $x(t)$ از چند شرط اولیه. روی نمودار بالا کلیک کن تا شرط اولیه‌ی تازه اضافه شود.</div>'+
+   '<div class="canvases one"><canvas class="fx"></canvas></div><div class="canvases one"><canvas class="tx"></canvas></div><div class="controls c1"></div><div class="readout fa"></div>';
+  const cf=el.querySelector(".fx"), ct=el.querySelector(".tx"), c1=el.querySelector(".c1"), ro=el.querySelector(".readout");
+  const pf=new DS.Plot(cf,{xmin:-3,xmax:3,ymin:-3,ymax:3}), pt=new DS.Plot(ct,{xmin:0,xmax:Tmax,ymin:-3,ymax:3});
+  const F=x=>P[key].f(x,mu);
+  function roots(a,b){ const r=[],N=1200; let xp=a,fp=F(a); for(let i=1;i<=N;i++){ const x=a+(b-a)*i/N, fx=F(x);
+      if(fp===0) { if(!r.some(z=>Math.abs(z-xp)<1e-6)) r.push(xp); }
+      else if(fp*fx<0){ let lo=xp,hi=x; for(let k=0;k<60;k++){ const m=(lo+hi)/2; if(F(lo)*F(m)<=0) hi=m; else lo=m; } r.push((lo+hi)/2); }
+      xp=x; fp=fx; } return r; }
+  function solve(x0){ const pts=[[0,x0]]; let x=x0,t=0; const dt=0.002; const lim=1e3;
+    while(t<Tmax){ const k1=F(x),k2=F(x+dt/2*k1),k3=F(x+dt/2*k2),k4=F(x+dt*k3); x+=dt/6*(k1+2*k2+2*k3+k4); t+=dt;
+      if(!isFinite(x)||Math.abs(x)>lim) return {pts,blow:t}; pts.push([t,x]); } return {pts,blow:null}; }
+  function draw(){
+    const [a,b]=P[key].view; const vals=[]; for(let i=0;i<=200;i++) vals.push(Math.abs(F(a+(b-a)*i/200))); vals.sort((u,w)=>u-w); let ym=vals[Math.floor(vals.length*0.6)]*1.6; ym=Math.min(Math.max(ym,0.5),50);
+    pf.v={xmin:a,xmax:b,ymin:-ym,ymax:ym}; pf.resize(); pf.clear(); pf.axes({xl:"x",yl:"F(x)"}); pf.fn(F,css("--plot-fn"),2);
+    const rs=roots(a,b); const g=pf.ctx;
+    // arrows on axis
+    const N=18; for(let i=0;i<N;i++){ const x=a+(b-a)*(i+0.5)/N, s=F(x); if(Math.abs(s)<1e-9) continue; const X=pf.X(x),Y=pf.Y(0),d=s>0?1:-1;
+      g.fillStyle=css(s>0?"--plot-c1":"--plot-c2"); g.beginPath(); g.moveTo(X+7*d,Y); g.lineTo(X-5*d,Y-5); g.lineTo(X-5*d,Y+5); g.closePath(); g.fill(); }
+    const lines=[];
+    rs.forEach(r=>{ const d=(F(r+1e-5)-F(r-1e-5))/2e-5; const kind=d<-1e-7?"sink":d>1e-7?"source":"deg";
+      const col=kind==="sink"?css("--good"):kind==="source"?css("--bad"):css("--ink-3"); pf.dot(r,0,6,col,css("--paper"));
+      lines.push("<span class='ltr'>x* = "+fmt(r,4)+"</span>: F′ = <span class='ltr'>"+fmt(d,4)+"</span> ⇒ "+(kind==="sink"?"جاذب":kind==="source"?"دافع":"غیرهذلولوی (محک ساکت)")); });
+    const lo=Math.min(a,-0.5), hi=b; pt.v={xmin:0,xmax:Tmax,ymin:a,ymax:b}; pt.resize(); pt.clear(); pt.axes({xl:"t",yl:"x(t)"});
+    rs.forEach(r=>pt.line(0,r,Tmax,r,css("--ink-3"),1,0.6,[4,4]));
+    const bl=[];
+    seeds.forEach((s,i)=>{ const S=solve(s); const col=css(i%2?"--plot-c2":"--plot-c1"); const gg=pt.ctx; pt.clip(); gg.strokeStyle=col; gg.lineWidth=1.8; gg.beginPath();
+      S.pts.forEach((q,j)=>{ const X=pt.X(q[0]),Y=pt.Y(Math.max(a-10,Math.min(b+10,q[1]))); j?gg.lineTo(X,Y):gg.moveTo(X,Y); }); gg.stroke(); pt.unclip();
+      if(S.blow!==null) bl.push("x₀ = "+fmt(s,3)+" ⇒ فرار در t ≈ "+fmt(S.blow,3)); });
+    ro.innerHTML="<b>تعادل‌ها:</b><br>"+(lines.join("<br>")||"تعادلی نیست")+(bl.length?"<br><b>فرار در زمان متناهی:</b><br><span class='ltr'>"+bl.join("<br>")+"</span>":"");
+  }
+  const L=h("label",null,"F(x) = "); L.appendChild(DS.select(Object.keys(P).map(k=>[k,P[k].name]),key,v=>{ key=v; const [a,b]=P[key].view; seeds=[a+(b-a)*0.2,a+(b-a)*0.45,a+(b-a)*0.55,a+(b-a)*0.8]; if(key==="sq") seeds=[1,0.5,-1,-2.5]; if(key==="pow") seeds=[1,0.5,2]; smu.style.display=P[key].param?"":"none"; draw(); }));
+  c1.appendChild(L);
+  const smu=DS.slider("μ =",-2,4,0.01,mu,v=>{mu=v;draw();}); c1.appendChild(smu);
+  c1.appendChild(DS.slider("بازه‌ی زمان =",1,20,0.5,Tmax,v=>{Tmax=v;draw();}));
+  const bc=h("button",{class:"btn ghost",type:"button"},"پاک کردن جواب‌ها"); bc.onclick=()=>{ seeds=[]; draw(); }; c1.appendChild(bc);
+  cf.addEventListener("click",ev=>{ const r=cf.getBoundingClientRect(); const x=pf.invX(ev.clientX-r.left); seeds.push(+x.toFixed(3)); if(seeds.length>10) seeds.shift(); draw(); });
+  DS.onResize(el,draw); draw();
+  if(window.renderMathInElement) window.renderMathInElement(el.querySelector(".wd"),{delimiters:[{left:"$",right:"$",display:false}],throwOnError:false});
+};
+</script>
+</body>
+</html>
