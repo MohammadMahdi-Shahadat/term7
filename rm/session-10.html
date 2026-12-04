@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>جلسه ۱۰ · انتگرال فوریه و تبدیل فوریه</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css"><link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/katex/katex.min.js"></script><script defer src="assets/katex/auto-render.min.js"></script><script defer src="assets/app.js"></script>
+<style>main{contain:paint}.tablewrap{contain:paint}</style>
+</head>
+<body data-session="10">
+<main>
+<section class="hero">
+  <div class="kicker">جلسه‌ی ۱۰ · بخش ج: بعد از میان‌ترم (فصل ۳ پورنکی، بخش انتگرال‌ها)</div>
+  <h1>انتگرال فوریه و تبدیل فوریه</h1>
+  <p class="lead">سری فوریه برای تابع متناوب است. تابعی که روی کل محور تعریف شده و متناوب نیست (یک پالس، $e^{-|x|}$) را با فرستادن دوره به بی‌نهایت نمایش می‌دهیم: جمع روی $n$ تبدیل به انتگرال روی بسامد $\omega$ می‌شود. حاصل، انتگرال فوریه است، و شکل مختلطش تبدیل فوریه. یک محصول جانبی مهم هم دارد: محاسبه‌ی انتگرال‌های معین سختی مثل $\int_0^\infty\frac{\sin x}{x}dx$.</p>
+  <div class="meta"><span>⏱ زمان پیشنهادی: ۸۰ دقیقه</span><span>📚 منبع: فصل ۳ کتاب پورنکی (انتگرال فوریه)؛ قراردادها را با جزوه‌ی کلاس چک کن</span></div>
+  <div class="goals"><b>بعد از این جلسه باید بتوانی:</b><ul>
+    <li>$A(\omega)$ و $B(\omega)$ انتگرال فوریه را حساب کنی و در نقطه‌ی پرش مقدار انتگرال را بگویی.</li>
+    <li>با انتگرال فوریه، انتگرال‌های معین مثل $\int_0^\infty\frac{\sin\omega}{\omega}d\omega$ و $\int_0^\infty\frac{\cos\omega x}{1+\omega^2}d\omega$ را حساب کنی.</li>
+    <li>انتگرال کسینوسی و سینوسی فوریه را برای تابع روی $[0,\infty)$ بنویسی.</li>
+    <li>تبدیل فوریه‌ی پالس، $e^{-|x|}$ و گاوسی را بدانی و خاصیت‌های خطی، انتقال، مشتق و کانولوشن را به کار ببری.</li></ul></div>
+  <nav class="toc"></nav>
+</section>
+
+<section id="int">
+<h2><span class="num">۱</span> از سری به انتگرال <span class="tag core">هسته</span></h2>
+<p>در سری فوریه با دوره‌ی $2L$، بسامدها $\omega_n=\frac{n\pi}{L}$ با فاصله‌ی $\Delta\omega=\frac{\pi}{L}$ هستند. با جایگذاری ضرایب:
+$$f(x)=\frac{1}{2L}\int_{-L}^{L}f\,dt+\frac1\pi\sum_{n}\Delta\omega\Big[\cos\omega_nx\int_{-L}^{L}f(t)\cos\omega_nt\,dt+\sin\omega_nx\int_{-L}^{L}f(t)\sin\omega_nt\,dt\Big].$$
+اگر $\int_{-\infty}^\infty|f|<\infty$، با $L\to\infty$ جمله‌ی اول صفر و جمع ریمانی انتگرال می‌شود:</p>
+<div class="box thm"><div class="bt">قضیه ۱۰.۱ (انتگرال فوریه)</div>
+اگر $f$ قطعه‌ای هموار و مطلقاً انتگرال‌پذیر باشد،
+$$f(x)=\int_0^\infty\big[A(\omega)\cos\omega x+B(\omega)\sin\omega x\big]d\omega,$$
+$$A(\omega)=\frac1\pi\int_{-\infty}^{\infty}f(t)\cos\omega t\,dt,\qquad B(\omega)=\frac1\pi\int_{-\infty}^{\infty}f(t)\sin\omega t\,dt.$$
+در نقطه‌ی پرش، انتگرال برابر <b>میانگین</b> $\frac{f(x^+)+f(x^-)}2$ است (مثل دیریکله).
+</div>
+<div class="box ex"><div class="bt">مثال ۱۰.۱ (پالس مستطیلی و انتگرال دیریکله)</div>
+$f(x)=1$ برای $|x|<1$ و $0$ در غیر این صورت. زوج است پس $B=0$ و
+$$A(\omega)=\frac2\pi\int_0^1\cos\omega t\,dt=\frac{2\sin\omega}{\pi\omega}\ \Rightarrow\ f(x)=\frac2\pi\int_0^\infty\frac{\sin\omega\cos\omega x}{\omega}d\omega.$$
+حالا مقدار بگذار:
+<ul>
+  <li>$x=0$: $1=\frac2\pi\int_0^\infty\frac{\sin\omega}{\omega}d\omega$ ⇒ $\boxed{\int_0^\infty\frac{\sin\omega}{\omega}d\omega=\frac\pi2}$.</li>
+  <li>$x=1$ (پرش): $\frac12=\frac2\pi\int_0^\infty\frac{\sin\omega\cos\omega}{\omega}d\omega$ ⇒ $\int_0^\infty\frac{\sin\omega\cos\omega}{\omega}d\omega=\frac\pi4$.</li>
+  <li>$|x|>1$: انتگرال صفر است.</li>
+</ul>
+</div>
+<div class="box ex"><div class="bt">مثال ۱۰.۲ (انتگرال لاپلاس)</div>
+$f(x)=e^{-|x|}$. زوج: $A(\omega)=\frac2\pi\int_0^\infty e^{-t}\cos\omega t\,dt=\frac{2}{\pi(1+\omega^2)}$. پس
+$$e^{-|x|}=\frac2\pi\int_0^\infty\frac{\cos\omega x}{1+\omega^2}d\omega\ \Rightarrow\ \int_0^\infty\frac{\cos\omega x}{1+\omega^2}d\omega=\frac\pi2e^{-|x|}.$$
+(از $\int_0^\infty e^{-t}\cos\omega t\,dt=\mathrm{Re}\frac1{1-i\omega}=\frac1{1+\omega^2}$.) همین را در جلسه‌ی ۵ با مانده هم می‌شد گرفت.
+</div>
+</section>
+
+<section id="half">
+<h2><span class="num">۲</span> انتگرال کسینوسی و سینوسی <span class="tag core">هسته</span></h2>
+<p>مثل بسط نیم‌دامنه: تابع روی $[0,\infty)$ را زوج یا فرد توسیع بده.</p>
+$$\text{کسینوسی: } f(x)=\int_0^\infty A(\omega)\cos\omega x\,d\omega,\ A=\frac2\pi\int_0^\infty f(t)\cos\omega t\,dt;\qquad \text{سینوسی: } f(x)=\int_0^\infty B(\omega)\sin\omega x\,d\omega,\ B=\frac2\pi\int_0^\infty f(t)\sin\omega t\,dt.$$
+<div class="box ex"><div class="bt">مثال ۱۰.۳</div>
+$f=e^{-x}$ برای $x>0$، انتگرال سینوسی: $B=\frac2\pi\int_0^\infty e^{-t}\sin\omega t\,dt=\frac{2}{\pi}\cdot\frac{\omega}{1+\omega^2}$. پس
+$$\int_0^\infty\frac{\omega\sin\omega x}{1+\omega^2}d\omega=\frac\pi2e^{-x}\quad(x>0).$$
+در $x=0$ انتگرال صفر است (میانگین $e^0$ و $-e^0$ توسیع فرد)، در حالی که فرمول $\frac\pi2$ می‌دهد: پرش.
+</div>
+</section>
+
+<section id="ft">
+<h2><span class="num">۳</span> تبدیل فوریه <span class="tag core">هسته</span></h2>
+<p>با فرم مختلط ($\cos$ و $\sin$ را با $e^{\pm i\omega x}$ بنویس):</p>
+<div class="box def"><div class="bt">تعریف ۱۰.۱</div>
+$$\hat f(\omega)=\mathcal F\{f\}=\frac1{\sqrt{2\pi}}\int_{-\infty}^\infty f(x)e^{-i\omega x}dx,\qquad f(x)=\frac1{\sqrt{2\pi}}\int_{-\infty}^\infty\hat f(\omega)e^{i\omega x}d\omega.$$
+</div>
+<div class="box warn"><div class="bt">⚠ قرارداد</div>کتاب‌ها ضریب را فرق می‌گذارند: بعضی $\frac{1}{2\pi}$ را کامل در عکس تبدیل می‌گذارند، بعضی $e^{+i\omega x}$ را در تبدیل مستقیم. این‌جا قرارداد متقارن $\frac1{\sqrt{2\pi}}$ (Kreyszig) است؛ در امتحان همان قرارداد جزوه‌ی کلاس را به کار ببر و جواب‌ها را با ضریب مناسب تطبیق بده.</div>
+<div class="tablewrap"><table>
+<tr><th>$f(x)$</th><th>$\hat f(\omega)$</th></tr>
+<tr><td>$1$ برای $|x|<a$، صفر بیرون</td><td>$\sqrt{\frac2\pi}\,\frac{\sin a\omega}{\omega}$</td></tr>
+<tr><td>$e^{-a|x|}$، $a&gt;0$</td><td>$\sqrt{\frac2\pi}\,\frac{a}{a^2+\omega^2}$</td></tr>
+<tr><td>$e^{-ax^2}$</td><td>$\frac1{\sqrt{2a}}e^{-\omega^2/4a}$</td></tr>
+</table></div>
+<div class="box thm"><div class="bt">خاصیت‌ها</div>
+<ul>
+<li>خطی: $\mathcal F\{af+bg\}=a\hat f+b\hat g$.</li>
+<li>انتقال: $\mathcal F\{f(x-c)\}=e^{-ic\omega}\hat f(\omega)$؛ مقیاس: $\mathcal F\{f(kx)\}=\frac1{|k|}\hat f(\omega/k)$.</li>
+<li>مشتق: $\mathcal F\{f'\}=i\omega\hat f$ (اگر $f\to0$ در بی‌نهایت). همین است که معادله‌ی دیفرانسیل را جبری می‌کند.</li>
+<li>کانولوشن: $(f*g)(x)=\int f(p)g(x-p)dp$ ⇒ $\mathcal F\{f*g\}=\sqrt{2\pi}\,\hat f\,\hat g$.</li>
+</ul></div>
+<div class="box ex"><div class="bt">مثال ۱۰.۴ (پالس)</div>
+$\hat f(\omega)=\frac1{\sqrt{2\pi}}\int_{-a}^{a}e^{-i\omega x}dx=\frac1{\sqrt{2\pi}}\cdot\frac{e^{-i\omega a}-e^{i\omega a}}{-i\omega}=\frac1{\sqrt{2\pi}}\cdot\frac{2\sin a\omega}{\omega}$. هرچه پالس <b>باریک‌تر</b> ($a$ کوچک)، طیف <b>پهن‌تر</b> (اولین صفر در $\omega=\pi/a$). این «اصل عدم قطعیت» فوریه است.
+</div>
+</section>
+
+<section id="tool">
+<h2><span class="num">۴</span> ابزار: پالس، طیف و بازسازی با بسامد محدود <span class="tag core">تعاملی</span></h2>
+<p>راست: $\hat f(\omega)$ پالس به نیم‌پهنای $a$. چپ: بازسازی $f$ فقط با بسامدهای $0\le\omega\le\Omega$:
+$$f_\Omega(x)=\frac2\pi\int_0^\Omega\frac{\sin a\omega\cos\omega x}{\omega}d\omega=\frac1\pi\big[\mathrm{Si}(\Omega(x+a))-\mathrm{Si}(\Omega(x-a))\big],\quad \mathrm{Si}(z)=\int_0^z\frac{\sin t}{t}dt.$$</p>
+<div class="widget" id="w-ft"></div>
+<div class="box tip"><div class="bt">چه ببینی</div>با $\Omega$ بزرگ بازسازی به پالس نزدیک می‌شود و مقدارش در $x=\pm a$ به $\frac12$ نزدیک می‌شود (دقیقاً $\mathrm{Si}(2a\Omega)/\pi$)؛ ولی زبانه‌ی گیبس (حدود ۹٪) باقی می‌ماند. $a$ را کوچک کن: پالس باریک بسامدهای بالای بیشتری می‌خواهد.</div>
+</section>
+
+<section id="ex">
+<h2><span class="num">۵</span> تمرین‌ها</h2>
+<div class="exercise"><div class="et">تمرین ۱ <span class="lvl">· سطح ۱</span></div>
+  انتگرال فوریه‌ی $f(x)=1$ برای $0<x<1$ و صفر در جاهای دیگر را بنویس. $A$ و $B$ را حساب کن.
+  <details><summary>راه‌حل</summary>$A=\frac1\pi\int_0^1\cos\omega t\,dt=\frac{\sin\omega}{\pi\omega}$، $B=\frac1\pi\int_0^1\sin\omega t\,dt=\frac{1-\cos\omega}{\pi\omega}$. $f(x)=\frac1\pi\int_0^\infty\frac{\sin\omega\cos\omega x+(1-\cos\omega)\sin\omega x}{\omega}d\omega$؛ در $x=0$ و $x=1$ برابر $\frac12$.</details>
+</div>
+<div class="exercise"><div class="et">تمرین ۲ <span class="lvl">· سطح ۲</span></div>
+  با مثال ۱۰.۱ در $x=2$، مقدار $\int_0^\infty\frac{\sin\omega\cos2\omega}{\omega}d\omega$ چیست؟ و $\int_0^\infty\frac{\sin^2\omega}{\omega^2}d\omega$ را با جزءبه‌جزء از دیریکله دربیاور.
+  <details><summary>راه‌حل</summary>$x=2$ بیرون پالس ⇒ صفر. دومی: $u=\sin^2\omega$، $dv=\omega^{-2}d\omega$: $\int_0^\infty\frac{\sin^2\omega}{\omega^2}=\big[-\frac{\sin^2\omega}{\omega}\big]_0^\infty+\int_0^\infty\frac{2\sin\omega\cos\omega}{\omega}=\int_0^\infty\frac{\sin2\omega}{\omega}d\omega=\frac\pi2$.</details>
+</div>
+<div class="exercise"><div class="et">تمرین ۳ <span class="lvl">· سطح ۲</span></div>
+  تبدیل فوریه‌ی $e^{-a|x|}$ را مستقیم حساب کن و با جدول مقایسه کن.
+  <details><summary>راه‌حل</summary>$\frac1{\sqrt{2\pi}}\Big[\int_{-\infty}^0e^{(a-i\omega)x}dx+\int_0^\infty e^{-(a+i\omega)x}dx\Big]=\frac1{\sqrt{2\pi}}\Big[\frac1{a-i\omega}+\frac1{a+i\omega}\Big]=\frac1{\sqrt{2\pi}}\cdot\frac{2a}{a^2+\omega^2}=\sqrt{\frac2\pi}\frac{a}{a^2+\omega^2}$ ✓.</details>
+</div>
+<div class="exercise"><div class="et">تمرین ۴ <span class="lvl">· سطح ۳</span></div>
+  با تبدیل فوریه، جواب کران‌دار $y''-y=-f(x)$ روی کل محور را به شکل کانولوشن بنویس.
+  <details><summary>راه‌حل</summary>$\mathcal F$: $(i\omega)^2\hat y-\hat y=-\hat f$ ⇒ $\hat y=\frac{\hat f}{1+\omega^2}$. از جدول، $\frac{1}{1+\omega^2}=\sqrt{\frac\pi2}\,\mathcal F\{e^{-|x|}\}$، پس $\hat y=\sqrt{\frac\pi2}\,\hat g\,\hat f$ با $g=e^{-|x|}$. با کانولوشن ($\mathcal F\{g*f\}=\sqrt{2\pi}\hat g\hat f$): $\hat y=\frac12\mathcal F\{g*f\}$ ⇒ $y(x)=\frac12\int_{-\infty}^{\infty}e^{-|x-p|}f(p)\,dp$. بررسی با $f=1$: $y=\frac12\cdot2=1$ و $y''-y=-1$ ✓.</details>
+</div>
+</section>
+
+<section id="quiz">
+<h2><span class="num">۶</span> تست</h2>
+<div class="quiz"></div>
+</section>
+
+<section id="summary">
+<h2><span class="num">۷</span> جمع‌بندی</h2>
+<div class="box thm"><div class="bt">از حفظ</div><ol>
+<li>$A=\frac1\pi\int f\cos\omega t$، $B=\frac1\pi\int f\sin\omega t$؛ پرش ⇒ میانگین.</li>
+<li>$\int_0^\infty\frac{\sin\omega}{\omega}=\frac\pi2$، $\int_0^\infty\frac{\cos\omega x}{1+\omega^2}=\frac\pi2e^{-|x|}$.</li>
+<li>$\hat f=\frac1{\sqrt{2\pi}}\int fe^{-i\omega x}$؛ $\mathcal F\{f'\}=i\omega\hat f$؛ $\mathcal F\{f*g\}=\sqrt{2\pi}\hat f\hat g$.</li>
+<li>پالس ⇒ $\sin a\omega/\omega$؛ $e^{-a|x|}$ ⇒ لورنتسی؛ گاوسی ⇒ گاوسی.</li></ol></div>
+</section>
+</main>
+<script>
+const R=String.raw;
+window.QUIZ=[
+ {q:R`$\int_0^\infty\frac{\sin\omega}{\omega}d\omega$`, o:[R`$\frac\pi2$`,R`$\pi$`,R`$1$`,R`واگرا`], a:0, e:`از انتگرال فوریه‌ی پالس در x=0.`},
+ {q:R`برای پالس $|x|<1$، انتگرال فوریه در $x=1$ برابر است با:`, o:[R`$1$`,R`$0$`,R`$\frac12$`,R`تعریف‌نشده`], a:2, e:`میانگین حد چپ و راست.`},
+ {q:R`اگر $f$ زوج باشد:`, o:[R`$A=0$`,R`$B=0$`,R`هر دو صفر`,R`هیچ‌کدام`], a:1, e:R`$f\sin\omega t$ فرد است.`},
+ {q:R`$\mathcal F\{f'\}$ برابر است با:`, o:[R`$i\omega\hat f$`,R`$-i\omega\hat f$`,R`$\hat f/(i\omega)$`,R`$\omega^2\hat f$`], a:0, e:R`با قرارداد $e^{-i\omega x}$ و جزءبه‌جزء.`},
+ {q:`پالس را دو برابر باریک‌تر کنیم، اولین صفر طیف…`, o:[`نصف می‌شود`,`دو برابر می‌شود`,`تغییر نمی‌کند`,`ناپدید می‌شود`], a:1, e:R`صفر در $\omega=\pi/a$.`},
+ {q:R`$\int_0^\infty\frac{\cos\omega x}{1+\omega^2}d\omega$ در $x=0$:`, o:[R`$\frac\pi2$`,R`$\pi$`,R`$1$`,R`$\frac\pi4$`], a:0, e:R`$\frac\pi2e^{0}$؛ همان $\arctan$ در بی‌نهایت.`},
+ {q:R`تبدیل فوریه‌ی گاوسی $e^{-ax^2}$:`, o:[`گاوسی`,`لورنتسی`,R`$\sin/\omega$`,`ثابت`], a:0, e:R`$\frac{1}{\sqrt{2a}}e^{-\omega^2/4a}$.`},
+];
+window.PAGE_INIT=function(ML){
+  const el=document.getElementById("w-ft"); if(!el) return; const {h,slider,css,Plot}=ML;
+  let a=1, Om=10;
+  const dz=0.01, NZ=45000, SI=new Float64Array(NZ+1); { let s=0, prev=1; for(let i=1;i<=NZ;i++){ const t=i*dz, v=Math.sin(t)/t; s+=(prev+v)/2*dz; prev=v; SI[i]=s; } }
+  const Si=z=>{ const s=z<0?-1:1; z=Math.abs(z); if(z>=NZ*dz) return s*Math.PI/2; const i=Math.floor(z/dz), f=z/dz-i; return s*(SI[i]*(1-f)+SI[Math.min(NZ,i+1)]*f); };
+  el.innerHTML='<div class="wt">🔧 ابزار: پالس مستطیلی و تبدیل فوریه‌اش</div><div class="wd">چپ: پالس (خاکستری) و بازسازی با بسامدهای تا Ω (سبز). راست: طیف f̂(ω) (آبی) و ناحیه‌ی بسامدهای استفاده‌شده.</div>';
+  const row=h("div"); row.style.cssText="display:flex;gap:10px;flex-wrap:wrap;direction:ltr";
+  const cv=h("canvas",{class:"wide"}), cv2=h("canvas",{class:"wide"}); cv.style.cssText=cv2.style.cssText="flex:1 1 300px;min-width:0"; row.append(cv,cv2); el.append(row);
+  const c=h("div",{class:"controls"}); el.append(c); const out=h("div",{class:"readout"}); el.append(out);
+  c.append(slider("a (نیم‌پهنای پالس)",0.2,3,0.1,a,v=>{a=v;draw();}), slider("Ω (بیشترین بسامد)",1,50,0.5,Om,v=>{Om=v;draw();}));
+  function draw(){
+    const xs=[]; for(let i=0;i<=800;i++) xs.push(-4+8*i/800);
+    const fO=x=>(Si(Om*(x+a))-Si(Om*(x-a)))/Math.PI;
+    const P=new Plot(cv,[-4,4],[-0.3,1.3]); P.axes("x","f",{xstep:1,ystep:0.25});
+    P.line([[-4,0],[-a,0],[-a,1],[a,1],[a,0],[4,0]],css("--ink-3"),1.5);
+    P.line(xs.map(x=>[x,fO(x)]),css("--plot-c1"),2); P.hline(0.5,css("--ink-3"),[2,4]);
+    const k=Math.sqrt(2/Math.PI), wmax=Math.max(20,Om*1.15), ws=[]; for(let i=0;i<=800;i++) ws.push(-wmax+2*wmax*i/800);
+    const fh=w=>Math.abs(w)<1e-9?k*a:k*Math.sin(a*w)/w;
+    const P2=new Plot(cv2,[-wmax,wmax],[-0.35*k*a-0.05,k*a*1.1]); P2.axes("ω","f̂(ω)",{});
+    P2.area(ws.filter(w=>Math.abs(w)<=Om).map(w=>[w,k*a*1.1]),"rgba(31,122,107,0.08)");
+    P2.line(ws.map(w=>[w,fh(w)]),css("--plot-c3"),2); P2.vline(Om,css("--plot-c1"),[4,3]); P2.vline(-Om,css("--plot-c1"),[4,3]);
+    let m=0; for(let i=0;i<=3000;i++){ const x=-a+2*a*i/3000; m=Math.max(m,fO(x)); }
+    const L=t=>'<bdi dir="ltr">'+t+'</bdi>';
+    out.innerHTML=L("f_Ω(0) = "+fO(0).toFixed(4))+" ، "+L("f_Ω(a) = "+fO(a).toFixed(4))+" (وقتی Ω→∞ به ½ می‌رسد) ، بیشینه = "+L(m.toFixed(4))+" (جهش گیبس "+L((100*(m-1)).toFixed(1)+"%")+")\n"+
+      "اولین صفر طیف در "+L("ω = π/a = "+(Math.PI/a).toFixed(2))+" و ارتفاع قله "+L("f̂(0) = a·√(2/π) = "+(k*a).toFixed(3));
+  }
+  ML.onResize(el,draw); draw();
+};
+</script>
+</body>
+</html>

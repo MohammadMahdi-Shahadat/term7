@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>جلسه ۱۲ · معادلات دیفرانسیل پاره‌ای (۲): معادله‌ی گرما و لاپلاس</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css"><link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/katex/katex.min.js"></script><script defer src="assets/katex/auto-render.min.js"></script><script defer src="assets/app.js"></script>
+<style>main{contain:paint}.tablewrap{contain:paint}</style>
+</head>
+<body data-session="12">
+<main>
+<section class="hero">
+  <div class="kicker">جلسه‌ی ۱۲ · بخش ج: بعد از میان‌ترم (فصل ۴ پورنکی)</div>
+  <h1>معادلات دیفرانسیل پاره‌ای (۲): معادله‌ی گرما و معادله‌ی لاپلاس</h1>
+  <p class="lead">همان دستورالعمل جلسه‌ی ۱۱ (جداسازی، مقدار ویژه، برهم‌نهی، سری فوریه) با یک تفاوت مهم: در معادله‌ی گرما، جزء زمانی به‌جای نوسان <b>میرایی نمایی</b> است، و هر مد با سرعت $n^2$ میرا می‌شود؛ پس جواب به‌سرعت هموار می‌شود. معادله‌ی لاپلاس حالت پایای گرما است و جزء دوم آن به‌جای سینوس، <b>سینوس هذلولوی</b> می‌شود. شرط مرزی ناصفر و دو سر عایق هم دو گونه‌ی رایج سؤال امتحانی‌اند.</p>
+  <div class="meta"><span>⏱ زمان پیشنهادی: ۹۰ دقیقه</span><span>📚 منبع: فصل ۴ کتاب پورنکی، حصارکی، فتوحی</span></div>
+  <div class="goals"><b>بعد از این جلسه باید بتوانی:</b><ul>
+    <li>معادله‌ی گرما روی میله با دمای صفر در دو سر را حل کنی.</li>
+    <li>دو سر عایق (شرط نویمان) را با سری کسینوسی حل کنی و دمای نهایی را بگویی.</li>
+    <li>دمای ثابت ناصفر در دو سر را با جدا کردن جواب پایا حل کنی.</li>
+    <li>معادله‌ی لاپلاس را در مستطیل با یک ضلع ناصفر حل کنی و با برهم‌نهی چند ضلع را ترکیب کنی.</li></ul></div>
+  <nav class="toc"></nav>
+</section>
+
+<section id="heat">
+<h2><span class="num">۱</span> معادله‌ی گرما، دو سر با دمای صفر <span class="tag core">هسته</span></h2>
+<p>مسئله: $u_t=c^2u_{xx}$، $0<x<L$؛ $u(0,t)=u(L,t)=0$؛ $u(x,0)=f(x)$. با $u=X(x)T(t)$: $\frac{X''}{X}=\frac{T'}{c^2T}=-\lambda$. مسئله‌ی $X$ دقیقاً همان تار است ($X_n=\sin\frac{n\pi x}L$)، و $T'=-c^2\lambda_nT$ ⇒ $T_n=e^{-\lambda_nc^2t}$.</p>
+<div class="box thm"><div class="bt">قضیه ۱۲.۱</div>
+$$u(x,t)=\sum_{n=1}^\infty B_n\sin\frac{n\pi x}{L}\,e^{-\left(\frac{cn\pi}{L}\right)^2t},\qquad B_n=\frac2L\int_0^Lf(x)\sin\frac{n\pi x}{L}dx.$$
+</div>
+<div class="box ex"><div class="bt">مثال ۱۲.۱</div>
+$L=\pi$، $c=1$، دمای اولیه‌ی یکنواخت $f=100$. $B_n=\frac2\pi\int_0^\pi100\sin nx\,dx=\frac{200(1-(-1)^n)}{\pi n}$، یعنی $\frac{400}{\pi n}$ برای $n$ فرد:
+$$u=\frac{400}{\pi}\Big(\sin x\,e^{-t}+\frac{\sin3x}{3}e^{-9t}+\frac{\sin5x}5e^{-25t}+\cdots\Big).$$
+دمای وسط میله در $t=1$: جمله‌ی اول $\frac{400}{\pi}e^{-1}\approx46.84$، جمله‌ی دوم $\frac{400}{3\pi}\cdot(-1)\cdot e^{-9}\approx-0.005$. پس $u(\frac\pi2,1)\approx46.84$. بعد از کمی زمان فقط مد اول دیده می‌شود.
+</div>
+<div class="box warn"><div class="bt">⚠ فرق با موج</div>در موج $T$ نوسانی است و انرژی حفظ می‌شود؛ در گرما $T$ میرا است و گوشه‌ها و پرش‌های $f$ فوراً صاف می‌شوند (ضریب $e^{-n^2t}$ هارمونیک‌های بالا را می‌کشد). زمان را نمی‌شود به عقب برگرداند: معادله‌ی گرمای وارون بدحالت است.</div>
+</section>
+
+<section id="neu">
+<h2><span class="num">۲</span> دو سر عایق <span class="tag core">هسته</span></h2>
+<p>شرط $u_x(0,t)=u_x(L,t)=0$ (گرما از دو سر بیرون نمی‌رود). حالا $X'(0)=X'(L)=0$: علاوه بر $\cos\frac{n\pi x}{L}$، $\lambda=0$ با $X=1$ هم مجاز است.</p>
+<div class="box thm"><div class="bt">قضیه ۱۲.۲</div>
+$$u=\frac{A_0}{2}+\sum_{n=1}^\infty A_n\cos\frac{n\pi x}{L}e^{-\left(\frac{cn\pi}{L}\right)^2t},\qquad A_n=\frac2L\int_0^Lf\cos\frac{n\pi x}Ldx.$$
+وقتی $t\to\infty$، $u\to\frac{A_0}{2}=\frac1L\int_0^Lf\,dx$: <b>میانگین دمای اولیه</b> (کل گرما حفظ شده است).
+</div>
+<div class="box ex"><div class="bt">مثال ۱۲.۲</div>
+$L=\pi$، $f=x$، دو سر عایق: بسط کسینوسی جلسه‌ی ۹: $u=\frac\pi2-\frac4\pi\big(\cos x\,e^{-c^2t}+\frac{\cos3x}{9}e^{-9c^2t}+\cdots\big)$. دمای نهایی $\frac\pi2$.
+</div>
+</section>
+
+<section id="nonhom">
+<h2><span class="num">۳</span> دمای ثابت ناصفر در دو سر <span class="tag core">هسته</span></h2>
+<p>$u(0,t)=T_1$، $u(L,t)=T_2$: شرط مرزی همگن نیست و جداسازی مستقیم کار نمی‌کند. <b>جواب پایا</b> $u_s$ را جدا کن: $u_s''=0$ ⇒ $u_s=T_1+\frac{(T_2-T_1)x}{L}$. حالا $v=u-u_s$ در معادله‌ی گرما با شرط مرزی <b>صفر</b> و $v(x,0)=f-u_s$ صدق می‌کند، پس قضیه‌ی ۱۲.۱.</p>
+<div class="box ex"><div class="bt">مثال ۱۲.۳</div>
+$L=\pi$، $c=1$، $f=0$، $T_1=0$، $T_2=100$. $u_s=\frac{100x}\pi$ و $v(x,0)=-\frac{100x}{\pi}$. با $\int_0^\pi x\sin nx\,dx=\frac{\pi(-1)^{n+1}}{n}$:
+$$B_n=\frac2\pi\cdot\Big(-\frac{100}{\pi}\Big)\cdot\frac{\pi(-1)^{n+1}}{n}=\frac{200(-1)^n}{\pi n},\qquad u=\frac{100x}{\pi}+\frac{200}{\pi}\sum_{n=1}^\infty\frac{(-1)^n}{n}\sin nx\,e^{-n^2t}.$$
+بررسی $t=0$: $\frac{200}{\pi}\sum\frac{(-1)^n\sin nx}{n}=-\frac{100x}{\pi}$ (سری $x$ جلسه‌ی ۸) ⇒ $u=0$ ✓.
+</div>
+</section>
+
+<section id="lap">
+<h2><span class="num">۴</span> معادله‌ی لاپلاس در مستطیل <span class="tag core">هسته</span></h2>
+<p>$u_{xx}+u_{yy}=0$ در $0<x<a$، $0<y<b$؛ $u=0$ روی سه ضلع و $u(x,b)=f(x)$. با $u=X(x)Y(y)$: $X''+\lambda X=0$ با $X(0)=X(a)=0$ ⇒ $X_n=\sin\frac{n\pi x}{a}$؛ و $Y''-\lambda_nY=0$ با $Y(0)=0$ ⇒ $Y_n=\sinh\frac{n\pi y}{a}$.</p>
+<div class="box thm"><div class="bt">قضیه ۱۲.۳</div>
+$$u(x,y)=\sum_{n=1}^\infty A_n\sin\frac{n\pi x}a\sinh\frac{n\pi y}a,\qquad A_n=\frac{2}{a\sinh\frac{n\pi b}{a}}\int_0^af(x)\sin\frac{n\pi x}adx.$$
+</div>
+<div class="box ex"><div class="bt">مثال ۱۲.۴</div>
+$a=b=\pi$، $f=\sin x$: فقط $n=1$، $A_1\sinh\pi=1$ ⇒ $u=\frac{\sin x\sinh y}{\sinh\pi}$. در مرکز: $u(\frac\pi2,\frac\pi2)=\frac{\sinh(\pi/2)}{\sinh\pi}=\frac{2.3013}{11.5487}\approx0.199$.
+</div>
+<div class="box tip"><div class="bt">💡 برهم‌نهی ضلع‌ها و اصل بیشینه</div>اگر چند ضلع ناصفرند، برای هر ضلع یک مسئله با بقیه‌ی ضلع‌ها صفر حل کن و جمع بزن. تابع همساز (جواب لاپلاس) بیشینه و کمینه‌اش را روی <b>مرز</b> می‌گیرد، و مقدارش در مرکز یک دایره برابر میانگینش روی محیط است.</div>
+</section>
+
+<section id="tool">
+<h2><span class="num">۵</span> ابزار: سرد شدن میله <span class="tag core">تعاملی</span></h2>
+<p>$L=1$، دو سر در دمای صفر. $\tau=c^2t$ را جلو ببر و ببین شکل اولیه چطور به مد اول $\sin\pi x$ تبدیل و میرا می‌شود.</p>
+<div class="widget" id="w-heat"></div>
+</section>
+
+<section id="ex">
+<h2><span class="num">۶</span> تمرین‌ها</h2>
+<div class="exercise"><div class="et">تمرین ۱ <span class="lvl">· سطح ۱</span></div>
+  $u_t=2u_{xx}$ روی $(0,\pi)$، دو سر صفر، $u(x,0)=3\sin2x-\sin5x$.
+  <details><summary>راه‌حل</summary>$c^2=2$: $u=3\sin2x\,e^{-8t}-\sin5x\,e^{-50t}$.</details>
+</div>
+<div class="exercise"><div class="et">تمرین ۲ <span class="lvl">· سطح ۲</span></div>
+  میله‌ی $L=\pi$ با دو سر عایق و $f(x)=\cos^2x$. جواب و دمای نهایی؟
+  <details><summary>راه‌حل</summary>$\cos^2x=\frac12+\frac12\cos2x$ ⇒ $u=\frac12+\frac12\cos2x\,e^{-4c^2t}$؛ دمای نهایی $\frac12$ (میانگین).</details>
+</div>
+<div class="exercise"><div class="et">تمرین ۳ <span class="lvl">· سطح ۲</span></div>
+  مربع $[0,\pi]^2$: $u=1$ روی ضلع بالا و صفر روی سه ضلع دیگر. $u$ در مرکز چقدر است؟ (راهنما: بدون سری!)
+  <details><summary>راه‌حل</summary>چهار مسئله‌ی متقارن (هر ضلع یک) را جمع کن: جمع آن‌ها جوابی است که روی کل مرز ۱ است، یعنی $u\equiv1$. با تقارن، هر چهار مسئله در مرکز مقدار برابر دارند ⇒ هرکدام $\frac14$. (با سری: $\frac{4}{\pi}\sum_{\text{odd}}\frac{\sin(n\pi/2)\sinh(n\pi/2)}{n\sinh n\pi}\approx0.25$.)</details>
+</div>
+<div class="exercise"><div class="et">تمرین ۴ <span class="lvl">· سطح ۳</span></div>
+  در مثال ۱۲.۱ بعد از چه زمانی دمای وسط میله به ۱۰ درجه می‌رسد؟
+  <details><summary>راه‌حل</summary>بعد از کمی زمان فقط جمله‌ی اول مهم است: $\frac{400}{\pi}e^{-t}=10$ ⇒ $t=\ln\frac{40}{\pi}\approx\ln12.73\approx2.54$. جمله‌ی بعدی در این $t$ از مرتبه‌ی $e^{-23}$ است، پس تقریب دقیق است.</details>
+</div>
+</section>
+
+<section id="quiz">
+<h2><span class="num">۷</span> تست</h2>
+<div class="quiz"></div>
+</section>
+
+<section id="summary">
+<h2><span class="num">۸</span> جمع‌بندی</h2>
+<div class="box thm"><div class="bt">از حفظ</div><ol>
+<li>گرما، دو سر صفر: $\sum B_n\sin\frac{n\pi x}{L}e^{-(cn\pi/L)^2t}$.</li>
+<li>عایق: سری کسینوسی، نهایی = میانگین $f$.</li>
+<li>دو سر $T_1,T_2$: $u=u_s+v$ با $u_s$ خطی.</li>
+<li>لاپلاس در مستطیل: $\sin\frac{n\pi x}{a}\sinh\frac{n\pi y}{a}$، $A_n$ تقسیم بر $\sinh\frac{n\pi b}{a}$.</li></ol></div>
+</section>
+</main>
+<script>
+const R=String.raw;
+window.QUIZ=[
+ {q:R`جزء زمانی معادله‌ی گرما برای مد $n$:`, o:[R`$e^{-(cn\pi/L)^2t}$`,R`$\cos\frac{cn\pi t}{L}$`,R`$e^{-cn\pi t/L}$`,R`$\sinh\frac{cn\pi t}L$`], a:0, e:R`$T'=-c^2\lambda_nT$.`},
+ {q:`مد سوم نسبت به مد اول چند برابر سریع‌تر میرا می‌شود؟`, o:[`۳`,`۹`,`۲۷`,`یکسان`], a:1, e:R`نما با $n^2$.`},
+ {q:`میله با دو سر عایق؛ دمای نهایی:`, o:[`صفر`,`میانگین دمای اولیه`,`بیشینه‌ی دمای اولیه`,`بی‌نهایت`], a:1, e:R`$A_0/2$.`},
+ {q:R`$u(0,t)=0$، $u(L,t)=50$. جواب پایا:`, o:[R`$\frac{50x}{L}$`,R`$50$`,R`$25$`,R`$50\sin\frac{\pi x}{L}$`], a:0, e:R`$u_s''=0$.`},
+ {q:R`در لاپلاس مستطیل با ضلع ناصفر بالا، تابع $y$:`, o:[R`$\sinh\frac{n\pi y}{a}$`,R`$\sin\frac{n\pi y}{a}$`,R`$e^{-n\pi y/a}$`,R`$\cosh\frac{n\pi y}{a}$`], a:0, e:R`$Y''=\lambda Y$ و $Y(0)=0$.`},
+ {q:`بیشینه‌ی یک تابع همساز در یک ناحیه‌ی کران‌دار کجاست؟`, o:[`روی مرز`,`در مرکز`,`هر جا`,`در بی‌نهایت`], a:0, e:`اصل بیشینه.`},
+ {q:R`$u(x,0)=\sin x$ روی $(0,\pi)$، $c=1$؛ $u(\frac\pi2,\ln2)$:`, o:[R`$\frac12$`,R`$1$`,R`$\frac14$`,R`$\ln2$`], a:0, e:R`$e^{-\ln2}=\frac12$.`},
+];
+window.PAGE_INIT=function(ML){
+  const el=document.getElementById("w-heat"); if(!el) return; const {h,slider,css,Plot}=ML;
+  let shape=0, tau=0.01, N=60;
+  const S=[
+    {name:"یکنواخت ۱", f:x=>1, B:n=>n%2?4/(n*Math.PI):0},
+    {name:"مثلث (قله در وسط)", f:x=>x<0.5?2*x:2*(1-x), B:n=>8*Math.sin(n*Math.PI/2)/(n*n*Math.PI*Math.PI)},
+    {name:"پله: ۱ روی (۰٫۲۵، ۰٫۷۵)", f:x=>(x>0.25&&x<0.75)?1:0, B:n=>2*(Math.cos(n*Math.PI*0.25)-Math.cos(n*Math.PI*0.75))/(n*Math.PI)},
+  ];
+  el.innerHTML='<div class="wt">🔧 ابزار: حل سری معادله‌ی گرما</div><div class="wd">خاکستری: دمای اولیه. سبز: u(x,τ). خط‌چین: فقط مد اول. τ = c²t.</div>';
+  const cv=h("canvas",{class:"wide"}); el.append(cv); const c=h("div",{class:"controls"}); el.append(c); const out=h("div",{class:"readout"}); el.append(out);
+  const sel=h("select"); S.forEach((o,i)=>{const op=h("option",{value:i}); op.textContent=o.name; sel.append(op);}); sel.onchange=()=>{shape=+sel.value;draw();};
+  const lb=h("label"); lb.append("دمای اولیه: ",sel);
+  c.append(lb, slider("τ = c²t",0,0.3,0.002,tau,v=>{tau=v;draw();}, v=>v.toFixed(3)));
+  function draw(){
+    const o=S[shape], xs=[]; for(let i=0;i<=400;i++) xs.push(i/400);
+    const u=x=>{ let s=0; for(let n=1;n<=N;n++) s+=o.B(n)*Math.sin(n*Math.PI*x)*Math.exp(-n*n*Math.PI*Math.PI*tau); return s; };
+    const m1=x=>o.B(1)*Math.sin(Math.PI*x)*Math.exp(-Math.PI*Math.PI*tau);
+    const P=new Plot(cv,[0,1],[-0.05,1.2]); P.axes("x","u",{xstep:0.1,ystep:0.2});
+    P.line(xs.map(x=>[x,o.f(x)]),css("--ink-3"),1.3);
+    P.line(xs.map(x=>[x,m1(x)]),css("--plot-c2"),1.5,[5,4]); P.line(xs.map(x=>[x,u(x)]),css("--plot-c1"),2.4);
+    let diff=0, mx=0; xs.forEach(x=>{ const v=u(x); mx=Math.max(mx,v); diff=Math.max(diff,Math.abs(v-m1(x))); });
+    let heat=0; xs.forEach(x=>heat+=u(x)/400);
+    const L=s=>'<bdi dir="ltr">'+s+'</bdi>';
+    out.innerHTML=L("τ = "+tau.toFixed(3))+" : "+L("u(0.5) = "+u(0.5).toFixed(4))+" ، بیشینه = "+L(mx.toFixed(4))+" ، گرمای کل "+L("∫u dx = "+heat.toFixed(4))+"\n"+
+      "فاصله‌ی جواب از مد اول: "+L(diff.toExponential(2))+" ؛ مد سوم نسبت به مد اول ضریب اضافه‌ی "+L("e^(−8π²τ) = "+Math.exp(-8*Math.PI*Math.PI*tau).toExponential(2))+" گرفته است.";
+  }
+  ML.onResize(el,draw); draw();
+};
+</script>
+</body>
+</html>

@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>جلسه ۱۱ · معادلات دیفرانسیل پاره‌ای (۱): دسته‌بندی و معادله‌ی موج</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css"><link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/katex/katex.min.js"></script><script defer src="assets/katex/auto-render.min.js"></script><script defer src="assets/app.js"></script>
+<style>main{contain:paint}.tablewrap{contain:paint}</style>
+</head>
+<body data-session="11">
+<main>
+<section class="hero">
+  <div class="kicker">جلسه‌ی ۱۱ · بخش ج: بعد از میان‌ترم (فصل ۴ پورنکی: معادلات دیفرانسیل پاره‌ای)</div>
+  <h1>معادلات دیفرانسیل پاره‌ای (۱): دسته‌بندی، جداسازی متغیرها و معادله‌ی موج</h1>
+  <p class="lead">فصل ۴ کتاب با معادله‌های موج، گرما و لاپلاس شروع می‌شود. ابزار اصلی <b>جداسازی متغیرها</b> است: جواب را به شکل $X(x)T(t)$ حدس بزن، معادله‌ی پاره‌ای به دو معادله‌ی معمولی می‌شکند، شرط مرزی بسامدها را گسسته می‌کند و شرط اولیه با <b>سری فوریه</b> (جلسه‌ی ۸ و ۹) برآورده می‌شود. این جلسه همین روند را روی تار مرتعش کامل اجرا می‌کند و جواب دالامبر را هم می‌دهد.</p>
+  <div class="meta"><span>⏱ زمان پیشنهادی: ۹۰ دقیقه</span><span>📚 منبع: فصل ۴ کتاب پورنکی، حصارکی، فتوحی</span></div>
+  <div class="goals"><b>بعد از این جلسه باید بتوانی:</b><ul>
+    <li>مرتبه، خطی بودن و همگن بودن یک PDE را تشخیص دهی و معادله‌ی مرتبه‌ی دو را هذلولوی، سهموی یا بیضوی دسته‌بندی کنی.</li>
+    <li>اصل برهم‌نهی را بگویی و بدانی کجا کار نمی‌کند.</li>
+    <li>معادله‌ی موج روی تار با دو سر ثابت را با جداسازی متغیرها کامل حل کنی.</li>
+    <li>جواب دالامبر را بنویسی و با آن مقدار $u(x,t)$ را بدون سری حساب کنی.</li></ul></div>
+  <nav class="toc"></nav>
+</section>
+
+<section id="basic">
+<h2><span class="num">۱</span> تعریف‌ها و دسته‌بندی <span class="tag core">هسته</span></h2>
+<p>یک PDE رابطه‌ای بین تابع مجهول $u(x,y,\dots)$ و مشتق‌های پاره‌ای آن است. <b>مرتبه</b> = بالاترین مشتق. <b>خطی</b> اگر $u$ و مشتق‌هایش فقط به توان یک و بدون ضرب در هم بیایند؛ <b>همگن</b> اگر جمله‌ی بدون $u$ نداشته باشد. سه معادله‌ی اصلی:</p>
+<div class="tablewrap"><table>
+<tr><th>نام</th><th>معادله</th><th>نوع</th><th>پدیده</th></tr>
+<tr><td>موج</td><td>$u_{tt}=c^2u_{xx}$</td><td>هذلولوی</td><td>تار، صوت؛ اطلاعات با سرعت محدود $c$ می‌رود</td></tr>
+<tr><td>گرما</td><td>$u_t=c^2u_{xx}$</td><td>سهموی</td><td>پخش، هموار شدن</td></tr>
+<tr><td>لاپلاس</td><td>$u_{xx}+u_{yy}=0$</td><td>بیضوی</td><td>حالت پایا، پتانسیل</td></tr>
+</table></div>
+<div class="box def"><div class="bt">تعریف ۱۱.۱ (دسته‌بندی)</div>
+برای $Au_{xx}+2Bu_{xy}+Cu_{yy}+(\text{جمله‌های مرتبه‌ی پایین})=0$:
+$$B^2-AC>0\ \text{هذلولوی},\qquad B^2-AC=0\ \text{سهموی},\qquad B^2-AC<0\ \text{بیضوی}.$$
+(اگر $A,B,C$ تابع $x,y$ باشند، نوع می‌تواند در صفحه عوض شود.)
+</div>
+<div class="box ex"><div class="bt">مثال ۱۱.۱</div>
+$u_{xx}+4u_{xy}+3u_{yy}=0$: $A=1$، $2B=4$ ⇒ $B=2$، $C=3$: $4-3=1>0$ هذلولوی.<br>
+$yu_{xx}+u_{yy}=0$ (تریکومی): $B^2-AC=-y$: برای $y>0$ بیضوی، $y<0$ هذلولوی، روی $y=0$ سهموی.
+</div>
+<div class="box thm"><div class="bt">اصل برهم‌نهی</div>اگر $u_1,u_2$ جواب یک PDE <b>خطی همگن</b> باشند، $c_1u_1+c_2u_2$ هم جواب است (با شرط مرزی همگن هم سازگار است). برای همین می‌توانیم بی‌نهایت جواب ساده را جمع کنیم و سری بسازیم. برای معادله‌ی غیرخطی ($u_t+uu_x=0$) یا ناهمگن کار نمی‌کند.</div>
+</section>
+
+<section id="sep">
+<h2><span class="num">۲</span> تار مرتعش با جداسازی متغیرها <span class="tag core">هسته</span></h2>
+<p>مسئله: $u_{tt}=c^2u_{xx}$ برای $0<x<L$، $t>0$؛ شرط مرزی $u(0,t)=u(L,t)=0$؛ شرط اولیه $u(x,0)=f(x)$، $u_t(x,0)=g(x)$.</p>
+<ol class="steps2">
+<li><b>حدس</b>: $u=X(x)T(t)$ ⇒ $XT''=c^2X''T$ ⇒ $\dfrac{X''}{X}=\dfrac{T''}{c^2T}=-\lambda$ (ثابت، چون چپ فقط به $x$ و راست فقط به $t$ بستگی دارد).</li>
+<li><b>مسئله‌ی مقدار ویژه</b>: $X''+\lambda X=0$، $X(0)=X(L)=0$. اگر $\lambda\le0$ فقط $X\equiv0$. برای $\lambda=k^2>0$: $X=\sin kx$ با $\sin kL=0$ ⇒ $k=\frac{n\pi}{L}$:
+$$X_n=\sin\frac{n\pi x}{L},\qquad \lambda_n=\Big(\frac{n\pi}{L}\Big)^2.$$</li>
+<li><b>زمان</b>: $T''+c^2\lambda_nT=0$ ⇒ $T_n=B_n\cos\omega_nt+B_n^*\sin\omega_nt$ با $\omega_n=\frac{cn\pi}{L}$.</li>
+<li><b>برهم‌نهی</b>:
+$$u(x,t)=\sum_{n=1}^\infty\Big(B_n\cos\frac{cn\pi t}{L}+B_n^*\sin\frac{cn\pi t}{L}\Big)\sin\frac{n\pi x}{L}.$$</li>
+<li><b>شرط اولیه = سری سینوسی نیم‌دامنه</b>:
+$$B_n=\frac2L\int_0^Lf(x)\sin\frac{n\pi x}{L}dx,\qquad B_n^*=\frac{2}{cn\pi}\int_0^Lg(x)\sin\frac{n\pi x}{L}dx.$$</li>
+</ol>
+<p>$\omega_n$ بسامدهای طبیعی تار‌اند؛ $\omega_1=\frac{c\pi}{L}$ صدای پایه و بقیه مضرب‌های صحیح آن (هارمونیک‌ها). برای همین سیم کوتاه‌تر یا کشیده‌تر (c بزرگ‌تر) صدای زیرتر دارد.</p>
+<div class="box ex"><div class="bt">مثال ۱۱.۲ (تار زخمه‌خورده)</div>
+تار از وسط به ارتفاع $h$ کشیده و از حال سکون رها می‌شود: $g=0$ و $f=\frac{2h}{L}x$ برای $x<\frac L2$، $f=\frac{2h}{L}(L-x)$ برای $x>\frac L2$. با تقارن حول $L/2$:
+$$B_n=\frac{4}{L}\cdot\frac{2h}{L}\int_0^{L/2}x\sin\frac{n\pi x}{L}dx\ (\text{برای } n \text{ فرد؛ زوج‌ها صفر})=\frac{8h}{n^2\pi^2}\sin\frac{n\pi}{2}.$$
+$$u=\frac{8h}{\pi^2}\Big(\sin\frac{\pi x}{L}\cos\frac{c\pi t}{L}-\frac19\sin\frac{3\pi x}{L}\cos\frac{3c\pi t}{L}+\frac1{25}\sin\frac{5\pi x}L\cos\frac{5c\pi t}{L}-\cdots\Big).$$
+هارمونیک‌های زوج ندارد چون نقطه‌ی زخمه گره‌ی آن‌هاست. (حالت کلی، زخمه در $x=p$: $B_n=\frac{2hL^2\sin(n\pi p/L)}{n^2\pi^2p(L-p)}$.)
+</div>
+</section>
+
+<section id="dal">
+<h2><span class="num">۳</span> جواب دالامبر <span class="tag core">هسته</span></h2>
+<div class="box thm"><div class="bt">قضیه ۱۱.۱</div>
+جواب $u_{tt}=c^2u_{xx}$ روی کل محور با $u(x,0)=f$، $u_t(x,0)=g$:
+$$u(x,t)=\frac{f(x+ct)+f(x-ct)}{2}+\frac1{2c}\int_{x-ct}^{x+ct}g(s)\,ds.$$
+</div>
+<details class="proofd"><summary>اثبات (خلاصه)</summary>با $v=x+ct$، $w=x-ct$ معادله $u_{vw}=0$ می‌شود، پس $u=\phi(x+ct)+\psi(x-ct)$: دو موج که با سرعت $c$ به چپ و راست می‌روند. از $u(x,0)=\phi+\psi=f$ و $u_t(x,0)=c(\phi'-\psi')=g$، $\phi$ و $\psi$ را حل کن. ∎</details>
+<p>برای تار با دو سر ثابت، همین فرمول با <b>توسیع فرد و متناوب</b> $f$ و $g$ (دوره‌ی $2L$) درست است؛ یعنی سری سینوسی دقیقاً همان توسیع است. موج در دو سر وارونه بازتاب می‌شود.</p>
+<div class="box ex"><div class="bt">مثال ۱۱.۳</div>
+$f=0$، $g=\cos x$ روی کل محور، $c=2$: $u=\frac14\int_{x-2t}^{x+2t}\cos s\,ds=\frac14\big[\sin(x+2t)-\sin(x-2t)\big]=\frac12\cos x\sin2t$. بررسی: $u_{tt}=-2\cos x\sin2t$، $c^2u_{xx}=4\cdot(-\frac12\cos x\sin 2t)$ ✓.
+</div>
+</section>
+
+<section id="tool">
+<h2><span class="num">۴</span> ابزار: تار زخمه‌خورده <span class="tag core">تعاملی</span></h2>
+<p>$L=1$، $c=1$، $h=1$، زخمه در $x=p$. جواب با $N$ جمله‌ی سری. «پخش» زمان را جلو می‌برد؛ دوره‌ی کامل حرکت $\frac{2L}{c}=2$ است.</p>
+<div class="widget" id="w-str"></div>
+<div class="box tip"><div class="bt">چه ببینی</div>شکل اولیه به دو موج نیم‌ارتفاع می‌شکند که به دو طرف می‌روند (دالامبر)، در دو سر وارونه برمی‌گردند و در $t=1$ تصویر وارونه‌ی شکل اولیه ساخته می‌شود. نمودار پایین ضرایب $|B_n|$ است: با $p=0.5$ زوج‌ها صفرند؛ با $p=0.2$ نه.</div>
+</section>
+
+<section id="ex">
+<h2><span class="num">۵</span> تمرین‌ها</h2>
+<div class="exercise"><div class="et">تمرین ۱ <span class="lvl">· سطح ۱</span></div>
+  نوع هرکدام: (الف) $u_{xx}-4u_{xy}+4u_{yy}=0$ (ب) $u_{xx}+u_{xy}+u_{yy}=0$ (ج) $u_{xy}=u_x$.
+  <details><summary>راه‌حل</summary>(الف) $B=-2$: $4-4=0$ سهموی. (ب) $B=\frac12$: $\frac14-1<0$ بیضوی. (ج) $A=C=0$، $B=\frac12$: $\frac14>0$ هذلولوی.</details>
+</div>
+<div class="exercise"><div class="et">تمرین ۲ <span class="lvl">· سطح ۲</span></div>
+  $u_{tt}=4u_{xx}$ روی $(0,\pi)$، دو سر ثابت، $u(x,0)=\sin3x$، $u_t(x,0)=0$.
+  <details><summary>راه‌حل</summary>$L=\pi$، $c=2$: فقط $n=3$ ⇒ $u=\sin3x\cos6t$. بدون انتگرال: شرط اولیه خودش یک مد است.</details>
+</div>
+<div class="exercise"><div class="et">تمرین ۳ <span class="lvl">· سطح ۲</span></div>
+  همان تار، $u(x,0)=0$ و $u_t(x,0)=\sin x+2\sin4x$.
+  <details><summary>راه‌حل</summary>$B_n=0$. $B_n^*\omega_n$ باید ضریب $\sin nx$ در $g$ باشد، $\omega_n=2n$: $B_1^*=\frac12$، $B_4^*=\frac{2}{8}=\frac14$ ⇒ $u=\frac12\sin x\sin2t+\frac14\sin4x\sin8t$.</details>
+</div>
+<div class="exercise"><div class="et">تمرین ۴ <span class="lvl">· سطح ۳</span></div>
+  با دالامبر، برای $f(x)=e^{-x^2}$ و $g=0$ و $c=1$ روی کل محور، $u(0,t)$ و $u(3,3)$ را حساب کن. شکل موج در $t$ بزرگ چیست؟
+  <details><summary>راه‌حل</summary>$u=\frac12[e^{-(x+t)^2}+e^{-(x-t)^2}]$. $u(0,t)=e^{-t^2}$؛ $u(3,3)=\frac12[e^{-36}+1]\approx\frac12$. در $t$ بزرگ دو تپه‌ی جدا با ارتفاع $\frac12$ در $x=\pm t$.</details>
+</div>
+</section>
+
+<section id="quiz">
+<h2><span class="num">۶</span> تست</h2>
+<div class="quiz"></div>
+</section>
+
+<section id="summary">
+<h2><span class="num">۷</span> جمع‌بندی</h2>
+<div class="box thm"><div class="bt">از حفظ</div><ol>
+<li>$B^2-AC$: مثبت هذلولوی (موج)، صفر سهموی (گرما)، منفی بیضوی (لاپلاس).</li>
+<li>تار: $X_n=\sin\frac{n\pi x}L$، $\omega_n=\frac{cn\pi}{L}$.</li>
+<li>$B_n=\frac2L\int f\sin$، $B_n^*=\frac{2}{cn\pi}\int g\sin$.</li>
+<li>دالامبر: $\frac{f(x+ct)+f(x-ct)}2+\frac1{2c}\int_{x-ct}^{x+ct}g$.</li></ol></div>
+</section>
+</main>
+<script>
+const R=String.raw;
+window.QUIZ=[
+ {q:R`معادله‌ی گرما $u_t=c^2u_{xx}$ چه نوعی است؟`, o:[`هذلولوی`,`سهموی`,`بیضوی`,`غیرخطی`], a:1, e:R`$A=c^2$، $B=C=0$ ⇒ $B^2-AC=0$.`},
+ {q:R`$u_{xx}+2u_{xy}+5u_{yy}=0$:`, o:[`هذلولوی`,`سهموی`,`بیضوی`,`نامعلوم`], a:2, e:R`$1-5<0$.`},
+ {q:`در جداسازی متغیرها چرا دو طرف برابر یک ثابت‌اند؟`, o:[`فرض ساده‌کننده است`,`یک طرف فقط به x و دیگری فقط به t بستگی دارد`,`شرط مرزی`,`خطی بودن`], a:1, e:`تابعی از x که برابر تابعی از t است ثابت است.`},
+ {q:R`بسامد پایه‌ی تار به طول $L$ و سرعت $c$:`, o:[R`$\frac{c\pi}{L}$`,R`$\frac{L}{c\pi}$`,R`$c\pi L$`,R`$\frac{\pi}{cL}$`], a:0, e:R`$\omega_1=\frac{c\pi}L$.`},
+ {q:R`تار از وسط زخمه خورده. کدام هارمونیک‌ها صفرند؟`, o:[`زوج`,`فرد`,`هیچ‌کدام`,`مضرب‌های ۳`], a:0, e:R`$\sin\frac{n\pi}2=0$ برای n زوج.`},
+ {q:R`در دالامبر با $g=0$، شکل اولیه…`, o:[`ثابت می‌ماند`,`به دو موج نیم‌ارتفاع که به دو طرف می‌روند تقسیم می‌شود`,`پخش و صاف می‌شود`,`دو برابر می‌شود`], a:1, e:R`$\frac{f(x+ct)+f(x-ct)}{2}$.`},
+ {q:`اصل برهم‌نهی برای کدام برقرار است؟`, o:[R`$u_t+uu_x=0$`,R`$u_{tt}=c^2u_{xx}$`,R`$u_t=u^2$`,R`$u_{xx}=1$`], a:1, e:`فقط خطی همگن.`},
+];
+window.PAGE_INIT=function(ML){
+  const el=document.getElementById("w-str"); if(!el) return; const {h,slider,css,Plot}=ML;
+  let p=0.5, N=25, t=0, play=false, raf=0, last=0;
+  el.innerHTML='<div class="wt">🔧 ابزار: تار زخمه‌خورده (سری فوریه‌ی سینوسی)</div><div class="wd">بالا: u(x,t) (سبز) و شکل اولیه (خاکستری). پایین: |B_n| برای n = 1…N.</div>';
+  const cv=h("canvas",{class:"wide"}), cv2=h("canvas",{class:"wide"}); cv2.style.height="150px"; el.append(cv,cv2);
+  const c=h("div",{class:"controls"}); el.append(c); const out=h("div",{class:"readout"}); el.append(out);
+  const ts=slider("t",0,2,0.01,t,v=>{t=v;draw();}, v=>v.toFixed(2));
+  const btn=h("button"); btn.textContent="▶ پخش"; btn.className="btn";
+  btn.onclick=()=>{ play=!play; btn.textContent=play?"⏸ توقف":"▶ پخش"; if(play){ last=performance.now(); raf=requestAnimationFrame(tick);} else cancelAnimationFrame(raf); };
+  function tick(now){ t=(t+(now-last)/1000*0.4)%2; last=now; const r=ts.querySelector("input"); r.value=t; r.dispatchEvent(new Event("input")); if(play) raf=requestAnimationFrame(tick); }
+  c.append(slider("p (محل زخمه)",0.05,0.95,0.05,p,v=>{p=v;draw();}), slider("N (جمله‌ها)",1,60,1,N,v=>{N=v;draw();}), ts, btn);
+  const B=n=>2*Math.sin(n*Math.PI*p)/(n*n*Math.PI*Math.PI*p*(1-p));
+  const f=x=>x<p?x/p:(1-x)/(1-p);
+  function draw(){
+    const xs=[]; for(let i=0;i<=400;i++) xs.push(i/400);
+    const u=x=>{ let s=0; for(let n=1;n<=N;n++) s+=B(n)*Math.cos(n*Math.PI*t)*Math.sin(n*Math.PI*x); return s; };
+    const P=new Plot(cv,[0,1],[-1.15,1.15]); P.axes("x","u",{xstep:0.1,ystep:0.5});
+    P.line(xs.map(x=>[x,f(x)]),css("--ink-3"),1.2,[4,3]); P.line(xs.map(x=>[x,u(x)]),css("--plot-c1"),2.4);
+    P.dot(0,0,css("--ink"),4); P.dot(1,0,css("--ink"),4);
+    const bs=[]; let mx=0; for(let n=1;n<=N;n++){ const b=Math.abs(B(n)); bs.push(b); mx=Math.max(mx,b); }
+    const P2=new Plot(cv2,[0,N+1],[0,mx*1.1]); P2.axes("n","|Bₙ|",{xstep:Math.max(1,Math.round(N/10))});
+    bs.forEach((b,i)=>P2.bar(i+1,0.6,0,b,css("--plot-c3")));
+    const L=s=>'<bdi dir="ltr">'+s+'</bdi>';
+    let e0=0; xs.forEach(x=>{ let s=0; for(let n=1;n<=N;n++) s+=B(n)*Math.sin(n*Math.PI*x); e0=Math.max(e0,Math.abs(s-f(x))); });
+    out.innerHTML=L("t = "+t.toFixed(2))+" ، "+L("u(p,t) = "+u(p).toFixed(3))+" ، "+L("B₁ = "+B(1).toFixed(4))+" ، "+L("B₂ = "+B(2).toFixed(4))+"\n"+
+      "خطای بیشینه‌ی سری در t = 0 با این N: "+L(e0.toExponential(2))+" (ضرایب مثل "+L("1/n²")+" کم می‌شوند، چون شکل پیوسته است ولی گوشه دارد)";
+  }
+  ML.onResize(el,draw); draw();
+};
+</script>
+</body>
+</html>

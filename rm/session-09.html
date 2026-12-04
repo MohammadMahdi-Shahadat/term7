@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>جلسه ۹ · سری فوریه (۲): دوره‌ی دلخواه، نیم‌دامنه، گیبس، پارسوال و فرم مختلط</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css"><link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/katex/katex.min.js"></script><script defer src="assets/katex/auto-render.min.js"></script><script defer src="assets/app.js"></script>
+<style>main{contain:paint}.tablewrap{contain:paint}</style>
+</head>
+<body data-session="9">
+<main>
+<section class="hero">
+  <div class="kicker">جلسه‌ی ۹ · بخش ج: بعد از میان‌ترم (فصل ۳ و ۴ پورنکی)</div>
+  <h1>سری فوریه (۲): دوره‌ی دلخواه، بسط نیم‌دامنه، گیبس، پارسوال و فرم مختلط</h1>
+  <p class="lead">جلسه‌ی ۸ سری فوریه روی $[-\pi,\pi]$ را داد. برای حل معادلات پاره‌ای (جلسه‌های ۱۱ و ۱۲) سه چیز دیگر لازم است: سری روی بازه‌ی دلخواه $[-L,L]$، بسط تابعی که فقط روی $[0,L]$ تعریف شده (نیم‌دامنه)، و فرم مختلط که پل رسیدن به انتگرال فوریه است. پارسوال و پدیده‌ی گیبس هم دو سؤال کلاسیک امتحانی‌اند.</p>
+  <div class="meta"><span>⏱ زمان پیشنهادی: ۷۰ دقیقه</span><span>📚 منبع: فصل ۳ کتاب پورنکی، حصارکی، فتوحی (بخش سری‌ها)</span></div>
+  <div class="goals"><b>بعد از این جلسه باید بتوانی:</b><ul>
+    <li>سری فوریه‌ی تابعی با دوره‌ی $2L$ را بنویسی.</li>
+    <li>برای تابع روی $[0,L]$ بسط سینوسی و کسینوسی نیم‌دامنه بسازی و بگویی هرکدام کدام توسیع را نشان می‌دهد.</li>
+    <li>با اتحاد پارسوال مجموع سری‌های عددی را حساب کنی.</li>
+    <li>ضرایب مختلط $c_n$ را حساب کنی و به $a_n,b_n$ برگردانی.</li>
+    <li>پدیده‌ی گیبس (جهش ۹٪ نزدیک ناپیوستگی) را توضیح دهی.</li></ul></div>
+  <nav class="toc"></nav>
+</section>
+
+<section id="L">
+<h2><span class="num">۱</span> دوره‌ی دلخواه $2L$ <span class="tag core">هسته</span></h2>
+<div class="box thm"><div class="bt">قضیه ۹.۱</div>
+اگر $f$ دوره‌ی $2L$ داشته باشد (یا روی $[-L,L]$ تعریف شده باشد)، با تغییر متغیر $x=\frac{L}{\pi}t$:
+$$f(x)=\frac{a_0}{2}+\sum_{n=1}^\infty\Big(a_n\cos\frac{n\pi x}{L}+b_n\sin\frac{n\pi x}{L}\Big),$$
+$$a_n=\frac1L\int_{-L}^{L}f(x)\cos\frac{n\pi x}{L}\,dx\ (n\ge0),\qquad b_n=\frac1L\int_{-L}^{L}f(x)\sin\frac{n\pi x}{L}\,dx.$$
+</div>
+<div class="box ex"><div class="bt">مثال ۹.۱</div>
+$f(x)=x$ روی $(-1,1)$ با دوره‌ی ۲. تابع فرد است پس $a_n=0$ و
+$$b_n=\frac{2}{1}\int_0^1x\sin n\pi x\,dx=2\Big[-\frac{x\cos n\pi x}{n\pi}\Big]_0^1+\frac{2}{n\pi}\int_0^1\cos n\pi x\,dx=\frac{2(-1)^{n+1}}{n\pi}.$$
+$$x=\frac2\pi\Big(\sin\pi x-\frac{\sin2\pi x}{2}+\frac{\sin3\pi x}{3}-\cdots\Big),\quad -1<x<1.$$
+همان سری جلسه‌ی ۸ است با $x\to\pi x$ و ضریب $1/\pi$.
+</div>
+</section>
+
+<section id="half">
+<h2><span class="num">۲</span> بسط نیم‌دامنه <span class="tag core">هسته</span></h2>
+<p>در مسئله‌های فیزیکی (تار به طول $L$، میله به طول $L$) تابع فقط روی $[0,L]$ داده شده. آن را به $[-L,L]$ <b>توسیع</b> می‌دهیم:</p>
+<div class="tablewrap"><table>
+<tr><th>توسیع</th><th>سری</th><th>ضرایب</th><th>کاربرد</th></tr>
+<tr><td>زوج: $f(-x)=f(x)$</td><td>کسینوسی</td><td>$a_n=\frac2L\int_0^Lf\cos\frac{n\pi x}{L}dx$</td><td>میله با دو سر عایق</td></tr>
+<tr><td>فرد: $f(-x)=-f(x)$</td><td>سینوسی</td><td>$b_n=\frac2L\int_0^Lf\sin\frac{n\pi x}{L}dx$</td><td>تار با دو سر ثابت، میله با دمای صفر در دو سر</td></tr>
+</table></div>
+<div class="box ex"><div class="bt">مثال ۹.۲ (یک تابع، دو بسط)</div>
+$f(x)=x$ روی $(0,\pi)$.<br>
+<b>کسینوسی</b> (توسیع زوج = $|x|$): $a_0=\frac2\pi\int_0^\pi x\,dx=\pi$ و $a_n=\frac2\pi\int_0^\pi x\cos nx\,dx=\frac{2((-1)^n-1)}{\pi n^2}$، پس
+$$x=\frac\pi2-\frac4\pi\Big(\cos x+\frac{\cos3x}{9}+\frac{\cos5x}{25}+\cdots\Big).$$
+<b>سینوسی</b> (توسیع فرد = $x$ روی $(-\pi,\pi)$): $x=2\big(\sin x-\frac{\sin2x}{2}+\cdots\big)$.<br>
+روی $(0,\pi)$ هر دو برابر $x$اند. بسط کسینوسی مثل $1/n^2$ و بسط سینوسی مثل $1/n$ کم می‌شود: توسیع زوج پیوسته است، توسیع فرد در $\pm\pi$ پرش دارد. <b>هرچه تابع (و توسیعش) هموارتر، ضرایب سریع‌تر صفر می‌شوند.</b>
+</div>
+</section>
+
+<section id="gibbs">
+<h2><span class="num">۳</span> همگرایی و پدیده‌ی گیبس <span class="tag">مفهومی</span></h2>
+<p>قضیه‌ی دیریکله (جلسه‌ی ۸): برای $f$ قطعه‌ای هموار، سری در هر نقطه به $\frac{f(x^+)+f(x^-)}{2}$ همگراست. ولی همگرایی نزدیک پرش <b>یکنواخت نیست</b>: مجموع جزئی $S_N$ همیشه حدود <b>۹٪ اندازه‌ی پرش</b> از مقدار تابع بالاتر می‌زند، و با بزرگ شدن $N$ این «زبانه» باریک‌تر می‌شود ولی کوتاه‌تر نمی‌شود. برای موج مربعی $\pm1$ (پرش ۲)، $\max S_N\to\frac2\pi\mathrm{Si}(\pi)\approx1.1790$.</p>
+<div class="widget" id="w-gibbs"></div>
+</section>
+
+<section id="pars">
+<h2><span class="num">۴</span> اتحاد پارسوال <span class="tag core">هسته</span></h2>
+<div class="box thm"><div class="bt">قضیه ۹.۲</div>
+$$\frac1L\int_{-L}^{L}f(x)^2\,dx=\frac{a_0^2}{2}+\sum_{n=1}^\infty\big(a_n^2+b_n^2\big).$$
+(«انرژی» تابع = مجموع انرژی هارمونیک‌ها؛ همان فیثاغورس در پایه‌ی متعامد.)
+</div>
+<div class="box ex"><div class="bt">مثال ۹.۳</div>
+برای $f=x$ روی $(-\pi,\pi)$: $b_n=\frac{2(-1)^{n+1}}{n}$. چپ: $\frac1\pi\int_{-\pi}^\pi x^2dx=\frac{2\pi^2}{3}$. راست: $\sum\frac4{n^2}$. پس
+$$\sum_{n=1}^\infty\frac1{n^2}=\frac{\pi^2}{6}.$$
+برای $f=x^2$ (ضرایب جلسه‌ی ۸: $a_0=\frac{2\pi^2}{3}$، $a_n=\frac{4(-1)^n}{n^2}$): $\frac1\pi\int x^4=\frac{2\pi^4}{5}=\frac{2\pi^4}{9}+16\sum\frac1{n^4}$ ⇒ $\sum\frac1{n^4}=\frac{\pi^4}{90}$.
+</div>
+</section>
+
+<section id="cx">
+<h2><span class="num">۵</span> فرم مختلط <span class="tag core">هسته</span></h2>
+<div class="box thm"><div class="bt">قضیه ۹.۳</div>
+با $\cos\theta=\frac{e^{i\theta}+e^{-i\theta}}2$ و $\sin\theta=\frac{e^{i\theta}-e^{-i\theta}}{2i}$:
+$$f(x)=\sum_{n=-\infty}^{\infty}c_ne^{in\pi x/L},\qquad c_n=\frac1{2L}\int_{-L}^{L}f(x)e^{-in\pi x/L}dx,$$
+و $c_0=\frac{a_0}2$، $c_n=\frac{a_n-ib_n}{2}$، $c_{-n}=\overline{c_n}$ (برای $f$ حقیقی).
+</div>
+<div class="box ex"><div class="bt">مثال ۹.۴</div>
+$f=e^x$ روی $(-\pi,\pi)$:
+$$c_n=\frac1{2\pi}\int_{-\pi}^{\pi}e^{(1-in)x}dx=\frac{e^{(1-in)\pi}-e^{-(1-in)\pi}}{2\pi(1-in)}=\frac{(-1)^n\sinh\pi}{\pi(1-in)}$$
+چون $e^{\mp in\pi}=(-1)^n$. پس $e^x=\frac{\sinh\pi}{\pi}\sum_{n}\frac{(-1)^n}{1-in}e^{inx}$. محاسبه با فرم حقیقی دو انتگرال جزءبه‌جزء دوباره می‌خواست؛ این‌جا یک انتگرال نمایی کافی بود.
+</div>
+</section>
+
+<section id="ex">
+<h2><span class="num">۶</span> تمرین‌ها</h2>
+<div class="exercise"><div class="et">تمرین ۱ <span class="lvl">· سطح ۱</span></div>
+  بسط سینوسی نیم‌دامنه‌ی $f(x)=1$ روی $(0,\pi)$ را بنویس.
+  <details><summary>راه‌حل</summary>$b_n=\frac2\pi\int_0^\pi\sin nx\,dx=\frac{2(1-(-1)^n)}{\pi n}$ ⇒ $1=\frac4\pi\big(\sin x+\frac{\sin3x}3+\frac{\sin5x}{5}+\cdots\big)$ روی $(0,\pi)$ (موج مربعی).</details>
+</div>
+<div class="exercise"><div class="et">تمرین ۲ <span class="lvl">· سطح ۲</span></div>
+  با پارسوال روی نتیجه‌ی تمرین ۱، $\sum_{n\ \text{فرد}}\frac1{n^2}$ را حساب کن.
+  <details><summary>راه‌حل</summary>توسیع فرد روی $(-\pi,\pi)$ برابر $\pm1$ است: $\frac1\pi\int_{-\pi}^{\pi}1\,dx=2=\sum_{\text{odd}}\frac{16}{\pi^2n^2}$ ⇒ $\sum_{\text{odd}}\frac1{n^2}=\frac{\pi^2}{8}$. (سازگار با $\frac{\pi^2}6\cdot\frac34$.)</details>
+</div>
+<div class="exercise"><div class="et">تمرین ۳ <span class="lvl">· سطح ۲</span></div>
+  سری فوریه‌ی $f(x)=|x|$ روی $(-2,2)$ با دوره‌ی ۴.
+  <details><summary>راه‌حل</summary>زوج، $L=2$: $a_0=\frac22\int_0^2x\,dx=2$، $a_n=\int_0^2x\cos\frac{n\pi x}{2}dx=\frac{4((-1)^n-1)}{n^2\pi^2}$. پس $|x|=1-\frac8{\pi^2}\sum_{\text{odd}}\frac{1}{n^2}\cos\frac{n\pi x}2$. بررسی در $x=0$: $0=1-\frac8{\pi^2}\cdot\frac{\pi^2}8$ ✓.</details>
+</div>
+<div class="exercise"><div class="et">تمرین ۴ <span class="lvl">· سطح ۳</span></div>
+  ضرایب مختلط $f(x)=x$ روی $(-\pi,\pi)$ را مستقیم حساب کن و با $b_n$ جلسه‌ی ۸ مقایسه کن.
+  <details><summary>راه‌حل</summary>$c_0=0$. برای $n\ne0$، جزءبه‌جزء: $c_n=\frac1{2\pi}\Big[\frac{xe^{-inx}}{-in}\Big]_{-\pi}^{\pi}+\frac{1}{2\pi in}\int e^{-inx}dx=\frac{1}{2\pi}\cdot\frac{2\pi(-1)^n}{-in}=\frac{i(-1)^n}{n}$. چون $c_n$ موهومی محض است، $a_n=2\,\mathrm{Re}\,c_n=0$ و $b_n=-2\,\mathrm{Im}\,c_n=-\frac{2(-1)^n}{n}=\frac{2(-1)^{n+1}}{n}$ ✓.</details>
+</div>
+</section>
+
+<section id="quiz">
+<h2><span class="num">۷</span> تست</h2>
+<div class="quiz"></div>
+</section>
+
+<section id="summary">
+<h2><span class="num">۸</span> جمع‌بندی</h2>
+<div class="box thm"><div class="bt">از حفظ</div><ol>
+<li>دوره‌ی $2L$: $\cos\frac{n\pi x}{L}$، $\sin\frac{n\pi x}{L}$، ضریب $\frac1L$.</li>
+<li>نیم‌دامنه: کسینوسی = توسیع زوج، سینوسی = توسیع فرد، ضریب $\frac2L\int_0^L$.</li>
+<li>پارسوال: $\frac1L\int f^2=\frac{a_0^2}2+\sum(a_n^2+b_n^2)$.</li>
+<li>$c_n=\frac1{2L}\int fe^{-in\pi x/L}$، $c_n=\frac{a_n-ib_n}{2}$.</li>
+<li>گیبس: ۹٪ پرش، با هر $N$.</li></ol></div>
+</section>
+</main>
+<script>
+const R=String.raw;
+window.QUIZ=[
+ {q:R`ضریب $a_n$ برای تابعی با دوره‌ی $2L$:`, o:[R`$\frac1L\int_{-L}^{L}f\cos\frac{n\pi x}{L}dx$`,R`$\frac1\pi\int_{-L}^{L}f\cos nx\,dx$`,R`$\frac2L\int_{-L}^{L}f\cos\frac{n\pi x}{L}dx$`,R`$\frac1{2L}\int_{-L}^{L}f\cos\frac{n\pi x}{L}dx$`], a:0, e:R`با $L=\pi$ همان فرمول جلسه‌ی ۸.`},
+ {q:`بسط کسینوسی نیم‌دامنه کدام توسیع را نشان می‌دهد؟`, o:[`زوج`,`فرد`,`متناوب با دوره‌ی L`,`صفر بیرون از بازه`], a:0, e:`توابع زوج فقط کسینوس دارند.`},
+ {q:R`مسئله‌ی تار با دو سر ثابت ($u=0$ در $0$ و $L$) کدام بسط را لازم دارد؟`, o:[`سینوسی`,`کسینوسی`,`مختلط`,`لوران`], a:0, e:R`$\sin\frac{n\pi x}{L}$ در دو سر صفر است.`},
+ {q:R`پدیده‌ی گیبس: با $N\to\infty$ بیشینه‌ی جهش $S_N$ نزدیک پرش…`, o:[`به صفر می‌رود`,`حدود ۹٪ پرش می‌ماند`,`بی‌نهایت می‌شود`,`نصف می‌شود`], a:1, e:`زبانه باریک می‌شود ولی ارتفاعش ثابت است.`},
+ {q:R`از پارسوال برای $f=x$ روی $(-\pi,\pi)$ کدام نتیجه می‌شود؟`, o:[R`$\sum\frac1{n^2}=\frac{\pi^2}6$`,R`$\sum\frac1{n^4}=\frac{\pi^4}{90}$`,R`$\sum\frac{(-1)^n}{n}=-\ln2$`,R`$\sum_{\text{odd}}\frac1{n^2}=\frac{\pi^2}{8}$`], a:0, e:R`$\frac{2\pi^2}3=4\sum\frac1{n^2}$.`},
+ {q:R`$c_n$ و $a_n,b_n$:`, o:[R`$c_n=\frac{a_n-ib_n}{2}$`,R`$c_n=a_n+ib_n$`,R`$c_n=\frac{a_n+ib_n}{2}$`,R`$c_n=\frac{b_n-ia_n}2$`], a:0, e:R`از $a\cos+b\sin$ با اویلر.`},
+ {q:`ضرایب کدام بسط $x$ روی $(0,\pi)$ سریع‌تر کم می‌شوند؟`, o:[`کسینوسی (مثل $1/n^2$)`,`سینوسی (مثل $1/n$)`,`هر دو برابر`,`هیچ‌کدام همگرا نیست`], a:0, e:`توسیع زوج پیوسته است.`},
+];
+window.PAGE_INIT=function(ML){
+  const el=document.getElementById("w-gibbs"); if(!el) return; const {h,slider,css,Plot}=ML;
+  let fn=0, N=9;
+  const F=[
+    {name:"موج مربعی ±۱", f:x=>x>0?1:-1, a0:0, a:n=>0, b:n=>n%2?4/(Math.PI*n):0, jump:2},
+    {name:"دندانه‌اره‌ای x", f:x=>x, a0:0, a:n=>0, b:n=>2*(n%2?1:-1)/n, jump:2*Math.PI},
+    {name:"|x|", f:x=>Math.abs(x), a0:Math.PI, a:n=>n%2?-4/(Math.PI*n*n):0, b:n=>0, jump:0},
+    {name:"x²", f:x=>x*x, a0:2*Math.PI*Math.PI/3, a:n=>4*(n%2?-1:1)/(n*n), b:n=>0, jump:0},
+  ];
+  el.innerHTML='<div class="wt">🔧 ابزار: مجموع جزئی سری فوریه و پدیده‌ی گیبس</div><div class="wd">خاکستری: تابع روی $(-\\pi,\\pi)$ (یک دوره‌ی دیگر هم در دو طرف). سبز: مجموع جزئی تا هارمونیک N.</div>';
+  const cv=h("canvas",{class:"wide"}); el.append(cv); const c=h("div",{class:"controls"}); el.append(c); const out=h("div",{class:"readout"}); el.append(out);
+  const sel=h("select"); F.forEach((o,i)=>{const op=h("option",{value:i}); op.textContent=o.name; sel.append(op);}); sel.onchange=()=>{fn=+sel.value;draw();};
+  const lb=h("label"); lb.append("تابع: ",sel); c.append(lb, slider("N (تعداد هارمونیک)",1,99,1,N,v=>{N=v;draw();}));
+  function S(o,x){ let s=o.a0/2; for(let n=1;n<=N;n++) s+=o.a(n)*Math.cos(n*x)+o.b(n)*Math.sin(n*x); return s; }
+  function draw(){
+    const o=F[fn], P2=Math.PI, xs=[]; for(let i=0;i<=1600;i++) xs.push(-2*P2+4*P2*i/1600);
+    const per=x=>{ let y=((x+P2)%(2*P2)+2*P2)%(2*P2)-P2; return y; };
+    const fv=xs.map(x=>o.f(per(x))), sv=xs.map(x=>S(o,x));
+    const lo=Math.min(...fv,...sv), hi=Math.max(...fv,...sv), pad=(hi-lo)*0.08;
+    const P=new Plot(cv,[-2*P2,2*P2],[lo-pad,hi+pad]); P.axes("x","",{xstep:P2/2});
+    for(let k=-1;k<=1;k++){ const seg=xs.filter(x=>x>k*2*P2-P2+1e-9&&x<k*2*P2+P2-1e-9); P.line(seg.map(x=>[x,o.f(per(x))]),css("--ink-3"),1.5); }
+    P.line(xs.map((x,i)=>[x,sv[i]]),css("--plot-c1"),2);
+    const L=t=>'<bdi dir="ltr">'+t+'</bdi>';
+    let txt;
+    if(o.jump>0){ let m=-1e9; for(let i=0;i<=4000;i++){ const x=0.0001+P2*i/4000*0.5; m=Math.max(m,S(o,fn===0?x:P2-x)); }
+      const top=fn===0?1:P2, over=(m-top)/o.jump;
+      txt="بیشینه‌ی $S_N$ نزدیک پرش = "+L(m.toFixed(4))+" ، مقدار تابع = "+L(top.toFixed(4))+" ، جهش = "+L((100*over).toFixed(2)+"%")+" از اندازه‌ی پرش\n(حد این عدد وقتی N→∞ حدود "+L("8.95%")+" است؛ N را زیاد کن و ببین زبانه باریک می‌شود ولی پایین نمی‌آید.)";
+    } else { let e=0; xs.forEach((x,i)=>{ if(Math.abs(x)<=P2) e=Math.max(e,Math.abs(sv[i]-o.f(x))); });
+      txt="بیشترین خطا روی $[-\\pi,\\pi]$: "+L(e.toExponential(2))+" ؛ تابع پیوسته‌ی دوره‌ای است و همگرایی یکنواخت است (ضرایب مثل "+L("1/n²")+").";
+    }
+    out.innerHTML=txt; if(window.renderMathInElement) renderMathInElement(out,{delimiters:[{left:"$",right:"$",display:false}]});
+  }
+  ML.onResize(el,draw); draw();
+};
+</script>
+</body>
+</html>
