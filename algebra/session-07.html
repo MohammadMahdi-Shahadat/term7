@@ -652,9 +652,9 @@ window.PAGE_INIT=function(){
   ['wm','wn','wk'].forEach(id=>$(id).addEventListener('input',upd));upd();
   function upd2(){
     let n=Math.max(2,Math.min(12,+$('fn').value||2)),h=ALG.mod(+$('fh').value||0,n);
-    const xs=[];for(let x=-3*n;x<=3*n;x++)if(ALG.mod(x,n)===h)xs.push(x);
-    const ks=[];for(let x=-3*n;x<=3*n;x++)if(ALG.mod(x,n)===0)ks.push(x);
-    $('fout').innerHTML=`<p>$\\varphi^{-1}(\\{\\overline{${h}}\\})=\\{\\dots,${xs.join(',')},\\dots\\}$</p><p>$\\ker\\varphi=${n}\\mathbb{Z}=\\{\\dots,${ks.join(',')},\\dots\\}$</p><p>و واقعاً $\\varphi^{-1}(\\{\\overline{${h}}\\})=${h}+${n}\\mathbb{Z}$: هر عضو بالایی، ${fa(h)} به‌علاوه‌ی یک عضو هسته است (قسمت ج قضیه با $a=${h}$).</p>`;
+    const xs=[];for(let x=-2*n;x<=2*n;x++)if(ALG.mod(x,n)===h)xs.push(x);
+    const ks=[];for(let x=-2*n;x<=2*n;x++)if(ALG.mod(x,n)===0)ks.push(x);
+    $('fout').innerHTML=`$$\\varphi^{-1}(\\{\\overline{${h}}\\})=\\{\\dots,${xs.join(',')},\\dots\\}$$ $$\\ker\\varphi=${n}\\mathbb{Z}=\\{\\dots,${ks.join(',')},\\dots\\}$$<p>و واقعاً $\\varphi^{-1}(\\{\\overline{${h}}\\})=${h}+${n}\\mathbb{Z}$: هر عضو بالایی، ${fa(h)} به‌علاوه‌ی یک عضو هسته است (قسمت ج قضیه با $a=${h}$).</p>`;
     ALG.render($('fout'));
   }
   ['fn','fh'].forEach(id=>$(id).addEventListener('input',upd2));upd2();
