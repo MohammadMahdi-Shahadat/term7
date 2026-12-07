@@ -1,0 +1,724 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>جلسه ۵ · مرکز، مرکزساز و زیرگروه تولیدشده</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css"><link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/katex/katex.min.js"></script><script defer src="assets/katex/auto-render.min.js"></script><script defer src="assets/app.js"></script>
+<style>
+.elchips button{font-family:inherit;border:1.5px solid var(--accent);background:var(--paper);color:var(--ink);border-radius:999px;padding:2px 12px;cursor:pointer;direction:ltr}
+.elchips button.on{background:var(--accent);color:#fff}
+table.cayley td.cz{background:var(--teal-soft);font-weight:800}
+table.cayley th.cz{color:var(--teal)}
+</style>
+</head>
+<body data-session="5">
+<main>
+<section class="hero">
+  <div class="kicker">جلسه‌ی ۵ کلاس · جزوه‌ی ۵</div>
+  <h1>مرکز، مرکزساز و زیرگروه تولیدشده</h1>
+  <p class="lead">در هر گروه بعضی عضوها «با همه کنار می‌آیند»: با هر عضوی جابه‌جا می‌شوند. این عضوها «مرکز» گروه را می‌سازند. برای یک عضو مشخص هم می‌پرسیم «چه کسانی با این عضو کنار می‌آیند؟» و به «مرکزساز» آن می‌رسیم. بعد سؤال دیگری می‌پرسیم: اگر چند عضو در دست داشته باشیم، کوچک‌ترین زیرگروهی که همه‌ی آن‌ها را در خود دارد چیست؟ جوابش «زیرگروه تولیدشده» است، و از آن به مفهوم‌های «مولد»، «گروه دوری» و «گروه متناهی‌مولد» می‌رسیم. در پایان ثابت می‌کنیم $\mathbb{Q}$ با هیچ تعداد متناهی عضو تولید نمی‌شود.</p>
+  <div class="meta"><span>⏱ زمان پیشنهادی: ۱۴۰ دقیقه</span><span>📒 منبع: جزوه‌ی جلسه‌ی ۵ کلاس دکتر پورنکی (+ فصل ۴ کتاب)</span></div>
+  <div class="goals"><b>بعد از این جلسه باید بتوانی:</b><ul>
+    <li>مرکز $Z(G)$ و مرکزساز $C(a)=C_G(a)$ را دقیق تعریف کنی و ثابت کنی هر دو زیرگروه‌اند؛</li>
+    <li>سه نکته‌ی کلاس را ثابت کنی: $Z(G)=G$ اگر و فقط اگر $G$ آبلی باشد؛ $a\in Z(G)$ اگر و فقط اگر $C_G(a)=G$؛ و $\bigcap_{a\in G}C(a)=Z(G)$؛</li>
+    <li>$C_{Q_8}(i)$ و $Z(Q_8)$ را حساب کنی و بدانی چرا مرکز هر $U(n)$ خودِ $U(n)$ است؛</li>
+    <li>$\langle S\rangle$ را به‌صورت اشتراک تعریف کنی، ثابت کنی کوچک‌ترین زیرگروه شامل $S$ است و اعضایش را به‌صورت «کلمه» بنویسی؛</li>
+    <li>مجموعه‌ی مولد، گروه دوری و متناهی‌مولد را بشناسی و ثابت کنی $(\mathbb{Q},+)$ و $(\mathbb{R},+)$ متناهی‌مولد نیستند.</li>
+  </ul></div>
+  <nav class="toc"></nav>
+</section>
+
+<!-- ============ 1 ============ -->
+<section id="s1"><h2><span class="num">۱</span> شهود: «با همه کنار آمدن» و «کوچک‌ترین ظرف»</h2>
+<div class="box story"><div class="bt">📖 قصه‌ی کلاس و دوستی‌ها</div>
+<p>یک کلاس را در نظر بگیر. بگوییم دو نفر $x$ و $a$ «با هم کنار می‌آیند» اگر فرقی نکند اول $a$ کارش را بکند بعد $x$، یا اول $x$ بعد $a$؛ در زبان گروه یعنی $ax=xa$.</p>
+<ul>
+<li>برای یک نفر مشخص مثل $a$، همه‌ی کسانی که با $a$ کنار می‌آیند یک گروه کوچک‌تر می‌سازند: این «حلقه‌ی دوستان $a$» است و اسمش را <b>مرکزساز $a$</b> می‌گذاریم: $C(a)$. خودِ $a$ همیشه در این حلقه است (هر کس با خودش کنار می‌آید).</li>
+<li>بعضی‌ها خیلی خوش‌اخلاق‌اند: با <b>همه</b> کنار می‌آیند. این آدم‌ها <b>مرکز</b> کلاس‌اند: $Z(G)$. معلم (عضو خنثی $e$) همیشه یکی از آن‌هاست.</li>
+</ul>
+<p>قصه‌ی دوم: چند وسیله داری (مجموعه‌ی $S$) و می‌خواهی کوچک‌ترین «جعبه‌ی دربسته» را پیدا کنی که آن‌ها را در خود جا دهد؛ جعبه‌ای که اگر دو چیز داخلش باشد، حاصل‌ضربشان و وارونشان هم داخلش باشد. دو راه هست: همه‌ی جعبه‌های ممکن را روی هم بگذاری و اشتراکشان را بگیری (از بالا)، یا از خود وسیله‌ها شروع کنی و هر چه با ضرب و وارون ساخته می‌شود اضافه کنی (از پایین). این جعبه <b>زیرگروه تولیدشده توسط $S$</b> است: $\langle S\rangle$.</p>
+</div>
+
+<figure class="fig">
+<svg viewBox="0 0 360 220" width="100%" style="max-width:360px" role="img">
+  <rect x="8" y="8" width="344" height="204" rx="22" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+  <text x="330" y="34" text-anchor="middle" font-size="18" fill="var(--accent)" font-weight="700">G</text>
+  <ellipse cx="170" cy="118" rx="138" ry="82" fill="var(--sky-soft)" stroke="var(--sky)" stroke-width="2"/>
+  <text x="262" y="72" text-anchor="middle" font-size="15" fill="var(--sky)" font-weight="700">C(a)</text>
+  <ellipse cx="130" cy="128" rx="64" ry="44" fill="var(--teal-soft)" stroke="var(--teal)" stroke-width="2"/>
+  <text x="130" y="112" text-anchor="middle" font-size="15" fill="var(--teal)" font-weight="700">Z(G)</text>
+  <circle cx="120" cy="140" r="5" fill="var(--rose)"/><text x="120" y="160" text-anchor="middle" font-size="13" fill="var(--ink)">e</text>
+  <circle cx="240" cy="130" r="5" fill="var(--amber)"/><text x="240" y="150" text-anchor="middle" font-size="13" fill="var(--ink)">a</text>
+  <circle cx="320" cy="180" r="5" fill="var(--ink)"/><text x="320" y="200" text-anchor="middle" font-size="13" fill="var(--ink)">x</text>
+</svg>
+<figcaption>شکل ۱. همیشه $\{e\}\subseteq Z(G)\subseteq C(a)\subseteq G$ و $a\in C(a)$. عضو $x$ بیرون از $C(a)$ یعنی $ax\neq xa$.</figcaption>
+</figure>
+</section>
+
+<!-- ============ 2 ============ -->
+<section id="s2"><h2><span class="num">۲</span> تعریف مرکز و مرکزساز</h2>
+<div class="box def"><div class="bt">تعریف (مرکز)</div>
+<p>فرض کنیم $G$ یک گروه باشد. در این صورت <b>مرکز</b> گروه $G$ مجموعه‌ی زیر است که آن را با $Z(G)$ نمایش می‌دهیم:</p>
+$$Z(G)=\{a\in G \mid \forall x\in G,\ ax=xa\}.$$
+</div>
+<div class="box def"><div class="bt">تعریف (مرکزساز)</div>
+<p>فرض کنیم $G$ یک گروه و $a$ عضوی از آن باشد. <b>مرکزساز $a$ در $G$</b> را، که آن را با $C(a)$ یا $C_G(a)$ نشان می‌دهیم، مجموعه‌ی زیر است:</p>
+$$C(a)=\{x\in G \mid ax=xa\}.$$
+</div>
+<div class="box idea"><div class="bt">یعنی چه؟</div>
+<ul>
+<li>$C(a)$ به <b>یک عضو مشخص</b> $a$ وابسته است: «چه کسانی با $a$ جابه‌جا می‌شوند؟»</li>
+<li>$Z(G)$ به هیچ عضوی وابسته نیست: «چه کسانی با <b>همه</b> جابه‌جا می‌شوند؟»</li>
+<li>در جدول ضرب (جدول کیلی): $x\in C(a)$ یعنی خانه‌ی (سطر $a$، ستون $x$) با خانه‌ی (سطر $x$، ستون $a$) برابر است. و $a\in Z(G)$ یعنی <b>سطر $a$ دقیقاً با ستون $a$ یکی است</b>.</li>
+</ul>
+</div>
+<div class="box ex"><div class="bt">مثال‌های کوچک</div>
+<ul>
+<li>در هر گروه $e\in Z(G)$، چون $ex=x=xe$. پس $Z(G)$ هیچ‌وقت تهی نیست.</li>
+<li>در هر گروه $a\in C(a)$ (چون $aa=aa$) و $e\in C(a)$.</li>
+<li>در گروه آبلی مثل $(\mathbb{Z},+)$ هر دو عضو جابه‌جا می‌شوند، پس $Z(\mathbb{Z})=\mathbb{Z}$ و $C(a)=\mathbb{Z}$ برای هر $a$.</li>
+<li><b>نامثال:</b> در $Q_8$ داریم $ij=k$ ولی $ji=-k$؛ پس $j\notin C(i)$ و در نتیجه $i\notin Z(Q_8)$.</li>
+</ul>
+</div>
+
+<div class="widget"><div class="wt">🔬 کاوشگر مرکزساز: روی یک عضو بزن</div>
+<div class="ctl"><label>گروه: <select id="czG">
+  <option value="Q8">Q₈ (کواترنیون)</option><option value="D8">D₈ (تقارن‌های مربع)</option><option value="S3">S₃</option><option value="K4">K₄ (کلاین)</option></select></label></div>
+<div id="czBtns" class="ctl elchips"></div>
+<div id="czOut" class="out"></div>
+<div id="czTab"></div>
+<p style="font-size:.9em;margin:.3em 0">خانه‌های سبز: جفت خانه‌های (سطر $a$، ستون $x$) و (سطر $x$، ستون $a$) برای هر $x\in C(a)$. سرستون‌های سبز همان اعضای $C(a)$ هستند.</p>
+</div>
+</section>
+
+<!-- ============ 3 ============ -->
+<section id="s3"><h2><span class="num">۳</span> گزاره: مرکز و مرکزساز زیرگروه‌اند</h2>
+<div class="box thm"><div class="bt">گزاره</div>
+<p>فرض کنیم $G$ یک گروه باشد. در این صورت:</p>
+<p>(الف) $Z(G)\leq G$. &nbsp;&nbsp; (ب) اگر $a\in G$، آن‌گاه $C(a)\leq G$.</p>
+</div>
+<p>در کلاس برای زیرگروه بودن چهار چیز را تیک زدیم: <b>ناتهی بودن (عضو خنثی)</b>، <b>عضو وارون</b>، <b>بسته بودن عمل</b>، و <b>شرکت‌پذیری</b> که از $G$ به ارث می‌رسد.</p>
+<details class="proof"><summary>اثبات (الف)</summary><div class="inner">
+<p><b>عضو خنثی ✓:</b> برای هر $x\in G$ داریم $ex=xe$؛ پس $e\in Z(G)$ و $Z(G)\neq\varnothing$.</p>
+<p><b>عضو وارون ✓:</b> فرض کنیم $a\in Z(G)$. برای هر $x\in G$ داریم $ax=xa$؛ با ضرب از راست در $a^{-1}$: $x=axa^{-1}$. حالا
+$$a^{-1}x=a^{-1}(axa^{-1})=(a^{-1}a)xa^{-1}=xa^{-1}.$$
+پس $a^{-1}$ با هر $x$ جابه‌جا می‌شود، یعنی $a^{-1}\in Z(G)$.</p>
+<p><b>بسته بودن عمل ✓:</b> فرض کنیم $a,b\in Z(G)$ و $x\in G$ دلخواه باشد. با شرکت‌پذیری:
+$$(ab)x=a(bx)=a(xb)=(ax)b=(xa)b=x(ab).$$
+پس $ab\in Z(G)$.</p>
+<p><b>شرکت‌پذیری ✓:</b> چون عمل $Z(G)$ همان عمل $G$ است، از $G$ به ارث می‌رسد. پس $Z(G)\leq G$. <span class="qed">∎</span></p>
+</div></details>
+<details class="proof"><summary>اثبات (ب)</summary><div class="inner">
+<p><b>عضو خنثی ✓:</b> می‌دانیم $ae=ea=a$؛ پس $e\in C(a)$.</p>
+<p><b>عضو وارون ✓:</b> فرض کنیم $x\in C(a)$، یعنی $ax=xa$. با ضرب از چپ و راست در $x^{-1}$:
+$$x^{-1}(ax)x^{-1}=x^{-1}(xa)x^{-1}\ \Longrightarrow\ x^{-1}a=ax^{-1}.$$
+پس $x^{-1}\in C(a)$. (در جزوه هم یادآوری شده که $aa^{-1}=a^{-1}a=e$، یعنی به‌ویژه $a^{-1}\in C(a)$.)</p>
+<p><b>بسته بودن عمل ✓:</b> برای $x,y\in C(a)$:
+$$(xy)a=x(ya)=x(ay)=(xa)y=(ax)y=a(xy).$$
+پس $xy\in C(a)$.</p>
+<p><b>شرکت‌پذیری ✓:</b> از $G$ به ارث می‌رسد. پس $C(a)\leq G$. <span class="qed">∎</span></p>
+</div></details>
+
+<h3>مثال‌های کلاس</h3>
+<div class="box ex"><div class="bt">مثال</div>
+$$C_{Q_8}(i)=\{i,-i,1,-1\}\leq Q_8,\qquad Z(Q_8)=\{1,-1\}\leq Q_8,\qquad Z\big(U(294)\big)=U(294).$$
+<p>محاسبه‌ی کامل این‌ها در تمرین‌های کلاس ۵ و ۶ (بخش مسئله‌های حل‌شده) آمده است. برای یادآوری جدول ضرب $Q_8$: $i^2=j^2=k^2=-1$ و $ij=k,\ jk=i,\ ki=j$ ولی $ji=-k,\ kj=-i,\ ik=-j$.</p>
+</div>
+
+<figure class="fig">
+<svg viewBox="0 0 360 250" width="100%" style="max-width:360px" role="img">
+  <circle cx="180" cy="134" r="22" fill="none"/>
+  <ellipse cx="180" cy="80" rx="52" ry="78" fill="var(--sky-soft)" stroke="var(--sky)" stroke-width="2" opacity=".9" transform="rotate(0 180 134)"/>
+  <ellipse cx="128" cy="164" rx="52" ry="78" fill="var(--amber-soft)" stroke="var(--amber)" stroke-width="2" opacity=".85" transform="rotate(-60 128 164)"/>
+  <ellipse cx="232" cy="164" rx="52" ry="78" fill="var(--rose-soft)" stroke="var(--rose)" stroke-width="2" opacity=".85" transform="rotate(60 232 164)"/>
+  <circle cx="180" cy="134" r="26" fill="var(--teal-soft)" stroke="var(--teal)" stroke-width="2"/>
+  <text x="180" y="132" text-anchor="middle" font-size="13" fill="var(--ink)">1, −1</text>
+  <text x="180" y="148" text-anchor="middle" font-size="10" fill="var(--teal)">Z(Q₈)</text>
+  <text x="180" y="40" text-anchor="middle" font-size="14" fill="var(--ink)">i, −i</text>
+  <text x="180" y="20" text-anchor="middle" font-size="13" fill="var(--sky)" font-weight="700">C(i)</text>
+  <text x="78" y="196" text-anchor="middle" font-size="14" fill="var(--ink)">j, −j</text>
+  <text x="44" y="226" text-anchor="middle" font-size="13" fill="var(--amber)" font-weight="700">C(j)</text>
+  <text x="282" y="196" text-anchor="middle" font-size="14" fill="var(--ink)">k, −k</text>
+  <text x="316" y="226" text-anchor="middle" font-size="13" fill="var(--rose)" font-weight="700">C(k)</text>
+</svg>
+<figcaption>شکل ۲. «گل» مرکزسازهای $Q_8$: سه گلبرگ $C(i)$، $C(j)$ و $C(k)$ هر کدام ۴ عضو دارند و فقط در $\{1,-1\}=Z(Q_8)$ با هم مشترک‌اند. (مرکزساز $\pm1$ کل $Q_8$ است.)</figcaption>
+</figure>
+
+<h3>سه نکته‌ی مهم</h3>
+<div class="box thm"><div class="bt">نکته‌ها</div>
+<p>(۱) $G$ آبلی است $\iff$ $Z(G)=G$.</p>
+<p>(۲) $a\in Z(G)$ $\iff$ $C_G(a)=G$.</p>
+<p>(۳) $\displaystyle\bigcap_{a\in G}C(a)=Z(G)$.</p>
+</div>
+<p>اثبات (۱) و (۲) در کلاس به عهده‌ی دانشجو گذاشته شد؛ اثبات کامل آن‌ها در «تمرین کلاس ۲» و «تمرین کلاس ۳» آمده است. اثبات (۳) در کلاس گفته شد؛ آن را با دقت در متغیرها این‌جا می‌نویسیم:</p>
+<details class="proof"><summary>اثبات (۳)</summary><div class="inner">
+<p>برای هر $x\in G$ زنجیره‌ی «اگر و فقط اگر» زیر را داریم:</p>
+$$x\in\bigcap_{a\in G}C(a)\iff \forall a\in G,\ x\in C(a)\iff \forall a\in G,\ ax=xa\iff x\in Z(G).$$
+<p>(قدم آخر: «$x$ با هر $a\in G$ جابه‌جا می‌شود» دقیقاً تعریف $x\in Z(G)$ است؛ اسم متغیر سور مهم نیست.) پس دو مجموعه برابرند. <span class="qed">∎</span></p>
+</div></details>
+<div class="box idea"><div class="bt">نتیجه‌ی جانبی</div>
+<p>نکته‌ی (۳) راه دیگری برای اثبات $Z(G)\leq G$ می‌دهد: هر $C(a)$ زیرگروه است و اشتراک هر خانواده‌ی ناتهی از زیرگروه‌ها زیرگروه است.</p>
+</div>
+</section>
+
+<!-- ============ 4 ============ -->
+<section id="s4"><h2><span class="num">۴</span> زیرگروه تولیدشده توسط یک مجموعه</h2>
+<div class="box def"><div class="bt">تعریف</div>
+<p>فرض کنیم $G$ گروهی باشد و $S\subseteq G$. در این صورت <b>زیرگروه تولیدشده توسط $S$</b> را به‌صورت اشتراک تمام زیرگروه‌های $G$ که شامل $S$ هستند تعریف می‌کنیم و آن را با نماد $\langle S\rangle$ نمایش می‌دهیم:</p>
+$$\langle S\rangle=\bigcap_{S\subseteq H\leq G}H.$$
+</div>
+<p>در کلاس دو نکته را تیک زدیم:</p>
+<ul>
+<li><b>وجود ✓:</b> خانواده‌ی زیرگروه‌هایی که شامل $S$ هستند تهی نیست، چون خودِ $G$ در آن است. پس اشتراک معنی دارد.</li>
+<li><b>زیرگروه شدن ✓:</b> اشتراک هر خانواده‌ی ناتهی از زیرگروه‌ها، زیرگروه است.</li>
+</ul>
+<details class="proof"><summary>یادآوری: چرا اشتراک زیرگروه‌ها زیرگروه است؟</summary><div class="inner">
+<p>فرض کنیم $\{H_\lambda\}$ خانواده‌ای ناتهی از زیرگروه‌های $G$ باشد و $K=\bigcap_\lambda H_\lambda$. چون $e$ در هر $H_\lambda$ هست، $e\in K$ و $K\neq\varnothing$. اگر $a,b\in K$، آن‌گاه برای هر $\lambda$ داریم $a,b\in H_\lambda$ و چون $H_\lambda$ زیرگروه است، $ab^{-1}\in H_\lambda$. پس $ab^{-1}\in K$ و بنابر محک فشرده‌ی زیرگروه، $K\leq G$. <span class="qed">∎</span></p>
+</div></details>
+<div class="box thm"><div class="bt">(*) ویژگی کلیدی</div>
+<p>$\langle S\rangle$ کوچک‌ترین زیرگروه شامل $S$ در $G$ است؛ یعنی: (۱) $\langle S\rangle\leq G$، (۲) $S\subseteq\langle S\rangle$، (۳) اگر $S\subseteq K\leq G$ آن‌گاه $\langle S\rangle\subseteq K$.</p>
+<p>(در کلاس گفته شد: «اثبات ساده، به کمک برهان خلف و تعریف $\langle S\rangle$؛ تمرین.» اثبات کامل: «تمرین کلاس ۱».)</p>
+</div>
+
+<figure class="fig">
+<svg viewBox="0 0 360 210" width="100%" style="max-width:360px" role="img">
+  <rect x="6" y="6" width="348" height="198" rx="20" fill="var(--paper)" stroke="var(--line)" stroke-width="2"/>
+  <text x="334" y="30" text-anchor="middle" font-size="16" fill="var(--ink)" font-weight="700">G</text>
+  <ellipse cx="150" cy="110" rx="125" ry="80" fill="none" stroke="var(--sky)" stroke-width="2"/>
+  <ellipse cx="200" cy="112" rx="120" ry="72" fill="none" stroke="var(--amber)" stroke-width="2" stroke-dasharray="6 4"/>
+  <ellipse cx="172" cy="128" rx="110" ry="64" fill="none" stroke="var(--rose)" stroke-width="2" stroke-dasharray="2 4"/>
+  <ellipse cx="176" cy="116" rx="70" ry="44" fill="var(--teal-soft)" stroke="var(--teal)" stroke-width="2.5"/>
+  <text x="176" y="96" text-anchor="middle" font-size="14" fill="var(--teal)" font-weight="700">⟨S⟩</text>
+  <circle cx="156" cy="122" r="4" fill="var(--ink)"/><circle cx="176" cy="132" r="4" fill="var(--ink)"/><circle cx="196" cy="120" r="4" fill="var(--ink)"/>
+  <text x="176" y="150" text-anchor="middle" font-size="12" fill="var(--ink)">S</text>
+  <text x="44" y="70" text-anchor="middle" font-size="12" fill="var(--sky)">H₁</text>
+  <text x="312" y="80" text-anchor="middle" font-size="12" fill="var(--amber)">H₂</text>
+  <text x="80" y="188" text-anchor="middle" font-size="12" fill="var(--rose)">H₃</text>
+</svg>
+<figcaption>شکل ۳. «لایه‌های پیاز»: هر $H_i$ زیرگروهی شامل $S$ است. اشتراک همه‌ی آن‌ها (ناحیه‌ی سبز) همان $\langle S\rangle$ است؛ کوچک‌ترین ظرفی که $S$ را دربر دارد.</figcaption>
+</figure>
+
+<div class="box def"><div class="bt">تعریف‌ها: مولد، متناهی‌مولد، دوری</div>
+<ul>
+<li>اگر به‌ازای یک $S\subseteq G$ داشته باشیم $\langle S\rangle=G$، آن‌گاه $S$ را یک <b>مجموعه‌ی مولد</b> برای $G$ می‌نامیم.</li>
+<li>گروه $G$ را <b>متناهیاً تولیدشده</b> (یا <b>با تولید متناهی</b>، یا <b>متناهی‌مولد</b>) می‌نامیم هرگاه یک مجموعه‌ی متناهی $S\subseteq G$ موجود باشد که $G$ را تولید کند.</li>
+<li>همچنین گروه $G$ را <b>دوری</b> (cyclic) می‌نامیم هرگاه دارای مجموعه‌ی مولد تک‌عضوی باشد.</li>
+<li>مرسوم است اگر $S=\{a_1,\dots,a_m\}$، آن‌گاه $\langle S\rangle$ را با نماد $\langle a_1,\dots,a_m\rangle$ نشان دهیم.</li>
+</ul>
+</div>
+<div class="box ex"><div class="bt">(*) دو حالت بدیهی و دو نتیجه</div>
+<p>$$\langle G\rangle=G,\qquad \langle\varnothing\rangle=\{e\}.$$</p>
+<ul>
+<li>دوری $\Longrightarrow$ متناهی‌مولد.</li>
+<li>گروه متناهی $\Longrightarrow$ با تولید متناهی.</li>
+</ul>
+<p>(اثبات‌ها: «تمرین کلاس ۷» و «تمرین کلاس ۸».) توجه: عکس این‌ها درست نیست؛ مثلاً $\mathbb{Z}$ نامتناهی ولی دوری است، و $Q_8$ متناهی (پس متناهی‌مولد) است ولی دوری نیست چون هیچ عضوش مرتبه‌ی ۸ ندارد (هر عضو $\langle x\rangle$ حداکثر ۴ عضو دارد).</p>
+</div>
+</section>
+
+<!-- ============ 5 ============ -->
+<section id="s5"><h2><span class="num">۵</span> قضیه: اعضای $\langle S\rangle$ دقیقاً «کلمه‌ها» هستند</h2>
+<div class="box thm"><div class="bt">قضیه</div>
+<p>فرض کنیم $G$ یک گروه باشد و $\varnothing\neq S\subseteq G$. در این صورت</p>
+$$\langle S\rangle=\{a_1a_2\cdots a_n \mid n\in\mathbb{N},\ 1\leq i\leq n:\ a_i\in S\ \text{or}\ a_i^{-1}\in S\}.$$
+<p>یعنی هر عضو $\langle S\rangle$ یک «کلمه» است: حاصل‌ضرب متناهی از حرف‌هایی که هر کدام یا عضو $S$ است یا وارونِ عضوی از $S$.</p>
+</div>
+<div class="box idea"><div class="bt">یعنی چه؟</div>
+<p>$S$ را «الفبا» فرض کن. برای هر حرف $s\in S$ حرف $s^{-1}$ را هم به الفبا اضافه کن. هر کلمه‌ای که با این حروف بنویسی (با ضرب پشت سر هم) یک عضو $\langle S\rangle$ است، و هیچ عضو دیگری ندارد. در کتاب همین مطلب به شکل $x_1^{n_1}\cdots x_k^{n_k}$ با $x_i\in S$ و $n_i\in\mathbb{Z}$ نوشته شده (گزاره‌ی ۴.۴) که همان حرف است: $x^{3}=xxx$ و $x^{-2}=x^{-1}x^{-1}$.</p>
+</div>
+
+<div class="box ex"><div class="bt">مثال کلاس: $S=\{j,k\}\subseteq Q_8$</div>
+<p>اعضای $\langle S\rangle$ را قدم‌به‌قدم می‌سازیم:</p>
+<ul>
+<li>$k,j\in\langle S\rangle$ (خودِ حروف).</li>
+<li>$(j)^{-1}=-j\in\langle S\rangle$ و به همین ترتیب $-k=k^{-1}\in\langle S\rangle$.</li>
+<li>$-1=jj\in\langle S\rangle$ و $1=jjjj\in\langle S\rangle$.</li>
+<li>$jk=i\in\langle S\rangle$ و $kj=-i\in\langle S\rangle$.</li>
+</ul>
+<p>هر ۸ عضو به دست آمد، پس $\langle S\rangle=Q_8$؛ یعنی $\{j,k\}$ یک مجموعه‌ی مولد $Q_8$ است.</p>
+</div>
+
+<figure class="fig">
+<svg viewBox="0 0 360 230" width="100%" style="max-width:360px" role="img">
+  <defs><marker id="m5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--line)"/></marker></defs>
+  <text x="340" y="36" text-anchor="end" font-size="12" fill="var(--accent)">حروف</text>
+  <text x="340" y="106" text-anchor="end" font-size="12" fill="var(--amber)">وارون‌ها</text>
+  <text x="340" y="176" text-anchor="end" font-size="12" fill="var(--teal)">ضرب‌ها</text>
+  <g font-size="14" text-anchor="middle">
+  <rect x="80" y="18" width="44" height="28" rx="14" fill="var(--accent-soft)" stroke="var(--accent)"/><text x="102" y="37" fill="var(--ink)">j</text>
+  <rect x="180" y="18" width="44" height="28" rx="14" fill="var(--accent-soft)" stroke="var(--accent)"/><text x="202" y="37" fill="var(--ink)">k</text>
+  <rect x="80" y="88" width="44" height="28" rx="14" fill="var(--amber-soft)" stroke="var(--amber)"/><text x="102" y="107" fill="var(--ink)">−j</text>
+  <rect x="180" y="88" width="44" height="28" rx="14" fill="var(--amber-soft)" stroke="var(--amber)"/><text x="202" y="107" fill="var(--ink)">−k</text>
+  <rect x="10" y="158" width="56" height="28" rx="14" fill="var(--teal-soft)" stroke="var(--teal)"/><text x="38" y="177" fill="var(--ink)">−1</text>
+  <rect x="80" y="158" width="56" height="28" rx="14" fill="var(--teal-soft)" stroke="var(--teal)"/><text x="108" y="177" fill="var(--ink)">1</text>
+  <rect x="150" y="158" width="56" height="28" rx="14" fill="var(--teal-soft)" stroke="var(--teal)"/><text x="178" y="177" fill="var(--ink)">i</text>
+  <rect x="220" y="158" width="56" height="28" rx="14" fill="var(--teal-soft)" stroke="var(--teal)"/><text x="248" y="177" fill="var(--ink)">−i</text>
+  </g>
+  <g stroke="var(--line)" stroke-width="1.5" marker-end="url(#m5)">
+  <line x1="102" y1="48" x2="102" y2="86"/><line x1="202" y1="48" x2="202" y2="86"/>
+  <line x1="96" y1="48" x2="40" y2="156"/><line x1="98" y1="48" x2="106" y2="156"/>
+  <line x1="110" y1="46" x2="172" y2="156"/><line x1="196" y1="48" x2="182" y2="156"/>
+  <line x1="208" y1="48" x2="244" y2="156"/><line x1="116" y1="44" x2="240" y2="156"/>
+  </g>
+  <g font-size="11" fill="var(--ink)" text-anchor="middle">
+  <text x="38" y="206">jj</text><text x="108" y="206">jjjj</text><text x="178" y="206">jk</text><text x="248" y="206">kj</text>
+  </g>
+</svg>
+<figcaption>شکل ۴. ساختن $\langle j,k\rangle$ در $Q_8$: از دو حرف $j,k$، با وارون‌گیری و ضرب، هر ۸ عضو $Q_8$ ساخته می‌شود.</figcaption>
+</figure>
+
+<details class="proof"><summary>اثبات قضیه (همان‌طور که در کلاس نوشته شد)</summary><div class="inner">
+<p>قرار می‌دهیم $T=\{a_1\cdots a_n \mid n\in\mathbb{N},\ a_i\in S\ \text{یا}\ a_i^{-1}\in S\}$. باید ثابت کنیم $\langle S\rangle=T$، یعنی $T\subseteq\langle S\rangle$ و $\langle S\rangle\subseteq T$.</p>
+<p><b>گام ۱: $T$ زیرگروه $G$ است.</b> چون $S\neq\varnothing$، عضوی مثل $a_1\in S$ هست و کلمه‌ی یک‌حرفی $a_1\in T$؛ پس $T\neq\varnothing$. فرض کنیم $a,b\in T$:
+$$a=a_1\cdots a_n,\qquad b=b_1\cdots b_m,$$
+که هر $a_i$ و هر $b_j$ یا در $S$ است یا وارونش در $S$ است. آن‌گاه $b^{-1}=b_m^{-1}\cdots b_1^{-1}$ و
+$$ab^{-1}=a_1\cdots a_n\,b_m^{-1}\cdots b_1^{-1}.$$
+هر حرف این کلمه هم یا در $S$ است یا وارونش در $S$ است (اگر $b_j\in S$ آن‌گاه $(b_j^{-1})^{-1}=b_j\in S$؛ اگر $b_j^{-1}\in S$ آن‌گاه خودِ $b_j^{-1}\in S$). پس $ab^{-1}\in T$ و بنابر محک فشرده $T\leq G$.</p>
+<p><b>گام ۲: $\langle S\rangle\subseteq T$.</b> برای هر $x\in S$، کلمه‌ی یک‌حرفی $x$ در $T$ است؛ پس $S\subseteq T\leq G$. چون $\langle S\rangle$ کوچک‌ترین زیرگروه شامل $S$ است (ویژگی (*))، $\langle S\rangle\subseteq T$.</p>
+<p><b>گام ۳: $T\subseteq\langle S\rangle$.</b> زیرگروه دلخواه $H$ با $S\subseteq H\leq G$ را در نظر بگیریم و $a=a_1\cdots a_m\in T$. اگر $a_i\in S$ آن‌گاه $a_i\in H$؛ اگر $a_i^{-1}\in S$ آن‌گاه $a_i^{-1}\in H$ و چون $H$ نسبت به وارون بسته است، $a_i=(a_i^{-1})^{-1}\in H$. پس همه‌ی حرف‌ها در $H$اند و چون $H$ نسبت به عمل خود بسته است (زیرگروه است)، $a_1\cdots a_m\in H$. این برای هر چنین $H$ برقرار است، پس
+$$T\subseteq\bigcap_{S\subseteq H\leq G}H=\langle S\rangle.$$
+از گام ۲ و ۳: $\langle S\rangle=T$. <span class="qed">∎</span></p>
+</div></details>
+
+<h3>حالت‌های خاص</h3>
+<div class="box thm"><div class="bt">صورت‌های دیگر قضیه</div>
+<p><b>اگر $G$ آبلی باشد</b>، آن‌گاه
+$$\langle S\rangle=\{a_1^{n_1}a_2^{n_2}\cdots a_m^{n_m}\mid m\in\mathbb{N},\ a_i\in S,\ n_i\in\mathbb{Z}\}.$$</p>
+<p><b>اگر عمل $G$ جمعی باشد</b>، آن‌گاه
+$$\langle S\rangle=\{a_1+\cdots+a_n\mid n\in\mathbb{N},\ a_i\in S\ \text{or}\ -a_i\in S\}.$$</p>
+<p><b>اگر عمل $G$ هم جمعی و هم آبلی باشد</b>:
+$$\langle S\rangle=\{n_1a_1+\cdots+n_ma_m\mid m\in\mathbb{N},\ n_i\in\mathbb{Z},\ a_i\in S\}.$$</p>
+<p>(اثبات: «تمرین کلاس ۹».)</p>
+</div>
+<div class="box warn"><div class="bt">⚠️ حواست باشد</div>
+<p>در گروه ناآبلی نمی‌توان نوشت $\langle a,b\rangle=\{a^nb^m\mid n,m\in\mathbb{Z}\}$. مثلاً در $Q_8$ اگر $a=i,\ b=j$، کلمه‌ی $ji=-k$ در $\langle i,j\rangle$ هست، و $\{i^nj^m\}=\{1,-1,i,-i,j,-j,k,-k\}$ اتفاقاً این‌جا همه را می‌دهد؛ ولی در $S_3$ با $a=(1\,2),\ b=(1\,3)$ مجموعه‌ی $\{a^nb^m\}$ فقط ۴ عضو دارد در حالی که $\langle a,b\rangle=S_3$ شش عضو دارد (تمرین تشریحی ۳).</p>
+</div>
+
+<div class="widget"><div class="wt">🔬 سازنده‌ی $\langle S\rangle$: چند عضو انتخاب کن</div>
+<div class="ctl"><label>گروه: <select id="gnG">
+  <option value="Q8">Q₈</option><option value="D8">D₈</option><option value="S3">S₃</option><option value="K4">K₄</option><option value="Z12">Z₁₂ (جمعی)</option><option value="U15">U(15)</option></select></label>
+  <button class="btn ghost" id="gnClr">پاک کردن</button></div>
+<div id="gnBtns" class="ctl elchips"></div>
+<div id="gnOut" class="out"></div>
+<p style="font-size:.9em;margin:.3em 0">هر عضو به همراه یک «کلمه» از حروف انتخابی که آن را می‌سازد نشان داده می‌شود (کوتاه‌ترین کلمه با حروف مثبت؛ در گروه متناهی وارون‌ها هم خودشان توانی مثبت‌اند).</p>
+</div>
+</section>
+
+<!-- ============ 6 ============ -->
+<section id="s6"><h2><span class="num">۶</span> مثال‌ها: دوری، متناهی‌مولد، و نامتناهی‌مولد</h2>
+<div class="box ex"><div class="bt">مثال‌های کلاس</div>
+<ul>
+<li><b>$\mathbb{Z}$ با تک‌عضو $1$ تولید می‌شود (با عمل جمع):</b>
+$$\langle 1\rangle=\{n\cdot1\mid n\in\mathbb{Z}\}=\mathbb{Z}=\langle -1\rangle.$$
+پس $\mathbb{Z}$ دوری است (و دو مولد $1$ و $-1$ دارد).</li>
+<li><b>$\mathbb{Z}_n$ گروهی دوری است با مجموعه‌ی مولد $\{[1]\}$:</b> $\langle[1]\rangle=\{k[1]\mid k\in\mathbb{Z}\}=\{[k]\mid k\in\mathbb{Z}\}=\mathbb{Z}_n$.</li>
+<li><b>$(\mathbb{R},+)$ گروهی غیرمتناهی‌مولد است</b> (چون ناشماراست). اثبات: «تمرین کلاس ۱۰».</li>
+<li><b>$(\mathbb{Q},+)$ با تولید متناهی نیست</b> — اثبات در کلاس، پایین.</li>
+</ul>
+</div>
+<figure class="fig"><div id="clk" style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap"></div>
+<figcaption>شکل ۵. ساعت $\mathbb{Z}_8$: با شروع از $[1]$ و پشت سر هم جمع کردن با $[1]$، دور ساعت همه‌ی خانه‌ها پر می‌شود؛ پس $\mathbb{Z}_8=\langle[1]\rangle$. (سمت چپ: $\langle[2]\rangle=\{[0],[2],[4],[6]\}$ فقط نیمی از ساعت را می‌گیرد.)</figcaption></figure>
+
+<div class="box thm"><div class="bt">گزاره: $(\mathbb{Q},+)$ متناهی‌مولد نیست</div>
+<details class="proof" open><summary>اثبات (برهان خلف، همان اثبات کلاس)</summary><div class="inner">
+<p>فرض کنیم $\mathbb{Q}$ متناهی‌مولد باشد: $\mathbb{Q}=\left\langle \frac{a_1}{b_1},\dots,\frac{a_n}{b_n}\right\rangle$ که $a_i\in\mathbb{Z}$ و $b_i\in\mathbb{N}$ (مخرج‌ها را مثبت می‌گیریم). عدد اول $p$ را طوری در نظر می‌گیریم که $p\nmid b_1\cdots b_n$. (امکان‌پذیر است، چون اعداد اول بی‌شمارند؛ مثلاً هر عدد اول $p>b_1\cdots b_n$ این خاصیت را دارد.)</p>
+<p>چون $\frac1p\in\mathbb{Q}$ و $\mathbb{Q}$ جمعی و آبلی است، اعداد صحیح $m_1,\dots,m_n$ موجودند که
+$$\frac1p=m_1\frac{a_1}{b_1}+\cdots+m_n\frac{a_n}{b_n}=\frac{L}{b_1\cdots b_n},\qquad L\in\mathbb{Z}$$
+(با هم‌مخرج کردن؛ $L=\sum_i m_ia_i\prod_{j\neq i}b_j$ صحیح است). طرفین وسطین: $b_1\cdots b_n=pL$، پس $p\mid b_1\cdots b_n$. این با انتخاب $p$ تناقض دارد. ✗ پس $\mathbb{Q}$ متناهی‌مولد نیست. <span class="qed">∎</span></p>
+</div></details>
+</div>
+<div class="box idea"><div class="bt">شهود این اثبات</div>
+<p>با جمع و تفریق چند کسر، مخرج حاصل همیشه مقسوم‌علیهی از حاصل‌ضرب مخرج‌هاست. پس با هر تعداد متناهی کسر فقط به «ریزترین واحد» $\frac{1}{b_1\cdots b_n}$ می‌رسیم و کسری با مخرج اول تازه مثل $\frac1p$ همیشه جا می‌ماند.</p>
+</div>
+</section>
+
+<!-- ============ 7 ============ -->
+<section id="s7"><h2><span class="num">۷</span> مقدمات جلسه‌ی بعد: $K_4\times\mathbb{Z}_5=\,?$</h2>
+<p>در آخر کلاس یک گروه تازه ساختیم: جفت‌هایی که مؤلفه‌ی اول از گروه کلاین $K_4=\{e,a,b,c\}$ (با $a^2=b^2=c^2=e$ و $ab=c$) و مؤلفه‌ی دوم از $\mathbb{Z}_5$ است:</p>
+$$K_4\times\mathbb{Z}_5=\{(a,x)\mid a\in K_4,\ x\in\mathbb{Z}_5\}.$$
+<p>عمل را <b>مؤلفه‌به‌مؤلفه</b> تعریف می‌کنیم: مؤلفه‌ی اول با ضرب $K_4$، مؤلفه‌ی دوم با جمع پیمانه‌ی ۵:</p>
+$$(a,4)\cdot(b,3)=(a\cdot b,\ 4+3)=(c,2).$$
+<ul>
+<li><b>خنثی:</b> $(e,0)$.</li>
+<li><b>وارون:</b> $(a,4)^{-1}=(a^{-1},\,-4)=(a,1)$ (در جزوه نوشته شده $(a^{-1},4^{-1})$؛ منظور وارونِ ۴ در گروه جمعی $\mathbb{Z}_5$ است که $1$ است، چون $4+1=5\equiv0$).</li>
+</ul>
+<figure class="fig">
+<svg viewBox="0 0 360 200" width="100%" style="max-width:360px;direction:ltr" role="img">
+  <g font-size="13" fill="var(--ink)" text-anchor="middle">
+  <text x="30" y="50">e</text><text x="30" y="85">a</text><text x="30" y="120">b</text><text x="30" y="155">c</text>
+  <text x="80" y="185">0</text><text x="140" y="185">1</text><text x="200" y="185">2</text><text x="260" y="185">3</text><text x="320" y="185">4</text>
+  </g>
+  <text x="180" y="20" text-anchor="middle" font-size="12" fill="var(--accent)">K₄ × Z₅ : 4 × 5 = 20</text>
+  <g id="grid"></g>
+  <g fill="var(--line)">
+  <circle cx="80" cy="45" r="7" fill="var(--rose)"/><circle cx="140" cy="45" r="6"/><circle cx="200" cy="45" r="6"/><circle cx="260" cy="45" r="6"/><circle cx="320" cy="45" r="6"/>
+  <circle cx="80" cy="80" r="6"/><circle cx="140" cy="80" r="7" fill="var(--teal)"/><circle cx="200" cy="80" r="6"/><circle cx="260" cy="80" r="6"/><circle cx="320" cy="80" r="7" fill="var(--amber)"/>
+  <circle cx="80" cy="115" r="6"/><circle cx="140" cy="115" r="6"/><circle cx="200" cy="115" r="6"/><circle cx="260" cy="115" r="7" fill="var(--sky)"/><circle cx="320" cy="115" r="6"/>
+  <circle cx="80" cy="150" r="6"/><circle cx="140" cy="150" r="6"/><circle cx="200" cy="150" r="7" fill="var(--accent)"/><circle cx="260" cy="150" r="6"/><circle cx="320" cy="150" r="6"/>
+  </g>
+</svg>
+<figcaption>شکل ۶. شبکه‌ی ۲۰ عضوی $K_4\times\mathbb{Z}_5$. نارنجی $(a,4)$ ضرب در آبی $(b,3)$ می‌شود بنفش $(c,2)$. سبز $(a,1)$ وارون نارنجی است و قرمز $(e,0)$ خنثی.</figcaption>
+</figure>
+<p>جزئیات این ساختار («ضرب مستقیم») موضوع جلسه‌ی بعد است؛ اثبات گروه بودنش در «تمرین کلاس ۱۱» آمده.</p>
+</section>
+
+<!-- ============ 8 ============ -->
+<section id="s8"><h2><span class="num">۸</span> جعبه‌ابزار اثبات</h2>
+<div class="box tech"><div class="bt">🧰 نشان دادن اینکه یک مجموعه مثل $Z(G)$ یا $C(a)$ زیرگروه است (روش کلاس)</div>
+<ol>
+<li><b>خنثی:</b> «چون برای هر $x$ داریم $ex=x=xe$، پس $e\in\ldots$ و مجموعه ناتهی است.»</li>
+<li><b>وارون:</b> شرط عضویت را برای $a$ بنویس ($ax=xa$)، دو طرف را از چپ و راست در $a^{-1}$ ضرب کن تا $xa^{-1}=a^{-1}x$ به دست آید.</li>
+<li><b>بسته بودن:</b> زنجیره‌ی تساوی بنویس و در هر قدم فقط یک پرانتز را جابه‌جا کن: $(ab)x=a(bx)=a(xb)=(ax)b=(xa)b=x(ab)$.</li>
+<li><b>شرکت‌پذیری:</b> «از $G$ به ارث می‌رسد.»</li>
+</ol>
+<p>(یا یک‌جا با محک فشرده: ناتهی + $a,b\in H\Rightarrow ab^{-1}\in H$.)</p>
+</div>
+<div class="box tech"><div class="bt">🧰 اثبات تساوی دو مجموعه با زنجیره‌ی «اگر و فقط اگر»</div>
+<p>برای اثبات $A=B$ (مثل $\bigcap C(a)=Z(G)$): «فرض کنیم $x\in G$ دلخواه باشد. داریم $x\in A\iff\ldots\iff x\in B$.» در هر قدم فقط تعریف را باز کن و مراقب باش اسم متغیر ثابت ($x$) با متغیر سور ($\forall a$) قاطی نشود.</p>
+</div>
+<div class="box tech"><div class="bt">🧰 کار با $\langle S\rangle$: دو جهت شمول</div>
+<ul>
+<li><b>برای نشان دادن $\langle S\rangle\subseteq K$:</b> کافی است ثابت کنی $K$ زیرگروه است و $S\subseteq K$. («چون $K$ زیرگروهی شامل $S$ است و $\langle S\rangle$ کوچک‌ترین چنین زیرگروهی است، $\langle S\rangle\subseteq K$.»)</li>
+<li><b>برای نشان دادن $K\subseteq\langle S\rangle$:</b> نشان بده هر عضو $K$ یک کلمه از اعضای $S$ و وارون‌هایشان است.</li>
+<li><b>برای نشان دادن $\langle S\rangle=G$ در گروه متناهی:</b> همه‌ی اعضای $G$ را با کلمه‌ها بساز (مثل $\langle j,k\rangle=Q_8$).</li>
+</ul>
+</div>
+<div class="box tech"><div class="bt">🧰 اثبات «متناهی‌مولد نیست»</div>
+<p>برهان خلف: «فرض کنیم $G=\langle a_1,\dots,a_n\rangle$.» حالا یک «ناوردا» پیدا کن که همه‌ی کلمه‌ها دارند ولی عضوی از $G$ ندارد (در $\mathbb{Q}$: مخرج حاصل، مقسوم‌علیه $b_1\cdots b_n$ است؛ عضو $\frac1p$ این را ندارد). یا از شمارش استفاده کن: گروه متناهی‌مولد شماراست (برای $\mathbb{R}$).</p>
+</div>
+</section>
+
+<!-- ============ 9 ============ -->
+<section id="s9"><h2><span class="num">۹</span> مسئله‌های حل‌شده (همه‌ی تمرین‌های کلاس)</h2>
+
+<div class="problem"><div class="pt">تمرین کلاس ۱ <span class="lvl">ساده</span></div>
+<p>«(*) $\langle S\rangle$ کوچک‌ترین زیرگروه شامل $S$ در $G$ است. (اثبات ساده، به کمک برهان خلف و تعریف $\langle S\rangle$.)»</p>
+<p class="hint">💡 ایده: سه چیز را باید نشان داد: زیرگروه است، $S$ را دارد، و در هر زیرگروه شامل $S$ قرار می‌گیرد. قسمت سوم را با برهان خلف بنویس.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step"><b>زیرگروه است:</b> خانواده‌ی $\mathcal F=\{H\mid S\subseteq H\leq G\}$ ناتهی است چون $G\in\mathcal F$. $\langle S\rangle$ اشتراک این خانواده‌ی ناتهی از زیرگروه‌هاست، پس زیرگروه $G$ است.</div>
+<div class="step"><b>شامل $S$ است:</b> اگر $s\in S$، آن‌گاه $s$ در هر $H\in\mathcal F$ هست (چون $S\subseteq H$)، پس $s$ در اشتراک آن‌ها یعنی $\langle S\rangle$ است. پس $S\subseteq\langle S\rangle$.</div>
+<div class="step"><b>کوچک‌ترین است (برهان خلف):</b> فرض کنیم زیرگروه $K$ با $S\subseteq K\leq G$ موجود باشد که $\langle S\rangle\not\subseteq K$. پس عضوی مثل $x\in\langle S\rangle$ هست که $x\notin K$.</div>
+<div class="step">اما $K\in\mathcal F$ (چون $K$ زیرگروه است و $S$ را دارد). طبق تعریف اشتراک، $x\in\langle S\rangle$ یعنی $x$ در <b>همه‌ی</b> اعضای $\mathcal F$ است، به‌ویژه $x\in K$. تناقض.</div>
+<div class="step">پس برای هر $K$ با $S\subseteq K\leq G$ داریم $\langle S\rangle\subseteq K$. یعنی $\langle S\rangle$ زیرگروهی شامل $S$ است که در هر زیرگروه شامل $S$ قرار دارد: کوچک‌ترین است. ∎</div>
+</div></div></details>
+</div>
+
+<div class="problem"><div class="pt">تمرین کلاس ۲ <span class="lvl">ساده</span></div>
+<p>«نکته‌ی ۱: $G$ آبلی است $\iff$ $Z(G)=G$.» ثابت کنید.</p>
+<p class="hint">💡 ایده: هر دو طرف یعنی «هر دو عضو $G$ جابه‌جا می‌شوند». همیشه $Z(G)\subseteq G$، پس فقط $G\subseteq Z(G)$ مهم است.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step"><b>($\Rightarrow$)</b> فرض کنیم $G$ آبلی باشد. طبق تعریف $Z(G)\subseteq G$. برای جهت دیگر، $a\in G$ دلخواه را بگیریم. چون $G$ آبلی است، برای هر $x\in G$ داریم $ax=xa$؛ پس $a\in Z(G)$. بنابراین $G\subseteq Z(G)$ و در نتیجه $Z(G)=G$.</div>
+<div class="step"><b>($\Leftarrow$)</b> فرض کنیم $Z(G)=G$. فرض کنیم $a,b\in G$ دلخواه باشند. چون $a\in G=Z(G)$، $a$ با هر عضو $G$ جابه‌جا می‌شود، به‌ویژه با $b$: $ab=ba$.</div>
+<div class="step">چون $a,b$ دلخواه بودند، $G$ آبلی است. ∎</div>
+</div></div></details>
+</div>
+
+<div class="problem"><div class="pt">تمرین کلاس ۳ <span class="lvl">ساده</span></div>
+<p>«نکته‌ی ۲: $a\in Z(G)$ $\iff$ $C_G(a)=G$.» ثابت کنید.</p>
+<p class="hint">💡 ایده: $C_G(a)=G$ یعنی «هر $x\in G$ با $a$ جابه‌جا می‌شود»، که همان تعریف $a\in Z(G)$ است.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step">همیشه $C_G(a)\subseteq G$. پس $C_G(a)=G\iff G\subseteq C_G(a)$.</div>
+<div class="step">$G\subseteq C_G(a)\iff \forall x\in G:\ x\in C_G(a)\iff\forall x\in G:\ ax=xa$.</div>
+<div class="step">و طبق تعریف مرکز، $\forall x\in G:\ ax=xa\iff a\in Z(G)$.</div>
+<div class="step">با کنار هم گذاشتن: $C_G(a)=G\iff a\in Z(G)$. ∎</div>
+</div></div></details>
+</div>
+
+<div class="problem"><div class="pt">تمرین کلاس ۴ <span class="lvl">ساده</span></div>
+<p>«نکته‌ی ۳: $\bigcap_{a\in G}C(a)=Z(G)$.» (در کلاس اثبات شد؛ این‌جا به‌صورت دو جهت شمول، آن‌طور که در امتحان می‌نویسیم.)</p>
+<p class="hint">💡 ایده: دو جهت شمول را جدا بنویس.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step"><b>$\subseteq$:</b> فرض کنیم $x\in\bigcap_{a\in G}C(a)$. پس برای هر $a\in G$، $x\in C(a)$ یعنی $ax=xa$. پس $x$ با همه‌ی اعضای $G$ جابه‌جا می‌شود و $x\in Z(G)$.</div>
+<div class="step"><b>$\supseteq$:</b> فرض کنیم $x\in Z(G)$ و $a\in G$ دلخواه. چون $x$ با همه جابه‌جا می‌شود، $ax=xa$، پس $x\in C(a)$. چون $a$ دلخواه بود، $x\in\bigcap_{a\in G}C(a)$.</div>
+<div class="step">پس دو مجموعه برابرند. ∎</div>
+</div></div></details>
+</div>
+
+<div class="problem"><div class="pt">تمرین کلاس ۵ <span class="lvl mid">متوسط</span></div>
+<p>«$C_{Q_8}(i)=\{i,-i,1,-1\}\leq Q_8$ و $Z(Q_8)=\{+1,-1\}\leq Q_8$.» درستی این دو تساوی را نشان دهید.</p>
+<p class="hint">💡 ایده: برای $C(i)$ هر ۸ عضو را با $i$ امتحان کن. برای مرکز از نکته‌ی ۳ استفاده کن: $Z(Q_8)\subseteq C(i)\cap C(j)$.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step">یادآوری جدول $Q_8$: $-1$ با همه جابه‌جا می‌شود و $(-1)x=x(-1)=-x$؛ $i^2=j^2=k^2=-1$؛ $ij=k,\ ji=-k,\ jk=i,\ kj=-i,\ ki=j,\ ik=-j$.</div>
+<div class="step"><b>اعضای داخل $C(i)$:</b> $1$ و $-1$ با همه جابه‌جا می‌شوند. $i\cdot i=i\cdot i$. $i(-i)=-i^2=1=(-i)i$. پس $\{1,-1,i,-i\}\subseteq C(i)$.</div>
+<div class="step"><b>اعضای بیرون $C(i)$:</b> $ij=k$ ولی $ji=-k$؛ $ik=-j$ ولی $ki=j$. و چون $i(-j)=-(ij)=-k$ و $(-j)i=-(ji)=k$، $-j\notin C(i)$؛ همین‌طور $i(-k)=j\neq -j=(-k)i$. پس $C(i)=\{1,-1,i,-i\}$.</div>
+<div class="step">به همین روش (یا با تقارن $i\to j\to k\to i$ در جدول) $C(j)=\{1,-1,j,-j\}$.</div>
+<div class="step"><b>مرکز:</b> بنابر نکته‌ی ۳، $Z(Q_8)=\bigcap_{a}C(a)\subseteq C(i)\cap C(j)=\{1,-1\}$.</div>
+<div class="step">برعکس، $1$ و $-1$ با همه جابه‌جا می‌شوند، پس $\{1,-1\}\subseteq Z(Q_8)$. بنابراین $Z(Q_8)=\{1,-1\}$.</div>
+<div class="step">زیرگروه بودن هر دو از گزاره‌ی بخش ۳ نتیجه می‌شود (یا مستقیم: $\{1,-1,i,-i\}=\langle i\rangle$ و $\{1,-1\}=\langle -1\rangle$). ∎</div>
+</div></div></details>
+</div>
+
+<div class="problem"><div class="pt">تمرین کلاس ۶ <span class="lvl">ساده</span></div>
+<p>«$Z\big(U(294)\big)=U(294)$.» چرا؟ (و در حالت کلی، $Z(U(n))=U(n)$.)</p>
+<p class="hint">💡 ایده: $U(n)$ آبلی است؛ از نکته‌ی ۱ استفاده کن.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step">$U(n)=\{[a]\in\mathbb{Z}_n\mid \gcd(a,n)=1\}$ با ضرب $[a][b]=[ab]$ یک گروه است.</div>
+<div class="step">برای $[a],[b]\in U(n)$: $[a][b]=[ab]=[ba]=[b][a]$، چون ضرب اعداد صحیح جابه‌جایی است. پس $U(n)$ آبلی است.</div>
+<div class="step">بنابر نکته‌ی ۱ (تمرین کلاس ۲)، مرکز هر گروه آبلی کل گروه است: $Z(U(n))=U(n)$؛ به‌ویژه برای $n=294$. ∎</div>
+</div></div></details>
+</div>
+
+<div class="problem"><div class="pt">تمرین کلاس ۷ <span class="lvl">ساده</span></div>
+<p>«(*) $\langle G\rangle=G$ و $\langle\varnothing\rangle=\{e\}$.» ثابت کنید.</p>
+<p class="hint">💡 ایده: از تعریف اشتراکی $\langle S\rangle$ استفاده کن.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step"><b>$\langle G\rangle=G$:</b> زیرگروه‌هایی از $G$ که شامل $G$ هستند فقط خودِ $G$ است (اگر $G\subseteq H\subseteq G$ آن‌گاه $H=G$). پس اشتراک این خانواده‌ی یک‌عضوی، $G$ است.</div>
+<div class="step"><b>$\langle\varnothing\rangle=\{e\}$:</b> هر زیرگروه $H$ شامل $\varnothing$ است، پس $\langle\varnothing\rangle$ اشتراک <b>همه‌ی</b> زیرگروه‌های $G$ است.</div>
+<div class="step">هر زیرگروه $e$ را دارد، پس $e\in\langle\varnothing\rangle$. از طرفی $\{e\}$ خودش یک زیرگروه است و یکی از جمله‌های اشتراک است، پس $\langle\varnothing\rangle\subseteq\{e\}$. در نتیجه $\langle\varnothing\rangle=\{e\}$. ∎</div>
+</div></div></details>
+</div>
+
+<div class="problem"><div class="pt">تمرین کلاس ۸ <span class="lvl">ساده</span></div>
+<p>«دوری $\Rightarrow$ متناهی مولد؛ گروه متناهی $\Rightarrow$ با تولید متناهی.» ثابت کنید.</p>
+<p class="hint">💡 ایده: در هر دو حالت یک مجموعه‌ی مولد متناهی معرفی کن.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step"><b>دوری $\Rightarrow$ متناهی‌مولد:</b> اگر $G$ دوری باشد، $a\in G$ هست که $G=\langle\{a\}\rangle$. مجموعه‌ی $\{a\}$ یک‌عضوی، پس متناهی است؛ یعنی $G$ یک مجموعه‌ی مولد متناهی دارد.</div>
+<div class="step"><b>متناهی $\Rightarrow$ متناهی‌مولد:</b> بنابر تمرین کلاس ۷، $\langle G\rangle=G$؛ پس خودِ $G$ یک مجموعه‌ی مولد برای $G$ است. اگر $G$ متناهی باشد، این مجموعه‌ی مولد متناهی است. ∎</div>
+</div></div></details>
+</div>
+
+<div class="problem"><div class="pt">تمرین کلاس ۹ <span class="lvl mid">متوسط</span></div>
+<p>«اگر $G$ آبلی باشد: $\langle S\rangle=\{a_1^{n_1}\cdots a_m^{n_m}\mid a_i\in S,\ n_i\in\mathbb{Z},\ m\in\mathbb{N}\}$. اگر عمل $G$ جمعی باشد: $\langle S\rangle=\{a_1+\cdots+a_n\mid a_i\ \text{یا}\ -a_i\in S\}$. اگر هم جمعی و هم آبلی: $\langle S\rangle=\{n_1a_1+\cdots+n_ma_m\}$.» درستی این صورت‌ها را نشان دهید ($S\neq\varnothing$).</p>
+<p class="hint">💡 ایده: از قضیه‌ی کلمه‌ها شروع کن. در گروه آبلی حروف یکسان را کنار هم جمع کن.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step">قرار می‌دهیم $P=\{a_1^{n_1}\cdots a_m^{n_m}\mid a_i\in S,\ n_i\in\mathbb{Z}\}$ و $T$ را مجموعه‌ی کلمه‌ها (قضیه‌ی بخش ۵) می‌گیریم که می‌دانیم $T=\langle S\rangle$.</div>
+<div class="step"><b>$P\subseteq T$:</b> برای $a\in S$: اگر $n>0$، $a^n=a\cdots a$ ($n$ حرف از $S$)؛ اگر $n<0$، $a^n=a^{-1}\cdots a^{-1}$ ($|n|$ حرف که وارونشان در $S$ است)؛ اگر $n=0$، $a^0=e=aa^{-1}$ کلمه‌ای دوحرفی است. حاصل‌ضرب چند کلمه هم کلمه است. پس $P\subseteq T$ (این جهت آبلی بودن لازم ندارد).</div>
+<div class="step"><b>$T\subseteq P$ (این‌جا آبلی لازم است):</b> کلمه‌ی $w=x_1\cdots x_n$ را بگیر. هر $x_t$ برابر $s$ یا $s^{-1}$ برای یک $s\in S$ است؛ یعنی $x_t=s^{\varepsilon_t}$ با $\varepsilon_t=\pm1$. فرض کن حرف‌های پایه‌ی به‌کاررفته‌ی متمایز $a_1,\dots,a_m\in S$ باشند. چون $G$ آبلی است ترتیب ضرب را می‌توان عوض کرد و همه‌ی حروف مربوط به $a_i$ را کنار هم گذاشت. با قانون توان‌ها حاصل‌ضرب آن‌ها $a_i^{n_i}$ است که $n_i$ مجموع $\varepsilon$های مربوط به $a_i$ است. پس $w=a_1^{n_1}\cdots a_m^{n_m}\in P$.</div>
+<div class="step"><b>نماد جمعی:</b> در نماد جمعی، «ضرب» یعنی $+$ و «وارون» یعنی قرینه. پس قضیه‌ی کلمه‌ها می‌شود: هر عضو $\langle S\rangle$ به شکل $a_1+\cdots+a_n$ است که هر $a_i$ یا در $S$ است یا $-a_i\in S$.</div>
+<div class="step"><b>جمعی و آبلی:</b> ترجمه‌ی جمعی $P$ است: $a^{n}$ می‌شود $na$. پس $\langle S\rangle=\{n_1a_1+\cdots+n_ma_m\mid n_i\in\mathbb{Z},\ a_i\in S\}$. (گروه‌های جمعی که در این درس می‌بینیم معمولاً آبلی‌اند.) ∎</div>
+</div></div></details>
+</div>
+
+<div class="problem"><div class="pt">تمرین کلاس ۱۰ <span class="lvl mid">متوسط</span></div>
+<p>«$(\mathbb{R},+)$ گروهی غیرمتناهی‌مولد است (ناشماراست).» این را توضیح دهید.</p>
+<p class="hint">💡 ایده: هر گروه جمعی آبلیِ متناهی‌مولد شماراست؛ ولی $\mathbb{R}$ ناشماراست.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step">برهان خلف: فرض کنیم $\mathbb{R}=\langle a_1,\dots,a_n\rangle$.</div>
+<div class="step">چون $(\mathbb{R},+)$ جمعی و آبلی است، طبق تمرین کلاس ۹ هر عضو به شکل $m_1a_1+\cdots+m_na_n$ با $m_i\in\mathbb{Z}$ است. پس تابع
+$$f:\mathbb{Z}^n\to\mathbb{R},\qquad f(m_1,\dots,m_n)=m_1a_1+\cdots+m_na_n$$
+پوشاست.</div>
+<div class="step">$\mathbb{Z}^n$ شماراست (حاصل‌ضرب متناهی مجموعه‌های شمارا، شماراست)، و تصویر یک مجموعه‌ی شمارا تحت هر تابع، حداکثر شماراست. پس $\mathbb{R}$ حداکثر شمارا خواهد بود.</div>
+<div class="step">اما $\mathbb{R}$ ناشماراست (قضیه‌ی کانتور در نظریه‌ی مجموعه‌ها). تناقض. پس $(\mathbb{R},+)$ متناهی‌مولد نیست. ∎</div>
+<div class="step"><b>توجه:</b> این استدلال برای $\mathbb{Q}$ کار نمی‌کند چون $\mathbb{Q}$ شماراست؛ برای $\mathbb{Q}$ استدلال عددی کلاس (عدد اول $p$) لازم است.</div>
+</div></div></details>
+</div>
+
+<div class="problem"><div class="pt">تمرین کلاس ۱۱ <span class="lvl mid">متوسط</span></div>
+<p>«مقدمات جلسه‌ی بعد: $K_4\times\mathbb{Z}_5=\,?$» نشان دهید $K_4\times\mathbb{Z}_5$ با عمل $(a,x)\cdot(b,y)=(ab,\ x+y)$ گروه است، $(a,4)\cdot(b,3)$ و $(a,4)^{-1}$ را حساب کنید و بگویید گروه آبلی است یا نه.</p>
+<p class="hint">💡 ایده: هر خاصیت را مؤلفه‌به‌مؤلفه از $K_4$ و $\mathbb{Z}_5$ به ارث ببر.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step"><b>عمل دوتایی:</b> اگر $a,b\in K_4$ و $x,y\in\mathbb{Z}_5$، آن‌گاه $ab\in K_4$ و $x+y\in\mathbb{Z}_5$؛ پس $(ab,x+y)\in K_4\times\mathbb{Z}_5$.</div>
+<div class="step"><b>شرکت‌پذیری:</b> $\big((a,x)(b,y)\big)(c',z)=\big((ab)c',(x+y)+z\big)=\big(a(bc'),x+(y+z)\big)=(a,x)\big((b,y)(c',z)\big)$؛ از شرکت‌پذیری در $K_4$ و $\mathbb{Z}_5$.</div>
+<div class="step"><b>خنثی:</b> $(e,0)(a,x)=(ea,0+x)=(a,x)=(a,x)(e,0)$.</div>
+<div class="step"><b>وارون:</b> $(a,x)(a^{-1},-x)=(e,0)=(a^{-1},-x)(a,x)$. پس $(a,x)^{-1}=(a^{-1},-x)$. پس گروه است و $20=4\times5$ عضو دارد.</div>
+<div class="step"><b>محاسبه:</b> $(a,4)(b,3)=(ab,\ 4+3)=(c,\ 7)=(c,2)$ چون $7\equiv2\pmod 5$. و $(a,4)^{-1}=(a^{-1},-4)=(a,1)$ چون در $K_4$، $a^{-1}=a$ و در $\mathbb{Z}_5$، $-4\equiv1$.</div>
+<div class="step"><b>آبلی:</b> $(a,x)(b,y)=(ab,x+y)=(ba,y+x)=(b,y)(a,x)$ چون $K_4$ و $\mathbb{Z}_5$ هر دو آبلی‌اند. پس آبلی است و بنابر نکته‌ی ۱ مرکزش کل گروه است. ∎</div>
+</div></div></details>
+</div>
+</section>
+
+<!-- ============ 10 ============ -->
+<section id="s10"><h2><span class="num">۱۰</span> دام‌های رایج</h2>
+<div class="box warn"><div class="bt">⚠️ اشتباه‌های رایج در امتحان</div>
+<ul>
+<li><b>قاطی کردن $Z(G)$ و $C(a)$:</b> $C(a)$ به $a$ وابسته است و همیشه $Z(G)\subseteq C(a)$؛ ولی معمولاً برابر نیستند (در $Q_8$: $C(i)$ چهار عضو و $Z(Q_8)$ دو عضو دارد).</li>
+<li><b>جا انداختن وارون در کلمه‌ها:</b> $\langle S\rangle$ فقط «حاصل‌ضرب‌های اعضای $S$» نیست. مثلاً در $(\mathbb{Z},+)$ جمع‌های $1+1+\cdots$ فقط اعداد مثبت را می‌دهد؛ با $-1$ است که به همه‌ی $\mathbb{Z}$ می‌رسیم.</li>
+<li><b>نوشتن $\langle a,b\rangle=\{a^nb^m\}$ در گروه ناآبلی:</b> غلط است؛ این فقط وقتی درست است که $ab=ba$.</li>
+<li><b>گیج شدن متغیرها در اثبات نکته‌ی ۳:</b> متغیر ثابت ($x$) و متغیر سور ($\forall a$) را عوض نکن؛ در هر قدم بنویس دقیقاً کدام یک با کدام جابه‌جا می‌شود.</li>
+<li><b>«نامتناهی پس متناهی‌مولد نیست»:</b> غلط است: $\mathbb{Z}$ نامتناهی ولی دوری است. علت متناهی‌مولد نبودن $\mathbb{Q}$ استدلال عدد اول است، و برای $\mathbb{R}$ ناشمارایی.</li>
+<li><b>فراموش کردن ناتهی بودن:</b> قبل از محک $ab^{-1}$ همیشه بنویس «$e\in H$ پس $H\neq\varnothing$».</li>
+<li><b>از $ab\in Z(G)$ نتیجه گرفتن $a,b\in Z(G)$:</b> غلط است (تمرین تشریحی ۲).</li>
+<li><b>وارون در $\mathbb{Z}_5$:</b> «$4^{-1}$» در گروه <b>جمعی</b> یعنی قرینه، یعنی $1$؛ نه وارون ضربی.</li>
+</ul>
+</div>
+</section>
+
+<!-- ============ 11 ============ -->
+<section id="s11"><h2><span class="num">۱۱</span> تمرین تشریحی (از مسائل فصل ۴ کتاب)</h2>
+
+<div class="problem"><div class="pt">تمرین ۱ <span class="lvl mid">متوسط</span> <span class="tag">کتاب، مسئله‌ی ۱۳</span></div>
+<p>مرکزساز تمام اعضا و نیز مرکز گروه‌های $Q_8$، $S_3$ و $D_8$ را به دست آورید.</p>
+<details><summary>راهنما</summary><div class="inner"><p>همیشه $\{e,a\}\cup Z(G)\subseteq C(a)$ و $C(a)=C(a^{-1})$. برای $S_3$ ترانهش‌ها را با هم امتحان کن؛ برای $D_8$ از $\rho R\rho=R^{-1}$ (برای هر دوران $R$ و بازتاب $\rho$) استفاده کن. می‌توانی نتیجه را با کاوشگر بخش ۲ بررسی کنی.</p></div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+<p><b>$Q_8$:</b> طبق تمرین کلاس ۵: $C(\pm1)=Q_8$، $C(\pm i)=\{\pm1,\pm i\}$، $C(\pm j)=\{\pm1,\pm j\}$، $C(\pm k)=\{\pm1,\pm k\}$ (از $C(-i)=C(i)$ چون $-i=i^{-1}$ و $x$ با $a$ جابه‌جا می‌شود اگر و فقط اگر با $a^{-1}$). مرکز: $Z(Q_8)=\{1,-1\}$.</p>
+<p><b>$S_3=\{e,(1\,2),(1\,3),(2\,3),(1\,2\,3),(1\,3\,2)\}$</b> (ترکیب از راست به چپ):</p>
+<ul>
+<li>$(1\,2)(1\,3)=(1\,3\,2)$ ولی $(1\,3)(1\,2)=(1\,2\,3)$؛ پس دو ترانهش متمایز جابه‌جا نمی‌شوند. همچنین $(1\,2)(1\,2\,3)=(2\,3)$ ولی $(1\,2\,3)(1\,2)=(1\,3)$، و چون $(1\,3\,2)=(1\,2\,3)^{-1}$، $(1\,2)$ با $(1\,3\,2)$ هم جابه‌جا نمی‌شود. پس $C((1\,2))=\{e,(1\,2)\}$ و به همین ترتیب $C((1\,3))=\{e,(1\,3)\}$، $C((2\,3))=\{e,(2\,3)\}$.</li>
+<li>$C((1\,2\,3))=C((1\,3\,2))=\{e,(1\,2\,3),(1\,3\,2)\}$ (توان‌های یک عضو با هم جابه‌جا می‌شوند و ترانهش‌ها بیرون‌اند).</li>
+<li>$C(e)=S_3$ و $Z(S_3)=\bigcap C(a)\subseteq C((1\,2))\cap C((1\,3))=\{e\}$. پس $Z(S_3)=\{e\}$.</li>
+</ul>
+<p><b>$D_8=\{R_0,R_{\pi/2},R_\pi,R_{3\pi/2},\rho_x,\rho_y,\rho_\backslash,\rho_/\}$:</b> دوران‌ها با هم جابه‌جا می‌شوند. برای هر بازتاب $\rho$ و دوران $R$ داریم $\rho R=R^{-1}\rho$ (بازتاب جهت چرخش را عوض می‌کند). پس $\rho R=R\rho\iff R=R^{-1}\iff R\in\{R_0,R_\pi\}$. دو بازتاب با محورهایی به زاویه‌ی $\theta$ ترکیبشان دوران به اندازه‌ی $\pm2\theta$ است و ترکیب در ترتیب عکس، دوران $\mp2\theta$؛ پس جابه‌جا می‌شوند اگر و فقط اگر $4\theta\equiv0$، یعنی محورها یکی یا عمود باشند.</p>
+<ul>
+<li>$C(R_0)=C(R_\pi)=D_8$.</li>
+<li>$C(R_{\pi/2})=C(R_{3\pi/2})=\{R_0,R_{\pi/2},R_\pi,R_{3\pi/2}\}$.</li>
+<li>$C(\rho_x)=C(\rho_y)=\{R_0,R_\pi,\rho_x,\rho_y\}$ (محورهای $x$ و $y$ عمودند).</li>
+<li>$C(\rho_\backslash)=C(\rho_/)=\{R_0,R_\pi,\rho_\backslash,\rho_/\}$ (دو قطر عمودند).</li>
+<li>$Z(D_8)=\{R_0,R_\pi\}$.</li>
+</ul>
+</div></details>
+</div>
+
+<div class="problem"><div class="pt">تمرین ۲ <span class="lvl mid">متوسط</span> <span class="tag">کتاب، مسئله‌ی ۱۴</span></div>
+<p>فرض کنید $G$ یک گروه باشد و $a,b\in G$. آیا از $ab\in Z(G)$ می‌توان نتیجه گرفت $a,b\in Z(G)$؟ آیا می‌توان نتیجه گرفت $ab=ba$؟ چرا؟</p>
+<details><summary>راهنما</summary><div class="inner"><p>برای سؤال اول $b=a^{-1}$ را امتحان کن. برای سؤال دوم، $ab$ با $b$ جابه‌جا می‌شود.</p></div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+<p><b>اولی: خیر.</b> در $Q_8$ قرار دهید $a=i$ و $b=-i$. آن‌گاه $ab=-i^2=1\in Z(Q_8)$ ولی $i\notin Z(Q_8)$ (چون $ij\neq ji$).</p>
+<p><b>دومی: بله.</b> چون $ab\in Z(G)$، با هر عضو، به‌ویژه با $b$، جابه‌جا می‌شود: $b(ab)=(ab)b$. پس $bab=ab^2$. با ضرب از راست در $b^{-1}$: $ba=ab$. ∎</p>
+</div></details>
+</div>
+
+<div class="problem"><div class="pt">تمرین ۳ <span class="lvl mid">متوسط</span> <span class="tag">کتاب، مسئله‌ی ۱۵</span></div>
+<p>در گروه $S_3$، زیرگروه $\left\langle \begin{pmatrix}1&2&3\\1&3&2\end{pmatrix},\begin{pmatrix}1&2&3\\3&2&1\end{pmatrix}\right\rangle$ را مشخص کنید.</p>
+<details><summary>راهنما</summary><div class="inner"><p>این دو جایگشت همان $(2\,3)$ و $(1\,3)$ هستند. با ضرب آن‌ها شش عضو متمایز بساز.</p></div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+<p>قرار دهید $\alpha=(2\,3)$ و $\beta=(1\,3)$ و $H=\langle\alpha,\beta\rangle$. این کلمه‌ها در $H$اند (ترکیب از راست به چپ):</p>
+<ul>
+<li>$e=\alpha\alpha$، $\alpha=(2\,3)$، $\beta=(1\,3)$.</li>
+<li>$\alpha\beta$: $1\to3\to2$، $2\to2\to3$، $3\to1\to1$؛ پس $\alpha\beta=(1\,2\,3)$.</li>
+<li>$\beta\alpha$: $1\to1\to3$، $3\to2\to2$، $2\to3\to1$؛ پس $\beta\alpha=(1\,3\,2)$.</li>
+<li>$\alpha\beta\alpha$: $1\to1\to3\to2$، $2\to3\to1\to1$، $3\to2\to2\to3$؛ پس $\alpha\beta\alpha=(1\,2)$.</li>
+</ul>
+<p>این شش عضو متمایزند و همه‌ی $S_3$ را تشکیل می‌دهند؛ پس $S_3\subseteq H\subseteq S_3$ و $H=S_3$. (به‌طور کلی هر دو ترانهش متمایز، $S_3$ را تولید می‌کنند.) ∎</p>
+</div></details>
+</div>
+
+<div class="problem"><div class="pt">تمرین ۴ <span class="lvl hard">سخت</span> <span class="tag">کتاب، مسئله‌ی ۱۶</span></div>
+<p>در گروه $S_4$، زیرگروه $\left\langle \begin{pmatrix}1&2&3&4\\2&1&3&4\end{pmatrix},\begin{pmatrix}1&2&3&4\\3&4&1&2\end{pmatrix}\right\rangle$ را مشخص کنید. این زیرگروه با کدام گروه آشنا «برابر» (یکریخت) است؟</p>
+<details><summary>راهنما</summary><div class="inner"><p>$\sigma=(1\,2)$ و $\tau=(1\,3)(2\,4)$. مربعی بکش که رأس‌هایش به ترتیب $1,3,2,4$ نام‌گذاری شده‌اند و ببین $\sigma$ و $\tau$ تقارن‌های این مربع‌اند.</p></div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+<p>$\sigma=(1\,2)$، $\tau=(1\,3)(2\,4)$، $H=\langle\sigma,\tau\rangle$. مربعی با رأس‌های $1,3,2,4$ (به ترتیب دور مربع) را در نظر بگیر؛ یال‌ها: $\{1,3\},\{3,2\},\{2,4\},\{4,1\}$.</p>
+<p><b>گام ۱: یک زیرگروه ۸ عضوی شامل $\sigma,\tau$.</b> فرض کنید $K$ مجموعه‌ی جایگشت‌هایی از $\{1,2,3,4\}$ باشد که مجموعه‌ی یال‌ها را حفظ می‌کنند (یال را به یال می‌برند). ترکیب دو چنین جایگشتی و وارون هر کدام هم یال‌ها را حفظ می‌کند و همانی در $K$ است؛ پس $K\leq S_4$. یک عضو $K$ با تصویر $1$ (۴ حالت) و تصویر همسایه‌ی $3$ (۲ حالت، یکی از دو همسایه‌ی تصویر $1$) کاملاً مشخص است، پس $|K|\leq8$. می‌بینیم $\sigma$ یال‌ها را حفظ می‌کند ($\{1,3\}\to\{2,3\}$، $\{3,2\}\to\{3,1\}$، $\{2,4\}\to\{1,4\}$، $\{4,1\}\to\{4,2\}$) و $\tau$ هم ($\{1,3\}\to\{3,1\}$، $\{3,2\}\to\{1,4\}$، $\{2,4\}\to\{4,2\}$، $\{4,1\}\to\{2,3\}$). پس $\sigma,\tau\in K$ و بنابر ویژگی (*)، $H\subseteq K$.</p>
+<p><b>گام ۲: $H$ هر ۸ عضو را دارد.</b> (ترکیب از راست به چپ)</p>
+<ul>
+<li>$\rho=\sigma\tau$: $1\to3\to3$، $3\to1\to2$، $2\to4\to4$، $4\to2\to1$؛ پس $\rho=(1\,3\,2\,4)$، یک «دوران ربع‌دور» مربع.</li>
+<li>$\rho^2=(1\,2)(3\,4)$، $\rho^3=(1\,4\,2\,3)$، $\rho^4=e$.</li>
+<li>بازتاب‌ها: $\sigma=(1\,2)$، $\tau=(1\,3)(2\,4)$، $\rho^2\sigma=(1\,2)(3\,4)(1\,2)=(3\,4)$، و $\sigma\tau\sigma=(1\,4)(2\,3)$ (عوض کردن نام ۱ و ۲ در $\tau$).</li>
+</ul>
+<p>این‌ها ۸ عضو متمایزند: $e,\rho,\rho^2,\rho^3,(1\,2),(3\,4),(1\,3)(2\,4),(1\,4)(2\,3)$، همه در $H$. پس $8\leq|H|\leq|K|\leq8$ و $H=K$.</p>
+<p><b>نتیجه:</b> $H$ گروه تقارن‌های یک مربع است، یعنی $H$ همان (یکریخت با) $D_8$ است. ∎</p>
+</div></details>
+</div>
+
+<div class="problem"><div class="pt">تمرین ۵ <span class="lvl">ساده</span> <span class="tag">کتاب، مسئله‌ی ۱۷</span></div>
+<p>مثالی از یک گروه $G$ و زیرمجموعه‌های ناتهی $X$ و $Y$ از آن ارائه کنید که $X\subsetneq Y$ و $\langle X\rangle=\langle Y\rangle$.</p>
+<details><summary>راهنما</summary><div class="inner"><p>یک عضو اضافه کن که از قبل در $\langle X\rangle$ بوده.</p></div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+<p>$G=(\mathbb{Z},+)$، $X=\{1\}$، $Y=\{1,2\}$. داریم $X\subsetneq Y$. $\langle X\rangle=\mathbb{Z}$. از طرفی $\langle Y\rangle\subseteq\mathbb{Z}$ و چون $X\subseteq Y$، $\mathbb{Z}=\langle X\rangle\subseteq\langle Y\rangle$ (زیرا $\langle Y\rangle$ زیرگروهی شامل $X$ است). پس $\langle X\rangle=\langle Y\rangle=\mathbb{Z}$. (مثال دیگر: در $Q_8$، $\langle j,k\rangle=\langle i,j,k\rangle=Q_8$.) ∎</p>
+</div></details>
+</div>
+
+<div class="problem"><div class="pt">تمرین ۶ <span class="lvl hard">سخت</span> <span class="tag">کتاب، مسئله‌ی ۱۸</span></div>
+<p>فرض کنید $G$ یک گروه و $H$ زیرگروهی آبلی از $G$ باشد. ثابت کنید $\langle H\cup Z(G)\rangle$ آبلی است. آیا $\langle H\cup C_G(H)\rangle$ نیز لزوماً آبلی است؟ چرا؟ (منظور از $C_G(H)$ مجموعه‌ی $\{x\in G\mid xh=hx,\ \forall h\in H\}=\bigcap_{h\in H}C(h)$ است.)</p>
+<details><summary>راهنما</summary><div class="inner"><p>لم: اگر هر دو عضو $S$ با هم جابه‌جا شوند، $\langle S\rangle$ آبلی است. برای اثبات لم از اینکه $C_G(x)$ زیرگروه است و ویژگی (*) دوبار استفاده کن. برای قسمت دوم $H=\{e\}$ را بگیر.</p></div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+<p><b>لم.</b> اگر $S\subseteq G$ و هر دو عضو $S$ جابه‌جا شوند، $\langle S\rangle$ آبلی است.</p>
+<p><i>اثبات لم:</i> $s\in S$ را ثابت بگیر. هر عضو $S$ با $s$ جابه‌جا می‌شود، پس $S\subseteq C(s)$. چون $C(s)\leq G$، طبق (*) $\langle S\rangle\subseteq C(s)$. یعنی: هر $y\in\langle S\rangle$ با هر $s\in S$ جابه‌جا می‌شود. حالا $y\in\langle S\rangle$ را ثابت بگیر: پس $S\subseteq C(y)$ و دوباره طبق (*) $\langle S\rangle\subseteq C(y)$. یعنی $y$ با هر عضو $\langle S\rangle$ جابه‌جا می‌شود. پس $\langle S\rangle$ آبلی است.</p>
+<p><b>قسمت اول:</b> $S=H\cup Z(G)$. دو عضو $S$: اگر هر دو در $H$ باشند، چون $H$ آبلی است جابه‌جا می‌شوند؛ اگر حداقل یکی در $Z(G)$ باشد، با هر عضوی جابه‌جا می‌شود. پس طبق لم، $\langle H\cup Z(G)\rangle$ آبلی است.</p>
+<p><b>قسمت دوم: خیر.</b> $G=Q_8$ (ناآبلی) و $H=\{1\}$ (آبلی). آن‌گاه $C_G(H)=G$ و $\langle H\cup C_G(H)\rangle=\langle G\rangle=G=Q_8$ که آبلی نیست. (مشکل: دو عضو $C_G(H)$ لزوماً با هم جابه‌جا نمی‌شوند.) ∎</p>
+</div></details>
+</div>
+
+<div class="problem"><div class="pt">تمرین ۷ <span class="lvl mid">متوسط</span> <span class="tag">کتاب، مسئله‌ی ۱۹</span></div>
+<p>فرض کنید $G$ یک گروه آبلی باشد و $H$ و $K$ دو زیرگروه از $G$. ثابت کنید $\langle H\cup K\rangle=\{ab\mid a\in H,\ b\in K\}$.</p>
+<details><summary>راهنما</summary><div class="inner"><p>$HK=\{ab\}$ را بنامید. نشان دهید زیرگروه است و $H\cup K$ را دارد (پس $\langle H\cup K\rangle\subseteq HK$)، و هر $ab$ در هر زیرگروه شامل $H\cup K$ است.</p></div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+<p>قرار دهید $HK=\{ab\mid a\in H,\ b\in K\}$.</p>
+<p><b>$HK\leq G$:</b> $e=ee\in HK$. اگر $x=ab$ و $y=a'b'$ در $HK$ باشند:
+$$xy^{-1}=ab\,b'^{-1}a'^{-1}=(aa'^{-1})(bb'^{-1})$$
+(با جابه‌جایی، چون $G$ آبلی است). $aa'^{-1}\in H$ و $bb'^{-1}\in K$؛ پس $xy^{-1}\in HK$. بنابر محک فشرده $HK\leq G$.</p>
+<p><b>$H\cup K\subseteq HK$:</b> $a=ae$ برای $a\in H$ و $b=eb$ برای $b\in K$. پس طبق (*): $\langle H\cup K\rangle\subseteq HK$.</p>
+<p><b>$HK\subseteq\langle H\cup K\rangle$:</b> $a,b\in H\cup K\subseteq\langle H\cup K\rangle$ و $\langle H\cup K\rangle$ زیرگروه است، پس $ab\in\langle H\cup K\rangle$.</p>
+<p>پس $\langle H\cup K\rangle=HK$. ∎</p>
+</div></details>
+</div>
+
+<div class="problem"><div class="pt">تمرین ۸ <span class="lvl mid">متوسط</span> <span class="tag">کتاب، مسئله‌ی ۲۰</span></div>
+<p>فرض کنید $G$ یک گروه و $H$ زیرگروهی سره از $G$ باشد. ثابت کنید $G=\langle G\setminus H\rangle$.</p>
+<details><summary>راهنما</summary><div class="inner"><p>اعضای بیرون $H$ خودشان در $\langle G\setminus H\rangle$اند. برای $g\in H$ یک $x\notin H$ بگیر و $g=(gx)x^{-1}$ بنویس.</p></div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+<p>چون $H$ سره است، $G\setminus H\neq\varnothing$؛ عضوی مثل $x\in G\setminus H$ ثابت بگیرید. واضح است $\langle G\setminus H\rangle\subseteq G$. برای جهت دیگر $g\in G$ دلخواه:</p>
+<ul>
+<li>اگر $g\notin H$، آن‌گاه $g\in G\setminus H\subseteq\langle G\setminus H\rangle$.</li>
+<li>اگر $g\in H$: ادعا: $gx\notin H$. وگرنه $x=g^{-1}(gx)\in H$ (حاصل‌ضرب دو عضو $H$)، که تناقض است. پس $gx,\ x\in G\setminus H$ و $g=(gx)x^{-1}\in\langle G\setminus H\rangle$ (کلمه‌ای با حرف $gx$ و وارون حرف $x$).</li>
+</ul>
+<p>پس $G\subseteq\langle G\setminus H\rangle$ و $G=\langle G\setminus H\rangle$. ∎</p>
+</div></details>
+</div>
+</section>
+
+<!-- ============ 12 ============ -->
+<section id="s12"><h2><span class="num">۱۲</span> خلاصه</h2>
+<div class="box recap"><div class="bt">📌 آنچه باید در ذهن بماند</div>
+<ul>
+<li>$Z(G)=\{a\mid ax=xa\ \forall x\}$ و $C(a)=\{x\mid ax=xa\}$؛ هر دو زیرگروه‌اند (خنثی، وارون، بسته بودن؛ شرکت‌پذیری ارثی).</li>
+<li>$G$ آبلی $\iff Z(G)=G$؛ $a\in Z(G)\iff C(a)=G$؛ $\bigcap_{a\in G}C(a)=Z(G)$.</li>
+<li>$C_{Q_8}(i)=\{\pm1,\pm i\}$، $Z(Q_8)=\{\pm1\}$، $Z(U(n))=U(n)$.</li>
+<li>$\langle S\rangle=\bigcap_{S\subseteq H\leq G}H$ = کوچک‌ترین زیرگروه شامل $S$ = مجموعه‌ی همه‌ی کلمه‌ها از اعضای $S$ و وارون‌هایشان.</li>
+<li>در گروه آبلی: $\{a_1^{n_1}\cdots a_m^{n_m}\}$؛ جمعی-آبلی: $\{n_1a_1+\cdots+n_ma_m\}$.</li>
+<li>دوری ⇒ متناهی‌مولد؛ متناهی ⇒ متناهی‌مولد. $\mathbb{Z}$ و $\mathbb{Z}_n$ دوری‌اند؛ $\mathbb{Q}$ و $\mathbb{R}$ متناهی‌مولد نیستند.</li>
+<li>جلسه‌ی بعد: ضرب مستقیم، مثل $K_4\times\mathbb{Z}_5$ با عمل مؤلفه‌به‌مؤلفه.</li>
+</ul>
+</div>
+<dl class="vocab">
+<dt>مرکز</dt><dd>Center, $Z(G)$ — عضوهایی که با همه جابه‌جا می‌شوند.</dd>
+<dt>مرکزساز</dt><dd>Centralizer, $C_G(a)$ — عضوهایی که با $a$ جابه‌جا می‌شوند.</dd>
+<dt>خالی از مرکز</dt><dd>Centerless — گروهی که $Z(G)=\{e\}$، مثل $S_3$.</dd>
+<dt>زیرگروه تولیدشده</dt><dd>Generated subgroup, $\langle S\rangle$ — کوچک‌ترین زیرگروه شامل $S$.</dd>
+<dt>مجموعه‌ی مولد</dt><dd>Generating set — $S$ با $\langle S\rangle=G$.</dd>
+<dt>متناهی‌مولد</dt><dd>Finitely generated — دارای مجموعه‌ی مولد متناهی.</dd>
+<dt>دوری</dt><dd>Cyclic — دارای مولد تک‌عضوی: $G=\langle a\rangle$.</dd>
+<dt>کلمه</dt><dd>Word — حاصل‌ضرب متناهی از مولدها و وارون‌هایشان.</dd>
+<dt>آبلی</dt><dd>Abelian — هر دو عضو جابه‌جا می‌شوند.</dd>
+<dt>ناشمارا</dt><dd>Uncountable — مجموعه‌ای که با $\mathbb{N}$ تناظر یک‌به‌یک ندارد، مثل $\mathbb{R}$.</dd>
+<dt>ضرب مستقیم</dt><dd>Direct product, $G\times H$ — جفت‌ها با عمل مؤلفه‌به‌مؤلفه.</dd>
+</dl>
+</section>
+</main>
+<script>
+window.PAGE_INIT=function(){
+  /* ---------- group models ---------- */
+  function permGroup(perms,labels){const key=p=>p.join(',');const idx={};perms.forEach((p,i)=>idx[key(p)]=i);
+    return {labels,n:perms.length,e:0,mul:(i,j)=>idx[key(perms[j].map(x=>perms[i][x]))]};}
+  const U=[[[1,0],[1,1],[1,2],[1,3]],[[1,1],[-1,0],[1,3],[-1,2]],[[1,2],[-1,3],[-1,0],[1,1]],[[1,3],[1,2],[-1,1],[-1,0]]];
+  const G={
+    Q8:{labels:['1','−1','i','−i','j','−j','k','−k'],n:8,e:0,mul:(a,b)=>{const[s,u]=U[a>>1][b>>1];const neg=(a&1)^(b&1)^(s<0?1:0);return 2*u+neg;}},
+    K4:{labels:['e','a','b','c'],n:4,e:0,mul:(a,b)=>a^b},
+    S3:permGroup([[0,1,2],[1,0,2],[2,1,0],[0,2,1],[1,2,0],[2,0,1]],['e','(12)','(13)','(23)','(123)','(132)']),
+    D8:(function(){const ps=[];for(let k=0;k<4;k++)ps.push([0,1,2,3].map(v=>(v+k)%4));[3,1,2,0].forEach(k=>ps.push([0,1,2,3].map(v=>((k-v)%4+4)%4)));
+      return permGroup(ps,['R0','Rπ/2','Rπ','R3π/2','ρx','ρy','ρ\\','ρ/']);})(),
+    Z12:{labels:[...Array(12).keys()].map(String),n:12,e:0,mul:(a,b)=>(a+b)%12,add:true},
+    U15:(function(){const el=[1,2,4,7,8,11,13,14];return {labels:el.map(String),n:8,e:0,mul:(a,b)=>el.indexOf(el[a]*el[b]%15)};})()
+  };
+  /* ---------- widget 1: centralizer explorer ---------- */
+  const czG=document.getElementById('czG'),czB=document.getElementById('czBtns'),czO=document.getElementById('czOut'),czT=document.getElementById('czTab');
+  function czDraw(){const g=G[czG.value];ALG.cayley(czT,g.labels,g.mul,{e:g.e,sym:'·'});
+    const Z=[];for(let a=0;a<g.n;a++){let ok=true;for(let x=0;x<g.n;x++)if(g.mul(a,x)!==g.mul(x,a))ok=false;if(ok)Z.push(g.labels[a]);}
+    czB.innerHTML='';g.labels.forEach((l,a)=>{const b=document.createElement('button');b.textContent=l;b.onclick=()=>pick(a,b);czB.appendChild(b);});
+    czO.textContent='Z(G) = { '+Z.join(', ')+' }';
+    function pick(a,btn){[...czB.children].forEach(c=>c.classList.remove('on'));btn.classList.add('on');
+      const C=[];for(let x=0;x<g.n;x++)if(g.mul(a,x)===g.mul(x,a))C.push(x);
+      czT.querySelectorAll('td').forEach(td=>{const i=+td.dataset.i,j=+td.dataset.j;td.classList.toggle('cz',(i===a&&C.includes(j))||(j===a&&C.includes(i)));});
+      const ths=czT.querySelectorAll('tr:first-child th');ths.forEach((th,k)=>th.classList.toggle('cz',k>0&&C.includes(k-1)));
+      czO.textContent='C('+g.labels[a]+') = { '+C.map(x=>g.labels[x]).join(', ')+' }   |C| = '+C.length+'\nZ(G) = { '+Z.join(', ')+' }'+(C.length===g.n?'   → '+g.labels[a]+' ∈ Z(G)':'');}
+  }
+  czG.onchange=czDraw;czDraw();
+  /* ---------- widget 2: generated subgroup ---------- */
+  const gnG=document.getElementById('gnG'),gnB=document.getElementById('gnBtns'),gnO=document.getElementById('gnOut');let sel=new Set();
+  function gnCompute(){const g=G[gnG.value];const S=[...sel];
+    if(!S.length){gnO.textContent='⟨∅⟩ = { '+g.labels[g.e]+' }   (هیچ عضوی انتخاب نشده)';return;}
+    const word={};word[g.e]='e';const order=[g.e];let frontier=[];
+    S.forEach(s=>{if(!(s in word)){word[s]=g.labels[s];order.push(s);frontier.push(s);}});
+    while(frontier.length){const nf=[];frontier.forEach(x=>S.forEach(s=>{const y=g.mul(x,s);if(!(y in word)){word[y]=word[x]+(g.add?' + ':'·')+g.labels[s];order.push(y);nf.push(y);}}));frontier=nf;}
+    const lines=order.map(x=>g.labels[x].padEnd(6)+' = '+word[x]);
+    gnO.textContent='⟨ '+S.map(s=>g.labels[s]).join(', ')+' ⟩  has '+order.length+' of '+g.n+' elements'+(order.length===g.n?'  → generating set of G!':'')+'\n'+lines.join('\n');}
+  function gnDraw(){const g=G[gnG.value];sel=new Set();gnB.innerHTML='';
+    g.labels.forEach((l,a)=>{const b=document.createElement('button');b.textContent=l;b.onclick=()=>{if(sel.has(a))sel.delete(a);else sel.add(a);b.classList.toggle('on');gnCompute();};gnB.appendChild(b);});gnCompute();}
+  gnG.onchange=gnDraw;document.getElementById('gnClr').onclick=gnDraw;gnDraw();
+  /* ---------- clocks ---------- */
+  const ck=document.getElementById('clk');const d1=document.createElement('div'),d2=document.createElement('div');ck.appendChild(d1);ck.appendChild(d2);
+  ALG.clock(d1,8,{highlight:[0,1,2,3,4,5,6,7],arrows:[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,7],[7,0]],size:170});
+  ALG.clock(d2,8,{highlight:[0,2,4,6],arrows:[[0,2],[2,4],[4,6],[6,0]],size:170});
+};
+</script>
+</body></html>

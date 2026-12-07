@@ -293,6 +293,7 @@ $$e\;=\;e\cdot f\;=\;f.$$
 <button class="btn ghost" id="labR">جدول تصادفی</button></div>
 <div id="labT" class="lab"></div>
 <div class="verdict" id="labV"></div>
+<p style="font-size:.9em;color:var(--ink-2)">نکته‌ی جالب: همان فرمول $x^2y$ که روی $\mathbb{Q}$ شرکت‌پذیر نبود، به پیمانه‌ی ۳ شرکت‌پذیر می‌شود (چون آن‌جا $x^4=x^2$ است). پس «شرکت‌پذیر بودن» ویژگیِ <b>عمل و مجموعه با هم</b> است، نه فقط فرمول.</p>
 </div>
 </section>
 
@@ -317,7 +318,7 @@ $$e'\;\overset{(1)}{=}\;e\cdot e'\;\overset{(2)}{=}\;e.$$
 <li>$(\mathbb{Z},\times)$ تکوار است، با عضو خنثی $1$.</li>
 <li>$(\mathbb{Z},-)$ تکوار <b>نیست</b>: عضو خنثی چپ ندارد (عضو خنثی راستش $0$ است)، و اصلاً نیم‌گروه هم نیست؛ فاقد خاصیت شرکت‌پذیری است: $(a-b)-c\neq a-(b-c)$.</li>
 <li>$(\mathbb{Q}^{+},\div)$ تکوار <b>نیست</b>؛ این هم نیم‌گروه نیست و فاقد خاصیت شرکت‌پذیری است:
-$$(a\div b)\div c=\frac{a}{bc}\neq \frac{ac}{b}=a\div(b\div c)\quad(\text{مثلاً } a=b=1,\ c=2).$$</li>
+$$(a\div b)\div c=\frac{a}{bc}\neq \frac{ac}{b}=a\div(b\div c)$$ (مثلاً با $a=b=1,\ c=2$ سمت چپ $\tfrac12$ و سمت راست $2$ است).</li>
 <li>(از کتاب) $(\mathbb{N},+)$ نیم‌گروه است ولی تکوار نیست ($0\notin\mathbb{N}$)؛ و $(\mathbb{N},\max)$ تکوار است با خنثی $1$.</li>
 </ul>
 </div>
@@ -750,7 +751,7 @@ $$(a\ast b)\ast x=a\ast(b\ast x)=a\ast(x\ast b)=(a\ast x)\ast b=(x\ast a)\ast b=
 
 <div class="problem"><div class="pt">تمرین ۱۰ (کتاب، مسئله‌ی ۱۲) <span class="lvl hard">سخت</span></div>
 <p>فرض کنید (الف) $e\in S$ عضو خنثی راست برای $(S,\ast)$ باشد، و (ب) برای هر $a,b,c$: $(a\ast b)\ast c=(c\ast a)\ast b$. ثابت کنید $(S,\ast)$ یک نیم‌گروه جابه‌جایی است.</p>
-<details><summary>راهنما</summary><div class="inner">در (ب) قرار بده $b=e$ و بعد $c=e$… در واقع $a\ast b=(a\ast e)\ast b$ را با (ب) بازنویسی کن.</div></details>
+<details><summary>راهنما</summary><div class="inner">چون $e$ همانی راست است، $a\ast b=(a\ast e)\ast b$؛ حالا این را با (ب) بازنویسی کن. برای شرکت‌پذیری، (ب) را با یک ترتیب مناسب از $a,b,c$ به کار ببر و از جابه‌جایی کمک بگیر.</div></details>
 <details><summary>راه‌حل کامل</summary><div class="inner">
 <p><b>جابه‌جایی:</b> $a\ast b\overset{\text{(a)}}{=}(a\ast e)\ast b\overset{\text{(b)}}{=}(b\ast a)\ast e\overset{\text{(a)}}{=}b\ast a$. (در گام وسط (ب) را با سه‌تایی $(a,e,b)$ به کار بردیم: $(a\ast e)\ast b=(b\ast a)\ast e$.)</p>
 <p><b>شرکت‌پذیری:</b> (ب) با سه‌تایی $(b,c,a)$: $(b\ast c)\ast a=(a\ast b)\ast c$. با جابه‌جایی، سمت چپ $=a\ast(b\ast c)$. پس $a\ast(b\ast c)=(a\ast b)\ast c$. <span class="qed">∎</span></p>
