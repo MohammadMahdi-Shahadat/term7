@@ -604,7 +604,7 @@ window.PAGE_INIT=function(){
   let phi=0;for(let k=1;k<=m;k++)if(ALG.gcd(k,m)===1)phi++;
   if(ALG.gcd(a,m)!==1){eo.innerHTML=`$(${a},${m})=${ALG.gcd(a,m)}\\ne1$؛ پس $\\bar a\\notin U(${m})$ و قضیه‌ی اویلر به کار نمی‌آید. ($\\varphi(${m})=${phi}$)`;ALG.render(eo);return;}
   const r=ALG.mod(a,m);let p=r,k=1,seq=[p];while(p!==1&&k<400){p=(p*r)%m;k++;seq.push(p);}
-  eo.innerHTML=`$\\varphi(${m})=${phi}$. توان‌های $${a}$ به پیمانه‌ی $${m}$: <bdi dir="ltr">${seq.join(', ')}</bdi><br>`+
+  eo.innerHTML=`$\\varphi(${m})=${phi}$. توان‌های $${a}$ به پیمانه‌ی $${m}$:<br><bdi dir="ltr">${seq.join(', ')}</bdi><br>`+
    `مرتبه‌ی $\\bar{${a}}$ در $U(${m})$ برابر $${k}$ است و $${k}\\mid ${phi}$ (چون $${phi}=${k}\\cdot ${phi/k}$). پس $${a}^{${phi}}\\equiv1\\pmod{${m}}$ ✓`;
   ALG.render(eo);}
  em.addEventListener('input',eu);ea.addEventListener('input',eu);eu();

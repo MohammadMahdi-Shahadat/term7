@@ -54,7 +54,7 @@
  <line x1="82" y1="66" x2="133" y2="88" stroke="var(--teal)" stroke-width="2.5" marker-end="url(#m1)"/>
  <line x1="82" y1="134" x2="133" y2="112" stroke="var(--teal)" stroke-width="2.5" marker-end="url(#m1)"/>
  <line x1="227" y1="100" x2="262" y2="100" stroke="var(--teal)" stroke-width="2.5" marker-end="url(#m1)"/>
- <circle cx="295" cy="100" r="30" fill="var(--paper)" stroke="var(--amber)" stroke-width="2.5"/><text x="295" y="106" text-anchor="middle" font-size="16" fill="var(--ink)">a∗b</text>
+ <circle cx="295" cy="100" r="30" fill="var(--paper)" stroke="var(--amber)" stroke-width="2.5"/><text x="295" y="106" text-anchor="middle" font-size="16" fill="var(--ink)" direction="ltr">a∗b</text>
  <text x="180" y="168" text-anchor="middle" font-size="13" fill="var(--ink-2)">دو ورودی از S ← یک خروجی که آن هم در S است</text>
 </svg>
 <figcaption>شکل ۱. عمل دوتایی: به هر جفت مرتب $(a,b)$ از عضوهای $S$ دقیقاً یک عضو $a\ast b$ از خودِ $S$ نسبت داده می‌شود.</figcaption>
@@ -194,8 +194,8 @@ $$\forall a,b,c\in S:\qquad (a\cdot b)\cdot c=a\cdot (b\cdot c).$$
 <svg viewBox="0 0 360 170" width="100%" role="img" aria-label="دو راه ترکیب سه عضو">
  <defs><marker id="m2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--ink-3)"/></marker></defs>
  <g font-size="15" text-anchor="middle" fill="var(--ink)">
- <text x="90" y="24" fill="var(--sky)">راه ۱: (a·b)·c</text>
- <text x="270" y="24" fill="var(--rose)">راه ۲: a·(b·c)</text>
+ <text x="120" y="24" fill="var(--sky)">راه ۱:</text><text x="70" y="24" fill="var(--sky)" direction="ltr">(a·b)·c</text>
+ <text x="300" y="24" fill="var(--rose)">راه ۲:</text><text x="250" y="24" fill="var(--rose)" direction="ltr">a·(b·c)</text>
  <circle cx="40" cy="55" r="15" fill="var(--paper)" stroke="var(--sky)" stroke-width="2"/><text x="40" y="60">a</text>
  <circle cx="90" cy="55" r="15" fill="var(--paper)" stroke="var(--sky)" stroke-width="2"/><text x="90" y="60">b</text>
  <circle cx="140" cy="55" r="15" fill="var(--paper)" stroke="var(--sky)" stroke-width="2"/><text x="140" y="60">c</text>
@@ -210,7 +210,7 @@ $$\forall a,b,c\in S:\qquad (a\cdot b)\cdot c=a\cdot (b\cdot c).$$
  <ellipse cx="260" cy="145" rx="40" ry="16" fill="var(--amber)" fill-opacity=".25" stroke="var(--amber)" stroke-width="2"/><text x="260" y="150" font-size="13">جواب</text>
  <line x1="274" y1="70" x2="288" y2="85" stroke="var(--ink-3)" marker-end="url(#m2)"/><line x1="316" y1="70" x2="302" y2="85" stroke="var(--ink-3)" marker-end="url(#m2)"/>
  <line x1="288" y1="115" x2="272" y2="129" stroke="var(--ink-3)" marker-end="url(#m2)"/><line x1="222" y1="70" x2="248" y2="129" stroke="var(--ink-3)" marker-end="url(#m2)"/>
- <text x="180" y="150" font-size="22" fill="var(--green)">=?</text>
+ <text x="180" y="150" font-size="22" fill="var(--green)" direction="ltr">=?</text>
  </g>
 </svg>
 <figcaption>شکل ۴. شرکت‌پذیری: دو مسیر مختلف برای ترکیب $a,b,c$ (به همان ترتیب) باید به یک جواب برسند.</figcaption>
@@ -267,9 +267,9 @@ $$\forall x\in S:\qquad e\cdot x=x.$$
  <circle cx="140" cy="80" r="6" fill="var(--sky)"/><text x="140" y="105">a</text>
  <circle cx="250" cy="80" r="6" fill="var(--rose)"/><text x="250" y="105">b</text>
  <path d="M140,70 C175,30 215,30 250,70" fill="none" stroke="var(--amber)" stroke-width="2"/>
- <text x="195" y="32" fill="var(--amber)">max{a,b} = b</text>
+ <text x="195" y="32" fill="var(--amber)" direction="ltr">max{a,b} = b</text>
  <path d="M40,70 C70,45 110,45 140,70" fill="none" stroke="var(--green)" stroke-width="2" stroke-dasharray="4 3"/>
- <text x="90" y="44" fill="var(--green)">max{0,a} = a</text>
+ <text x="90" y="44" fill="var(--green)" direction="ltr">max{0,a} = a</text>
  </g>
 </svg>
 <figcaption>شکل ۵. در $(\mathbb{Q}^{\ge0},\max)$، $0$ کوچک‌ترین عضو است و بنابراین هرگز «برنده‌ی» ماکسیمم نمی‌شود: $\max\{0,a\}=a$. در $\mathbb{Q}^{+}$ کوچک‌ترین عضو وجود ندارد، پس همانی هم ندارد.</figcaption>
@@ -401,14 +401,13 @@ $$(a\cdot b)\cdot b^{-1}=a\cdot(b\cdot b^{-1})=a\cdot e=a$$
  <text x="180" y="72" fill="var(--teal)">نیم‌گروه</text>
  <ellipse cx="180" cy="148" rx="85" ry="50" fill="var(--amber)" fill-opacity=".15" stroke="var(--amber)" stroke-width="2"/>
  <text x="180" y="122" fill="var(--amber)">تکوار</text>
- <text x="180" y="146" fill="var(--ink)" font-size="12">(ℤ,+) · (ℤ,×) · (ℚ≥0,max)</text>
- <text x="180" y="96" fill="var(--ink)" font-size="12">(ℕ,+) · (ℝ, a·b=b) · (𝒫(X),∩)</text>
- <text x="60" y="130" fill="var(--ink)" font-size="12">(ℤ,−)</text>
- <text x="300" y="130" fill="var(--ink)" font-size="12">(ℚ⁺,÷)</text>
- <text x="180" y="176" fill="var(--ink-2)" font-size="11">هسته: تکوارهایی که هر عضوشان وارون‌پذیر است</text>
- </g>
+ <text x="180" y="146" fill="var(--ink)" font-size="12" direction="ltr">(ℤ,+) · (ℤ,×) · (ℚ≥0,max)</text><text x="180" y="166" fill="var(--ink)" font-size="12" direction="ltr">(𝒫(X),∩) · (ℕ,max)</text>
+ <text x="180" y="96" fill="var(--ink)" font-size="12" direction="ltr">(ℕ,+) · (ℝ, a·b=b) · (ℚ⁺,max)</text>
+ <text x="60" y="130" fill="var(--ink)" font-size="12" direction="ltr">(ℤ,−)</text>
+ <text x="300" y="130" fill="var(--ink)" font-size="12" direction="ltr">(ℚ⁺,÷)</text>
+  </g>
 </svg>
-<figcaption>شکل ۷. هر تکوار یک نیم‌گروه است و هر نیم‌گروه یک مجموعه با عمل؛ ولی برعکس نه. ($(\mathcal{P}(X),\cap)$ در واقع تکوار است با خنثی $X$؛ ولی در جزوه فقط نیم‌گروه بودنش بررسی شد.) تکوارهایی که همه‌ی عضوهایشان وارون‌پذیر باشند، در جلسه‌ی بعد نام «گروه» می‌گیرند.</figcaption>
+<figcaption>شکل ۷. هر تکوار یک نیم‌گروه است و هر نیم‌گروه یک مجموعه با عمل؛ ولی برعکس نه. ($(\mathcal{P}(X),\cap)$ در جزوه به عنوان نیم‌گروه آمد؛ در واقع تکوار هم هست، با خنثی $X$؛ تمرین کلاس ۳ را ببین. $(\mathbb{Z},-)$ و $(\mathbb{Q}^{+},\div)$ حتی نیم‌گروه نیستند.) تکوارهایی که همه‌ی عضوهایشان وارون‌پذیر باشند، در جلسه‌ی بعد نام «گروه» می‌گیرند.</figcaption>
 </figure>
 </section>
 
