@@ -1,0 +1,695 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>جلسه 13 · قضیه‌های دوم و سوم یکریختی، خودریختی‌ها و قضیه‌ی کوشی</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css"><link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/katex/katex.min.js"></script><script defer src="assets/katex/auto-render.min.js"></script><script defer src="assets/app.js"></script>
+</head>
+<body data-session="13">
+<main>
+<section class="hero">
+  <div class="kicker">جلسه‌ی ۱۳ کلاس · جزوه‌ی ۱۳</div>
+  <h1>قضیه‌های دوم و سوم یکریختی، خودریختی‌ها و قضیه‌ی کوشی</h1>
+  <p class="lead">جلسه‌ی قبل «قضیه‌ی اول یکریختی» را ثابت کردیم: هر همریختی $\varphi$، گروه را با «فشردن هسته» به تصویرش تبدیل می‌کند. امروز می‌بینیم این یک قضیه مثل یک کلید همه‌کاره است: با آن قضیه‌ی دوم و سوم یکریختی را تقریباً بی‌زحمت ثابت می‌کنیم. بعد به «تقارن‌های خودِ یک گروه» یعنی خودریختی‌ها می‌رسیم، گروه $\mathrm{Aut}(G)$ و زیرگروه نرمال $\mathrm{Inn}(G)$ را می‌سازیم و ثابت می‌کنیم $\mathrm{Inn}(G)\cong G/Z(G)$. جلسه با یک قضیه‌ی زیبا تمام می‌شود: در هر گروه آبلی متناهی، اگر عدد اول $p$ مرتبه‌ی گروه را بشمارد، حتماً عضوی از مرتبه‌ی $p$ هست (قضیه‌ی کوشی).</p>
+  <div class="meta"><span>⏱ زمان پیشنهادی: ۱۵۰ دقیقه</span><span>📒 منبع: جزوه‌ی جلسه‌ی ۱۳ کلاس دکتر پورنکی (+ فصل ۸ کتاب)</span><span>🗓 تاریخ جزوه: ۱۴۰۵/۸/۱۶</span></div>
+  <div class="goals"><b>بعد از این جلسه باید بتوانی:</b><ul>
+    <li>قضیه‌ی دوم یکریختی $NH/N\cong H/(H\cap N)$ و قضیه‌ی سوم $(G/K)/(H/K)\cong G/H$ را با «ساختن یک همریختی پوشا و حساب هسته‌اش» ثابت کنی.</li>
+    <li>برای زیرگروه‌های $m\mathbb{Z}$ و $n\mathbb{Z}$ نشان دهی $m\mathbb{Z}+n\mathbb{Z}=(m,n)\mathbb{Z}$ و $m\mathbb{Z}\cap n\mathbb{Z}=[m,n]\mathbb{Z}$.</li>
+    <li>$\mathrm{Aut}(G)$ را تعریف کنی، ثابت کنی گروه است و $\mathrm{Aut}(\mathbb{Z}_3)$ را پیدا کنی.</li>
+    <li>خودریختی داخلی $\varphi_a(x)=axa^{-1}$ را بشناسی و ثابت کنی $\mathrm{Inn}(G)\trianglelefteq \mathrm{Aut}(G)$ و $\mathrm{Inn}(G)\cong G/Z(G)$.</li>
+    <li>لم «بالا بردن مرتبه از $G/N$ به $G$» و قضیه‌ی کوشی برای گروه‌های آبلی متناهی را با استقرا ثابت کنی.</li>
+  </ul></div>
+  <nav class="toc"></nav>
+</section>
+
+<!-- ========== 1 ========== -->
+<section id="s1"><h2><span class="num">۱</span> شهود: «فشردن» گروه از دو راه</h2>
+<div class="box story"><div class="bt">📖 قصه‌ی کلاس و گروه‌بندی</div>
+<p>یک مدرسه را تصور کن. دانش‌آموزان را یک بار «بر اساس کلاس» گروه‌بندی می‌کنیم (هر کلاس یک بلوک) و یک بار «بر اساس پایه» (هر پایه چند کلاس دارد). حالا اگر اول دانش‌آموزان را در کلاس‌ها جمع کنیم و بعد کلاس‌ها را در پایه‌ها، نتیجه همان است که از اول دانش‌آموزان را مستقیم در پایه‌ها جمع کنیم. این دقیقاً حرف <b>قضیه‌ی سوم یکریختی</b> است: «فشردن دومرحله‌ای = فشردن یک‌مرحله‌ای».</p>
+<p><b>قضیه‌ی دوم</b> هم یک داستان شبیه دارد: یک زیرگروه $H$ را می‌گیریم و آن را با «عینکِ» $N$ نگاه می‌کنیم (یعنی عضوهایی را که فقط در $N$ فرق دارند یکی می‌گیریم). آنچه می‌بینیم همان $NH/N$ است؛ و آنچه از $H$ «گم» شده دقیقاً بخشی از $H$ است که داخل $N$ افتاده، یعنی $H\cap N$.</p>
+<p>و <b>خودریختی</b>؟ مثل اینکه برچسب‌های اعضای گروه را جابه‌جا کنیم طوری که جدول ضرب «همان شکل» بماند؛ یک تقارنِ خودِ گروه.</p>
+</div>
+<figure class="fig">
+<svg viewBox="0 0 340 230" width="100%" style="max-width:340px" role="img" aria-label="نمودار لوزی قضیه‌ی دوم یکریختی">
+  <ellipse cx="170" cy="118" rx="160" ry="108" fill="var(--paper)" stroke="var(--line)" stroke-width="2"/>
+  <g stroke="var(--ink)" stroke-width="1.6" opacity=".6">
+    <line x1="170" y1="42" x2="170" y2="62"/>
+    <line x1="160" y1="80" x2="92" y2="122"/><line x1="180" y1="80" x2="248" y2="122"/>
+    <line x1="92" y1="140" x2="160" y2="182"/><line x1="248" y1="140" x2="180" y2="182"/>
+  </g>
+  <line x1="160" y1="80" x2="92" y2="122" stroke="var(--teal)" stroke-width="4" opacity=".75"/>
+  <line x1="248" y1="140" x2="180" y2="182" stroke="var(--teal)" stroke-width="4" opacity=".75"/>
+  <text x="170" y="36" text-anchor="middle" font-size="16" fill="var(--ink)" font-style="italic">G</text>
+  <text x="170" y="76" text-anchor="middle" font-size="16" fill="var(--accent)" font-weight="700" font-style="italic">NH</text>
+  <text x="82" y="136" text-anchor="middle" font-size="16" fill="var(--rose)" font-weight="700" font-style="italic">N</text>
+  <text x="258" y="136" text-anchor="middle" font-size="16" fill="var(--sky)" font-weight="700" font-style="italic">H</text>
+  <text x="170" y="198" text-anchor="middle" font-size="15" fill="var(--amber)" font-weight="700" font-style="italic">H∩N</text>
+  <text x="104" y="96" text-anchor="middle" font-size="11" fill="var(--teal)">NH/N</text>
+  <text x="236" y="176" text-anchor="middle" font-size="11" fill="var(--teal)">H/(H∩N)</text>
+  <text x="170" y="128" text-anchor="middle" font-size="12" fill="var(--teal)" font-weight="700">≅</text>
+</svg>
+<figcaption>شکل ۱ — «لوزی» قضیه‌ی دوم یکریختی (همان شکلی که در جزوه کشیده شده). دو ضلعِ موازیِ پررنگ، گروه‌های خارج‌قسمتیِ یکریخت‌اند: $NH/N\cong H/(H\cap N)$.</figcaption>
+</figure>
+</section>
+
+<!-- ========== 2 ========== -->
+<section id="s2"><h2><span class="num">۲</span> یادآوری: قضیه‌ی اول یکریختی</h2>
+<div class="box thm"><div class="bt">قضیه (قضیه‌ی اول یکریختی)</div>
+اگر $\varphi:G\to H$ یک همریختی باشد، آنگاه $\ker\varphi\trianglelefteq G$ و
+$$\frac{G}{\ker\varphi}\cong \mathrm{Im}\,\varphi .$$
+</div>
+<p><b>یعنی چه؟</b> هر همریختی، عضوهایی را که تصویر یکسان دارند «یکی می‌کند». این یکی‌کردن دقیقاً یعنی رفتن به هم‌دسته‌های هسته. پس «گروه $G$ بعد از فشرده شدن هسته» همان «تصویر» است.</p>
+<div class="box tech"><div class="bt">🧰 دستورالعمل استفاده (الگوی همه‌ی اثبات‌های امروز)</div>
+برای ثابت کردن $\dfrac{A}{B}\cong C$:
+<ol><li>یک تابع $\varphi:A\to C$ تعریف کن (اگر دامنه از هم‌دسته‌ها ساخته شده، <b>خوش‌تعریفی</b> را چک کن).</li>
+<li>نشان بده $\varphi$ <b>همریختی</b> است.</li>
+<li>نشان بده $\varphi$ <b>پوشا</b> است، پس $\mathrm{Im}\,\varphi=C$.</li>
+<li>$\ker\varphi$ را حساب کن و نشان بده برابر $B$ است.</li>
+<li>قضیه‌ی اول یکریختی: $A/B=A/\ker\varphi\cong\mathrm{Im}\,\varphi=C$.</li></ol>
+</div>
+<div class="box ex"><div class="bt">مثال (از جزوه): دترمینان</div>
+تابع $\varphi:GL_n(\mathbb{R})\to\mathbb{R}^{*}$ با ضابطه‌ی $\varphi(A)=\det(A)$ همریختی است چون $\det(AB)=\det A\,\det B$. پوشاست: برای هر $a\neq 0$ ماتریس قطری $\mathrm{diag}(a,1,\dots,1)$ دترمینان $a$ دارد. هسته‌اش
+$$\ker\varphi=\{A\in GL_n(\mathbb{R}) \mid \det A=1\}=SL_n(\mathbb{R}).$$
+پس طبق قضیه‌ی اول یکریختی
+$$\frac{GL_n(\mathbb{R})}{SL_n(\mathbb{R})}\cong\mathbb{R}^{*}.$$
+(اینجا $\mathbb{R}^{*}=\mathbb{R}\setminus\{0\}$ با ضرب است.)
+</div>
+</section>
+
+<!-- ========== 3 ========== -->
+<section id="s3"><h2><span class="num">۳</span> قضیه‌ی دوم یکریختی</h2>
+<div class="box thm"><div class="bt">قضیه (قضیه‌ی دوم یکریختی — قضیه‌ی ۷.۸ کتاب)</div>
+فرض کنید $G$ یک گروه، $H\le G$ و $N\trianglelefteq G$. آنگاه $NH\le G$، $N\trianglelefteq NH$، $H\cap N\trianglelefteq H$ و
+$$\frac{NH}{N}\cong\frac{H}{H\cap N}.$$
+</div>
+<p><b>یعنی چه؟</b> $NH=\{nh\mid n\in N,\ h\in H\}$ کوچک‌ترین زیرگروهی است که هم $N$ و هم $H$ را دارد. اگر $NH$ را «به پیمانه‌ی $N$» نگاه کنیم، فقط بخش $H$ آن اهمیت دارد (چون بخش $N$ در هم‌دسته گم می‌شود). ولی عضوهایی از $H$ که خودشان در $N$ هستند هم گم می‌شوند؛ این همان $H\cap N$ است.</p>
+<p><b>چرا اول باید $NH$ زیرگروه باشد؟</b> چون $N$ نرمال است، برای هر $h$ داریم $hN=Nh$، پس $NH=HN$؛ و از جلسه‌ی ۴ می‌دانیم «$HK$ زیرگروه است اگر و فقط اگر $HK=KH$». همچنین $N$ در کل $G$ نرمال است، پس در $NH$ هم نرمال است و $NH/N$ معنی دارد.</p>
+<details class="proof"><summary>اثبات (همان مسیر جزوه)</summary><div class="inner">
+<p><b>تعریف تابع.</b> تعریف می‌کنیم
+$$\varphi:H\to\frac{NH}{N},\qquad \varphi(h)=hN .$$
+چون $h=eh\in NH$، $hN$ واقعاً یک هم‌دسته در $NH/N$ است. دامنه خود $H$ است (نه هم‌دسته‌ها) پس خوش‌تعریفی مشکلی ندارد.</p>
+<p><b>همریختی.</b> برای $a,b\in H$:
+$$\varphi(ab)=abN=(aN)(bN)=\varphi(a)\varphi(b).$$</p>
+<p><b>پوشایی.</b> یک عضو دلخواه $NH/N$ به شکل $xN$ با $x\in NH$ است. چون $NH=HN$، می‌توان نوشت $x=hn$ با $h\in H,\ n\in N$. پس $xN=hnN=hN=\varphi(h)$. بنابراین $\mathrm{Im}\,\varphi=NH/N$.</p>
+<p><b>هسته.</b> عضو همانی $NH/N$ خود $N$ است:
+$$\ker\varphi=\{x\in H\mid \varphi(x)=e_{NH/N}\}=\{x\in H\mid xN=N\}=\{x\in H\mid x\in N\}=H\cap N .$$</p>
+<p><b>نتیجه.</b> هسته‌ی هر همریختی نرمال است، پس $H\cap N\trianglelefteq H$، و طبق قضیه‌ی اول یکریختی
+$$\frac{H}{H\cap N}=\frac{H}{\ker\varphi}\cong\mathrm{Im}\,\varphi=\frac{NH}{N}.$$<span class="qed">∎</span></p>
+</div></details>
+
+<h3>مثال جزوه: زیرگروه‌های $\mathbb{Z}$</h3>
+<div class="box ex"><div class="bt">مثال: $\dfrac{(m,n)\mathbb{Z}}{m\mathbb{Z}}\cong\dfrac{n\mathbb{Z}}{[m,n]\mathbb{Z}}$</div>
+<p>فرض کنید $m,n\in\mathbb{N}$. ($(m,n)$ یعنی ب.م.م و $[m,n]$ یعنی ک.م.م.) قرار دهید
+$$G=\mathbb{Z},\qquad N=m\mathbb{Z},\qquad H=n\mathbb{Z}.$$
+$\mathbb{Z}$ آبلی است، پس $N$ نرمال است. نماد عمل جمع است، پس «$NH$» یعنی $N+H=\{a+b\mid a\in N,\ b\in H\}$.</p>
+<p><b>اشتراک:</b>
+$$H\cap N=\{x\in\mathbb{Z}\mid n\mid x \ \wedge\ m\mid x\}=\{x\mid [m,n]\mid x\}=[m,n]\mathbb{Z}.$$
+(هر مضرب مشترک $m$ و $n$ مضربی از ک.م.م است، و برعکس.)</p>
+<p><b>مجموع:</b> $NH=m\mathbb{Z}+n\mathbb{Z}=(m,n)\mathbb{Z}$ — این را جزوه با «دلیل؟» از ما خواسته؛ اثبات کامل در <a href="#s9">تمرین کلاس ۱</a>.</p>
+<p>حالا قضیه‌ی دوم یکریختی می‌گوید
+$$\frac{NH}{N}\cong\frac{H}{H\cap N}\ \Longrightarrow\ \frac{(m,n)\mathbb{Z}}{m\mathbb{Z}}\cong\frac{n\mathbb{Z}}{[m,n]\mathbb{Z}}.$$</p>
+<p><b>نمونه‌ی عددی:</b> $m=18,\ n=24$: $(18,24)=6$ و $[18,24]=72$، پس
+$$\frac{6\mathbb{Z}}{18\mathbb{Z}}\cong\frac{24\mathbb{Z}}{72\mathbb{Z}},$$
+و هر دو گروه دوری از مرتبه‌ی ۳ هستند: $\{18\mathbb{Z},\ 6+18\mathbb{Z},\ 12+18\mathbb{Z}\}$ و $\{72\mathbb{Z},\ 24+72\mathbb{Z},\ 48+72\mathbb{Z}\}$.</p>
+</div>
+<figure class="fig">
+<svg viewBox="0 0 340 190" width="100%" style="max-width:340px" role="img" aria-label="لوزی برای زیرگروه‌های Z">
+  <g stroke="var(--ink)" stroke-width="1.6" opacity=".55">
+    <line x1="170" y1="36" x2="90" y2="88"/><line x1="170" y1="36" x2="250" y2="88"/>
+    <line x1="90" y1="108" x2="170" y2="156"/><line x1="250" y1="108" x2="170" y2="156"/>
+  </g>
+  <line x1="170" y1="36" x2="90" y2="88" stroke="var(--teal)" stroke-width="4" opacity=".7"/>
+  <line x1="250" y1="108" x2="170" y2="156" stroke="var(--teal)" stroke-width="4" opacity=".7"/>
+  <rect x="120" y="10" width="100" height="28" rx="14" fill="var(--paper)" stroke="var(--accent)"/>
+  <text x="170" y="29" text-anchor="middle" font-size="13" fill="var(--accent)" font-weight="700">6ℤ = (18,24)ℤ</text>
+  <rect x="45" y="86" width="90" height="26" rx="13" fill="var(--paper)" stroke="var(--rose)"/>
+  <text x="90" y="104" text-anchor="middle" font-size="13" fill="var(--rose)" font-weight="700">N = 18ℤ</text>
+  <rect x="205" y="86" width="90" height="26" rx="13" fill="var(--paper)" stroke="var(--sky)"/>
+  <text x="250" y="104" text-anchor="middle" font-size="13" fill="var(--sky)" font-weight="700">H = 24ℤ</text>
+  <rect x="115" y="152" width="110" height="28" rx="14" fill="var(--paper)" stroke="var(--amber)"/>
+  <text x="170" y="171" text-anchor="middle" font-size="13" fill="var(--amber)" font-weight="700">72ℤ = [18,24]ℤ</text>
+  <text x="112" y="58" text-anchor="middle" font-size="11" fill="var(--teal)">اندیس ۳</text>
+  <text x="228" y="140" text-anchor="middle" font-size="11" fill="var(--teal)">اندیس ۳</text>
+</svg>
+<figcaption>شکل ۲ — در $\mathbb{Z}$ هرچه زیرگروه «بزرگ‌تر» باشد، عددش کوچک‌تر است: بالای لوزی ب.م.م و پایینش ک.م.م است. دو ضلع رنگی، اندیس برابر دارند.</figcaption>
+</figure>
+<div class="widget" id="w1"><div class="wt">🔬 آزمایشگاه قضیه‌ی دوم در $\mathbb{Z}$</div>
+<div class="ctl">$m=$ <input type="number" id="w1m" value="18" min="1" max="60"> $n=$ <input type="number" id="w1n" value="24" min="1" max="60"></div>
+<div class="out" id="w1o"></div>
+<p style="font-size:.9em">یکریختی دوطرفه این است: هم‌دسته‌ی $nt+[m,n]\mathbb{Z}$ در سمت راست به هم‌دسته‌ی $nt+m\mathbb{Z}$ در سمت چپ می‌رود (همان $\varphi(h)=h+N$).</p>
+</div>
+</section>
+
+<!-- ========== 4 ========== -->
+<section id="s4"><h2><span class="num">۴</span> قضیه‌ی سوم یکریختی</h2>
+<div class="box thm"><div class="bt">قضیه (قضیه‌ی سوم یکریختی — قضیه‌ی ۸.۸ کتاب)</div>
+فرض کنید $G$ یک گروه است، $H,K\trianglelefteq G$ و $K\subseteq H$. آنگاه $K\trianglelefteq H$، $H/K\trianglelefteq G/K$ و
+$$\frac{G/K}{H/K}\cong\frac{G}{H}.$$
+</div>
+<p><b>یعنی چه؟</b> «کسرها ساده می‌شوند»، درست مثل $\dfrac{a/c}{b/c}=\dfrac{a}{b}$. در زبان مدرسه: اول دانش‌آموزان را کلاس‌بندی کن ($G/K$)، بعد کلاس‌ها را پایه‌بندی کن؛ مثل این است که مستقیم پایه‌بندی کرده باشی ($G/H$).</p>
+<figure class="fig">
+<svg viewBox="0 0 340 170" width="100%" style="max-width:340px" role="img" aria-label="هم‌دسته‌های K داخل هم‌دسته‌های H">
+  <g font-size="11" text-anchor="middle">
+    <rect x="10" y="20" width="100" height="120" rx="12" fill="var(--paper)" stroke="var(--teal)" stroke-width="2.5"/>
+    <rect x="120" y="20" width="100" height="120" rx="12" fill="var(--paper)" stroke="var(--teal)" stroke-width="2.5"/>
+    <rect x="230" y="20" width="100" height="120" rx="12" fill="var(--paper)" stroke="var(--teal)" stroke-width="2.5"/>
+    <text x="60" y="14" fill="var(--teal)" font-weight="700">H</text>
+    <text x="170" y="14" fill="var(--teal)" font-weight="700">aH</text>
+    <text x="280" y="14" fill="var(--teal)" font-weight="700">bH</text>
+    <g fill="var(--amber)" opacity=".35">
+      <rect x="20" y="30" width="80" height="30" rx="7"/><rect x="20" y="65" width="80" height="30" rx="7"/><rect x="20" y="100" width="80" height="30" rx="7"/>
+      <rect x="130" y="30" width="80" height="30" rx="7"/><rect x="130" y="65" width="80" height="30" rx="7"/><rect x="130" y="100" width="80" height="30" rx="7"/>
+      <rect x="240" y="30" width="80" height="30" rx="7"/><rect x="240" y="65" width="80" height="30" rx="7"/><rect x="240" y="100" width="80" height="30" rx="7"/>
+    </g>
+    <g fill="var(--ink)">
+      <text x="60" y="50">K</text><text x="60" y="85">h₁K</text><text x="60" y="120">h₂K</text>
+      <text x="170" y="50">aK</text><text x="170" y="85">ah₁K</text><text x="170" y="120">ah₂K</text>
+      <text x="280" y="50">bK</text><text x="280" y="85">bh₁K</text><text x="280" y="120">bh₂K</text>
+    </g>
+    <text x="170" y="162" fill="var(--ink)">بلوک‌های کوچک = اعضای G/K  ·  ستون‌های بزرگ = اعضای G/H</text>
+  </g>
+</svg>
+<figcaption>شکل ۳ — هر هم‌دسته‌ی $H$ از چند هم‌دسته‌ی $K$ تشکیل شده است (چون $K\subseteq H$). ستون اول همان $H/K$ است. تابع $\varphi(aK)=aH$ هر بلوک کوچک را به ستونی که در آن است می‌فرستد.</figcaption>
+</figure>
+<details class="proof"><summary>اثبات (همان مسیر جزوه)</summary><div class="inner">
+<p>$K\trianglelefteq G$ و $K\subseteq H$، پس برای هر $h\in H$ داریم $hKh^{-1}=K$؛ یعنی $K\trianglelefteq H$ و $H/K$ معنی دارد.</p>
+<p><b>تعریف تابع.</b>
+$$\varphi:\frac{G}{K}\to\frac{G}{H},\qquad \varphi(aK)=aH .$$</p>
+<p><b>خوش‌تعریفی.</b> دامنه از هم‌دسته‌ها ساخته شده، پس باید نشان دهیم جواب به «نماینده» بستگی ندارد. اگر $a_1K=a_2K$ آنگاه
+$$a_1^{-1}a_2\in K\ \Longrightarrow\ a_1^{-1}a_2\in H\ \Longrightarrow\ a_1H=a_2H\ \Longrightarrow\ \varphi(a_1K)=\varphi(a_2K).$$
+(گام وسط از $K\subseteq H$ می‌آید.)</p>
+<p><b>همریختی.</b>
+$$\varphi(a_1K\cdot a_2K)=\varphi(a_1a_2K)=a_1a_2H=(a_1H)(a_2H)=\varphi(a_1K)\varphi(a_2K).$$</p>
+<p><b>پوشایی.</b> هر عضو $G/H$ به شکل $aH$ است و $aH=\varphi(aK)$. پس $\mathrm{Im}\,\varphi=G/H$.</p>
+<p><b>هسته.</b>
+$$\ker\varphi=\{aK\in G/K\mid aH=H\}=\{aK\mid a\in H\}=\frac{H}{K}.$$</p>
+<p><b>نتیجه.</b> چون هسته نرمال است، $H/K\trianglelefteq G/K$، و طبق قضیه‌ی اول یکریختی
+$$\frac{G/K}{H/K}=\frac{G/K}{\ker\varphi}\cong\mathrm{Im}\,\varphi=\frac{G}{H}.$$<span class="qed">∎</span></p>
+</div></details>
+<div class="box ex"><div class="bt">مثال کوچک</div>
+$G=\mathbb{Z}$، $H=2\mathbb{Z}$، $K=6\mathbb{Z}$ (چون $6\mathbb{Z}\subseteq 2\mathbb{Z}$). آنگاه $G/K=\mathbb{Z}_6$ و $H/K=\{0,2,4\}$ در $\mathbb{Z}_6$. قضیه‌ی سوم:
+$$\frac{\mathbb{Z}/6\mathbb{Z}}{2\mathbb{Z}/6\mathbb{Z}}\cong\frac{\mathbb{Z}}{2\mathbb{Z}}=\mathbb{Z}_2 .$$
+یعنی اگر در $\mathbb{Z}_6$ عددهای $\{0,2,4\}$ را یکی بگیریم، فقط «زوج/فرد» باقی می‌ماند.
+</div>
+</section>
+
+<!-- ========== 5 ========== -->
+<section id="s5"><h2><span class="num">۵</span> خودریختی‌ها و گروه $\mathrm{Aut}(G)$</h2>
+<div class="box def"><div class="bt">تعریف (خودریختی، اتومورفیسم)</div>
+فرض کنید $G$ یک گروه باشد. هر یکریختی $\varphi:G\to G$ (همریختیِ یک‌به‌یک و پوشا از $G$ به خودش) را یک <b>خودریختی</b> $G$ می‌نامیم. مجموعه‌ی همه‌ی خودریختی‌های $G$ با عمل ترکیب توابع تشکیل گروه می‌دهد که آن را <b>گروه خودریختی‌های</b> $G$ می‌نامیم و با $\mathrm{Aut}(G)$ نمایش می‌دهیم:
+$$\mathrm{Aut}(G)=\{\varphi:G\to G\mid \varphi\ \text{is a bijective homomorphism}\}.$$
+</div>
+<p><b>یعنی چه؟</b> یک خودریختی «برچسب‌ها را عوض می‌کند ولی جدول ضرب را خراب نمی‌کند». عمل گروه $\psi\cdot\varphi=\psi\circ\varphi$ است، عضو همانی $e_{\mathrm{Aut}(G)}=\mathrm{id}$ و وارون $\varphi$ همان تابع وارون $\varphi^{-1}$ است. (اینکه این‌ها واقعاً گروه می‌سازند، <a href="#s9">تمرین کلاس ۲</a> است.)</p>
+<div class="box ex"><div class="bt">مثال (جزوه): $\mathrm{Aut}(\mathbb{Z}_3)=?$</div>
+<p>هر خودریختی باید یک‌به‌یک و پوشا باشد و همانی را به همانی ببرد: $\varphi(0)=0$. پس فقط می‌ماند که $1,2$ به کجا بروند:</p>
+<ul><li>$1\mapsto1,\ 2\mapsto2$: همان $\mathrm{id}$ (فلش‌های سبز در شکل).</li>
+<li>$1\mapsto2,\ 2\mapsto1$: تابع $f$ (فلش‌های قرمز). جزوه با جدول نشان می‌دهد $f$ همریختی است؛ ضابطه‌اش $f(x)=2x$ است.</li></ul>
+<p>چون $f\circ f(x)=4x=x=\mathrm{id}(x)$، داریم $f^{-1}=f$ و
+$$\mathrm{Aut}(\mathbb{Z}_3)=\{\mathrm{id},f\}\cong\mathbb{Z}_2 .$$
+(بررسی کامل همریختی بودن $f$ در <a href="#s9">تمرین کلاس ۳</a>.)</p>
+</div>
+<figure class="fig">
+<svg viewBox="0 0 340 170" width="100%" style="max-width:340px" role="img" aria-label="خودریختی‌های Z3">
+  <defs>
+    <marker id="ag" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="var(--teal)"/></marker>
+    <marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="var(--rose)"/></marker>
+  </defs>
+  <ellipse cx="80" cy="90" rx="45" ry="65" fill="var(--paper)" stroke="var(--line)" stroke-width="2"/>
+  <ellipse cx="260" cy="90" rx="45" ry="65" fill="var(--paper)" stroke="var(--line)" stroke-width="2"/>
+  <text x="80" y="18" text-anchor="middle" font-size="14" fill="var(--ink)">ℤ₃</text>
+  <text x="260" y="18" text-anchor="middle" font-size="14" fill="var(--ink)">ℤ₃</text>
+  <g font-size="15" text-anchor="middle" fill="var(--ink)" font-weight="700">
+    <text x="80" y="55">0</text><text x="80" y="95">1</text><text x="80" y="135">2</text>
+    <text x="260" y="55">0</text><text x="260" y="95">1</text><text x="260" y="135">2</text>
+  </g>
+  <line x1="95" y1="50" x2="243" y2="50" stroke="var(--ink)" stroke-width="2" marker-end="url(#ag)" opacity=".6"/>
+  <line x1="95" y1="86" x2="243" y2="86" stroke="var(--teal)" stroke-width="2" marker-end="url(#ag)"/>
+  <line x1="95" y1="134" x2="243" y2="134" stroke="var(--teal)" stroke-width="2" marker-end="url(#ag)"/>
+  <line x1="95" y1="96" x2="243" y2="126" stroke="var(--rose)" stroke-width="2.2" marker-end="url(#ar)"/>
+  <line x1="95" y1="126" x2="243" y2="96" stroke="var(--rose)" stroke-width="2.2" marker-end="url(#ar)"/>
+  <text x="170" y="40" text-anchor="middle" font-size="11" fill="var(--ink)">0 همیشه به 0 می‌رود</text>
+  <text x="170" y="160" text-anchor="middle" font-size="12"><tspan fill="var(--teal)">سبز: id</tspan>   <tspan fill="var(--rose)">قرمز: f(x)=2x</tspan></text>
+</svg>
+<figcaption>شکل ۴ — دو خودریختی $\mathbb{Z}_3$. فقط جای $1$ و $2$ می‌تواند عوض شود؛ پس $\mathrm{Aut}(\mathbb{Z}_3)$ دو عضو دارد و با $\mathbb{Z}_2$ یکریخت است.</figcaption>
+</figure>
+<div class="widget" id="w2"><div class="wt">🔬 خودریختی‌های $\mathbb{Z}_n$</div>
+<div class="ctl">$n=$ <input type="number" id="w2n" value="8" min="2" max="24"></div>
+<div class="out" id="w2o"></div>
+<p style="font-size:.9em">هر همریختی $\mathbb{Z}_n\to\mathbb{Z}_n$ با $f(1)=k$ معین می‌شود و $f(x)=kx$. این تابع وقتی و فقط وقتی دوسویی است که $(k,n)=1$؛ برای همین $|\mathrm{Aut}(\mathbb{Z}_n)|=\phi(n)$ (کتاب: $\mathrm{Aut}(\mathbb{Z}_n)\cong U(n)$).</p>
+</div>
+</section>
+
+<!-- ========== 6 ========== -->
+<section id="s6"><h2><span class="num">۶</span> خودریختی‌های داخلی و $\mathrm{Inn}(G)$</h2>
+<div class="box def"><div class="bt">تعریف (خودریختی داخلی)</div>
+فرض کنید $G$ یک گروه باشد و $a\in G$. تابع
+$$\varphi_a:G\to G,\qquad \varphi_a(x)=axa^{-1}$$
+یک خودریختی است (<a href="#s9">تمرین کلاس ۴</a>) که آن را <b>خودریختی داخلی القاشده توسط $a$</b> می‌نامیم. مجموعه‌ی همه‌ی خودریختی‌های داخلی $G$ را با $\mathrm{Inn}(G)$ نشان می‌دهیم:
+$$\mathrm{Inn}(G)=\{\varphi_a\mid a\in G\}.$$
+</div>
+<p><b>یعنی چه؟</b> «تزویج با $a$» یعنی از دید $a$ نگاه کردن: اول با $a^{-1}$ به «دستگاه مختصات $a$» برو، کار $x$ را انجام بده، و با $a$ برگرد. این کار ساختار گروه را حفظ می‌کند، پس یک تقارن است — تقارنی که از <b>داخل</b> خود گروه می‌آید.</p>
+<div class="box idea"><div class="bt">💡 نکته‌ی جزوه</div>
+اگر $G$ آبلی باشد، $\varphi_a(x)=axa^{-1}=xaa^{-1}=x$، یعنی $\varphi_a=\mathrm{id}$ برای هر $a$. پس در گروه آبلی $\mathrm{Inn}(G)=\{\mathrm{id}\}$. به طور کلی $\varphi_a=\mathrm{id}$ دقیقاً یعنی $a$ با همه جابه‌جا می‌شود، یعنی $a\in Z(G)$.
+</div>
+<div class="box thm"><div class="bt">سه تساوی کلیدی (جزوه؛ کتاب پیش از گزاره‌ی ۱۰.۸)</div>
+برای هر $a,b\in G$ و هر $f\in\mathrm{Aut}(G)$:
+$$\varphi_a\varphi_b=\varphi_{ab},\qquad \varphi_{a^{-1}}=(\varphi_a)^{-1},\qquad f\circ\varphi_a\circ f^{-1}=\varphi_{f(a)} .$$
+</div>
+<p>جزوه می‌گوید این سه در دلِ اثبات قضیه‌ی زیر نشان داده می‌شوند؛ اثبات جداگانه و کاملشان در <a href="#s9">تمرین کلاس ۵</a> آمده است.</p>
+<div class="box thm"><div class="bt">قضیه (گزاره‌های ۱۰.۸ و ۱۱.۸ کتاب)</div>
+فرض کنید $G$ یک گروه است. در این صورت
+<p>(الف) $\mathrm{Inn}(G)\trianglelefteq\mathrm{Aut}(G)$؛</p>
+<p>(ب) $\mathrm{Inn}(G)\cong\dfrac{G}{Z(G)}$.</p>
+</div>
+<details class="proof"><summary>اثبات (الف): $\mathrm{Inn}(G)$ زیرگروه نرمال است</summary><div class="inner">
+<p><b>زیرگروه بودن (محک فشرده).</b> $\mathrm{Inn}(G)$ ناتهی است ($\varphi_e=\mathrm{id}$) و زیرمجموعه‌ی $\mathrm{Aut}(G)$ است. دو عضو دلخواه $\varphi_a,\varphi_b\in\mathrm{Inn}(G)$ بگیر. چون $\varphi_b(b^{-1}xb)=x$، داریم $(\varphi_b)^{-1}(x)=b^{-1}xb$. پس برای هر $x\in G$:
+$$\varphi_a\circ(\varphi_b)^{-1}(x)=\varphi_a(b^{-1}xb)=ab^{-1}x\,b\,a^{-1}=(ab^{-1})\,x\,(ab^{-1})^{-1}=\varphi_{ab^{-1}}(x).$$
+پس $\varphi_a(\varphi_b)^{-1}=\varphi_{ab^{-1}}\in\mathrm{Inn}(G)$ و بنابراین $\mathrm{Inn}(G)\le\mathrm{Aut}(G)$.</p>
+<p><b>نرمال بودن.</b> $\varphi\in\mathrm{Aut}(G)$ و $\varphi_a\in\mathrm{Inn}(G)$ دلخواه را در نظر بگیر. برای هر $x\in G$:
+$$\varphi\varphi_a\varphi^{-1}(x)=\varphi\big(\varphi_a(\varphi^{-1}(x))\big)=\varphi\big(a\,\varphi^{-1}(x)\,a^{-1}\big)=\varphi(a)\,\varphi(\varphi^{-1}(x))\,\varphi(a^{-1})=\varphi(a)\,x\,\varphi(a)^{-1}=\varphi_{\varphi(a)}(x).$$
+(گام سوم: $\varphi$ همریختی است؛ گام آخر: $\varphi(a^{-1})=\varphi(a)^{-1}$.) پس $\varphi\varphi_a\varphi^{-1}=\varphi_{\varphi(a)}\in\mathrm{Inn}(G)$، یعنی $\mathrm{Inn}(G)\trianglelefteq\mathrm{Aut}(G)$.<span class="qed">∎</span></p>
+</div></details>
+<details class="proof"><summary>اثبات (ب): $\mathrm{Inn}(G)\cong G/Z(G)$</summary><div class="inner">
+<p>تعریف می‌کنیم
+$$\Phi:G\to\mathrm{Inn}(G),\qquad \Phi(a)=\varphi_a .$$</p>
+<p><b>همریختی:</b> $\Phi(ab)=\varphi_{ab}=\varphi_a\circ\varphi_b=\Phi(a)\circ\Phi(b)$ (تساوی اول از سه تساوی کلیدی).</p>
+<p><b>پوشایی:</b> هر عضو $\mathrm{Inn}(G)$ به شکل $\varphi_a=\Phi(a)$ است.</p>
+<p><b>هسته:</b> همانی $\mathrm{Inn}(G)$ تابع $\mathrm{id}=\varphi_e$ است، پس
+$$\ker\Phi=\{x\in G\mid \varphi_x=\mathrm{id}\}=\{x\mid \forall a\in G:\ \varphi_x(a)=a\}=\{x\mid \forall a\in G:\ xax^{-1}=a\}=\{x\mid \forall a\in G:\ xa=ax\}=Z(G).$$</p>
+<p><b>نتیجه:</b> طبق قضیه‌ی اول یکریختی $\dfrac{G}{Z(G)}\cong\mathrm{Im}\,\Phi=\mathrm{Inn}(G)$ (تساوی آخر به خاطر پوشایی).<span class="qed">∎</span></p>
+</div></details>
+<figure class="fig">
+<svg viewBox="0 0 340 180" width="100%" style="max-width:340px" role="img" aria-label="همریختی از G به Inn(G) با هسته‌ی مرکز">
+  <defs><marker id="am" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="var(--accent)"/></marker></defs>
+  <ellipse cx="85" cy="95" rx="70" ry="75" fill="var(--paper)" stroke="var(--line)" stroke-width="2"/>
+  <ellipse cx="85" cy="70" rx="38" ry="26" fill="var(--amber)" opacity=".28" stroke="var(--amber)"/>
+  <text x="85" y="66" text-anchor="middle" font-size="13" fill="var(--ink)" font-weight="700">Z(G)</text>
+  <text x="85" y="82" text-anchor="middle" font-size="10" fill="var(--ink)">a ↦ id</text>
+  <text x="85" y="140" text-anchor="middle" font-size="14" fill="var(--ink)" font-style="italic">G</text>
+  <ellipse cx="265" cy="95" rx="60" ry="60" fill="var(--paper)" stroke="var(--line)" stroke-width="2"/>
+  <circle cx="265" cy="68" r="5" fill="var(--amber)"/>
+  <text x="265" y="58" text-anchor="middle" font-size="11" fill="var(--ink)">id</text>
+  <text x="265" y="105" text-anchor="middle" font-size="12" fill="var(--ink)">φₐ , φ_b , …</text>
+  <text x="265" y="138" text-anchor="middle" font-size="13" fill="var(--ink)">Inn(G)</text>
+  <path d="M120,68 C170,40 220,50 258,66" fill="none" stroke="var(--amber)" stroke-width="2" marker-end="url(#am)"/>
+  <path d="M140,110 C180,120 210,112 236,104" fill="none" stroke="var(--accent)" stroke-width="2" marker-end="url(#am)"/>
+  <text x="185" y="35" text-anchor="middle" font-size="11" fill="var(--amber)">هسته = مرکز</text>
+  <text x="185" y="130" text-anchor="middle" font-size="12" fill="var(--accent)">Φ(a)=φₐ</text>
+</svg>
+<figcaption>شکل ۵ — $\Phi(a)=\varphi_a$ پوشاست و دقیقاً مرکز را به $\mathrm{id}$ می‌برد؛ پس «$G$ با مرکزِ فشرده‌شده» همان $\mathrm{Inn}(G)$ است.</figcaption>
+</figure>
+<div class="widget" id="w3"><div class="wt">🔬 خودریختی داخلی در گروه کواترنیون $Q_8$</div>
+<div class="ctl">$a=$ <select id="w3a"></select></div>
+<div class="out" id="w3o"></div>
+<p style="font-size:.9em">ببین: $\varphi_a=\varphi_{-a}$ (چون $-1\in Z(Q_8)$)، پس فقط ۴ خودریختی داخلی متمایز داریم: $|\mathrm{Inn}(Q_8)|=|Q_8/Z(Q_8)|=8/2=4$.</p>
+</div>
+</section>
+
+<!-- ========== 7 ========== -->
+<section id="s7"><h2><span class="num">۷</span> لم: بالا بردن مرتبه از $G/N$ به $G$</h2>
+<div class="box thm"><div class="bt">لم (جزوه، مقدمه‌ی قضیه‌ی کوشی)</div>
+فرض کنید $G$ یک گروه متناهی است و $N\trianglelefteq G$. اگر $G/N$ عضوی از مرتبه‌ی $m$ داشته باشد، آنگاه $G$ نیز عضوی از مرتبه‌ی $m$ دارد.
+</div>
+<p><b>یعنی چه؟</b> «سایه‌ی» یک عضو در $G/N$ نمی‌تواند مرتبه‌ای داشته باشد که در خود گروه پیدا نشود. مرتبه‌ی سایه، مرتبه‌ی خود عضو را می‌شمارد؛ با یک توان مناسب، دقیقاً همان مرتبه را می‌سازیم. (در جزوه متناهی بودن نوشته نشده، ولی در اثبات لازم است که $O(x)$ متناهی باشد؛ در کاربرد ما $G$ متناهی است.)</p>
+<details class="proof"><summary>اثبات (همان مسیر جزوه)</summary><div class="inner">
+<p>همریختی طبیعی را تعریف می‌کنیم:
+$$\Phi:G\to\frac{G}{N},\qquad \Phi(x)=xN .$$
+همریختی است: $\Phi(xy)=xyN=(xN)(yN)=\Phi(x)\Phi(y)$.</p>
+<p>فرض کنید $xN\in G/N$ مرتبه‌ی $m$ دارد. از جلسه‌ی ۷ می‌دانیم برای هر همریختی $O(\varphi(x))\mid O(x)$؛ پس
+$$O(\Phi(x))\mid O(x)\ \Longrightarrow\ O(xN)\mid O(x)\ \Longrightarrow\ m\mid O(x).$$
+پس $O(x)=mk$ برای یک $k\in\mathbb{N}$. حالا با فرمول $O(x^k)=\dfrac{O(x)}{(O(x),k)}$ (جلسه‌ی ۶):
+$$O(x^k)=\frac{mk}{(mk,k)}=\frac{mk}{k}=m .$$
+پس $x^k$ عضوی از مرتبه‌ی $m$ در $G$ است.<span class="qed">∎</span></p>
+</div></details>
+<div class="box ex"><div class="bt">مثال</div>
+$G=\mathbb{Z}_{12}$، $N=\{0,4,8\}$. در $G/N\cong\mathbb{Z}_4$ عضو $1+N$ از مرتبه‌ی ۴ است. عضو $x=1$ در $\mathbb{Z}_{12}$ مرتبه‌ی $12=4\cdot3$ دارد، پس $k=3$ و $x^k$ (در نماد جمعی: $3\cdot1=3$) از مرتبه‌ی $12/(12,3)=4$ است. درست است: $3,6,9,0$.
+</div>
+</section>
+
+<!-- ========== 8 ========== -->
+<section id="s8"><h2><span class="num">۸</span> قضیه‌ی کوشی برای گروه‌های آبلی متناهی</h2>
+<div class="box thm"><div class="bt">قضیه (کوشی، حالت آبلی)</div>
+فرض کنید $G$ یک گروه آبلی متناهی است. اگر $p$ عددی اول باشد به طوری که $p\mid |G|$، آنگاه $G$ عضوی از مرتبه‌ی $p$ دارد.
+</div>
+<p><b>یعنی چه؟</b> لاگرانژ می‌گفت «مرتبه‌ی هر عضو، $|G|$ را می‌شمارد». کوشی یک عکسِ جزئی است: برای <b>مقسوم‌علیه‌های اول</b>، حتماً عضوی با همان مرتبه هست. (برای مقسوم‌علیه‌های غیر اول درست نیست؛ مثلاً $K_4$ از مرتبه‌ی ۴ عضو مرتبه‌ی ۴ ندارد.)</p>
+<p><b>ایده‌ی اثبات:</b> یک عضو با مرتبه‌ی اولِ $q$ پیدا می‌کنیم. اگر $q=p$ تمام است. وگرنه، گروه را بر زیرگروه $\langle x\rangle$ تقسیم می‌کنیم تا گروه کوچک‌تری بسازیم که هنوز $p$ مرتبه‌اش را می‌شمارد؛ فرض استقرا آنجا عضوی از مرتبه‌ی $p$ می‌دهد و لم بخش ۷ آن را به $G$ برمی‌گرداند.</p>
+<figure class="fig">
+<svg viewBox="0 0 340 170" width="100%" style="max-width:340px" role="img" aria-label="ایده‌ی استقرا در قضیه‌ی کوشی">
+  <defs><marker id="ak" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="var(--teal)"/></marker></defs>
+  <rect x="215" y="20" width="110" height="110" rx="14" fill="var(--paper)" stroke="var(--accent)" stroke-width="2"/>
+  <text x="270" y="45" text-anchor="middle" font-size="14" fill="var(--accent)" font-style="italic">G</text>
+  <text x="270" y="66" text-anchor="middle" font-size="11" fill="var(--ink)">|G| = n</text>
+  <circle cx="270" cy="98" r="16" fill="var(--rose)" opacity=".3" stroke="var(--rose)"/>
+  <text x="270" y="102" text-anchor="middle" font-size="10" fill="var(--ink)">⟨x⟩</text>
+  <rect x="25" y="40" width="80" height="70" rx="12" fill="var(--paper)" stroke="var(--sky)" stroke-width="2"/>
+  <text x="65" y="70" text-anchor="middle" font-size="13" fill="var(--sky)">G/⟨x⟩</text>
+  <text x="65" y="92" text-anchor="middle" font-size="11" fill="var(--ink)">n/q &lt; n</text>
+  <path d="M210,60 C170,50 140,55 110,65" fill="none" stroke="var(--teal)" stroke-width="2" marker-end="url(#ak)"/>
+  <text x="160" y="45" text-anchor="middle" font-size="11" fill="var(--teal)">تقسیم بر ⟨x⟩</text>
+  <path d="M110,95 C140,115 170,118 210,108" fill="none" stroke="var(--amber)" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#ak)"/>
+  <text x="160" y="135" text-anchor="middle" font-size="11" fill="var(--amber)">لم: عضو مرتبه‌ی p را بالا ببر</text>
+  <text x="65" y="128" text-anchor="middle" font-size="10" fill="var(--ink)">فرض استقرا: عضو مرتبه‌ی p</text>
+  <text x="170" y="160" text-anchor="middle" font-size="11" fill="var(--ink)">O(x) = q اول ، q ≠ p</text>
+</svg>
+<figcaption>شکل ۶ — نقشه‌ی اثبات کوشی: به گروه کوچک‌ترِ $G/\langle x\rangle$ برو، آنجا عضو مرتبه‌ی $p$ بگیر، با لم به $G$ برگرد.</figcaption>
+</figure>
+<details class="proof"><summary>اثبات (استقرای قوی روی $|G|$ — همان مسیر جزوه)</summary><div class="inner">
+<p><b>پایه.</b> اگر $|G|=1$، هیچ عدد اولی $|G|$ را نمی‌شمارد و حکم به‌انتفای مقدم درست است.</p>
+<p><b>فرض استقرا.</b> فرض کنید $|G|=n>1$ و حکم برای همه‌ی گروه‌های آبلی از مرتبه‌ی $1,2,\dots,n-1$ درست است.</p>
+<p><b>ادعا: $G$ عضوی از مرتبه‌ی اول دارد.</b> چون $n>1$، عضوی $a\neq e$ هست. $G$ متناهی است پس $O(a)\in\mathbb{N}$ و $O(a)>1$. پس عدد اولی مثل $q$ هست که $q\mid O(a)$؛ بنویس $O(a)=qk$. آنگاه
+$$O(a^k)=\frac{O(a)}{(O(a),k)}=\frac{qk}{(qk,k)}=\frac{qk}{k}=q .$$
+قرار می‌دهیم $x=a^k$؛ پس $O(x)=q$ اول است.</p>
+<p><b>حالت ۱: $q=p$.</b> عضو $x$ همان عضو مرتبه‌ی $p$ است و حکم ثابت است.</p>
+<p><b>حالت ۲: $q\neq p$.</b> چون $G$ آبلی است، هر زیرگروهش نرمال است؛ پس $\langle x\rangle\trianglelefteq G$ و $G/\langle x\rangle$ معنی دارد، و (به عنوان تصویر همریخت گروه آبلی) آبلی است. طبق لاگرانژ
+$$\Big|\frac{G}{\langle x\rangle}\Big|=\frac{|G|}{|\langle x\rangle|}=\frac{n}{q}\lt n .$$
+از طرفی $p\mid\dfrac{n}{q}$: چون $p\mid n=q\cdot\dfrac{n}{q}$ و $p$ اول است، $p\mid q$ یا $p\mid\dfrac{n}{q}$؛ ولی $p\mid q$ با اول بودن $q$ یعنی $p=q$ که خلاف فرض است. (این همان «دلیل؟» جزوه است؛ <a href="#s9">تمرین کلاس ۶</a>.)</p>
+<p>پس طبق فرض استقرا، گروه آبلی $G/\langle x\rangle$ عضوی از مرتبه‌ی $p$ دارد، و طبق لم بخش ۷، $G$ هم عضوی از مرتبه‌ی $p$ دارد.<span class="qed">∎</span></p>
+</div></details>
+<div class="box idea"><div class="bt">💡 عکس قضیه؟ (پرسش جزوه)</div>
+جزوه می‌پرسد: «برعکسش آیا درسته؟». یعنی اگر $G$ عضوی از مرتبه‌ی $p$ داشته باشد، آیا $p\mid|G|$؟ بله — و حتی برای هر گروه متناهی (نه فقط آبلی). اثبات در <a href="#s9">تمرین کلاس ۷</a>.
+</div>
+<div class="widget" id="w4"><div class="wt">🔬 کوشی را در $\mathbb{Z}_n$ ببین</div>
+<div class="ctl">$n=$ <input type="number" id="w4n" value="30" min="2" max="60"></div>
+<div class="out" id="w4o"></div>
+<p style="font-size:.9em">برای هر عامل اول $p$ از $n$، عضوهای از مرتبه‌ی $p$ در $\mathbb{Z}_n$ فهرست می‌شوند (مضرب‌های $n/p$). مرتبه‌ی هر عضو با $O(k)=n/(n,k)$ حساب شده است.</p>
+</div>
+</section>
+
+<!-- ========== 9 ========== -->
+<section id="s9"><h2><span class="num">۹</span> مسئله‌های حل‌شده</h2>
+<p>اول همه‌ی تمرین‌هایی که در جزوه آمده (یا با «دلیل؟»، «چرا؟» و «آیا درسته؟» به عهده‌ی دانشجو گذاشته شده)، و بعد چند مسئله‌ی امتحانی هم‌موضوع.</p>
+
+<div class="problem"><div class="pt">تمرین کلاس ۱ <span class="lvl">ساده</span></div>
+<p>(جزوه: «دلیل؟ با عضوگیری») فرض کنید $m,n\in\mathbb{N}$. نشان دهید در $\mathbb{Z}$:
+$$m\mathbb{Z}+n\mathbb{Z}=(m,n)\mathbb{Z}$$ و $$m\mathbb{Z}\cap n\mathbb{Z}=[m,n]\mathbb{Z}.$$</p>
+<p class="hint">💡 ایده: تساوی مجموعه‌ها را با دو شمول ثابت کن. برای یک طرف «$d$ هر ترکیب $mk+nh$ را می‌شمارد» و برای طرف دیگر اتحاد بزو $d=mk_1+nk_2$.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step">قرار بده $d=(m,n)$، $N=m\mathbb{Z}$، $H=n\mathbb{Z}$. پس $NH=N+H=\{mk+nh\mid k,h\in\mathbb{Z}\}$.</div>
+<div class="step"><b>شمول $NH\subseteq d\mathbb{Z}$:</b> $x\in NH$ دلخواه را بگیر: $x=mk+nh$. چون $d\mid m$ و $d\mid n$، داریم $d\mid mk$ و $d\mid nh$، پس $d\mid x$؛ یعنی $x=dk'$ و $x\in d\mathbb{Z}$.</div>
+<div class="step"><b>شمول $d\mathbb{Z}\subseteq NH$:</b> طبق اتحاد بزو عددهای صحیح $k_1,k_2$ هستند که $d=k_1m+k_2n$. اگر $x\in d\mathbb{Z}$ آنگاه $x=td$ برای یک $t\in\mathbb{Z}$، پس
+$$x=(tk_1)m+(tk_2)n,$$
+که جمله‌ی اول در $N$ و جمله‌ی دوم در $H$ است؛ پس $x\in NH$.</div>
+<div class="step">از دو شمول: $m\mathbb{Z}+n\mathbb{Z}=(m,n)\mathbb{Z}$.</div>
+<div class="step"><b>اشتراک:</b> $x\in m\mathbb{Z}\cap n\mathbb{Z}$ $\iff$ $m\mid x$ و $n\mid x$ $\iff$ $x$ مضرب مشترک $m,n$ است $\iff$ $[m,n]\mid x$ (هر مضرب مشترک، مضربی از ک.م.م است) $\iff$ $x\in[m,n]\mathbb{Z}$.</div>
+<div class="step">پس با قضیه‌ی دوم یکریختی: $\dfrac{(m,n)\mathbb{Z}}{m\mathbb{Z}}\cong\dfrac{n\mathbb{Z}}{[m,n]\mathbb{Z}}$. ∎</div>
+</div></div></details>
+</div>
+
+<div class="problem"><div class="pt">تمرین کلاس ۲ <span class="lvl mid">متوسط</span></div>
+<p>(جزوه: «مجموعه‌ی تمام خودریختی‌های $G$ با ترکیب توابع تشکیل گروه می‌دهد».) ثابت کنید $\mathrm{Aut}(G)$ با عمل ترکیب توابع یک گروه است، با همانی $\mathrm{id}$ و وارون $\varphi^{-1}$.</p>
+<p class="hint">💡 ایده: $\mathrm{Aut}(G)$ زیرمجموعه‌ی گروه جایگشت‌های $S(G)$ است؛ کافی است بسته بودن تحت ترکیب و وارون را نشان دهی. نکته‌ی اصلی: وارونِ یک همریختیِ دوسویی، خودش همریختی است.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step">هر خودریختی یک دوسویی $G\to G$ است، پس $\mathrm{Aut}(G)\subseteq S(G)$ که با ترکیب گروه است (جلسه‌ی ۳). طبق محک فشرده کافی است: $\mathrm{Aut}(G)\neq\varnothing$ و برای $\varphi,\psi\in\mathrm{Aut}(G)$ داشته باشیم $\varphi\circ\psi^{-1}\in\mathrm{Aut}(G)$.</div>
+<div class="step"><b>ناتهی:</b> $\mathrm{id}(xy)=xy=\mathrm{id}(x)\mathrm{id}(y)$ و $\mathrm{id}$ دوسویی است، پس $\mathrm{id}\in\mathrm{Aut}(G)$.</div>
+<div class="step"><b>وارون همریختی است:</b> فرض کن $\psi\in\mathrm{Aut}(G)$ و $x,y\in G$. چون $\psi$ پوشاست، $u,v$ هستند با $\psi(u)=x,\ \psi(v)=y$. آنگاه $\psi(uv)=\psi(u)\psi(v)=xy$، پس
+$$\psi^{-1}(xy)=uv=\psi^{-1}(x)\,\psi^{-1}(y).$$
+و $\psi^{-1}$ دوسویی است. پس $\psi^{-1}\in\mathrm{Aut}(G)$.</div>
+<div class="step"><b>ترکیب همریختی است:</b> برای $\varphi,\chi\in\mathrm{Aut}(G)$:
+$$(\varphi\circ\chi)(xy)=\varphi(\chi(x)\chi(y))=\varphi(\chi(x))\,\varphi(\chi(y)),$$
+و ترکیب دو دوسویی، دوسویی است. با $\chi=\psi^{-1}$ نتیجه می‌گیریم $\varphi\circ\psi^{-1}\in\mathrm{Aut}(G)$.</div>
+<div class="step">پس $\mathrm{Aut}(G)\le S(G)$ و در نتیجه با ترکیب یک گروه است؛ همانی‌اش $\mathrm{id}$ و وارون $\varphi$ همان $\varphi^{-1}$ است. ∎</div>
+</div></div></details>
+</div>
+
+<div class="problem"><div class="pt">تمرین کلاس ۳ <span class="lvl">ساده</span></div>
+<p>(مثال جزوه) نشان دهید $\mathrm{Aut}(\mathbb{Z}_3)=\{\mathrm{id},f\}$ که $f(x)=2x$، و $\mathrm{Aut}(\mathbb{Z}_3)\cong\mathbb{Z}_2$.</p>
+<p class="hint">💡 ایده: هر خودریختی $0$ را به $0$ می‌برد؛ پس فقط دو دوسویی نامزدند. همریختی بودن $f$ را با ضابطه‌ی $f(x)=2x$ (یا جدول جزوه) چک کن.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step">اگر $\varphi\in\mathrm{Aut}(\mathbb{Z}_3)$، چون همریختی همانی را به همانی می‌برد، $\varphi(0)=0$. چون $\varphi$ دوسویی است، $\{\varphi(1),\varphi(2)\}=\{1,2\}$. پس فقط دو حالت: $\varphi=\mathrm{id}$ یا $\varphi=f$ با $f(0)=0,\ f(1)=2,\ f(2)=1$.</div>
+<div class="step">ضابطه‌ی $f$: $f(x)=2x \pmod 3$ (چک: $2\cdot0=0$، $2\cdot1=2$، $2\cdot2=4\equiv1$).</div>
+<div class="step"><b>همریختی:</b> $f(x+y)=2(x+y)=2x+2y=f(x)+f(y)$ در $\mathbb{Z}_3$. (جزوه همین را با جدول چک کرده است، مثلاً $f(1+1)=f(2)=1=2+2=f(1)+f(1)$.)</div>
+<div class="step">$f$ دوسویی است (جای $1,2$ را عوض می‌کند). پس $\mathrm{Aut}(\mathbb{Z}_3)=\{\mathrm{id},f\}$.</div>
+<div class="step">$f\circ f(x)=2(2x)=4x=x$، پس $f^2=\mathrm{id}$ و $f\neq\mathrm{id}$: $O(f)=2$. گروه دوعضوی $\{\mathrm{id},f\}=\langle f\rangle$ دوری از مرتبه‌ی ۲ است، پس $\mathrm{Aut}(\mathbb{Z}_3)\cong\mathbb{Z}_2$. ∎</div>
+</div></div></details>
+</div>
+
+<div class="problem"><div class="pt">تمرین کلاس ۴ <span class="lvl">ساده</span></div>
+<p>(جزوه: «خودریختی بودن $\varphi_a$: خوش‌تعریفی، پوشایی، یک‌به‌یکی، همریختی») فرض کنید $a\in G$. ثابت کنید $\varphi_a(x)=axa^{-1}$ یک خودریختی $G$ است، و اگر $G$ آبلی باشد $\varphi_a=\mathrm{id}$.</p>
+<p class="hint">💡 ایده: برای پوشایی، پیش‌تصویرِ $x$ را حدس بزن: $a^{-1}xa$. برای یک‌به‌یکی از قانون حذف استفاده کن. برای همریختی وسطِ $xy$ یک $a^{-1}a=e$ بگذار.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step"><b>خوش‌تعریفی:</b> برای هر $x\in G$، $axa^{-1}$ یک عضو یکتای $G$ است (بسته بودن)؛ پس $\varphi_a:G\to G$ تابع است.</div>
+<div class="step"><b>پوشایی:</b> برای $x\in G$ دلخواه، $\varphi_a(a^{-1}xa)=a(a^{-1}xa)a^{-1}=x$.</div>
+<div class="step"><b>یک‌به‌یکی:</b> اگر $\varphi_a(x)=\varphi_a(y)$ آنگاه $axa^{-1}=aya^{-1}$؛ با حذف $a$ از چپ و $a^{-1}$ از راست، $x=y$.</div>
+<div class="step"><b>همریختی:</b> $\varphi_a(xy)=axya^{-1}=ax(a^{-1}a)ya^{-1}=(axa^{-1})(aya^{-1})=\varphi_a(x)\varphi_a(y)$.</div>
+<div class="step">پس $\varphi_a\in\mathrm{Aut}(G)$. اگر $G$ آبلی باشد: $\varphi_a(x)=axa^{-1}=xaa^{-1}=x$ برای هر $x$، یعنی $\varphi_a=\mathrm{id}$. ∎</div>
+</div></div></details>
+</div>
+
+<div class="problem"><div class="pt">تمرین کلاس ۵ <span class="lvl mid">متوسط</span></div>
+<p>(جزوه: «در اثبات با این‌ها درستی‌شان نشان داده شد») ثابت کنید برای هر $a,b\in G$ و $f\in\mathrm{Aut}(G)$:
+$$\text{(i)}\ \varphi_a\varphi_b=\varphi_{ab},\qquad \text{(ii)}\ \varphi_{a^{-1}}=(\varphi_a)^{-1},\qquad \text{(iii)}\ f\varphi_af^{-1}=\varphi_{f(a)} .$$</p>
+<p class="hint">💡 ایده: دو تابع برابرند اگر روی هر $x$ برابر باشند. (ii) از (i) با $b=a^{-1}$ می‌آید.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step"><b>(i)</b> برای هر $x\in G$:
+$$\varphi_a\varphi_b(x)=\varphi_a(bxb^{-1})=a(bxb^{-1})a^{-1}=(ab)\,x\,(b^{-1}a^{-1})=(ab)\,x\,(ab)^{-1}=\varphi_{ab}(x).$$</div>
+<div class="step"><b>(ii)</b> از (i): $\varphi_a\varphi_{a^{-1}}=\varphi_{aa^{-1}}=\varphi_e=\mathrm{id}$ و $\varphi_{a^{-1}}\varphi_a=\varphi_{e}=\mathrm{id}$. پس $\varphi_{a^{-1}}$ وارون $\varphi_a$ در گروه $\mathrm{Aut}(G)$ است: $\varphi_{a^{-1}}=(\varphi_a)^{-1}$.</div>
+<div class="step"><b>(iii)</b> برای هر $x\in G$، با همریختی بودن $f$:
+$$f\varphi_af^{-1}(x)=f\big(a\,f^{-1}(x)\,a^{-1}\big)=f(a)\,f(f^{-1}(x))\,f(a^{-1})=f(a)\,x\,f(a)^{-1}=\varphi_{f(a)}(x).$$</div>
+<div class="step">پس هر سه تساوی تابعی برقرارند. ∎</div>
+</div></div></details>
+</div>
+
+<div class="problem"><div class="pt">تمرین کلاس ۶ <span class="lvl">ساده</span></div>
+<p>(جزوه، در اثبات کوشی: «$p\mid\frac{n}{q}$ — دلیل؟ چرا داریم $p\mid n$؟») فرض کنید $p,q$ دو عدد اول متمایزند، $q\mid n$ و $p\mid n$. نشان دهید $p\mid\dfrac{n}{q}$. همچنین توضیح دهید چرا در اثبات، $G/\langle x\rangle$ معنی دارد و آبلی است.</p>
+<p class="hint">💡 ایده: لم اقلیدس: اگر عدد اول $p$ حاصل‌ضرب $ab$ را بشمارد، $a$ یا $b$ را می‌شمارد.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step">$p\mid n$ فرض قضیه است ($p\mid|G|=n$).</div>
+<div class="step">چون $q\mid n$، $\dfrac{n}{q}$ عدد طبیعی است و $n=q\cdot\dfrac{n}{q}$. پس $p\mid q\cdot\dfrac{n}{q}$.</div>
+<div class="step">طبق لم اقلیدس، $p\mid q$ یا $p\mid\dfrac{n}{q}$. اگر $p\mid q$، چون تنها مقسوم‌علیه‌های $q$ عددهای $1$ و $q$ هستند و $p\neq1$، باید $p=q$؛ خلاف فرض. پس $p\mid\dfrac{n}{q}$.</div>
+<div class="step"><b>معنی داشتن $G/\langle x\rangle$:</b> در گروه آبلی برای هر $g$، $g\langle x\rangle g^{-1}=\langle x\rangle$ (چون $gyg^{-1}=y$)؛ پس $\langle x\rangle\trianglelefteq G$.</div>
+<div class="step"><b>آبلی بودن:</b> $(a\langle x\rangle)(b\langle x\rangle)=ab\langle x\rangle=ba\langle x\rangle=(b\langle x\rangle)(a\langle x\rangle)$. پس فرض استقرا (که برای گروه‌های <b>آبلی</b> است) قابل استفاده است. ∎</div>
+</div></div></details>
+</div>
+
+<div class="problem"><div class="pt">تمرین کلاس ۷ <span class="lvl">ساده</span></div>
+<p>(جزوه: «برعکسش آیا درسته؟») فرض کنید $G$ گروهی متناهی است و $p$ اول. اگر $G$ عضوی از مرتبه‌ی $p$ داشته باشد، آیا $p\mid|G|$؟</p>
+<p class="hint">💡 ایده: زیرگروه تولیدشده توسط آن عضو و قضیه‌ی لاگرانژ.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step">بله، و حتی بدون فرض آبلی بودن (و بدون نیاز به اول بودن $p$).</div>
+<div class="step">فرض کن $O(a)=p$. از جلسه‌ی ۶ می‌دانیم $|\langle a\rangle|=O(a)=p$.</div>
+<div class="step">$\langle a\rangle\le G$ و $G$ متناهی است؛ طبق قضیه‌ی لاگرانژ $|\langle a\rangle|\mid|G|$، یعنی $p\mid|G|$. ∎</div>
+<div class="step"><b>جمع‌بندی:</b> برای گروه آبلی متناهی و $p$ اول: $G$ عضو مرتبه‌ی $p$ دارد $\iff$ $p\mid|G|$.</div>
+</div></div></details>
+</div>
+
+<div class="problem"><div class="pt">تمرین کلاس ۸ <span class="lvl">ساده</span></div>
+<p>(یادداشت حاشیه‌ی جزوه: «$|G|=2\Rightarrow G\cong\mathbb{Z}_2$؟») ثابت کنید هر گروه از مرتبه‌ی ۲ با $\mathbb{Z}_2$ یکریخت است؛ و به طور کلی هر گروه از مرتبه‌ی اول $p$ با $\mathbb{Z}_p$ یکریخت است.</p>
+<p class="hint">💡 ایده: یک عضو غیرهمانی بگیر؛ مرتبه‌اش $p$ را می‌شمارد و ۱ نیست. پس گروه دوری است.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step">فرض کن $|G|=p$ اول. چون $p\ge2$، عضوی $a\neq e$ هست.</div>
+<div class="step">طبق لاگرانژ $O(a)=|\langle a\rangle|$ عدد $p$ را می‌شمارد، پس $O(a)\in\{1,p\}$. چون $a\neq e$، $O(a)\neq1$؛ پس $O(a)=p$.</div>
+<div class="step">پس $|\langle a\rangle|=p=|G|$ و $\langle a\rangle\subseteq G$، بنابراین $G=\langle a\rangle$ دوری است.</div>
+<div class="step">طبق قضیه‌ی اساسی گروه‌های دوری (جلسه‌ی ۸)، هر گروه دوری از مرتبه‌ی $p$ با $\mathbb{Z}_p$ یکریخت است (با $a^k\mapsto k$). با $p=2$: $G=\{e,a\}\cong\mathbb{Z}_2$. ∎</div>
+</div></div></details>
+</div>
+
+<div class="problem"><div class="pt">مسئله ۹ <span class="lvl mid">متوسط</span></div>
+<p>با کمک قضیه‌ی $\mathrm{Inn}(G)\cong G/Z(G)$ نشان دهید $\mathrm{Inn}(Q_8)$ با گروه چهارتایی کلاین $V$ یکریخت است. ($Q_8=\{\pm1,\pm i,\pm j,\pm k\}$ با $i^2=j^2=k^2=-1$، $ij=k=-ji$، $jk=i=-kj$، $ki=j=-ik$.)</p>
+<p class="hint">💡 ایده: اول $Z(Q_8)=\{\pm1\}$، بعد در $Q_8/Z(Q_8)$ مربع هر عضو همانی است.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step"><b>مرکز:</b> $\pm1$ با همه جابه‌جا می‌شوند. $\pm i$ با $j$ جابه‌جا نمی‌شود ($ij=k\neq -k=ji$)؛ $\pm j$ با $i$؛ $\pm k$ با $i$ ($ki=j\neq-j=ik$). پس $Z(Q_8)=\{1,-1\}$.</div>
+<div class="step">پس $|Q_8/Z(Q_8)|=8/2=4$ و $\mathrm{Inn}(Q_8)\cong Q_8/Z(Q_8)$ مرتبه‌ی ۴ دارد.</div>
+<div class="step">برای هر $g\in Q_8$، $g^2\in\{1,-1\}=Z(Q_8)$. پس $(gZ)^2=g^2Z=Z$؛ یعنی هر عضو خارج‌قسمت مرتبه‌ی ۱ یا ۲ دارد.</div>
+<div class="step">گروه مرتبه‌ی ۴ بدون عضو مرتبه‌ی ۴ دوری نیست؛ و هر گروه از مرتبه‌ی ۴ یا با $\mathbb{Z}_4$ یا با $V$ یکریخت است. پس $\mathrm{Inn}(Q_8)\cong Q_8/Z(Q_8)\cong V$. (به صورت صریح: $\mathrm{Inn}(Q_8)=\{\varphi_1,\varphi_i,\varphi_j,\varphi_k\}$.) ∎</div>
+</div></div></details>
+</div>
+
+<div class="problem"><div class="pt">مسئله ۱۰ <span class="lvl hard">سخت</span></div>
+<p>فرض کنید $G$ یک گروه متناهی است و $N\trianglelefteq G$ به طوری که $|N|$ و $[G:N]$ نسبت به هم اول‌اند. اگر عدد اول $p$ عدد $[G:N]$ را بشمارد و $G/N$ آبلی باشد، ثابت کنید $G$ عضوی از مرتبه‌ی $p$ دارد که در $N$ نیست.</p>
+<p class="hint">💡 ایده: کوشیِ آبلی را در $G/N$ به کار ببر و با لم بخش ۷ بالا بیاور؛ بعد ببین عضو حاصل نمی‌تواند در $N$ باشد.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step">$G/N$ گروه آبلی متناهی از مرتبه‌ی $[G:N]$ است و $p\mid[G:N]$؛ طبق قضیه‌ی کوشی (حالت آبلی)، عضوی $xN$ از مرتبه‌ی $p$ دارد.</div>
+<div class="step">طبق لم بخش ۷ (با $m=p$)، عضوی $y=x^k\in G$ با $O(y)=p$ هست.</div>
+<div class="step">اگر $y\in N$، طبق لاگرانژ $p=O(y)\mid|N|$. ولی $p\mid[G:N]$ و $(|N|,[G:N])=1$؛ پس $p\mid1$، تناقض.</div>
+<div class="step">پس $y\notin N$ و $O(y)=p$. ∎</div>
+</div></div></details>
+</div>
+</section>
+
+<!-- ========== 10 ========== -->
+<section id="s10"><h2><span class="num">۱۰</span> جعبه‌ابزار اثبات</h2>
+<div class="box tech"><div class="bt">🧰 ثابت کردن «$A/B\cong C$»</div>
+<ol><li>«تعریف می‌کنیم $\varphi:A\to C$ با ضابطه‌ی …» — معمولاً $\varphi(a)=aX$ یا $\varphi(aK)=aH$.</li>
+<li>اگر دامنه از هم‌دسته‌هاست: «ابتدا نشان می‌دهیم $\varphi$ خوش‌تعریف است: اگر $a_1K=a_2K$ آنگاه $a_1^{-1}a_2\in K\subseteq\dots$».</li>
+<li>«$\varphi$ همریختی است، زیرا $\varphi(ab)=\dots=\varphi(a)\varphi(b)$».</li>
+<li>«$\varphi$ پوشاست، زیرا هر عضو $C$ به شکل … $=\varphi(\dots)$ است».</li>
+<li>«$\ker\varphi=\{\dots\mid\varphi(x)=e_C\}=\dots=B$» — همانیِ گروه خارج‌قسمتی، خودِ زیرگروه است: $xN=e\iff x\in N$.</li>
+<li>«پس بنابر قضیه‌ی اول یکریختی $A/B\cong C$.» (در ضمن $B$ نرمال است چون هسته است.)</li></ol>
+</div>
+<div class="box tech"><div class="bt">🧰 ثابت کردن «$\varphi\in\mathrm{Aut}(G)$»</div>
+چهار تیک جزوه: <b>خوش‌تعریفی ✓، یک‌به‌یکی ✓، پوشایی ✓، همریختی ✓</b>. اگر $G$ متناهی است، یک‌به‌یکی پوشایی را نتیجه می‌دهد. برای یک‌به‌یکیِ همریختی کافی است $\ker\varphi=\{e\}$.
+</div>
+<div class="box tech"><div class="bt">🧰 تساوی دو خودریختی</div>
+«برای هر $x\in G$ داریم $(\dots)(x)=\dots=(\dots)(x)$؛ پس دو تابع برابرند.» این الگوی سه تساوی $\varphi_a\varphi_b=\varphi_{ab}$ و … است.
+</div>
+<div class="box tech"><div class="bt">🧰 پیدا کردن عضوی با مرتبه‌ی دلخواه</div>
+<ul><li>اگر $O(a)=mk$ آنگاه $O(a^k)=m$ (از $O(a^k)=O(a)/(O(a),k)$).</li>
+<li>عضو مرتبه‌ی $m$ در $G/N$ ⇐ عضو مرتبه‌ی $m$ در $G$ (لم بخش ۷).</li>
+<li>استقرای قوی روی $|G|$: «فرض کنید حکم برای همه‌ی گروه‌های (آبلی) با مرتبه‌ی کمتر از $n$ درست باشد…»؛ بعد یک گروه کوچک‌تر بساز (زیرگروه یا خارج‌قسمت).</li></ul>
+</div>
+</section>
+
+<!-- ========== 11 ========== -->
+<section id="s11"><h2><span class="num">۱۱</span> دام‌های رایج</h2>
+<div class="box warn"><div class="bt">⚠️ مواظب باش</div>
+<ul>
+<li>در قضیه‌ی دوم، <b>$N$ باید نرمال باشد</b>؛ $H$ فقط زیرگروه است. ترتیب را قاطی نکن: در مخرج سمت چپ $N$ است و در مخرج سمت راست $H\cap N$.</li>
+<li>در قضیه‌ی سوم، شرط $K\subseteq H$ لازم است؛ بدون آن $\varphi(aK)=aH$ خوش‌تعریف نیست.</li>
+<li>فراموش کردن <b>خوش‌تعریفی</b> وقتی دامنه $G/K$ است — بزرگ‌ترین علت کسر نمره!</li>
+<li>در جزوه یک‌جا نوشته شده «$\mathrm{Inn}(G)\le G$»؛ منظور $\mathrm{Inn}(G)\le\mathrm{Aut}(G)$ است. $\mathrm{Inn}(G)$ مجموعه‌ای از <b>توابع</b> است، نه از عضوهای $G$.</li>
+<li>$\Phi:G\to\mathrm{Inn}(G)$ معمولاً یک‌به‌یک نیست: $\varphi_a=\varphi_b\iff ab^{-1}\in Z(G)$. مثلاً در $Q_8$: $\varphi_i=\varphi_{-i}$.</li>
+<li>قضیه‌ی کوشی فقط برای <b>مقسوم‌علیه‌های اول</b> است. $4\mid|K_4|$ ولی $K_4$ عضو مرتبه‌ی ۴ ندارد.</li>
+<li>در استقرای کوشی، فرض استقرا برای <b>گروه‌های آبلی</b> است؛ پس باید بگویی $G/\langle x\rangle$ آبلی است.</li>
+<li>در لم بخش ۷، متناهی بودن مرتبه‌ی $x$ لازم است (مثلاً در $\mathbb{Z}$ عضو $1+2\mathbb{Z}$ در $\mathbb{Z}/2\mathbb{Z}$ مرتبه‌ی ۲ دارد ولی $\mathbb{Z}$ هیچ عضو مرتبه‌ی ۲ ندارد).</li>
+</ul>
+</div>
+</section>
+
+<!-- ========== 12 ========== -->
+<section id="s12"><h2><span class="num">۱۲</span> تمرین تشریحی (از مسائل فصل ۸ کتاب)</h2>
+
+<div class="problem"><div class="pt">تمرین ۱ <span class="lvl mid">متوسط</span></div>
+<p>(مسئله‌ی ۱۰ کتاب) قضیه‌ی دوم یکریختی را برای $m\mathbb{Z}$ و $n\mathbb{Z}$ به کار ببرید و نشان دهید $[m,n]=\dfrac{mn}{(m,n)}$.</p>
+<details><summary>راهنما</summary><div class="inner">مرتبه‌ی دو گروه یکریخت $\dfrac{(m,n)\mathbb{Z}}{m\mathbb{Z}}$ و $\dfrac{n\mathbb{Z}}{[m,n]\mathbb{Z}}$ را حساب کن: اگر $a\mid b$ آنگاه $|a\mathbb{Z}/b\mathbb{Z}|=b/a$.</div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner"><div class="steps stepper">
+<div class="step"><b>لم:</b> اگر $a,b\in\mathbb{N}$ و $a\mid b$، آنگاه $|a\mathbb{Z}/b\mathbb{Z}|=b/a$. زیرا هم‌دسته‌ها $ta+b\mathbb{Z}$ با $t=0,1,\dots,\frac{b}{a}-1$ هستند: هر $sa$ را با تقسیم $s=q\frac{b}{a}+t$ می‌توان به شکل $ta+qb$ نوشت، و برای $0\le t\ne t'\lt b/a$ داریم $0\lt|t-t'|a\lt b$، پس $ta-t'a\notin b\mathbb{Z}$.</div>
+<div class="step">قرار بده $d=(m,n)$ و $l=[m,n]$. می‌دانیم $d\mid m$ و $n\mid l$. طبق تمرین کلاس ۱ و قضیه‌ی دوم: $d\mathbb{Z}/m\mathbb{Z}\cong n\mathbb{Z}/l\mathbb{Z}$.</div>
+<div class="step">یکریختی مرتبه را حفظ می‌کند: $\dfrac{m}{d}=\dfrac{l}{n}$.</div>
+<div class="step">پس $l=\dfrac{mn}{d}$، یعنی $[m,n]=\dfrac{mn}{(m,n)}$. ∎</div>
+</div></div></details>
+</div>
+
+<div class="problem"><div class="pt">تمرین ۲ <span class="lvl mid">متوسط</span></div>
+<p>(مسئله‌ی ۱۱ کتاب) فرض کنید $G$ گروه آبلی متناهی و $n$ عدد صحیحی نسبت به $|G|$ اول است. ثابت کنید $f(x)=x^n$ یک خودریختی $G$ است.</p>
+<details><summary>راهنما</summary><div class="inner">همریختی از آبلی بودن می‌آید. هسته را حساب کن: اگر $x^n=e$ آنگاه $O(x)$ هم $n$ و هم $|G|$ را می‌شمارد. بعد از متناهی بودن استفاده کن.</div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner"><div class="steps stepper">
+<div class="step"><b>همریختی:</b> چون $G$ آبلی است، $(xy)^n=x^ny^n$؛ پس $f(xy)=f(x)f(y)$.</div>
+<div class="step"><b>هسته:</b> اگر $x\in\ker f$، $x^n=e$ پس $O(x)\mid n$. طبق لاگرانژ $O(x)\mid|G|$. پس $O(x)\mid(n,|G|)=1$، یعنی $x=e$. پس $\ker f=\{e\}$ و $f$ یک‌به‌یک است.</div>
+<div class="step"><b>پوشایی:</b> تابع یک‌به‌یک از مجموعه‌ی متناهی $G$ به خودش، پوشا هم هست.</div>
+<div class="step">پس $f\in\mathrm{Aut}(G)$. ∎</div>
+</div></div></details>
+</div>
+
+<div class="problem"><div class="pt">تمرین ۳ <span class="lvl mid">متوسط</span></div>
+<p>(نتیجه‌ی پایان فصل ۸ کتاب) ثابت کنید اگر $\mathrm{Aut}(G)$ دوری باشد، آنگاه $G$ آبلی است.</p>
+<details><summary>راهنما</summary><div class="inner">$\mathrm{Inn}(G)$ زیرگروه یک گروه دوری است؛ از $\mathrm{Inn}(G)\cong G/Z(G)$ و قضیه‌ی «$G/Z(G)$ دوری ⇒ $G$ آبلی» (جلسه‌ی ۱۱) استفاده کن.</div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner"><div class="steps stepper">
+<div class="step">$\mathrm{Inn}(G)\le\mathrm{Aut}(G)$ و هر زیرگروه یک گروه دوری، دوری است؛ پس $\mathrm{Inn}(G)$ دوری است.</div>
+<div class="step">$G/Z(G)\cong\mathrm{Inn}(G)$ و یکریختی دوری بودن را حفظ می‌کند (تصویر مولد، مولد است)؛ پس $G/Z(G)$ دوری است.</div>
+<div class="step">طبق قضیه‌ی جلسه‌ی ۱۱، اگر $G/Z(G)$ دوری باشد $G$ آبلی است. ∎</div>
+</div></div></details>
+</div>
+
+<div class="problem"><div class="pt">تمرین ۴ <span class="lvl mid">متوسط</span></div>
+<p>(بخشی از مسئله‌ی ۱۶ کتاب) ثابت کنید $\mathrm{Inn}(S_3)\cong S_3$.</p>
+<details><summary>راهنما</summary><div class="inner">کافی است $Z(S_3)=\{e\}$؛ برای هر عضو غیرهمانی، عضوی پیدا کن که با آن جابه‌جا نشود. (ترکیب از راست به چپ.)</div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner"><div class="steps stepper">
+<div class="step">(ترکیب از راست به چپ) $(12)(13)$: $1\mapsto3\mapsto3$، $3\mapsto1\mapsto2$، $2\mapsto2\mapsto1$، یعنی $(132)$. $(13)(12)$: $1\mapsto2\mapsto2$، $2\mapsto1\mapsto3$، $3\mapsto3\mapsto1$، یعنی $(123)$. پس $(12)(13)\neq(13)(12)$ و $(12),(13)\notin Z(S_3)$.</div>
+<div class="step">$(23)(12)=(132)$ و $(12)(23)=(123)$ (با همین روش)؛ پس $(23)\notin Z(S_3)$.</div>
+<div class="step">$(123)(12)=(13)$ و $(12)(123)=(23)$؛ پس $(123)\notin Z(S_3)$. چون $Z(S_3)$ زیرگروه است و $(132)=(123)^{-1}$، اگر $(132)\in Z$ بود $(123)$ هم بود؛ پس $(132)\notin Z(S_3)$.</div>
+<div class="step">پس $Z(S_3)=\{e\}$ و $\mathrm{Inn}(S_3)\cong S_3/\{e\}\cong S_3$ (نگاشت $\sigma\{e\}\mapsto\sigma$ یکریختی است). ∎</div>
+</div></div></details>
+</div>
+
+<div class="problem"><div class="pt">تمرین ۵ <span class="lvl mid">متوسط</span></div>
+<p>(کتاب، بحث $\mathrm{Aut}$ گروه‌های دوری) ثابت کنید $\mathrm{Aut}(\mathbb{Z})=\{\mathrm{id},-\mathrm{id}\}\cong\mathbb{Z}_2$.</p>
+<details><summary>راهنما</summary><div class="inner">هر همریختی $f:\mathbb{Z}\to\mathbb{Z}$ با $k=f(1)$ معین می‌شود: $f(x)=kx$. پوشایی یعنی $1$ در تصویر باشد.</div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner"><div class="steps stepper">
+<div class="step">اگر $f$ همریختی باشد و $k=f(1)$، برای $x\in\mathbb{N}$: $f(x)=f(1+\dots+1)=xk$؛ $f(0)=0$ و $f(-x)=-f(x)$. پس $f(x)=kx$ برای هر $x\in\mathbb{Z}$.</div>
+<div class="step">اگر $f$ پوشا باشد، $x$ هست با $kx=1$؛ پس $k=\pm1$.</div>
+<div class="step">برعکس، $x\mapsto x$ و $x\mapsto -x$ هر دو همریختی دوسویی‌اند. پس $\mathrm{Aut}(\mathbb{Z})=\{\mathrm{id},-\mathrm{id}\}$.</div>
+<div class="step">$(-\mathrm{id})\circ(-\mathrm{id})=\mathrm{id}$ و $-\mathrm{id}\ne\mathrm{id}$؛ پس گروه دوری از مرتبه‌ی ۲ و $\cong\mathbb{Z}_2$ است. ∎</div>
+</div></div></details>
+</div>
+</section>
+
+<!-- ========== 13 ========== -->
+<section id="s13"><h2><span class="num">۱۳</span> خلاصه</h2>
+<div class="box recap"><div class="bt">📌 آنچه امروز دیدیم</div>
+<ul>
+<li><b>قضیه‌ی اول:</b> $G/\ker\varphi\cong\mathrm{Im}\,\varphi$؛ مثال: $GL_n(\mathbb{R})/SL_n(\mathbb{R})\cong\mathbb{R}^{*}$.</li>
+<li><b>قضیه‌ی دوم:</b> $H\le G$، $N\trianglelefteq G$ ⇒ $NH/N\cong H/(H\cap N)$ (با $\varphi(h)=hN$). مثال: $(m,n)\mathbb{Z}/m\mathbb{Z}\cong n\mathbb{Z}/[m,n]\mathbb{Z}$.</li>
+<li><b>قضیه‌ی سوم:</b> $K\subseteq H$، هر دو نرمال ⇒ $(G/K)/(H/K)\cong G/H$ (با $\varphi(aK)=aH$).</li>
+<li><b>$\mathrm{Aut}(G)$:</b> خودریختی‌ها با ترکیب؛ $\mathrm{Aut}(\mathbb{Z}_3)=\{\mathrm{id},f\}\cong\mathbb{Z}_2$.</li>
+<li><b>$\mathrm{Inn}(G)=\{\varphi_a\}$:</b> $\varphi_a\varphi_b=\varphi_{ab}$، $\varphi_{a^{-1}}=\varphi_a^{-1}$، $f\varphi_af^{-1}=\varphi_{f(a)}$؛ $\mathrm{Inn}(G)\trianglelefteq\mathrm{Aut}(G)$ و $\mathrm{Inn}(G)\cong G/Z(G)$.</li>
+<li><b>لم:</b> عضو مرتبه‌ی $m$ در $G/N$ ⇒ عضو مرتبه‌ی $m$ در $G$.</li>
+<li><b>کوشی (آبلی):</b> $p$ اول و $p\mid|G|$ ⇒ عضو مرتبه‌ی $p$ هست؛ با استقرای قوی و گذر به $G/\langle x\rangle$.</li>
+</ul>
+</div>
+<dl class="vocab">
+<dt>قضیه‌ی دوم یکریختی — Second Isomorphism Theorem</dt><dd>$NH/N\cong H/(H\cap N)$ وقتی $N$ نرمال است.</dd>
+<dt>قضیه‌ی سوم یکریختی — Third Isomorphism Theorem</dt><dd>$(G/K)/(H/K)\cong G/H$ برای زیرگروه‌های نرمال $K\subseteq H$.</dd>
+<dt>خودریختی — Automorphism</dt><dd>یکریختی از گروه به خودش؛ یک «تقارن» جدول ضرب.</dd>
+<dt>گروه خودریختی‌ها — Automorphism group, $\mathrm{Aut}(G)$</dt><dd>همه‌ی خودریختی‌ها با عمل ترکیب.</dd>
+<dt>خودریختی داخلی — Inner automorphism</dt><dd>$\varphi_a(x)=axa^{-1}$، تزویج با یک عضو گروه.</dd>
+<dt>$\mathrm{Inn}(G)$ — Inner automorphism group</dt><dd>زیرگروه نرمال $\mathrm{Aut}(G)$، یکریخت با $G/Z(G)$.</dd>
+<dt>همریختی طبیعی — Natural (canonical) homomorphism</dt><dd>$G\to G/N$ با $x\mapsto xN$.</dd>
+<dt>قضیه‌ی کوشی — Cauchy's theorem</dt><dd>$p$ اول و $p\mid|G|$ ⇒ عضوی از مرتبه‌ی $p$ هست.</dd>
+<dt>استقرای قوی — Strong induction</dt><dd>فرض درستی برای همه‌ی مقدارهای کوچک‌تر، برای اثبات در مقدار بعدی.</dd>
+</dl>
+</section>
+</main>
+<script>
+window.PAGE_INIT=function(){
+  const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a;};
+  // widget 1
+  const m1=document.getElementById('w1m'),n1=document.getElementById('w1n'),o1=document.getElementById('w1o');
+  function u1(){
+    let m=Math.max(1,Math.min(60,parseInt(m1.value)||1)),n=Math.max(1,Math.min(60,parseInt(n1.value)||1));
+    const d=gcd(m,n),l=m*n/d;
+    let s='N = '+m+'Z ,  H = '+n+'Z\n(m,n) = '+d+'   [m,n] = '+l+'\nNH = '+d+'Z ,  H∩N = '+l+'Z\n\n';
+    s+='|'+d+'Z / '+m+'Z| = '+(m/d)+'      |'+n+'Z / '+l+'Z| = '+(l/n)+'\n\n';
+    const k=m/d, lim=Math.min(k,12);
+    s+=n+'Z/'+l+'Z  →  '+d+'Z/'+m+'Z\n';
+    for(let t=0;t<lim;t++){const h=n*t;s+='  '+h+' + '+l+'Z  ↦  '+(((h%m)+m)%m)+' + '+m+'Z\n';}
+    if(k>lim)s+='  …\n';
+    s+='\n(m,n)·[m,n] = '+(d*l)+' = m·n = '+(m*n);
+    o1.textContent=s;
+  }
+  m1.oninput=u1;n1.oninput=u1;u1();
+  // widget 2
+  const n2=document.getElementById('w2n'),o2=document.getElementById('w2o');
+  function u2(){
+    let n=Math.max(2,Math.min(24,parseInt(n2.value)||2));
+    let s='Aut(Z_'+n+'):  f_k(x) = kx  with gcd(k,'+n+') = 1\n\n';let c=0;
+    for(let k=1;k<n;k++){ if(gcd(k,n)!==1)continue;c++;
+      let row=[];for(let x=0;x<n;x++)row.push((k*x)%n);
+      s+='f_'+k+' : '+row.join(' ')+'\n';}
+    s+='\n|Aut(Z_'+n+')| = φ('+n+') = '+c;
+    o2.textContent=s;
+  }
+  n2.oninput=u2;u2();
+  // widget 3: Q8
+  const E=['1','i','j','k'];
+  // quaternion units as [sign, idx]; multiplication table of 1,i,j,k
+  const T=[[[1,0],[1,1],[1,2],[1,3]],[[1,1],[-1,0],[1,3],[-1,2]],[[1,2],[-1,3],[-1,0],[1,1]],[[1,3],[1,2],[-1,1],[-1,0]]];
+  const mul=(a,b)=>{const r=T[a[1]][b[1]];return [a[0]*b[0]*r[0],r[1]];};
+  const inv=a=>(a[1]===0?a:[-a[0],a[1]]);
+  const name=a=>(a[0]<0?'-':'')+E[a[1]];
+  const Q=[];for(const s of [1,-1])for(let i=0;i<4;i++)Q.push([s,i]);
+  const sel=document.getElementById('w3a'),o3=document.getElementById('w3o');
+  Q.forEach((q,ix)=>{const op=document.createElement('option');op.value=ix;op.textContent=name(q);sel.appendChild(op);});
+  sel.value=1;
+  function u3(){
+    const a=Q[+sel.value];let s='φ_a(x) = a x a⁻¹ ,  a = '+name(a)+'\n\n';
+    Q.forEach(x=>{const y=mul(mul(a,x),inv(a));s+='  '+name(x).padStart(2)+'  ↦  '+name(y)+'\n';});
+    const b=[-a[0],a[1]];
+    s+='\nφ_'+name(a)+' = φ_'+name(b)+'  (a and -a give the same map)';
+    o3.textContent=s;
+  }
+  sel.onchange=u3;u3();
+  // widget 4
+  const n4=document.getElementById('w4n'),o4=document.getElementById('w4o');
+  function u4(){
+    let n=Math.max(2,Math.min(60,parseInt(n4.value)||2));
+    let ps=[],t=n;for(let p=2;p<=t;p++){if(t%p===0){ps.push(p);while(t%p===0)t/=p;}}
+    let s='Z_'+n+' ,  prime divisors: '+ps.join(', ')+'\n\n';
+    ps.forEach(p=>{let el=[];for(let k=1;k<n;k++)if(n/gcd(n,k)===p)el.push(k);
+      s+='order '+p+':  '+el.join(', ')+'   ('+el.length+' elements)\n';});
+    o4.textContent=s;
+  }
+  n4.oninput=u4;u4();
+};
+</script>
+</body></html>
