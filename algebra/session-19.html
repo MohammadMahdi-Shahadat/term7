@@ -1,0 +1,733 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>جلسه 19 · گروه متناوب Aₙ، گروه‌های ساده و ضرب مستقیم داخلی</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css"><link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/katex/katex.min.js"></script><script defer src="assets/katex/auto-render.min.js"></script><script defer src="assets/app.js"></script>
+</head>
+<body data-session="19">
+<main>
+<section class="hero">
+  <div class="kicker">جلسه‌ی ۱۹ کلاس · جزوه‌ی ۱۹</div>
+  <h1>گروه متناوب $A_n$، گروه‌های ساده و ضرب مستقیم داخلی</h1>
+  <p class="lead">در جلسه‌ی قبل $A_n$ (جایگشت‌های زوج) را شناختیم و کلاس‌های تزویج $A_4$ را شمردیم. این جلسه $A_n$ را از نزدیک‌تر نگاه می‌کنیم: می‌بینیم که برای $n\ge 4$ هیچ عضوی جز $e$ با همه جابه‌جا نمی‌شود، که هر جایگشت زوج را می‌شود فقط با «سه‌چرخه‌ها» (۳-دورها) ساخت، و که «خطای جابه‌جایی» در $S_n$ دقیقاً $A_n$ را می‌سازد. بعد با «گروه ساده» آشنا می‌شویم: گروهی که مثل یک عدد اول، دیگر به قطعه‌های کوچک‌تر شکسته نمی‌شود. با کمک این ابزارها ثابت می‌کنیم برای $n\ge 5$ تنها زیرگروه نرمال نابدیهی $S_n$ خود $A_n$ است. در پایان، قضیه‌ای را شروع می‌کنیم که می‌گوید یک گروه کِی «از چند تکه‌ی مستقل» ساخته شده است (ضرب مستقیم داخلی).</p>
+  <div class="meta"><span>⏱ زمان پیشنهادی: ۱۵۰ دقیقه</span><span>📒 منبع: جزوه‌ی جلسه‌ی ۱۹ کلاس دکتر پورنکی (+ فصل‌های ۷ و ۹ کتاب)</span></div>
+  <div class="goals"><b>بعد از این جلسه باید بتوانی:</b><ul>
+    <li>با یک مثال نشان دهی که رابطه‌ی «زیرگروه نرمال بودن» ($\trianglelefteq$) ترایایی (متعدی) نیست.</li>
+    <li>ثابت کنی برای $n\ge4$ مرکز $A_n$ بدیهی است، با ساختن یک ۳-دور که با عضو داده‌شده جابه‌جا نمی‌شود.</li>
+    <li>ثابت کنی $A_n$ توسط ۳-دورها تولید می‌شود (با سه حالت برای $(a\,b)(c\,d)$).</li>
+    <li>ثابت کنی $S_n'=A_n$ و برای $n\ge5$، $A_n'=A_n$ — و بدانی چرا استدلال «ساده» برای $A_n'$ غلط است.</li>
+    <li>گروه ساده را تعریف کنی و ثابت کنی $A_n$ تنها زیرگروه نرمال نابدیهی $S_n$ است ($n\ge5$).</li>
+    <li>چهار شرط معادل برای «$H$ ضرب مستقیم داخلی $H_1,\dots,H_n$ است» را بیان و ثابت کنی.</li>
+  </ul></div>
+  <nav class="toc"></nav>
+</section>
+
+<!-- ============ 1 ============ -->
+<section id="s1"><h2><span class="num">۱</span> شهود: آجرهای نشکن</h2>
+<div class="box story"><div class="bt">🧱 عددهای اول و آجرهای لگو</div>
+هر عدد طبیعی را می‌شود به عددهای اول شکست: $12=2\cdot2\cdot3$. عدد اول «آجر نشکن» است. در دنیای گروه‌ها هم چیزی شبیه این هست: اگر $N$ یک زیرگروه نرمال از $G$ باشد، می‌توانیم $G$ را به دو تکه‌ی کوچک‌تر «$N$» و «$G/N$» بشکنیم (مثل $12=4\cdot3$). گروهی که هیچ زیرگروه نرمالِ واقعی (غیر از $\{e\}$ و خودش) ندارد، دیگر شکسته نمی‌شود؛ به آن <b>گروه ساده</b> می‌گوییم. گروه‌های ساده «آجرهای اول» جبرند.
+<br><br>یک ابزار دیگر هم داریم: <b>جابه‌جاگر</b> $[x,y]=xyx^{-1}y^{-1}$، که مثل یک «دماسنج ناجابه‌جایی» کار می‌کند: اگر $x$ و $y$ جابه‌جا شوند، $[x,y]=e$ است. زیرگروه $G'$ همه‌ی این «خطاها» را جمع می‌کند. در این جلسه می‌بینیم که در $S_n$ خطاها دقیقاً $A_n$ را پر می‌کنند، و در $A_n$ (برای $n\ge5$) باز هم کل $A_n$ را؛ یعنی $A_n$ آن‌قدر «ناجابه‌جایی» است که هر چه از آن جابه‌جاگر بگیری، باز به خودش می‌رسی.</div>
+<figure class="fig">
+<svg viewBox="0 0 340 190" width="100%" style="max-width:360px" role="img" aria-label="شکستن گروه به تکه‌ها مثل شکستن عدد به عامل‌های اول">
+  <rect x="6" y="6" width="328" height="178" rx="16" fill="var(--paper)" stroke="var(--line)" stroke-width="2"/>
+  <text x="170" y="28" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">S₄ را تکه‌تکه می‌کنیم</text>
+  <rect x="20" y="44" width="300" height="30" rx="8" fill="var(--accent)" opacity=".18" stroke="var(--accent)"/>
+  <text x="170" y="64" text-anchor="middle" font-size="13" fill="var(--ink)">S₄  (۲۴ عضو)</text>
+  <rect x="20" y="84" width="80" height="30" rx="8" fill="var(--rose)" opacity=".25" stroke="var(--rose)"/>
+  <text x="60" y="104" text-anchor="middle" font-size="12" fill="var(--ink)">S₄/A₄ ≅ Z₂</text>
+  <rect x="110" y="84" width="210" height="30" rx="8" fill="var(--teal)" opacity=".2" stroke="var(--teal)"/>
+  <text x="215" y="104" text-anchor="middle" font-size="12" fill="var(--ink)">A₄  (۱۲ عضو)</text>
+  <rect x="110" y="124" width="70" height="30" rx="8" fill="var(--amber)" opacity=".3" stroke="var(--amber)"/>
+  <text x="145" y="144" text-anchor="middle" font-size="12" fill="var(--ink)">A₄/N ≅ Z₃</text>
+  <rect x="190" y="124" width="130" height="30" rx="8" fill="var(--sky)" opacity=".25" stroke="var(--sky)"/>
+  <text x="255" y="144" text-anchor="middle" font-size="12" fill="var(--ink)">N  (۴ عضو)</text>
+  <g font-size="11" fill="var(--ink)">
+    <rect x="190" y="160" width="62" height="20" rx="6" fill="var(--sky)" opacity=".4"/><text x="221" y="174" text-anchor="middle">Z₂</text>
+    <rect x="258" y="160" width="62" height="20" rx="6" fill="var(--sky)" opacity=".4"/><text x="289" y="174" text-anchor="middle">Z₂</text>
+  </g>
+  <text x="60" y="150" text-anchor="middle" font-size="11" fill="var(--rose)">۲۴ = ۲·۳·۲·۲</text>
+</svg>
+<figcaption>$S_4$ مثل عدد ۲۴ به «آجرهای ساده»‌ی $\mathbb Z_2,\mathbb Z_3,\mathbb Z_2,\mathbb Z_2$ شکسته می‌شود. اما برای $n\ge5$ آجر $A_n$ دیگر نمی‌شکند: خودش ساده است.</figcaption>
+</figure>
+<div class="box idea"><div class="bt">🔁 قرارداد ضرب جایگشت‌ها</div>
+مثل کلاس، ضرب جایگشت‌ها <b>ترکیب تابع‌ها از راست به چپ</b> است: در $\sigma\tau$ اول $\tau$ اثر می‌کند، بعد $\sigma$. مثلاً در $(a\,b)(b\,d)$: $b\mapsto d$ (با $(b\,d)$) و بعد $(a\,b)$ به $d$ کاری ندارد، پس $b\mapsto d$.
+<br>دو واقعیت از جلسه‌های قبل که مدام لازم داریم:
+<br>• <b>تزویج برچسب‌ها را عوض می‌کند:</b> $\sigma(a_1\,a_2\,\cdots\,a_k)\sigma^{-1}=(\sigma(a_1)\,\sigma(a_2)\,\cdots\,\sigma(a_k))$.
+<br>• <b>زوجیت:</b> هر جایگشت ضربی از ترانهش‌هاست و زوج یا فرد بودن تعداد آن‌ها ثابت است؛ $A_n$ مجموعه‌ی جایگشت‌های زوج است، $|A_n|=n!/2$، و $\operatorname{sgn}:S_n\to\{\pm1\}$ همریختی با هسته‌ی $A_n$ است. یک $k$-دور با $k-1$ ترانهش نوشته می‌شود: $(a_1\,\cdots\,a_k)=(a_1\,a_k)(a_1\,a_{k-1})\cdots(a_1\,a_2)$.</div>
+</section>
+
+<!-- ============ 2 ============ -->
+<section id="s2"><h2><span class="num">۲</span> یادآوری $A_4$ و یک نکته: نرمال بودن ترایایی نیست</h2>
+<p>در جلسه‌ی قبل اعضای $A_4$ را این‌طور نام‌گذاری کردیم:</p>
+$$A_4=\{e,\ a,b,c,\ \alpha,\alpha^2,\beta,\beta^2,\gamma,\gamma^2,\delta,\delta^2\}$$
+<p>که در آن $\alpha=(1\,2\,3)$، $\beta=(1\,2\,4)$، $\gamma=(1\,4\,3)$، $\delta=(2\,4\,3)$ (هشت ۳-دورِ $A_4$ همین‌ها و مربع‌هایشان‌اند) و سه عضو مرتبه‌ی ۲:</p>
+$$a=(1\,2)(3\,4),\qquad b=(1\,4)(2\,3),\qquad c=(1\,3)(2\,4).$$
+<div class="box ex"><div class="bt">📌 نکته‌ی جزوه</div>
+$$\{e,a\}\trianglelefteq N,\qquad N=\{e,a,b,c\}\trianglelefteq A_4,\qquad\text{ولی}\qquad \{e,a\}\ntrianglelefteq A_4 .$$
+<p style="margin:0">«پس $\trianglelefteq$ رابطه‌ای ترایایی نیست.» یعنی از $K\trianglelefteq N$ و $N\trianglelefteq G$ نمی‌شود نتیجه گرفت $K\trianglelefteq G$.</p></div>
+<p><b>یعنی چه؟</b> «نرمال بودن» یک ویژگی <i>نسبی</i> است: $K$ نسبت به اعضای $N$ «پایدار» است (هر $n\in N$ آن را با تزویج سر جایش برمی‌گرداند)، اما اعضای بیرون از $N$ می‌توانند $K$ را جابه‌جا کنند. اینجا $\alpha=(1\,2\,3)$ عضو $a$ را به $b$ می‌برد:</p>
+$$\alpha a\alpha^{-1}=(\alpha(1)\,\alpha(2))(\alpha(3)\,\alpha(4))=(2\,3)(1\,4)=b\notin\{e,a\}.$$
+<p>اثبات کامل هر سه ادعا در مسئله‌ی حل‌شده‌ی ۵ آمده است.</p>
+<figure class="fig">
+<svg viewBox="0 0 340 200" width="100%" style="max-width:360px" role="img" aria-label="سه مجموعه‌ی تودرتو: {e,a} در N در A4">
+  <rect x="10" y="10" width="320" height="180" rx="18" fill="var(--accent)" opacity=".08" stroke="var(--accent)" stroke-width="2"/>
+  <text x="318" y="32" text-anchor="end" font-size="13" font-weight="700" fill="var(--accent)">A₄</text>
+  <rect x="120" y="45" width="190" height="130" rx="16" fill="var(--teal)" opacity=".12" stroke="var(--teal)" stroke-width="2"/>
+  <text x="298" y="65" text-anchor="end" font-size="13" font-weight="700" fill="var(--teal)">N</text>
+  <rect x="140" y="80" width="80" height="80" rx="14" fill="var(--amber)" opacity=".25" stroke="var(--amber)" stroke-width="2"/>
+  <text x="180" y="112" text-anchor="middle" font-size="14" fill="var(--ink)">e</text>
+  <text x="180" y="140" text-anchor="middle" font-size="14" fill="var(--ink)" font-weight="700">a</text>
+  <text x="255" y="112" text-anchor="middle" font-size="14" fill="var(--ink)">b</text>
+  <text x="255" y="145" text-anchor="middle" font-size="14" fill="var(--ink)">c</text>
+  <text x="60" y="70" text-anchor="middle" font-size="12" fill="var(--ink)">α, α²</text>
+  <text x="60" y="100" text-anchor="middle" font-size="12" fill="var(--ink)">β, β²</text>
+  <text x="60" y="130" text-anchor="middle" font-size="12" fill="var(--ink)">γ, γ²</text>
+  <text x="60" y="160" text-anchor="middle" font-size="12" fill="var(--ink)">δ, δ²</text>
+  <defs><marker id="ar1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--rose)"/></marker></defs>
+  <path d="M190 138 C 210 150, 225 120, 243 112" fill="none" stroke="var(--rose)" stroke-width="2" marker-end="url(#ar1)"/>
+  <text x="222" y="170" text-anchor="middle" font-size="11" fill="var(--rose)">تزویج با α</text>
+</svg>
+<figcaption>$\{e,a\}$ در $N$ نرمال است ($N$ آبلی است) و $N$ در $A_4$ نرمال است، اما $\alpha$ (که بیرون $N$ است) $a$ را به $b$ می‌برد و از $\{e,a\}$ بیرون می‌اندازد.</figcaption>
+</figure>
+</section>
+
+<!-- ============ 3 ============ -->
+<section id="s3"><h2><span class="num">۳</span> مرکز $A_n$ برای $n\ge4$ بدیهی است</h2>
+<div class="box thm"><div class="bt">گزاره ۱</div>
+برای $n\ge 4$: $\ Z(A_n)=\{e\}$.</div>
+<p><b>یعنی چه؟</b> برای هر جایگشت زوج $\sigma\ne e$ می‌توانیم یک جایگشت زوج دیگر پیدا کنیم که با آن جابه‌جا <i>نمی‌شود</i>. ایده: $\sigma$ یک حرف $i$ را جابه‌جا می‌کند ($\sigma(i)=j\ne i$). یک ۳-دور $\alpha=(i\,j\,k)$ می‌سازیم و نشان می‌دهیم $\sigma\alpha$ و $\alpha\sigma$ روی $i$ جواب متفاوت می‌دهند. برای اینکه بتوانیم $k$ را «آزاد» انتخاب کنیم، به حرف چهارم نیاز داریم؛ برای همین $n\ge4$.</p>
+<details class="proof" open><summary>اثبات</summary><div class="inner">
+فرض کنیم $e\ne\sigma\in A_n$. چون $\sigma\neq e$، حرفی مثل $i$ هست که $\sigma(i)\ne i$؛ قرار می‌دهیم $j=\sigma(i)$، پس $i\ne j$ و $\sigma(i)=j$.
+<br>چون $n\ge4$، مجموعه‌ی $\{1,\dots,n\}-\{i,\,j,\,\sigma(j)\}$ ناتهی است (حداکثر سه حرف حذف کرده‌ایم). یک عضو آن را $k$ می‌نامیم. پس $k\ne i$، $k\neq j$ و $k\ne\sigma(j)$.
+<br>تعریف می‌کنیم $\alpha=(i\,j\,k)$. این یک ۳-دور است و ۳-دور زوج است ($(i\,j\,k)=(i\,k)(i\,j)$)، پس $\alpha\in A_n$. حالا اثر دو حاصل‌ضرب را روی $i$ می‌بینیم:
+$$\sigma(\alpha(i))=\sigma(j),\qquad \alpha(\sigma(i))=\alpha(j)=k .$$
+چون $k\ne\sigma(j)$، داریم $\sigma\alpha(i)\ne\alpha\sigma(i)$، پس $\alpha\sigma\ne\sigma\alpha$. یعنی $\sigma$ با عضو $\alpha\in A_n$ جابه‌جا نمی‌شود و $\sigma\notin Z(A_n)$.
+<br>پس هیچ عضو غیرهمانی در مرکز نیست و $Z(A_n)=\{e\}$. <span class="qed">∎</span>
+</div></details>
+<figure class="fig">
+<svg viewBox="0 0 340 170" width="100%" style="max-width:360px" role="img" aria-label="دو مسیر از i: یکی به سیگما j و دیگری به k">
+  <defs><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--teal)"/></marker>
+  <marker id="ar3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--rose)"/></marker></defs>
+  <g font-size="14" fill="var(--ink)" text-anchor="middle">
+    <circle cx="40" cy="85" r="18" fill="var(--paper)" stroke="var(--accent)" stroke-width="2"/><text x="40" y="90">i</text>
+    <circle cx="170" cy="40" r="18" fill="var(--paper)" stroke="var(--accent)" stroke-width="2"/><text x="170" y="45">j</text>
+    <circle cx="170" cy="130" r="18" fill="var(--paper)" stroke="var(--accent)" stroke-width="2"/><text x="170" y="135">j</text>
+    <circle cx="295" cy="40" r="22" fill="var(--teal)" opacity=".2" stroke="var(--teal)" stroke-width="2"/><text x="295" y="45">σ(j)</text>
+    <circle cx="295" cy="130" r="22" fill="var(--rose)" opacity=".2" stroke="var(--rose)" stroke-width="2"/><text x="295" y="135">k</text>
+  </g>
+  <line x1="58" y1="78" x2="150" y2="46" stroke="var(--teal)" stroke-width="2" marker-end="url(#ar2)"/>
+  <text x="95" y="50" font-size="12" fill="var(--teal)">α</text>
+  <line x1="188" y1="40" x2="270" y2="40" stroke="var(--teal)" stroke-width="2" marker-end="url(#ar2)"/>
+  <text x="230" y="32" font-size="12" fill="var(--teal)">σ</text>
+  <line x1="58" y1="92" x2="150" y2="124" stroke="var(--rose)" stroke-width="2" marker-end="url(#ar3)"/>
+  <text x="95" y="128" font-size="12" fill="var(--rose)">σ</text>
+  <line x1="188" y1="130" x2="270" y2="130" stroke="var(--rose)" stroke-width="2" marker-end="url(#ar3)"/>
+  <text x="230" y="122" font-size="12" fill="var(--rose)">α</text>
+  <text x="295" y="90" text-anchor="middle" font-size="18" fill="var(--ink)">≠</text>
+</svg>
+<figcaption>مسیر بالا $\sigma\alpha$ است و $i$ را به $\sigma(j)$ می‌برد؛ مسیر پایین $\alpha\sigma$ است و $i$ را به $k$ می‌برد. $k$ را عمداً متفاوت با $\sigma(j)$ برداشتیم.</figcaption>
+</figure>
+<div class="box warn"><div class="bt">⚠️ چرا $n\ge4$؟</div>
+$A_3=\{e,(1\,2\,3),(1\,3\,2)\}\cong\mathbb Z_3$ آبلی است، پس $Z(A_3)=A_3\ne\{e\}$. در اثبات بالا، با $n=3$ ممکن است $\{i,j,\sigma(j)\}$ همه‌ی حرف‌ها باشد و جایی برای $k$ نماند. ($A_1=A_2=\{e\}$ هم مرکزشان خودشان است، که البته $\{e\}$ است.)</div>
+</section>
+
+<!-- ============ 4 ============ -->
+<section id="s4"><h2><span class="num">۴</span> $A_n$ با ۳-دورها تولید می‌شود</h2>
+<div class="box thm"><div class="bt">قضیه ۲</div>
+برای $n\ge3$:
+$$A_n=\big\langle (a\,b\,c)\ \big|\ a,b,c\in\{1,\dots,n\}\ \text{متمایز}\big\rangle=:T .$$</div>
+<p><b>یعنی چه؟</b> هر جایگشت زوج را می‌توان به صورت حاصل‌ضربی از ۳-دورها نوشت. ترانهش‌ها (۲-دورها) آجرهای $S_n$ بودند؛ ۳-دورها آجرهای $A_n$ هستند.</p>
+<details class="proof" open><summary>اثبات</summary><div class="inner">
+<b>$(\supseteq)$:</b> هر ۳-دور زوج است ($(a\,b\,c)=(a\,c)(a\,b)$)، پس همه‌ی مولدهای $T$ در $A_n$ هستند و چون $A_n$ زیرگروه است، $T\subseteq A_n$. ✓
+<br><b>$(\subseteq)$:</b> کافی است ثابت کنیم برای هر $a\ne b$ و $c\ne d$، حاصل‌ضرب $(a\,b)(c\,d)$ عضو $T$ است. چرا کافی است؟ چون هر $\sigma\in A_n$ حاصل‌ضرب تعداد <i>زوجی</i> ترانهش است، پس می‌توان آن‌ها را به ترتیب دوتا‌دوتا جفت کرد:
+$$\sigma=\underbrace{\tau_1\tau_2}\,\underbrace{\tau_3\tau_4}\cdots\underbrace{\tau_{2m-1}\tau_{2m}},$$
+و اگر هر جفتِ $(a\,b)(c\,d)$ در $T$ باشد، حاصل‌ضربشان هم در $T$ است ($T$ زیرگروه است). سه حالت داریم:
+<br>① $\{a,b\}=\{c,d\}$: آن‌گاه $(a\,b)(c\,d)=(a\,b)(a\,b)=e\in T$. ✓
+<br>② $|\{a,b\}\cap\{c,d\}|=1$: با نام‌گذاری مناسب حرف مشترک را $b$ می‌گیریم: $(c\,d)=(b\,d)$ با $d\notin\{a,b\}$. آن‌گاه
+$$(a\,b)(c\,d)=(a\,b)(b\,d)=(a\,b\,d)\in T .\ ✓$$
+(بررسی از راست به چپ: $a\mapsto a\mapsto b$، $\ b\mapsto d\mapsto d$، $\ d\mapsto b\mapsto a$.)
+<br>③ $\{a,b\}\cap\{c,d\}=\varnothing$: با نوشتن دوسطری
+$$(a\,b)(c\,d)=\begin{pmatrix}a&b&c&d\\ b&a&d&c\end{pmatrix}=(a\,b\,c)(c\,d\,b)\in T .\ ✓$$
+(بررسی: $(c\,d\,b)$ اول اثر می‌کند. $a\mapsto a\mapsto b$، $\ b\mapsto c\mapsto a$، $\ c\mapsto d\mapsto d$، $\ d\mapsto b\mapsto c$.)
+<br>در هر سه حالت $(a\,b)(c\,d)\in T$، پس $A_n\subseteq T$ و $A_n=T$. <span class="qed">∎</span>
+</div></details>
+<figure class="fig">
+<svg viewBox="0 0 340 150" width="100%" style="max-width:360px" role="img" aria-label="سه حالت برای دو ترانهش">
+  <g font-size="12" fill="var(--ink)" text-anchor="middle">
+  <text x="285" y="18" font-weight="700">①  یکسان</text>
+  <text x="170" y="18" font-weight="700">②  یک حرف مشترک</text>
+  <text x="55" y="18" font-weight="700">③  مجزا</text>
+  </g>
+  <ellipse cx="285" cy="70" rx="40" ry="26" fill="var(--teal)" opacity=".18" stroke="var(--teal)" stroke-width="2"/>
+  <ellipse cx="285" cy="70" rx="34" ry="20" fill="none" stroke="var(--rose)" stroke-width="2" stroke-dasharray="4 3"/>
+  <text x="285" y="75" text-anchor="middle" font-size="13" fill="var(--ink)">a  b</text>
+  <text x="285" y="125" text-anchor="middle" font-size="12" fill="var(--ink)">= e</text>
+  <ellipse cx="155" cy="70" rx="32" ry="22" fill="var(--teal)" opacity=".18" stroke="var(--teal)" stroke-width="2"/>
+  <ellipse cx="185" cy="70" rx="32" ry="22" fill="var(--rose)" opacity=".15" stroke="var(--rose)" stroke-width="2"/>
+  <text x="140" y="75" text-anchor="middle" font-size="13" fill="var(--ink)">a</text>
+  <text x="170" y="75" text-anchor="middle" font-size="13" fill="var(--ink)" font-weight="700">b</text>
+  <text x="200" y="75" text-anchor="middle" font-size="13" fill="var(--ink)">d</text>
+  <text x="170" y="125" text-anchor="middle" font-size="12" fill="var(--ink)">= (a b d)</text>
+  <ellipse cx="35" cy="70" rx="26" ry="20" fill="var(--teal)" opacity=".18" stroke="var(--teal)" stroke-width="2"/>
+  <ellipse cx="85" cy="70" rx="26" ry="20" fill="var(--rose)" opacity=".15" stroke="var(--rose)" stroke-width="2"/>
+  <text x="35" y="75" text-anchor="middle" font-size="13" fill="var(--ink)">a  b</text>
+  <text x="85" y="75" text-anchor="middle" font-size="13" fill="var(--ink)">c  d</text>
+  <text x="60" y="125" text-anchor="middle" font-size="12" fill="var(--ink)">= (a b c)(c d b)</text>
+</svg>
+<figcaption>بیضی سبز $\{a,b\}$ و بیضی قرمز $\{c,d\}$ است. بسته به اینکه چقدر هم‌پوشانی دارند، $(a\,b)(c\,d)$ همانی، یک ۳-دور یا حاصل‌ضرب دو ۳-دور است.</figcaption>
+</figure>
+<div class="widget"><div class="wt">🔬 آزمایشگاه: هر جایگشت زوج را به ۳-دورها بشکن</div>
+<div class="ctl">جایگشت (با نماد دوری، حرف‌ها از ۱ تا ۹): <input id="w3in" value="(1 2)(3 4 5 6 7)(8 9)" style="width:14em;direction:ltr"> <button class="btn" id="w3go">بشکن</button></div>
+<div class="out" id="w3out" style="direction:ltr;text-align:left;white-space:pre-wrap"></div>
+<p style="font-size:.9em">برنامه دقیقاً کار اثبات را می‌کند: اول هر دور را به ترانهش‌ها می‌شکند، بعد ترانهش‌ها را دوتا‌دوتا جفت می‌کند و هر جفت را با یکی از سه حالت ①، ②، ③ به ۳-دور تبدیل می‌کند. در آخر هم حاصل‌ضرب را دوباره حساب می‌کند تا ببینی همان جایگشت برمی‌گردد. اگر جایگشت فرد باشد، می‌گوید که در $A_n$ نیست.</p>
+</div>
+</section>
+
+<!-- ============ 5 ============ -->
+<section id="s5"><h2><span class="num">۵</span> زیرگروه جابه‌جاگر $S_n$: $\ S_n'=A_n$</h2>
+<p>یادآوری (جلسه‌ی ۱۲): $[x,y]=xyx^{-1}y^{-1}$، و $G'=\langle [x,y]\mid x,y\in G\rangle$. می‌دانیم $G'\trianglelefteq G$، و برای $N\trianglelefteq G$: $\ G/N$ آبلی است $\iff G'\le N$. همچنین $G'=\{e\}\iff G$ آبلی.</p>
+<div class="box thm"><div class="bt">قضیه ۳</div>
+برای هر $n$: $\ S_n'=A_n$.</div>
+<details class="proof" open><summary>اثبات</summary><div class="inner">
+<b>حالت $n\le2$:</b> $S_1=\{e\}$ و $S_2\cong\mathbb Z_2$ آبلی‌اند، پس $S_n'=\{e\}=A_n$. واضح است.
+<br><b>حالت $n\ge3$، جهت $(\subseteq)$:</b> اگر $\sigma\in S_n'$، آن‌گاه $\sigma=[a_1,b_1]\,[a_2,b_2]\cdots[a_m,b_m]$ (عضوهای $G'$ ضرب جابه‌جاگرها هستند؛ وارون جابه‌جاگر هم جابه‌جاگر است: $[x,y]^{-1}=[y,x]$). برای هر $i$:
+$$[a_i,b_i]=a_ib_ia_i^{-1}b_i^{-1},\qquad \operatorname{sgn}[a_i,b_i]=\operatorname{sgn}(a_i)\operatorname{sgn}(b_i)\operatorname{sgn}(a_i)\operatorname{sgn}(b_i)=1 .$$
+یعنی زوجیت $[a_i,b_i]$، چه $a_i,b_i$ هر دو در $A_n$ باشند، چه هر دو بیرون، چه یکی در و یکی بیرون، همیشه «زوج» است: هر کدام از $a_i$ و $b_i$ دو بار ظاهر شده‌اند ($a_i$ و $a_i^{-1}$ زوجیت یکسان دارند). پس هر $[a_i,b_i]\in A_n$ و $\sigma\in A_n$.
+<br><i>روش دیگر:</i> $A_n\trianglelefteq S_n$ و $S_n/A_n\cong\mathbb Z_2$ آبلی است؛ پس طبق قضیه‌ی جلسه‌ی ۱۲، $S_n'\le A_n$.
+<br><b>جهت $(\supseteq)$:</b> طبق قضیه ۲، $A_n$ توسط ۳-دورها تولید می‌شود؛ پس کافی است هر ۳-دور $\sigma=(a\,b\,c)$ عضو $S_n'$ باشد (چون $S_n'$ زیرگروه است). داریم
+$$(a\,b\,c)=(a\,b)\,(a\,b\,c)\,(a\,b)\,(a\,c\,b)=[(a\,b),(a\,b\,c)]\in S_n' .$$
+بررسی: $(a\,b)^{-1}=(a\,b)$ و $(a\,b\,c)^{-1}=(a\,c\,b)$، پس عبارت وسط واقعاً $[(a\,b),(a\,b\,c)]$ است. از طرفی $(a\,b)(a\,b\,c)(a\,b)$ تزویج $(a\,b\,c)$ با $(a\,b)$ است، یعنی $(b\,a\,c)=(a\,c\,b)$؛ پس کل عبارت $(a\,c\,b)(a\,c\,b)=(a\,c\,b)^2=(a\,b\,c)$ است. ✓
+<br>پس $A_n\subseteq S_n'$ و در نتیجه $S_n'=A_n$. <span class="qed">∎</span>
+</div></details>
+<div class="box idea"><div class="bt">💡 چرا این مهم است؟</div>
+$S_n'=A_n$ یعنی $A_n$ <b>کوچک‌ترین</b> زیرگروه نرمالی از $S_n$ است که خارج‌قسمتش آبلی است. به زبان ساده: «اگر بخواهی $S_n$ را با یک خارج‌قسمت آبلی ببینی، بیشتر از علامت (زوج/فرد) چیزی نمی‌توانی نگه داری.»</div>
+</section>
+
+<!-- ============ 6 ============ -->
+<section id="s6"><h2><span class="num">۶</span> گروه ساده و $A_n'=A_n$ برای $n\ge5$</h2>
+<div class="box def"><div class="bt">تعریف (گروه ساده)</div>
+گروه $G$ را <b>ساده</b> (simple) می‌نامیم هرگاه فاقد زیرگروه نرمال نابدیهی باشد؛ یعنی تنها زیرگروه‌های نرمال $G$ خودِ $\{e\}$ و $G$ باشند.</div>
+<p><b>یعنی چه؟</b> $G$ را نمی‌شود با یک $N\trianglelefteq G$ به دو تکه‌ی کوچک‌تر $N$ و $G/N$ شکست. نمونه: $\mathbb Z_5$ ساده است (طبق لاگرانژ هیچ زیرگروهی جز $\{0\}$ و خودش ندارد). نانمونه: $\mathbb Z_6$ ساده نیست ($\langle 2\rangle$ نرمال است)؛ $S_3$ ساده نیست ($A_3\trianglelefteq S_3$)؛ $A_4$ ساده نیست ($N\trianglelefteq A_4$).</p>
+<div class="box thm"><div class="bt">فرض کنیم $G$ ساده است. آن‌گاه:</div>
+• اگر $G$ <b>آبلی</b> باشد، آن‌گاه $G=\{e\}$ یا $G\cong\mathbb Z_p$ برای یک عدد اول $p$ (طبق تمرین؛ اثبات کامل: مسئله‌ی حل‌شده‌ی ۶).
+<br>• اگر $G$ <b>ناآبلی</b> (و متناهی) باشد، مرتبه‌ی $G$ زوج است. (این قضیه‌ای بسیار عمیق است — قضیه‌ی فایت–تامپسون — و ما آن را ثابت نمی‌کنیم.)</div>
+<div class="box thm"><div class="bt">قضیه ۴ (بدون اثبات در کلاس)</div>
+برای $n\ge5$، گروه $A_n$ ساده است.</div>
+<p>این قضیه را در کلاس ثابت نکردیم؛ اما از آن نتیجه‌های مهمی می‌گیریم. اولی:</p>
+<div class="box thm"><div class="bt">قضیه ۵</div>
+برای $n\ge5$: $\ A_n'=A_n$.</div>
+<div class="box warn"><div class="bt">⚠️ یک استدلال غلط (از جزوه)</div>
+وسوسه می‌شویم بنویسیم: «$(\supseteq)$: $\sigma\in A_n$ را به صورت $\sigma=(a_1\,b_1\,c_1)\cdots(a_m\,b_m\,c_m)$ می‌نویسیم و از روش قضیه‌ی قبل، هر ۳-دور را $[(a\,b),(a\,b\,c)]$ می‌نویسیم؛ پس هر ۳-دور در $A_n'$ است.»
+<br><b>این استدلال غلط است</b>، چون $(a_1\,b_1)$ عضو $A_n$ نیست! پس $[(a\,b),(a\,b\,c)]$ جابه‌جاگرِ دو عضوِ $A_n$ نیست و جزو مولدهای $A_n'$ به حساب نمی‌آید. (جهت $\subseteq$ واضح است: $A_n'\le A_n$ همیشه.)</div>
+<details class="proof" open><summary>اثبات درست</summary><div class="inner">
+طبق گزاره‌ی جلسه‌ی ۱۲، $A_n'\trianglelefteq A_n$. چون $A_n$ ساده است (قضیه ۴)، فقط دو امکان هست:
+$$A_n'=\{e\}\qquad\text{یا}\qquad A_n'=A_n .$$
+اما $A_n$ آبلی نیست (مثلاً $(1\,2\,3)(1\,2\,4)=(1\,3)(2\,4)$ ولی $(1\,2\,4)(1\,2\,3)=(1\,4)(2\,3)$)، و $G'=\{e\}\iff G$ آبلی؛ پس $A_n'\ne\{e\}$. در نتیجه $A_n'=A_n$. <span class="qed">∎</span>
+<br><i>(یک اثبات مستقیم بدون سادگی، با نوشتن هر ۳-دور به صورت جابه‌جاگرِ دو ۳-دور، در مسئله‌ی حل‌شده‌ی ۸ آمده است.)</i>
+</div></details>
+<div class="box thm"><div class="bt">نتیجه</div>
+تعریف می‌کنیم $G^{(1)}=G'$ و $G^{(m+1)}=(G^{(m)})'$ (سری مشتق). برای $n\ge5$ و هر $m\ge1$:
+$$S_n^{(m)}=A_n .$$
+(چون $S_n'=A_n$ و بعد از آن هر بار $A_n'=A_n$.) پس سری مشتقِ $S_n$ هیچ‌وقت به $\{e\}$ نمی‌رسد.</div>
+<div class="box ex"><div class="bt">📌 برای $n=4$ (جزوه)</div>
+$$S_4'=A_4,\qquad S_4''=A_4'=N,\qquad S_4^{(3)}=N'=\{e\}.$$
+($A_4'=N$: چون $A_4/N$ از مرتبه‌ی ۳ و آبلی است، $A_4'\le N$؛ و $[\alpha,\beta]=a$ و مشابهش، پس $A_4'=N$؛ جزئیات در مسئله‌ی ۷. $N$ آبلی است پس $N'=\{e\}$.)</div>
+<figure class="fig">
+<svg viewBox="0 0 340 200" width="100%" style="max-width:360px" role="img" aria-label="سری مشتق S4 و S5">
+  <defs><marker id="ar4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--accent)"/></marker></defs>
+  <g font-size="13" fill="var(--ink)" text-anchor="middle">
+    <text x="255" y="20" font-weight="700">n = 4</text>
+    <text x="85" y="20" font-weight="700">n = 5</text>
+    <rect x="215" y="30" width="80" height="26" rx="8" fill="var(--accent)" opacity=".2"/><text x="255" y="48">S₄ (۲۴)</text>
+    <rect x="215" y="76" width="80" height="26" rx="8" fill="var(--teal)" opacity=".2"/><text x="255" y="94">A₄ (۱۲)</text>
+    <rect x="215" y="122" width="80" height="26" rx="8" fill="var(--amber)" opacity=".3"/><text x="255" y="140">N (۴)</text>
+    <rect x="215" y="168" width="80" height="26" rx="8" fill="var(--sky)" opacity=".3"/><text x="255" y="186">{e} (۱)</text>
+    <rect x="45" y="30" width="80" height="26" rx="8" fill="var(--accent)" opacity=".2"/><text x="85" y="48">S₅ (۱۲۰)</text>
+    <rect x="45" y="76" width="80" height="26" rx="8" fill="var(--rose)" opacity=".25"/><text x="85" y="94">A₅ (۶۰)</text>
+  </g>
+  <g stroke="var(--accent)" stroke-width="2" fill="none">
+    <line x1="255" y1="56" x2="255" y2="74" marker-end="url(#ar4)"/><line x1="255" y1="102" x2="255" y2="120" marker-end="url(#ar4)"/><line x1="255" y1="148" x2="255" y2="166" marker-end="url(#ar4)"/>
+    <line x1="85" y1="56" x2="85" y2="74" marker-end="url(#ar4)"/>
+    <path d="M125 96 C 160 120, 160 60, 127 84" marker-end="url(#ar4)"/>
+  </g>
+  <g font-size="11" fill="var(--ink)">
+    <text x="300" y="70">′</text><text x="300" y="116">′</text><text x="300" y="162">′</text>
+    <text x="70" y="70">′</text><text x="160" y="94">′ (همیشه A₅)</text>
+  </g>
+</svg>
+<figcaption>هر پیکان یعنی «زیرگروه جابه‌جاگر را بگیر». در $S_4$ نردبان به $\{e\}$ می‌رسد؛ در $S_5$ (و هر $n\ge5$) در $A_5$ گیر می‌کند.</figcaption>
+</figure>
+<div class="widget"><div class="wt">🔬 آزمایشگاه: نردبان مشتق و مرکز</div>
+<div class="ctl">گروه:
+<select id="wd">
+<option value="S3">S₃</option>
+<option value="S4" selected>S₄</option>
+<option value="A4">A₄</option>
+<option value="S5">S₅</option>
+<option value="A5">A₅</option>
+<option value="D8">D₈ (مربع)</option>
+</select></div>
+<div class="out" id="wdout" style="direction:ltr;text-align:left;white-space:pre-wrap"></div>
+<p style="font-size:.9em">برنامه $G'$، $G''$، … را با ضرب کردن همه‌ی جابه‌جاگرها می‌سازد و مرکز را هم حساب می‌کند. ببین که $Z(A_4)$، $Z(A_5)$ و $Z(S_n)$ برای $n\ge3$ بدیهی‌اند و برای $S_5$ نردبان در مرتبه‌ی ۶۰ متوقف می‌شود.</p>
+</div>
+</section>
+
+<!-- ============ 7 ============ -->
+<section id="s7"><h2><span class="num">۷</span> $A_n$ تنها زیرگروه نرمال نابدیهی $S_n$ است</h2>
+<div class="box thm"><div class="bt">لم ۶</div>
+فرض کنیم $N\trianglelefteq G$. اگر $N\cap G'=\{e\}$، آن‌گاه $N\subseteq Z(G)$.</div>
+<details class="proof" open><summary>اثبات</summary><div class="inner">
+فرض کنیم $x\in N$ و $y\in G$ دلخواه‌اند. عضو $xyx^{-1}y^{-1}$ را دو جور نگاه می‌کنیم:
+<br>• $xyx^{-1}y^{-1}=[x,y]\in G'$.
+<br>• $xyx^{-1}y^{-1}=x\cdot(yx^{-1}y^{-1})$؛ چون $N\trianglelefteq G$ و $x^{-1}\in N$، داریم $yx^{-1}y^{-1}\in N$؛ و $x\in N$؛ پس حاصل‌ضرب در $N$ است.
+<br>پس $xyx^{-1}y^{-1}\in N\cap G'=\{e\}$، یعنی $xyx^{-1}y^{-1}=e$ و $xy=yx$. چون $y$ دلخواه بود، $x\in Z(G)$. <span class="qed">∎</span>
+</div></details>
+<div class="box thm"><div class="bt">قضیه ۷</div>
+برای $n\ge5$، $A_n$ تنها زیرگروه نرمال نابدیهی $S_n$ است؛ یعنی اگر $N\trianglelefteq S_n$ آن‌گاه $N\in\{\{e\},\,A_n,\,S_n\}$.</div>
+<details class="proof" open><summary>اثبات</summary><div class="inner">
+فرض کنیم $N\trianglelefteq S_n$. می‌دانیم $N\cap A_n\trianglelefteq A_n$ (برای $x\in N\cap A_n$ و $g\in A_n$: $gxg^{-1}\in N$ چون $N\trianglelefteq S_n$، و $gxg^{-1}\in A_n$ چون $A_n$ زیرگروه است). چون $A_n$ ساده است، دو حالت داریم:
+<br><b>حالت ۱: $N\cap A_n=A_n$.</b> پس $A_n\subseteq N$. از طرفی $N\le S_n$. پس $A_n\le N\le S_n$ و طبق قضیه‌ی برج (شاخص‌ها):
+$$\underbrace{[S_n:A_n]}_{=2}=[S_n:N]\cdot[N:A_n].$$
+چون ۲ اول است، یکی از دو عامل ۱ است:
+<br>• $[S_n:N]=1\Rightarrow |S_n|=|N|$ و چون $N\subseteq S_n$، $\ N=S_n$. ✓
+<br>• $[N:A_n]=1\Rightarrow |A_n|=|N|$ و چون $A_n\subseteq N$، $\ N=A_n$. ✓
+<br><b>حالت ۲: $N\cap A_n=\{e\}$.</b> طبق قضیه ۳، $A_n=S_n'$؛ پس $N\cap S_n'=\{e\}$. طبق لم ۶، $N\subseteq Z(S_n)$. اما برای $n\ge3$، $Z(S_n)=\{e\}$ (جلسه‌ی ۱۶). پس $N=\{e\}$. ✓
+<br>در همه‌ی حالت‌ها $N\in\{\{e\},A_n,S_n\}$. <span class="qed">∎</span>
+</div></details>
+<figure class="fig">
+<svg viewBox="0 0 340 190" width="100%" style="max-width:360px" role="img" aria-label="نمودار زیرگروه‌های نرمال S_n">
+  <g stroke="var(--line)" stroke-width="2"><line x1="90" y1="40" x2="90" y2="90"/><line x1="90" y1="112" x2="90" y2="160"/>
+  <line x1="250" y1="40" x2="250" y2="75"/><line x1="250" y1="97" x2="250" y2="120"/><line x1="250" y1="142" x2="250" y2="165"/></g>
+  <g font-size="13" fill="var(--ink)" text-anchor="middle">
+    <text x="90" y="16" font-weight="700">n ≥ 5</text><text x="250" y="16" font-weight="700">n = 4</text>
+    <rect x="55" y="22" width="70" height="22" rx="8" fill="var(--accent)" opacity=".2"/><text x="90" y="38">Sₙ</text>
+    <rect x="55" y="90" width="70" height="22" rx="8" fill="var(--teal)" opacity=".25"/><text x="90" y="106">Aₙ</text>
+    <rect x="55" y="158" width="70" height="22" rx="8" fill="var(--sky)" opacity=".3"/><text x="90" y="174">{e}</text>
+    <rect x="215" y="22" width="70" height="22" rx="8" fill="var(--accent)" opacity=".2"/><text x="250" y="38">S₄</text>
+    <rect x="215" y="75" width="70" height="22" rx="8" fill="var(--teal)" opacity=".25"/><text x="250" y="91">A₄</text>
+    <rect x="215" y="120" width="70" height="22" rx="8" fill="var(--amber)" opacity=".35"/><text x="250" y="136">N = V</text>
+    <rect x="215" y="165" width="70" height="22" rx="8" fill="var(--sky)" opacity=".3"/><text x="250" y="181">{e}</text>
+  </g>
+  <g font-size="11" fill="var(--ink)"><text x="100" y="70">۲</text><text x="100" y="140">n!/2</text><text x="258" y="62">۲</text><text x="258" y="112">۳</text><text x="258" y="158">۴</text></g>
+</svg>
+<figcaption>همه‌ی زیرگروه‌های نرمال $S_n$ (عددها شاخص‌ها هستند). برای $n=4$ یک پله‌ی اضافه ($N=\{e,a,b,c\}$) هست، چون $A_4$ ساده نیست (مسئله‌ی ۹).</figcaption>
+</figure>
+</section>
+
+<!-- ============ 8 ============ -->
+<section id="s8"><h2><span class="num">۸</span> ضرب مستقیم داخلی: کِی یک گروه از تکه‌های مستقل ساخته شده؟</h2>
+<div class="box story"><div class="bt">🎛 پیانو و دکمه‌های مستقل</div>
+یک دستگاه با چند پیچ را تصور کن: پیچ صدا، پیچ نور، پیچ دما. هر وضعیت دستگاه را می‌شود <b>به یک و فقط یک شکل</b> با تنظیم پیچ‌ها توصیف کرد، و پیچ‌ها روی هم اثر ندارند (ترتیب چرخاندن مهم نیست). یک گروه $H$ وقتی «ضرب مستقیم» زیرگروه‌های $H_1,\dots,H_n$ است که دقیقاً همین حالت را داشته باشد: هر عضو یک‌جوری از تکه‌ها ساخته شود و تکه‌ها مستقل باشند.</div>
+<p>یادآوری (فصل ۹ کتاب): <b>ضرب مستقیم خارجی</b> $H_1\times\cdots\times H_n$ مجموعه‌ی $n$-تایی‌های $(x_1,\dots,x_n)$ با ضرب مؤلفه‌به‌مؤلفه است. حالا زیرگروه‌ها <i>درون</i> یک گروه $G$ هستند و ضرب معمولی زیرگروه‌ها را نگاه می‌کنیم.</p>
+<div class="box thm"><div class="bt">قضیه ۸ (معادل‌های ضرب مستقیم داخلی)</div>
+فرض کنیم $G$ یک گروه است و $H_1,\dots,H_n$ زیرگروه‌های $G$. تعریف می‌کنیم
+$$H:=H_1\cdots H_n=\{x_1\cdots x_n\mid x_i\in H_i\}\qquad(\text{ضرب معمولی زیرگروه‌ها}).$$
+در این صورت بندهای زیر معادل‌اند:
+<br><b>الف)</b> نگاشت طبیعی
+$$\varphi:\underbrace{H_1\times\cdots\times H_n}_{\text{ضرب مستقیم خارجی}}\longrightarrow H,\qquad (x_1,\dots,x_n)\longmapsto x_1\cdots x_n$$
+یک یک‌ریختی گروهی است.
+<br><b>ب)</b> برای هر $i$، $H_i\trianglelefteq H$، و ضمناً هر $x\in H$ را می‌توان <b>به‌طور یکتا</b> به صورت $x=x_1\cdots x_n$ با $x_i\in H_i$ نوشت.
+<br><b>ج)</b> برای هر $i$، $H_i\trianglelefteq H$، و اگر $e=x_1\cdots x_n$ که در آن هر $x_i\in H_i$، آن‌گاه برای هر $i$، $x_i=e$.
+<br><b>د)</b> برای هر $i$، $H_i\trianglelefteq H$، و برای هر $i$:
+$$H_i\cap(H_1\cdots H_{i-1}H_{i+1}\cdots H_n)=\{e\}.$$</div>
+<p><b>یعنی چه؟</b> (ب) می‌گوید «هر عضو یک نسخه‌ی یکتا از تکه‌ها دارد»؛ (ج) می‌گوید کافی است یکتایی را فقط برای $e$ چک کنیم (مثل اینکه برای یک‌به‌یک بودن یک همریختی کافی است هسته را ببینیم)؛ (د) آزمون عملی است: هر تکه با «بقیه‌ی تکه‌ها با هم» فقط در $e$ برخورد کند. در (ب)، (ج)، (د) نوشتن $H_i\trianglelefteq H$ یعنی فرض کرده‌ایم $H$ زیرگروه است؛ در (الف) این خودبه‌خود درست است، چون $H$ تصویر یک همریختی است.</p>
+<details class="proof" open><summary>اثبات (الف) ⇒ (ب) — بخشی که در کلاس آمد</summary><div class="inner">
+<b>نرمال بودن:</b> در ضرب مستقیم خارجی،
+$$\{e\}\times\cdots\times H_i\times\cdots\times\{e\}\ \trianglelefteq\ H_1\times\cdots\times H_n$$
+(تزویج مؤلفه‌به‌مؤلفه انجام می‌شود و در مؤلفه‌ی $j\neq i$ از $e$ فقط $e$ به دست می‌آید). تصویر این زیرگروه تحت $\varphi$ دقیقاً $H_i$ است ($\varphi(e,\dots,x_i,\dots,e)=x_i$). یک‌ریختی (پوشا) زیرگروه نرمال را به زیرگروه نرمال می‌برد: اگر $h\in H$، آن را $h=\varphi(g)$ بنویس؛ آن‌گاه $h\varphi(K)h^{-1}=\varphi(gKg^{-1})=\varphi(K)$. پس $H_i\le H$ و $H_i\trianglelefteq H$.
+<br><b>وجود نمایش:</b> اگر $x\in H$، چون $\varphi$ پوشاست، $x=\varphi(x_1,\dots,x_n)=x_1\cdots x_n$ با $x_i\in H_i$.
+<br><b>یکتایی:</b> اگر $x=x_1\cdots x_n=y_1\cdots y_n$، آن‌گاه $\varphi(x_1,\dots,x_n)=\varphi(y_1,\dots,y_n)$ و چون $\varphi$ یک‌به‌یک است، $(x_1,\dots,x_n)=(y_1,\dots,y_n)$، یعنی برای هر $i$: $x_i=y_i$. <span class="qed">∎</span>
+<br><i>«اثبات بقیه‌ی بندها، جلسه‌ی بعد.» — اما اگر می‌خواهی جلوتر بروی، اثبات کامل (ب)⇒(ج)⇒(د)⇒(الف) در مسئله‌ی حل‌شده‌ی ۱۰ آمده است. کتاب همین را در گزاره‌ی ۶.۹ فصل ۹ ثابت می‌کند.</i>
+</div></details>
+<figure class="fig">
+<svg viewBox="0 0 340 190" width="100%" style="max-width:360px" role="img" aria-label="یک‌ریختی بین ضرب مستقیم خارجی و ضرب زیرگروه‌ها">
+  <defs><marker id="ar5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--accent)"/></marker></defs>
+  <g stroke="var(--line)" stroke-width="1">
+    <rect x="200" y="30" width="120" height="120" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.5"/>
+    <line x1="230" y1="30" x2="230" y2="150"/><line x1="260" y1="30" x2="260" y2="150"/><line x1="290" y1="30" x2="290" y2="150"/>
+    <line x1="200" y1="60" x2="320" y2="60"/><line x1="200" y1="90" x2="320" y2="90"/><line x1="200" y1="120" x2="320" y2="120"/>
+  </g>
+  <circle cx="275" cy="75" r="7" fill="var(--rose)"/>
+  <text x="260" y="170" text-anchor="middle" font-size="12" fill="var(--ink)">H₁ × H₂ (جفت‌ها)</text>
+  <text x="330" y="94" font-size="11" fill="var(--teal)">H₂</text>
+  <text x="260" y="22" text-anchor="middle" font-size="11" fill="var(--amber)">H₁</text>
+  <ellipse cx="70" cy="90" rx="58" ry="62" fill="var(--teal)" opacity=".12" stroke="var(--teal)" stroke-width="2"/>
+  <circle cx="70" cy="80" r="7" fill="var(--rose)"/>
+  <text x="70" y="104" text-anchor="middle" font-size="12" fill="var(--ink)">x₁x₂</text>
+  <text x="70" y="170" text-anchor="middle" font-size="12" fill="var(--ink)">H = H₁H₂ ⊆ G</text>
+  <path d="M268 75 C 200 40, 150 50, 80 78" fill="none" stroke="var(--accent)" stroke-width="2" marker-end="url(#ar5)"/>
+  <text x="165" y="48" text-anchor="middle" font-size="13" fill="var(--accent)">φ</text>
+</svg>
+<figcaption>ضرب مستقیم داخلی یعنی: هر نقطه‌ی «جدول» $(x_1,x_2)$ دقیقاً به یک عضو $x_1x_2$ از $H$ می‌رود، هیچ دو نقطه‌ای روی هم نمی‌افتند، و ضرب هم حفظ می‌شود.</figcaption>
+</figure>
+<div class="box ex"><div class="bt">📌 مثال‌ها (کتاب، فصل ۹)</div>
+• در $\mathbb Z_6$ با $H_1=\langle[2]\rangle=\{0,2,4\}$ و $H_2=\langle[3]\rangle=\{0,3\}$: هر دو نرمال‌اند (گروه آبلی است)، $H_1+H_2=\mathbb Z_6$ و $H_1\cap H_2=\{0\}$؛ پس طبق (د)، $\mathbb Z_6=H_1\oplus H_2\cong\mathbb Z_3\oplus\mathbb Z_2$.
+<br>• نانمونه: در $S_3$ با $H_1=A_3=\langle(1\,2\,3)\rangle$ و $H_2=\langle(1\,2)\rangle$: $H_1H_2=S_3$ و $H_1\cap H_2=\{e\}$، اما $H_2\ntrianglelefteq S_3$ (چون $(1\,3)(1\,2)(1\,3)=(2\,3)$). پس $S_3$ ضرب مستقیم داخلی آن‌ها نیست — و واقعاً هم نمی‌تواند باشد، چون $\mathbb Z_3\times\mathbb Z_2$ آبلی است و $S_3$ نه.</div>
+</section>
+
+<!-- ============ 9 ============ -->
+<section id="s9"><h2><span class="num">۹</span> جعبه‌ابزار اثبات</h2>
+<div class="box tech"><div class="bt">🛠 ۱. نشان دادن اینکه مرکز بدیهی است</div>
+۱) عضو دلخواه $\sigma\ne e$ را بگیر. ۲) نقطه‌ای پیدا کن که $\sigma$ تکانش می‌دهد: $\sigma(i)=j\ne i$. ۳) عضوی مثل $\alpha$ (معمولاً یک ۳-دور، تا در $A_n$ بماند) بساز و فقط اثر $\sigma\alpha$ و $\alpha\sigma$ را روی <b>یک نقطه</b> مقایسه کن. ۴) نتیجه: $\sigma\notin Z$.
+<br><i>جمله‌ی آغاز:</i> «فرض کنیم $e\ne\sigma\in A_n$. پس $i\ne j$ هست با $\sigma(i)=j$. چون $n\ge4$، $k\notin\{i,j,\sigma(j)\}$ وجود دارد…»</div>
+<div class="box tech"><div class="bt">🛠 ۲. نشان دادن $G=\langle S\rangle$</div>
+۱) $(\supseteq)$: هر عضو $S$ در $G$ است. ۲) $(\subseteq)$: یک مجموعه‌ی مولد <b>شناخته‌شده</b> برای $G$ بردار (مثلاً ترانهش‌ها برای $S_n$، یا «جفت ترانهش‌ها» برای $A_n$) و نشان بده هر کدام از آن‌ها در $\langle S\rangle$ است. ۳) اگر لازم شد حالت‌بندی کن (مثل سه حالت $(a\,b)(c\,d)$). ۴) از تزویج برای «جابه‌جا کردن برچسب‌ها» استفاده کن: $\sigma(a_1\cdots a_k)\sigma^{-1}=(\sigma(a_1)\cdots\sigma(a_k))$.</div>
+<div class="box tech"><div class="bt">🛠 ۳. محاسبه‌ی $G'$: کران بالا + کران پایین</div>
+<b>کران بالا:</b> یک $N\trianglelefteq G$ با $G/N$ آبلی پیدا کن (یا یک همریختی به یک گروه آبلی مثل $\operatorname{sgn}$ یا $\det$)؛ پس $G'\le N$.
+<br><b>کران پایین:</b> چند جابه‌جاگر صریح حساب کن و از $G'\trianglelefteq G$ (بسته بودن زیر تزویج) و مولدها استفاده کن تا نشان دهی $N\subseteq G'$.
+<br><b>هشدار:</b> جابه‌جاگرها باید از اعضای <i>خود</i> $G$ ساخته شوند ($[(a\,b),(a\,b\,c)]$ در $A_n'$ حساب نمی‌شود).</div>
+<div class="box tech"><div class="bt">🛠 ۴. استفاده از سادگی</div>
+اگر $K\trianglelefteq G$ و $G$ ساده است، فوراً بنویس: «$K=\{e\}$ یا $K=G$» و هر حالت را جدا پیش ببر. برای پیدا کردن زیرگروه‌های نرمال یک گروه بزرگ‌تر ($S_n$)، $N$ را با زیرگروه نرمال ساده ($A_n$) قطع بده: $N\cap A_n\trianglelefteq A_n$.</div>
+<div class="box tech"><div class="bt">🛠 ۵. قضیه‌ی برج برای زیرگروه‌های بین دو زیرگروه</div>
+اگر $K\le N\le G$ و $[G:K]=p$ اول باشد، از $p=[G:N][N:K]$ نتیجه بگیر $N=G$ یا $N=K$. (برابری مرتبه‌ها + زیرمجموعه بودن ⇒ تساوی.)</div>
+<div class="box tech"><div class="bt">🛠 ۶. زوجیت سریع</div>
+$\operatorname{sgn}$ یک $k$-دور $=(-1)^{k-1}$؛ زوجیت حاصل‌ضرب = حاصل‌ضرب زوجیت‌ها. برای اینکه بدانی گروهی مثل $H=\langle g_1,\dots,g_r\rangle$ در $A_n$ هست، فقط زوج بودن <b>مولدها</b> را چک کن.</div>
+<div class="box tech"><div class="bt">🛠 ۷. آزمون ضرب مستقیم داخلی</div>
+برای نشان دادن $H\cong H_1\times\cdots\times H_n$: ۱) $H_i\trianglelefteq H$؛ ۲) $H=H_1\cdots H_n$؛ ۳) برای هر $i$: $H_i\cap(\text{ضرب بقیه})=\{e\}$. برای دو زیرگروه، شرط ۳ فقط $H_1\cap H_2=\{e\}$ است.</div>
+</section>
+
+<!-- ============ 10 ============ -->
+<section id="s10"><h2><span class="num">۱۰</span> مسئله‌های حل‌شده</h2>
+<p>اول هر چهار تمرین جزوه، بعد چند مسئله‌ی امتحانی دیگر روی همین مطالب.</p>
+
+<div class="problem" id="p1"><div class="pt">تمرین کلاس ۱ <span class="lvl mid">متوسط</span></div>
+<b>از جزوه:</b> «به ازای چه $n$هایی $D_n\le A_n$؟»
+<br><span style="font-size:.92em">(در جزوه $D_n$ گروه تقارن‌های $n$‌ضلعی منتظم با $2n$ عضو است؛ با شماره‌گذاری رأس‌ها با $1,\dots,n$، هر تقارن یک جایگشت رأس‌هاست و $D_n\le S_n$. کتاب این گروه را $D_{2n}$ می‌نویسد. فرض: $n\ge3$.)</span>
+<p class="hint">💡 ایده: $D_n=\langle r,s\rangle$؛ پس $D_n\le A_n$ اگر و فقط اگر $r$ و $s$ زوج باشند. زوجیت دوران و بازتاب را با شمردن دورها حساب کن.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step"><b>کاهش به مولدها:</b> $D_n=\langle r,s\rangle$ که $r=(1\,2\,\cdots\,n)$ دوران به اندازه‌ی $2\pi/n$ و $s$ یک بازتاب است. اگر $r,s\in A_n$، چون $A_n$ زیرگروه است، $D_n=\langle r,s\rangle\le A_n$. برعکس اگر $D_n\le A_n$، به‌خصوص $r,s\in A_n$. پس:
+$$D_n\le A_n\iff r\ \text{و}\ s\ \text{هر دو زوج‌اند}.$$
+(برای اینکه به انتخاب $s$ وابسته نباشیم، توجه کن که هر بازتاب به شکل $r^ks$ است و اگر $r,s$ زوج باشند همه زوج‌اند.)</div>
+<div class="step"><b>زوجیت دوران:</b> $r$ یک $n$-دور است، پس $\operatorname{sgn}(r)=(-1)^{n-1}$. یعنی $r$ زوج است $\iff n$ فرد. پس برای $n$ زوج، $D_n\not\le A_n$.</div>
+<div class="step"><b>زوجیت بازتاب وقتی $n$ فرد است:</b> وقتی $n$ فرد است، هر محور تقارن از یک رأس و وسط ضلع روبه‌رو می‌گذرد. بازتاب $s$ آن یک رأس را ثابت نگه می‌دارد و $n-1$ رأس دیگر را <b>جفت‌جفت</b> با هم عوض می‌کند. مثلاً با محور گذرنده از رأس $1$: $s(k)\equiv 2-k\pmod n$، یعنی
+$$s=(2\ \ n)(3\ \ n-1)\cdots\Big(\tfrac{n+1}{2}\ \ \tfrac{n+3}{2}\Big),$$
+که حاصل‌ضرب $\frac{n-1}{2}$ ترانهش مجزاست. پس $\operatorname{sgn}(s)=(-1)^{(n-1)/2}$.</div>
+<div class="step"><b>جمع‌بندی:</b> $D_n\le A_n\iff n$ فرد و $\frac{n-1}{2}$ زوج $\iff n-1\equiv 0\pmod 4\iff$
+$$n\equiv1\pmod4 .$$
+یعنی $n=5,9,13,\dots$</div>
+<div class="step"><b>بررسی با مثال:</b> $n=3$: $s=(2\,3)$ فرد است، پس $D_3=S_3\not\le A_3$ (درست، چون $|S_3|=6>3$). $n=4$: $r=(1\,2\,3\,4)$ فرد است. $n=5$: $r=(1\,2\,3\,4\,5)$ زوج و $s=(2\,5)(3\,4)$ زوج؛ پس $D_5\le A_5$ (زیرگروهی ۱۰‌عضوی از $A_5$ با ۶۰ عضو؛ $10\mid60$ ✓). <span class="qed">∎</span></div>
+</div></div></details>
+</div>
+
+<div class="problem" id="p2"><div class="pt">تمرین کلاس ۲ <span class="lvl mid">متوسط</span></div>
+<b>از جزوه:</b> «نشان دهید $S_n=\langle(1,\dots,n-1),\,(n-1,n)\rangle$.» یعنی $S_n$ توسط $c=(1\,2\,\cdots\,n-1)$ و $t=(n-1\ \ n)$ تولید می‌شود ($n\ge2$).
+<p class="hint">💡 ایده: $ct$ یک $n$-دور است؛ تزویج $t$ با توان‌های این $n$-دور همه‌ی ترانهش‌های «مجاور» $(i\ \ i+1)$ را می‌سازد؛ و ترانهش‌های مجاور $S_n$ را تولید می‌کنند.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step"><b>قرار می‌دهیم</b> $K=\langle c,t\rangle\le S_n$. باید نشان دهیم $S_n\subseteq K$. (برای $n=2$: $t=(1\,2)$ و $S_2=\{e,t\}$؛ تمام. از این به بعد $n\ge3$.)</div>
+<div class="step"><b>گام ۱: $ct$ یک $n$-دور است.</b> از راست به چپ ($t$ اول):
+<br>• برای $1\le i\le n-2$: $t(i)=i$ و $c(i)=i+1$، پس $i\mapsto i+1$.
+<br>• $n-1\mapsto n\mapsto n$ ($c$ به $n$ کاری ندارد).
+<br>• $n\mapsto n-1\mapsto 1$.
+<br>پس $\rho:=ct=(1\,2\,\cdots\,n)\in K$.</div>
+<div class="step"><b>گام ۲: همه‌ی ترانهش‌های مجاور در $K$ هستند.</b> با فرمول تزویج: $\rho^k t\rho^{-k}=(\rho^k(n-1)\ \ \rho^k(n))$. چون $\rho^k(m)\equiv m+k\pmod n$:
+<br>• $k=2$: $\ (1\ \ 2)$؛ $\ k=3$: $(2\ \ 3)$؛ … ؛ $k=j+1$: $(j\ \ j+1)$ برای $1\le j\le n-2$؛
+<br>• و خود $t=(n-1\ \ n)$.
+<br>پس $s_j:=(j\ \ j+1)\in K$ برای همه‌ی $1\le j\le n-1$.</div>
+<div class="step"><b>گام ۳: همه‌ی ترانهش‌ها در $K$ هستند.</b> با استقرا روی $j-i$ نشان می‌دهیم $(i\ \ j)\in K$ برای $i&lt;j$. اگر $j-i=1$، گام ۲. اگر $j-i\ge2$، طبق فرض استقرا $(i\ \ j-1)\in K$ و
+$$(j-1\ \ j)\,(i\ \ j-1)\,(j-1\ \ j)=(i\ \ j)$$
+(تزویج با $(j-1\ \ j)$ برچسب $j-1$ را به $j$ می‌برد و $i$ را ثابت نگه می‌دارد). پس $(i\ \ j)\in K$.</div>
+<div class="step"><b>گام ۴: نتیجه.</b> هر جایگشت حاصل‌ضرب دورهای مجزاست و هر دور حاصل‌ضرب ترانهش‌هاست: $(a_1\cdots a_k)=(a_1\,a_k)\cdots(a_1\,a_2)$. پس هر عضو $S_n$ حاصل‌ضرب ترانهش‌ها و در نتیجه عضو $K$ است. یعنی $S_n=K=\langle c,t\rangle$. <span class="qed">∎</span>
+<br><i>مثال:</i> برای $n=4$: $c=(1\,2\,3)$، $t=(3\,4)$، $ct=(1\,2\,3\,4)$.</div>
+</div></div></details>
+</div>
+
+<div class="problem" id="p3"><div class="pt">تمرین کلاس ۳ <span class="lvl">ساده</span></div>
+<b>از جزوه:</b> «اگر $H\le S_n$، نشان دهید $|H\cap A_n|=|H|$ یا $\dfrac{|H|}{2}$.»
+<p class="hint">💡 ایده: همریختی علامت را به $H$ محدود کن؛ هسته‌اش $H\cap A_n$ و تصویرش زیرگروهی از $\{\pm1\}$ است.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step"><b>همریختی:</b> $\operatorname{sgn}:S_n\to\{1,-1\}$ همریختی است با هسته‌ی $A_n$. محدودش $f=\operatorname{sgn}|_H:H\to\{1,-1\}$ هم همریختی است و
+$$\ker f=\{h\in H\mid \operatorname{sgn}h=1\}=H\cap A_n .$$</div>
+<div class="step"><b>قضیه‌ی اول یک‌ریختی:</b> $H/(H\cap A_n)\cong f(H)$، پس $\dfrac{|H|}{|H\cap A_n|}=|f(H)|$. اما $f(H)$ زیرگروهی از گروه دوعضوی $\{\pm1\}$ است، پس $|f(H)|\in\{1,2\}$.</div>
+<div class="step"><b>نتیجه:</b> اگر $|f(H)|=1$ (یعنی همه‌ی اعضای $H$ زوج‌اند، $H\le A_n$) آن‌گاه $|H\cap A_n|=|H|$؛ و اگر $|f(H)|=2$ (یعنی $H$ عضو فرد دارد) آن‌گاه $|H\cap A_n|=|H|/2$. <span class="qed">∎</span></div>
+<div class="step"><b>راه دوم (شمارشی):</b> اگر $H$ عضو فرد $\tau$ داشته باشد، نگاشت $x\mapsto\tau x$ از $H\cap A_n$ (زوج‌های $H$) به $H\setminus A_n$ (فردهای $H$) یک‌به‌یک است (حذف از چپ) و پوشاست (هر فرد $y\in H$ برابر $\tau(\tau^{-1}y)$ است و $\tau^{-1}y$ زوج است). پس تعداد زوج‌ها = تعداد فردها $=|H|/2$.
+<br><i>مثال:</i> $H=D_4\le S_4$ (۸ عضو، $r$ فرد): $|H\cap A_4|=4$؛ $H=N\le S_4$: $|N\cap A_4|=4=|N|$.</div>
+</div></div></details>
+</div>
+
+<div class="problem" id="p4"><div class="pt">تمرین کلاس ۴ <span class="lvl hard">سخت</span></div>
+<b>از جزوه:</b> «گروه تقارن‌های یک مکعب که رأس $a$ را ثابت نگه می‌دارند را شناسایی کنید. مرتبه‌ی تقارن‌های دلخواه یک مکعب را بیابید.»
+<p class="hint">💡 ایده: مکعب را $[0,1]^3$ بگیر با $a=(0,0,0)$. تقارنی که $a$ را ثابت نگه دارد، سه همسایه‌ی $a$ را بین خودشان جابه‌جا می‌کند و با همین کار کاملاً معلوم می‌شود. بعد تقارن‌ها را بر اساس «$a$ به کجا می‌رود» دسته‌بندی کن (مثل هم‌دسته‌ها در لاگرانژ).</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step"><b>مدل:</b> مکعب $C=[0,1]^3$ با ۸ رأس $\{0,1\}^3$، و $a=(0,0,0)$. یک «تقارن» یعنی تبدیل حافظ فاصله‌ی فضا که $C$ را روی خودش ببرد؛ تقارن‌ها با ترکیب یک گروه $G$ می‌سازند. «دوران‌ها» (تقارن‌هایی که جهت را حفظ می‌کنند، دترمینان $+1$) زیرگروه $G^+$ را می‌سازند. هر دو را حساب می‌کنیم. تقارن‌ها رأس‌ها را به رأس‌ها می‌برند و فاصله را حفظ می‌کنند.</div>
+<div class="step"><b>پایدارساز $a$:</b> فرض کنیم $g\in G$ و $g(a)=a$. چون $g$ فاصله را حفظ می‌کند و $a$ را ثابت نگه می‌دارد، و نقطه‌ی $a=0$ ثابت است، $g$ یک تبدیل خطی متعامد است. سه همسایه‌ی $a$ (رأس‌های به فاصله‌ی ۱ از $a$) یعنی $e_1=(1,0,0)$، $e_2=(0,1,0)$، $e_3=(0,0,1)$ باید به رأس‌های به فاصله‌ی ۱ از $g(a)=a$ بروند، یعنی $g$ مجموعه‌ی $\{e_1,e_2,e_3\}$ را جایگشت می‌دهد. چون $e_1,e_2,e_3$ پایه‌اند، $g$ با این جایگشت <b>کاملاً معلوم</b> است: $g$ یک ماتریس جایگشتی است. برعکس، هر ماتریس جایگشتی (جابه‌جا کردن مختصات) مکعب را حفظ می‌کند. پس
+$$\operatorname{Stab}_G(a)=\{\text{جابه‌جا کردن مختصات}\}\cong S_3,\qquad |\operatorname{Stab}_G(a)|=6 .$$
+از نظر هندسی: سه دوران $0^\circ,120^\circ,240^\circ$ حول قطر اصلی گذرنده از $a$ (جایگشت‌های دوری مختصات) و سه بازتاب نسبت به صفحه‌هایی که از قطر و یک یال گذرنده از $a$ می‌گذرند (مثلاً $(x,y,z)\mapsto(y,x,z)$).</div>
+<div class="step"><b>فقط دوران‌ها:</b> دترمینان ماتریس جایگشتی همان علامت جایگشت است. پس دوران‌های ثابت‌نگه‌دارنده‌ی $a$ متناظر جایگشت‌های زوج سه مختصات‌اند:
+$$\operatorname{Stab}_{G^+}(a)\cong A_3\cong\mathbb Z_3,\qquad |\operatorname{Stab}_{G^+}(a)|=3,$$
+یعنی دوران‌های $120^\circ$ حول قطر $a$ تا رأس روبه‌رو.</div>
+<div class="step"><b>هر رأس قابل دسترس است:</b> دوران $90^\circ$ حول محوری که از مرکز دو وجه روبه‌رو می‌گذرد، هر رأس آن وجه را به رأس <i>مجاورش</i> روی همان وجه می‌برد. چون از $a$ با حرکت روی یال‌ها به هر رأس می‌رسیم و هر یال روی یک وجه است، با ترکیب چنین دوران‌هایی $a$ به هر یک از ۸ رأس می‌رود. پس برای هر رأس $v$، $g\in G^+\subseteq G$ هست با $g(a)=v$.</div>
+<div class="step"><b>شمارش (مثل لاگرانژ):</b> نگاشت $g\mapsto g(a)$ را در نظر بگیر. برای $g,h\in G$:
+$$g(a)=h(a)\iff h^{-1}g(a)=a\iff h^{-1}g\in\operatorname{Stab}(a)\iff g\operatorname{Stab}(a)=h\operatorname{Stab}(a).$$
+پس تقارن‌هایی که $a$ را به یک رأس مشخص می‌برند دقیقاً یک هم‌دسته‌ی چپ $\operatorname{Stab}(a)$ را تشکیل می‌دهند، و طبق گام قبل ۸ هم‌دسته داریم (یکی برای هر رأس). هر هم‌دسته هم‌اندازه‌ی $\operatorname{Stab}(a)$ است. پس
+$$|G|=8\cdot6=48,\qquad |G^+|=8\cdot3=24 .$$</div>
+<div class="step"><b>جواب:</b> گروه تقارن‌های مکعب که رأس $a$ را ثابت نگه می‌دارند با $S_3$ یک‌ریخت است (۶ عضو؛ اگر فقط دوران‌ها را بشماریم، $\mathbb Z_3$ با ۳ عضو). مرتبه‌ی گروه همه‌ی تقارن‌های مکعب ۴۸ است (و گروه دوران‌هایش ۲۴ عضو دارد). <span class="qed">∎</span></div>
+</div></div></details>
+<figure class="fig">
+<svg viewBox="0 0 300 230" width="100%" style="max-width:320px" role="img" aria-label="مکعب با رأس a، سه همسایه و قطر اصلی">
+  <g stroke="var(--line)" stroke-width="2" fill="none">
+    <polygon points="60,80 180,80 180,200 60,200" fill="var(--accent)" fill-opacity=".06"/>
+    <polygon points="120,30 240,30 240,150 120,150" stroke-dasharray="5 4"/>
+    <line x1="60" y1="80" x2="120" y2="30"/><line x1="180" y1="80" x2="240" y2="30"/><line x1="180" y1="200" x2="240" y2="150"/><line x1="60" y1="200" x2="120" y2="150" stroke-dasharray="5 4"/>
+  </g>
+  <line x1="60" y1="200" x2="240" y2="30" stroke="var(--rose)" stroke-width="2.5" stroke-dasharray="7 4"/>
+  <g stroke="var(--teal)" stroke-width="4"><line x1="60" y1="200" x2="180" y2="200"/><line x1="60" y1="200" x2="60" y2="80"/><line x1="60" y1="200" x2="120" y2="150"/></g>
+  <circle cx="60" cy="200" r="8" fill="var(--rose)"/>
+  <g fill="var(--teal)"><circle cx="180" cy="200" r="6"/><circle cx="60" cy="80" r="6"/><circle cx="120" cy="150" r="6"/></g>
+  <circle cx="240" cy="30" r="6" fill="var(--amber)"/>
+  <g font-size="13" fill="var(--ink)">
+    <text x="42" y="218">a</text><text x="188" y="218">e₁</text><text x="40" y="78">e₃</text><text x="126" y="142">e₂</text>
+    <text x="248" y="28">a′</text>
+  </g>
+  <path d="M160 108 a 22 10 0 1 1 22 12" fill="none" stroke="var(--rose)" stroke-width="2"/>
+  <text x="200" y="118" font-size="11" fill="var(--rose)">۱۲۰°</text>
+</svg>
+<figcaption>رأس $a$ (قرمز)، سه همسایه‌اش (سبز) و قطر اصلی $aa'$. تقارن‌های ثابت‌نگه‌دارنده‌ی $a$ فقط سه همسایه را جابه‌جا می‌کنند: $3!=6$ حالت (۳ تا دوران حول قطر). با ۸ انتخاب برای تصویر $a$: $8\cdot6=48$.</figcaption>
+</figure>
+</div>
+
+<div class="problem" id="p5"><div class="pt">مسئله ۵ <span class="lvl">ساده</span></div>
+(نکته‌ی جزوه) ثابت کنید $\{e,a\}\trianglelefteq N$ و $N\trianglelefteq A_4$ ولی $\{e,a\}\ntrianglelefteq A_4$. نتیجه بگیرید $\trianglelefteq$ ترایایی نیست.
+<p class="hint">💡 ایده: $N$ آبلی است؛ $N$ اجتماع کلاس‌های تزویج است؛ و $\alpha a\alpha^{-1}$ را حساب کن.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step"><b>$N$ زیرگروه آبلی است:</b> $a,b,c$ هر کدام از مرتبه‌ی ۲اند و $ab=(1\,2)(3\,4)(1\,4)(2\,3)$: $1\mapsto4\mapsto3$، $3\mapsto2\mapsto1$، $2\mapsto3\mapsto4$، $4\mapsto1\mapsto2$؛ پس $ab=(1\,3)(2\,4)=c$. به همین ترتیب $ba=c$، $bc=cb=a$، $ca=ac=b$. پس $N$ بسته است، وارون هر عضو خودش است و $N$ گروه چهارتایی کلاین (آبلی) است.</div>
+<div class="step"><b>$\{e,a\}\trianglelefteq N$:</b> در گروه آبلی هر زیرگروه نرمال است: $xhx^{-1}=h$.</div>
+<div class="step"><b>$N\trianglelefteq A_4$:</b> برای $g\in A_4$ و $(x\,y)(z\,w)\in N$: $g(x\,y)(z\,w)g^{-1}=(g(x)\,g(y))(g(z)\,g(w))$، باز حاصل‌ضرب دو ترانهش مجزا در $S_4$ است. اما $S_4$ دقیقاً سه چنین عضوی دارد ($a,b,c$). پس $gNg^{-1}\subseteq N$.</div>
+<div class="step"><b>$\{e,a\}\ntrianglelefteq A_4$:</b> $\alpha=(1\,2\,3)\in A_4$ و $\alpha a\alpha^{-1}=(\alpha(1)\,\alpha(2))(\alpha(3)\,\alpha(4))=(2\,3)(1\,4)=b\notin\{e,a\}$.</div>
+<div class="step"><b>نتیجه:</b> $K=\{e,a\}\trianglelefteq N\trianglelefteq A_4$ ولی $K\ntrianglelefteq A_4$؛ پس رابطه‌ی $\trianglelefteq$ ترایایی نیست. <span class="qed">∎</span></div>
+</div></div></details>
+</div>
+
+<div class="problem" id="p6"><div class="pt">مسئله ۶ <span class="lvl mid">متوسط</span></div>
+(«طبق تمرین» در جزوه) ثابت کنید اگر $G$ گروهی آبلی و ساده باشد، آن‌گاه $G=\{e\}$ یا $G\cong\mathbb Z_p$ برای یک عدد اول $p$.
+<p class="hint">💡 ایده: در گروه آبلی هر زیرگروه نرمال است؛ پس $G$ هیچ زیرگروه واقعی نابدیهی ندارد. یک $x\ne e$ بردار و $\langle x\rangle$ را نگاه کن.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step"><b>همه‌ی زیرگروه‌ها نرمال‌اند:</b> چون $G$ آبلی است، برای $K\le G$: $gKg^{-1}=K$. چون $G$ ساده است، تنها زیرگروه‌های $G$ عبارت‌اند از $\{e\}$ و $G$.</div>
+<div class="step"><b>دوری بودن:</b> اگر $G=\{e\}$ تمام است. وگرنه $x\ne e$ بردار؛ $\langle x\rangle\neq\{e\}$ زیرگروه است، پس $\langle x\rangle=G$ و $G$ دوری است.</div>
+<div class="step"><b>نامتناهی نیست:</b> اگر $O(x)=\infty$، آن‌گاه $\langle x^2\rangle$ زیرگروهی است که $\ne\{e\}$ (چون $x^2\ne e$) و $\ne G$ (چون $x\notin\langle x^2\rangle$: اگر $x=x^{2k}$ آن‌گاه $x^{2k-1}=e$ با $2k-1\ne0$، تناقض). این با سادگی تناقض دارد.</div>
+<div class="step"><b>مرتبه اول است:</b> پس $|G|=O(x)=n$ متناهی است و $n>1$. اگر $n$ اول نباشد، $n=dm$ با $1&lt;d&lt;n$؛ آن‌گاه $\langle x^m\rangle$ زیرگروهی از مرتبه‌ی $d$ است (چون $O(x^m)=n/(n,m)=n/m=d$) که نه $\{e\}$ است نه $G$؛ تناقض. پس $n=p$ اول است و $G=\langle x\rangle\cong\mathbb Z_p$.</div>
+<div class="step"><b>عکس:</b> $\mathbb Z_p$ واقعاً ساده است: طبق لاگرانژ مرتبه‌ی هر زیرگروه $1$ یا $p$ است. <span class="qed">∎</span></div>
+</div></div></details>
+</div>
+
+<div class="problem" id="p7"><div class="pt">مسئله ۷ <span class="lvl mid">متوسط</span></div>
+ثابت کنید $A_4'=N$ و نتیجه بگیرید $S_4'=A_4$، $S_4''=N$، $S_4^{(3)}=\{e\}$ (ادعای جزوه برای $n=4$).
+<p class="hint">💡 ایده: کران بالا از $|A_4/N|=3$؛ کران پایین از $[\alpha,\beta]$ و تزویج با $\alpha$.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step"><b>کران بالا:</b> طبق مسئله‌ی ۵، $N\trianglelefteq A_4$. $|A_4/N|=12/4=3$ اول است، پس $A_4/N$ دوری و آبلی است. بنابراین $A_4'\le N$.</div>
+<div class="step"><b>یک جابه‌جاگر:</b> با $\alpha=(1\,2\,3)$، $\beta=(1\,2\,4)$: $\alpha^{-1}=(1\,3\,2)$، $\beta^{-1}=(1\,4\,2)$ و (از راست به چپ)
+$$[\alpha,\beta]=(1\,2\,3)(1\,2\,4)(1\,3\,2)(1\,4\,2)=(1\,2)(3\,4)=a .$$
+(مثلاً $1\mapsto 4\mapsto4\mapsto1\mapsto2$ و $3\mapsto3\mapsto2\mapsto4\mapsto4$.)</div>
+<div class="step"><b>بستن با تزویج:</b> $A_4'\trianglelefteq A_4$، پس $\alpha a\alpha^{-1}=b\in A_4'$ و $\alpha b\alpha^{-1}=(\alpha(1)\,\alpha(4))(\alpha(2)\,\alpha(3))=(2\,4)(3\,1)=c\in A_4'$. پس $N=\{e,a,b,c\}\subseteq A_4'$.</div>
+<div class="step"><b>نتیجه:</b> $A_4'=N$. حالا طبق قضیه ۳، $S_4'=A_4$؛ پس $S_4''=A_4'=N$؛ و چون $N$ آبلی است، $S_4^{(3)}=N'=\{e\}$. <span class="qed">∎</span></div>
+</div></div></details>
+</div>
+
+<div class="problem" id="p8"><div class="pt">مسئله ۸ <span class="lvl hard">سخت</span></div>
+بدون استفاده از سادگی $A_n$، مستقیماً ثابت کنید برای $n\ge5$: $A_n'=A_n$. (راهنما: برای حرف‌های متمایز $a,b,c,d,e$ نشان دهید $(a\,b\,c)=[(a\,b\,d),(a\,c\,e)]$.)
+<p class="hint">💡 ایده: همان راه قضیه ۳، ولی این بار هر ۳-دور را جابه‌جاگرِ دو عضوِ <i>زوج</i> می‌نویسیم؛ برای این کار به دو حرف اضافه ($d,e$) نیاز داریم، پس $n\ge5$.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step"><b>تنظیم:</b> $A_n'\le A_n$ همیشه درست است. برای عکس، طبق قضیه ۲ کافی است هر ۳-دور $(a\,b\,c)$ در $A_n'$ باشد. چون $n\ge5$، دو حرف دیگر $d,e\notin\{a,b,c\}$ (و متمایز) پیدا می‌شود.</div>
+<div class="step"><b>محاسبه:</b> $x=(a\,b\,d)$ و $y=(a\,c\,e)$ هر دو در $A_n$ هستند. $x^{-1}=(a\,d\,b)$ و $y^{-1}=(a\,e\,c)$. حاصل $[x,y]=(a\,b\,d)(a\,c\,e)(a\,d\,b)(a\,e\,c)$ را از راست به چپ روی هر حرف حساب می‌کنیم:
+<br>• $a\mapsto e\mapsto e\mapsto a\mapsto b$
+<br>• $b\mapsto b\mapsto a\mapsto c\mapsto c$
+<br>• $c\mapsto a\mapsto d\mapsto d\mapsto a$
+<br>• $d\mapsto d\mapsto b\mapsto b\mapsto d$
+<br>• $e\mapsto c\mapsto c\mapsto e\mapsto e$
+<br>و بقیه‌ی حرف‌ها ثابت‌اند. پس $[x,y]=(a\,b\,c)$.</div>
+<div class="step"><b>نتیجه:</b> هر ۳-دور جابه‌جاگرِ دو عضو $A_n$ است، پس در $A_n'$ است؛ و چون ۳-دورها $A_n$ را تولید می‌کنند، $A_n\le A_n'$. پس $A_n'=A_n$. <span class="qed">∎</span>
+<br><i>نکته:</i> برای $n=4$ این راه کار نمی‌کند (حرف پنجم نداریم) و واقعاً هم $A_4'=N\ne A_4$.</div>
+</div></div></details>
+</div>
+
+<div class="problem" id="p9"><div class="pt">مسئله ۹ <span class="lvl">ساده</span></div>
+نشان دهید قضیه ۷ برای $n=4$ درست نیست: $S_4$ زیرگروه نرمالی غیر از $\{e\}$، $A_4$ و $S_4$ دارد. کدام مرحله‌ی اثبات قضیه ۷ برای $n=4$ از کار می‌افتد؟
+<p class="hint">💡 ایده: $N=\{e,a,b,c\}$ را در نظر بگیر.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step"><b>$N\trianglelefteq S_4$:</b> همان استدلال مسئله‌ی ۵ برای هر $g\in S_4$ (نه فقط $A_4$) کار می‌کند: $g(x\,y)(z\,w)g^{-1}=(g(x)\,g(y))(g(z)\,g(w))$ و $S_4$ فقط سه عضو از این شکل دارد که همه در $N$اند.</div>
+<div class="step"><b>نابدیهی است:</b> $|N|=4\notin\{1,12,24\}$، پس $N\notin\{\{e\},A_4,S_4\}$.</div>
+<div class="step"><b>کجای اثبات خراب می‌شود؟</b> اثبات قضیه ۷ از سادگی $A_n$ استفاده کرد تا بگوید $N\cap A_n\in\{\{e\},A_n\}$. اما $A_4$ ساده نیست: $N\cap A_4=N$ نه $\{e\}$ است و نه $A_4$. (لم ۶ و $S_4'=A_4$ و $Z(S_4)=\{e\}$ همه هنوز درست‌اند.) <span class="qed">∎</span></div>
+</div></div></details>
+</div>
+
+<div class="problem" id="p10"><div class="pt">مسئله ۱۰ <span class="lvl hard">سخت</span></div>
+(ادامه‌ی قضیه ۸ — «جلسه‌ی بعد») ثابت کنید (ب) ⇒ (ج) ⇒ (د) ⇒ (الف).
+<p class="hint">💡 ایده: (ب⇒ج) نمایش $e=e\cdots e$؛ (ج⇒د) عضو مشترک را با یک تزویج «سر جای $i$-ام» بنشان؛ (د⇒الف) اول نشان بده اعضای $H_i$ و $H_j$ جابه‌جا می‌شوند.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step"><b>(ب) ⇒ (ج):</b> نرمال بودن در هر دو یکی است. اگر $e=x_1\cdots x_n$ با $x_i\in H_i$، از طرفی $e=e\cdot e\cdots e$ هم نمایشی از $e$ است. طبق یکتایی، $x_i=e$ برای هر $i$.</div>
+<div class="step"><b>(ج) ⇒ (د):</b> فرض کنیم $y\in H_i\cap(H_1\cdots H_{i-1}H_{i+1}\cdots H_n)$؛ پس $y=x_1\cdots x_{i-1}x_{i+1}\cdots x_n$ با $x_j\in H_j$. قرار دهید $u=x_1\cdots x_{i-1}\in H$. چون $H_i\trianglelefteq H$ و $y^{-1}\in H_i$، عضو $z:=u^{-1}y^{-1}u$ در $H_i$ است. حالا
+$$x_1\cdots x_{i-1}\cdot z\cdot x_{i+1}\cdots x_n=u\,u^{-1}y^{-1}u\,x_{i+1}\cdots x_n=y^{-1}\,(x_1\cdots x_{i-1}x_{i+1}\cdots x_n)=y^{-1}y=e .$$
+این نمایشی از $e$ با مؤلفه‌ی $i$-ام $z$ است؛ طبق (ج)، $z=e$، پس $y^{-1}=uzu^{-1}=e$ و $y=e$.</div>
+<div class="step"><b>(د) ⇒ (الف)، گام ۱ — اشتراک دوبه‌دو:</b> برای $i\ne j$: $H_j\subseteq H_1\cdots\widehat{H_i}\cdots H_n$ (بقیه‌ی مؤلفه‌ها را $e$ بگذار)، پس $H_i\cap H_j=\{e\}$.</div>
+<div class="step"><b>گام ۲ — جابه‌جایی:</b> برای $h_i\in H_i$، $h_j\in H_j$ ($i\ne j$):
+$$h_ih_jh_i^{-1}h_j^{-1}=h_i\,(h_jh_i^{-1}h_j^{-1})\in H_i,\qquad h_ih_jh_i^{-1}h_j^{-1}=(h_ih_jh_i^{-1})\,h_j^{-1}\in H_j$$
+(نرمال بودن در $H$). پس $[h_i,h_j]\in H_i\cap H_j=\{e\}$، یعنی $h_ih_j=h_jh_i$.</div>
+<div class="step"><b>گام ۳ — همریختی و پوشایی:</b> با جابه‌جایی گام ۲ می‌توانیم $y_1$ را از روی $x_2,\dots,x_n$ به عقب ببریم و…:
+$$\varphi(x)\varphi(y)=x_1\cdots x_n\,y_1\cdots y_n=(x_1y_1)(x_2y_2)\cdots(x_ny_n)=\varphi(xy).$$
+پوشایی از تعریف $H=H_1\cdots H_n$ است.</div>
+<div class="step"><b>گام ۴ — یک‌به‌یک:</b> فرض کنیم $x_1\cdots x_n=e$. پس $x_n^{-1}=x_1\cdots x_{n-1}\in H_n\cap(H_1\cdots H_{n-1})=\{e\}$ (طبق (د) برای $i=n$)، پس $x_n=e$ و $x_1\cdots x_{n-1}=e$. حالا $x_{n-1}^{-1}=x_1\cdots x_{n-2}\in H_{n-1}\cap(H_1\cdots H_{n-2}H_n)=\{e\}$ (زیرا $x_1\cdots x_{n-2}=x_1\cdots x_{n-2}\cdot e$ با $e\in H_n$)؛ و به همین ترتیب همه‌ی $x_i=e$. پس $\ker\varphi$ بدیهی و $\varphi$ یک‌به‌یک است.
+<br>بنابراین $\varphi$ یک‌ریختی است و چهار بند معادل‌اند. <span class="qed">∎</span></div>
+</div></div></details>
+</div>
+</section>
+
+<!-- ============ 11 ============ -->
+<section id="s11"><h2><span class="num">۱۱</span> دام‌های رایج</h2>
+<div class="box warn"><div class="bt">⚠️ اشتباه‌هایی که در امتحان زیاد دیده می‌شود</div>
+<ul>
+<li><b>«$K\trianglelefteq N\trianglelefteq G\Rightarrow K\trianglelefteq G$»</b> — غلط. مثال: $\{e,a\}\trianglelefteq N\trianglelefteq A_4$ ولی $\{e,a\}\ntrianglelefteq A_4$.</li>
+<li><b>جابه‌جاگر از بیرون گروه:</b> برای نشان دادن $x\in G'$ باید $x$ را با جابه‌جاگرهای دو عضوِ <i>خود</i> $G$ بسازی. $(a\,b\,c)=[(a\,b),(a\,b\,c)]$ فقط نشان می‌دهد $(a\,b\,c)\in S_n'$، نه $A_n'$.</li>
+<li><b>فراموش کردن شرط $n$:</b> $Z(A_n)=\{e\}$ فقط برای $n\ge4$ ($A_3$ آبلی است)؛ $A_n'=A_n$ و سادگی $A_n$ فقط برای $n\ge5$؛ قضیه ۷ برای $n=4$ غلط است.</li>
+<li><b>زوجیت $n$-دور:</b> علامت $n$-دور $(-1)^{n-1}$ است، نه $(-1)^n$. مثلاً $(1\,2\,3)$ زوج است.</li>
+<li><b>ترتیب ضرب:</b> ضرب جایگشت‌ها از راست به چپ است؛ $(a\,b)(b\,d)=(a\,b\,d)$ ولی $(b\,d)(a\,b)=(a\,d\,b)$.</li>
+<li><b>اشتراک دوبه‌دو کافی نیست:</b> در (د) باید $H_i$ با <i>ضرب همه‌ی بقیه</i> فقط در $e$ برخورد کند. مثال: در $N=\{e,a,b,c\}$ با $H_1=\langle a\rangle,H_2=\langle b\rangle,H_3=\langle c\rangle$، اشتراک‌های دوبه‌دو بدیهی‌اند، اما $H_1\cap H_2H_3=H_1\cap N=H_1\ne\{e\}$؛ و واقعاً $|H_1\times H_2\times H_3|=8\ne4$.</li>
+<li><b>ضرب زیرگروه‌ها همیشه زیرگروه نیست:</b> در (ب)–(د)، نرمال بودن در $H$ پیش‌فرض گرفته که $H$ زیرگروه است.</li>
+<li><b>«ساده» یعنی «بی‌زیرگروه» نیست:</b> $A_5$ ساده است ولی زیرگروه‌های زیادی دارد (مثلاً $D_5$، $A_4$)؛ فقط هیچ‌کدام (جز بدیهی‌ها) نرمال نیستند.</li>
+</ul></div>
+</section>
+
+<!-- ============ 12 ============ -->
+<section id="s12"><h2><span class="num">۱۲</span> تمرین تشریحی (از مسائل فصل ۹ کتاب)</h2>
+
+<div class="problem" id="e1"><div class="pt">تمرین ۱ <span class="lvl">ساده</span></div>
+(کتاب، فصل ۹، مسئله‌ی ۷) فرض کنید $G$ یک گروه و $H_1,\dots,H_k$ زیرگروه‌های نرمالی از $G$ باشند. ثابت کنید اگر هر $a\in G$ را بتوان به‌طور یکتا به شکل $a=h_1\cdots h_k$ با $h_i\in H_i$ نوشت، آن‌گاه $G=H_1\cdots H_k$ و برای هر $2\le i\le k$: $(H_1\cdots H_{i-1})\cap H_i=\{e\}$.
+<details><summary>راهنما</summary><div class="inner">عضو $y$ از اشتراک دو نمایش دارد: یکی با مؤلفه‌ی $i$-ام $e$، یکی با مؤلفه‌ی $i$-ام $y$.</div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+<b>$G=H_1\cdots H_k$:</b> هر $a\in G$ به شکل $h_1\cdots h_k$ نوشته می‌شود، پس $G\subseteq H_1\cdots H_k\subseteq G$.
+<br><b>اشتراک:</b> فرض کنیم $y\in(H_1\cdots H_{i-1})\cap H_i$. پس $y=h_1\cdots h_{i-1}$ با $h_j\in H_j$. دو نمایش برای $y$ داریم:
+$$y=h_1\cdots h_{i-1}\cdot\underbrace{e}_{H_i}\cdot e\cdots e,\qquad y=e\cdots e\cdot\underbrace{y}_{H_i}\cdot e\cdots e .$$
+طبق یکتایی، مؤلفه‌های $i$-ام برابرند: $y=e$. <span class="qed">∎</span>
+</div></details>
+</div>
+
+<div class="problem" id="e2"><div class="pt">تمرین ۲ <span class="lvl mid">متوسط</span></div>
+(کتاب، فصل ۹، مسئله‌ی ۸) فرض کنید $|G|=pq$ که $p,q$ دو عدد اول متمایزند. ثابت کنید اگر $G$ یک زیرگروه نرمال از مرتبه‌ی $p$ و یک زیرگروه نرمال از مرتبه‌ی $q$ داشته باشد، آن‌گاه $G$ دوری است و $G\cong\mathbb Z_{pq}$.
+<details><summary>راهنما</summary><div class="inner">$P\cap Q=\{e\}$ با لاگرانژ؛ $|PQ|=|P||Q|/|P\cap Q|$؛ بند (د) قضیه ۸؛ بعد مرتبه‌ی $(1,1)$ در $\mathbb Z_p\times\mathbb Z_q$.</div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+فرض کنیم $P,Q\trianglelefteq G$ با $|P|=p$، $|Q|=q$.
+<br>۱) $P\cap Q$ زیرگروه $P$ و $Q$ است، پس مرتبه‌اش هم $p$ و هم $q$ را می‌شمارد؛ چون $(p,q)=1$، $P\cap Q=\{e\}$.
+<br>۲) چون $P\trianglelefteq G$، $PQ$ زیرگروه است و $|PQ|=\dfrac{|P||Q|}{|P\cap Q|}=pq=|G|$؛ پس $G=PQ$.
+<br>۳) $P,Q$ در $G$ و در نتیجه در $PQ=G$ نرمال‌اند و $P\cap Q=\{e\}$؛ طبق بند (د) قضیه ۸ (برای $n=2$)، $G\cong P\times Q$.
+<br>۴) گروه‌های از مرتبه‌ی اول دوری‌اند: $P\cong\mathbb Z_p$، $Q\cong\mathbb Z_q$. در $\mathbb Z_p\times\mathbb Z_q$ مرتبه‌ی $(1,1)$ برابر $[p,q]=pq$ است؛ پس این گروه دوری و $\cong\mathbb Z_{pq}$. بنابراین $G\cong\mathbb Z_{pq}$. <span class="qed">∎</span>
+</div></details>
+</div>
+
+<div class="problem" id="e3"><div class="pt">تمرین ۳ <span class="lvl mid">متوسط</span></div>
+(کتاب، فصل ۹، مسئله‌ی ۹) فرض کنید $G=H\times K$ (ضرب مستقیم داخلی). ثابت کنید $G/H\cong K$ و $G/K\cong H$.
+<details><summary>راهنما</summary><div class="inner">$f(hk)=k$ را تعریف کن؛ خوش‌تعریفی از یکتایی نمایش، همریختی از جابه‌جایی اعضای $H$ و $K$؛ بعد قضیه‌ی اول یک‌ریختی.</div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+هر $g\in G$ به‌طور یکتا $g=hk$ با $h\in H,k\in K$ است. تعریف کنید $f:G\to K$، $f(hk)=k$ (خوش‌تعریف، به خاطر یکتایی).
+<br><b>همریختی:</b> طبق گام ۲ مسئله‌ی ۱۰، اعضای $H$ و $K$ جابه‌جا می‌شوند؛ پس $(hk)(h'k')=(hh')(kk')$ و $f((hk)(h'k'))=kk'=f(hk)f(h'k')$.
+<br><b>پوشا:</b> $f(ek)=k$.
+<br><b>هسته:</b> $f(hk)=e\iff k=e\iff hk=h\in H$؛ پس $\ker f=H$.
+<br>طبق قضیه‌ی اول یک‌ریختی، $G/H\cong K$. به‌طور متقارن با $g\mapsto h$ (که $g=hk=kh$)، $G/K\cong H$. <span class="qed">∎</span>
+</div></details>
+</div>
+
+<div class="problem" id="e4"><div class="pt">تمرین ۴ <span class="lvl">ساده</span></div>
+(کتاب، فصل ۹، مسئله‌ی ۱۳) نشان دهید $\mathbb Z_8$ ضرب مستقیم داخلی هیچ دو زیرگروه نابدیهی‌ای از خودش نیست.
+<details><summary>راهنما</summary><div class="inner">همه‌ی زیرگروه‌های $\mathbb Z_8$ را بنویس؛ هر زیرگروه غیرصفر شامل $\{0,4\}$ است.</div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+زیرگروه‌های گروه دوری $\mathbb Z_8$ دقیقاً یکی برای هر مقسوم‌علیه ۸ است: $\{0\}$، $\langle4\rangle=\{0,4\}$، $\langle2\rangle=\{0,2,4,6\}$ و $\mathbb Z_8$. هر زیرگروه غیر از $\{0\}$ شامل $4$ است (چون شامل $\langle 4\rangle$ است). پس برای هر دو زیرگروه $H_1,H_2\neq\{0\}$: $4\in H_1\cap H_2$ و $H_1\cap H_2\ne\{0\}$. اما ضرب مستقیم داخلی (بند (د)) لازم دارد $H_1\cap H_2=\{0\}$. پس $\mathbb Z_8$ ضرب مستقیم داخلی دو زیرگروه نابدیهی نیست. <span class="qed">∎</span>
+</div></details>
+</div>
+
+<div class="problem" id="e5"><div class="pt">تمرین ۵ <span class="lvl">ساده</span></div>
+(کتاب، فصل ۹، مسئله‌ی ۱۴) نشان دهید گروه ضربی $\mathbb R\setminus\{0\}$ ضرب مستقیم داخلی دو زیرگروه نابدیهی از خودش است.
+<details><summary>راهنما</summary><div class="inner">$x=\operatorname{sign}(x)\cdot|x|$.</div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+قرار دهید $H_1=\{1,-1\}$ و $H_2=\mathbb R^{+}=\{x>0\}$. هر دو زیرگروه نابدیهی‌اند و چون گروه آبلی است، نرمال‌اند. هر $x\neq0$ برابر است با $x=\frac{x}{|x|}\cdot|x|$ که $\frac{x}{|x|}\in H_1$ و $|x|\in H_2$؛ پس $\mathbb R\setminus\{0\}=H_1H_2$. و $H_1\cap H_2=\{1\}$ ($-1$ مثبت نیست). طبق بند (د) قضیه ۸، $\mathbb R\setminus\{0\}=H_1\times H_2\cong\mathbb Z_2\times\mathbb R^{+}$. <span class="qed">∎</span>
+</div></details>
+</div>
+</section>
+
+<!-- ============ 13 ============ -->
+<section id="s13"><h2><span class="num">۱۳</span> خلاصه</h2>
+<div class="box recap"><div class="bt">📌 آنچه باید در ذهنت بماند</div>
+<ul>
+<li>$\{e,a\}\trianglelefteq N\trianglelefteq A_4$ ولی $\{e,a\}\ntrianglelefteq A_4$: نرمال بودن ترایایی نیست.</li>
+<li>$n\ge4\Rightarrow Z(A_n)=\{e\}$ (با $\alpha=(i\,j\,k)$ و $k\notin\{i,j,\sigma(j)\}$).</li>
+<li>$n\ge3\Rightarrow A_n=\langle\text{۳-دورها}\rangle$ (سه حالت برای $(a\,b)(c\,d)$).</li>
+<li>$S_n'=A_n$؛ زیرا $\operatorname{sgn}[x,y]=1$ و $(a\,b\,c)=[(a\,b),(a\,b\,c)]$.</li>
+<li>گروه ساده: بدون زیرگروه نرمال نابدیهی. آبلی ساده $=\{e\}$ یا $\mathbb Z_p$. $A_n$ ($n\ge5$) ساده است.</li>
+<li>$n\ge5\Rightarrow A_n'=A_n$ و $S_n^{(m)}=A_n$؛ برای $n=4$: $S_4\to A_4\to N\to\{e\}$.</li>
+<li>لم: $N\trianglelefteq G$ و $N\cap G'=\{e\}\Rightarrow N\subseteq Z(G)$. نتیجه: برای $n\ge5$ زیرگروه‌های نرمال $S_n$ فقط $\{e\},A_n,S_n$.</li>
+<li>ضرب مستقیم داخلی: یک‌ریختی طبیعی ⇔ نمایش یکتا ⇔ یکتایی برای $e$ ⇔ $H_i\cap(\text{بقیه})=\{e\}$ (همه با $H_i\trianglelefteq H$).</li>
+<li>تمرین‌ها: $D_n\le A_n\iff n\equiv1\ (4)$؛ $S_n=\langle(1\cdots n-1),(n-1\ n)\rangle$؛ $|H\cap A_n|\in\{|H|,|H|/2\}$؛ مکعب: پایدارساز رأس $\cong S_3$ و $|G|=48$ (دوران‌ها: $\mathbb Z_3$ و ۲۴).</li>
+</ul></div>
+<dl class="vocab">
+<dt>گروه متناوب</dt><dd>alternating group $A_n$ — جایگشت‌های زوج روی $n$ حرف.</dd>
+<dt>۳-دور</dt><dd>3-cycle — جایگشت $(a\,b\,c)$؛ مولدهای $A_n$.</dd>
+<dt>جابه‌جاگر</dt><dd>commutator $[x,y]=xyx^{-1}y^{-1}$ — «خطای» جابه‌جایی.</dd>
+<dt>زیرگروه مشتق</dt><dd>derived (commutator) subgroup $G'$ — زیرگروه تولیدشده توسط جابه‌جاگرها.</dd>
+<dt>سری مشتق</dt><dd>derived series $G^{(m)}$ — $G\supseteq G'\supseteq G''\supseteq\cdots$.</dd>
+<dt>گروه ساده</dt><dd>simple group — گروهی بدون زیرگروه نرمال نابدیهی.</dd>
+<dt>ترایایی</dt><dd>transitive — از $x R y$ و $y R z$ نتیجه شود $x R z$؛ $\trianglelefteq$ این‌طور نیست.</dd>
+<dt>ضرب مستقیم داخلی</dt><dd>internal direct product — $H\cong H_1\times\cdots\times H_n$ از طریق $(x_i)\mapsto x_1\cdots x_n$.</dd>
+<dt>پایدارساز</dt><dd>stabilizer — تقارن‌هایی که یک نقطه (مثلاً رأس $a$) را ثابت نگه می‌دارند.</dd>
+</dl>
+</section>
+</main>
+<script>
+window.PAGE_INIT=function(){
+ /* ---------- permutation helpers (0-indexed arrays, product = right-to-left) ---------- */
+ const comp=(p,q)=>q.map(x=>p[x]);
+ const inv=p=>{const r=[];p.forEach((x,i)=>r[x]=i);return r};
+ const idp=n=>[...Array(n).keys()];
+ function cycles(p){const n=p.length,seen=new Array(n).fill(false),out=[];for(let i=0;i<n;i++){if(seen[i]||p[i]===i){seen[i]=true;continue}const c=[];let j=i;while(!seen[j]){seen[j]=true;c.push(j+1);j=p[j]}out.push(c)}return out}
+ const cstr=p=>{const c=cycles(p);return c.length?c.map(x=>'('+x.join(' ')+')').join(''):'e'};
+ const sgn=p=>cycles(p).reduce((s,c)=>s*((c.length%2)?1:-1),1);
+ function cyc(n,c){const p=idp(n);for(let i=0;i<c.length;i++)p[c[i]-1]=c[(i+1)%c.length]-1;return p}
+
+ /* ---------- widget 1: break into 3-cycles ---------- */
+ const inp=document.getElementById('w3in'),out3=document.getElementById('w3out');
+ function run3(){
+  const txt=inp.value.trim();const groups=[...txt.matchAll(/\(([^)]*)\)/g)].map(m=>m[1].trim().split(/[\s,]+/).filter(Boolean).map(Number));
+  const n=9;
+  if(!groups.length&&txt!=='e'&&txt!==''){out3.textContent='Write cycles like (1 2 3)(4 5)';return}
+  for(const g of groups){if(g.some(x=>!(x>=1&&x<=9)||!Number.isInteger(x))||new Set(g).size!==g.length){out3.textContent='Use distinct letters 1..9 inside each cycle.';return}}
+  // p = product of the given cycles, right-to-left
+  let p=idp(n);groups.forEach(g=>{if(g.length>1)p=comp(p,cyc(n,g))});
+  const s=sgn(p);let o='σ = '+cstr(p)+'   sign = '+(s>0?'+1 (even)':'-1 (odd)')+'\n';
+  if(s<0){out3.textContent=o+'σ is odd, so σ ∉ A_n: it cannot be a product of 3-cycles.';return}
+  const tr=[];cycles(p).forEach(c=>{for(let k=c.length-1;k>=1;k--)tr.push([c[0],c[k]])});
+  o+='transpositions: '+(tr.length?tr.map(t=>'('+t.join(' ')+')').join(''):'none')+'\n';
+  const res=[];
+  for(let i=0;i<tr.length;i+=2){const [a,b]=tr[i],[c,d]=tr[i+1];const A=new Set([a,b]);const common=[c,d].filter(x=>A.has(x));
+   let line='('+a+' '+b+')('+c+' '+d+') ';
+   if(common.length===2){line+='case 1: = e'}
+   else if(common.length===1){const m=common[0];const x=a===m?b:a;const y=c===m?d:c;res.push([x,m,y]);line+='case 2: = ('+x+' '+m+')('+m+' '+y+') = ('+x+' '+m+' '+y+')'}
+   else{res.push([a,b,c]);res.push([c,d,b]);line+='case 3: = ('+a+' '+b+' '+c+')('+c+' '+d+' '+b+')'}
+   o+='  '+line+'\n'}
+  o+='\nσ = '+(res.length?res.map(t=>'('+t.join(' ')+')').join(''):'e')+'\n';
+  let q=idp(n);res.forEach(t=>{q=comp(q,cyc(n,t))});
+  o+='check: product = '+cstr(q)+(cstr(q)===cstr(p)?'  ✓':'  ✗');
+  out3.textContent=o;}
+ document.getElementById('w3go').addEventListener('click',run3);inp.addEventListener('keydown',e=>{if(e.key==='Enter')run3()});run3();
+
+ /* ---------- widget 2: derived series ---------- */
+ function gen(gens){const n=gens[0].length;const key=p=>p.join(',');const els=[idp(n)];const seen=new Set([key(els[0])]);
+  for(let i=0;i<els.length;i++)for(const g of gens){const c=comp(g,els[i]);const k=key(c);if(!seen.has(k)){seen.add(k);els.push(c)}}return els}
+ function derived(H){const key=p=>p.join(',');const m=new Map();
+  for(const x of H)for(const y of H){const c=comp(comp(x,y),comp(inv(x),inv(y)));m.set(key(c),c)}
+  const gens=[...m.values()];return gen(gens)}
+ function center(G){return G.filter(z=>G.every(g=>comp(z,g).join()===comp(g,z).join()))}
+ const GR={S3:()=>gen([cyc(3,[1,2,3]),cyc(3,[1,2])]),S4:()=>gen([cyc(4,[1,2,3,4]),cyc(4,[1,2])]),A4:()=>gen([cyc(4,[1,2,3]),cyc(4,[1,2,4])]),
+  S5:()=>gen([cyc(5,[1,2,3,4,5]),cyc(5,[1,2])]),A5:()=>gen([cyc(5,[1,2,3]),cyc(5,[1,2,3,4,5])]),D8:()=>gen([cyc(4,[1,2,3,4]),cyc(4,[2,4])])};
+ const names={S3:'S3',S4:'S4',A4:'A4',S5:'S5',A5:'A5',D8:'D8'};
+ const sel=document.getElementById('wd'),od=document.getElementById('wdout');
+ function showD(){const G=GR[sel.value]();const Z=center(G);
+  let o='|G| = '+G.length+'    Z(G) = {'+Z.map(cstr).join(', ')+'}\n\n';
+  let H=G,k=0,lab=names[sel.value];
+  o+=lab+' : order '+H.length+'\n';
+  while(k<5){const D=derived(H);k++;const sh=D.length<=12?'  = {'+D.map(cstr).join(', ')+'}':'';
+   o+=lab+"^("+k+") : order "+D.length+sh+'\n';
+   if(D.length===H.length){o+='→ stops: G^('+k+') = G^('+(k-1)+'), never reaches {e}\n';break}
+   if(D.length===1){o+='→ reaches {e}\n';break}
+   H=D}
+  od.textContent=o;}
+ sel.addEventListener('change',showD);showD();
+};
+</script>
+</body></html>
