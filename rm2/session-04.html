@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>جلسه ۴ · بسط نیم‌دامنه، محاسبه‌ی سری عددی و اتحاد پارسوال</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css"><link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/katex/katex.min.js"></script><script defer src="assets/katex/auto-render.min.js"></script><script defer src="assets/app.js"></script>
+<style>main{contain:paint}.tablewrap{contain:paint}.topbar a.home{min-width:0;overflow:hidden;text-overflow:ellipsis}</style>
+</head>
+<body data-session="4">
+<main>
+<section class="hero">
+  <div class="kicker">جلسه‌ی ۴ · بخش ب: سری، انتگرال و تبدیل فوریه</div>
+  <h1>بسط نیم‌دامنه، محاسبه‌ی سری عددی و اتحاد پارسوال</h1>
+  <p class="lead">قسمت دوم سؤال ۱ تقریباً همه‌ی میان‌ترم‌های تهران این است: «به کمک سری به‌دست‌آمده حاصل سری عددی زیر را بیابید». دو ابزار داریم: (۱) <b>گذاشتن یک $x$ خوب</b> در سری فوریه و استفاده از قضیه‌ی دیریکله، (۲) <b>اتحاد پارسوال</b> که مجموع مربع ضرایب را به انتگرال $f^2$ وصل می‌کند. قبلش یاد می‌گیریم وقتی تابع فقط روی نصف بازه ($0<x<L$) داده شده، چطور سری سینوسی یا کسینوسی بسازیم. این جلسه فرض می‌کند <a href="session-03.html">جلسه‌ی ۳</a> (فرمول ضرایب و دیریکله) را خوانده‌ای.</p>
+  <div class="meta"><span>⏱ زمان پیشنهادی: ۱۲۰ دقیقه</span><span>📚 منبع: میان‌ترم‌های دانشگاه تهران ۱۳۹۱ تا ۱۴۰۴</span></div>
+  <div class="goals"><b>بعد از این جلسه باید بتوانی:</b><ul>
+    <li>تابع داده‌شده روی $(0,L)$ را به‌صورت فرد یا زوج گسترش دهی و سری سینوسی یا کسینوسی آن را بنویسی.</li>
+    <li>با نگاه به الگوی علامت‌ها و مخرج‌های سری عددی، $x$ مناسب را پیدا کنی ($0$، $\pi$، $\frac\pi2$، $\frac\pi3$، $\frac18$، ...).</li>
+    <li>در نقطه‌ی پرش با میانگین کار کنی و سری با پارامتر مثل $\sum\frac1{a^2+n^2}$ را حساب کنی.</li>
+    <li>با مشتق‌گیری جمله‌به‌جمله، سری‌هایی را که $n$ در صورت دارند حل کنی.</li>
+    <li>اتحاد پارسوال را برای سری کامل و نیم‌دامنه درست (با ضریب $\frac12$ درست!) به کار ببری و $\sum\frac1{n^4}$ و $\sum\frac1{n^6}$ را به‌دست آوری.</li></ul></div>
+  <nav class="toc"></nav>
+</section>
+
+<section id="half">
+<h2><span class="num">۱</span> بسط نیم‌دامنه: وقتی تابع فقط روی $(0,L)$ داده شده <span class="tag core">هسته</span> <span class="tag exam">امتحانی</span></h2>
+<div class="box ex"><div class="bt">مسئله‌ی امتحانی · میان‌ترم دانشگاه تهران ۱۳۹۳/۸/۲۹، سؤال ۱ (همین سؤال در پاسخ‌نامه‌ی میان‌ترم نیمسال اول ۱۳۹۴-۱۳۹۳)</div>
+الف) تابع $f(x)=x(\pi-x)$ را که در بازه‌ی $0<x<\pi$ تعریف شده است گسترش فرد داده و سری فوریه‌ی سینوسی آن را بیابید.
+ب) به کمک قسمت قبل با انتخاب یک $x$ مناسب، حاصل سری عددی زیر را به‌دست آورید.
+$$A=\Big(\frac1{1^3}-\frac1{5^3}\Big)+\Big(\frac1{7^3}-\frac1{11^3}\Big)+\Big(\frac1{13^3}-\frac1{17^3}\Big)+\cdots$$
+</div>
+<h3>نظریه‌ی لازم</h3>
+<p>سری فوریه برای تابع متناوب است. اگر $f$ فقط روی $(0,L)$ داده شده باشد، <b>خودمان</b> آن را روی $(-L,0)$ تعریف می‌کنیم و بعد با دوره‌ی $2L$ تکرار می‌کنیم. دو انتخاب طبیعی:</p>
+<div class="box def"><div class="bt">تعریف ۴.۱ (گسترش فرد و زوج)</div>
+<b>گسترش فرد:</b> $f(-x)=-f(x)$ برای $-L<x<0$. نتیجه یک تابع فرد با دوره‌ی $2L$ است ⇒ <b>سری سینوسی</b>:
+$$f(x)=\sum_{n=1}^\infty b_n\sin\frac{n\pi x}{L},\qquad b_n=\frac2L\int_0^Lf(x)\sin\frac{n\pi x}{L}dx.$$
+<b>گسترش زوج:</b> $f(-x)=f(x)$. نتیجه زوج است ⇒ <b>سری کسینوسی</b>:
+$$f(x)=a_0+\sum_{n=1}^\infty a_n\cos\frac{n\pi x}{L},\qquad a_0=\frac1L\int_0^Lf\,dx,\quad a_n=\frac2L\int_0^Lf(x)\cos\frac{n\pi x}{L}dx.$$
+هر دو سری روی $(0,L)$ همان $f$ را می‌دهند؛ بیرون از آن فرق دارند. سؤال معمولاً می‌گوید کدام را بخواهی («گسترش فرد»، «سری سینوسی»، «نیم‌دامنه‌ی کسینوسی»). این همان قضیه‌ی ۳.۳ جلسه‌ی ۳ است، فقط این بار تقارن را خودمان ساخته‌ایم.
+</div>
+<div class="box note"><div class="bt">💡 کدام بهتر همگرا می‌شود؟</div>
+اگر $f(0)=f(L)=0$ (مثل $x(\pi-x)$)، گسترش فرد پیوسته است و ضرایب سینوسی سریع (مثل $\frac1{n^3}$) کوچک می‌شوند. اگر $f(0)\ne0$، گسترش فرد در $0$ پرش دارد و ضرایب فقط مثل $\frac1n$ کوچک می‌شوند. ابزار بخش ۸ را ببین.
+</div>
+<div class="box tip"><div class="bt">یادآوری از صفر: جزءبه‌جزء جدولی</div>
+برای $\int P(x)\sin nx\,dx$ که $P$ چندجمله‌ای است: ستون چپ $P,P',P'',\dots$ تا صفر شود؛ ستون راست انتگرال‌های پیاپی $\sin nx$: $-\frac{\cos nx}{n}$، $-\frac{\sin nx}{n^2}$، $\frac{\cos nx}{n^3}$، ... . حاصل‌ضرب هر خانه‌ی چپ در خانه‌ی راستِ یک ردیف پایین‌تر را با علامت‌های $+,-,+,\dots$ جمع کن.
+</div>
+<div class="box ex"><div class="bt">حل کامل · تهران ۱۳۹۳/۸/۲۹ س۱</div>
+<ol>
+<li><b>الف) فرمول:</b> $L=\pi$، گسترش فرد ⇒ $b_n=\frac2\pi\int_0^\pi(\pi x-x^2)\sin nx\,dx$ و $a_0=a_n=0$.</li>
+<li><b>جدول:</b> $u=\pi x-x^2$، $u'=\pi-2x$، $u''=-2$، $u'''=0$:
+$$\int(\pi x-x^2)\sin nx\,dx=-(\pi x-x^2)\frac{\cos nx}{n}+(\pi-2x)\frac{\sin nx}{n^2}-2\frac{\cos nx}{n^3}.$$
+(چک با مشتق: جمله‌ها دوبه‌دو خنثی می‌شوند و فقط $(\pi x-x^2)\sin nx$ می‌ماند.)</li>
+<li><b>حدود $0$ تا $\pi$:</b> جمله‌ی اول صفر است چون $u(0)=u(\pi)=0$؛ جمله‌ی دوم صفر است چون $\sin0=\sin n\pi=0$؛ جمله‌ی سوم: $-\frac2{n^3}\big[(-1)^n-1\big]=\frac{2(1-(-1)^n)}{n^3}$.</li>
+<li><b>ضریب:</b> $b_n=\frac2\pi\cdot\frac{2(1-(-1)^n)}{n^3}=\frac{4(1-(-1)^n)}{\pi n^3}$، یعنی $\frac8{\pi n^3}$ برای $n$ فرد و صفر برای $n$ زوج:
+$$\boxed{x(\pi-x)=\frac8\pi\sum_{n\ \text{odd}}\frac{\sin nx}{n^3}=\frac8\pi\Big(\sin x+\frac{\sin3x}{27}+\frac{\sin5x}{125}+\cdots\Big)},\quad0\le x\le\pi.$$</li>
+<li><b>ب) خواندن $A$:</b> مخرج‌ها $n^3$ با $n=1,5,7,11,13,17,\dots$: اعداد فردی که بر ۳ بخش‌پذیر <b>نیستند</b>؛ علامت‌ها $+,-,+,-,\dots$. پس دنبال $x$ای هستیم که $\sin nx$ برای مضرب‌های ۳ صفر شود: $x=\frac\pi3$ (چون $\sin(3k\cdot\frac\pi3)=\sin k\pi=0$).</li>
+<li><b>مقادیر $\sin\frac{n\pi}3$ برای $n$ فرد:</b> $n=1$: $\frac{\sqrt3}2$؛ $n=3$: $0$؛ $n=5$: $\sin\frac{5\pi}3=-\frac{\sqrt3}2$؛ $n=7$: $\sin\frac{7\pi}3=\frac{\sqrt3}2$؛ $n=9$: $0$؛ $n=11$: $-\frac{\sqrt3}2$؛ ... دقیقاً الگوی $A$.</li>
+<li><b>جای‌گذاری:</b> $f(\frac\pi3)=\frac\pi3\cdot\frac{2\pi}3=\frac{2\pi^2}9$ (پیوسته است) و
+$$\frac{2\pi^2}9=\frac8\pi\cdot\frac{\sqrt3}2\cdot A\ \Rightarrow\ \boxed{A=\frac{2\pi^2}{9}\cdot\frac{\pi}{4\sqrt3}=\frac{\pi^3}{18\sqrt3}\approx0.99453}$$
+(عددی با پایتون: $0.994527$ ✓.)</li>
+</ol>
+</div>
+<div class="box ex"><div class="bt">همان تابع، گسترش زوج: اثبات $\sum\frac1{n^2}=\frac{\pi^2}6$</div>
+<ol>
+<li>$a_0=\frac1\pi\int_0^\pi(\pi x-x^2)dx=\frac1\pi\big(\frac{\pi^3}2-\frac{\pi^3}3\big)=\frac{\pi^2}6$.</li>
+<li>با جدول (ستون راست این بار $\frac{\sin nx}n$، $-\frac{\cos nx}{n^2}$، $-\frac{\sin nx}{n^3}$): $\int_0^\pi(\pi x-x^2)\cos nx\,dx=\Big[(\pi-2x)\frac{\cos nx}{n^2}\Big]_0^\pi=\frac{-\pi(-1)^n-\pi}{n^2}=-\frac{\pi(1+(-1)^n)}{n^2}$.</li>
+<li>$a_n=\frac2\pi\cdot\big(-\frac{\pi(1+(-1)^n)}{n^2}\big)=-\frac{2(1+(-1)^n)}{n^2}$: برای $n=2k$ برابر $-\frac4{4k^2}=-\frac1{k^2}$ و برای $n$ فرد صفر.
+$$x(\pi-x)=\frac{\pi^2}6-\sum_{k=1}^\infty\frac{\cos2kx}{k^2},\qquad 0\le x\le\pi.$$</li>
+<li>در $x=0$ (گسترش زوج پیوسته است، $f(0)=0$): $0=\frac{\pi^2}6-\sum\frac1{k^2}$ ⇒ $\boxed{\sum_{k=1}^\infty\frac1{k^2}=\frac{\pi^2}6}$.</li>
+</ol>
+</div>
+</section>
+
+<section id="choosex">
+<h2><span class="num">۲</span> انتخاب $x$: الگوی علامت‌ها را بخوان <span class="tag core">هسته</span> <span class="tag exam">امتحانی</span></h2>
+<div class="box ex"><div class="bt">مسئله‌ی امتحانی · میان‌ترم دانشگاه تهران ۱۴۰۳/۹/۱، سؤال ۱ (۴٫۵ نمره؛ عین همین سؤال: ۱۳۹۰/۲/۱)</div>
+سری فوریه‌ی تابع $f(x)$ را به‌دست آورید و به کمک آن مقدار سری $A$ را محاسبه کنید.
+$$f(x)=\begin{cases}0.5-x&0<x<0.5\\x-0.5&0.5<x<1\end{cases},\quad T=1;\qquad A=\frac1{3^2}+\frac1{5^2}-\frac1{7^2}-\frac1{9^2}+\frac1{11^2}+\frac1{13^2}--++\cdots$$
+</div>
+<h3>نظریه‌ی لازم: جدول مقادیر</h3>
+<p>بعد از نوشتن سری، $x$ را طوری انتخاب می‌کنیم که $\cos(\cdot)$ یا $\sin(\cdot)$ دقیقاً <b>الگوی علامت</b> سری عددی را بسازد. این جدول را حفظ کن (همه از دایره‌ی مثلثاتی):</p>
+<div class="tablewrap"><table>
+<tr><th>عبارت</th><th>$n=1,2,3,4,5,6,7,8$</th><th>کاربرد</th></tr>
+<tr><td>$\cos n\pi$</td><td>$-,+,-,+,\dots$ یعنی $(-1)^n$</td><td>سری متناوب، یا حذف علامت با $(-1)^n$ موجود</td></tr>
+<tr><td>$\cos\frac{n\pi}2$</td><td>$0,-1,0,1,0,-1,0,1$</td><td>فقط $n$ زوج، علامت یکی در میان</td></tr>
+<tr><td>$\sin\frac{n\pi}2$</td><td>$1,0,-1,0,1,0,-1,0$</td><td>فقط $n$ فرد، علامت یکی در میان: $1-\frac13+\frac15-\cdots$</td></tr>
+<tr><td>$\sqrt2\cos\frac{n\pi}4$ (فقط $n$ فرد)</td><td>$n=1,3,5,7,9,11$: $+,-,-,+,+,-$</td><td>الگوی $+--++--$</td></tr>
+<tr><td>$\frac2{\sqrt3}\sin\frac{n\pi}3$</td><td>$1,1,0,-1,-1,0,1,1$</td><td>حذف مضرب‌های ۳</td></tr>
+</table></div>
+<div class="box ex"><div class="bt">حل کامل · تهران ۱۴۰۳/۹/۱ س۱</div>
+<ol>
+<li><b>سری</b> (جزئیات در تمرین ۴ جلسه‌ی ۳): توسیع متناوب $f=\frac12-|x|$ روی $(-\frac12,\frac12)$ است، زوج؛ $L=\frac12$:
+$$a_0=\frac14,\qquad a_n=\frac{1-(-1)^n}{n^2\pi^2}\ \Rightarrow\ f(x)=\frac14+\frac2{\pi^2}\sum_{n\ \text{odd}}\frac{\cos2n\pi x}{n^2}.$$</li>
+<li><b>خواندن $A$:</b> فقط $n$ فرد (از ۳ به بعد) با الگوی $++--$. اگر جمله‌ی $n=1$ را با علامت $+$ اضافه کنیم الگوی کامل $1,3,5,7,\dots$ می‌شود $+,-,-,+,+,-,-,\dots$؛ پس $1-A=1-\frac1{3^2}-\frac1{5^2}+\frac1{7^2}+\cdots$. طبق جدول این همان $\sqrt2\cos\frac{n\pi}4$ است.</li>
+<li><b>انتخاب $x$:</b> می‌خواهیم $2n\pi x=\frac{n\pi}4$ ⇒ $x=\frac18$. در $\frac18$ تابع پیوسته است و $f(\frac18)=\frac12-\frac18=\frac38$.</li>
+<li><b>جای‌گذاری:</b> $\cos\frac{n\pi}4=\frac{\sqrt2}2\cdot(\pm1)$ با الگوی بالا:
+$$\frac38=\frac14+\frac2{\pi^2}\cdot\frac{\sqrt2}2\Big(1-\frac1{3^2}-\frac1{5^2}+\frac1{7^2}+\cdots\Big)=\frac14+\frac{\sqrt2}{\pi^2}(1-A).$$</li>
+<li><b>حل:</b> $\frac18=\frac{\sqrt2}{\pi^2}(1-A)$ ⇒ $1-A=\frac{\pi^2}{8\sqrt2}$ ⇒
+$$\boxed{A=1-\frac{\pi^2}{8\sqrt2}\approx0.12764}$$
+(عددی: $0.127642$ ✓؛ پاسخ‌نامه‌ی ۱۴۰۳ و ۱۳۹۰ هم همین را دارند.)</li>
+</ol>
+</div>
+<div class="box warn"><div class="bt">⚠ جمله‌ی گم‌شده</div>
+خیلی از سری‌های امتحانی از جمله‌ی اول شروع نمی‌شوند (این‌جا $A$ از $\frac1{3^2}$ شروع شد). همیشه سری کامل را بنویس، بعد جمله‌های اضافه را جدا کن. در این سؤال اگر جمله‌ی ۱ را فراموش کنی، به‌جای $1-\frac{\pi^2}{8\sqrt2}$ عدد منفی $-\frac{\pi^2}{8\sqrt2}$ به‌دست می‌آید که برای سری‌ای که با دو جمله‌ی مثبت شروع می‌شود بی‌معنی است. همیشه علامت جوابت را با چند جمله‌ی اول چک کن.
+</div>
+</section>
+
+<section id="jump">
+<h2><span class="num">۳</span> وقتی $x$ مناسب یک نقطه‌ی پرش است <span class="tag core">هسته</span> <span class="tag exam">امتحانی</span></h2>
+<div class="box ex"><div class="bt">مسئله‌ی امتحانی · میان‌ترم دانشگاه تهران ۱۴۰۲/۲/۷، سؤال ۱ (۵ نمره)</div>
+ضرایب سری فوریه‌ی تابع $f(x)=\begin{cases}-\pi&-\pi<x<0\\x&0<x<\pi\end{cases}$ برای $n\ge1$ عبارت‌اند از
+$$b_n=\frac{-2(-1)^n+1}{n},\qquad a_n=\frac{(-1)^n-1}{\pi n^2}.$$
+با استفاده از این ضرایب و محاسبه‌ی $a_0$، مقدار سری $\sum_{n=0}^\infty\frac1{(2n+1)^2}$ را محاسبه کنید.
+</div>
+<ol>
+<li><b>$a_0$:</b> $a_0=\frac1{2\pi}\Big(\int_{-\pi}^0(-\pi)dx+\int_0^\pi x\,dx\Big)=\frac1{2\pi}\Big(-\pi^2+\frac{\pi^2}2\Big)=-\frac\pi4$.</li>
+<li><b>چک ضرایب داده‌شده</b> (همیشه ارزشش را دارد): $a_n=\frac1\pi\Big[\int_{-\pi}^0-\pi\cos nx\,dx+\int_0^\pi x\cos nx\,dx\Big]=\frac1\pi\Big[0+\frac{(-1)^n-1}{n^2}\Big]$ ✓. $b_n$ هم با پایتون تأیید شد.</li>
+<li><b>انتخاب $x$:</b> سری هدف فقط $n$ فرد و $\frac1{n^2}$ دارد؛ این همان $a_n$ است. باید $b_n$ را حذف کنیم ⇒ $\sin nx=0$ ⇒ $x=0$ یا $x=\pi$. با $x=0$، $\cos0=1$.</li>
+<li><b>دیریکله:</b> $x=0$ نقطه‌ی پرش است: $f(0^-)=-\pi$، $f(0^+)=0$، پس سری به $-\frac\pi2$ می‌رسد (نه $f(0)$!).</li>
+<li><b>جای‌گذاری:</b> $a_n=-\frac2{\pi n^2}$ برای $n$ فرد:
+$$-\frac\pi2=-\frac\pi4+\sum_{n\ \text{odd}}\Big(-\frac{2}{\pi n^2}\Big)\ \Rightarrow\ -\frac\pi4=-\frac2\pi\sum_{n\ \text{odd}}\frac1{n^2}\ \Rightarrow\ \boxed{\sum_{n=0}^\infty\frac1{(2n+1)^2}=\frac{\pi^2}8}.$$</li>
+<li><b>چک با $x=\pi$:</b> $f(\pi^-)=\pi$ و $f(-\pi^+)=-\pi$ ⇒ میانگین $0$. $0=-\frac\pi4+\sum a_n(-1)^n=-\frac\pi4+\sum_{\text{odd}}\frac{2}{\pi n^2}$ ⇒ همان $\frac{\pi^2}8$ ✓. دو $x$ متفاوت، یک جواب: نشانه‌ی خوبی است که درست کار کرده‌ای.</li>
+</ol>
+<div class="box tip"><div class="bt">یادآوری از صفر: جمع روی فردها و زوج‌ها</div>
+اگر $S=\sum_{n\ge1}\frac1{n^p}$، جمله‌های زوج $\sum\frac1{(2k)^p}=\frac{S}{2^p}$ هستند، پس فردها $S\big(1-\frac1{2^p}\big)$. برای $p=2$: $\frac{\pi^2}8=\frac34S$ ⇒ $S=\frac{\pi^2}6$. سری متناوب: $\sum\frac{(-1)^{n+1}}{n^p}=$ فردها − زوج‌ها $=S\big(1-\frac2{2^p}\big)$؛ برای $p=2$: $\frac{\pi^2}{12}$.
+</div>
+</section>
+
+<section id="param">
+<h2><span class="num">۴</span> سری با پارامتر: $\sum\frac1{a^2+n^2}$ <span class="tag core">هسته</span> <span class="tag exam">امتحانی</span></h2>
+<div class="box ex"><div class="bt">مسئله‌ی امتحانی · میان‌ترم دانشگاه تهران ۱۴۰۴/۲/۹، سؤال ۱ (۵ نمره)</div>
+ابتدا سری فوریه‌ی $f(x)=\cosh(ax)$ را در $-\pi\le x\le\pi$ به‌دست آورید و سپس به کمک آن $A=\sum_{n=1}^\infty\frac1{a^2+n^2}$ را محاسبه نمایید.
+</div>
+<p>قسمت اول (ضرایب با جزءبه‌جزء دو بار) در <a href="session-03.html#cosh">جلسه‌ی ۳، بخش ۶</a> کامل حل شد:</p>
+$$\cosh ax=\frac{\sinh a\pi}{a\pi}+\sum_{n=1}^\infty\frac{2a(-1)^n\sinh a\pi}{\pi(a^2+n^2)}\cos nx.$$
+<ol>
+<li><b>خواندن $A$:</b> مخرج $a^2+n^2$ همان مخرج $a_n$ است ولی <b>بدون</b> $(-1)^n$. پس $x$ را طوری می‌خواهیم که $\cos nx=(-1)^n$: یعنی $x=\pi$ (چون $(-1)^n(-1)^n=1$).</li>
+<li><b>دیریکله در $\pi$:</b> $f$ زوج است، پس $f(\pi^-)=f(-\pi^+)=\cosh a\pi$؛ پرشی نیست و سری به $\cosh a\pi$ می‌رسد.</li>
+<li><b>جای‌گذاری:</b>
+$$\cosh a\pi=\frac{\sinh a\pi}{a\pi}+\frac{2a\sinh a\pi}{\pi}\sum_{n=1}^\infty\frac1{a^2+n^2}.$$</li>
+<li><b>تقسیم بر $\frac{2a\sinh a\pi}\pi$:</b> $\frac{\pi\cosh a\pi}{2a\sinh a\pi}=\frac1{2a^2}+A$ ⇒
+$$\boxed{A=\sum_{n=1}^\infty\frac1{a^2+n^2}=\frac{\pi\coth(a\pi)}{2a}-\frac1{2a^2}=\frac1{2a}\Big(\pi\coth\pi a-\frac1a\Big)}$$
+(برای $a=1.3$: سری $0.913132$، فرمول $0.913132$ ✓.)</li>
+</ol>
+<div class="box note"><div class="bt">💡 دو نتیجه‌ی جانبی که ممکن است بپرسند</div>
+<b>(الف) $x=0$:</b> سری به $\cosh0=1$ می‌رسد و $\cos0=1$، پس $(-1)^n$ باقی می‌ماند:
+$$1=\frac{\sinh a\pi}{a\pi}+\frac{2a\sinh a\pi}\pi\sum\frac{(-1)^n}{a^2+n^2}\ \Rightarrow\ \sum_{n=1}^\infty\frac{(-1)^n}{a^2+n^2}=\frac1{2a}\Big(\frac{\pi}{\sinh\pi a}-\frac1a\Big).$$
+(برای $a=0.7$: هر دو طرف $-0.516487$ ✓.)
+<br><b>(ب) حد $a\to0$:</b> با $\coth u\approx\frac1u+\frac u3$ برای $u$ کوچک: $\pi\coth\pi a\approx\frac1a+\frac{\pi^2a}3$، پس $A\approx\frac1{2a}\cdot\frac{\pi^2a}{3}=\frac{\pi^2}6$. دوباره $\sum\frac1{n^2}$!
+</div>
+<div class="box ex"><div class="bt">هم‌خانواده · تهران ۱۴۰۳/۲/۶ س۱ و ۱۳۹۰/۸/۲۶</div>
+با $\cos\alpha x$ به‌جای $\cosh ax$ (جلسه‌ی ۳، تمرین ۲) و باز هم $x=\pi$: $\sum_{n=1}^\infty\frac{2\alpha}{n^2-\alpha^2}=\frac1\alpha-\pi\cot\pi\alpha$. همان الگو: مخرج $a_n$ را ببین، $(-1)^n$ را با $x=\pi$ خنثی کن.
+</div>
+</section>
+
+<section id="diff">
+<h2><span class="num">۵</span> وقتی $n$ در صورت است: مشتق‌گیری جمله‌به‌جمله <span class="tag extra">پیشرفته</span> <span class="tag exam">امتحانی</span></h2>
+<div class="box ex"><div class="bt">مسئله‌ی امتحانی · میان‌ترم دانشگاه تهران ۱۳۹۱/۱/۲۴، سؤال ۱ (۳ نمره)</div>
+الف) سری فوریه‌ی $f(x)=x\sin x$، $-\pi\le x\le\pi$، $T=2\pi$ را به‌دست آورید. ب) با توجه به سری فوق، حاصل سری عددی زیر را بیابید.
+$$S=\sum_{n=2}^\infty\frac{(-1)^nn\sin\frac{n\pi}3}{n^2-1}$$
+</div>
+<div class="box thm"><div class="bt">قضیه‌ی ۴.۲ (مشتق‌گیری جمله‌به‌جمله)</div>
+اگر توسیع متناوب $f$ <b>پیوسته</b> باشد (به‌خصوص $f(-\pi)=f(\pi)$) و $f'$ تکه‌ای هموار، آن‌گاه سری فوریه‌ی $f'$ با مشتق‌گیری جمله‌به‌جمله‌ی سری $f$ به‌دست می‌آید و (طبق دیریکله) به $\frac{f'(x^+)+f'(x^-)}2$ همگراست.
+<br>اگر $f$ پرش داشته باشد مجاز <b>نیست</b> (مثلاً مشتق سری $x$ می‌شود $2\sum(-1)^{n+1}\cos nx$ که اصلاً همگرا نیست).
+</div>
+<ol>
+<li><b>الف</b> (جلسه‌ی ۳، بخش ۳): $x\sin x=1-\frac12\cos x-2\sum_{n\ge2}\frac{(-1)^n}{n^2-1}\cos nx$.</li>
+<li><b>چرا مشتق؟</b> سری $S$ به‌جای $\cos nx$، $\sin nx$ دارد و یک $n$ اضافه در صورت؛ دقیقاً همان چیزی که از $\frac{d}{dx}\cos nx=-n\sin nx$ می‌آید.</li>
+<li><b>شرط:</b> $x\sin x$ زوج و پیوسته است و $f(\pi)=f(-\pi)=0$، پس توسیع پیوسته است و قضیه‌ی ۴.۲ برقرار است.</li>
+<li><b>مشتق:</b> $(x\sin x)'=\sin x+x\cos x$ و
+$$\sin x+x\cos x=\frac12\sin x+2\sum_{n\ge2}\frac{(-1)^n\,n}{n^2-1}\sin nx.$$</li>
+<li><b>$x=\frac\pi3$</b> (همان زاویه‌ی داخل $S$؛ تابع مشتق آن‌جا پیوسته است): $\sin\frac\pi3=\frac{\sqrt3}2$، $\cos\frac\pi3=\frac12$:
+$$\frac{\sqrt3}2+\frac\pi6=\frac{\sqrt3}4+2S\ \Rightarrow\ \boxed{S=\frac{\sqrt3}8+\frac\pi{12}\approx0.47831}$$
+(عددی با میانگین مجموع‌های جزئی: $0.478306$ ✓.)</li>
+</ol>
+<div class="box note"><div class="bt">💡 برعکسش: انتگرال‌گیری</div>
+اگر سری عددی یک $n$ <b>اضافه در مخرج</b> داشت (مثلاً $\frac1{n^3}$ در حالی که سری تو $\frac1{n^2}$ دارد)، از سری انتگرال بگیر. انتگرال‌گیری جمله‌به‌جمله همیشه مجاز است (حتی با پرش)، فقط حواست به جمله‌ی ثابت $a_0$ باشد که $a_0x$ می‌شود.
+</div>
+</section>
+
+<section id="parseval">
+<h2><span class="num">۶</span> اتحاد پارسوال <span class="tag core">هسته</span> <span class="tag exam">امتحانی</span></h2>
+<div class="box ex"><div class="bt">مسئله‌ی امتحانی · میان‌ترم دانشگاه تهران ۱۴۰۱/۹/۱۰، سؤال ۱ (۴ نمره)</div>
+تابع $f(x)=\pi^2x-x^3$ را در بازه‌ی $(0,\pi)$ در نظر بگیرید. ضرایب سری فوریه‌ی سینوسی این تابع برای $n\ge1$ برابر $b_n=\frac{12(-1)^{n+1}}{n^3}$ است. به کمک این ضرایب، مقدار $\sum_{n=1}^\infty\frac1{n^6}$ را محاسبه کنید.
+</div>
+<h3>نظریه‌ی لازم</h3>
+<p>$\frac1{n^6}=\big(\frac1{n^3}\big)^2$: مربع ضرایب. هیچ $x$ای مربع ضرایب نمی‌دهد؛ باید از خود $f^2$ انتگرال بگیریم. سری $f$ را در خودش ضرب کن و از $-L$ تا $L$ انتگرال بگیر: به‌خاطر تعامد، همه‌ی حاصل‌ضرب‌های «مختلط» ($\cos mx\cos nx$ با $m\ne n$ و ...) صفر می‌شوند و فقط مربع‌ها می‌مانند: $\int a_0^2=2La_0^2$ و $\int a_n^2\cos^2=La_n^2$ و $\int b_n^2\sin^2=Lb_n^2$.</p>
+<div class="box thm"><div class="bt">قضیه‌ی ۴.۳ (پارسوال)</div>
+<b>سری کامل</b> با دوره‌ی $2L$ و قرارداد $f=a_0+\sum(a_n\cos+b_n\sin)$:
+$$\frac1{2L}\int_{-L}^{L}f^2\,dx=a_0^2+\frac12\sum_{n=1}^\infty\big(a_n^2+b_n^2\big)\qquad\Longleftrightarrow\qquad \frac1L\int_{-L}^{L}f^2\,dx=2a_0^2+\sum\big(a_n^2+b_n^2\big).$$
+<b>نیم‌دامنه‌ی سینوسی</b> روی $(0,L)$: $\displaystyle\frac2L\int_0^Lf^2\,dx=\sum_{n=1}^\infty b_n^2.$
+<br><b>نیم‌دامنه‌ی کسینوسی</b> روی $(0,L)$: $\displaystyle\frac2L\int_0^Lf^2\,dx=2a_0^2+\sum_{n=1}^\infty a_n^2.$
+<br>(در نیم‌دامنه، $f^2$ گسترش‌یافته زوج است و $\int_{-L}^L f^2=2\int_0^Lf^2$؛ همین دو خط از خط اول درمی‌آیند.)
+</div>
+<div class="box mistake"><div class="bt">✗ اشتباه ضریب $\frac12$</div>
+ساده‌ترین راه برای این‌که ضریب را گم نکنی: آزمون $f=\sin x$ روی $(-\pi,\pi)$. سمت چپ $\frac1{2\pi}\int\sin^2=\frac12$؛ سمت راست $\frac12b_1^2=\frac12$ ✓. اگر $\frac12$ را جا بیندازی، این آزمون $\frac12=1$ می‌دهد. پاسخ‌نامه‌ی میان‌ترم ۱۳۹۸ دقیقاً همین اشتباه را کرده است (پایین‌تر).
+</div>
+<div class="box ex"><div class="bt">حل کامل · تهران ۱۴۰۱/۹/۱۰ س۱</div>
+<ol>
+<li><b>نوع:</b> سری سینوسی روی $(0,\pi)$ ⇒ $\frac2\pi\int_0^\pi f^2dx=\sum b_n^2$.</li>
+<li><b>$f^2$:</b> $(\pi^2x-x^3)^2=\pi^4x^2-2\pi^2x^4+x^6$.</li>
+<li><b>انتگرال:</b> $\int_0^\pi=\pi^4\frac{\pi^3}3-2\pi^2\frac{\pi^5}5+\frac{\pi^7}7=\pi^7\Big(\frac13-\frac25+\frac17\Big)=\pi^7\cdot\frac{35-42+15}{105}=\frac{8\pi^7}{105}$.</li>
+<li><b>سمت چپ:</b> $\frac2\pi\cdot\frac{8\pi^7}{105}=\frac{16\pi^6}{105}$.</li>
+<li><b>سمت راست:</b> $\sum\frac{144}{n^6}$.</li>
+<li><b>نتیجه:</b> $\sum\frac1{n^6}=\frac{16\pi^6}{105\cdot144}=\frac{\pi^6}{945}\approx1.017343$ ✓.
+$$\boxed{\sum_{n=1}^\infty\frac1{n^6}=\frac{\pi^6}{945}}$$</li>
+</ol>
+<b>نکته:</b> پاسخ‌نامه‌ی منبع در یک خط میانی $\frac{8\pi^4}{105}$ نوشته (باید $\pi^6$ باشد)؛ جواب نهایی‌اش درست است.
+<br><b>چک ضرایب:</b> با جدول، $\int_0^\pi(\pi^2x-x^3)\sin nx\,dx=\frac{6\pi(-1)^{n+1}}{n^3}$ و $b_n=\frac2\pi\cdot$ آن $=\frac{12(-1)^{n+1}}{n^3}$ ✓ (با sympy).
+</div>
+
+<div class="box ex"><div class="bt">مسئله‌ی امتحانی · میان‌ترم دانشگاه تهران ۱۳۹۸/۱/۲۱، سؤال ۱ (۵ نمره)</div>
+الف) سری فوریه‌ی مثلثاتی $f(x)=x\cos x$، $-\pi\le x\le\pi$ را به‌دست آورید. ب) با استفاده از نتیجه‌ی الف، مقدار $S=\sum_{n=2}^\infty\frac{4n^2}{(n^2-1)^2}$ را محاسبه نمایید.
+<ol>
+<li><b>الف</b> (جلسه‌ی ۳): $x\cos x=-\frac12\sin x+\sum_{n\ge2}\frac{2n(-1)^n}{n^2-1}\sin nx$، یعنی $b_1=-\frac12$ و $b_n^2=\frac{4n^2}{(n^2-1)^2}$.</li>
+<li><b>خواندن $S$:</b> $S$ دقیقاً $\sum_{n\ge2}b_n^2$ است ⇒ پارسوال. $L=\pi$، $a$ها صفر: $\frac1\pi\int_{-\pi}^{\pi}x^2\cos^2x\,dx=b_1^2+\sum_{n\ge2}b_n^2=\frac14+S$.</li>
+<li><b>انتگرال:</b> $\cos^2x=\frac{1+\cos2x}2$ ⇒ $\int_{-\pi}^\pi x^2\cos^2x=\frac12\int_{-\pi}^\pi x^2dx+\frac12\int_{-\pi}^\pi x^2\cos2x\,dx=\frac{\pi^3}3+\frac12\int_{-\pi}^\pi x^2\cos2x\,dx$.</li>
+<li>با جدول: $\int x^2\cos2x\,dx=\frac{x^2\sin2x}2+\frac{2x\cos2x}{4}-\frac{2\sin2x}8$. در $\pm\pi$ سینوس‌ها صفرند و $\frac{x\cos2x}2\Big|_{-\pi}^{\pi}=\frac\pi2+\frac\pi2=\pi$. پس $\int_{-\pi}^\pi x^2\cos^2x=\frac{\pi^3}3+\frac\pi2$.</li>
+<li><b>سمت چپ:</b> $\frac1\pi\big(\frac{\pi^3}3+\frac\pi2\big)=\frac{\pi^2}3+\frac12$.</li>
+<li><b>نتیجه:</b> $\frac{\pi^2}3+\frac12=\frac14+S$ ⇒
+$$\boxed{S=\frac{\pi^2}3+\frac14\approx3.5399}$$
+(عددی: مجموع تا دو میلیون جمله $3.539866$ ✓.)</li>
+</ol>
+<b>نکته: پاسخ‌نامه‌ی منبع این‌جا اشتباه دارد.</b> در پاسخ‌نامه نوشته شده $\frac1{2\pi}\int_{-\pi}^\pi x^2\cos^2x\,dx=\frac14+S$، یعنی ضریب $\frac12$ سمت راست جا افتاده، و جواب $S=\frac{\pi^2}6$ اعلام شده. یک چک ساده نشان می‌دهد غلط است: فقط جمله‌ی اول $S$ ($n=2$) برابر $\frac{16}9\approx1.78$ و دو جمله‌ی اول $\approx2.34$ است، در حالی که $\frac{\pi^2}6\approx1.64$.
+</div>
+<div class="box ex"><div class="bt">مثال کوتاه: بازل با پارسوال</div>
+$x=2\sum\frac{(-1)^{n+1}}n\sin nx$ روی $(-\pi,\pi)$: $\frac1\pi\int_{-\pi}^\pi x^2dx=\frac{2\pi^2}3=\sum\frac4{n^2}$ ⇒ $\sum\frac1{n^2}=\frac{\pi^2}6$. راه سوم برای همان عدد!
+</div>
+</section>
+
+<section id="tricks">
+<h2><span class="num">۷</span> ترفندهایی که تهران هر سال از آن‌ها سؤال می‌دهد <span class="tag core">هسته</span></h2>
+<div class="box thm"><div class="bt">چک‌لیست تصمیم: سری عددی را ببین، ابزار را انتخاب کن</div>
+<div class="tablewrap"><table>
+<tr><th>آن‌چه در سری عددی می‌بینی</th><th>کار</th><th>نمونه‌ی امتحانی</th></tr>
+<tr><td>توان $n$ همان توان ضرایب ($\frac1{n^2}$ با $a_n\sim\frac1{n^2}$)</td><td>یک $x$ بگذار</td><td>۱۴۰۳/۹/۱، ۱۴۰۲/۲/۷، ۱۳۹۵/۱/۳۰</td></tr>
+<tr><td>توان دو برابر ($\frac1{n^4}$، $\frac1{n^6}$، $\frac{n^2}{(n^2-1)^2}$)</td><td>پارسوال</td><td>۱۴۰۱/۹/۱۰، ۱۳۹۸/۱/۲۱</td></tr>
+<tr><td>یک $n$ اضافه در صورت، و $\sin$ به‌جای $\cos$</td><td>مشتق جمله‌به‌جمله</td><td>۱۳۹۱/۱/۲۴</td></tr>
+<tr><td>همه‌ی علامت‌ها مثبت ولی $a_n$ ضریب $(-1)^n$ دارد</td><td>$x=\pi$ (یا $x=L$)</td><td>۱۴۰۴/۲/۹، ۱۴۰۳/۲/۶</td></tr>
+<tr><td>فقط $n$ زوج یا فقط فرد، علامت یکی در میان</td><td>$x=\frac\pi2$ (یا $\frac L2$)</td><td>۱۳۸۹/۳/۲۰، ۱۳۹۲/۱/۲۸</td></tr>
+<tr><td>الگوی $++--$ روی فردها</td><td>$\frac{n\pi x}{L}=\frac{n\pi}4$</td><td>۱۴۰۳/۹/۱، ۱۳۹۰/۲/۱</td></tr>
+<tr><td>مضرب‌های ۳ غایب‌اند</td><td>$\frac{n\pi x}{L}=\frac{n\pi}3$</td><td>۱۳۹۳/۸/۲۹، ۱۳۹۱/۱/۲۴</td></tr>
+<tr><td>$\cos\frac{n\pi}2$ یا $\cos\frac{3n\pi}4$ از قبل در سری هست</td><td>آن‌ها بخشی از خود $a_n$اند؛ $x=0$</td><td>۱۳۹۵/۱/۳۰</td></tr>
+</table></div>
+</div>
+<div class="box tip"><div class="bt">پنج عادت که نمره را نجات می‌دهند</div><ol>
+<li><b>اول $f(x_0)$ را درست کن:</b> پیوسته است یا پرش؟ در $\pm L$ توسیع متناوب را ببین.</li>
+<li><b>سری کامل را بنویس</b>، بعد جمله‌های گم‌شده ($n=1$ یا $n=0$) را کم و زیاد کن.</li>
+<li><b>$a_0$ را جا نینداز:</b> تقریباً همیشه در معادله‌ی نهایی هست.</li>
+<li><b>جواب را عددی چک کن:</b> دو سه جمله‌ی اول سری را جمع بزن؛ جوابت باید هم‌علامت و هم‌اندازه باشد (همین چک خطای پاسخ‌نامه‌ی ۱۳۹۸ را لو داد).</li>
+<li><b>اگر دو $x$ ممکن است</b> (مثل $0$ و $\pi$ در ۱۴۰۲/۲/۷)، با دومی چک کن.</li>
+</ol></div>
+</section>
+
+<section id="tool">
+<h2><span class="num">۸</span> ابزار: گسترش فرد و زوج، و پارسوال <span class="tag core">تعاملی</span></h2>
+<p>تابع روی $(0,\pi)$ را انتخاب کن، نوع گسترش را عوض کن و $N$ را زیاد کن. پایین، دو طرف اتحاد پارسوال با $N$ جمله مقایسه می‌شوند: ببین برای کدام تابع‌ها همگرایی سریع است.</p>
+<div class="widget" id="w-ext"></div>
+</section>
+
+<section id="mistakes">
+<h2><span class="num">۹</span> دام‌های رایج <span class="tag core">هسته</span></h2>
+<div class="box mistake"><div class="bt">✗ اشتباه‌هایی که در همین سؤال‌ها دیده شده</div><ol>
+<li>جا انداختن $\frac12$ در پارسوال سری کامل (پاسخ‌نامه‌ی ۱۳۹۸/۱/۲۱: $\frac{\pi^2}6$ به‌جای $\frac{\pi^2}3+\frac14$).</li>
+<li>قاطی کردن پارسوال کامل و نیم‌دامنه: در نیم‌دامنه انتگرال روی $(0,L)$ است و ضریب $\frac2L$.</li>
+<li>برای $a_0$ در پارسوال کسینوسی، $a_0^2$ به‌جای $2a_0^2$ (با قرارداد میانگین).</li>
+<li>$f(x_0)$ به‌جای میانگین در نقطه‌ی پرش.</li>
+<li>جمله‌ی اول سری عددی که در صورت سؤال نیامده (مثل $1$ در ۱۴۰۳/۹/۱).</li>
+<li>مشتق‌گیری جمله‌به‌جمله از سری تابعی که توسیعش پرش دارد.</li>
+<li>در گسترش فرد/زوج، استفاده از $\frac1L$ به‌جای $\frac2L$.</li>
+</ol></div>
+</section>
+
+<section id="sheet">
+<h2><span class="num">۱۰</span> برگه‌ی فرمول این جلسه</h2>
+<div class="box thm"><div class="bt">از حفظ</div>
+<div class="tablewrap"><table>
+<tr><th>موضوع</th><th>فرمول</th></tr>
+<tr><td>سینوسی روی $(0,L)$</td><td>$b_n=\frac2L\int_0^Lf\sin\frac{n\pi x}L$</td></tr>
+<tr><td>کسینوسی روی $(0,L)$</td><td>$a_0=\frac1L\int_0^Lf$، $a_n=\frac2L\int_0^Lf\cos\frac{n\pi x}L$</td></tr>
+<tr><td>پارسوال کامل</td><td>$\frac1{2L}\int_{-L}^Lf^2=a_0^2+\frac12\sum(a_n^2+b_n^2)$</td></tr>
+<tr><td>پارسوال سینوسی</td><td>$\frac2L\int_0^Lf^2=\sum b_n^2$</td></tr>
+<tr><td>پارسوال کسینوسی</td><td>$\frac2L\int_0^Lf^2=2a_0^2+\sum a_n^2$</td></tr>
+<tr><td>$x(\pi-x)$</td><td>سینوسی: $\frac8\pi\sum_{\text{odd}}\frac{\sin nx}{n^3}$؛ کسینوسی: $\frac{\pi^2}6-\sum\frac{\cos2kx}{k^2}$</td></tr>
+<tr><td>$\pi^2x-x^3$</td><td>$12\sum\frac{(-1)^{n+1}}{n^3}\sin nx$</td></tr>
+<tr><td>اعداد معروف</td><td>$\sum\frac1{n^2}=\frac{\pi^2}6$، $\sum_{\text{odd}}\frac1{n^2}=\frac{\pi^2}8$، $\sum\frac{(-1)^{n+1}}{n^2}=\frac{\pi^2}{12}$، $\sum\frac1{n^4}=\frac{\pi^4}{90}$، $\sum\frac1{n^6}=\frac{\pi^6}{945}$</td></tr>
+<tr><td>با پارامتر</td><td>$\sum\frac1{a^2+n^2}=\frac1{2a}\big(\pi\coth\pi a-\frac1a\big)$</td></tr>
+</table></div>
+</div>
+</section>
+
+<section id="ex">
+<h2><span class="num">۱۱</span> تمرین‌ها</h2>
+
+<div class="exercise"><div class="et">تمرین ۱ <span class="lvl">· سطح ۱ · بر پایه‌ی تهران ۱۳۹۳/۸/۲۹</span></div>
+از سری سینوسی $x(\pi-x)$ (بخش ۱) حاصل $1-\frac1{3^3}+\frac1{5^3}-\frac1{7^3}+\cdots$ را بیابید.
+<details><summary>راه‌حل</summary><ol>
+<li>علامت یکی در میان روی فردها ⇒ $\sin\frac{n\pi}2$ ⇒ $x=\frac\pi2$.</li>
+<li>$f(\frac\pi2)=\frac{\pi^2}4=\frac8\pi\big(1-\frac1{27}+\frac1{125}-\cdots\big)$.</li>
+<li>$\boxed{1-\frac1{3^3}+\frac1{5^3}-\cdots=\frac{\pi^3}{32}}\approx0.96895$ ✓.</li>
+</ol></details>
+</div>
+
+<div class="exercise"><div class="et">تمرین ۲ <span class="lvl">· سطح ۱ · بر پایه‌ی تهران ۱۳۹۳/۸/۲۹</span></div>
+از سری کسینوسی $x(\pi-x)$ حاصل $\sum_{k=1}^\infty\frac{(-1)^{k+1}}{k^2}$ را بیابید.
+<details><summary>راه‌حل</summary><ol>
+<li>$x(\pi-x)=\frac{\pi^2}6-\sum\frac{\cos2kx}{k^2}$. می‌خواهیم $\cos2kx=(-1)^k$ ⇒ $2x=\pi$ ⇒ $x=\frac\pi2$.</li>
+<li>$\frac{\pi^2}4=\frac{\pi^2}6-\sum\frac{(-1)^k}{k^2}=\frac{\pi^2}6+\sum\frac{(-1)^{k+1}}{k^2}$.</li>
+<li>$\boxed{\sum\frac{(-1)^{k+1}}{k^2}=\frac{\pi^2}{12}}$ ✓ (با یادآوری بخش ۳ هم سازگار است).</li>
+</ol></details>
+</div>
+
+<div class="exercise"><div class="et">تمرین ۳ <span class="lvl">· سطح ۲ · بر پایه‌ی تهران ۱۳۹۳/۸/۲۹ و ۱۴۰۱/۹/۱۰</span></div>
+با پارسوال روی سری <b>سینوسی</b> $x(\pi-x)$، حاصل $\sum_{n\ \text{odd}}\frac1{n^6}$ و سپس $\sum\frac1{n^6}$ را بیابید.
+<details><summary>راه‌حل</summary><ol>
+<li>$\int_0^\pi x^2(\pi-x)^2dx=\int_0^\pi(\pi^2x^2-2\pi x^3+x^4)dx=\frac{\pi^5}3-\frac{\pi^5}2+\frac{\pi^5}5=\frac{\pi^5}{30}$.</li>
+<li>$\frac2\pi\cdot\frac{\pi^5}{30}=\frac{\pi^4}{15}=\sum_{\text{odd}}\frac{64}{\pi^2n^6}$ ⇒ $\sum_{\text{odd}}\frac1{n^6}=\frac{\pi^6}{960}$.</li>
+<li>فردها $=\big(1-\frac1{64}\big)\sum\frac1{n^6}$ ⇒ $\sum\frac1{n^6}=\frac{64}{63}\cdot\frac{\pi^6}{960}=\frac{\pi^6}{945}$ ✓ (همان جواب ۱۴۰۱/۹/۱۰ از راه دیگر).</li>
+</ol></details>
+</div>
+
+<div class="exercise"><div class="et">تمرین ۴ <span class="lvl">· سطح ۲ · بر پایه‌ی تهران ۱۳۹۳/۸/۲۹</span></div>
+با پارسوال روی سری <b>کسینوسی</b> $x(\pi-x)$، $\sum\frac1{n^4}$ را بیابید.
+<details><summary>راه‌حل</summary><ol>
+<li>$\frac2\pi\int_0^\pi f^2=2a_0^2+\sum a_n^2$ با $a_0=\frac{\pi^2}6$ و $a_{2k}=-\frac1{k^2}$.</li>
+<li>$\frac{\pi^4}{15}=2\cdot\frac{\pi^4}{36}+\sum\frac1{k^4}$ ⇒ $\sum\frac1{k^4}=\frac{\pi^4}{15}-\frac{\pi^4}{18}=\frac{\pi^4(6-5)}{90}=\boxed{\frac{\pi^4}{90}}$ ✓.</li>
+</ol></details>
+</div>
+
+<div class="exercise"><div class="et">تمرین ۵ <span class="lvl">· سطح ۲ · تهران ۱۳۸۹/۹/۲۹ (تابع) + پارسوال</span></div>
+با $|\sin x|=\frac2\pi-\frac4\pi\sum_{k\ge1}\frac{\cos2kx}{4k^2-1}$ (جلسه‌ی ۳، تمرین ۱) حاصل $\sum_{k=1}^\infty\frac1{(4k^2-1)^2}$ را بیابید.
+<details><summary>راه‌حل</summary><ol>
+<li>پارسوال کامل: $\frac1\pi\int_{-\pi}^\pi\sin^2x\,dx=2a_0^2+\sum a_n^2$.</li>
+<li>سمت چپ: $\frac1\pi\cdot\pi=1$. سمت راست: $2\cdot\frac4{\pi^2}+\frac{16}{\pi^2}\sum\frac1{(4k^2-1)^2}$.</li>
+<li>$\sum\frac1{(4k^2-1)^2}=\frac{\pi^2}{16}\big(1-\frac8{\pi^2}\big)=\boxed{\frac{\pi^2-8}{16}}\approx0.11685$ ✓.</li>
+</ol></details>
+</div>
+
+<div class="exercise"><div class="et">تمرین ۶ <span class="lvl">· سطح ۱ · بر پایه‌ی تهران ۱۳۹۱/۸/۲۵</span></div>
+از سری $x\sin x$ حاصل $\sum_{n=2}^\infty\frac{(-1)^n}{n^2-1}$ را بیابید.
+<details><summary>راه‌حل</summary><ol>
+<li>$x=0$: پیوسته، $f(0)=0$، همه‌ی کسینوس‌ها ۱.</li>
+<li>$0=1-\frac12-2\sum\frac{(-1)^n}{n^2-1}$ ⇒ $\boxed{\sum_{n\ge2}\frac{(-1)^n}{n^2-1}=\frac14}$ ✓.</li>
+</ol></details>
+</div>
+
+<div class="exercise"><div class="et">تمرین ۷ <span class="lvl">· سطح ۱ · بر پایه‌ی تهران ۱۴۰۴/۲/۹</span></div>
+از سری $\cosh ax$ با $x=0$، $\sum_{n=1}^\infty\frac{(-1)^n}{a^2+n^2}$ را حساب کنید و حد آن را وقتی $a\to0$ با $\sum\frac{(-1)^n}{n^2}$ مقایسه کنید.
+<details><summary>راه‌حل</summary><ol>
+<li>بخش ۴، (الف): $\sum\frac{(-1)^n}{a^2+n^2}=\frac1{2a}\big(\frac\pi{\sinh\pi a}-\frac1a\big)$.</li>
+<li>برای $u$ کوچک $\frac{u}{\sinh u}\approx1-\frac{u^2}6$، پس $\frac{\pi}{\sinh\pi a}\approx\frac1a-\frac{\pi^2a}6$.</li>
+<li>حد: $\frac1{2a}\cdot\big(-\frac{\pi^2a}6\big)=-\frac{\pi^2}{12}$، یعنی $\sum\frac{(-1)^n}{n^2}=-\frac{\pi^2}{12}$ ✓ (همان تمرین ۲).</li>
+</ol></details>
+</div>
+
+<div class="exercise"><div class="et">تمرین ۸ <span class="lvl">· سطح ۳ · بر پایه‌ی تهران ۱۴۰۴/۲/۹</span></div>
+با پارسوال روی سری $\cosh ax$، $\sum_{n=1}^\infty\frac1{(a^2+n^2)^2}$ را بیابید.
+<details><summary>راه‌حل</summary><ol>
+<li>$\frac1\pi\int_{-\pi}^\pi\cosh^2ax\,dx=2a_0^2+\sum a_n^2$ با $a_0=\frac{\sinh a\pi}{a\pi}$ و $a_n^2=\frac{4a^2\sinh^2a\pi}{\pi^2(a^2+n^2)^2}$.</li>
+<li>$\cosh^2u=\frac{1+\cosh2u}2$ ⇒ $\int_{-\pi}^\pi\cosh^2ax=\pi+\frac{\sinh2a\pi}{2a}$، پس سمت چپ $=1+\frac{\sinh2a\pi}{2a\pi}=1+\frac{\sinh a\pi\cosh a\pi}{a\pi}$.</li>
+<li>$\sum\frac1{(a^2+n^2)^2}=\frac{\pi^2}{4a^2\sinh^2a\pi}\Big[1+\frac{\sinh a\pi\cosh a\pi}{a\pi}-\frac{2\sinh^2a\pi}{a^2\pi^2}\Big]$.</li>
+<li>ساده: $\boxed{\sum\frac1{(a^2+n^2)^2}=\frac{\pi^2}{4a^2\sinh^2\pi a}+\frac{\pi\coth\pi a}{4a^3}-\frac1{2a^4}}$. برای $a=0.7$ هر دو طرف $0.518288$ ✓.</li>
+</ol></details>
+</div>
+</section>
+
+<section id="quiz">
+<h2><span class="num">۱۲</span> تست</h2>
+<div class="quiz"></div>
+</section>
+</main>
+<script>
+const R=String.raw;
+window.QUIZ=[
+ {q:R`تابع روی $(0,L)$ داده شده و «سری سینوسی» خواسته‌اند. $b_n$ برابر است با`, o:[R`$\frac2L\int_0^Lf\sin\frac{n\pi x}L\,dx$`,R`$\frac1L\int_0^Lf\sin\frac{n\pi x}L\,dx$`,R`$\frac2L\int_0^Lf\sin nx\,dx$`,R`$\frac1{2L}\int_{-L}^Lf\sin\frac{n\pi x}L\,dx$`], a:0, e:R`گسترش فرد و میان‌بُر تقارن: $\frac2L\int_0^L$.`},
+ {q:R`پارسوال سری کامل با دوره‌ی $2\pi$ (قرارداد $a_0$ میانگین):`, o:[R`$\frac1{2\pi}\int f^2=a_0^2+\frac12\sum(a_n^2+b_n^2)$`,R`$\frac1{2\pi}\int f^2=a_0^2+\sum(a_n^2+b_n^2)$`,R`$\frac1{\pi}\int f^2=a_0^2+\sum(a_n^2+b_n^2)$`,R`$\int f^2=\sum(a_n^2+b_n^2)$`], a:0, e:R`آزمون $f=\sin x$: $\frac12=\frac12$.`},
+ {q:R`برای سری عددی $1-\frac1{3^2}-\frac1{5^2}+\frac1{7^2}+\frac1{9^2}-\cdots$ در سری‌ای با $\cos nx$ ($n$ فرد) کدام $x$؟`, o:[R`$\frac\pi4$`,R`$\frac\pi2$`,R`$\frac\pi3$`,R`$\pi$`], a:0, e:R`$\sqrt2\cos\frac{n\pi}4$ برای $n=1,3,5,7$: $+,-,-,+$.`},
+ {q:R`مقدار $\sum_{n=1}^\infty\frac1{n^4}$:`, o:[R`$\frac{\pi^4}{90}$`,R`$\frac{\pi^4}{96}$`,R`$\frac{\pi^4}{48}$`,R`$\frac{\pi^4}{945}$`], a:0, e:R`پارسوال روی سری کسینوسی $x(\pi-x)$ یا سری $x^2$. ($\frac{\pi^4}{96}$ جمع روی فردهاست.)`},
+ {q:R`$f=-\pi$ روی $(-\pi,0)$ و $f=x$ روی $(0,\pi)$. در $x=0$ کدام مقدار را در سری می‌گذاریم؟`, o:[R`$-\frac\pi2$`,R`$0$`,R`$-\pi$`,R`$-\frac\pi4$`], a:0, e:R`میانگین $-\pi$ و $0$.`},
+ {q:R`سری عددی $\sum\frac{(-1)^nn\sin(n\pi/3)}{n^2-1}$ از سری کسینوسی $x\sin x$ با کدام کار به‌دست می‌آید؟`, o:[`مشتق‌گیری جمله‌به‌جمله`,`انتگرال‌گیری`,`پارسوال`,R`گذاشتن $x=\frac\pi3$ مستقیم در سری $x\sin x$`], a:0, e:R`$n$ اضافه در صورت و $\sin$ به‌جای $\cos$.`},
+ {q:R`$\sum_{n=1}^\infty\frac1{a^2+n^2}$ از سری $\cosh ax$ با کدام $x$؟`, o:[R`$x=\pi$`,R`$x=0$`,R`$x=\frac\pi2$`,R`پارسوال`], a:0, e:R`$\cos n\pi=(-1)^n$ ضریب $(-1)^n$ در $a_n$ را خنثی می‌کند.`},
+ {q:R`پاسخ درست $S=\sum_{n\ge2}\frac{4n^2}{(n^2-1)^2}$ (تهران ۱۳۹۸/۱/۲۱):`, o:[R`$\frac{\pi^2}3+\frac14$`,R`$\frac{\pi^2}6$`,R`$\frac{\pi^2}3-\frac14$`,R`$\frac{\pi^2}{6}+\frac14$`], a:0, e:R`$\frac1\pi\int x^2\cos^2x=\frac{\pi^2}3+\frac12=\frac14+S$. پاسخ‌نامه ضریب $\frac12$ را جا انداخته.`},
+];
+window.PAGE_INIT=function(ML){
+  const el=document.getElementById("w-ext"); if(!el) return; const {h,slider,css,Plot}=ML;
+  const PI=Math.PI;
+  const F=[
+    {name:"x(π−x)", f:x=>x*(PI-x)},
+    {name:"π²x − x³", f:x=>PI*PI*x-x*x*x},
+    {name:"x", f:x=>x},
+    {name:"۱ (ثابت)", f:x=>1}
+  ];
+  const NMAX=60, M=3000;
+  F.forEach(o=>{
+    const a=new Float64Array(NMAX+1), b=new Float64Array(NMAX+1), dx=PI/M; let I2=0;
+    for(let i=0;i<M;i++){ const x=(i+0.5)*dx, y=o.f(x); a[0]+=y*dx; I2+=y*y*dx;
+      for(let n=1;n<=NMAX;n++){ a[n]+=y*Math.cos(n*x)*dx; b[n]+=y*Math.sin(n*x)*dx; } }
+    a[0]/=PI; for(let n=1;n<=NMAX;n++){ a[n]*=2/PI; b[n]*=2/PI; }
+    o.a=a; o.b=b; o.lhs=2/PI*I2;
+    let lo=0, hi=0; for(let i=0;i<=300;i++){ const y=o.f(PI*i/300); lo=Math.min(lo,y); hi=Math.max(hi,y); }
+    const m=Math.max(Math.abs(lo),Math.abs(hi)); o.m=m;
+  });
+  let k=0, odd=true, N=3;
+  el.innerHTML='<div class="wt">🔧 ابزار: گسترش فرد/زوج و اتحاد پارسوال</div><div class="wd">خاکستری: تابع روی (0,π) و گسترش انتخاب‌شده روی دو دوره. سبز: مجموع N جمله.</div>';
+  const cv=h("canvas",{class:"wide"}); el.append(cv);
+  const c=h("div",{class:"controls"}); el.append(c);
+  const out=h("div",{class:"readout"}); el.append(out);
+  const sel=h("select"); F.forEach((o,i)=>{ const op=h("option",{value:i}); op.textContent=o.name; sel.append(op); });
+  sel.onchange=()=>{ k=+sel.value; draw(); };
+  const lb=h("label"); lb.append("تابع روی (0,π): ",sel);
+  const sel2=h("select"); [["odd","گسترش فرد (سینوسی)"],["even","گسترش زوج (کسینوسی)"]].forEach(([v,t])=>{ const op=h("option",{value:v}); op.textContent=t; sel2.append(op); });
+  sel2.onchange=()=>{ odd=sel2.value==="odd"; draw(); };
+  const lb2=h("label"); lb2.append("نوع: ",sel2);
+  c.append(lb, lb2, slider("N",1,NMAX,1,N,v=>{N=v;draw();}));
+  const ext=(o,x)=>{ let t=((x%(2*PI))+2*PI)%(2*PI); if(t>PI) t-=2*PI; return t>=0? o.f(t) : (odd? -o.f(-t) : o.f(-t)); };
+  const S=(o,x)=>{ let s=odd?0:o.a[0]; for(let n=1;n<=N;n++) s+= odd? o.b[n]*Math.sin(n*x) : o.a[n]*Math.cos(n*x); return s; };
+  function draw(){
+    const o=F[k], yr=odd?[-o.m*1.25,o.m*1.25]:[Math.min(0,-0.1*o.m),o.m*1.3];
+    const P=new Plot(cv,[-2*PI,2*PI],yr);
+    P.axes("x","y",{xstep:PI/2, xfmt:v=>Math.abs(v)<1e-9?"0":(v/PI).toFixed(1)+"π"});
+    const pts=[], ps=[]; let prev=null;
+    for(let i=0;i<=800;i++){ const x=-2*PI+4*PI*i/800, y=ext(o,x);
+      if(prev!==null && Math.abs(y-prev)>(yr[1]-yr[0])*0.2) pts.push([x,NaN]);
+      pts.push([x,y]); prev=y; ps.push([x,S(o,x)]); }
+    P.line(pts,css("--ink-3"),1.6);
+    P.line(ps,css("--plot-c1"),2.2);
+    let rhs=odd?0:2*o.a[0]*o.a[0]; for(let n=1;n<=N;n++) rhs+= odd? o.b[n]*o.b[n] : o.a[n]*o.a[n];
+    const L=s=>'<bdi dir="ltr">'+s+'</bdi>';
+    out.innerHTML="پارسوال نیم‌دامنه: سمت چپ "+L("(2/π)∫f² = "+o.lhs.toFixed(5))+" ، سمت راست با "+L("N = "+N)+" جمله "+L(rhs.toFixed(5))+" ، نسبت "+L((rhs/o.lhs*100).toFixed(3)+"%")+"\n"+
+      "ضریب‌های اول: "+L(odd? ("b1 = "+o.b[1].toFixed(4)+" , b2 = "+o.b[2].toFixed(4)+" , b3 = "+o.b[3].toFixed(4)) : ("a0 = "+o.a[0].toFixed(4)+" , a1 = "+o.a[1].toFixed(4)+" , a2 = "+o.a[2].toFixed(4)));
+  }
+  ML.onResize(el,draw); draw();
+};
+</script>
+</body>
+</html>

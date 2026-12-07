@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>جلسه ۸ · حرارت ناهمگن: حالت پایا، مرز وابسته به زمان، بسط ویژه‌تابعی</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css"><link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/katex/katex.min.js"></script><script defer src="assets/katex/auto-render.min.js"></script><script defer src="assets/app.js"></script>
+<style>main{contain:paint}.tablewrap{contain:paint}.topbar a.home{min-width:0;overflow:hidden;text-overflow:ellipsis}.topbar .crumb{min-width:0}</style>
+</head>
+<body data-session="8">
+<main>
+<section class="hero">
+  <div class="kicker">جلسه‌ی ۸ · بخش ج: معادلات با مشتقات جزئی</div>
+  <h1>حرارت ناهمگن: حالت پایا، مرز وابسته به زمان، بسط ویژه‌تابعی</h1>
+  <p class="lead">سؤال آخر میان‌ترم تهران (معمولاً ۴٫۵ تا ۶ نمره) تقریباً همیشه یک معادله‌ی حرارت «ناهمگن» است: شرط مرزی‌ای مثل $u(0,t)=t^2$، یا جمله‌ای اضافه مثل $+e^{-t}\sin\frac x2$ در معادله، یا هر دو. روش جلسه‌ی ۷ مستقیماً روی این‌ها کار نمی‌کند. در این جلسه یاد می‌گیری با <b>چهار ترفند</b> مسئله را به چیزی تبدیل کنی که بلدی، و بعد همه را با هم در سؤال‌های واقعی ۱۳۹۲ تا ۱۴۰۳ به کار ببری.</p>
+  <div class="meta"><span>⏱ زمان پیشنهادی: ۱۵۰ دقیقه</span><span>📚 منبع: میان‌ترم‌های تهران ۱۳۹۲، ۱۳۹۳، ۱۳۹۵، ۱۳۹۸، ۱۴۰۱، ۱۴۰۳</span><span>پیش‌نیاز: جلسه‌ی ۷</span></div>
+  <div class="goals"><b>بعد از این جلسه باید بتوانی:</b><ul>
+    <li>از روی ظاهر مسئله تشخیص دهی کدام ترفند (پایا، تابع کمکی، بسط ویژه‌تابعی، ضریب نمایی) لازم است و به چه ترتیبی.</li>
+    <li>برای هر نوع شرط مرزی وابسته به زمان، تابع کمکی $v(x,t)$ (خطی یا درجه‌دو) بسازی.</li>
+    <li>مسئله‌ی با جمله‌ی منبع را با $w=\sum T_n(t)X_n(x)$ به چند معادله‌ی معمولی $T_n'+\lambda_nT_n=q_n(t)$ تبدیل و حل کنی.</li>
+    <li>جمله‌ی $u$ در معادله را با $u=e^{at}w$ حذف کنی.</li>
+    <li>جواب نهایی را با جای‌گذاری در معادله، شرط مرزی و شرط اولیه بررسی کنی.</li></ul></div>
+  <nav class="toc"></nav>
+</section>
+
+<!-- ============ 1 ============ -->
+<section id="strategy">
+<h2><span class="num">۱</span> چرا روش جلسه‌ی ۷ خراب می‌شود و جدول استراتژی <span class="tag core">هسته</span></h2>
+<p>یادت باشد جداسازی دو چیز لازم داشت: (۱) معادله همگن باشد تا $\frac{X''}{X}=\frac{T'}{T}$ بشود؛ (۲) شرط‌های مرزی همگن باشند تا از $X(0)T(t)=0$ نتیجه بگیریم $X(0)=0$. حالا ببین چه می‌شود اگر نباشند:</p>
+<ul>
+<li>اگر $u(0,t)=t^2$، آنگاه $X(0)T(t)=t^2$؛ این یعنی $T(t)$ باید متناسب با $t^2$ باشد، که با $T=e^{-\lambda t}$ نمی‌خواند. ✗</li>
+<li>اگر $u_t=u_{xx}+e^{-t}\sin\frac{x}{2}$، با $u=XT$ دیگر نمی‌توان دو طرف را جدا کرد چون جمله‌ی اضافه نه $X$ دارد نه $T$. ✗</li>
+</ul>
+<p>ایده‌ی مشترک همه‌ی ترفندها: <b>جواب را به دو تکه بشکن</b>؛ یک تکه‌ی ساده که ناهمگنی را «جذب» می‌کند، و یک تکه‌ی باقی‌مانده که مسئله‌اش همگن (یا دست‌کم شرط مرزی‌اش همگن) است. این کار مجاز است چون معادله <b>خطی</b> است: اگر $u=v+w$ آنگاه $u_t=v_t+w_t$ و $u_{xx}=v_{xx}+w_{xx}$.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>نشانه در صورت سؤال</th><th>ترفند</th><th>چه چیزی باقی می‌ماند</th><th>سؤال تهران</th></tr></thead>
+<tbody>
+<tr><td>(الف) شرط مرزی <b>ثابت</b> ناصفر، یا جمله‌ی منبع فقط تابع $x$</td><td>حالت پایا $\varphi(x)$: $c^2\varphi''+q(x)=0$ با همان شرط‌های مرزی؛ $u=\varphi+z$</td><td>$z$: حرارت همگن با شرط مرزی صفر</td><td>۱۳۹۲/۸/۳۰، ۱۳۹۳/۸/۲۹</td></tr>
+<tr><td>(ب) شرط مرزی <b>وابسته به زمان</b> مثل $t$، $t^2$، $\cos t$، $2e^{-t}$</td><td>تابع کمکی $v(x,t)$ که فقط شرط‌های مرزی را برآورد (خطی در $x$؛ برای دو نویمان درجه‌دو)؛ $u=v+w$</td><td>$w$: شرط مرزی صفر ولی معادله یک منبع اضافه‌ی $-v_t+c^2v_{xx}$ می‌گیرد</td><td>۱۳۹۵، ۱۳۹۸، ۱۴۰۱، ۱۴۰۳/۲/۶، ۱۴۰۳/۹/۱</td></tr>
+<tr><td>(ج) <b>جمله‌ی منبع</b> $F(x,t)$ در معادله (با شرط مرزی همگن)</td><td>بسط ویژه‌تابعی: $w=\sum T_n(t)X_n(x)$، $F=\sum q_n(t)X_n$</td><td>معادلات معمولی $T_n'+c^2\lambda_nT_n=q_n(t)$</td><td>۱۳۹۵، ۱۳۹۸، ۱۴۰۱، ۱۴۰۳/۹/۱</td></tr>
+<tr><td>(د) خود <b>$u$</b> در معادله: $u_t=c^2u_{xx}+\beta u$</td><td>$u=e^{\beta t}w$</td><td>$w_t=c^2w_{xx}$</td><td>۱۴۰۱/۹/۱۰</td></tr>
+</tbody></table></div>
+<div class="box thm"><div class="bt">ترتیب اجرا (الگوریتم اصلی این جلسه)</div>
+<ol>
+<li>اگر جمله‌ی $\beta u$ هست ← اول (د): $u=e^{\beta t}w$.</li>
+<li>اگر شرط مرزی ناهمگن است ← (ب) (یا اگر ثابت است، (الف)): $u=v+w$ و معادله، شرط مرزی و شرط اولیه‌ی $w$ را <b>کامل</b> بنویس: $w(x,0)=u(x,0)-v(x,0)$.</li>
+<li>حالا شرط مرزی $w$ صفر است. اگر منبع باقی‌مانده فقط به $x$ بستگی دارد (یا ثابت است) ← (الف) حالت پایا. اگر به $t$ هم بستگی دارد ← (ج) بسط ویژه‌تابعی.</li>
+<li>تابع ویژه را از جدول جلسه‌ی ۷ بردار (بر اساس نوع شرط‌های مرزی <b>$w$</b>).</li>
+<li>جمع کن، و جواب را در معادله، دو شرط مرزی و شرط اولیه امتحان کن.</li>
+</ol></div>
+<div class="box tip"><div class="bt">راز طراحی سؤال‌های تهران</div>
+در تقریباً همه‌ی سؤال‌ها، تابع کمکی $v$ طوری از آب درمی‌آید که $v_t$ بخش «زشت» منبع را دقیقاً خنثی می‌کند (مثلاً $2t-x\sin t$ در ۱۳۹۸ یا $1+3xt^2$ در ۱۴۰۳)، و آن‌چه می‌ماند فقط یک یا دو مد ویژه را تحریک می‌کند. پس اگر بعد از ساختن $v$ منبع باقی‌مانده خیلی پیچیده شد، به احتمال زیاد $v$ را اشتباه ساخته‌ای.
+</div>
+</section>
+
+<!-- ============ 2 ============ -->
+<section id="steady">
+<h2><span class="num">۲</span> (الف) حالت پایا: وقتی ناهمگنی به زمان بستگی ندارد <span class="tag core">هسته</span></h2>
+<div class="box ex"><div class="bt">مسئله‌ی امتحانی · تهران ۱۳۹۲/۸/۳۰ (۳٫۵ نمره)</div>
+مسئله‌ی زیر را حل نمایید.
+$$u_{xx}=u_t+1-3xt^2+x,\quad 0\lt x\lt 1,\ t\gt 0;\qquad u(0,t)=t,\quad u(1,t)=t^3;\qquad u(x,0)=x^2.$$
+</div>
+<h3>ایده</h3>
+<p>فرض کن بعد از همگن کردن مرزها به مسئله‌ای مثل $w_t=w_{xx}+q(x)$ رسیده‌ای که منبع $q$ به زمان بستگی ندارد. بعد از مدت طولانی دما «پایا» می‌شود، یعنی دیگر تغییر نمی‌کند: $w_t=0$. پس دمای پایا $\varphi(x)$ در یک معادله‌ی معمولی صدق می‌کند:</p>
+$$c^2\varphi''(x)+q(x)=0\qquad(c=1:\ \varphi''+q=0)$$
+<p>با <b>همان شرط‌های مرزیِ $w$</b>.</p>
+<p>حالا $z=w-\varphi$ را تعریف کن. چون $\varphi$ به $t$ بستگی ندارد: $z_t=w_t=w_{xx}+q=z_{xx}+\varphi''+q=z_{xx}$. یعنی $z$ در معادله‌ی <b>همگن</b> صدق می‌کند، شرط مرزی‌اش صفر است، و $z(x,0)=w(x,0)-\varphi(x)$. این دقیقاً مسئله‌ی جلسه‌ی ۷ است.</p>
+<div class="box tip"><div class="bt">یادآوری از صفر: حل $\varphi''=g(x)$</div>
+دو بار انتگرال بگیر و دو ثابت اضافه کن: مثلاً $\varphi''=2$ ⇐ $\varphi'=2x+C_1$ ⇐ $\varphi=x^2+C_1x+C_2$. بعد $C_1,C_2$ را از دو شرط مرزی پیدا کن. مثال کلاسیک: $u(0)=T_1$، $u(L)=T_2$ و بدون منبع ⇐ $\varphi=T_1+\frac{(T_2-T_1)x}{L}$ (خط بین دو دما).
+</div>
+
+<h3>حل کامل سؤال ۱۳۹۲</h3>
+<ol class="steps">
+<li><b>مرتب کردن:</b> $u_t=u_{xx}-1+3xt^2-x$. شرط‌های مرزی وابسته به زمان‌اند، پس اول ترفند (ب): خطی که از دو نقطه‌ی $(0,t)$ و $(1,t^3)$ بگذرد:
+$$v(x,t)=t+(t^3-t)x.$$
+بررسی: $v(0,t)=t$ ✓، $v(1,t)=t+t^3-t=t^3$ ✓.</li>
+<li><b>مشتق‌های $v$:</b> $v_t=1+(3t^2-1)x=1+3t^2x-x$، و $v_{xx}=0$ (چون $v$ در $x$ خطی است).</li>
+<li><b>معادله‌ی $w=u-v$:</b> $$w_t=u_t-v_t=(w_{xx}+0-1+3xt^2-x)-(1+3t^2x-x)$$. جمله‌های $3xt^2$ و $x$ حذف می‌شوند (همان راز طراحی!):
+$$w_t=w_{xx}-2,\qquad w(0,t)=w(1,t)=0,\qquad w(x,0)=u(x,0)-v(x,0)=x^2-0=x^2.$$</li>
+<li><b>حالا منبع ثابت ($-2$) است ← حالت پایا:</b> $\varphi''-2=0$، $\varphi(0)=\varphi(1)=0$. $\varphi=x^2+C_1x+C_2$؛ $\varphi(0)=C_2=0$؛ $\varphi(1)=1+C_1=0$ ⇐ $C_1=-1$:
+$$\varphi(x)=x^2-x.$$</li>
+<li><b>مسئله‌ی $z=w-\varphi$:</b> $z_t=z_{xx}$، $z(0,t)=z(1,t)=0$، $z(x,0)=x^2-(x^2-x)=x$.</li>
+<li><b>حل $z$ (جلسه‌ی ۷، دیریکله روی $(0,1)$):</b> $z=\sum b_n\sin(n\pi x)e^{-n^2\pi^2t}$ با $b_n=2\int_0^1x\sin n\pi x\,dx=\frac{2(-1)^{n+1}}{n\pi}$.</li>
+<li><b>جمع:</b> $u=v+\varphi+z$:
+$$\boxed{u(x,t)=t+(t^3-t)x+x^2-x+\sum_{n=1}^\infty\frac{2(-1)^{n+1}}{n\pi}\sin(n\pi x)\,e^{-n^2\pi^2t}}$$</li>
+<li><b>بررسی:</b> در $t=0$: $0+0+x^2-x+x=x^2$ ✓ (سری سینوسی $x$ برابر $x$ است). در $x=0$: $t$ ✓؛ در $x=1$: $t+t^3-t+0+0=t^3$ ✓. (کل جواب با sympy بررسی شد.)</li>
+</ol>
+<div class="box warn"><div class="bt">⚠ دو مسیر هر دو درست‌اند</div>
+در قدم ۴ می‌توانستی به‌جای حالت پایا از بسط ویژه‌تابعی (بخش ۴) هم استفاده کنی: $-2=\sum q_n\sin n\pi x$ با $q_n=-\frac{4(1-(-1)^n)}{n\pi}$ و بعد معادله‌های $T_n'+n^2\pi^2T_n=q_n$. به همان جواب می‌رسی ولی با کار بیشتر. <b>قاعده:</b> منبع مستقل از زمان ← حالت پایا (سریع‌تر).
+</div>
+</section>
+
+<!-- ============ 3 ============ -->
+<section id="tdbc">
+<h2><span class="num">۳</span> (ب) شرط مرزی وابسته به زمان: تابع کمکی $v$ <span class="tag core">هسته</span></h2>
+<div class="box ex"><div class="bt">مسئله‌ی امتحانی · تهران ۱۴۰۱/۲/۲۵ س۳ (۶ نمره)</div>
+معادله‌ی حرارت زیر را با شرایط داده‌شده حل نمایید:
+$$u_t=u_{xx}+2e^{-t}(x-1)+e^{-t}\sin(\pi x),\quad 0\lt x\lt 1;\qquad u(0,t)=2e^{-t},\quad u(1,t)=2;\qquad u(x,0)=2+\sin(\pi x).$$
+</div>
+<h3>ساختن $v$: فقط شرط‌های مرزی مهم‌اند</h3>
+<p>$v$ لازم نیست در معادله صدق کند؛ <b>فقط</b> باید همان شرط‌های مرزی $u$ را داشته باشد. ساده‌ترین انتخاب بر اساس نوع شرط‌ها ($L$ طول میله):</p>
+<div class="tablewrap"><table>
+<thead><tr><th>شرط‌ها</th><th>تابع کمکی</th><th>بررسی</th></tr></thead>
+<tbody>
+<tr><td>$u(0,t)=a(t)$، $u(L,t)=b(t)$</td><td>$v=a(t)+\frac{b(t)-a(t)}{L}x$</td><td>خط بین دو مقدار</td></tr>
+<tr><td>$u(0,t)=a(t)$، $u_x(L,t)=b(t)$</td><td>$v=a(t)+b(t)\,x$</td><td>$v(0)=a$، $v_x=b$</td></tr>
+<tr><td>$u_x(0,t)=a(t)$، $u(L,t)=b(t)$</td><td>$v=b(t)+a(t)(x-L)$</td><td>$v_x=a$، $v(L)=b$</td></tr>
+<tr><td>$u_x(0,t)=a(t)$، $u_x(L,t)=b(t)$</td><td>$v=a(t)\,x+\frac{b(t)-a(t)}{2L}x^2$</td><td>$v_x=a+\frac{(b-a)x}{L}$</td></tr>
+</tbody></table></div>
+<div class="box warn"><div class="bt">⚠ چرا در نویمان-نویمان خط کافی نیست؟</div>
+اگر $v=A(t)+B(t)x$ باشد، $v_x=B(t)$ در هر دو سر یکسان است؛ پس فقط وقتی $a(t)=b(t)$ کار می‌کند (مثل سؤال ۱۴۰۳/۲/۶ که هر دو $t$ بودند و $v=xt$ کافی بود). در حالت کلی باید $x^2$ اضافه کنی تا شیب در دو سر متفاوت شود. (سؤال موج ۱۴۰۲/۲/۷ هم دقیقاً همین را می‌خواست: $v=\frac{x^2}{2\pi}+(\cos t-1)x$.)
+</div>
+<p>بعد از ساختن $v$، سه چیز را برای $w=u-v$ بنویس:</p>
+$$w_t=c^2w_{xx}+\underbrace{F(x,t)-v_t+c^2v_{xx}}_{\tilde F(x,t)},\qquad w(x,0)=u(x,0)-v(x,0),$$
+<p>و شرط‌های مرزی $w$ همان نوع شرط‌های $u$ ولی با سمت راست <b>صفر</b>‌اند. ($\tilde F$ منبع جدید است.)</p>
+
+<h3>حل کامل سؤال ۱۴۰۱/۲/۲۵</h3>
+<ol class="steps">
+<li><b>تابع کمکی (دیریکله-دیریکله، $L=1$):</b> $v=2e^{-t}+(2-2e^{-t})x=2(1-e^{-t})x+2e^{-t}$. بررسی: $v(0,t)=2e^{-t}$ ✓، $v(1,t)=2-2e^{-t}+2e^{-t}=2$ ✓.</li>
+<li><b>مشتق‌ها:</b> $v_t=2e^{-t}x-2e^{-t}=2e^{-t}(x-1)$، $v_{xx}=0$.</li>
+<li><b>معادله‌ی $w$:</b> $$w_t=u_t-v_t=w_{xx}+2e^{-t}(x-1)+e^{-t}\sin\pi x-2e^{-t}(x-1)$$:
+$$w_t=w_{xx}+e^{-t}\sin(\pi x),\qquad w(0,t)=w(1,t)=0.$$</li>
+<li><b>شرط اولیه‌ی $w$:</b> $v(x,0)=0\cdot x+2=2$ ⇐ $w(x,0)=2+\sin\pi x-2=\sin\pi x$.</li>
+<li><b>منبع به $t$ بستگی دارد ← (ج):</b> توابع ویژه‌ی دیریکله: $\sin n\pi x$. منبع و شرط اولیه هر دو فقط مد $n=1$ را دارند، پس حدس $w=T(t)\sin\pi x$. با جای‌گذاری: $T'\sin\pi x=-\pi^2T\sin\pi x+e^{-t}\sin\pi x$، یعنی
+$$T'+\pi^2T=e^{-t},\qquad T(0)=1.$$</li>
+<li><b>حل ODE:</b> جواب خصوصی را به‌شکل $Ae^{-t}$ حدس بزن: $-Ae^{-t}+\pi^2Ae^{-t}=e^{-t}$ ⇐ $A=\frac1{\pi^2-1}$. جواب کلی: $T=Ce^{-\pi^2t}+\frac{e^{-t}}{\pi^2-1}$. با $T(0)=1$: $C=1-\frac1{\pi^2-1}=\frac{\pi^2-2}{\pi^2-1}$.</li>
+<li><b>جواب:</b>
+$$\boxed{u(x,t)=\Big[\frac{\pi^2-2}{\pi^2-1}e^{-\pi^2t}+\frac{e^{-t}}{\pi^2-1}\Big]\sin(\pi x)+2(1-e^{-t})x+2e^{-t}}$$
+(معادل: $\big[e^{-\pi^2t}+\frac{e^{-t}-e^{-\pi^2t}}{\pi^2-1}\big]\sin\pi x+\cdots$، همان‌طور که در جزوه‌ی ۱۰ سؤال آمده است.)</li>
+</ol>
+<div class="box mistake"><div class="bt">نکته: پاسخ‌نامه‌ی منبع این‌جا اشتباه دارد</div>
+پاسخ‌نامه‌ی پیشنهادی ۱۴۰۱ معادله‌ی زمانی را با علامت غلط $T_n'-\lambda_nT_n=g_n$ نوشته و به $T_1=-\frac{e^{-t}}{\pi^2+1}$ و جواب نهایی $\frac{(\pi^2+2)e^{-\pi^2t}-e^{-t}}{\pi^2+1}\sin\pi x+\cdots$ رسیده است. این جواب در معادله صدق <b>نمی‌کند</b> (باقی‌مانده‌ی $-\frac{2\pi^2}{\pi^2+1}e^{-t}\sin\pi x$ می‌ماند؛ با sympy بررسی شد). علامت درست: از $w_t=w_{xx}+\cdots$ و $X''=-\lambda X$ همیشه $T_n'+\lambda_nT_n=q_n$ به دست می‌آید.
+</div>
+<div class="box tip"><div class="bt">یادآوری از صفر: حل $T'+kT=q(t)$ (معادله‌ی خطی مرتبه‌ی اول)</div>
+<b>راه ۱ (ضریب انتگرال):</b> دو طرف را در $e^{kt}$ ضرب کن: $(e^{kt}T)'=e^{kt}q$. انتگرال از $0$ تا $t$:
+$$T(t)=e^{-kt}\Big[T(0)+\int_0^te^{ks}q(s)\,ds\Big].$$
+<b>راه ۲ (حدس جواب خصوصی، سریع‌تر در امتحان):</b> جواب = $Ce^{-kt}$ + یک جواب خصوصی $T_p$:
+<ul>
+<li>$q=$ ثابت $Q$ ⇐ $T_p=\frac{Q}{k}$.</li>
+<li>$q=at+b$ ⇐ حدس $T_p=\alpha t+\beta$ (چندجمله‌ای هم‌درجه).</li>
+<li>$q=e^{-mt}$ با $m\ne k$ ⇐ حدس $T_p=Ae^{-mt}$، $A=\frac{1}{k-m}$.</li>
+<li>$q=e^{-kt}$ (همان نمای مد! «تشدید») ⇐ حدس $T_p=Ate^{-kt}$، $A=1$.</li>
+<li>$q=\cos t$ یا $\sin t$ ⇐ حدس $A\cos t+B\sin t$.</li>
+</ul>
+در آخر $C$ را از $T(0)$ پیدا کن (نه قبل از اضافه کردن $T_p$!).
+</div>
+</section>
+
+<!-- ============ 4 ============ -->
+<section id="expand">
+<h2><span class="num">۴</span> (ج) جمله‌ی منبع: بسط ویژه‌تابعی <span class="tag core">هسته</span></h2>
+<div class="box ex"><div class="bt">مسئله‌ی امتحانی · تهران ۱۴۰۳/۹/۱ س۵ (۴٫۵ نمره)</div>
+معادله‌ی حرارت زیر را حل کنید.
+$$U_{xx}=U_t-1-3xt^2-\frac{\pi^4t}{4}\sin\Big(\frac{\pi x}{2}\Big);\qquad U(0,t)=t,\quad U_x(1,t)=t^3,\quad U(x,0)=0.$$
+</div>
+<h3>روش کلی</h3>
+<p>مسئله: $w_t=c^2w_{xx}+F(x,t)$ با شرط مرزی <b>همگن</b> و $w(x,0)=g(x)$. توابع ویژه‌ی $X_n$ (و $\lambda_n$) را از مسئله‌ی همگن متناظر (جدول جلسه‌ی ۷) بردار. ایده: هر تابعی از $x$ را، در هر لحظه‌ی $t$، می‌شود با این $X_n$ ها بسط داد؛ پس</p>
+$$w(x,t)=\sum_nT_n(t)X_n(x),\qquad F(x,t)=\sum_nq_n(t)X_n(x),\qquad q_n(t)=\frac{\int_0^LF(x,t)X_n(x)\,dx}{\int_0^LX_n^2\,dx}.$$
+<p>با جای‌گذاری و استفاده از $X_n''=-\lambda_nX_n$:</p>
+$$\sum_n\big[T_n'+c^2\lambda_nT_n-q_n(t)\big]X_n(x)=0\ \Rightarrow\ \boxed{T_n'+c^2\lambda_nT_n=q_n(t),\qquad T_n(0)=g_n}$$
+<p>که $g_n$ ضریب بسط $g(x)$ است. برای هر $n$ یک معادله‌ی مرتبه‌ی اول؛ در سؤال‌های امتحانی معمولاً فقط یکی دو $q_n$ ناصفرند، و برای بقیه $T_n=g_ne^{-c^2\lambda_nt}$.</p>
+<div class="box warn"><div class="bt">⚠ توابع ویژه را از شرط‌های مرزی $w$ بگیر، نه از ظاهر منبع</div>
+در سؤال ۱۴۰۳ منبع $\sin\frac{\pi x}2$ است و شرط‌ها صفر-عایق روی $(0,1)$، که توابع ویژه‌اش $\sin\frac{(2n-1)\pi x}{2}$ است؛ منبع خودش مد $n=1$ است. اگر شرط‌ها دیریکله‌ی دو سر بود، $\sin\frac{\pi x}{2}$ تابع ویژه نبود و باید آن را با $\sin n\pi x$ بسط می‌دادی (بی‌نهایت جمله).
+</div>
+
+<h3>حل کامل سؤال ۱۴۰۳/۹/۱</h3>
+<ol class="steps">
+<li><b>مرتب کردن:</b> $U_t=U_{xx}+1+3xt^2+\frac{\pi^4t}{4}\sin\frac{\pi x}{2}$.</li>
+<li><b>تابع کمکی (دیریکله در ۰، نویمان در ۱):</b> $v=a(t)+b(t)x$ با $v(0,t)=a=t$ و $v_x(1,t)=b=t^3$:
+$$v=t^3x+t,\qquad v_t=3t^2x+1,\qquad v_{xx}=0,\qquad v(x,0)=0.$$</li>
+<li><b>مسئله‌ی $w=U-v$:</b> $w_t=w_{xx}+1+3xt^2+\frac{\pi^4t}{4}\sin\frac{\pi x}{2}-(3t^2x+1)$:
+$$w_t=w_{xx}+\frac{\pi^4t}{4}\sin\frac{\pi x}{2},\qquad w(0,t)=0,\quad w_x(1,t)=0,\qquad w(x,0)=0-0=0.$$</li>
+<li><b>توابع ویژه:</b> صفر-عایق با $L=1$: $X_n=\sin\frac{(2n-1)\pi x}{2}$، $\lambda_n=\frac{(2n-1)^2\pi^2}{4}$.</li>
+<li><b>بسط منبع:</b> $\frac{\pi^4t}4\sin\frac{\pi x}2$ خودش مد $n=1$ است: $q_1=\frac{\pi^4t}4$، $q_n=0$ برای $n\ge2$. شرط اولیه صفر است: $T_n(0)=0$ برای همه‌ی $n$.</li>
+<li><b>$n\ge2$:</b> $T_n'+\lambda_nT_n=0$، $T_n(0)=0$ ⇐ $T_n\equiv0$.</li>
+<li><b>$n=1$:</b> $T_1'+\frac{\pi^2}{4}T_1=\frac{\pi^4}{4}t$. حدس $T_p=\alpha t+\beta$: $\alpha+\frac{\pi^2}{4}(\alpha t+\beta)=\frac{\pi^4}4t$. ضریب $t$: $\frac{\pi^2}{4}\alpha=\frac{\pi^4}{4}$ ⇐ $\alpha=\pi^2$. جمله‌ی ثابت: $\alpha+\frac{\pi^2}4\beta=0$ ⇐ $\beta=-4$. پس $T_1=Ce^{-\pi^2t/4}+\pi^2t-4$، و $T_1(0)=C-4=0$ ⇐ $C=4$.</li>
+<li><b>جواب:</b>
+$$\boxed{U(x,t)=\big(4e^{-\pi^2t/4}+\pi^2t-4\big)\sin\frac{\pi x}{2}+t^3x+t}$$</li>
+<li><b>بررسی:</b> $U(0,t)=0+0+t$ ✓. $U_x(1,t)=(\cdots)\frac\pi2\cos\frac\pi2+t^3=t^3$ ✓. $U(x,0)=(4+0-4)\sin\frac{\pi x}{2}+0=0$ ✓. معادله با sympy ✓.</li>
+</ol>
+<div class="box mistake"><div class="bt">نکته‌ی کوچک درباره‌ی پاسخ‌نامه‌ی منبع</div>
+در خط آخر پاسخ‌نامه‌ی دست‌نویس $\sin\frac{x}{2}$ نوشته شده که لغزش قلم است؛ درستش $\sin\frac{\pi x}{2}$ است (وگرنه شرط $U_x(1,t)=t^3$ برقرار نمی‌شود).
+</div>
+
+<div class="box ex"><div class="bt">مسئله‌ی امتحانی · تهران ۱۳۹۵/۱/۳۰ س۴ (۳ نمره)</div>
+معادله‌ی حرارت غیرهمگن زیر را با روش جداسازی متغیرها حل کنید.
+$$u_t=u_{xx}+x^2+t\big(1+\cos(\pi x)\big),\quad 0\lt x\lt 1;\qquad u_x(0,t)=2,\quad u_x(1,t)=2(1+t);\qquad u(x,0)=2x.$$
+</div>
+<p>این سؤال هر سه ابزار را با هم می‌خواهد: نویمان با شیب‌های متفاوت (پس $v$ درجه‌دو)، منبع وابسته به زمان (بسط)، و مد ثابت $n=0$ که نباید فراموش شود.</p>
+<ol class="steps">
+<li><b>تابع کمکی (نویمان-نویمان):</b> $v=a(t)x^2+b(t)x$، $v_x=2ax+b$. $v_x(0,t)=b=2$؛ $v_x(1,t)=2a+2=2+2t$ ⇐ $a=t$:
+$$v=tx^2+2x,\qquad v_t=x^2,\qquad v_{xx}=2t,\qquad v(x,0)=2x.$$</li>
+<li><b>مسئله‌ی $w=u-v$:</b> $$w_t=u_t-v_t=(w_{xx}+2t)+x^2+t+t\cos\pi x-x^2$$:
+$$w_t=w_{xx}+3t+t\cos(\pi x),\qquad w_x(0,t)=w_x(1,t)=0,\qquad w(x,0)=2x-2x=0.$$
+(باز هم $x^2$ خنثی شد.)</li>
+<li><b>توابع ویژه (نویمان-نویمان، $L=1$):</b> $X_0=1$ با $\lambda_0=0$، و $X_n=\cos n\pi x$ با $\lambda_n=n^2\pi^2$. پس $w=T_0(t)+\sum_{n\ge1}T_n(t)\cos n\pi x$.</li>
+<li><b>بسط منبع:</b> $3t+t\cos\pi x$: $q_0=3t$، $q_1=t$، بقیه صفر. همه‌ی $T_n(0)=0$.</li>
+<li><b>مد ثابت:</b> $T_0'=3t$، $T_0(0)=0$ ⇐ $T_0=\frac{3t^2}{2}$. (چون $\lambda_0=0$، این مد میرا نمی‌شود و رشد می‌کند: گرما مدام از سر راست وارد می‌شود.)</li>
+<li><b>مد اول:</b> $T_1'+\pi^2T_1=t$. حدس $\alpha t+\beta$: $\alpha+\pi^2\alpha t+\pi^2\beta=t$ ⇐ $\alpha=\frac{1}{\pi^2}$، $\beta=-\frac{1}{\pi^4}$. $T_1=Ce^{-\pi^2t}+\frac{t}{\pi^2}-\frac1{\pi^4}$ و $T_1(0)=0$ ⇐ $C=\frac1{\pi^4}$:
+$$T_1=\frac{t}{\pi^2}-\frac{1-e^{-\pi^2t}}{\pi^4}.$$</li>
+<li><b>بقیه:</b> $T_n\equiv0$ برای $n\ge2$.</li>
+<li><b>جواب:</b>
+$$\boxed{u(x,t)=tx^2+2x+\frac{3t^2}{2}+\Big(\frac{t}{\pi^2}-\frac{1-e^{-\pi^2t}}{\pi^4}\Big)\cos(\pi x)}$$</li>
+<li><b>بررسی:</b> $u_x=2tx+2-\pi(\cdots)\sin\pi x$ ⇐ $u_x(0,t)=2$ ✓، $u_x(1,t)=2t+2$ ✓. $u(x,0)=0+2x+0+(0-0)=2x$ ✓. معادله با sympy ✓.</li>
+</ol>
+<div class="box tip"><div class="bt">بررسی فیزیکی</div>
+گرمای کل: $$\frac{d}{dt}\int_0^1u\,dx=\big[u_x\big]_0^1+\int_0^1(x^2+t+t\cos\pi x)dx=2t+\frac13+t+0=3t+\frac13$$. از جواب ما: $\int_0^1u\,dx=\frac t3+1+\frac{3t^2}2+0$ که مشتقش $\frac13+3t$ است ✓.
+</div>
+</section>
+
+<!-- ============ 5 ============ -->
+<section id="expu">
+<h2><span class="num">۵</span> (د) جمله‌ی $u$ در معادله: $u=e^{at}w$ <span class="tag exam">امتحانی</span></h2>
+<div class="box ex"><div class="bt">مسئله‌ی امتحانی · تهران ۱۴۰۱/۹/۱۰ س۴ (۴ نمره)</div>
+اگر در معادله‌ی حرارت، تابع $u$ هم ظاهر شود، می‌توان با تغییر متغیر $u(x,t)=e^{at}w(x,t)$ مسئله را به مسئله‌ی همگن تبدیل کرد. با انتخاب مناسب $a$، معادله‌ی زیر را حل کنید.
+$$u_{xx}=u_t+4u,\quad 0\le x\le1,\ t\ge0;\qquad u(0,t)=u_x(1,t)=0;\qquad u(x,0)=x^2.$$
+</div>
+<p><b>معنای فیزیکی:</b> $u_t=u_{xx}-4u$ یعنی علاوه بر پخش گرما، میله در همه‌جا به محیطی با دمای صفر گرما از دست می‌دهد (با آهنگ متناسب با دمای خودش). پس جواب همان جواب حرارت معمولی است ضرب در یک عامل میرایی سراسری $e^{-4t}$.</p>
+<ol class="steps">
+<li><b>جای‌گذاری $u=e^{at}w$:</b> طبق قاعده‌ی ضرب: $u_t=ae^{at}w+e^{at}w_t$، و $u_{xx}=e^{at}w_{xx}$ (چون $e^{at}$ به $x$ بستگی ندارد).</li>
+<li><b>در معادله:</b> $e^{at}w_{xx}=ae^{at}w+e^{at}w_t+4e^{at}w$. تقسیم بر $e^{at}\ne0$: $w_{xx}=w_t+(a+4)w$. برای حذف جمله‌ی $w$: $a=-4$. پس $w_t=w_{xx}$.</li>
+<li><b>شرط‌ها:</b> $u(0,t)=e^{-4t}w(0,t)=0$ ⇐ $w(0,t)=0$؛ $u_x(1,t)=e^{-4t}w_x(1,t)=0$ ⇐ $w_x(1,t)=0$؛ $u(x,0)=e^0w(x,0)$ ⇐ $w(x,0)=x^2$. (شرط‌های همگن همگن می‌مانند و شرط اولیه عوض نمی‌شود.)</li>
+<li><b>توابع ویژه (صفر-عایق، $L=1$):</b> $X_n=\sin k_nx$ با $k_n=\frac{(2n-1)\pi}{2}$؛ $w=\sum A_n\sin(k_nx)e^{-k_n^2t}$.</li>
+<li><b>ضرایب:</b> $A_n=2\int_0^1x^2\sin k_nx\,dx$. با دو بار جزءبه‌جزء (کادر پایین):
+$$\int_0^1x^2\sin kx\,dx=\Big[-\frac{x^2\cos kx}{k}+\frac{2x\sin kx}{k^2}+\frac{2\cos kx}{k^3}\Big]_0^1.$$
+با $\cos k_n=0$ و $\sin k_n=(-1)^{n+1}$: مقدار در ۱ برابر $\frac{2(-1)^{n+1}}{k_n^2}$ و در ۰ برابر $\frac{2}{k_n^3}$ است. پس
+$$A_n=2\Big[\frac{2(-1)^{n+1}}{k_n^2}-\frac{2}{k_n^3}\Big]=\frac{4(-1)^{n+1}}{k_n^2}-\frac4{k_n^3}=\frac{16(-1)^{n+1}}{(2n-1)^2\pi^2}-\frac{32}{(2n-1)^3\pi^3}.$$</li>
+<li><b>جواب:</b>
+$$\boxed{u(x,t)=e^{-4t}\sum_{n=1}^\infty\Big[\frac{16(-1)^{n+1}}{(2n-1)^2\pi^2}-\frac{32}{(2n-1)^3\pi^3}\Big]\sin\frac{(2n-1)\pi x}{2}\,e^{-\frac{(2n-1)^2\pi^2}{4}t}}$$</li>
+<li><b>بررسی عددی:</b> $A_1\approx0.5891$، $A_2\approx-0.2184$، $A_3\approx0.0566$؛ مجموع سری در $x=\frac12$، $t=0$ با ۴۰۰۰ جمله $\approx0.25000=(\frac12)^2$ ✓.</li>
+</ol>
+<div class="box mistake"><div class="bt">نکته: پاسخ‌نامه‌ی منبع این‌جا اشتباه دارد</div>
+پاسخ‌نامه‌ی ۱۴۰۱/۹/۱۰ نوشته $A_n=\frac{8(-1)^{n+1}}{(2n-1)^2\pi^2}-\frac{16}{(2n-1)^3\pi^3}$ که دقیقاً <b>نصف</b> مقدار درست است (ضریب ۲ پشت انتگرال جا افتاده). با این ضرایب، سری در $t=0$ به $\frac{x^2}{2}$ همگرا می‌شود، نه $x^2$. (هر دو را با sympy مقایسه کردیم: $A_1$ درست $0.589$ است، منبع $0.295$.) همچنین منبع فقط $w$ را داده؛ فراموش نکن ضرب در $e^{-4t}$ را بنویسی.
+</div>
+<div class="box tip"><div class="bt">یادآوری از صفر: جزءبه‌جزء دوباره (روش جدولی)</div>
+برای $\int x^2\sin kx\,dx$ یک ستون را پشت سر هم مشتق بگیر تا صفر شود و ستون دیگر را پشت سر هم انتگرال:
+$$\text{D: }\ x^2\ \to\ 2x\ \to\ 2\ \to\ 0\qquad\qquad \text{I: }\ \sin kx\ \to\ -\frac{\cos kx}{k}\ \to\ -\frac{\sin kx}{k^2}\ \to\ \frac{\cos kx}{k^3}$$
+بعد حاصل‌ضرب‌های قطری (هر عضو ستون D در عضو <b>بعدیِ</b> ستون I) را با علامت‌های یکی‌درمیان $+,-,+$ جمع کن:
+$$x^2\Big(-\frac{\cos kx}{k}\Big)-2x\Big(-\frac{\sin kx}{k^2}\Big)+2\Big(\frac{\cos kx}{k^3}\Big)=-\frac{x^2\cos kx}{k}+\frac{2x\sin kx}{k^2}+\frac{2\cos kx}{k^3}.$$
+بررسی با مشتق‌گیری همیشه آسان است.
+</div>
+<div class="box tip"><div class="bt">حالت کلی</div>
+$u_t=c^2u_{xx}+\beta u$ ⇐ $u=e^{\beta t}w$ و $w_t=c^2w_{xx}$. علامت را با دقت بخوان: در $u_{xx}=u_t+4u$ داریم $\beta=-4$. (روش مستقیم هم کار می‌کند: با $u=XT$، $T'=-(\lambda+4)T$ و همان جواب.)
+</div>
+</section>
+
+<!-- ============ 6 ============ -->
+<section id="mistakes">
+<h2><span class="num">۶</span> دام‌های رایج</h2>
+<div class="box mistake"><div class="bt">✗ دام‌ها</div><ol>
+<li><b>فراموش کردن تبدیل شرط اولیه:</b> $w(x,0)=u(x,0)-v(x,0)$، نه $u(x,0)$. در ۱۴۰۱/۲/۲۵ اگر یادت برود، به‌جای $\sin\pi x$ با $2+\sin\pi x$ کار می‌کنی و جواب غلط می‌شود.</li>
+<li><b>علامت غلط در ODE ضرایب:</b> همیشه $T_n'+c^2\lambda_nT_n=q_n$ (با $+$). همین علامت در پاسخ‌نامه‌ی ۱۴۰۱ اشتباه شده است.</li>
+<li><b>ثابت $C$ را قبل از اضافه کردن جواب خصوصی پیدا کردن:</b> اول $T=Ce^{-kt}+T_p$، بعد $T(0)$.</li>
+<li><b>$v$ خطی برای نویمان-نویمان با شیب‌های متفاوت.</b> لازم است $x^2$ داشته باشی (۱۳۹۵).</li>
+<li><b>جا انداختن $v_{xx}$:</b> وقتی $v$ درجه‌دو است، $c^2v_{xx}$ به منبع اضافه می‌شود ($2t$ در ۱۳۹۵).</li>
+<li><b>جا انداختن مد $n=0$</b> در نویمان-نویمان؛ معادله‌ی آن $T_0'=q_0$ است و اغلب جمله‌ای مثل $\frac{3t^2}{2}$ یا $\frac{t^2}2$ می‌دهد.</li>
+<li><b>تشدید:</b> اگر $q_n=e^{-c^2\lambda_nt}$ (همان نمای مد)، حدس $Ae^{-c^2\lambda_nt}$ شکست می‌خورد؛ $Ate^{-c^2\lambda_nt}$ بگذار (تمرین ۷).</li>
+<li><b>فراموش کردن عامل $e^{at}$</b> در جواب نهایی مسئله‌ی (د).</li>
+<li><b>توابع ویژه‌ی غلط:</b> نوع شرط‌های مرزی <b>$w$</b> را ببین (که همان نوع شرط‌های $u$ است)، نه شکل منبع.</li>
+</ol></div>
+</section>
+
+<!-- ============ 7 ============ -->
+<section id="formulas">
+<h2><span class="num">۷</span> برگه‌ی فرمول این جلسه</h2>
+<div class="box thm"><div class="bt">از حفظ</div><ol>
+<li>$u=v+w$، $w_t=c^2w_{xx}+F-v_t+c^2v_{xx}$، $w(x,0)=f-v(x,0)$.</li>
+<li>$v$: D-D: $a+\frac{(b-a)x}{L}$؛ D-N: $a+bx$؛ N-D: $b+a(x-L)$؛ N-N: $ax+\frac{(b-a)x^2}{2L}$.</li>
+<li>حالت پایا: $c^2\varphi''+q(x)=0$ با شرط‌های مرزی؛ $z=w-\varphi$ همگن.</li>
+<li>بسط: $w=\sum T_nX_n$، $T_n'+c^2\lambda_nT_n=q_n$، $T_n(0)=g_n$؛ $T_n=e^{-c^2\lambda_nt}\big[g_n+\int_0^te^{c^2\lambda_ns}q_n(s)ds\big]$.</li>
+<li>$u_t=c^2u_{xx}+\beta u$ ⇐ $u=e^{\beta t}w$.</li>
+<li>$\int_0^1x^2\sin kx\,dx=\frac{2(-1)^{n+1}}{k^2}-\frac{2}{k^3}$ برای $k=\frac{(2n-1)\pi}{2}$.</li>
+</ol></div>
+</section>
+
+<!-- ============ 8 ============ -->
+<section id="ex">
+<h2><span class="num">۸</span> تمرین‌ها</h2>
+<div class="exercise"><div class="et">تمرین ۱ <span class="lvl">· سطح ۲ · تهران ۱۳۹۸/۱/۲۱ س۴ (۶ نمره)</span></div>
+$$u_t=u_{xx}+e^{-t}\sin\frac x2+2t-x\sin t,\quad 0\le x\le\pi;\qquad u(0,t)=t^2,\ u_x(\pi,t)=\cos t;\qquad u(x,0)=x+\sin\frac{3x}{2}.$$
+<details><summary>راه‌حل</summary>
+<ol class="steps">
+<li>دیریکله-نویمان ⇐ $v=a(t)+b(t)x$: $a=t^2$، $b=\cos t$ ⇐ $v=x\cos t+t^2$، $v_t=-x\sin t+2t$، $v_{xx}=0$، $v(x,0)=x$.</li>
+<li>$$w_t=w_{xx}+e^{-t}\sin\frac x2+2t-x\sin t-(-x\sin t+2t)=w_{xx}+e^{-t}\sin\frac x2$$؛ $w(0,t)=0$، $w_x(\pi,t)=0$؛ $w(x,0)=x+\sin\frac{3x}2-x=\sin\frac{3x}2$.</li>
+<li>صفر-عایق با $L=\pi$: $X_n=\sin\frac{(2n-1)x}{2}$، $\lambda_n=\frac{(2n-1)^2}{4}$. منبع مد $n=1$ ($\lambda_1=\frac14$)، شرط اولیه مد $n=2$ ($\lambda_2=\frac94$).</li>
+<li>$n=1$: $T_1'+\frac14T_1=e^{-t}$، $T_1(0)=0$. حدس $Ae^{-t}$: $-A+\frac A4=1$ ⇐ $A=-\frac43$. $T_1=Ce^{-t/4}-\frac43e^{-t}$، $C=\frac43$ ⇐ $T_1=\frac43(e^{-t/4}-e^{-t})$.</li>
+<li>$n=2$: $T_2'+\frac94T_2=0$، $T_2(0)=1$ ⇐ $T_2=e^{-9t/4}$. بقیه صفر.</li>
+<li>$$u=\frac43\big(e^{-t/4}-e^{-t}\big)\sin\frac x2+e^{-9t/4}\sin\frac{3x}{2}+x\cos t+t^2.$$ (با sympy ✓)</li>
+</ol></details></div>
+
+<div class="exercise"><div class="et">تمرین ۲ <span class="lvl">· سطح ۲ · تهران ۱۴۰۳/۲/۶ س۴ (۶ نمره)</span></div>
+$u_t=u_{xx}+x+t$، $0\lt x\lt 1$؛ $u_x(0,t)=u_x(1,t)=t$؛ $u(x,0)=1+\cos^2(2\pi x)$.
+<details><summary>راه‌حل</summary>
+<ol class="steps">
+<li>شیب‌ها برابرند ⇐ $v=xt$ کافی است ($v_x=t$ در هر دو سر). $v_t=x$، $v_{xx}=0$، $v(x,0)=0$.</li>
+<li>$w_t=w_{xx}+x+t-x=w_{xx}+t$؛ $w_x(0,t)=w_x(1,t)=0$؛ $w(x,0)=1+\cos^2 2\pi x=\frac32+\frac12\cos4\pi x$.</li>
+<li>نویمان-نویمان: $w=T_0+\sum T_n\cos n\pi x$. منبع $t$ فقط مد ثابت: $T_0'=t$، $T_0(0)=\frac32$ ⇐ $T_0=\frac{t^2}2+\frac32$.</li>
+<li>$\cos4\pi x$ مد $n=4$: $T_4'+16\pi^2T_4=0$، $T_4(0)=\frac12$ ⇐ $T_4=\frac12e^{-16\pi^2t}$.</li>
+<li>$$u=xt+\frac{t^2}{2}+\frac32+\frac12e^{-16\pi^2t}\cos4\pi x.$$ (با sympy ✓)</li>
+</ol></details></div>
+
+<div class="exercise"><div class="et">تمرین ۳ <span class="lvl">· سطح ۳ · تهران ۱۳۹۳/۸/۲۹</span></div>
+$u_t=u_{xx}-x-\cos t$، $0\lt x\lt 3$؛ $u_x(0,t)=t$، $u(3,t)=3t-\sin t$؛ $u(x,0)=2\cos\frac{3\pi x}{2}+\frac13x^3-9$.
+<details><summary>راه‌حل</summary>
+<ol class="steps">
+<li>نویمان در ۰، دیریکله در ۳ ⇐ $v=b(t)+a(t)(x-3)$ با $a=t$، $b=3t-\sin t$ ⇐ $v=tx-\sin t$. $v_t=x-\cos t$، $v_{xx}=0$، $v(x,0)=0$.</li>
+<li>$$w_t=w_{xx}-x-\cos t-(x-\cos t)=w_{xx}-2x$$؛ $w_x(0,t)=0$، $w(3,t)=0$؛ $w(x,0)=2\cos\frac{3\pi x}2+\frac{x^3}3-9$.</li>
+<li>منبع $-2x$ مستقل از زمان ⇐ حالت پایا: $\varphi''=2x$، $\varphi'(0)=0$، $\varphi(3)=0$. $\varphi=\frac{x^3}3+C_1x+C_2$، $C_1=0$، $9+C_2=0$ ⇐ $\varphi=\frac{x^3}{3}-9$.</li>
+<li>$z=w-\varphi$: $z_t=z_{xx}$، $z_x(0)=z(3)=0$، $z(x,0)=2\cos\frac{3\pi x}{2}$.</li>
+<li>عایق-صفر با $L=3$: $X_n=\cos\frac{(2n-1)\pi x}{6}$. $\frac{(2n-1)\pi}{6}=\frac{3\pi}{2}$ ⇐ $n=5$. پس $z=2\cos\frac{3\pi x}2e^{-9\pi^2t/4}$.</li>
+<li>$$u=2\cos\frac{3\pi x}{2}e^{-\frac{9\pi^2}{4}t}+\frac{x^3}{3}-9+tx-\sin t.$$ (با sympy ✓)</li>
+</ol></details></div>
+
+<div class="exercise"><div class="et">تمرین ۴ <span class="lvl">· سطح ۱</span></div>
+برای شرط‌های $u_x(0,t)=1$ و $u_x(1,t)=e^{-t}$ یک تابع کمکی $v$ بساز و $v_t$ و $v_{xx}$ را بنویس.
+<details><summary>راه‌حل</summary>
+نویمان-نویمان با شیب‌های متفاوت ⇐ $v=ax+\frac{(b-a)x^2}{2}$ با $a=1$، $b=e^{-t}$: $v=x+\frac{(e^{-t}-1)x^2}{2}$. بررسی: $v_x=1+(e^{-t}-1)x$ ⇐ در ۰ برابر ۱ و در ۱ برابر $e^{-t}$ ✓. $v_t=-\frac{e^{-t}x^2}{2}$، $v_{xx}=e^{-t}-1$. پس منبع اضافه‌ی معادله‌ی $w$ برابر $-v_t+v_{xx}=\frac{e^{-t}x^2}{2}+e^{-t}-1$ است.
+</details></div>
+
+<div class="exercise"><div class="et">تمرین ۵ <span class="lvl">· سطح ۱</span></div>
+$u_t=u_{xx}+\sin\pi x$، $u(0,t)=u(1,t)=0$، $u(x,0)=0$. یک بار با حالت پایا و یک بار با بسط ویژه‌تابعی حل کن.
+<details><summary>راه‌حل</summary>
+<b>حالت پایا:</b> $\varphi''=-\sin\pi x$، $\varphi(0)=\varphi(1)=0$ ⇐ $\varphi=\frac{\sin\pi x}{\pi^2}$. $z(x,0)=-\frac{\sin\pi x}{\pi^2}$ ⇐ $z=-\frac{\sin\pi x}{\pi^2}e^{-\pi^2t}$.<br>
+<b>بسط:</b> $T_1'+\pi^2T_1=1$، $T_1(0)=0$ ⇐ $T_1=\frac{1-e^{-\pi^2t}}{\pi^2}$.<br>
+هر دو: $u=\frac{1-e^{-\pi^2t}}{\pi^2}\sin\pi x$.
+</details></div>
+
+<div class="exercise"><div class="et">تمرین ۶ <span class="lvl">· سطح ۱ · هم‌خانواده‌ی ۱۴۰۱/۹/۱۰</span></div>
+$u_t=u_{xx}-2u$ روی $(0,\pi)$، $u(0,t)=u(\pi,t)=0$، $u(x,0)=\sin x+\sin3x$.
+<details><summary>راه‌حل</summary>
+$u=e^{-2t}w$ ⇐ $w_t=w_{xx}$، $w=e^{-t}\sin x+e^{-9t}\sin3x$. پس $u=e^{-3t}\sin x+e^{-11t}\sin3x$.
+</details></div>
+
+<div class="exercise"><div class="et">تمرین ۷ <span class="lvl">· سطح ۲ · دام تشدید</span></div>
+$u_t=u_{xx}+e^{-\pi^2t}\sin\pi x$، $u(0,t)=u(1,t)=0$، $u(x,0)=0$.
+<details><summary>راه‌حل</summary>
+$T_1'+\pi^2T_1=e^{-\pi^2t}$. حدس $Ae^{-\pi^2t}$ می‌دهد $0=e^{-\pi^2t}$ (شکست!) چون نمای منبع با نمای مد یکی است. با ضریب انتگرال: $(e^{\pi^2t}T_1)'=1$ ⇐ $e^{\pi^2t}T_1=t+C$، $T_1(0)=0$ ⇐ $C=0$. پس $u=t\,e^{-\pi^2t}\sin\pi x$.
+</details></div>
+</section>
+
+<section id="quiz">
+<h2><span class="num">۹</span> تست</h2>
+<div class="quiz"></div>
+</section>
+</main>
+<script>
+const R=String.raw;
+window.QUIZ=[
+ {q:R`برای $u(0,t)=t$ و $u(1,t)=t^3$ تابع کمکی مناسب:`, o:[R`$t+(t^3-t)x$`,R`$t^3x+t$`,R`$tx^2+t^3$`,R`$t+t^3$`], a:0, e:R`خط بین دو مقدار: $v(0)=t$، $v(1)=t^3$.`},
+ {q:R`برای $u(0,t)=t$ و $u_x(1,t)=t^3$ (تهران ۱۴۰۳):`, o:[R`$t^3x+t$`,R`$t+(t^3-t)x$`,R`$\frac{t^3x^2}{2}+t$`,R`$t^3+tx$`], a:0, e:R`$v=a+bx$ با $v(0)=a=t$ و $v_x=b=t^3$.`},
+ {q:R`در N-N با $u_x(0,t)=2$ و $u_x(1,t)=2(1+t)$، تابع کمکی:`, o:[R`$tx^2+2x$`,R`$2(1+t)x$`,R`$2x+t$`,R`$tx+2$`], a:0, e:R`$v_x=2tx+2$: در ۰ برابر ۲، در ۱ برابر $2+2t$.`},
+ {q:R`معادله‌ی ضرایب برای $w_t=w_{xx}+F$ با $X_n''=-\lambda_nX_n$:`, o:[R`$T_n'+\lambda_nT_n=q_n$`,R`$T_n'-\lambda_nT_n=q_n$`,R`$T_n''+\lambda_nT_n=q_n$`,R`$T_n'=\lambda_nq_n$`], a:0, e:R`$\sum T_n'X_n=\sum(-\lambda_nT_n+q_n)X_n$.`},
+ {q:R`در $u_{xx}=u_t+4u$ با $u=e^{at}w$، مقدار $a$:`, o:[R`$-4$`,R`$4$`,R`$-2$`,R`$\frac14$`], a:0, e:R`$w_{xx}=w_t+(a+4)w$.`},
+ {q:R`جواب خصوصی $T'+\frac14T=e^{-t}$:`, o:[R`$-\frac43e^{-t}$`,R`$\frac43e^{-t}$`,R`$\frac45e^{-t}$`,R`$te^{-t}$`], a:0, e:R`$-A+\frac A4=1$.`},
+ {q:R`$w_t=w_{xx}-2$، $w(0)=w(1)=0$. حالت پایا:`, o:[R`$x^2-x$`,R`$x-x^2$`,R`$-2$`,R`$0$`], a:0, e:R`$\varphi''=2$، $\varphi(0)=\varphi(1)=0$.`},
+ {q:R`اگر $u=v+w$ و $u(x,0)=f$، آنگاه $w(x,0)$:`, o:[R`$f(x)-v(x,0)$`,R`$f(x)$`,R`$0$`,R`$v(x,0)-f(x)$`], a:0, e:`شرط اولیه هم باید منتقل شود.`},
+ {q:R`$T'+\pi^2T=e^{-\pi^2t}$، $T(0)=0$:`, o:[R`$te^{-\pi^2t}$`,R`$\frac{e^{-\pi^2t}}{2\pi^2}$`,R`$0$`,R`$\frac{1-e^{-\pi^2t}}{\pi^2}$`], a:0, e:R`تشدید: $(e^{\pi^2t}T)'=1$.`},
+];
+</script>
+</body>
+</html>

@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>جلسه ۷ · معادلات پاره‌ای و جداسازی متغیرها: معادله‌ی حرارت</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css"><link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/katex/katex.min.js"></script><script defer src="assets/katex/auto-render.min.js"></script><script defer src="assets/app.js"></script>
+<style>main{contain:paint}.tablewrap{contain:paint}.topbar a.home{min-width:0;overflow:hidden;text-overflow:ellipsis}.topbar .crumb{min-width:0}</style>
+</head>
+<body data-session="7">
+<main>
+<section class="hero">
+  <div class="kicker">جلسه‌ی ۷ · بخش ج: معادلات با مشتقات جزئی</div>
+  <h1>معادلات پاره‌ای و جداسازی متغیرها: معادله‌ی حرارت</h1>
+  <p class="lead">تقریباً در هر میان‌ترم دانشگاه تهران یک سؤال ۴ تا ۶ نمره‌ای «معادله‌ی حرارت را حل کنید» هست. خبر خوب: همه‌ی آن‌ها با <b>یک دستورالعمل ثابت</b> حل می‌شوند که در این جلسه قدم‌به‌قدم یاد می‌گیری: حدس $u=X(x)T(t)$، حل یک معادله‌ی معمولی برای $X$ با شرط مرزی، حل یک معادله‌ی مرتبه‌ی اول برای $T$، جمع کردن همه‌ی جواب‌ها، و پیدا کردن ضرایب با سری فوریه‌ی نیم‌دامنه (جلسه‌ی ۴). هیچ پیش‌نیازی را فرض نمی‌کنیم؛ هر جا لازم شد، از صفر یادآوری می‌کنیم.</p>
+  <div class="meta"><span>⏱ زمان پیشنهادی: ۱۲۰ دقیقه</span><span>📚 منبع: میان‌ترم‌های تهران ۱۳۸۹، ۱۳۹۰، ۱۴۰۲ + جزوه‌ی حل‌شده‌ی معادله‌ی حرارت</span></div>
+  <div class="goals"><b>بعد از این جلسه باید بتوانی:</b><ul>
+    <li>بگویی یک معادله‌ی پاره‌ای، شرط مرزی و شرط اولیه چیست و معادله‌ی حرارت از نظر فیزیکی چه می‌گوید.</li>
+    <li>نوع هر شرط مرزی (دیریکله، نویمان/عایق، مختلط) را تشخیص دهی و تابع ویژه‌ی متناظر را از جدول (یا با استدلال) بنویسی.</li>
+    <li>دستورالعمل ۷ مرحله‌ای جداسازی متغیرها را بدون جا انداختن قدمی اجرا کنی.</li>
+    <li>شرط اولیه را با سری سینوسی/کسینوسی نیم‌دامنه برآورده کنی و دمای حالت پایا را بگویی.</li>
+    <li>مسئله‌ای با ضریب وابسته به زمان مثل $u_{xx}=(t+1)u_t$ (تهران ۱۴۰۲) را حل کنی.</li></ul></div>
+  <nav class="toc"></nav>
+</section>
+
+<!-- ============ 1 ============ -->
+<section id="pde">
+<h2><span class="num">۱</span> معادله‌ی پاره‌ای چیست و معادله‌ی حرارت چه می‌گوید؟ <span class="tag core">هسته</span></h2>
+<div class="box ex"><div class="bt">مسئله‌ی امتحانی · تهران ۱۳۸۹/۳/۲۰ س۴ (تکرار در ۱۳۹۰)</div>
+میله‌ای باریک به طول ۱ واحد داریم. دمای اولیه‌ی نیمه‌ی چپ میله ۱ و نیمه‌ی راست صفر است. محیط اطراف میله عایق است و از دو سر آن هیچ گرمایی منتقل نمی‌شود (یعنی گرادیان دما در دو سر صفر است). معادله‌ی زیر را با جداسازی متغیرها حل کنید و دمای حالت پایدار را بیابید.
+$$\frac{\partial^2u}{\partial x^2}=\frac{\partial u}{\partial t},\quad 0\lt x\lt 1,\ t\gt 0;\qquad u_x(0,t)=0,\quad u_x(1,t)=0;\qquad u(x,0)=\begin{cases}1 & 0\lt x\lt \tfrac12\\ 0 & \tfrac12\lt x\lt 1\end{cases}$$
+</div>
+<p>قبل از حل (که در بخش ۶ می‌آید)، بیا تک‌تک کلمات این صورت‌مسئله را بفهمیم.</p>
+
+<h3>تابع دو متغیره و مشتق پاره‌ای</h3>
+<p>$u(x,t)$ یعنی «دمای میله در نقطه‌ی $x$ و در لحظه‌ی $t$». این تابع <b>دو</b> ورودی دارد. وقتی فقط نسبت به یکی از ورودی‌ها مشتق می‌گیریم و دیگری را ثابت فرض می‌کنیم، به آن <b>مشتق پاره‌ای</b> (جزئی) می‌گوییم:</p>
+<ul>
+<li>$u_t=\dfrac{\partial u}{\partial t}$: $x$ را ثابت نگه دار، نسبت به $t$ مشتق بگیر. (یعنی: دمای <b>یک نقطه‌ی ثابت</b> میله با چه سرعتی عوض می‌شود.)</li>
+<li>$u_x=\dfrac{\partial u}{\partial x}$: $t$ را ثابت نگه دار، نسبت به $x$ مشتق بگیر (شیب نمودار دما در یک لحظه).</li>
+<li>$u_{xx}=\dfrac{\partial^2u}{\partial x^2}$: دو بار نسبت به $x$ (انحنای نمودار دما).</li>
+</ul>
+<div class="box tip"><div class="bt">یادآوری از صفر: مشتق پاره‌ای با یک مثال</div>
+اگر $u=x^2t^3+\sin x$ آنگاه با ثابت گرفتن $t$: $u_x=2xt^3+\cos x$ و $u_{xx}=2t^3-\sin x$؛ با ثابت گرفتن $x$: $u_t=3x^2t^2$ (جمله‌ی $\sin x$ نسبت به $t$ ثابت است و مشتقش صفر). قواعد مشتق دقیقاً همان قواعد ریاضی ۱ است؛ فقط باید یادت باشد کدام متغیر «ثابت» است.
+</div>
+<div class="box def"><div class="bt">تعریف: معادله‌ی دیفرانسیل پاره‌ای (PDE)</div>
+معادله‌ای که در آن تابع مجهول چند متغیره است و مشتق‌های پاره‌ای آن ظاهر می‌شوند. سه معادله‌ی اصلی این درس:
+$$\underbrace{u_t=c^2u_{xx}}_{\text{heat}}\qquad \underbrace{u_{tt}=c^2u_{xx}}_{\text{wave}}\qquad \underbrace{u_{xx}+u_{yy}=0}_{\text{Laplace}}$$
+همه <b>خطی</b>‌اند: $u$ و مشتق‌هایش فقط به توان یک و بدون ضرب در هم ظاهر می‌شوند. اگر سمت راست صفر باشد (جمله‌ای بدون $u$ وجود نداشته باشد) معادله <b>همگن</b> است. این جلسه فقط حالت همگن؛ جلسه‌ی ۸ ناهمگن.
+</div>
+
+<h3>معنای فیزیکی معادله‌ی حرارت $u_t=c^2u_{xx}$</h3>
+<p>سمت چپ: سرعت گرم شدن یک نقطه. سمت راست: انحنای نمودار دما. پس معادله می‌گوید <b>«یک نقطه به اندازه‌ی انحنای نمودار دما در آن‌جا گرم یا سرد می‌شود»</b>:</p>
+<ul>
+<li>اگر نمودار دما در نقطه‌ای «گودی» دارد ($u_{xx}\gt 0$، نقطه از همسایه‌هایش سردتر است) آن‌گاه $u_t\gt 0$: نقطه گرم می‌شود.</li>
+<li>اگر «قله» است ($u_{xx}\lt 0$، از همسایه‌ها گرم‌تر) سرد می‌شود.</li>
+<li>اگر نمودار خط راست است ($u_{xx}=0$) دما عوض نمی‌شود. این همان <b>حالت پایا</b> است.</li>
+</ul>
+<p>یعنی گرما همیشه از گرم به سرد می‌رود و ناهمواری‌ها را صاف می‌کند. عدد ثابت $c^2\gt 0$ (ضریب پخش یا «نفوذ حرارتی») فقط سرعت این صاف شدن را تعیین می‌کند. در سؤال بالا $c^2=1$ است. گاهی معادله به شکل $u_{xx}=\frac{1}{c^2}u_t$ نوشته می‌شود که همان است.</p>
+<div class="box warn"><div class="bt">⚠ برای یکتا شدن جواب، معادله کافی نیست</div>
+معادله‌ی حرارت بی‌نهایت جواب دارد (مثلاً $u=0$، $u=5$، $u=x$، $u=e^{-t}\sin x$ همه در $u_t=u_{xx}$ صدق می‌کنند؛ امتحان کن!). برای این‌که فقط یک جواب بماند، باید بدانیم (۱) در <b>لحظه‌ی شروع</b> دما چه بوده (شرط اولیه) و (۲) در <b>دو سر میله</b> چه اتفاقی می‌افتد (شرط مرزی). سه تکه‌ی «معادله + شرط مرزی + شرط اولیه» با هم یک <b>مسئله‌ی مقدار مرزی-اولیه</b> می‌سازند.
+</div>
+</section>
+
+<!-- ============ 2 ============ -->
+<section id="bc">
+<h2><span class="num">۲</span> انواع شرط مرزی و شرط اولیه <span class="tag core">هسته</span></h2>
+<p>شرط اولیه همیشه یک شکل دارد: $u(x,0)=f(x)$ (دمای میله در لحظه‌ی صفر). در سؤال تهران ۱۴۰۲ شروع زمان $t=1$ است و شرط اولیه $u(x,1)=x$ است؛ ایده همان است. اما شرط مرزی سه نوع اصلی دارد:</p>
+<div class="tablewrap"><table>
+<thead><tr><th>نام</th><th>شکل ریاضی</th><th>معنای فیزیکی</th><th>جمله‌ی کلیدی در صورت سؤال</th></tr></thead>
+<tbody>
+<tr><td>دیریکله (نوع اول)</td><td>$u(0,t)=0$</td><td>دمای سر میله ثابت (صفر) نگه داشته می‌شود</td><td>«سر میله در دمای صفر است»، «در یخ است»</td></tr>
+<tr><td>نویمان (نوع دوم)</td><td>$u_x(0,t)=0$</td><td>شار گرما صفر است: سر میله <b>عایق</b> است</td><td>«عایق»، «گرما منتقل نمی‌شود»، «گرادیان دما صفر است»</td></tr>
+<tr><td>مختلط</td><td>یک سر دیریکله، سر دیگر نویمان</td><td>یک سر در دمای صفر، سر دیگر عایق</td><td>«انتهای چپ صفر و انتهای راست عایق»</td></tr>
+<tr><td>رابین (نوع سوم)</td><td>$u_x(L,t)+hu(L,t)=0$</td><td>تبادل گرما با محیط (قانون سرمایش نیوتن)</td><td>«$h$ ثابت مثبت» (تهران ۱۳۹۰)</td></tr>
+<tr><td>تناوبی</td><td>$u(-L,t)=u(L,t)$، $u_x(-L,t)=u_x(L,t)$</td><td>حلقه‌ی بسته (دو سر به هم چسبیده‌اند)</td><td>(تهران ۱۳۸۹/۹/۲۹)</td></tr>
+</tbody></table></div>
+<div class="box tip"><div class="bt">چرا «عایق» یعنی $u_x=0$؟</div>
+گرما از گرم به سرد جاری می‌شود و مقدار جریان آن با شیب دما متناسب است (قانون فوریه: شار $=-k\,u_x$). اگر از سر میله هیچ گرمایی عبور نکند، شار صفر است، پس $u_x=0$. به همین دلیل «گرادیان دما در دو سر صفر است» و «دو سر عایق است» یک جمله‌اند.
+</div>
+<div class="box def"><div class="bt">شرط مرزی همگن</div>
+شرطی که سمت راستش صفر باشد ($u=0$، $u_x=0$ یا $u_x+hu=0$). <b>کل روش این جلسه فقط وقتی کار می‌کند که هر دو شرط مرزی همگن باشند.</b> اگر مثلاً $u(0,t)=t$ باشد، اول باید آن را همگن کنیم؛ این موضوع جلسه‌ی ۸ است.
+</div>
+</section>
+
+<!-- ============ 3 ============ -->
+<section id="recipe">
+<h2><span class="num">۳</span> دستورالعمل جداسازی متغیرها (قدم‌به‌قدم) <span class="tag core">هسته</span></h2>
+<div class="box ex"><div class="bt">مثال حل‌شده‌ی کلاسیک (جزوه‌ی معادله‌ی حرارت)</div>
+دمای میله‌ای به طول $L$ را بیابید که انتهای چپ آن در دمای صفر است، انتهای راستش عایق است و دمای اولیه‌ی یکنواخت $u_0$ دارد:
+$$u_t=c^2u_{xx},\quad 0\lt x\lt L;\qquad u(0,t)=0,\quad u_x(L,t)=0;\qquad u(x,0)=u_0.$$
+</div>
+<p>این مثال را با الگوریتم زیر حل می‌کنیم. همین ۷ قدم را برای <b>هر</b> مسئله‌ی حرارت (و بعداً موج و لاپلاس) تکرار خواهی کرد.</p>
+<div class="box thm"><div class="bt">الگوریتم جداسازی متغیرها</div>
+<ol>
+<li><b>بررسی:</b> معادله و هر دو شرط مرزی باید خطی و همگن باشند. (اگر نیستند ← جلسه‌ی ۸.)</li>
+<li><b>حدس:</b> $u(x,t)=X(x)\,T(t)$ را در معادله بگذار.</li>
+<li><b>جدا کردن:</b> طوری تقسیم کن که هرچه $x$ دارد یک طرف و هرچه $t$ دارد طرف دیگر باشد. دو طرف باید برابر یک <b>ثابت</b> باشند؛ آن را $-\lambda$ بنام.</li>
+<li><b>انتقال شرط مرزی به $X$:</b> مثلاً $u(0,t)=X(0)T(t)=0$ برای همه‌ی $t$ ⇐ $X(0)=0$.</li>
+<li><b>مسئله‌ی مقدار ویژه:</b> $X''+\lambda X=0$ با شرط‌های مرزی را حل کن؛ فقط بعضی $\lambda_n$ ها جواب ناصفر $X_n$ دارند (جدول بخش ۴).</li>
+<li><b>معادله‌ی زمانی:</b> برای هر $\lambda_n$ معادله‌ی $T$ را حل کن (در حرارت: $T_n=e^{-c^2\lambda_nt}$).</li>
+<li><b>برهم‌نهی و شرط اولیه:</b> $u=\sum_n b_nX_n(x)T_n(t)$ و $b_n$ را از $u(x,0)=f(x)$ با سری فوریه‌ی نیم‌دامنه پیدا کن.</li>
+</ol></div>
+
+<h3>اجرای الگوریتم روی مثال</h3>
+<ol class="steps">
+<li><b>بررسی:</b> $u(0,t)=0$ و $u_x(L,t)=0$ هر دو همگن‌اند ✓.</li>
+<li><b>حدس:</b> با $u=X(x)T(t)$: $u_t=X(x)T'(t)$ (چون $X$ به $t$ بستگی ندارد) و $u_{xx}=X''(x)T(t)$. معادله: $XT'=c^2X''T$.</li>
+<li><b>جدا کردن:</b> دو طرف را بر $c^2XT$ تقسیم کن:
+$$\frac{T'(t)}{c^2T(t)}=\frac{X''(x)}{X(x)}.$$
+سمت چپ فقط به $t$ و سمت راست فقط به $x$ بستگی دارد. اگر $x$ را عوض کنیم و $t$ را نه، سمت چپ تغییر نمی‌کند، پس سمت راست هم ثابت است. پس هر دو برابر یک عدد ثابت‌اند: $=-\lambda$. نتیجه دو معادله‌ی معمولی (ODE) است:
+$$X''+\lambda X=0,\qquad T'+c^2\lambda T=0.$$</li>
+<li><b>شرط مرزی:</b> $u(0,t)=X(0)T(t)=0$. اگر $T\equiv0$ باشد کل جواب صفر می‌شود (بی‌فایده)، پس $X(0)=0$. همین‌طور $u_x(L,t)=X'(L)T(t)=0$ ⇐ $X'(L)=0$.</li>
+<li><b>مقدار ویژه:</b> (جزئیات حل $X''+\lambda X=0$ در کادر یادآوری پایین.) فقط $\lambda\gt 0$ جواب ناصفر می‌دهد. با $\lambda=\alpha^2$: $X=A\cos\alpha x+B\sin\alpha x$.
+ $X(0)=A=0$ ⇐ $X=B\sin\alpha x$. $X'(L)=B\alpha\cos\alpha L=0$ و چون $B\ne0$ و $\alpha\ne0$: $\cos\alpha L=0$ ⇐ $\alpha L=\frac{\pi}{2},\frac{3\pi}{2},\frac{5\pi}{2},\dots$، یعنی
+$$\alpha_n=\frac{(2n-1)\pi}{2L},\qquad X_n=\sin\frac{(2n-1)\pi x}{2L},\qquad n=1,2,3,\dots$$</li>
+<li><b>معادله‌ی زمانی:</b> $T'=-c^2\alpha_n^2T$ ⇐ $T_n=e^{-c^2\alpha_n^2t}$ (کادر یادآوری پایین).</li>
+<li><b>برهم‌نهی:</b> $u=\sum_{n=1}^\infty b_n\sin(\alpha_nx)\,e^{-c^2\alpha_n^2t}$. در $t=0$: $u_0=\sum b_n\sin\alpha_nx$. توابع $\sin\alpha_nx$ روی $[0,L]$ متعامدند و $\int_0^L\sin^2\alpha_nx\,dx=\frac L2$، پس
+$$b_n=\frac2L\int_0^Lu_0\sin\frac{(2n-1)\pi x}{2L}dx=\frac{2u_0}{L}\Big[-\frac{2L}{(2n-1)\pi}\cos\frac{(2n-1)\pi x}{2L}\Big]_0^L=-\frac{4u_0}{(2n-1)\pi}\Big[\underbrace{\cos\tfrac{(2n-1)\pi}{2}}_{0}-1\Big]=\frac{4u_0}{(2n-1)\pi}.$$
+</li>
+</ol>
+<div class="box thm"><div class="bt">جواب نهایی</div>
+$$u(x,t)=\frac{4u_0}{\pi}\sum_{n=1}^\infty\frac{1}{2n-1}\sin\Big(\frac{(2n-1)\pi x}{2L}\Big)\,e^{-\frac{c^2(2n-1)^2\pi^2}{4L^2}t}.$$
+<b>بررسی معقول بودن:</b> در سر عایق $x=L$ و $t=0$: $\sin\frac{(2n-1)\pi}{2}=(-1)^{n+1}$ و سری $\frac4\pi(1-\frac13+\frac15-\cdots)=\frac4\pi\cdot\frac\pi4=1$ است، پس $u(L,0)=u_0$ ✓. وقتی $t\to\infty$ همه‌ی جمله‌ها صفر می‌شوند: میله کم‌کم از سر چپ (که در صفر نگه داشته شده) کاملاً سرد می‌شود ✓.
+</div>
+<div class="box tip"><div class="bt">یادآوری از صفر: حل $X''+\lambda X=0$ (سه حالت)</div>
+برای معادله‌ی $X''+\lambda X=0$ (با ضرایب ثابت) حدس $X=e^{rx}$ می‌دهد $r^2+\lambda=0$.
+<ul>
+<li>$\lambda\lt 0$، بنویس $\lambda=-\beta^2$: $r=\pm\beta$ و $X=C_1\cosh\beta x+C_2\sinh\beta x$. (یادآوری: $\cosh y=\frac{e^y+e^{-y}}2$، $\sinh y=\frac{e^y-e^{-y}}2$، $\cosh0=1$، $\sinh0=0$، و $\sinh y=0$ فقط در $y=0$.) با شرط‌های دیریکله یا نویمان یا مختلط همیشه $C_1=C_2=0$ می‌شود، پس <b>مقدار ویژه‌ی منفی نداریم</b>.</li>
+<li>$\lambda=0$: $X''=0$ ⇐ $X=C_1+C_2x$ (خط). فقط وقتی شرط‌ها هر دو نویمان باشند ($X'(0)=X'(L)=0$) جواب ناصفر $X=1$ (ثابت) می‌ماند.</li>
+<li>$\lambda\gt 0$، بنویس $\lambda=\alpha^2$: $r=\pm i\alpha$ و $X=A\cos\alpha x+B\sin\alpha x$. اکثر مقدارهای ویژه این‌جا هستند.</li>
+</ul>
+در امتحان کافی است بنویسی «حالت‌های $\lambda\lt 0$ و $\lambda=0$ جواب بدیهی می‌دهند» و حالت $\lambda=\alpha^2$ را کامل انجام دهی (مگر در نویمان-نویمان که $\lambda=0$ را حتماً باید نگه داری).
+</div>
+<div class="box tip"><div class="bt">یادآوری از صفر: معادله‌ی $T'=-kT$</div>
+$\frac{T'}{T}=-k$ ⇐ از دو طرف انتگرال بگیر: $\ln|T|=-kt+C$ ⇐ $T=Ce^{-kt}$. (چون $\frac{d}{dt}\ln T=\frac{T'}{T}$.) ثابت $C$ را بعداً در ضریب $b_n$ ادغام می‌کنیم. چون $k=c^2\lambda_n\gt 0$، هر مد به‌صورت نمایی <b>میرا</b> می‌شود و مدهای بالاتر (با $\lambda_n$ بزرگ‌تر) بسیار سریع‌تر.
+</div>
+<div class="box tip"><div class="bt">یادآوری از صفر: مقادیر مهم سینوس و کسینوس</div>
+$\sin n\pi=0$، $\cos n\pi=(-1)^n$ (یعنی $1,-1,1,\dots$)، $\cos\frac{(2n-1)\pi}{2}=0$ و $\sin\frac{(2n-1)\pi}{2}=(-1)^{n+1}$ (یعنی $1,-1,1,\dots$ برای $n=1,2,3$). با کشیدن دایره‌ی مثلثاتی چک کن: زاویه‌های $\frac\pi2,\frac{3\pi}2,\frac{5\pi}2$ نقاط بالا، پایین، بالای دایره‌اند.
+</div>
+</section>
+
+<!-- ============ 4 ============ -->
+<section id="eig">
+<h2><span class="num">۴</span> جدول توابع ویژه (حفظ کن، ولی بفهم) <span class="tag core">هسته</span></h2>
+<p>قدم ۵ الگوریتم فقط به <b>نوع</b> دو شرط مرزی بستگی دارد، نه به معادله. پس یک بار برای همیشه جدولش را می‌سازیم. (برگه‌ی فرمول امتحان‌های تهران هم معمولاً همین جدول را برای $X''+\lambda X=0$ روی $[0,l]$ دارد.)</p>
+<div class="tablewrap"><table>
+<thead><tr><th>شرط در $x=0$</th><th>شرط در $x=L$</th><th>$\lambda_n$</th><th>$X_n(x)$</th><th>$n$</th><th>سری اولیه</th></tr></thead>
+<tbody>
+<tr><td>$X(0)=0$</td><td>$X(L)=0$</td><td>$\left(\frac{n\pi}{L}\right)^2$</td><td>$\sin\frac{n\pi x}{L}$</td><td>$1,2,\dots$</td><td>سینوسی نیم‌دامنه</td></tr>
+<tr><td>$X'(0)=0$</td><td>$X'(L)=0$</td><td>$\left(\frac{n\pi}{L}\right)^2$</td><td>$X_0=1$ ، $\cos\frac{n\pi x}{L}$</td><td>$0,1,2,\dots$</td><td>کسینوسی نیم‌دامنه</td></tr>
+<tr><td>$X(0)=0$</td><td>$X'(L)=0$</td><td>$\left(\frac{(2n-1)\pi}{2L}\right)^2$</td><td>$\sin\frac{(2n-1)\pi x}{2L}$</td><td>$1,2,\dots$</td><td>فقط هارمونیک‌های فرد</td></tr>
+<tr><td>$X'(0)=0$</td><td>$X(L)=0$</td><td>$\left(\frac{(2n-1)\pi}{2L}\right)^2$</td><td>$\cos\frac{(2n-1)\pi x}{2L}$</td><td>$1,2,\dots$</td><td>فقط هارمونیک‌های فرد</td></tr>
+<tr><td colspan="2">تناوبی روی $(-L,L)$</td><td>$\left(\frac{n\pi}{L}\right)^2$</td><td>$1$ ، $\cos\frac{n\pi x}{L}$ ، $\sin\frac{n\pi x}{L}$</td><td>$0,1,2,\dots$</td><td>سری فوریه‌ی کامل</td></tr>
+</tbody></table></div>
+<h3>استخراج سریع هر سطر</h3>
+<p>در همه‌ی حالت‌ها $X=A\cos\alpha x+B\sin\alpha x$ و $X'=-A\alpha\sin\alpha x+B\alpha\cos\alpha x$.</p>
+<ul>
+<li><b>دیریکله-دیریکله:</b> $X(0)=A=0$. $X(L)=B\sin\alpha L=0$ ⇐ $\alpha L=n\pi$.</li>
+<li><b>نویمان-نویمان:</b> $X'(0)=B\alpha=0$ ⇐ $B=0$. $X'(L)=-A\alpha\sin\alpha L=0$ ⇐ $\alpha L=n\pi$. به‌علاوه $\lambda=0$ با $X_0=1$ (ثابت) مجاز است و <b>نباید فراموش شود</b>؛ همین جمله‌ی ثابت بعداً دمای نهایی می‌شود.</li>
+<li><b>دیریکله-نویمان:</b> $A=0$، $X'(L)=B\alpha\cos\alpha L=0$ ⇐ $\cos\alpha L=0$ ⇐ $\alpha L=\frac{(2n-1)\pi}{2}$ (بخش ۳).</li>
+<li><b>نویمان-دیریکله:</b> $B=0$، $X(L)=A\cos\alpha L=0$ ⇐ همان $\alpha L=\frac{(2n-1)\pi}{2}$ ولی این بار با کسینوس.</li>
+</ul>
+<div class="box tip"><div class="bt">قاعده‌ی حفظی</div>
+«سر صفر ($u=0$) در $x=0$ ⇐ سینوس؛ سر عایق در $x=0$ ⇐ کسینوس.» اگر دو سر <b>هم‌نوع</b> باشند $\frac{n\pi}{L}$، اگر <b>ناهم‌نوع</b> باشند $\frac{(2n-1)\pi}{2L}$ (یک چهارم موج در طول میله جا می‌شود).
+</div>
+<div class="box warn"><div class="bt">⚠ تابع ویژه‌ی مختلط در امتحان تهران</div>
+مسئله‌ی لاپلاس تهران ۱۴۰۳/۹/۱ (س۳) شرط $U_x(0,y)=0$ و $U(\pi,y)=0$ داشت و پاسخش $\cos\frac{(2n+1)x}{2}$ بود (همان سطر چهارم با $L=\pi$ و شمارش از $n=0$). مسئله‌ی حرارت تهران ۱۴۰۱/۹/۱۰ و ۱۴۰۳/۹/۱ هم سطر سوم را می‌خواستند. یعنی جدول فقط برای حرارت نیست؛ برای موج و لاپلاس هم همین است.
+</div>
+</section>
+
+<!-- ============ 5 ============ -->
+<section id="super">
+<h2><span class="num">۵</span> برهم‌نهی و برآوردن شرط اولیه <span class="tag core">هسته</span></h2>
+<p>هر حاصل‌ضرب $X_nT_n$ در معادله و شرط مرزی صدق می‌کند. چون معادله و شرط‌های مرزی خطی و همگن‌اند، <b>جمع</b> آن‌ها (با هر ضریبی) هم صدق می‌کند. این «اصل برهم‌نهی» است. حالا ضرایب را طوری انتخاب می‌کنیم که شرط اولیه هم برقرار شود:</p>
+$$u(x,0)=\sum_n b_nX_n(x)=f(x).$$
+<div class="box thm"><div class="bt">فرمول ضرایب (برای میله‌ی $0\lt x\lt L$)</div>
+<ul>
+<li>سینوسی: $b_n=\dfrac2L\displaystyle\int_0^Lf(x)\sin\frac{n\pi x}Ldx$.</li>
+<li>کسینوسی: $u=a_0+\sum a_n\cos\frac{n\pi x}{L}e^{-\cdots}$ با $a_0=\dfrac1L\displaystyle\int_0^Lf\,dx$ (میانگین) و $a_n=\dfrac2L\displaystyle\int_0^Lf\cos\frac{n\pi x}Ldx$.</li>
+<li>مختلط: $$b_n=\dfrac2L\displaystyle\int_0^Lf(x)\sin\frac{(2n-1)\pi x}{2L}dx$$ (یا با کسینوس). باز هم ضریب $\frac2L$ است چون $\int_0^L\sin^2\frac{(2n-1)\pi x}{2L}dx=\frac L2$.</li>
+</ul></div>
+<div class="box tip"><div class="bt">یادآوری از صفر: انتگرال جزءبه‌جزء</div>
+$\int u\,dv=uv-\int v\,du$. پرکاربردترین‌ها ($k\ne0$):
+$$\int x\sin kx\,dx=-\frac{x\cos kx}{k}+\frac{\sin kx}{k^2},\qquad \int x\cos kx\,dx=\frac{x\sin kx}{k}+\frac{\cos kx}{k^2}.$$
+مثال: $$\int_0^1x\sin n\pi x\,dx=\Big[-\frac{x\cos n\pi x}{n\pi}\Big]_0^1+\Big[\frac{\sin n\pi x}{n^2\pi^2}\Big]_0^1=-\frac{(-1)^n}{n\pi}+0=\frac{(-1)^{n+1}}{n\pi}$$.
+</div>
+<div class="box tip"><div class="bt">میان‌بر طلایی: اگر $f$ خودش ترکیب توابع ویژه است، انتگرال نگیر!</div>
+اگر مثلاً میله دیریکله روی $(0,\pi)$ باشد و $f(x)=3\sin2x-\sin5x$، مستقیماً می‌خوانی $b_2=3$، $b_5=-1$، بقیه صفر. اگر $f=\cos^2x$ یا $\cos^3x$ است، اول با اتحاد مثلثاتی به جمع کسینوس‌ها تبدیل کن:
+$$\cos^2x=\tfrac12+\tfrac12\cos2x,\qquad \cos^3x=\tfrac34\cos x+\tfrac14\cos3x,\qquad \sin^2x=\tfrac12-\tfrac12\cos2x.$$
+سؤال‌های تهران (۱۴۰۳/۲/۶: $1+\cos^2(2\pi x)$؛ ۱۳۹۸: $\sin\frac{3x}{2}$؛ ۱۳۹۳: $2\cos\frac{3\pi x}{2}$) بارها این‌طور طراحی شده‌اند.
+</div>
+<div class="box ex"><div class="bt">مثال کوتاه</div>
+$u_t=u_{xx}$ روی $(0,\pi)$، $u_x(0,t)=u_x(\pi,t)=0$، $u(x,0)=\cos^2x$.
+<ol class="steps">
+<li>نویمان-نویمان ⇐ $X_0=1$، $X_n=\cos nx$، $\lambda_n=n^2$، $T_n=e^{-n^2t}$.</li>
+<li>$u=a_0+\sum_{n\ge1}a_n\cos nx\,e^{-n^2t}$.</li>
+<li>$\cos^2x=\frac12+\frac12\cos2x$ ⇐ $a_0=\frac12$، $a_2=\frac12$، بقیه صفر.</li>
+<li>$u=\frac12+\frac12\cos2x\,e^{-4t}$. دمای نهایی $\frac12$ = میانگین $\cos^2x$ روی $(0,\pi)$ ✓.</li>
+</ol></div>
+</section>
+
+<!-- ============ 6 ============ -->
+<section id="insulated">
+<h2><span class="num">۶</span> حل کامل: میله‌ی عایق با دمای اولیه‌ی پله‌ای <span class="tag exam">امتحانی</span></h2>
+<div class="box ex"><div class="bt">مسئله‌ی امتحانی · تهران ۱۳۸۹/۳/۲۰ س۴ (۲٫۵ نمره)</div>
+$u_{xx}=u_t$، $0\lt x\lt 1$؛ $u_x(0,t)=u_x(1,t)=0$؛ $u(x,0)=1$ برای $0\lt x\lt \frac12$ و $0$ برای $\frac12\lt x\lt 1$. جواب و دمای حالت پایدار را بیابید.
+<ol class="steps">
+<li><b>بررسی:</b> معادله همگن، هر دو شرط $u_x=0$ (عایق) همگن ✓.</li>
+<li><b>جداسازی:</b> $u=X(x)T(t)$ ⇐ $X''T=XT'$ ⇐ $\frac{X''}{X}=\frac{T'}{T}=-\lambda$ ⇐ $X''+\lambda X=0$ و $T'+\lambda T=0$.</li>
+<li><b>شرط مرزی:</b> $u_x(0,t)=X'(0)T(t)=0$ ⇐ $X'(0)=0$؛ به همین ترتیب $X'(1)=0$.</li>
+<li><b>مقدار ویژه (نویمان-نویمان، $L=1$):</b>
+ $\lambda\lt 0$: $X=C_1\cosh\beta x+C_2\sinh\beta x$، $X'(0)=C_2\beta=0$، $X'(1)=C_1\beta\sinh\beta=0$ ⇐ $C_1=0$: بدیهی.
+ $\lambda=0$: $X=C_1+C_2x$، $X'=C_2=0$ ⇐ $X_0=1$ ✓ (نگهش دار!).
+ $\lambda=\alpha^2$: $X'(0)=B\alpha=0$ ⇐ $B=0$؛ $X'(1)=-A\alpha\sin\alpha=0$ ⇐ $\alpha=n\pi$. پس $X_n=\cos n\pi x$، $\lambda_n=n^2\pi^2$.</li>
+<li><b>زمان:</b> $T_0'=0$ ⇐ $T_0=$ ثابت؛ $T_n=e^{-n^2\pi^2t}$.</li>
+<li><b>برهم‌نهی:</b> $$u(x,t)=a_0+\sum_{n=1}^\infty a_n\cos(n\pi x)\,e^{-n^2\pi^2t}$$.</li>
+<li><b>شرط اولیه:</b> $f(x)=a_0+\sum a_n\cos n\pi x$، سری کسینوسی نیم‌دامنه روی $(0,1)$:
+$$a_0=\int_0^1f\,dx=\int_0^{1/2}1\,dx=\frac12,$$
+$$a_n=2\int_0^1f(x)\cos n\pi x\,dx=2\int_0^{1/2}\cos n\pi x\,dx=2\Big[\frac{\sin n\pi x}{n\pi}\Big]_0^{1/2}=\frac{2\sin(n\pi/2)}{n\pi}.$$
+$\sin\frac{n\pi}2$ برای $n=1,2,3,4,5,\dots$ برابر $1,0,-1,0,1,\dots$ است: فقط $n$ فرد می‌ماند.</li>
+<li><b>جواب:</b>
+$$\boxed{u(x,t)=\frac12+\sum_{n=1}^\infty\frac{2\sin(n\pi/2)}{n\pi}\cos(n\pi x)\,e^{-n^2\pi^2t}=\frac12+\frac2\pi\Big(\cos\pi x\,e^{-\pi^2t}-\frac{\cos3\pi x}{3}e^{-9\pi^2t}+\frac{\cos5\pi x}{5}e^{-25\pi^2t}-\cdots\Big)}$$</li>
+<li><b>حالت پایدار:</b> وقتی $t\to\infty$ همه‌ی $e^{-n^2\pi^2t}\to0$، پس $\boxed{u_\infty=\frac12}$.</li>
+</ol></div>
+<div class="box tip"><div class="bt">چند بررسی که اعتماد می‌سازد</div>
+<ul>
+<li><b>پایستگی گرما:</b> میله عایق است، پس گرمای کل $\int_0^1u\,dx$ ثابت می‌ماند. در ابتدا $\frac12$ است، و دمای یکنواخت نهایی هم $\frac12$ ✓.</li>
+<li><b>وسط میله:</b> در $x=\frac12$، $\sin\frac{n\pi}2\cos\frac{n\pi}2=\frac12\sin n\pi=0$، پس $u(\frac12,t)=\frac12$ برای همه‌ی $t\gt 0$! (تقارن: $f-\frac12$ نسبت به وسط میله فرد است.) در $t=0$ سری در نقطه‌ی پرش به میانگین $\frac{1+0}{2}$ همگراست، همان چیزی که جلسه‌ی ۳ گفت.</li>
+<li><b>یک عدد:</b> $$u(0,0.1)\approx\frac12+\frac2\pi e^{-0.1\pi^2}\approx0.5+0.6366\times0.3727\approx0.737$$ (جمله‌ی بعدی حدود $-3\times10^{-5}$ است).</li>
+</ul></div>
+<div class="box mistake"><div class="bt">نکته: صورت سؤال منبع ناسازگار است</div>
+در متن سؤال نوشته «دمای نیمه‌ی راست ۰٫۵ واحد»، اما فرمول $f$ (و پاسخ‌نامه) مقدار صفر را گذاشته‌اند. ما طبق فرمول حل کردیم. نسخه‌ی «۰٫۵» را در تمرین ۴ حل می‌کنی (جواب: دمای نهایی $\frac34$). در امتحان اگر چنین ناسازگاری دیدی، فرضت را صریح بنویس.
+</div>
+</section>
+
+<!-- ============ 7 ============ -->
+<section id="steady">
+<h2><span class="num">۷</span> حالت پایا (دمای نهایی) <span class="tag core">هسته</span></h2>
+<p>«حالت پایا» یعنی جوابی که با زمان عوض نمی‌شود: $u_t=0$. در معادله‌ی حرارت این یعنی $u_{xx}=0$، پس دمای پایا یک <b>خط راست</b> $u_s=A+Bx$ است که شرط‌های مرزی را برآورده می‌کند. در مسائل همگن این جلسه:</p>
+<div class="tablewrap"><table>
+<thead><tr><th>شرط‌های مرزی</th><th>دمای نهایی</th><th>دلیل</th></tr></thead>
+<tbody>
+<tr><td>دو سر صفر</td><td>$0$</td><td>همه‌ی مدهای سینوسی میرا می‌شوند؛ خط با $u_s(0)=u_s(L)=0$ صفر است.</td></tr>
+<tr><td>یک سر صفر، یک سر عایق</td><td>$0$</td><td>گرما از سر صفر بیرون می‌رود؛ خط با $u_s(0)=0$، $u_s'(L)=0$ صفر است.</td></tr>
+<tr><td>دو سر عایق</td><td>$a_0=\frac1L\int_0^Lf\,dx$</td><td>مد ثابت $X_0=1$ میرا نمی‌شود؛ گرما جایی نمی‌رود و فقط یکنواخت پخش می‌شود.</td></tr>
+<tr><td>تناوبی (حلقه)</td><td>میانگین $f$ روی $(-L,L)$</td><td>باز هم مد ثابت.</td></tr>
+</tbody></table></div>
+<div class="box tip"><div class="bt">چرا گرمای کل در میله‌ی عایق ثابت است؟ (دو خط)</div>
+$$\frac{d}{dt}\int_0^Lu\,dx=\int_0^Lu_t\,dx=c^2\int_0^Lu_{xx}\,dx=c^2\big[u_x(L,t)-u_x(0,t)\big]=0$$. (قضیه‌ی اساسی حسابان: انتگرال مشتق، تفاضل مقدار تابع در دو سر است.)
+</div>
+<div class="box warn"><div class="bt">⚠ چقدر طول می‌کشد؟</div>
+کندترین مد غیرثابت تعیین می‌کند. در مسئله‌ی بخش ۶ کندترین مد $e^{-\pi^2t}$ است؛ بعد از $t=0.5$ این عدد حدود $0.007$ است، یعنی دما عملاً یکنواخت شده. مدهای بالاتر $e^{-9\pi^2t},e^{-25\pi^2t},\dots$ خیلی زودتر محو می‌شوند: به همین دلیل پرش اولیه در یک لحظه صاف می‌شود.
+</div>
+</section>
+
+<!-- ============ 8 ============ -->
+<section id="tcoef">
+<h2><span class="num">۸</span> ضریب وابسته به زمان: $u_{xx}=(t+1)u_t$ <span class="tag exam">امتحانی</span></h2>
+<div class="box ex"><div class="bt">مسئله‌ی امتحانی · تهران ۱۴۰۲/۲/۷ س۳ (۵ نمره)</div>
+با استفاده از روش جداسازی متغیرها، معادله‌ی زیر را حل کنید.
+$$u_{xx}-(t+1)u_t=0,\quad 0\le x\le1,\ t\ge1;\qquad u(0,t)=u(1,t)=0;\qquad u(x,1)=x.$$
+</div>
+<p>چیز تازه: ضریب $u_t$ ثابت نیست و زمان از $t=1$ شروع می‌شود. ولی <b>الگوریتم تغییری نمی‌کند</b>؛ فقط معادله‌ی $T$ کمی متفاوت می‌شود. جداسازی هنوز کار می‌کند چون ضریب $(t+1)$ فقط به $t$ وابسته است و می‌تواند سمت $t$ بماند.</p>
+<ol class="steps">
+<li><b>جداسازی:</b> $u=XT$ ⇐ $X''T=(t+1)XT'$. تقسیم بر $XT$:
+$$\frac{X''}{X}=\frac{(t+1)T'}{T}=-\lambda.$$</li>
+<li><b>مسئله‌ی $X$:</b> $X''+\lambda X=0$، $X(0)=X(1)=0$ (دیریکله-دیریکله، $L=1$) ⇐ $\lambda_n=n^2\pi^2$، $X_n=\sin n\pi x$.</li>
+<li><b>مسئله‌ی $T$:</b> $(t+1)T'=-n^2\pi^2T$ ⇐ $\frac{T'}{T}=-\frac{n^2\pi^2}{t+1}$. انتگرال:
+$$\ln T=-n^2\pi^2\ln(t+1)+C\ \Rightarrow\ T_n=C_n(t+1)^{-n^2\pi^2}.$$</li>
+<li><b>برهم‌نهی:</b> $u=\sum_{n=1}^\infty C_n(t+1)^{-n^2\pi^2}\sin n\pi x$. برای راحتی شرط اولیه در $t=1$، بهتر است بنویسیم
+$$u(x,t)=\sum_{n=1}^\infty b_n\Big(\frac{t+1}{2}\Big)^{-n^2\pi^2}\sin n\pi x,$$
+که در $t=1$ عامل زمانی برابر $1$ است. (این فقط تغییر نام ثابت است: $C_n=b_n2^{n^2\pi^2}$.)</li>
+<li><b>شرط اولیه:</b> $u(x,1)=\sum b_n\sin n\pi x=x$ ⇐ سری سینوسی $x$ روی $(0,1)$:
+$$b_n=2\int_0^1x\sin n\pi x\,dx=2\cdot\frac{(-1)^{n+1}}{n\pi}=\frac{2(-1)^{n+1}}{n\pi}.$$
+(انتگرال را در کادر جزءبه‌جزء بخش ۵ حساب کردیم.)</li>
+<li><b>جواب:</b>
+$$\boxed{u(x,t)=\sum_{n=1}^\infty\frac{2(-1)^{n+1}}{n\pi}\Big(\frac{t+1}{2}\Big)^{-n^2\pi^2}\sin(n\pi x),\qquad t\ge1}$$</li>
+</ol>
+<div class="box tip"><div class="bt">یادآوری از صفر: لگاریتم و توان</div>
+$\int\frac{dt}{t+1}=\ln(t+1)$ (برای $t+1\gt 0$). و $e^{a\ln y}=y^a$، پس $e^{-n^2\pi^2\ln(t+1)}=(t+1)^{-n^2\pi^2}$. همچنین $\big(\frac{t+1}{2}\big)^{-k}=2^k(t+1)^{-k}$.
+</div>
+<div class="box tip"><div class="bt">بررسی</div>
+هر جمله: $X_n''T_n=-n^2\pi^2X_nT_n$ و $$(t+1)X_nT_n'=(t+1)X_n\cdot\frac{-n^2\pi^2}{t+1}T_n=-n^2\pi^2X_nT_n$$ ⇐ برابرند ✓. دو سر: $\sin0=\sin n\pi=0$ ✓. در $t=1$ سری همان سری سینوسی $x$ است ✓. میرایی این‌جا <b>توانی</b> است نه نمایی: مثلاً $u(\frac12,3)\approx\frac2\pi\cdot2^{-\pi^2}\approx6.8\times10^{-4}$.
+</div>
+<div class="box mistake"><div class="bt">نکته: پاسخ‌نامه‌ی منبع ناقص است</div>
+در پاسخ‌نامه‌ی منبع حل در قدم محاسبه‌ی ضرایب نیمه‌کاره رها شده و پیش‌ضریب به‌شکل $(\frac12)^{n^2\pi^2}$ نوشته شده است. درستش، اگر با $(1+t)^{-n^2\pi^2}$ کار کنی، $C_n=2^{n^2\pi^2}\cdot\frac{2(-1)^{n+1}}{n\pi}$ است (با توان <b>مثبت</b> برای ۲). جواب بالا با sympy بررسی شده است.
+</div>
+<div class="box warn"><div class="bt">⚠ کِی جداسازی با ضریب متغیر کار می‌کند؟</div>
+اگر ضریب فقط تابع $t$ باشد و کنار $u_t$ باشد (مثل $(t+1)u_t$ یا $tu_t$ یا $e^{t}u_{xx}$) جداسازی مستقیم کار می‌کند. اگر ضریب به هر دو متغیر وابسته باشد (مثلاً $xt\,u_t$ در کنار $u_{xx}$) معمولاً با این روش جدا نمی‌شود. اگر خود $u$ با ضریب ثابت ظاهر شود ($u_t=u_{xx}-4u$)، جلسه‌ی ۸ تغییر متغیر $u=e^{at}w$ را نشان می‌دهد (البته جداسازی مستقیم هم جواب می‌دهد).
+</div>
+</section>
+
+<!-- ============ 9 ============ -->
+<section id="tool">
+<h2><span class="num">۹</span> ابزار: سرد شدن میله با سه نوع شرط مرزی <span class="tag core">تعاملی</span></h2>
+<p>سه مسئله‌ی این جلسه روی $L=1$ با $c=1$. زمان را جلو ببر و ببین (۱) پرش‌ها چطور فوراً صاف می‌شوند، (۲) دمای نهایی در هر حالت چیست، و (۳) گرمای کل کجا ثابت می‌ماند.</p>
+<div class="widget" id="w-heat3"></div>
+</section>
+
+<!-- ============ 10 ============ -->
+<section id="mistakes">
+<h2><span class="num">۱۰</span> دام‌های رایج</h2>
+<div class="box mistake"><div class="bt">✗ دام‌ها</div><ol>
+<li><b>فراموش کردن $X_0=1$ در نویمان-نویمان.</b> بدون جمله‌ی ثابت، دمای نهایی صفر می‌شود که با پایستگی گرما در میله‌ی عایق تناقض دارد.</li>
+<li><b>استفاده از $\frac{n\pi}{L}$ در شرط مختلط.</b> وقتی یک سر صفر و یک سر عایق است، $\frac{(2n-1)\pi}{2L}$ درست است. اگر $\sin n\pi x$ بنویسی، شرط $u_x(L)=0$ برقرار نیست.</li>
+<li><b>جا انداختن $c^2$ در نما:</b> $T_n=e^{-c^2\lambda_nt}$ نه $e^{-\lambda_nt}$. در $u_t=2u_{xx}$ نما $-2\lambda_nt$ است.</li>
+<li><b>ضریب سری اشتباه:</b> برای میله‌ی $(0,L)$ ضریب $\frac2L$ است (نه $\frac1L$ یا $\frac1\pi$). جمله‌ی ثابت کسینوسی $\frac1L\int f$ است (اگر $u=a_0+\cdots$ بنویسی).</li>
+<li><b>شرط اولیه در لحظه‌ی غلط:</b> وقتی زمان از $t=1$ شروع می‌شود (تهران ۱۴۰۲)، شرط را در $t=1$ اعمال کن، نه $t=0$.</li>
+<li><b>جداسازی با شرط مرزی ناهمگن:</b> اگر $u(0,t)=5$ است، $X(0)T(t)=5$ برای همه‌ی $t$ ممکن نیست مگر $T$ ثابت باشد. اول همگن کن (جلسه‌ی ۸).</li>
+<li><b>علامت ثابت جداسازی:</b> اگر $\frac{X''}{X}=+\lambda$ بگیری باید با $\lambda=-\alpha^2$ کار کنی؛ مهم نیست کدام قرارداد، مهم این است که در نهایت $X$ نوسانی (سینوس/کسینوس) و $T$ میرا باشد.</li>
+</ol></div>
+</section>
+
+<!-- ============ 11 ============ -->
+<section id="formulas">
+<h2><span class="num">۱۱</span> برگه‌ی فرمول این جلسه</h2>
+<div class="box thm"><div class="bt">از حفظ</div><ol>
+<li>$u_t=c^2u_{xx}$، $u=XT$ ⇐ $X''+\lambda X=0$، $T'+c^2\lambda T=0$، $T=e^{-c^2\lambda t}$.</li>
+<li>دیریکله-دیریکله: $\sin\frac{n\pi x}L$؛ نویمان-نویمان: $1,\cos\frac{n\pi x}L$؛ صفر-عایق: $\sin\frac{(2n-1)\pi x}{2L}$؛ عایق-صفر: $\cos\frac{(2n-1)\pi x}{2L}$.</li>
+<li>ضرایب: $\frac2L\int_0^Lf\,X_n\,dx$؛ جمله‌ی ثابت نویمان: $\frac1L\int_0^Lf\,dx$.</li>
+<li>$\int_0^1x\sin n\pi x\,dx=\frac{(-1)^{n+1}}{n\pi}$؛ $\cos n\pi=(-1)^n$؛ $\sin\frac{(2n-1)\pi}2=(-1)^{n+1}$.</li>
+<li>حالت پایا: $u_{xx}=0$ ⇐ خط. عایق: میانگین دمای اولیه. هر سر صفر: صفر.</li>
+<li>$(t+1)T'=-\lambda T$ ⇐ $T=(t+1)^{-\lambda}$.</li>
+</ol></div>
+</section>
+
+<!-- ============ 12 ============ -->
+<section id="ex">
+<h2><span class="num">۱۲</span> تمرین‌ها</h2>
+<div class="exercise"><div class="et">تمرین ۱ <span class="lvl">· سطح ۱</span></div>
+$u_t=4u_{xx}$ روی $(0,2)$، $u(0,t)=0$، $u_x(2,t)=0$، $u(x,0)=3\sin\frac{\pi x}{4}-\sin\frac{5\pi x}{4}$.
+<details><summary>راه‌حل</summary>
+<ol class="steps">
+<li>صفر-عایق با $L=2$: $X_n=\sin\frac{(2n-1)\pi x}{4}$، $\lambda_n=\frac{(2n-1)^2\pi^2}{16}$.</li>
+<li>$\frac{\pi x}4$ مد $n=1$ و $\frac{5\pi x}4$ مد $n=3$ است. پس $b_1=3$، $b_3=-1$، بقیه صفر (انتگرال لازم نیست).</li>
+<li>نماها: $c^2\lambda_1=4\cdot\frac{\pi^2}{16}=\frac{\pi^2}4$ و $c^2\lambda_3=4\cdot\frac{25\pi^2}{16}=\frac{25\pi^2}{4}$.</li>
+<li>$u=3\sin\frac{\pi x}4e^{-\pi^2t/4}-\sin\frac{5\pi x}4e^{-25\pi^2t/4}$.</li>
+</ol></details></div>
+
+<div class="exercise"><div class="et">تمرین ۲ <span class="lvl">· سطح ۲ · الهام از تهران ۱۴۰۳/۹/۱ س۳</span></div>
+$u_t=u_{xx}$ روی $(0,\pi)$، $u_x(0,t)=0$، $u(\pi,t)=0$، $u(x,0)=\cos\frac x2+\frac12\cos\frac{3x}2$. (همان توابع ویژه‌ی سؤال لاپلاس ۱۴۰۳، این بار در حرارت.)
+<details><summary>راه‌حل</summary>
+<ol class="steps">
+<li>عایق-صفر با $L=\pi$: $X_n=\cos\frac{(2n-1)x}{2}$، $\lambda_n=\frac{(2n-1)^2}{4}$. ($X'(0)=0$ ⇐ فقط کسینوس؛ $\cos\alpha\pi=0$ ⇐ $\alpha=\frac{2n-1}2$.)</li>
+<li>شرط اولیه دقیقاً مد $n=1$ و $n=2$ است: $b_1=1$، $b_2=\frac12$.</li>
+<li>$u=e^{-t/4}\cos\frac x2+\frac12e^{-9t/4}\cos\frac{3x}2$. بررسی: $u_x(0,t)=0$ چون $\sin0=0$؛ $u(\pi,t)=0$ چون $\cos\frac\pi2=\cos\frac{3\pi}2=0$ ✓.</li>
+</ol></details></div>
+
+<div class="exercise"><div class="et">تمرین ۳ <span class="lvl">· سطح ۲ · تهران ۱۳۸۹/۹/۲۹</span></div>
+$u_t=2u_{xx}$، $-1\lt x\lt 1$؛ $u(-1,t)=u(1,t)$، $u_x(-1,t)=u_x(1,t)$ (حلقه)؛ $u(x,0)=|x|$.
+<details><summary>راه‌حل</summary>
+<ol class="steps">
+<li>$u=XT$ ⇐ $X''+\lambda X=0$، $T'+2\lambda T=0$.</li>
+<li>$\lambda=\alpha^2$، $X=A\cos\alpha x+B\sin\alpha x$. $X(-1)=X(1)$ ⇐ $A\cos\alpha-B\sin\alpha=A\cos\alpha+B\sin\alpha$ ⇐ $2B\sin\alpha=0$. $X'(-1)=X'(1)$ ⇐ $A\alpha\sin\alpha+B\alpha\cos\alpha=-A\alpha\sin\alpha+B\alpha\cos\alpha$ ⇐ $2A\alpha\sin\alpha=0$. برای جواب ناصفر: $\sin\alpha=0$ ⇐ $\alpha=n\pi$، و $A,B$ هر دو آزادند. $\lambda=0$ هم $X=1$ می‌دهد.</li>
+<li>$$u=a_0+\sum(a_n\cos n\pi x+b_n\sin n\pi x)e^{-2n^2\pi^2t}$$: سری فوریه‌ی کامل با دوره‌ی ۲.</li>
+<li>$|x|$ زوج است ⇐ $b_n=0$. $a_0=\frac12\int_{-1}^1|x|dx=\frac12$. $$a_n=\int_{-1}^1|x|\cos n\pi x\,dx=2\int_0^1x\cos n\pi x\,dx=2\Big[\frac{x\sin n\pi x}{n\pi}+\frac{\cos n\pi x}{n^2\pi^2}\Big]_0^1=\frac{2((-1)^n-1)}{n^2\pi^2}$$.</li>
+<li>$$u=\frac12+\sum_{n=1}^\infty\frac{2((-1)^n-1)}{n^2\pi^2}\cos(n\pi x)e^{-2n^2\pi^2t}=\frac12-\frac4{\pi^2}\sum_{n\ \mathrm{odd}}\frac{\cos n\pi x}{n^2}e^{-2n^2\pi^2t}$$. دمای نهایی $\frac12$.</li>
+</ol></details></div>
+
+<div class="exercise"><div class="et">تمرین ۴ <span class="lvl">· سطح ۲ · نسخه‌ی متنی تهران ۱۳۸۹/۳/۲۰</span></div>
+همان میله‌ی عایق بخش ۶، ولی این بار طبق متن سؤال: دمای اولیه‌ی نیمه‌ی چپ ۱ و نیمه‌ی راست $0.5$.
+<details><summary>راه‌حل</summary>
+<ol class="steps">
+<li>توابع ویژه همان: $u=a_0+\sum a_n\cos n\pi x\,e^{-n^2\pi^2t}$.</li>
+<li>$a_0=\int_0^{1/2}1\,dx+\int_{1/2}^1\tfrac12dx=\frac12+\frac14=\frac34$.</li>
+<li>$$a_n=2\Big[\int_0^{1/2}\cos n\pi x\,dx+\frac12\int_{1/2}^1\cos n\pi x\,dx\Big]=2\Big[\frac{\sin(n\pi/2)}{n\pi}+\frac12\cdot\frac{0-\sin(n\pi/2)}{n\pi}\Big]=\frac{\sin(n\pi/2)}{n\pi}$$.</li>
+<li>$$u=\frac34+\sum_{n=1}^\infty\frac{\sin(n\pi/2)}{n\pi}\cos(n\pi x)e^{-n^2\pi^2t}$$؛ دمای پایدار $\frac34$. (میان‌بر: $f_{\text{new}}=\frac12+\frac12f_{\text{old}}$، پس جواب هم $\frac12+\frac12u_{\text{old}}$.)</li>
+</ol></details></div>
+
+<div class="exercise"><div class="et">تمرین ۵ <span class="lvl">· سطح ۲</span></div>
+$u_{xx}=t\,u_t$ برای $t\ge1$، $0\lt x\lt \pi$؛ $u(0,t)=u(\pi,t)=0$؛ $u(x,1)=\sin x+\frac12\sin3x$. (هم‌خانواده‌ی تهران ۱۴۰۲.)
+<details><summary>راه‌حل</summary>
+<ol class="steps">
+<li>$\frac{X''}{X}=\frac{tT'}{T}=-\lambda$؛ دیریکله روی $(0,\pi)$: $X_n=\sin nx$، $\lambda_n=n^2$.</li>
+<li>$tT'=-n^2T$ ⇐ $\ln T=-n^2\ln t+C$ ⇐ $T_n=t^{-n^2}$ (که در $t=1$ برابر ۱ است؛ دیگر نیازی به تقسیم بر ۲ نیست).</li>
+<li>$u=t^{-1}\sin x+\frac12t^{-9}\sin3x$.</li>
+</ol></details></div>
+
+<div class="exercise"><div class="et">تمرین ۶ <span class="lvl">· سطح ۳ · تهران ۱۳۹۰/۲/۱ س۴ (شرط رابین)</span></div>
+$u_t=c^2u_{xx}$ روی $(0,L)$؛ $u(0,t)=0$، $u_x(L,t)+hu(L,t)=0$ ($h\gt 0$ ثابت)؛ $u(x,0)=f(x)$.
+<details><summary>راه‌حل</summary>
+<ol class="steps">
+<li>$X''+\lambda X=0$، $X(0)=0$، $X'(L)+hX(L)=0$. با $\lambda=\mu^2$: $X=B\sin\mu x$.</li>
+<li>$B\mu\cos\mu L+hB\sin\mu L=0$ ⇐ $\tan\mu L=-\frac{\mu}{h}$. با $\alpha=\mu L$: $\tan\alpha=-\frac{\alpha}{hL}$. این معادله فرمول بسته ندارد؛ ریشه‌های مثبتش $\alpha_1\lt \alpha_2\lt \cdots$ را (محل برخورد نمودار $\tan\alpha$ با خط $-\frac{\alpha}{hL}$) در نظر می‌گیریم. مثلاً برای $hL=1$: $\alpha_1\approx2.029$، $\alpha_2\approx4.913$، $\alpha_3\approx7.979$.</li>
+<li>$\mu_n=\alpha_n/L$، $X_n=\sin\mu_nx$، $T_n=e^{-c^2\mu_n^2t}$.</li>
+<li>توابع $\sin\mu_nx$ هنوز متعامدند (قضیه‌ی اشتورم-لیوویل)، ولی نُرم آن‌ها $\frac L2$ نیست:
+$$u=\sum_{n=1}^\infty A_ne^{-c^2\mu_n^2t}\sin\mu_nx,\qquad A_n=\frac{\int_0^Lf(x)\sin\mu_nx\,dx}{\int_0^L\sin^2\mu_nx\,dx}=\frac{\int_0^Lf\sin\mu_nx\,dx}{\frac L2-\frac{\sin2\mu_nL}{4\mu_n}}.$$</li>
+</ol></details></div>
+
+<div class="exercise"><div class="et">تمرین ۷ <span class="lvl">· سطح ۱</span></div>
+در مثال بخش ۳ (صفر-عایق، دمای اولیه $u_0$)، با $L=1$ و $c=1$: بعد از گذشت زمان کافی، دمای سر عایق تقریباً چه تابعی از $t$ است؟ چه وقت به $\frac{u_0}{10}$ می‌رسد؟
+<details><summary>راه‌حل</summary>
+فقط مد اول می‌ماند: $u(1,t)\approx\frac{4u_0}{\pi}\sin\frac\pi2e^{-\pi^2t/4}=\frac{4u_0}\pi e^{-\pi^2t/4}$. شرط $\frac{4}{\pi}e^{-\pi^2t/4}=\frac1{10}$ ⇐ $t=\frac4{\pi^2}\ln\frac{40}{\pi}\approx0.405\times2.544\approx1.03$. (جمله‌ی بعدی در این لحظه از مرتبه‌ی $e^{-9\pi^2\cdot1.03/4}\approx10^{-10}$ است، پس تقریب عالی است.)
+</details></div>
+
+<div class="exercise"><div class="et">تمرین ۸ <span class="lvl">· سطح ۲ · تهران ۱۴۰۲/۲/۷ (ادامه)</span></div>
+در مسئله‌ی بخش ۸، $u(\frac12,t)$ را برای $t$ بزرگ تقریب بزن و نشان بده جمله‌ی دوم ناچیز است.
+<details><summary>راه‌حل</summary>
+$u(\frac12,t)=\sum\frac{2(-1)^{n+1}}{n\pi}\sin\frac{n\pi}2\big(\frac{t+1}2\big)^{-n^2\pi^2}$. جمله‌های زوج صفرند ($\sin n\pi/2=0$). $n=1$: $\frac2\pi\big(\frac{t+1}2\big)^{-\pi^2}$. $n=3$: $\frac{2}{3\pi}\cdot(-1)\cdot\big(\frac{t+1}{2}\big)^{-9\pi^2}$. نسبت جمله‌ی سوم به اول $\frac13\big(\frac{t+1}2\big)^{-8\pi^2}$ است؛ در $t=3$ این $\frac13\cdot2^{-8\pi^2}\approx6\times10^{-25}$ است. پس $u(\frac12,3)\approx\frac2\pi2^{-\pi^2}\approx6.8\times10^{-4}$.
+</details></div>
+</section>
+
+<section id="quiz">
+<h2><span class="num">۱۳</span> تست</h2>
+<div class="quiz"></div>
+</section>
+</main>
+<script>
+const R=String.raw;
+window.QUIZ=[
+ {q:R`میله با $u(0,t)=0$ و $u_x(L,t)=0$. توابع ویژه:`, o:[R`$\sin\frac{(2n-1)\pi x}{2L}$`,R`$\sin\frac{n\pi x}{L}$`,R`$\cos\frac{n\pi x}{L}$`,R`$\cos\frac{(2n-1)\pi x}{2L}$`], a:0, e:R`سر صفر در $x=0$ ⇐ سینوس؛ دو سر ناهم‌نوع ⇐ $\cos\alpha L=0$ ⇐ $\alpha=\frac{(2n-1)\pi}{2L}$.`},
+ {q:`«دو سر میله عایق است» یعنی:`, o:[R`$u_x(0,t)=u_x(L,t)=0$`,R`$u(0,t)=u(L,t)=0$`,R`$u_t=0$`,R`$u(x,0)=0$`], a:0, e:`شار گرما با شیب دما متناسب است؛ شار صفر یعنی شیب صفر.`},
+ {q:R`$u_t=3u_{xx}$ روی $(0,\pi)$ با دو سر صفر. جزء زمانی مد $n$:`, o:[R`$e^{-3n^2t}$`,R`$e^{-n^2t}$`,R`$e^{-9n^2t}$`,R`$\cos(3n^2t)$`], a:0, e:R`$T'=-c^2\lambda_nT$ با $c^2=3$، $\lambda_n=n^2$.`},
+ {q:R`میله‌ی عایق روی $(0,2)$ با $u(x,0)=x$. دمای نهایی:`, o:[R`$1$`,R`$0$`,R`$2$`,R`$\frac12$`], a:0, e:R`میانگین: $\frac12\int_0^2x\,dx=1$.`},
+ {q:R`در $u_{xx}=(t+1)u_t$ جزء زمانی مد با $\lambda_n=n^2\pi^2$:`, o:[R`$(t+1)^{-n^2\pi^2}$`,R`$e^{-n^2\pi^2t}$`,R`$e^{-n^2\pi^2(t+1)}$`,R`$(t+1)^{n^2\pi^2}$`], a:0, e:R`$\frac{T'}{T}=-\frac{\lambda}{t+1}$ ⇐ $\ln T=-\lambda\ln(t+1)$.`},
+ {q:R`کدام مقدار ویژه را در نویمان-نویمان نباید فراموش کرد؟`, o:[R`$\lambda=0$ با $X=1$`,R`$\lambda=-1$`,R`$\lambda=\frac{\pi^2}{4}$`,`هیچ‌کدام`], a:0, e:`مد ثابت همان دمای نهایی است.`},
+ {q:R`میله‌ی دیریکله روی $(0,\pi)$، $c=1$، $u(x,0)=\sin x$. مقدار $u(\frac\pi2,\ln2)$:`, o:[R`$\frac12$`,R`$1$`,R`$\ln2$`,R`$\frac14$`], a:0, e:R`$u=\sin x\,e^{-t}$ و $e^{-\ln2}=\frac12$.`},
+ {q:R`ضریب $b_n$ سری سینوسی $f$ روی $(0,L)$ برای شرط مختلط صفر-عایق:`, o:[R`$\frac2L\int_0^Lf\sin\frac{(2n-1)\pi x}{2L}dx$`,R`$\frac1L\int_0^Lf\sin\frac{(2n-1)\pi x}{2L}dx$`,R`$\frac4L\int_0^Lf\sin\frac{n\pi x}{2L}dx$`,R`$\frac2L\int_0^Lf\sin\frac{n\pi x}{L}dx$`], a:0, e:R`$\int_0^L\sin^2\frac{(2n-1)\pi x}{2L}dx=\frac L2$.`},
+ {q:R`حالت پایای $u_t=u_{xx}$ (بدون توجه به شرط مرزی) چه شکلی دارد؟`, o:[`خط راست`,`سهمی`,`سینوسی`,`نمایی`], a:0, e:R`$u_t=0$ ⇐ $u''=0$.`},
+];
+window.PAGE_INIT=function(ML){
+  const el=document.getElementById("w-heat3"); if(!el) return; const {h,slider,css,Plot}=ML;
+  let mode=0, tau=0.006; const N=150, PI=Math.PI;
+  const M=[
+    {name:"دو سر عایق، دمای اولیه‌ی پله (تهران ۱۳۸۹)", f:x=>x<0.5?1:0,
+     u:(x,t)=>{let s=0.5; for(let n=1;n<=N;n++) s+=2*Math.sin(n*PI/2)/(n*PI)*Math.cos(n*PI*x)*Math.exp(-n*n*PI*PI*t); return s;}, fin:"۰٫۵ (میانگین)"},
+    {name:"چپ صفر، راست عایق، دمای اولیه ۱ (مثال بخش ۳)", f:x=>1,
+     u:(x,t)=>{let s=0; for(let n=1;n<=N;n++){const k=(2*n-1)*PI/2; s+=4/((2*n-1)*PI)*Math.sin(k*x)*Math.exp(-k*k*t);} return s;}, fin:"صفر"},
+    {name:"دو سر صفر، دمای اولیه ۱", f:x=>1,
+     u:(x,t)=>{let s=0; for(let n=1;n<=N;n+=2) s+=4/(n*PI)*Math.sin(n*PI*x)*Math.exp(-n*n*PI*PI*t); return s;}, fin:"صفر"},
+  ];
+  el.innerHTML='<div class="wt">🔧 ابزار: جواب سری معادله‌ی حرارت روی میله‌ی [0,1]</div><div class="wd">خاکستری: دمای اولیه. رنگی: u(x,t) با ۱۵۰ جمله. خط‌چین: دمای نهایی.</div>';
+  const cv=h("canvas",{class:"wide"}); el.append(cv); const c=h("div",{class:"controls"}); el.append(c); const out=h("div",{class:"readout"}); el.append(out);
+  const sel=h("select"); M.forEach((o,i)=>{const op=h("option",{value:i}); op.textContent=o.name; sel.append(op);}); sel.onchange=()=>{mode=+sel.value;draw();};
+  const lb=h("label"); lb.append("مسئله: ",sel);
+  c.append(lb, slider("t",0,0.6,0.002,tau,v=>{tau=v;draw();}, v=>v.toFixed(3)));
+  function draw(){
+    const o=M[mode], xs=[]; for(let i=0;i<=300;i++) xs.push(i/300);
+    const P=new Plot(cv,[0,1],[-0.1,1.25]); P.axes("x","u",{xstep:0.1,ystep:0.25});
+    P.line(xs.map(x=>[x,o.f(x)]),css("--ink-3"),1.3);
+    P.hline(mode===0?0.5:0,css("--plot-c2"));
+    const t=Math.max(tau,1e-4); const ys=xs.map(x=>o.u(x,t));
+    P.line(xs.map((x,i)=>[x,ys[i]]),css("--plot-c1"),2.4);
+    let heat=0; for(let i=0;i<300;i++) heat+=(ys[i]+ys[i+1])/600;
+    const L=s=>'<bdi dir="ltr">'+s+'</bdi>';
+    out.innerHTML=L("t = "+tau.toFixed(3))+" ، "+L("u(0,t) = "+ys[0].toFixed(4))+" ، "+L("u(1,t) = "+ys[300].toFixed(4))+" ، گرمای کل "+L("∫u dx ≈ "+heat.toFixed(4))+"<br>دمای نهایی این مسئله: "+o.fin+(mode===0?" ؛ گرمای کل ثابت می‌ماند چون هر دو سر عایق‌اند.":" ؛ گرما از سرِ صفر بیرون می‌رود و گرمای کل کم می‌شود.");
+  }
+  ML.onResize(el,draw); draw();
+};
+</script>
+</body>
+</html>

@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>جلسه ۱۰ · موج ناهمگن و حالت‌های خاص</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css"><link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/katex/katex.min.js"></script><script defer src="assets/katex/auto-render.min.js"></script><script defer src="assets/app.js"></script>
+<style>main{contain:paint}.tablewrap{contain:paint}@media (max-width:640px){.topbar a.home{white-space:normal;min-width:0;font-size:.9em}}</style>
+</head>
+<body data-session="10">
+<main>
+<section class="hero">
+  <div class="kicker">جلسه‌ی ۱۰ · بخش ج: معادلات دیفرانسیل پاره‌ای</div>
+  <h1>موج ناهمگن و حالت‌های خاص</h1>
+  <p class="lead">سؤال آخر تقریباً همه‌ی میان‌ترم‌های اخیر تهران (۱۴۰۱/۹/۱۰، ۱۴۰۲/۲/۷، ۱۴۰۴/۲/۹) یک «معادله‌ی موج ناهمگن» است: یا خود معادله یک جمله‌ی منبع (نیروی خارجی) دارد، یا شرط‌های مرزی صفر نیستند، یا هر دو. دستورالعمل همیشه یکی است: (۱) مرز را با یک تابع ساده همگن کن، (۲) جواب را بر حسب توابع ویژه بسط بده، (۳) برای هر مد یک معادله‌ی دیفرانسیل معمولی $T''+\omega^2T=q(t)$ حل کن. در آخر هم معادله‌هایی را می‌بینیم که ظاهرشان شبیه موج است ولی رفتارشان فرق دارد (مثل $u_{tt}+9u_{xx}=u$).</p>
+  <div class="meta"><span>زمان پیشنهادی: ۱۵۰ دقیقه</span><span>پیش‌نیاز: جلسه‌ی ۹ (موج همگن) و جلسه‌ی ۸ (روش مشابه برای گرما)</span></div>
+  <div class="goals"><b>بعد از این جلسه باید بتوانی:</b><ul>
+    <li>معادله‌ی موج با جمله‌ی منبع $F(x,t)$ را با بسط ویژه‌تابعی حل کنی (سؤال ۱۴۰۴/۲/۹).</li>
+    <li>معادله‌ی $T''+\omega^2T=q(t)$ را برای $q$ ثابت، چندجمله‌ای، سینوسی و حالت <b>تشدید</b> حل کنی.</li>
+    <li>برای شرط مرزی ناهمگن (دیریکله، نویمان، مخلوط) تابع انتقال مناسب $v(x,t)$ را بسازی (سؤال ۱۴۰۱/۹/۱۰).</li>
+    <li>مسئله‌ای با منبع و مرز ناهمگن را با هم حل کنی (سؤال ۱۴۰۲/۲/۷) و خطای پاسخ‌نامه را تشخیص دهی.</li>
+    <li>معادله‌های «حالت خاص» مثل $u_{tt}+9u_{xx}=u$ را با جداسازی درست حل کنی.</li></ul></div>
+  <nav class="toc"></nav>
+</section>
+
+<section id="method">
+<h2><span class="num">۱</span> منبع در معادله: بسط ویژه‌تابعی <span class="tag exam">امتحانی</span></h2>
+<div class="box ex"><div class="bt">مسئله‌ی امتحانی · میان‌ترم دانشگاه تهران ۱۴۰۴/۲/۹، سؤال ۳ (۵ نمره)</div>
+معادله‌ی موج ناهمگن زیر را حل کنید:
+$$u_{xx}=u_{tt}+\sin(3\pi t)+\cos(3\pi x),\qquad 0&lt;x&lt;1,\ t&gt;0$$
+$$u(x,0)=u_t(x,0)=0,\qquad u_x(0,t)=u_x(1,t)=0.$$
+</div>
+<p><b>چرا جداسازی مستقیم کار نمی‌کند؟</b> اگر $u=X(x)T(t)$ بگذاری، جمله‌ی $\sin3\pi t+\cos3\pi x$ اجازه نمی‌دهد متغیرها را جدا کنی. ولی شرط‌های مرزی <b>همگن</b>اند (صفر)، پس هنوز می‌دانیم «توابع ویژه» کدام‌اند: همان‌هایی که مسئله‌ی همگن (بدون منبع) می‌داد.</p>
+<div class="box thm"><div class="bt">دستورالعمل بسط ویژه‌تابعی (برای $u_{tt}=c^2u_{xx}+F(x,t)$ با مرز همگن)</div><ol>
+<li>از شرط مرزی، توابع ویژه $X_n$ را از جدول جلسه‌ی ۹ بردار (نویمان ⇐ $1,\cos\frac{n\pi x}L$؛ دیریکله ⇐ $\sin\frac{n\pi x}L$؛ …).</li>
+<li>بنویس $u=\sum T_n(t)X_n(x)$ (ضریب‌ها حالا تابع $t$اند، نه عدد) و منبع را هم بسط بده: $F=\sum q_n(t)X_n(x)$.</li>
+<li>جای‌گذاری و مقایسه‌ی ضرایب: $T_n''+\omega_n^2T_n=q_n(t)$ با $\omega_n=c\alpha_n$.</li>
+<li>شرط‌های اولیه: $T_n(0)$ = ضریب $X_n$ در $u(x,0)$، و $T_n'(0)$ = ضریب $X_n$ در $u_t(x,0)$.</li>
+<li>هر ODE را حل کن (همگن + خصوصی) و ثابت‌ها را از شرط اولیه بگیر. جمع بزن.</li></ol></div>
+<p>نکته‌ی طلایی امتحان: معمولاً منبع و داده‌های اولیه فقط <b>چند مد</b> را تحریک می‌کنند؛ برای بقیه‌ی $n$ها $q_n=0$ و $T_n(0)=T_n'(0)=0$ ⇐ $T_n\equiv0$. پس جواب چند جمله‌ی محدود است.</p>
+
+<p><b>حل کامل سؤال ۱۴۰۴/۲/۹:</b></p>
+<ol>
+<li><b>توابع ویژه.</b> $u_x=0$ در دو سر، $L=1$ ⇐ $X_n=\cos n\pi x$، $n=0,1,2,\dots$ و $c=1$ ⇐ $\omega_n=n\pi$.</li>
+<li><b>بسط منبع.</b> معادله را به شکل $u_{tt}=u_{xx}-\sin3\pi t-\cos3\pi x$ بنویس. منبع $-\sin3\pi t-\cos3\pi x$ همین الان بر حسب $\cos n\pi x$ است: $\sin3\pi t$ ضریب مد $n=0$ (چون $\cos0=1$) و $\cos3\pi x$ مد $n=3$ است. پس $q_0=-\sin3\pi t$، $q_3=-1$، بقیه صفر.</li>
+<li><b>جای‌گذاری.</b> $u=\sum T_n\cos n\pi x$ ⇐ $u_{xx}=\sum(-n^2\pi^2)T_n\cos n\pi x$. در معادله: $\sum[T_n''+n^2\pi^2T_n]\cos n\pi x=-\sin3\pi t-\cos3\pi x$.</li>
+<li><b>شرط اولیه.</b> $u(x,0)=0$ و $u_t(x,0)=0$ ⇐ برای همه‌ی $n$: $T_n(0)=0$، $T_n'(0)=0$.</li>
+<li><b>مد $n=0$:</b> $T_0''=-\sin3\pi t$. دو بار انتگرال: $T_0'=\frac{\cos3\pi t}{3\pi}+C_1$، $T_0=\frac{\sin3\pi t}{9\pi^2}+C_1t+C_2$. $T_0(0)=C_2=0$؛ $T_0'(0)=\frac1{3\pi}+C_1=0$ ⇐ $C_1=-\frac1{3\pi}$:
+$$T_0=\frac{\sin3\pi t}{9\pi^2}-\frac{t}{3\pi}.$$</li>
+<li><b>مد $n=3$:</b> $T_3''+9\pi^2T_3=-1$. همگن: $A\cos3\pi t+B\sin3\pi t$. خصوصی ثابت: $T_p=k$ ⇐ $9\pi^2k=-1$ ⇐ $k=-\frac1{9\pi^2}$. $T_3(0)=A-\frac1{9\pi^2}=0$ ⇐ $A=\frac1{9\pi^2}$؛ $T_3'(0)=3\pi B=0$ ⇐ $B=0$:
+$$T_3=\frac{\cos3\pi t-1}{9\pi^2}.$$</li>
+<li><b>بقیه‌ی $n$:</b> $T_n''+n^2\pi^2T_n=0$ با شرط اولیه‌ی صفر ⇐ $T_n=0$.</li>
+<li>$$\boxed{u(x,t)=\frac{\cos3\pi t-1}{9\pi^2}\cos3\pi x+\frac{\sin3\pi t}{9\pi^2}-\frac{t}{3\pi}}$$</li>
+<li><b>بررسی</b> (با sympy هم انجام شد): $u_{xx}=-\frac{\cos3\pi t-1}{9\pi^2}\cdot9\pi^2\cos3\pi x=-(\cos3\pi t-1)\cos3\pi x$. $u_{tt}=-\cos3\pi t\cos3\pi x-\sin3\pi t$. پس $u_{tt}+\sin3\pi t+\cos3\pi x=-\cos3\pi t\cos3\pi x+\cos3\pi x=u_{xx}$ ✓.</li>
+</ol>
+<div class="box warn"><div class="bt">مراقب علامت</div>اول معادله را دقیقاً به شکل $u_{tt}=c^2u_{xx}+F$ بنویس و $F$ را با علامتش بردار. این‌جا $u_{xx}=u_{tt}+\sin3\pi t+\cos3\pi x$ یعنی $F=-\sin3\pi t-\cos3\pi x$. اشتباه علامت، جواب را قرینه می‌کند.</div>
+</section>
+
+<section id="ode">
+<h2><span class="num">۲</span> معادله‌ی واداشته‌ی $T''+\omega^2T=q(t)$ و تشدید <span class="tag core">هسته</span></h2>
+<div class="box tip"><div class="bt">یادآوری از صفر: ضرایب نامعین (جلسه‌ی ۲)</div>
+جواب کلی = جواب همگن $A\cos\omega t+B\sin\omega t$ + یک جواب خصوصی $T_p$. شکل $T_p$ را از روی شکل $q$ حدس بزن و ضرایبش را با جای‌گذاری پیدا کن. <b>ثابت‌های $A,B$ را آخر کار، روی جواب کلی، از $T(0)$ و $T'(0)$ تعیین کن</b> (نه روی جواب همگن تنها).
+<div class="tablewrap"><table>
+<tr><th>$q(t)$</th><th>حدس $T_p$</th><th>نتیجه</th></tr>
+<tr><td>ثابت $k$</td><td>$a$</td><td>$T_p=\frac{k}{\omega^2}$</td></tr>
+<tr><td>$k_0+k_1t$</td><td>$a+bt$</td><td>$T_p=\frac{k_0+k_1t}{\omega^2}$</td></tr>
+<tr><td>$\sin\beta t$ با $\beta\ne\omega$</td><td>$a\sin\beta t$</td><td>$T_p=\frac{\sin\beta t}{\omega^2-\beta^2}$</td></tr>
+<tr><td>$\sin\omega t$ (تشدید)</td><td>$t(a\cos\omega t+b\sin\omega t)$</td><td>$T_p=-\frac{t\cos\omega t}{2\omega}$</td></tr>
+<tr><td>هر $q$ وقتی $\omega=0$ (مد صفر نویمان)</td><td>—</td><td>دو بار انتگرال بگیر</td></tr>
+</table></div>
+قاعده‌ی کلی: اگر حدس اولیه خودش جواب همگن باشد، آن را در $t$ ضرب کن.</div>
+<div class="box thm"><div class="bt">فرمول آماده (شرط اولیه‌ی صفر)</div>
+$T''+\omega^2T=\sin\beta t$، $T(0)=T'(0)=0$:
+$$\beta\ne\omega:\ T=\frac{\sin\beta t-\frac\beta\omega\sin\omega t}{\omega^2-\beta^2},\qquad \beta=\omega:\ T=\frac{\sin\omega t-\omega t\cos\omega t}{2\omega^2}.$$
+فرمول کلی (دوهامل) برای هر $q$: $T(t)=T(0)\cos\omega t+\frac{T'(0)}{\omega}\sin\omega t+\frac1\omega\int_0^t\sin\omega(t-\tau)\,q(\tau)\,d\tau$.</div>
+<div class="box ex"><div class="bt">مثال ۱۰.۱ (مثال آموزشی) · تشدید در یک تار</div>
+$u_{tt}=u_{xx}+\sin x\sin t$، $0&lt;x&lt;\pi$، $u(0,t)=u(\pi,t)=0$، $u(x,0)=u_t(x,0)=0$.
+<ol>
+<li>دیریکله ⇐ $X_n=\sin nx$، $\omega_n=n$. منبع فقط مد $n=1$ را دارد: $q_1=\sin t$.</li>
+<li>$T_1''+T_1=\sin t$: فرکانس نیرو ($\beta=1$) <b>برابر</b> فرکانس طبیعی ($\omega_1=1$) است ⇐ تشدید.</li>
+<li>حدس $T_p=t(a\cos t+b\sin t)$. مشتق دوم: $T_p''=-2a\sin t+2b\cos t-t(a\cos t+b\sin t)$ ⇐ $T_p''+T_p=-2a\sin t+2b\cos t=\sin t$ ⇐ $a=-\frac12$، $b=0$.</li>
+<li>$T_1=A\cos t+B\sin t-\frac t2\cos t$؛ $T_1(0)=A=0$؛ $T_1'(0)=B-\frac12=0$ ⇐ $B=\frac12$.</li>
+<li>$$u=\frac{\sin t-t\cos t}{2}\,\sin x.$$ دامنه با $\frac t2$ <b>بی‌کران رشد می‌کند</b>: این همان پدیده‌ی تشدید است (پل تاکوما، شکستن لیوان با صدا).</li>
+<li>مقایسه: اگر منبع $\sin x\sin2t$ بود ($\beta=2\ne1$): $T_1=\frac{2\sin t-\sin2t}{3}$، که کران‌دار است.</li>
+</ol></div>
+<div class="widget" id="w-res"></div>
+</section>
+
+<section id="bc">
+<h2><span class="num">۳</span> شرط مرزی ناهمگن: تابع انتقال $v$ <span class="tag exam">امتحانی</span></h2>
+<div class="box ex"><div class="bt">مسئله‌ی امتحانی · میان‌ترم دانشگاه تهران ۱۴۰۱/۹/۱۰، سؤال ۵ (۵ نمره)</div>
+معادله‌ی موج غیرهمگن زیر را حل کنید:
+$$u_{xx}-u_{tt}=\frac{t^2}{2}-\frac{x^2}{2}-x,\qquad x\in[0,1],\ t&gt;0$$
+$$u_x(0,t)=\frac{t^2}{2},\quad u_x(1,t)=t^2,\quad u(x,0)=0,\quad u_t(x,0)=\cos^4\pi x.$$
+</div>
+<p><b>ایده.</b> بسط ویژه‌تابعی فقط وقتی کار می‌کند که مرز <b>همگن</b> باشد (چون هر $X_n$ شرط مرزی صفر دارد، مجموعشان هم دارد). پس یک تابع ساده‌ی $v(x,t)$ پیدا کن که <b>فقط</b> شرط‌های مرزی را برآورده کند، و بنویس $u=v+w$. آن‌وقت $w$ مرز صفر دارد.</p>
+<div class="box thm"><div class="bt">جدول انتخاب $v$ روی $(0,L)$</div>
+<div class="tablewrap"><table>
+<tr><th>شرط‌ها</th><th>$v(x,t)$</th></tr>
+<tr><td>$u(0,t)=a(t)$، $u(L,t)=b(t)$</td><td>$a(t)+\frac{b(t)-a(t)}{L}x$</td></tr>
+<tr><td>$u_x(0,t)=p(t)$، $u_x(L,t)=q(t)$</td><td>$\frac{q(t)-p(t)}{2L}x^2+p(t)\,x$</td></tr>
+<tr><td>$u(0,t)=a(t)$، $u_x(L,t)=q(t)$</td><td>$a(t)+q(t)\,x$</td></tr>
+<tr><td>$u_x(0,t)=p(t)$، $u(L,t)=b(t)$</td><td>$b(t)+p(t)(x-L)$</td></tr>
+</table></div>
+<b>چرا برای دو نویمان $x^2$؟</b> یک تابع خطی $\alpha x+\beta$ در همه‌جا یک شیب دارد و نمی‌تواند در دو سر دو شیب متفاوت $p\ne q$ داشته باشد. با $v=ax^2+bx$: $v_x=2ax+b$ ⇐ $v_x(0)=b=p$، $v_x(L)=2aL+p=q$.</div>
+<p>بعد از انتخاب $v$، سه چیز برای $w=u-v$ تغییر می‌کند:</p>
+$$w_{tt}-c^2w_{xx}=F-(v_{tt}-c^2v_{xx}),\qquad w(x,0)=f-v(x,0),\qquad w_t(x,0)=g-v_t(x,0).$$
+<p><b>حل کامل سؤال ۱۴۰۱/۹/۱۰:</b></p>
+<ol>
+<li><b>انتخاب $v$.</b> دو نویمان با $p=\frac{t^2}2$، $q=t^2$، $L=1$: $v=ax^2+bx$ با $b=\frac{t^2}{2}$ و $2a+\frac{t^2}2=t^2$ ⇐ $a=\frac{t^2}{4}$:
+$$v=\frac{t^2}{4}x^2+\frac{t^2}{2}x.$$</li>
+<li><b>مشتق‌های $v$.</b> $v_{xx}=2a=\frac{t^2}{2}$؛ $v_{tt}=\frac{d^2a}{dt^2}x^2+\frac{d^2b}{dt^2}x=\frac12x^2+x$.</li>
+<li><b>معادله‌ی $w$.</b> $u_{xx}-u_{tt}=(w_{xx}-w_{tt})+\frac{t^2}2-\frac{x^2}2-x$. این باید برابر $\frac{t^2}{2}-\frac{x^2}{2}-x$ باشد ⇐ $\boxed{w_{xx}=w_{tt}}$. همه‌ی منبع خورده شد! (طراح سؤال منبع را دقیقاً طوری ساخته که با این $v$ حذف شود. در امتحان اگر بعد از جای‌گذاری چیز ساده‌ای ماند، علامت خوبی است.)</li>
+<li><b>مرز و شرط اولیه‌ی $w$.</b> $w_x(0,t)=w_x(1,t)=0$. $v(x,0)=0$ و $v_t=\frac t2x^2+tx$ ⇐ $v_t(x,0)=0$. پس $w(x,0)=0$ و $w_t(x,0)=\cos^4\pi x$.</li>
+<li><b>توابع ویژه.</b> نویمان روی $(0,1)$، $c=1$ ⇐ $w=A_0+B_0t+\sum_{n\ge1}[A_n\cos n\pi t+B_n\sin n\pi t]\cos n\pi x$. از $w(x,0)=0$ ⇐ همه‌ی $A$ها صفر.</li>
+<li><b>$\cos^4$ بر حسب کسینوس‌ها.</b> $\cos^2\theta=\frac{1+\cos2\theta}{2}$ ⇐ $\cos^4\theta=\frac{1+2\cos2\theta+\cos^22\theta}{4}=\frac{1+2\cos2\theta+\frac{1+\cos4\theta}{2}}{4}=\frac38+\frac12\cos2\theta+\frac18\cos4\theta$.</li>
+<li><b>تطبیق سرعت.</b> $w_t(x,0)=B_0+\sum n\pi B_n\cos n\pi x=\frac38+\frac12\cos2\pi x+\frac18\cos4\pi x$ ⇐ $B_0=\frac38$، $2\pi B_2=\frac12$ ⇐ $B_2=\frac1{4\pi}$، $4\pi B_4=\frac18$ ⇐ $B_4=\frac1{32\pi}$.</li>
+<li>$$\boxed{u=\frac{t^2x^2}{4}+\frac{t^2x}{2}+\frac38t+\frac{1}{4\pi}\cos2\pi x\sin2\pi t+\frac{1}{32\pi}\cos4\pi x\sin4\pi t}$$</li>
+<li>بررسی با sympy: معادله، هر دو شرط مرزی و هر دو شرط اولیه برقرارند ✓.</li>
+</ol>
+<div class="box tip"><div class="bt">ترفند پاسخ‌نامه: $c(t)$ آزاد</div>پاسخ‌نامه‌ی منبع $v=a(t)x^2+b(t)x+c(t)$ گرفته؛ $c(t)$ روی شرط نویمان اثری ندارد و می‌توان آن را آزادانه انتخاب کرد تا معادله‌ی $w$ ساده‌تر شود (مثلاً جمله‌ای فقط بر حسب $t$ را حذف کند). این‌جا $c=0$ کافی بود.</div>
+</section>
+
+<section id="both">
+<h2><span class="num">۴</span> هم منبع، هم مرز ناهمگن <span class="tag exam">امتحانی</span></h2>
+<div class="box ex"><div class="bt">مسئله‌ی امتحانی · میان‌ترم دانشگاه تهران ۱۴۰۲/۲/۷، سؤال ۴ (۵ نمره)</div>
+معادله‌ی موج غیرهمگن زیر را حل کنید:
+$$u_{tt}-4u_{xx}=(1-x)\cos t,\qquad 0&lt;x&lt;\pi,\ t&gt;0$$
+$$u_x(0,t)=\cos t-1,\quad u_x(\pi,t)=\cos t,\qquad u(x,0)=\frac{x^2}{2\pi},\quad u_t(x,0)=\cos3x.$$
+</div>
+<ol>
+<li><b>انتخاب $v$</b> (دو نویمان، $L=\pi$): $p=\cos t-1$، $q=\cos t$ ⇐ $a=\frac{q-p}{2\pi}=\frac1{2\pi}$، $b=\cos t-1$:
+$$v=\frac{x^2}{2\pi}+(\cos t-1)x.$$
+بررسی: $v_x=\frac x\pi+\cos t-1$؛ در $0$: $\cos t-1$ ✓؛ در $\pi$: $1+\cos t-1=\cos t$ ✓.</li>
+<li><b>مشتق‌ها.</b> $v_{tt}=-x\cos t$، $v_{xx}=\frac1\pi$ ⇐ $v_{tt}-4v_{xx}=-x\cos t-\frac4\pi$.</li>
+<li><b>معادله‌ی $w$:</b> $w_{tt}-4w_{xx}=(1-x)\cos t-(-x\cos t-\frac4\pi)=\cos t+\frac4\pi$. ($x$ حذف شد و منبع فقط تابع $t$ است ⇐ فقط مد صفر تحریک می‌شود.)</li>
+<li><b>شرط اولیه‌ی $w$:</b> $w(x,0)=\frac{x^2}{2\pi}-v(x,0)=\frac{x^2}{2\pi}-\frac{x^2}{2\pi}-(1-1)x=0$. $v_t=-x\sin t$ ⇐ $v_t(x,0)=0$ ⇐ $w_t(x,0)=\cos3x$.</li>
+<li><b>بسط.</b> $w_x=0$ در دو سر ⇐ $w=T_0(t)+\sum T_n(t)\cos nx$، و $\omega_n=2n$.</li>
+<li><b>مد صفر:</b> $T_0''=\cos t+\frac4\pi$، $T_0(0)=0$، $T_0'(0)=0$. انتگرال: $T_0'=\sin t+\frac4\pi t+C_1$ ⇐ $C_1=0$. دوباره: $T_0=-\cos t+\frac{2}{\pi}t^2+C_2$ و $T_0(0)=-1+C_2=0$ ⇐ $\boxed{C_2=1}$:
+$$T_0=1-\cos t+\frac2\pi t^2.$$</li>
+<li><b>مد سوم:</b> $T_3''+36T_3=0$، $T_3(0)=0$، $T_3'(0)=1$ ⇐ $T_3=\frac{\sin6t}{6}$. بقیه‌ی مدها صفر.</li>
+<li>$$\boxed{u=1-\cos t+\frac{2}{\pi}t^2+\frac16\sin6t\cos3x+\frac{x^2}{2\pi}+(\cos t-1)x}$$</li>
+<li>بررسی: در $t=0$: $1-1+0+0+\frac{x^2}{2\pi}+0=\frac{x^2}{2\pi}$ ✓. (معادله و مرزها هم با sympy بررسی شد.)</li>
+</ol>
+<div class="box mistake"><div class="bt">نکته: پاسخ‌نامه‌ی منبع این‌جا اشتباه دارد</div>پاسخ‌نامه‌ی این امتحان نوشته «$w(x,0)=0\Rightarrow c_2=0$» و جواب نهایی را بدون عدد $1$ داده است. ولی $T_0(0)=-\cos0+c_2=-1+c_2$، پس $c_2=1$. با $c_2=0$ داریم $u(x,0)=\frac{x^2}{2\pi}-1$ که با شرط اولیه نمی‌خواند. درس کلی: <b>ثابت‌ها را روی جواب کامل (همگن + خصوصی) تعیین کن</b>؛ جمله‌ی $-\cos t$ در $t=0$ مقدار $-1$ دارد، نه صفر.</div>
+</section>
+
+<section id="special">
+<h2><span class="num">۵</span> حالت‌های خاص: وقتی معادله دقیقاً موج نیست <span class="tag extra">تکمیلی</span></h2>
+<div class="box ex"><div class="bt">مسئله‌ی امتحانی · امتحان دانشگاه تهران ۱۳۹۰/۳/۳۱ (۲ نمره؛ در کلید پایان‌ترم ۸۹-۹۰ و مثال‌های «موج: حالات خاص» هم آمده)</div>
+با انتخاب $u(x,t)=X(x)T(t)$ معادله‌ی زیر را حل نمایید:
+$$u_{tt}+9u_{xx}=u,\quad 0&lt;x&lt;\pi,\ t&gt;0;\qquad u(0,t)=u(\pi,t)=u(x,0)=0.$$
+</div>
+<p><b>درس اصلی:</b> فرمول آماده‌ی موج را حفظی ننویس. همیشه (۱) جداسازی کن، (۲) اول مسئله‌ی $X$ را از روی شرط‌های مرزی حل کن، (۳) ببین معادله‌ی $T$ چه از آب درمی‌آید. ممکن است به‌جای $\cos/\sin$ به $\cosh/\sinh$ یا به نوسان میرا برسی.</p>
+<ol>
+<li>$u=XT$ ⇐ $XT''+9X''T=XT$. تقسیم بر $XT$: $\frac{T''}{T}+9\frac{X''}{X}=1$ ⇐ $\frac{T''}{T}-1=-9\frac{X''}{X}$. چپ فقط $t$، راست فقط $x$ ⇐ هر دو ثابت. بنویس $\frac{X''}{X}=-\lambda$.</li>
+<li><b>مسئله‌ی $X$:</b> $X''+\lambda X=0$، $X(0)=X(\pi)=0$ ⇐ (دقیقاً مثل جلسه‌ی ۹) $\lambda=n^2$، $X_n=\sin nx$.</li>
+<li><b>مسئله‌ی $T$:</b> $\frac{T''}{T}-1=9n^2$ ⇐ $T''=(9n^2+1)T$. علامت مثبت است! جواب‌ها نمایی‌اند:
+$$T_n=C_n\cosh\big(\sqrt{9n^2+1}\,t\big)+D_n\sinh\big(\sqrt{9n^2+1}\,t\big).$$</li>
+<li>$u(x,0)=0$ ⇐ $T_n(0)=C_n=0$ (چون $\cosh0=1$، $\sinh0=0$).</li>
+<li>$$\boxed{u(x,t)=\sum_{n=1}^\infty D_n\sinh\big(\sqrt{9n^2+1}\,t\big)\sin nx}$$</li>
+<li>$D_n$ تعیین نمی‌شود چون فقط یک شرط اولیه داده شده؛ اگر $u_t(x,0)=g(x)$ هم داده می‌شد: $D_n\sqrt{9n^2+1}=\frac2\pi\int_0^\pi g\sin nx\,dx$.</li>
+</ol>
+<div class="box warn"><div class="bt">چرا «حالت خاص»؟</div>$u_{tt}+9u_{xx}$ با علامت <b>مثبت</b> در واقع شبیه معادله‌ی لاپلاس است (بیضوی)، نه موج. به همین دلیل جواب‌ها به‌جای نوسان، نمایی رشد می‌کنند و مد $n$ با نرخ تقریباً $3n$ رشد می‌کند: یک تغییر کوچک در داده‌ی اولیه‌ی فرکانس بالا، جواب را منفجر می‌کند. برای امتحان همین جداسازی کافی است.</div>
+<div class="box thm"><div class="bt">چند حالت خاص دیگر (با $L=\pi$، دو سر ثابت، $X_n=\sin nx$)</div>
+<div class="tablewrap"><table>
+<tr><th>معادله</th><th>معادله‌ی $T_n$</th><th>رفتار</th></tr>
+<tr><td>$u_{tt}=c^2u_{xx}$</td><td>$T''+c^2n^2T=0$</td><td>نوسان با $\omega_n=cn$</td></tr>
+<tr><td>$u_{tt}=c^2u_{xx}-ku$ ($k&gt;0$)</td><td>$T''+(c^2n^2+k)T=0$</td><td>نوسان با $\omega_n=\sqrt{c^2n^2+k}$</td></tr>
+<tr><td>$u_{tt}+2bu_t=c^2u_{xx}$ (میرایی)</td><td>$T''+2bT'+c^2n^2T=0$</td><td>$r=-b\pm\sqrt{b^2-c^2n^2}$؛ نوسان میرا $e^{-bt}(\dots)$ اگر $cn&gt;b$</td></tr>
+<tr><td>$u_{tt}+9u_{xx}=u$</td><td>$T''-(9n^2+1)T=0$</td><td>رشد نمایی ($\sinh,\cosh$)</td></tr>
+</table></div></div>
+</section>
+
+<section id="traps">
+<h2><span class="num">۶</span> دام‌های رایج <span class="tag core">هسته</span></h2>
+<div class="box mistake"><div class="bt">فهرست اشتباه‌هایی که نمره می‌برند</div><ol>
+<li><b>بسط ویژه‌تابعی با مرز ناهمگن:</b> اول باید $v$ را کم کنی؛ وگرنه سری $\sum T_nX_n$ هرگز شرط مرزی ناصفر را برآورده نمی‌کند.</li>
+<li><b>فراموش کردن تغییر شرط اولیه:</b> $w(x,0)=f-v(x,0)$ و $w_t(x,0)=g-v_t(x,0)$. اگر $v$ به $t$ وابسته است، $v_t(x,0)$ را حساب کن.</li>
+<li><b>فراموش کردن $v_{tt}$ در منبع جدید:</b> منبع $w$ برابر $F-(v_{tt}-c^2v_{xx})$ است.</li>
+<li><b>تعیین ثابت‌ها روی جواب همگن تنها:</b> خطای پاسخ‌نامه‌ی ۱۴۰۲/۲/۷ (بخش ۴).</li>
+<li><b>نادیده گرفتن مد صفر در نویمان:</b> منبعی که فقط به $t$ بستگی دارد (مثل $\sin3\pi t$) دقیقاً مد صفر را تحریک می‌کند و معادله‌اش $T_0''=q_0$ است (دو بار انتگرال).</li>
+<li><b>تشدید:</b> اگر فرکانس منبع با $\omega_n$ برابر بود، حدس $a\sin\omega t$ جواب نمی‌دهد؛ در $t$ ضرب کن.</li>
+<li><b>علامت منبع:</b> $u_{xx}=u_{tt}+F$ یعنی $u_{tt}=u_{xx}-F$.</li>
+<li><b>حالت خاص:</b> فرمول موج را کورکورانه ننویس؛ اول $X$ را از مرز حل کن و بعد ببین $T$ نوسانی است یا نمایی.</li>
+</ol></div>
+</section>
+
+<section id="sheet">
+<h2><span class="num">۷</span> برگه‌ی فرمول این جلسه</h2>
+<div class="box thm"><div class="bt">از حفظ</div><ol>
+<li>$u=v+w$؛ $v$ از جدول بخش ۳ (دیریکله: خطی؛ دو نویمان: $\frac{q-p}{2L}x^2+px$؛ مخلوط: $a+qx$ یا $b+p(x-L)$).</li>
+<li>$w_{tt}-c^2w_{xx}=F-(v_{tt}-c^2v_{xx})$، $w(x,0)=f-v(x,0)$، $w_t(x,0)=g-v_t(x,0)$.</li>
+<li>$w=\sum T_nX_n$ ⇐ $T_n''+\omega_n^2T_n=q_n(t)$، $q_n=\frac{\int_0^LFX_n}{\int_0^LX_n^2}$.</li>
+<li>خصوصی: ثابت $k$ ⇐ $\frac{k}{\omega^2}$؛ $\sin\beta t$ ⇐ $\frac{\sin\beta t}{\omega^2-\beta^2}$؛ تشدید ⇐ $-\frac{t\cos\omega t}{2\omega}$.</li>
+<li>مد صفر ($\omega=0$): $T_0''=q_0$ ⇐ دو بار انتگرال.</li>
+<li>$\cos^2\theta=\frac{1+\cos2\theta}2$، $\cos^3\theta=\frac{3\cos\theta+\cos3\theta}4$، $\cos^4\theta=\frac38+\frac12\cos2\theta+\frac18\cos4\theta$.</li>
+</ol></div>
+</section>
+
+<section id="ex">
+<h2><span class="num">۸</span> تمرین‌ها</h2>
+<div class="exercise"><div class="et">تمرین ۱ <span class="lvl l2">· سطح ۲</span></div>
+  (میان‌ترم تهران ۱۳۹۱/۸/۲۵، سؤال ۴، ۳٫۵ نمره) $u_{tt}=4u_{xx}+1$، $0&lt;x&lt;\pi$؛ $u(0,t)=1$، $u_x(\pi,t)=t$، $u(x,0)=1$، $u_t(x,0)=x$.
+  <details><summary>راه‌حل</summary><ol>
+  <li>مخلوط ($u$ در ۰، $u_x$ در $\pi$) ⇐ $v=a+qx=1+tx$. $v_{tt}=0$، $v_{xx}=0$ ⇐ $w_{tt}=4w_{xx}+1$.</li>
+  <li>$w(0,t)=0$، $w_x(\pi,t)=0$؛ $w(x,0)=1-1=0$؛ $w_t(x,0)=x-v_t(x,0)=x-x=0$.</li>
+  <li>توابع ویژه (جلسه‌ی ۹، بخش ۴): $X_n=\sin\frac{(2n-1)x}{2}$، $c=2$ ⇐ $\omega_n=2\cdot\frac{2n-1}2=2n-1$.</li>
+  <li>بسط ۱: $q_n=\frac{\int_0^\pi\sin\frac{(2n-1)x}2dx}{\pi/2}=\frac2\pi\cdot\frac{2}{2n-1}=\frac{4}{\pi(2n-1)}$.</li>
+  <li>$T_n''+(2n-1)^2T_n=\frac4{\pi(2n-1)}$، $T_n(0)=T_n'(0)=0$ ⇐ خصوصی $\frac{4}{\pi(2n-1)^3}$ و $T_n=\frac{4}{\pi(2n-1)^3}\big(1-\cos(2n-1)t\big)$.</li>
+  <li>$$u=1+tx+\frac4\pi\sum_{n=1}^\infty\frac{1-\cos(2n-1)t}{(2n-1)^3}\sin\frac{(2n-1)x}{2}.$$</li></ol></details>
+</div>
+<div class="exercise"><div class="et">تمرین ۲ <span class="lvl l1">· سطح ۱</span></div>
+  در سؤال ۱۳۹۰/۳/۳۱ (بخش ۵) فرض کن علاوه بر شرط‌های داده‌شده $u_t(x,0)=\sin2x$ هم داده شده است. جواب را بنویس.
+  <details><summary>راه‌حل</summary>فقط $n=2$: $D_2\sqrt{37}=1$ ⇐ $$u=\frac{\sinh(\sqrt{37}\,t)}{\sqrt{37}}\sin2x.$$ بررسی: $u_{tt}=37u$، $9u_{xx}=-36u$ ⇐ $u_{tt}+9u_{xx}=u$ ✓.</details>
+</div>
+<div class="exercise"><div class="et">تمرین ۳ <span class="lvl l2">· سطح ۲</span></div>
+  (مثال آموزشی، تشدید) $u_{tt}=4u_{xx}+\sin x\sin2t$ روی $(0,\pi)$ با دو سر ثابت و $u(x,0)=u_t(x,0)=0$.
+  <details><summary>راه‌حل</summary>فقط مد ۱ با $\omega_1=2\cdot1=2$ و منبع $\sin2t$ ⇐ تشدید. از فرمول آماده: $T_1=\frac{\sin2t-2t\cos2t}{8}$ ⇐ $$u=\frac{\sin2t-2t\cos2t}{8}\sin x.$$</details>
+</div>
+<div class="exercise"><div class="et">تمرین ۴ <span class="lvl l3">· سطح ۳</span></div>
+  (میان‌ترم تهران ۱۳۹۳/۱/۲۸، سؤال ۴، ۳ نمره؛ همین سؤال در نمونه‌سؤال‌های تهران تکرار شده) $u_{xx}=u_{tt}+t^2-x^2-t+x$، $0&lt;x&lt;1$؛ $u_x(0,t)=t$، $u_x(1,t)=t^2$؛ $u(x,0)=0$، $u_t(x,0)=-\frac{x^2}{2}$.
+  <details><summary>راه‌حل</summary><ol>
+  <li>دو نویمان: $v=\frac{t^2-t}{2}x^2+tx$ (چک: $v_x(0)=t$، $v_x(1)=t^2-t+t=t^2$).</li>
+  <li>$v_{xx}=t^2-t$، $v_{tt}=x^2$. جای‌گذاری: $w_{xx}+t^2-t=w_{tt}+x^2+t^2-x^2-t+x$ ⇐ $w_{tt}=w_{xx}-x$. (این بار منبع کاملاً حذف نشد؛ $-x$ ماند.)</li>
+  <li>$v(x,0)=0$، $v_t=\frac{2t-1}{2}x^2+x$ ⇐ $v_t(x,0)=-\frac{x^2}2+x$. پس $w(x,0)=0$ و $w_t(x,0)=-\frac{x^2}2-(-\frac{x^2}2+x)=-x$.</li>
+  <li>بسط کسینوسی $x$ روی $(0,1)$: $x=\frac12+\sum a_n\cos n\pi x$ با $a_n=2\int_0^1x\cos n\pi x\,dx=\frac{2((-1)^n-1)}{n^2\pi^2}$، یعنی $-\frac{4}{n^2\pi^2}$ برای $n$ فرد و صفر برای زوج.</li>
+  <li>مد صفر: $T_0''=-\frac12$، $T_0(0)=0$، $T_0'(0)=-\frac12$ ⇐ $T_0=-\frac{t^2}4-\frac t2$.</li>
+  <li>$n$ فرد: $T_n''+n^2\pi^2T_n=\frac{4}{n^2\pi^2}=:k$، $T_n(0)=0$، $T_n'(0)=k$ ⇐ $T_n=\frac{k}{n^2\pi^2}(1-\cos n\pi t)+\frac{k}{n\pi}\sin n\pi t$. $n$ زوج: $T_n=0$.</li>
+  <li>$$u=\frac{t^2-t}{2}x^2+tx-\frac{t^2}{4}-\frac t2+\sum_{n\ \text{odd}}\Big[\frac{4(1-\cos n\pi t)}{n^4\pi^4}+\frac{4\sin n\pi t}{n^3\pi^3}\Big]\cos n\pi x.$$ (هر مد با sympy و شرط‌های اولیه به‌صورت عددی بررسی شد.)</li></ol></details>
+</div>
+<div class="exercise"><div class="et">تمرین ۵ <span class="lvl l3">· سطح ۳</span></div>
+  (میان‌ترم تهران ۱۳۹۱/۱/۲۴، سؤال ۳، ۳ نمره) $u_{tt}-u_{xx}=x+t$، $0&lt;x&lt;\pi$؛ $u(x,0)=2$، $u_t(x,0)=x$؛ $u(0,t)=2t$، $u(\pi,t)=t$.
+  <details><summary>راه‌حل</summary><ol>
+  <li>دو دیریکله: $v=2t+\frac{t-2t}{\pi}x=2t-\frac{tx}{\pi}$. $v_{tt}=v_{xx}=0$ ⇐ $w_{tt}-w_{xx}=x+t$، $w(0,t)=w(\pi,t)=0$.</li>
+  <li>$w(x,0)=2$، $w_t(x,0)=x-(2-\frac x\pi)=(1+\frac1\pi)x-2$.</li>
+  <li>ضرایب سینوسی روی $(0,\pi)$: $x\to A_n=\frac{2(-1)^{n+1}}{n}$، $1\to B_n=\frac{2(1-(-1)^n)}{n\pi}$. پس $q_n=A_n+B_nt$، $T_n(0)=2B_n$، $T_n'(0)=(1+\frac1\pi)A_n-2B_n$.</li>
+  <li>$T_n''+n^2T_n=A_n+B_nt$ ⇐ خصوصی $\frac{A_n+B_nt}{n^2}$. با شرط‌های اولیه:<br>
+  $n$ زوج: $T_n=\frac{2}{n^3}\cos nt-\frac{2(\pi+1)}{\pi n^2}\sin nt-\frac{2}{n^3}$.<br>
+  $n$ فرد: $T_n=\Big(\frac{8}{n\pi}-\frac2{n^3}\Big)\cos nt+\Big(\frac{2(\pi-3)}{\pi n^2}-\frac{4}{\pi n^4}\Big)\sin nt+\frac{2}{n^3}+\frac{4t}{\pi n^3}$.</li>
+  <li>$u=2t-\frac{tx}{\pi}+\sum_{n=1}^\infty T_n(t)\sin nx$. (هر $T_n$ با sympy بررسی شد.)</li>
+  <li>نکته: پاسخ‌نامه‌ی دست‌نویس منبع، $v=\frac t\pi x+t$ گرفته که یعنی $u(0,t)=t$ و $u(\pi,t)=2t$؛ جای دو شرط مرزی صورت سؤال را عوض کرده است. با صورت چاپی، $v=2t-\frac{tx}\pi$ درست است.</li></ol></details>
+</div>
+<div class="exercise"><div class="et">تمرین ۶ <span class="lvl l3">· سطح ۳</span></div>
+  (میان‌ترم تهران ۱۳۹۰/۸/۲۶) تیری به طول $\ell$ با دو سر ثابت در حال سکون است. از $t=0$ نیرویی با شدت $\frac{P}{2\varepsilon}$ روی بازه‌ی $(\frac\ell2-\varepsilon,\frac\ell2+\varepsilon)$ وارد می‌شود: $u_{xx}=\frac1{c^2}u_{tt}+f(x,t)$، $u(0,t)=u(\ell,t)=u(x,0)=u_t(x,0)=0$. $u$ را بیاب و حد $\varepsilon\to0$ را بگیر.
+  <details><summary>راه‌حل</summary><ol>
+  <li>شکل استاندارد: $u_{tt}=c^2u_{xx}-c^2f$. دیریکله ⇐ $u=\sum G_n(t)\sin\frac{n\pi x}\ell$، $\omega_n=\frac{n\pi c}{\ell}$.</li>
+  <li>$f_n=\frac2\ell\int_{\ell/2-\varepsilon}^{\ell/2+\varepsilon}\frac{P}{2\varepsilon}\sin\frac{n\pi x}\ell dx=\frac{2P}{n\pi\varepsilon}\sin\frac{n\pi}2\sin\frac{n\pi\varepsilon}\ell$ (با $\cos(A-B)-\cos(A+B)=2\sin A\sin B$).</li>
+  <li>$G_n''+\omega_n^2G_n=-c^2f_n$، شرط اولیه‌ی صفر ⇐ $G_n=-\frac{c^2f_n}{\omega_n^2}(1-\cos\omega_nt)=-\frac{\ell^2f_n}{n^2\pi^2}(1-\cos\omega_nt)$.</li>
+  <li>$$u=-\sum_{n=1}^\infty\frac{2P\ell^2}{n^3\pi^3\varepsilon}\sin\frac{n\pi}{2}\sin\frac{n\pi\varepsilon}{\ell}\Big(1-\cos\frac{n\pi ct}{\ell}\Big)\sin\frac{n\pi x}{\ell}.$$</li>
+  <li>حد: $\frac{\sin(n\pi\varepsilon/\ell)}{\varepsilon}\to\frac{n\pi}{\ell}$ ⇐ $$u\to-\sum_{n=1}^\infty\frac{2P\ell}{n^2\pi^2}\sin\frac{n\pi}2\Big(1-\cos\frac{n\pi ct}\ell\Big)\sin\frac{n\pi x}\ell$$ (بار نقطه‌ای $P$ در وسط؛ فقط $n$های فرد).</li>
+  <li>نکته: حل دست‌نویس منبع ضریب $c^2$ منبع را جا انداخته (در جوابش $\frac1{c^2}$ اضافه دارد) و علامت را هم مثبت گرفته است. با معادله‌ی چاپ‌شده، ضریب $c^2$ وجود ندارد و علامت منفی است.</li></ol></details>
+</div>
+<div class="exercise"><div class="et">تمرین ۷ <span class="lvl l2">· سطح ۲</span></div>
+  (حالت خاص: میرایی، مثال آموزشی) $u_{tt}+2u_t=u_{xx}$ روی $(0,\pi)$، دو سر ثابت، $u(x,0)=\sin2x$، $u_t(x,0)=0$.
+  <details><summary>راه‌حل</summary><ol>
+  <li>$X=\sin2x$ ⇐ $T''+2T'+4T=0$ ⇐ $r^2+2r+4=0$ ⇐ $r=-1\pm i\sqrt3$.</li>
+  <li>$T=e^{-t}(A\cos\sqrt3t+B\sin\sqrt3t)$؛ $T(0)=A=1$؛ $T'(0)=-A+\sqrt3B=0$ ⇐ $B=\frac1{\sqrt3}$.</li>
+  <li>$$u=e^{-t}\Big(\cos\sqrt3t+\frac{1}{\sqrt3}\sin\sqrt3t\Big)\sin2x.$$</li></ol></details>
+</div>
+</section>
+
+<section id="quiz">
+<h2><span class="num">۹</span> تست</h2>
+<div class="quiz"></div>
+</section>
+</main>
+<script>
+const R=String.raw;
+window.QUIZ=[
+ {q:R`برای $u_x(0,t)=p(t)$ و $u_x(L,t)=q(t)$ کدام تابع انتقال مناسب است؟`, o:[R`$\frac{q-p}{2L}x^2+px$`,R`$p+\frac{q-p}{L}x$`,R`$px+q$`,R`$\frac{q-p}{L}x^2$`], a:0, e:R`$v_x=\frac{q-p}{L}x+p$ ⇐ در ۰: $p$، در $L$: $q$.`},
+ {q:R`جواب خصوصی $T''+9T=5$:`, o:[R`$\frac59$`,R`$5$`,R`$\frac53$`,R`$5t$`], a:0, e:R`ثابت $k$ ⇐ $\frac{k}{\omega^2}$.`},
+ {q:R`حدس مناسب برای $T''+4T=\sin2t$:`, o:[R`$t(a\cos2t+b\sin2t)$`,R`$a\sin2t$`,R`$a\cos2t$`,R`$at^2$`], a:0, e:`تشدید: فرکانس منبع برابر فرکانس طبیعی ⇐ ضرب در t.`},
+ {q:R`در مسئله‌ی نویمان، منبع $\sin3\pi t$ (بدون $x$) کدام مد را تحریک می‌کند؟`, o:[`مد صفر (ثابت)`,`مد ۳`,`همه‌ی مدها`,`هیچ مدی`], a:0, e:R`$\sin3\pi t=\sin3\pi t\cdot\cos(0\cdot\pi x)$.`},
+ {q:R`$u=v+w$ و $v=\frac{x^2}{2\pi}+(\cos t-1)x$. منبع اضافه‌شده به معادله‌ی $w$ در $u_{tt}-4u_{xx}=F$:`, o:[R`$-(v_{tt}-4v_{xx})=x\cos t+\frac4\pi$`,R`$v_{tt}-4v_{xx}$`,R`$0$`,R`$-\frac4\pi$`], a:0, e:R`$v_{tt}=-x\cos t$، $v_{xx}=\frac1\pi$.`},
+ {q:R`$T_0''=\cos t$ با $T_0(0)=0$، $T_0'(0)=0$:`, o:[R`$1-\cos t$`,R`$-\cos t$`,R`$\sin t$`,R`$\cos t-1$`], a:0, e:R`$T_0=-\cos t+C_1t+C_2$؛ $C_2=1$، $C_1=0$. همان دام پاسخ‌نامه‌ی ۱۴۰۲/۲/۷.`},
+ {q:R`در $u_{tt}+9u_{xx}=u$ با $X_n=\sin nx$، معادله‌ی $T_n$:`, o:[R`$T''=(9n^2+1)T$`,R`$T''+(9n^2+1)T=0$`,R`$T''+9n^2T=0$`,R`$T''=(9n^2-1)T$`], a:0, e:R`$T''+9(-n^2)T=T$.`},
+ {q:R`$\cos^4\theta$ بر حسب کسینوس‌ها: جمله‌ی ثابت چند است؟`, o:[R`$\frac38$`,R`$\frac12$`,R`$\frac14$`,R`$\frac18$`], a:0, e:R`$\frac38+\frac12\cos2\theta+\frac18\cos4\theta$.`},
+];
+window.PAGE_INIT=function(ML){
+  const el=document.getElementById("w-res"); if(!el) return; const {h,slider,css,Plot}=ML;
+  let beta=0.7;
+  el.innerHTML='<div class="wt">ابزار: پاسخ یک مد به نیروی سینوسی</div><div class="wd">معادله‌ی $T\'\'+T=\\sin\\beta t$ با $T(0)=T\'(0)=0$ (فرکانس طبیعی $\\omega=1$). $\\beta$ را به ۱ نزدیک کن: «زنش» پیدا می‌شود و در $\\beta=1$ دامنه خطی رشد می‌کند (خط‌چین: $\\pm t/2$).</div>';
+  ML.renderMath(el);
+  const cv=h("canvas",{class:"wide"}); el.append(cv); const c=h("div",{class:"controls"}); el.append(c); const out=h("div",{class:"readout"}); el.append(out);
+  c.append(slider("فرکانس نیرو β",0.1,2.5,0.05,beta,v=>{beta=v;draw();},v=>v.toFixed(2)));
+  const T=(t,b)=> Math.abs(b-1)<1e-9 ? (Math.sin(t)-t*Math.cos(t))/2 : (Math.sin(b*t)-b*Math.sin(t))/(1-b*b);
+  function draw(){
+    const ts=[]; for(let i=0;i<=1200;i++) ts.push(40*i/1200);
+    const ys=ts.map(t=>T(t,beta)); let m=0; ys.forEach(y=>m=Math.max(m,Math.abs(y)));
+    const top=Math.max(1.2,m*1.1);
+    const P=new Plot(cv,[0,40],[-top,top]); P.axes("t","T",{xstep:5});
+    if(Math.abs(beta-1)<1e-9){ P.line(ts.map(t=>[t,t/2]),css("--plot-c2"),1.3,[5,4]); P.line(ts.map(t=>[t,-t/2]),css("--plot-c2"),1.3,[5,4]); }
+    P.line(ts.map((t,i)=>[t,ys[i]]),css("--plot-c1"),2);
+    const L=s=>'<bdi dir="ltr">'+s+'</bdi>';
+    out.innerHTML = Math.abs(beta-1)<1e-9 ? "تشدید: "+L("T = (sin t − t cos t)/2")+" ؛ بیشینه‌ی "+L("|T|")+" تا "+L("t = 40")+" برابر "+L(m.toFixed(2))+" و بی‌کران رشد می‌کند."
+      : "بیشینه‌ی "+L("|T|")+" تا "+L("t = 40")+": "+L(m.toFixed(3))+" ؛ دامنه‌ی جمله‌ی خصوصی "+L("1/|1−β²| = "+(1/Math.abs(1-beta*beta)).toFixed(3));
+  }
+  ML.onResize(el,draw); draw();
+};
+</script>
+</body>
+</html>

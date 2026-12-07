@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>جلسه ۵ · انتگرال فوریه (سینوسی و کسینوسی) و محاسبه‌ی انتگرال‌ها</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css"><link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/katex/katex.min.js"></script><script defer src="assets/katex/auto-render.min.js"></script><script defer src="assets/app.js"></script>
+<style>main{contain:paint}.tablewrap{contain:paint}.topbar a.home{min-width:0;overflow:hidden;text-overflow:ellipsis}</style>
+</head>
+<body data-session="5">
+<main>
+<section class="hero">
+  <div class="kicker">جلسه‌ی ۵ · بخش ب: فوریه</div>
+  <h1>انتگرال فوریه (سینوسی و کسینوسی) و محاسبه‌ی انتگرال‌ها</h1>
+  <p class="lead">سری فوریه برای تابع <b>دوره‌ای</b> (یا تابعی که فقط روی یک بازه‌ی محدود داده شده) بود. حالا تابع روی کل محور تعریف شده و دوره‌ای نیست؛ مثل $e^{-|x|}$ یا «پالسی» که فقط روی $(0,\pi)$ ناصفر است. نتیجه: جمع $\sum$ به انتگرال $\int_0^\infty d\omega$ تبدیل می‌شود. سؤال ۲ تقریباً همه‌ی میان‌ترم‌های تهران همین است: «انتگرال فوریه‌ی این تابع را بنویس و با آن مقدار این انتگرال عجیب را حساب کن.» این جلسه دقیقاً همین مهارت را می‌سازد.</p>
+  <div class="meta"><span>⏱ زمان پیشنهادی: ۱۰۰ دقیقه</span><span>📚 منبع: میان‌ترم‌های دانشگاه تهران ۱۳۹۱ تا ۱۴۰۴</span><span>🔗 پیش‌نیاز: جلسه‌ی ۱ (انتگرال جزءبه‌جزء، زوج و فرد، اتحادهای مثلثاتی) و جلسه‌ی ۳ (سری فوریه)</span></div>
+  <div class="goals"><b>بعد از این جلسه باید بتوانی:</b><ul>
+    <li>توضیح بدهی چرا وقتی دوره به بی‌نهایت می‌رود، سری فوریه به انتگرال تبدیل می‌شود.</li>
+    <li>$A(\omega)$ و $B(\omega)$ را برای یک تابع حساب کنی، و برای تابع زوج یا فرد فقط یکی را.</li>
+    <li>برای تابعی که فقط روی $x>0$ داده شده، انتگرال سینوسی یا کسینوسی (گسترش فرد یا زوج) بنویسی.</li>
+    <li>مقدار انتگرال فوریه را در نقطه‌ی پرش (میانگین دو طرف) بگویی.</li>
+    <li>با قرار دادن یک $x$ خاص، انتگرال‌های معینی مثل $\int_0^\infty\frac{\sin x}{x}dx$ و $\int_0^\infty\frac{(1-\cos x)\sin x}{x}dx$ را حساب کنی.</li></ul></div>
+  <nav class="toc"></nav>
+</section>
+
+<section id="intuition">
+<h2><span class="num">۱</span> از سری به انتگرال (شهود) <span class="tag core">هسته</span></h2>
+<div class="box ex"><div class="bt">هدف جلسه · میان‌ترم دانشگاه تهران ۱۴۰۴/۲/۹، سؤال ۲ (۵ نمره)</div>
+با استفاده از انتگرال فوریه‌ی سینوسی تابع
+$$f(x)=\begin{cases}\sin x, & 0&lt;x\le\pi\\ 0, & x>\pi\end{cases}$$
+نشان دهید
+$$\int_0^\infty\frac{\sin\lambda x\,\sin\pi\lambda}{1-\lambda^2}\,d\lambda=\begin{cases}\frac{\pi}{2}\sin x, & 0&lt;x&lt;\pi\\ 0, & x>\pi\end{cases}$$
+این سؤال را در بخش ۵ کامل حل می‌کنیم. اول باید بفهمیم «انتگرال فوریه» چیست.
+</div>
+<p>در جلسه‌ی ۳ دیدیم که تابعی با دوره‌ی $2L$ را می‌شود به‌صورت جمع کسینوس‌ها و سینوس‌ها نوشت:</p>
+$$f(x)=\frac{a_0}{2}+\sum_{n=1}^{\infty}\Big(a_n\cos\omega_nx+b_n\sin\omega_nx\Big),\qquad \omega_n=\frac{n\pi}{L},$$
+$$a_n=\frac1L\int_{-L}^{L}f(t)\cos\omega_nt\,dt,\qquad b_n=\frac1L\int_{-L}^{L}f(t)\sin\omega_nt\,dt.$$
+<p>به فرکانس‌ها نگاه کن: $\omega_1=\frac{\pi}{L},\ \omega_2=\frac{2\pi}{L},\dots$؛ فاصله‌ی دو فرکانس پشت‌سرهم $\Delta\omega=\frac{\pi}{L}$ است. پس $\frac1L=\frac{\Delta\omega}{\pi}$ و می‌توانیم بنویسیم:</p>
+$$f(x)=\frac{a_0}{2}+\sum_{n=1}^{\infty}\Big[\underbrace{\frac1\pi\int_{-L}^{L}f(t)\cos\omega_nt\,dt}_{\approx A(\omega_n)}\cos\omega_nx+\underbrace{\frac1\pi\int_{-L}^{L}f(t)\sin\omega_nt\,dt}_{\approx B(\omega_n)}\sin\omega_nx\Big]\Delta\omega .$$
+<p>حالا $L\to\infty$ (تابع دیگر دوره‌ای نیست؛ «دوره» بی‌نهایت است):</p>
+<ul>
+<li>$\Delta\omega\to0$ و فرکانس‌ها دیگر گسسته نیستند؛ هر $\omega\ge0$ مجاز است.</li>
+<li>جمعی به شکل $\sum g(\omega_n)\Delta\omega$ دقیقاً یک <b>مجموع ریمان</b> است و به $\int_0^\infty g(\omega)\,d\omega$ میل می‌کند.</li>
+<li>جمله‌ی ثابت $\frac{a_0}{2}=\frac{1}{2L}\int_{-L}^{L}f\,dt$ به صفر می‌رود، به شرط این‌که $\int_{-\infty}^{\infty}|f|\,dt$ متناهی باشد.</li>
+</ul>
+<div class="box tip"><div class="bt">یادآوری از صفر: مجموع ریمان</div>
+تعریف انتگرال: بازه را به تکه‌های کوچک به طول $\Delta\omega$ تقسیم کن، در هر تکه مقدار تابع را در طول تکه ضرب کن و جمع بزن: $\sum g(\omega_n)\Delta\omega$. وقتی طول تکه‌ها به صفر می‌رود، این جمع همان مساحت زیر نمودار یعنی $\int g\,d\omega$ است. پس هر جا دیدی «جمع روی $n$» ضربدر «فاصله‌ی کوچک»، به انتگرال فکر کن.
+</div>
+<div class="box tip"><div class="bt">یادآوری از صفر: «مطلقاً انتگرال‌پذیر»</div>
+یعنی مساحت کل زیر $|f|$ روی کل محور متناهی است: $\int_{-\infty}^{\infty}|f(x)|\,dx&lt;\infty$. مثلاً $e^{-|x|}$ این‌طور است (مساحت ۲)، یک پالس محدود هم همین‌طور. ولی $f(x)=1$ یا $\sin x$ روی کل محور نیستند. این شرط تضمین می‌کند انتگرال‌های $A$ و $B$ معنی دارند.
+</div>
+<p>خلاصه‌ی شهود: سری فوریه = «فقط فرکانس‌های $\frac{n\pi}{L}$»؛ انتگرال فوریه = «همه‌ی فرکانس‌ها، هر کدام با وزن $A(\omega)d\omega$ و $B(\omega)d\omega$».</p>
+</section>
+
+<section id="thm">
+<h2><span class="num">۲</span> قضیه‌ی انتگرال فوریه و رفتار در نقطه‌ی پرش <span class="tag core">هسته</span></h2>
+<div class="box thm"><div class="bt">قضیه ۵.۱ (انتگرال فوریه‌ی حقیقی)</div>
+اگر $f$ روی هر بازه‌ی محدود تکه‌ای هموار باشد (تعداد متناهی پرش و گوشه) و $\int_{-\infty}^{\infty}|f|\,dx&lt;\infty$، آن‌گاه
+$$f(x)=\int_0^\infty\Big[A(\omega)\cos\omega x+B(\omega)\sin\omega x\Big]d\omega,$$
+$$A(\omega)=\frac1\pi\int_{-\infty}^{\infty}f(t)\cos\omega t\,dt,\qquad B(\omega)=\frac1\pi\int_{-\infty}^{\infty}f(t)\sin\omega t\,dt .$$
+در نقطه‌ای که $f$ پرش دارد، سمت راست برابر <b>میانگین</b> حد چپ و راست است:
+$$\int_0^\infty\big[A\cos\omega x+B\sin\omega x\big]d\omega=\frac{f(x^-)+f(x^+)}{2}.$$
+</div>
+<div class="box warn"><div class="bt">⚠ دقیقاً همان قاعده‌ی سری فوریه</div>
+در جلسه‌ی ۳ دیدی که سری فوریه در نقطه‌ی پرش به میانگین دو طرف همگرا می‌شود. این‌جا هم همین است. در امتحان‌ها <b>بیشتر نمره</b> همین‌جا گرفته یا از دست داده می‌شود: اگر $x$ یک نقطه‌ی پرش است، به‌جای $f(x)$ بنویس $\frac{f(x^-)+f(x^+)}{2}$.
+</div>
+<div class="box ex"><div class="bt">مثال ۵.۱ (پالس مستطیلی و انتگرال دیریکله)</div>
+$f(x)=1$ برای $|x|&lt;1$ و $f(x)=0$ برای $|x|>1$.
+<ol>
+<li>$f$ زوج است: $f(-x)=f(x)$. پس $f(t)\sin\omega t$ فرد است و $B(\omega)=0$ (انتگرال تابع فرد روی بازه‌ی متقارن صفر است).</li>
+<li>$A(\omega)=\frac1\pi\int_{-1}^{1}\cos\omega t\,dt=\frac2\pi\int_0^1\cos\omega t\,dt=\frac2\pi\Big[\frac{\sin\omega t}{\omega}\Big]_0^1=\frac{2\sin\omega}{\pi\omega}$.</li>
+<li>پس $\displaystyle f(x)=\frac2\pi\int_0^\infty\frac{\sin\omega\cos\omega x}{\omega}\,d\omega$.</li>
+<li>$x=0$ نقطه‌ی پیوستگی است و $f(0)=1$: $\ 1=\frac2\pi\int_0^\infty\frac{\sin\omega}{\omega}d\omega$، یعنی
+$$\boxed{\int_0^\infty\frac{\sin\omega}{\omega}\,d\omega=\frac\pi2}\qquad\text{(Dirichlet)}$$</li>
+<li>$x=1$ نقطه‌ی پرش است ($f(1^-)=1$ و $f(1^+)=0$)، پس مقدار انتگرال $\frac12$ است: $\frac2\pi\int_0^\infty\frac{\sin\omega\cos\omega}{\omega}d\omega=\frac12$، یعنی $\int_0^\infty\frac{\sin\omega\cos\omega}{\omega}d\omega=\frac\pi4$.</li>
+<li>برای $|x|>1$: $\int_0^\infty\frac{\sin\omega\cos\omega x}{\omega}d\omega=0$.</li>
+</ol>
+</div>
+<div class="box tip"><div class="bt">یادآوری از صفر: زوج و فرد</div>
+تابع زوج: $g(-x)=g(x)$ (نمودار نسبت به محور قائم قرینه است؛ مثل $\cos x$، $x^2$، $|x|$). تابع فرد: $g(-x)=-g(x)$ (مثل $\sin x$، $x$، $x^3$). حاصل‌ضرب: زوج×زوج=زوج، فرد×فرد=زوج، زوج×فرد=فرد. و دو قانون طلایی:
+$$g\ \text{odd}\Rightarrow\int_{-a}^{a}g=0,\qquad g\ \text{even}\Rightarrow\int_{-a}^{a}g=2\int_0^a g .$$
+</div>
+<div class="box tip"><div class="bt">💡 نتیجه‌ی بسیار پرکاربرد: دیریکله با ضریب</div>
+با تغییر متغیر $u=k\omega$ ($k>0$): $\int_0^\infty\frac{\sin k\omega}{\omega}d\omega=\int_0^\infty\frac{\sin u}{u}du=\frac\pi2$. یعنی جواب به $k$ بستگی ندارد! برای $k&lt;0$ جواب $-\frac\pi2$ و برای $k=0$ صفر است:
+$$\int_0^\infty\frac{\sin k\omega}{\omega}d\omega=\frac\pi2\operatorname{sgn}(k).$$
+</div>
+</section>
+
+<section id="complex">
+<h2><span class="num">۳</span> صورت مختلط انتگرال فوریه <span class="tag extra">پل به جلسه‌ی ۶</span></h2>
+<p>اگر $A$ و $B$ را جایگذاری کنیم و از $\cos\omega x\cos\omega t+\sin\omega x\sin\omega t=\cos\omega(x-t)$ استفاده کنیم:</p>
+$$f(x)=\frac1\pi\int_0^\infty\int_{-\infty}^{\infty}f(t)\cos\omega(x-t)\,dt\,d\omega .$$
+<p>انتگرال داخلی بر حسب $\omega$ زوج است، پس $\int_0^\infty=\frac12\int_{-\infty}^{\infty}$. از طرف دیگر $\int_{-\infty}^{\infty}f(t)\sin\omega(x-t)\,dt$ بر حسب $\omega$ فرد است و انتگرالش روی کل محور $\omega$ صفر است؛ پس می‌توانیم آن را با ضریب $i$ اضافه کنیم و با فرمول اویلر $\cos\theta+i\sin\theta=e^{i\theta}$:</p>
+$$\boxed{f(x)=\frac{1}{2\pi}\int_{-\infty}^{\infty}e^{i\omega x}\Big[\int_{-\infty}^{\infty}f(t)e^{-i\omega t}\,dt\Big]d\omega}$$
+<p>کروشه همان <b>تبدیل فوریه</b> $F(\omega)$ است که جلسه‌ی ۶ موضوعش است. رابطه‌ی آن با $A,B$: $F(\omega)=\int f(\cos\omega t-i\sin\omega t)dt=\pi\big[A(\omega)-iB(\omega)\big]$.</p>
+<div class="box tip"><div class="bt">یادآوری از صفر: فرمول اویلر</div>
+$e^{i\theta}=\cos\theta+i\sin\theta$ و $e^{-i\theta}=\cos\theta-i\sin\theta$. از جمع و تفریق این دو: $\cos\theta=\frac{e^{i\theta}+e^{-i\theta}}{2}$ و $\sin\theta=\frac{e^{i\theta}-e^{-i\theta}}{2i}$. (در کتاب‌های برق به‌جای $i$ می‌نویسند $j$؛ هیچ فرقی ندارد.)
+</div>
+</section>
+
+<section id="cosine">
+<h2><span class="num">۴</span> انتگرال کسینوسی (تابع زوج) <span class="tag core">هسته</span></h2>
+<div class="box ex"><div class="bt">مسئله‌ی امتحانی · میان‌ترم دانشگاه تهران ۱۴۰۱/۲/۲۵، سؤال ۱ (۵ نمره)</div>
+انتگرال فوریه‌ی تابع $f(x)=e^{-|x|}$ را به دست آورید و به کمک آن $\displaystyle I=\int_0^\infty\frac{x\sin(mx)}{1+x^2}\,dx$ را محاسبه کنید.
+</div>
+<div class="box thm"><div class="bt">قضیه ۵.۲ (انتگرال‌های کسینوسی و سینوسی)</div>
+<b>اگر $f$ زوج باشد:</b> $B=0$ و
+$$f(x)=\int_0^\infty A(\omega)\cos\omega x\,d\omega,\qquad A(\omega)=\frac2\pi\int_0^\infty f(t)\cos\omega t\,dt.$$
+<b>اگر $f$ فرد باشد:</b> $A=0$ و
+$$f(x)=\int_0^\infty B(\omega)\sin\omega x\,d\omega,\qquad B(\omega)=\frac2\pi\int_0^\infty f(t)\sin\omega t\,dt.$$
+<b>اگر $f$ فقط روی $x>0$ داده شده</b> می‌توانی آن را زوج یا فرد گسترش دهی. گسترش زوج ⇐ انتگرال کسینوسی؛ گسترش فرد ⇐ انتگرال سینوسی. هر دو روی $x>0$ همان $f$ را می‌دهند؛ فرقشان فقط در $x&lt;0$ و در نقطه‌ی $x=0$ است (سینوسی در $x=0$ همیشه صفر می‌دهد).
+</div>
+<p>دلیل: اگر $f$ زوج باشد، $f(t)\cos\omega t$ زوج است و $\frac1\pi\int_{-\infty}^{\infty}=\frac2\pi\int_0^\infty$؛ و $f(t)\sin\omega t$ فرد است پس $B=0$. برای $f$ فرد برعکس.</p>
+<div class="box tip"><div class="bt">یادآوری از صفر: $\int_0^\infty e^{-t}\cos\omega t\,dt$ و $\int_0^\infty e^{-t}\sin\omega t\,dt$</div>
+راه سریع با اویلر: $\cos\omega t=\operatorname{Re}e^{i\omega t}$، پس
+$$\int_0^\infty e^{-t}e^{i\omega t}dt=\int_0^\infty e^{-(1-i\omega)t}dt=\Big[\frac{-e^{-(1-i\omega)t}}{1-i\omega}\Big]_0^\infty=\frac{1}{1-i\omega}=\frac{1+i\omega}{1+\omega^2}.$$
+(در بی‌نهایت $|e^{-(1-i\omega)t}|=e^{-t}\to0$.) بخش حقیقی و موهومی را جدا کن:
+$$\int_0^\infty e^{-t}\cos\omega t\,dt=\frac{1}{1+\omega^2},\qquad \int_0^\infty e^{-t}\sin\omega t\,dt=\frac{\omega}{1+\omega^2}.$$
+با $e^{-at}$ ($a>0$) به همین روش: $\frac{a}{a^2+\omega^2}$ و $\frac{\omega}{a^2+\omega^2}$. (راه دیگر: دو بار جزءبه‌جزء؛ جلسه‌ی ۱.)
+</div>
+<p><b>حل کامل:</b></p>
+<ol>
+<li><b>زوج یا فرد؟</b> $f(-x)=e^{-|-x|}=e^{-|x|}=f(x)$، پس زوج و $B(\omega)=0$.</li>
+<li><b>ضریب:</b> برای $t>0$، $|t|=t$:
+$$A(\omega)=\frac2\pi\int_0^\infty e^{-t}\cos\omega t\,dt=\frac2\pi\cdot\frac{1}{1+\omega^2}.$$</li>
+<li><b>انتگرال فوریه:</b> $f$ همه‌جا پیوسته است، پس برای هر $x$:
+$$e^{-|x|}=\frac2\pi\int_0^\infty\frac{\cos\omega x}{1+\omega^2}\,d\omega\quad\Longrightarrow\quad\int_0^\infty\frac{\cos\omega x}{1+\omega^2}d\omega=\frac\pi2e^{-|x|}.\tag{*}$$
+(این خودش یک «انتگرال لاپلاس» معروف است؛ مثلاً با $x=0$: $\int_0^\infty\frac{d\omega}{1+\omega^2}=\frac\pi2$ که با $\arctan$ هم درست درمی‌آید.)</li>
+<li><b>رسیدن به $I$ (راه منبع: مشتق).</b> از دو طرف (*) نسبت به $x$ مشتق بگیر (برای $x\ne0$). مشتق $\cos\omega x$ نسبت به $x$ برابر $-\omega\sin\omega x$ است و مشتق $e^{-|x|}$ برای $x>0$ برابر $-e^{-x}$:
+$$-\int_0^\infty\frac{\omega\sin\omega x}{1+\omega^2}d\omega=-\frac\pi2e^{-x}\quad(x>0).$$</li>
+<li><b>تغییر نام متغیرها:</b> اسم متغیر انتگرال‌گیری مهم نیست. $\omega$ را $x$ بنامیم و $x$ را $m$:
+$$I=\int_0^\infty\frac{x\sin mx}{1+x^2}dx=\frac\pi2e^{-m}\quad(m>0).$$</li>
+<li><b>$m$ منفی و صفر:</b> $\sin(mx)$ بر حسب $m$ فرد است، پس $I(-m)=-I(m)$. نتیجه:
+$$\boxed{I=\begin{cases}\frac\pi2e^{-m}, & m>0\\ 0, & m=0\\ -\frac\pi2e^{m}, & m&lt;0\end{cases}}$$</li>
+</ol>
+<div class="box note"><div class="bt">راه دوم (تمیزتر، بدون مشتق‌گیری زیر انتگرال): انتگرال سینوسی</div>
+مشتق‌گیری زیر علامت انتگرال این‌جا کمی ظریف است (انتگرال $\int\frac{\omega\sin\omega x}{1+\omega^2}$ فقط به‌طور مشروط همگراست). راه بی‌دردسرتر: $g(x)=e^{-x}$ را روی $x>0$ <b>فرد</b> گسترش بده:
+$$B(\omega)=\frac2\pi\int_0^\infty e^{-t}\sin\omega t\,dt=\frac2\pi\cdot\frac{\omega}{1+\omega^2}\ \Longrightarrow\ e^{-x}=\frac2\pi\int_0^\infty\frac{\omega\sin\omega x}{1+\omega^2}d\omega\quad(x>0).$$
+همان نتیجه، مستقیم. (در $x=0$ انتگرال سینوسی صفر می‌دهد که میانگین $-1$ و $+1$ گسترش فرد است.)
+</div>
+<div class="box tip"><div class="bt">✓ بررسی عددی</div>
+با پایتون ($m=2$): $\int_0^\infty\frac{x\sin2x}{1+x^2}dx\approx0.212584$ و $\frac\pi2e^{-2}\approx0.212584$.
+</div>
+</section>
+
+<section id="sine">
+<h2><span class="num">۵</span> انتگرال سینوسی: حل سؤال ۱۴۰۴ <span class="tag exam">امتحانی</span></h2>
+<div class="box ex"><div class="bt">مسئله‌ی امتحانی · میان‌ترم دانشگاه تهران ۱۴۰۴/۲/۹، سؤال ۲</div>
+با استفاده از انتگرال فوریه‌ی سینوسی $f(x)=\sin x$ روی $0&lt;x\le\pi$ و $f=0$ برای $x>\pi$ نشان دهید
+$\displaystyle\int_0^\infty\frac{\sin\lambda x\,\sin\pi\lambda}{1-\lambda^2}d\lambda=\frac\pi2\sin x$ برای $0&lt;x&lt;\pi$ و صفر برای $x>\pi$.
+</div>
+<div class="box tip"><div class="bt">یادآوری از صفر: ضرب به جمع</div>
+$$2\sin a\sin b=\cos(a-b)-\cos(a+b),\quad 2\cos a\cos b=\cos(a-b)+\cos(a+b),\quad 2\sin a\cos b=\sin(a+b)+\sin(a-b).$$
+(از جمع و تفریق $\cos(a\pm b)=\cos a\cos b\mp\sin a\sin b$ به دست می‌آیند.) و دو اتحاد زاویه‌ی مکمل: $\sin(\pi-\theta)=\sin\theta$، $\sin(\pi+\theta)=-\sin\theta$.
+</div>
+<ol>
+<li><b>گسترش:</b> سؤال «سینوسی» خواسته، پس $f$ را فرد گسترش می‌دهیم و $A=0$. متغیر فرکانس را این‌جا $\lambda$ می‌نامیم:
+$$f(x)=\int_0^\infty B(\lambda)\sin\lambda x\,d\lambda,\qquad B(\lambda)=\frac2\pi\int_0^\infty f(t)\sin\lambda t\,dt=\frac2\pi\int_0^\pi\sin t\sin\lambda t\,dt .$$
+(روی $t>\pi$ تابع صفر است و چیزی اضافه نمی‌کند.)</li>
+<li><b>ضرب به جمع</b> با $a=t$، $b=\lambda t$:
+$$B(\lambda)=\frac1\pi\int_0^\pi\Big[\cos(1-\lambda)t-\cos(1+\lambda)t\Big]dt=\frac1\pi\Big[\frac{\sin(1-\lambda)t}{1-\lambda}-\frac{\sin(1+\lambda)t}{1+\lambda}\Big]_0^\pi .$$</li>
+<li><b>جایگذاری حدود:</b> در $t=0$ هر دو سینوس صفرند. در $t=\pi$:
+$\sin(\pi-\lambda\pi)=\sin\lambda\pi$ و $\sin(\pi+\lambda\pi)=-\sin\lambda\pi$. پس
+$$B(\lambda)=\frac{\sin\lambda\pi}{\pi}\Big[\frac{1}{1-\lambda}+\frac{1}{1+\lambda}\Big]=\frac{\sin\lambda\pi}{\pi}\cdot\frac{(1+\lambda)+(1-\lambda)}{(1-\lambda)(1+\lambda)}=\frac{2\sin\pi\lambda}{\pi(1-\lambda^2)} .$$</li>
+<li><b>نوشتن انتگرال:</b>
+$$f(x)=\frac2\pi\int_0^\infty\frac{\sin\pi\lambda\,\sin\lambda x}{1-\lambda^2}d\lambda .$$</li>
+<li><b>پیوستگی:</b> روی $(0,\pi)$ تابع $\sin x$ پیوسته است؛ در $x=\pi$ هم $f(\pi^-)=\sin\pi=0=f(\pi^+)$، پس هیچ پرشی وجود ندارد. دو طرف را در $\frac\pi2$ ضرب کن:
+$$\int_0^\infty\frac{\sin\lambda x\,\sin\pi\lambda}{1-\lambda^2}d\lambda=\frac\pi2f(x)=\begin{cases}\frac\pi2\sin x, & 0&lt;x&lt;\pi\\ 0, & x\ge\pi\end{cases}\qquad\blacksquare$$</li>
+</ol>
+<div class="box warn"><div class="bt">⚠ آیا $\lambda=1$ مشکل است؟</div>
+مخرج $1-\lambda^2$ در $\lambda=1$ صفر می‌شود، ولی صورت هم: $\sin\pi=0$. حد با هوپیتال: $\lim_{\lambda\to1}\frac{\sin\pi\lambda}{1-\lambda^2}=\lim\frac{\pi\cos\pi\lambda}{-2\lambda}=\frac{\pi}{2}$. پس انتگرال‌ده آن‌جا متناهی است و نگرانی ندارد. (در محاسبه‌ی $B$ هم وقتی $\lambda=1$ است، فرمول $\frac{\sin(1-\lambda)t}{1-\lambda}$ را باید حد گرفت، که همان را می‌دهد.)
+</div>
+<div class="box tip"><div class="bt">✓ بررسی عددی</div>
+انتگرال در $x=1$: عددی $\approx1.32177$ و $\frac\pi2\sin1\approx1.32178$. در $x=4$: عددی $\approx0$.
+</div>
+<div class="box note"><div class="bt">نکته درباره‌ی پاسخ‌نامه‌ی منبع</div>
+در پاسخ‌نامه‌ی تایپی اتحاد به شکل $\sin a\sin b=\cos(a-b)-\cos(a+b)$ نوشته شده (ضریب $\frac12$ جا افتاده)، ولی چون در خط بعد ضریب $\frac1\pi$ (نه $\frac2\pi$) گذاشته شده، جواب نهایی درست درآمده است. اتحاد درست: $\sin a\sin b=\frac12[\cos(a-b)-\cos(a+b)]$.
+</div>
+</section>
+
+<section id="jump">
+<h2><span class="num">۶</span> نقطه‌ی پرش: سؤال ۱۴۰۱ <span class="tag exam">امتحانی</span></h2>
+<div class="box ex"><div class="bt">مسئله‌ی امتحانی · میان‌ترم دانشگاه تهران ۱۴۰۱/۹/۱۰، سؤال ۲ (۴ نمره)</div>
+با استفاده از انتگرال فوریه‌ی سینوسی تابع
+$$f(x)=\begin{cases}1, & 0&lt;x&lt;a\\ 0, & x>a\end{cases}$$
+حاصل $\displaystyle I=\int_0^\infty\frac{1-\cos x}{x}\sin x\,dx$ را بیابید.
+</div>
+<ol>
+<li><b>گسترش فرد:</b> $\tilde f=1$ روی $(0,a)$، $-1$ روی $(-a,0)$، صفر برای $|x|>a$. پس
+$$B(\omega)=\frac2\pi\int_0^a\sin\omega t\,dt=\frac2\pi\Big[-\frac{\cos\omega t}{\omega}\Big]_0^a=\frac{2}{\pi}\cdot\frac{1-\cos a\omega}{\omega}.$$</li>
+<li><b>انتگرال سینوسی:</b>
+$$\tilde f(x)=\frac2\pi\int_0^\infty\frac{1-\cos a\omega}{\omega}\sin\omega x\,d\omega .$$</li>
+<li><b>مقایسه با $I$:</b> اگر در $I$ متغیر را $\omega$ بنامیم، $I=\int_0^\infty\frac{1-\cos\omega}{\omega}\sin\omega\,d\omega$؛ این همان انتگرال بالاست با $a=1$ و $x=1$. پس $\frac2\pi I$ برابر است با مقدار انتگرال فوریه‌ی سینوسی (با $a=1$) در نقطه‌ی $x=1$.</li>
+<li><b>دام اصلی:</b> $x=1=a$ دقیقاً <b>نقطه‌ی پرش</b> است: $f(1^-)=1$ و $f(1^+)=0$. پس مقدار انتگرال $\frac{1+0}{2}=\frac12$ است، نه ۱ و نه ۰.</li>
+<li>$\frac2\pi I=\frac12$ ⇒ $\boxed{I=\frac\pi4}$.</li>
+</ol>
+<div class="box tip"><div class="bt">✓ بررسی مستقل با دیریکله</div>
+$(1-\cos x)\sin x=\sin x-\sin x\cos x=\sin x-\frac12\sin2x$. پس
+$$I=\int_0^\infty\frac{\sin x}{x}dx-\frac12\int_0^\infty\frac{\sin2x}{x}dx=\frac\pi2-\frac12\cdot\frac\pi2=\frac\pi4\ \checkmark$$
+(از «دیریکله با ضریب» در بخش ۲ استفاده کردیم.) عددی هم $0.785398\approx\frac\pi4$.
+</div>
+</section>
+
+<section id="even-ext">
+<h2><span class="num">۷</span> گسترش زوج روی بازه: سؤال ۱۳۹۸ <span class="tag exam">امتحانی</span></h2>
+<div class="box ex"><div class="bt">مسئله‌ی امتحانی · میان‌ترم دانشگاه تهران ۱۳۹۸/۱/۲۱، سؤال ۲ (۵ نمره)</div>
+انتگرال فوریه‌ی کسینوسی را برای تابع زیر با گسترش زوج تابع در بازه‌ی $(-2,2)$ به دست آورید:
+$$f(x)=\begin{cases}|x-1|, & 0\le x\le2\\ 0, & \text{otherwise}\end{cases}$$
+سپس $\displaystyle I=\int_0^\infty\frac{(\cos\omega-1)^2-\sin^2\omega+\omega\sin2\omega}{\omega^2}\,d\omega$ را محاسبه کنید.
+</div>
+<p><b>شکل گسترش زوج:</b> روی $[-2,2]$ نمودار $\big||x|-1\big|$ است: در $x=0$ مقدار ۱، در $x=\pm1$ صفر، در $x=\pm2$ دوباره ۱، و بیرون $[-2,2]$ صفر. (یعنی در $x=\pm2$ پرش از ۱ به ۰ دارد، ولی در $x=0$ پیوسته است.)</p>
+<div class="box tip"><div class="bt">یادآوری از صفر: $\int t\cos\omega t\,dt$ با جزءبه‌جزء</div>
+$\int u\,dv=uv-\int v\,du$ با $u=t$ و $dv=\cos\omega t\,dt$ ($du=dt$، $v=\frac{\sin\omega t}{\omega}$):
+$$\int t\cos\omega t\,dt=\frac{t\sin\omega t}{\omega}-\int\frac{\sin\omega t}{\omega}dt=\frac{t\sin\omega t}{\omega}+\frac{\cos\omega t}{\omega^2}.$$
+</div>
+<ol>
+<li><b>ضریب:</b> $B=0$ و $A(\omega)=\frac2\pi\Big[\int_0^1(1-t)\cos\omega t\,dt+\int_1^2(t-1)\cos\omega t\,dt\Big]$. (چون روی $[0,1]$، $|t-1|=1-t$ و روی $[1,2]$، $|t-1|=t-1$.)</li>
+<li><b>تکه‌ی اول:</b> $\int_0^1\cos\omega t\,dt=\frac{\sin\omega}{\omega}$ و $\int_0^1t\cos\omega t\,dt=\frac{\sin\omega}{\omega}+\frac{\cos\omega-1}{\omega^2}$. تفاضل:
+$$\int_0^1(1-t)\cos\omega t\,dt=\frac{1-\cos\omega}{\omega^2}.$$</li>
+<li><b>تکه‌ی دوم:</b> $\int_1^2t\cos\omega t\,dt=\frac{2\sin2\omega-\sin\omega}{\omega}+\frac{\cos2\omega-\cos\omega}{\omega^2}$ و $\int_1^2\cos\omega t\,dt=\frac{\sin2\omega-\sin\omega}{\omega}$. تفاضل:
+$$\int_1^2(t-1)\cos\omega t\,dt=\frac{\sin2\omega}{\omega}+\frac{\cos2\omega-\cos\omega}{\omega^2}.$$</li>
+<li><b>جمع:</b> $A(\omega)=\frac2\pi\cdot\frac{1-2\cos\omega+\cos2\omega+\omega\sin2\omega}{\omega^2}$.</li>
+<li><b>همان شکل صورت سؤال:</b> با $\cos2\omega=\cos^2\omega-\sin^2\omega$: $\ 1-2\cos\omega+\cos^2\omega-\sin^2\omega=(\cos\omega-1)^2-\sin^2\omega$. پس
+$$A(\omega)=\frac2\pi\cdot\frac{(\cos\omega-1)^2-\sin^2\omega+\omega\sin2\omega}{\omega^2},\qquad f_e(x)=\int_0^\infty A(\omega)\cos\omega x\,d\omega .$$</li>
+<li><b>انتخاب $x$:</b> صورت $I$ دقیقاً $\frac\pi2A(\omega)$ است و $\cos\omega x$ ندارد، یعنی $x=0$. در $x=0$ گسترش زوج پیوسته است و مقدارش $|0-1|=1$:
+$$1=\int_0^\infty A(\omega)d\omega=\frac2\pi I\ \Longrightarrow\ \boxed{I=\frac\pi2}.$$</li>
+</ol>
+<div class="box tip"><div class="bt">✓ بررسی مستقل</div>
+$I=\int_0^\infty\frac{1-2\cos\omega+\cos2\omega}{\omega^2}d\omega+\int_0^\infty\frac{\sin2\omega}{\omega}d\omega$. صورت اولی $=2(1-\cos\omega)-(1-\cos2\omega)$ و (تمرین ۴) $\int_0^\infty\frac{1-\cos k\omega}{\omega^2}d\omega=\frac{\pi k}{2}$، پس انتگرال اول $2\cdot\frac\pi2-\frac{2\pi}{2}=0$ و دومی $\frac\pi2$. جمع $\frac\pi2$ ✓.
+</div>
+<div class="box mistake"><div class="bt">✗ اشتباه رایج</div>
+نوشتن $f(0)=0$ چون «$f$ در صفر از تعریف خارج است» یا قرار دادن $x=2$. سؤال طوری طراحی شده که فقط $x=0$ کار کند؛ ضمناً اگر $x=2$ را می‌گذاشتی، باید میانگین $\frac{1+0}{2}$ را استفاده می‌کردی.
+</div>
+</section>
+
+<section id="ieq">
+<h2><span class="num">۸</span> معادله‌ی انتگرالی: سؤال ۱۴۰۲ <span class="tag exam">امتحانی</span></h2>
+<div class="box ex"><div class="bt">مسئله‌ی امتحانی · میان‌ترم دانشگاه تهران ۱۴۰۲/۲/۷، سؤال ۲ (۵ نمره)</div>
+تابع زوج $f(x)$ در معادله‌ی انتگرالی
+$$\int_0^\infty f(x)\cos(\omega x)\,dx-\int_0^\infty xf(x)\sin(\omega x)\,dx=0$$
+صدق می‌کند. اگر $f(0)=\frac\pi2$، ضابطه‌ی $f(x)$ را به دست آورید.
+</div>
+<div class="box tip"><div class="bt">یادآوری از صفر: مشتق نسبت به پارامتر زیر انتگرال</div>
+اگر $G(\omega)=\int_0^\infty g(x)\cos\omega x\,dx$، آن‌گاه (در شرایط مناسب) می‌شود مشتق را به داخل برد: $G'(\omega)=\int_0^\infty g(x)\frac{\partial}{\partial\omega}\cos\omega x\,dx=-\int_0^\infty xg(x)\sin\omega x\,dx$. ($x$ این‌جا ثابت است و مشتق $\cos\omega x$ نسبت به $\omega$ برابر $-x\sin\omega x$.)
+</div>
+<div class="box tip"><div class="bt">یادآوری از صفر: معادله‌ی $y'+y=0$</div>
+$y'=-y$ یعنی «مشتق برابر منفیِ خود تابع». تنها جواب‌ها $y=ke^{-\omega}$ هستند ($k$ ثابت دلخواه). امتحان: $(ke^{-\omega})'=-ke^{-\omega}$ ✓. (جلسه‌ی ۲.)
+</div>
+<ol>
+<li><b>ایده:</b> $f$ زوج است، پس $A(\omega)=\frac2\pi\int_0^\infty f(x)\cos\omega x\,dx$ و $B=0$. جمله‌ی اول معادله $=\frac\pi2A(\omega)$.</li>
+<li><b>جمله‌ی دوم:</b> طبق یادآوری، $A'(\omega)=-\frac2\pi\int_0^\infty xf(x)\sin\omega x\,dx$؛ پس $-\int_0^\infty xf\sin\omega x\,dx=\frac\pi2A'(\omega)$.</li>
+<li><b>معادله:</b> $\frac\pi2A+\frac\pi2A'=0$ ⇒ $A'=-A$ ⇒ $A(\omega)=ke^{-\omega}$.</li>
+<li><b>برگرداندن به $f$:</b> $f(x)=\int_0^\infty ke^{-\omega}\cos\omega x\,d\omega$. این انتگرال را در یادآوری بخش ۴ حساب کردیم (فقط نام $t$ و $\omega$ عوض شده است و این‌جا $x$ نقش فرکانس را دارد):
+$$f(x)=\frac{k}{1+x^2}.$$</li>
+<li><b>شرط:</b> $f(0)=k=\frac\pi2$. پس
+$$\boxed{f(x)=\frac{\pi}{2(1+x^2)}}$$</li>
+</ol>
+<div class="box tip"><div class="bt">✓ بررسی</div>
+با پایتون برای $\omega=0.5$ و $\omega=1.3$ مقدار سمت چپ معادله با $f=\frac{\pi}{2(1+x^2)}$ عملاً صفر ($10^{-16}$) شد. در واقع $\int_0^\infty\frac{\cos\omega x}{1+x^2}dx=\frac\pi2e^{-\omega}$ (همان (*) با جابه‌جایی نام‌ها) و مشتقش منفیِ خودش است.
+</div>
+</section>
+
+<section id="useA">
+<h2><span class="num">۹</span> استفاده‌ی مستقیم از $A(\omega)$: سؤال ۱۳۹۱ <span class="tag exam">امتحانی</span></h2>
+<div class="box ex"><div class="bt">مسئله‌ی امتحانی · میان‌ترم دانشگاه تهران ۱۳۹۱/۱/۲۴، سؤال ۲ (۲ نمره)</div>
+اگر انتگرال فوریه‌ی $f(x)$ به‌صورت زیر باشد، حاصل $\int_{-\infty}^{\infty}f(x)\cos^3x\,dx$ را بیابید.
+$$f(x)=\int_0^\infty\frac{\cos\omega x+\omega\sin\omega x}{\omega^2+4}\,d\omega$$
+</div>
+<p><b>ایده‌ی کلیدی:</b> نیازی به پیدا کردن $f$ نیست! تعریف $A$ را برعکس بخوان:</p>
+$$A(k)=\frac1\pi\int_{-\infty}^{\infty}f(x)\cos kx\,dx\quad\Longleftrightarrow\quad\boxed{\int_{-\infty}^{\infty}f(x)\cos kx\,dx=\pi A(k)}$$
+<ol>
+<li>از شکل داده شده: $A(\omega)=\frac{1}{\omega^2+4}$ و $B(\omega)=\frac{\omega}{\omega^2+4}$.</li>
+<li><b>یادآوری:</b> $\cos3x=4\cos^3x-3\cos x$ ⇒ $\cos^3x=\frac{3\cos x+\cos3x}{4}$.</li>
+<li>پس $\int f\cos^3x\,dx=\frac34\int f\cos x\,dx+\frac14\int f\cos3x\,dx=\frac34\pi A(1)+\frac14\pi A(3)$.</li>
+<li>$A(1)=\frac15$، $A(3)=\frac1{13}$: $\ \frac\pi4\Big(\frac35+\frac1{13}\Big)=\frac\pi4\cdot\frac{39+5}{65}=\frac{44\pi}{260}=\boxed{\frac{11\pi}{65}}$.</li>
+</ol>
+<div class="box tip"><div class="bt">✓ بررسی</div>
+خود $f$ هم پیدا می‌شود: $f(x)=\frac\pi4e^{-2|x|}+\frac\pi2\operatorname{sgn}(x)e^{-2|x|}$. انتگرال عددی $\int f\cos^3x\,dx\approx0.531654$ و $\frac{11\pi}{65}\approx0.531654$ ✓. (بخش فرد $f$ در انتگرال با $\cos^3$ که زوج است صفر می‌دهد؛ برای همین فقط $A$ مهم بود.)
+</div>
+</section>
+
+<section id="tool">
+<h2><span class="num">۱۰</span> ابزار: انتگرال فوریه‌ی بریده‌شده <span class="tag core">تعاملی</span></h2>
+<p>به‌جای $\int_0^\infty$ فقط تا فرکانس $\Omega$ انتگرال بگیر: $f_\Omega(x)=\frac2\pi\int_0^\Omega\frac{\sin\omega\cos\omega x}{\omega}d\omega$ برای پالس مثال ۵.۱. ببین در $x=\pm1$ مقدار به $\frac12$ میل می‌کند و نزدیک پرش جهش حدود ۹٪ (گیبس) می‌ماند.</p>
+<div class="widget" id="w-fint"></div>
+</section>
+
+<section id="mistakes">
+<h2><span class="num">۱۱</span> دام‌های رایج <span class="tag core">هسته</span></h2>
+<div class="box mistake"><div class="bt">✗ فراموش کردن میانگین در نقطه‌ی پرش</div>
+در سؤال ۱۴۰۱/۹/۱۰ اگر $f(1)=1$ می‌گذاشتی جواب $\frac\pi2$ می‌شد که غلط است. همیشه بپرس: «این $x$ پرش است؟»
+</div>
+<div class="box mistake"><div class="bt">✗ ضریب $\frac1\pi$ در برابر $\frac2\pi$</div>
+روی کل محور: $\frac1\pi\int_{-\infty}^{\infty}$. فقط وقتی تقارن (زوج/فرد) را استفاده کردی و روی $(0,\infty)$ انتگرال می‌گیری: $\frac2\pi\int_0^\infty$. ترکیب $\frac1\pi\int_0^\infty$ تقریباً همیشه غلط است.
+</div>
+<div class="box mistake"><div class="bt">✗ انتگرال سینوسی در $x=0$</div>
+انتگرال سینوسی در $x=0$ همیشه صفر است ($\sin0=0$)، حتی اگر $f(0^+)\ne0$. اگر سؤال مقدار در صفر را می‌خواهد، احتمالاً گسترش زوج (کسینوسی) لازم است.
+</div>
+<div class="box mistake"><div class="bt">✗ اشتباه در اتحاد ضرب به جمع</div>
+$\sin a\sin b=\frac12[\cos(a-b)-\cos(a+b)]$؛ ضریب $\frac12$ و علامت منفی را فراموش نکن. و $\sin(\pi+\theta)=-\sin\theta$.
+</div>
+<div class="box mistake"><div class="bt">✗ جابه‌جا کردن نقش متغیرها</div>
+در $\int_0^\infty\frac{x\sin mx}{1+x^2}dx$ متغیر انتگرال $x$ است ولی در قالب انتگرال فوریه نقش $\omega$ را دارد، و $m$ نقش $x$ را. اول بنویس «کدام متغیر انتگرال‌گیری است، کدام پارامتر»، بعد مقایسه کن.
+</div>
+</section>
+
+<section id="sheet">
+<h2><span class="num">۱۲</span> برگه‌ی فرمول این جلسه</h2>
+<div class="box thm"><div class="bt">از حفظ</div><ol>
+<li>$f(x)=\int_0^\infty[A\cos\omega x+B\sin\omega x]d\omega$، $A=\frac1\pi\int_{-\infty}^\infty f\cos\omega t\,dt$، $B=\frac1\pi\int_{-\infty}^\infty f\sin\omega t\,dt$.</li>
+<li>زوج: $A=\frac2\pi\int_0^\infty f\cos\omega t\,dt$، $B=0$. فرد: $B=\frac2\pi\int_0^\infty f\sin\omega t\,dt$، $A=0$.</li>
+<li>در پرش: $\frac{f(x^-)+f(x^+)}2$.</li>
+<li>مختلط: $f=\frac1{2\pi}\int e^{i\omega x}F(\omega)d\omega$، $F=\int f e^{-i\omega t}dt=\pi(A-iB)$.</li>
+<li>$\int_0^\infty\frac{\sin k\omega}{\omega}d\omega=\frac\pi2\operatorname{sgn}k$؛ $\int_0^\infty\frac{\cos\omega x}{1+\omega^2}d\omega=\frac\pi2e^{-|x|}$؛ $\int_0^\infty\frac{\omega\sin\omega x}{1+\omega^2}d\omega=\frac\pi2e^{-x}\ (x>0)$.</li>
+<li>$\int_0^\infty e^{-at}\cos\omega t\,dt=\frac{a}{a^2+\omega^2}$، $\int_0^\infty e^{-at}\sin\omega t\,dt=\frac{\omega}{a^2+\omega^2}$.</li>
+<li>$\int_{-\infty}^{\infty}f(x)\cos kx\,dx=\pi A(k)$، $\int_{-\infty}^\infty f(x)\sin kx\,dx=\pi B(k)$.</li>
+<li>جفت‌های آماده: پالس $|x|&lt;1$ ⇒ $A=\frac{2\sin\omega}{\pi\omega}$؛ $e^{-|x|}$ ⇒ $A=\frac{2}{\pi(1+\omega^2)}$؛ مثلث $1-|x|$ ⇒ $A=\frac{2(1-\cos\omega)}{\pi\omega^2}$.</li></ol></div>
+</section>
+
+<section id="ex">
+<h2><span class="num">۱۳</span> تمرین‌ها</h2>
+<div class="exercise"><div class="et">تمرین ۱ <span class="lvl">· سطح ۲ · میان‌ترم تهران ۱۳۹۳/۸/۲۹</span></div>
+انتگرال فوریه‌ی $f(x)=\cos x$ برای $|x|&lt;\frac\pi2$ و صفر برای $|x|>\frac\pi2$ را بیابید و به کمک آن $I=\int_0^\infty\frac{\cos x}{\pi^2-4x^2}dx$ را حساب کنید.
+<details><summary>راه‌حل</summary>
+<ol>
+<li>$f$ زوج ⇒ $B=0$، $A(\omega)=\frac2\pi\int_0^{\pi/2}\cos t\cos\omega t\,dt=\frac1\pi\int_0^{\pi/2}[\cos(1-\omega)t+\cos(1+\omega)t]dt$.</li>
+<li>$=\frac1\pi\Big[\frac{\sin(1-\omega)\frac\pi2}{1-\omega}+\frac{\sin(1+\omega)\frac\pi2}{1+\omega}\Big]$. چون $\sin(\frac\pi2\mp\frac{\omega\pi}{2})=\cos\frac{\omega\pi}2$:
+$A(\omega)=\frac{\cos\frac{\omega\pi}{2}}{\pi}\Big[\frac1{1-\omega}+\frac1{1+\omega}\Big]=\frac{2\cos\frac{\omega\pi}2}{\pi(1-\omega^2)}$.</li>
+<li>$f(x)=\frac2\pi\int_0^\infty\frac{\cos\frac{\omega\pi}2}{1-\omega^2}\cos\omega x\,d\omega$. در $x=0$ (پیوسته، $f(0)=1$): $\int_0^\infty\frac{\cos\frac{\omega\pi}{2}}{1-\omega^2}d\omega=\frac\pi2$.</li>
+<li>تغییر متغیر $u=\frac{\omega\pi}2$: $\omega=\frac{2u}{\pi}$، $d\omega=\frac{2}{\pi}du$، $1-\omega^2=\frac{\pi^2-4u^2}{\pi^2}$. پس $\int_0^\infty\frac{\cos u\cdot\pi^2}{\pi^2-4u^2}\cdot\frac2\pi du=2\pi I=\frac\pi2$ ⇒ $I=\frac14$.</li>
+</ol>(بررسی عددی: $0.25000$.)</details>
+</div>
+<div class="exercise"><div class="et">تمرین ۲ <span class="lvl">· سطح ۱</span></div>
+با نتیجه‌ی سؤال ۱۴۰۴ (بخش ۵) مقدار $\int_0^\infty\frac{\sin\pi\lambda\,\sin\frac{\pi\lambda}{2}}{1-\lambda^2}d\lambda$ و $\int_0^\infty\frac{\sin\pi\lambda\,\sin2\pi\lambda}{1-\lambda^2}d\lambda$ چقدر است؟
+<details><summary>راه‌حل</summary>اولی $x=\frac\pi2\in(0,\pi)$: $\frac\pi2\sin\frac\pi2=\frac\pi2$. دومی $x=2\pi>\pi$: صفر.</details>
+</div>
+<div class="exercise"><div class="et">تمرین ۳ <span class="lvl">· سطح ۲</span></div>
+تابع $f(x)=e^{-x}$ برای $x>0$ و $f(x)=0$ برای $x&lt;0$ (نه زوج نه فرد). $A$ و $B$ را بیابید و مقدار انتگرال فوریه را در $x=0$ بگویید. نتیجه را با $\int_0^\infty\frac{d\omega}{1+\omega^2}$ بررسی کنید.
+<details><summary>راه‌حل</summary>
+$A=\frac1\pi\int_0^\infty e^{-t}\cos\omega t\,dt=\frac{1}{\pi(1+\omega^2)}$، $B=\frac1\pi\int_0^\infty e^{-t}\sin\omega t\,dt=\frac{\omega}{\pi(1+\omega^2)}$. پس
+$f(x)=\frac1\pi\int_0^\infty\frac{\cos\omega x+\omega\sin\omega x}{1+\omega^2}d\omega$. در $x=0$ پرش از ۰ به ۱ داریم ⇒ مقدار $\frac12$. بررسی: $\frac1\pi\int_0^\infty\frac{d\omega}{1+\omega^2}=\frac1\pi\cdot\frac\pi2=\frac12$ ✓. (تابع سؤال ۱۳۹۱ در بخش ۹ از همین خانواده است.)</details>
+</div>
+<div class="exercise"><div class="et">تمرین ۴ <span class="lvl">· سطح ۲</span></div>
+انتگرال فوریه‌ی مثلث $f(x)=1-|x|$ برای $|x|&lt;1$ (صفر بیرون) را بنویسید و نشان دهید $\int_0^\infty\frac{1-\cos\omega}{\omega^2}d\omega=\frac\pi2$ و $\int_0^\infty\frac{\sin^2t}{t^2}dt=\frac\pi2$.
+<details><summary>راه‌حل</summary>
+<ol>
+<li>زوج: $A=\frac2\pi\int_0^1(1-t)\cos\omega t\,dt=\frac2\pi\cdot\frac{1-\cos\omega}{\omega^2}$ (تکه‌ی اول بخش ۷).</li>
+<li>در $x=0$: $1=\frac2\pi\int_0^\infty\frac{1-\cos\omega}{\omega^2}d\omega$ ⇒ $\int_0^\infty\frac{1-\cos\omega}{\omega^2}d\omega=\frac\pi2$.</li>
+<li>$1-\cos\omega=2\sin^2\frac\omega2$؛ با $t=\frac\omega2$ ($d\omega=2dt$): $\int_0^\infty\frac{2\sin^2t}{4t^2}2dt=\int_0^\infty\frac{\sin^2t}{t^2}dt=\frac\pi2$.</li>
+<li>با $\omega\to k\omega$: $\int_0^\infty\frac{1-\cos k\omega}{\omega^2}d\omega=\frac{\pi k}{2}$ ($k>0$)؛ این را در بررسی بخش ۷ استفاده کردیم.</li>
+</ol></details>
+</div>
+<div class="exercise"><div class="et">تمرین ۵ <span class="lvl">· سطح ۱</span></div>
+مقدار $\int_0^\infty\frac{\sin\omega\cos\omega x}{\omega}d\omega$ را برای $x=0.5$، $x=1$، $x=-1$، $x=3$ بنویسید.
+<details><summary>راه‌حل</summary>از مثال ۵.۱: برابر $\frac\pi2f(x)$ با میانگین در پرش: $x=0.5$: $\frac\pi2$؛ $x=\pm1$: $\frac\pi4$؛ $x=3$: صفر.</details>
+</div>
+<div class="exercise"><div class="et">تمرین ۶ <span class="lvl">· سطح ۲</span></div>
+اگر $f(x)=\int_0^\infty e^{-\omega}\cos\omega x\,d\omega$ باشد (سؤال ۱۴۰۲)، $\int_{-\infty}^\infty f(x)\cos^2x\,dx$ را بدون محاسبه‌ی $f$ بیابید و با $f=\frac1{1+x^2}$ بررسی کنید.
+<details><summary>راه‌حل</summary>$\cos^2x=\frac{1+\cos2x}{2}$؛ $\int f\cdot1\,dx=\pi A(0)$ (یعنی $k=0$) و $\int f\cos2x=\pi A(2)$. جواب $\frac\pi2(A(0)+A(2))=\frac\pi2(1+e^{-2})$. بررسی: $\int\frac{dx}{1+x^2}=\pi$ و $\int\frac{\cos2x}{1+x^2}dx=\pi e^{-2}$، نصف جمعشان همان است ✓.</details>
+</div>
+<div class="exercise"><div class="et">تمرین ۷ <span class="lvl">· سطح ۳</span></div>
+تابع زوج $f$ در $\int_0^\infty f(x)\cos\omega x\,dx=\begin{cases}1-\omega, & 0\le\omega\le1\\ 0, & \omega>1\end{cases}$ صدق می‌کند. $f$ را بیابید.
+<details><summary>راه‌حل</summary>
+$A(\omega)=\frac2\pi\times$ (سمت راست). پس $f(x)=\int_0^1\frac2\pi(1-\omega)\cos\omega x\,d\omega=\frac2\pi\cdot\frac{1-\cos x}{x^2}$ (همان انتگرال بخش ۷ با نقش‌های جابه‌جا). در $x=0$ حد $\frac1\pi$ است.</details>
+</div>
+<div class="exercise"><div class="et">تمرین ۸ <span class="lvl">· سطح ۳ · میان‌ترم تهران ۱۴۰۱/۲/۲۵ (ادامه)</span></div>
+با (*) نشان دهید $\int_0^\infty\frac{\cos ax}{1+x^2}dx=\frac\pi2e^{-|a|}$ و سپس $\int_0^\infty\frac{\cos2x}{4+x^2}dx$ را حساب کنید.
+<details><summary>راه‌حل</summary>
+اولی همان (*) با تغییر نام $\omega\to x$، $x\to a$. برای دومی $x=2u$: $\int_0^\infty\frac{\cos4u}{4+4u^2}2du=\frac12\int_0^\infty\frac{\cos4u}{1+u^2}du=\frac12\cdot\frac\pi2e^{-4}=\frac{\pi}{4}e^{-4}$.</details>
+</div>
+</section>
+
+<section id="quiz">
+<h2><span class="num">۱۴</span> تست</h2>
+<div class="quiz"></div>
+</section>
+</main>
+<script>
+const R=String.raw;
+window.QUIZ=[
+ {q:R`اگر $f$ زوج باشد، در انتگرال فوریه:`, o:[R`$B(\omega)=0$`,R`$A(\omega)=0$`,R`$A=B$`,R`هیچ‌کدام صفر نیست`], a:0, e:R`$f\sin\omega t$ فرد است و انتگرالش روی کل محور صفر.`},
+ {q:R`انتگرال فوریه‌ی تابعی که در $x_0$ از $2$ به $5$ می‌پرد، در $x_0$ برابر است با:`, o:[R`$3.5$`,R`$2$`,R`$5$`,R`$0$`], a:0, e:R`میانگین حد چپ و راست.`},
+ {q:R`$\int_0^\infty\frac{\sin 5x}{x}dx$ برابر است با:`, o:[R`$\frac\pi2$`,R`$\frac{5\pi}{2}$`,R`$\frac{\pi}{10}$`,R`$5$`], a:0, e:R`با $u=5x$ همان دیریکله است؛ به ضریب بستگی ندارد.`},
+ {q:R`برای پالس $f=1$ روی $|x|\lt 1$، $A(\omega)$:`, o:[R`$\frac{2\sin\omega}{\pi\omega}$`,R`$\frac{\sin\omega}{\pi\omega}$`,R`$\frac{2\cos\omega}{\pi\omega}$`,R`$\frac{2(1-\cos\omega)}{\pi\omega}$`], a:0, e:R`$\frac1\pi\int_{-1}^1\cos\omega t\,dt$.`},
+ {q:R`$\int_0^\infty\frac{\cos\omega}{1+\omega^2}d\omega$:`, o:[R`$\frac{\pi}{2e}$`,R`$\frac\pi2$`,R`$\frac{\pi}{e}$`,R`$\frac{1}{2e}$`], a:0, e:R`$\frac\pi2e^{-|x|}$ با $x=1$.`},
+ {q:R`انتگرال سینوسی یک تابع روی $x\gt 0$ با $f(0^+)=3$، در $x=0$ چه مقداری می‌دهد؟`, o:[R`$0$`,R`$3$`,R`$\frac32$`,R`تعریف نشده`], a:0, e:R`$\sin 0=0$؛ گسترش فرد در صفر از $-3$ به $3$ می‌پرد و میانگین صفر است.`},
+ {q:R`$\int_{-\infty}^{\infty}f(x)\cos 2x\,dx$ بر حسب ضرایب انتگرال فوریه:`, o:[R`$\pi A(2)$`,R`$A(2)$`,R`$2\pi A(2)$`,R`$\frac{A(2)}{\pi}$`], a:0, e:R`تعریف $A(k)=\frac1\pi\int f\cos kx\,dx$.`},
+ {q:R`$\int_0^\infty\frac{(1-\cos x)\sin x}{x}dx$ (تهران ۱۴۰۱):`, o:[R`$\frac\pi4$`,R`$\frac\pi2$`,R`$0$`,R`$\pi$`], a:0, e:R`$\frac\pi2-\frac12\cdot\frac\pi2$، یا با میانگین در پرش.`},
+ {q:R`وقتی در سری فوریه $L\to\infty$، فاصله‌ی دو فرکانس متوالی $\Delta\omega$:`, o:[R`$\frac{\pi}{L}\to0$`,R`$\frac{L}{\pi}\to\infty$`,R`ثابت $1$`,R`$2\pi$`], a:0, e:R`$\omega_n=\frac{n\pi}{L}$؛ جمع به انتگرال تبدیل می‌شود.`},
+];
+window.PAGE_INIT=function(ML){
+  const el=document.getElementById("w-fint"); if(!el) return; const {h,slider,css,Plot}=ML;
+  let Om=8;
+  // table of Si(z) on [0,ZM] by cumulative Simpson
+  const ZM=260, dz=0.01, NS=Math.round(ZM/dz); const Si=new Float64Array(NS+1);
+  const sinc=t=>t===0?1:Math.sin(t)/t;
+  for(let k=1;k<=NS;k++){ const a=(k-1)*dz, b=k*dz; Si[k]=Si[k-1]+dz/6*(sinc(a)+4*sinc((a+b)/2)+sinc(b)); }
+  const SI=z=>{ const s=z<0?-1:1; z=Math.abs(z); if(z>=ZM) return s*(Math.PI/2-Math.cos(z)/z); const i=Math.floor(z/dz), f=z/dz-i; return s*(Si[i]*(1-f)+Si[Math.min(i+1,NS)]*f); };
+  el.innerHTML='<div class="wt">🔧 ابزار: انتگرال فوریه تا فرکانس Ω</div><div class="wd">خاکستری: پالس f (برابر ۱ بین ۱− و ۱+، و صفر بیرون). سبز: $f_\\Omega(x)=\\frac1\\pi[\\mathrm{Si}(\\Omega(1+x))+\\mathrm{Si}(\\Omega(1-x))]$. نقطه‌ها: مقدار در x=±۱.</div>';
+  const cv=h("canvas",{class:"wide"}); el.append(cv); const c=h("div",{class:"controls"}); el.append(c); const out=h("div",{class:"readout"}); el.append(out);
+  c.append(slider("Ω",1,60,0.5,Om,v=>{Om=v;draw();},v=>v.toFixed(1)));
+  const fO=x=>(SI(Om*(1+x))+SI(Om*(1-x)))/Math.PI;
+  function draw(){
+    const xs=[]; for(let i=0;i<=900;i++) xs.push(-3+6*i/900);
+    const P=new Plot(cv,[-3,3],[-0.25,1.25]); P.axes("x","",{xstep:0.5,ystep:0.25});
+    P.line([[-3,0],[-1,0]],css("--ink-3"),1.5); P.line([[-1,1],[1,1]],css("--ink-3"),1.5); P.line([[1,0],[3,0]],css("--ink-3"),1.5);
+    P.line(xs.map(x=>[x,fO(x)]),css("--plot-c1"),2);
+    P.dot(1,fO(1),css("--plot-c2")); P.dot(-1,fO(-1),css("--plot-c2"));
+    let m=-1; for(let i=0;i<=3000;i++){ const x=1-2*i/3000; m=Math.max(m,fO(x)); }
+    const L=t=>'<bdi dir="ltr">'+t+'</bdi>';
+    out.innerHTML="مقدار در x=1: "+L(fO(1).toFixed(4))+" (حد: "+L("0.5")+")   ·   f در x=0: "+L(fO(0).toFixed(4))+"   ·   بیشینه: "+L(m.toFixed(4))+" (جهش گیبس ≈ "+L("1.0895")+")";
+  }
+  ML.onResize(el,draw); draw();
+};
+</script>
+</body>
+</html>

@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>جلسه ۱ · پیش‌نیاز ۱: مثلثات، مشتق، انتگرال جزءبه‌جزء، زوج و فرد، sinh و cosh</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css"><link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/katex/katex.min.js"></script><script defer src="assets/katex/auto-render.min.js"></script><script defer src="assets/app.js"></script>
+<style>main{contain:paint}.tablewrap{contain:paint}.topbar a.home{min-width:0;overflow:hidden;text-overflow:ellipsis}</style>
+</head>
+<body data-session="1">
+<main>
+<section class="hero">
+  <div class="kicker">جلسه‌ی ۱ · بخش الف: پیش‌نیازها از صفر</div>
+  <h1>پیش‌نیاز ۱: مثلثات، مشتق، انتگرال جزءبه‌جزء، زوج و فرد، sinh و cosh</h1>
+  <p class="lead">در میان‌ترم ریاضی مهندسی دانشگاه تهران، تقریباً هیچ‌کس به‌خاطر «نفهمیدن فوریه» نمره از دست نمی‌دهد؛ نمره‌ها در <b>حساب‌وکتاب</b> می‌ریزند: یک $\cos(n\pi)$ که اشتباه ساده شده، یک $\cos^4$ که خطی نشده، یک انتگرال جزءبه‌جزء که علامتش جا افتاده. در این جلسه فرض می‌کنیم هیچ‌چیز از ریاضی ۱ یادت نیست و فقط ابزارهایی را می‌سازیم که سؤال‌های واقعی تهران لازم دارند. هر ابزار با همان محاسبه‌ی امتحانی‌ای که به آن نیاز دارد شروع می‌شود.</p>
+  <div class="meta"><span>⏱ زمان پیشنهادی: ۱۲۰ دقیقه</span><span>📚 منبع: ریاضی ۱ از صفر + ابزار سؤال‌های تهران</span></div>
+  <div class="goals"><b>بعد از این جلسه باید بتوانی:</b><ul>
+    <li>$\sin(n\pi)$، $\cos(n\pi)$، $\sin\frac{n\pi}{2}$ و $\cos\frac{n\pi}{2}$ را بدون فکر برای هر $n$ صحیح بنویسی.</li>
+    <li>$\cos^2$، $\cos^3$، $\cos^4$ و حاصل‌ضرب‌هایی مثل $\sin x\sin\omega x$ را به جمع کسینوس‌ها و سینوس‌ها تبدیل کنی.</li>
+    <li>انتگرال‌هایی مثل $\int x\sin nx\,dx$، $\int x^2\sin kx\,dx$ و $\int e^{ax}\cos bx\,dx$ را با جزءبه‌جزء (و روش جدولی) حساب کنی.</li>
+    <li>با زوج و فرد بودن، نصف کار را حذف کنی و تابع چندضابطه‌ای یا قدرمطلقی را درست تکه‌تکه انتگرال بگیری.</li>
+    <li>با $\sinh$، $\cosh$ و فرمول اویلر $e^{ix}=\cos x+i\sin x$ راحت کار کنی.</li></ul></div>
+  <nav class="toc"></nav>
+</section>
+
+<section id="trig">
+<h2><span class="num">۱</span> رادیان، دایره‌ی واحد و مقادیر $\sin$ و $\cos$ در مضرب‌های $\pi$ <span class="tag core">هسته</span></h2>
+<div class="box ex"><div class="bt">مسئله‌ی امتحانی · تهران ۱۴۰۴/۲/۹ س۴ (قسمت محاسبه‌ی ضرایب)</div>
+در حل معادله‌ی لاپلاس در نوار $0\le y\le\pi$ به این ضریب می‌رسیم:
+$$B_n=\frac{2}{\pi}\int_{\pi/2}^{\pi}\sin(ny)\,dy=\frac{2\left(\cos\frac{n\pi}{2}-\cos n\pi\right)}{n\pi}.$$
+سؤال: $B_1,B_2,\dots,B_8$ چه هستند و کدام‌ها صفرند؟ برای جواب دادن باید $\cos\frac{n\pi}2$ و $\cos n\pi$ را بلد باشیم.
+</div>
+<h3>رادیان یعنی چه؟</h3>
+<p>زاویه را در این درس همیشه با <b>رادیان</b> اندازه می‌گیریم: طول کمانی که زاویه روی دایره‌ای به شعاع ۱ جدا می‌کند. کل دایره محیط $2\pi$ دارد، پس $360^\circ=2\pi$، $180^\circ=\pi$، $90^\circ=\frac\pi2$، $60^\circ=\frac\pi3$، $45^\circ=\frac\pi4$، $30^\circ=\frac\pi6$. وقتی می‌نویسیم $\sin 3x$، عدد $3x$ رادیان است (ماشین‌حساب را هم روی rad بگذار).</p>
+<div class="box def"><div class="bt">تعریف: دایره‌ی واحد</div>
+از نقطه‌ی $(1,0)$ روی دایره‌ی $x^2+y^2=1$ به اندازه‌ی $\theta$ <b>پادساعتگرد</b> راه برو (اگر $\theta$ منفی بود ساعتگرد). به نقطه‌ی $P$ می‌رسی. تعریف می‌کنیم:
+$$\cos\theta=\text{x-coordinate of }P,\qquad \sin\theta=\text{y-coordinate of }P.$$
+یعنی $\cos$ «طول» و $\sin$ «عرض» نقطه است. نتیجه‌های فوری: $\sin^2\theta+\cos^2\theta=1$، و $-1\le\sin,\cos\le1$. هر $2\pi$ یک دور کامل است، پس $\sin(\theta+2\pi)=\sin\theta$ و $\cos(\theta+2\pi)=\cos\theta$ (دوره‌ی تناوب $2\pi$).
+</div>
+<p>چهار نقطه‌ی مهم روی دایره: زاویه‌ی $0$ ⇐ نقطه‌ی $(1,0)$؛ زاویه‌ی $\frac\pi2$ ⇐ $(0,1)$؛ زاویه‌ی $\pi$ ⇐ $(-1,0)$؛ زاویه‌ی $\frac{3\pi}2$ ⇐ $(0,-1)$. از همین‌ها تقریباً همه‌ی مقادیر لازم درمی‌آیند.</p>
+<div class="tablewrap"><table>
+<tr><th>$\theta$</th><th>$0$</th><th>$\frac\pi6$</th><th>$\frac\pi4$</th><th>$\frac\pi3$</th><th>$\frac\pi2$</th><th>$\pi$</th><th>$\frac{3\pi}2$</th><th>$2\pi$</th></tr>
+<tr><td>$\sin\theta$</td><td>$0$</td><td>$\frac12$</td><td>$\frac{\sqrt2}2$</td><td>$\frac{\sqrt3}2$</td><td>$1$</td><td>$0$</td><td>$-1$</td><td>$0$</td></tr>
+<tr><td>$\cos\theta$</td><td>$1$</td><td>$\frac{\sqrt3}2$</td><td>$\frac{\sqrt2}2$</td><td>$\frac12$</td><td>$0$</td><td>$-1$</td><td>$0$</td><td>$1$</td></tr>
+</table></div>
+<p>دو خاصیت دیگر هم مدام لازم می‌شوند: $\cos(-\theta)=\cos\theta$ (کسینوس زوج است) و $\sin(-\theta)=-\sin\theta$ (سینوس فرد است)؛ چون قرینه کردن زاویه یعنی قرینه کردن نقطه نسبت به محور افقی.</p>
+
+<h3>مضرب‌های صحیح $\pi$: مهم‌ترین چهار فرمول درس</h3>
+<p>اگر $n$ عدد صحیح باشد، زاویه‌ی $n\pi$ یعنی $n$ بار نیم‌دور زدن. بعد از تعداد زوجی نیم‌دور در $(1,0)$ هستی و بعد از تعداد فرد در $(-1,0)$. پس:</p>
+<div class="box thm"><div class="bt">قضیه ۱.۱ (مضرب‌های $\pi$)</div>
+برای هر عدد صحیح $n$:
+$$\sin(n\pi)=0,\qquad \cos(n\pi)=(-1)^n=\begin{cases}1&n\ \text{even}\\-1&n\ \text{odd}\end{cases}$$
+و برای مضرب‌های $\frac\pi2$ (هر بار ربع دور):
+$$\sin\frac{n\pi}{2}:\ 1,0,-1,0,1,0,-1,0,\dots\qquad \cos\frac{n\pi}{2}:\ 0,-1,0,1,0,-1,0,1,\dots\quad(n=1,2,3,\dots)$$
+به‌طور خاص برای اعداد فرد $2n-1$: $\ \sin\frac{(2n-1)\pi}{2}=(-1)^{n+1}$ و $\cos\frac{(2n-1)\pi}{2}=0$. برای اعداد زوج $2m$: $\ \cos\frac{2m\pi}{2}=\cos m\pi=(-1)^m$.
+</div>
+<div class="box tip"><div class="bt">یادآوری از صفر: $(-1)^n$ و $1-(-1)^n$</div>
+$(-1)^n$ یعنی $-1$ برای $n$ فرد و $+1$ برای $n$ زوج. عبارت $1-(-1)^n$ که در ضرایب فوریه زیاد می‌آید برای $n$ زوج صفر و برای $n$ فرد برابر $2$ است. همچنین $(-1)^{n+1}=-(-1)^n$ و $(-1)^{2n}=1$ و $(-1)^n\cdot(-1)^n=1$.
+</div>
+<h3>حل مسئله‌ی ۱۴۰۴</h3>
+<ol class="steps">
+<li>اول خود انتگرال: پاد‌مشتق $\sin(ny)$ برابر $-\frac{\cos ny}{n}$ است (چرا؟ بخش ۴). پس $\int_{\pi/2}^{\pi}\sin ny\,dy=\left[-\frac{\cos ny}{n}\right]_{\pi/2}^{\pi}=\frac{-\cos n\pi+\cos\frac{n\pi}2}{n}$، و $B_n=\frac{2}{n\pi}\left(\cos\frac{n\pi}2-(-1)^n\right)$.</li>
+<li>جدول: برای $n=1$: $\cos\frac\pi2-(-1)=0+1=1$. برای $n=2$: $\cos\pi-1=-1-1=-2$. برای $n=3$: $0+1=1$. برای $n=4$: $\cos2\pi-1=0$. الگو با دوره‌ی ۴ تکرار می‌شود: $1,-2,1,0,\ 1,-2,1,0,\dots$</li>
+<li>پس $B_n=\frac{2}{n\pi}$ برای $n$ فرد، $B_n=-\frac{4}{n\pi}$ برای $n=2,6,10,\dots$ (یعنی $n=4k+2$)، و $B_n=0$ برای $n$ مضرب ۴. اعداد: $B_1=\frac2\pi,\ B_2=-\frac2\pi,\ B_3=\frac{2}{3\pi},\ B_4=0,\ B_5=\frac2{5\pi},\ B_6=-\frac2{3\pi},\ B_7=\frac2{7\pi},\ B_8=0$.</li>
+</ol>
+<div class="box warn"><div class="bt">⚠ $n$ باید صحیح باشد</div>$\sin(n\pi)=0$ فقط برای $n$ صحیح درست است. در سؤال ۱۴۰۳/۲/۶ س۱ (تابع $\cos\alpha x$ با $\alpha$ <b>غیرصحیح</b>) دقیقاً $\sin(\alpha\pi)\neq0$ است و جواب نهایی از همین ساخته می‌شود. حواست باشد چه چیزی صحیح است و چه چیزی نه.</div>
+</section>
+
+<section id="ident">
+<h2><span class="num">۲</span> اتحادهای مثلثاتی: کاهش توان و ضرب به جمع <span class="tag core">هسته</span></h2>
+<div class="box ex"><div class="bt">مسئله‌ی امتحانی · تهران ۱۴۰۱/۹/۱۰ س۵ (قسمت شرط اولیه)</div>
+در حل یک معادله‌ی موج با شرط مرزی نویمان به این‌جا می‌رسیم: باید ضرایب $a_0(t),a_n$ را طوری پیدا کنیم که
+$$\cos^4\pi x=a_0'(0)+\sum_{n=1}^{\infty}a_n\,n\pi\cos n\pi x .$$
+سمت راست «جمعی از کسینوس‌ها»ست، ولی سمت چپ توان چهارم است. ترفند: $\cos^4$ را به جمع کسینوس‌ها تبدیل کن، آن‌وقت ضرایب را فقط با <b>مقایسه</b> (بدون هیچ انتگرالی) می‌خوانی.
+</div>
+<h3>اتحادهای پایه (همه از دو فرمول جمع زاویه)</h3>
+<div class="box thm"><div class="bt">قضیه ۱.۲ (جمع زاویه‌ها و زاویه‌ی دوبرابر)</div>
+$$\cos(A\pm B)=\cos A\cos B\mp\sin A\sin B,\qquad \sin(A\pm B)=\sin A\cos B\pm\cos A\sin B.$$
+با $A=B=\theta$: $\ \sin2\theta=2\sin\theta\cos\theta$ و $\cos2\theta=\cos^2\theta-\sin^2\theta=2\cos^2\theta-1=1-2\sin^2\theta$.
+</div>
+<p>از $\cos2\theta=2\cos^2\theta-1$ و $\cos2\theta=1-2\sin^2\theta$ فوراً <b>فرمول‌های کاهش توان</b> به‌دست می‌آیند:</p>
+$$\cos^2\theta=\frac{1+\cos2\theta}{2},\qquad \sin^2\theta=\frac{1-\cos2\theta}{2}.$$
+<p>برای توان سوم، $\cos3\theta$ را باز کن: $\cos3\theta=\cos(2\theta+\theta)=\cos2\theta\cos\theta-\sin2\theta\sin\theta=(2c^2-1)c-2s^2c$ که در آن $c=\cos\theta$، $s=\sin\theta$. با $s^2=1-c^2$: $\ \cos3\theta=2c^3-c-2c+2c^3=4c^3-3c$. پس:</p>
+$$\cos^3\theta=\frac{3\cos\theta+\cos3\theta}{4},\qquad \sin^3\theta=\frac{3\sin\theta-\sin3\theta}{4}.$$
+<p>برای توان چهارم، توان دوم را دوبار به کار ببر:</p>
+$$\cos^4\theta=\Big(\frac{1+\cos2\theta}{2}\Big)^2=\frac{1+2\cos2\theta+\cos^22\theta}{4}=\frac{1+2\cos2\theta+\frac{1+\cos4\theta}{2}}{4}=\frac38+\frac12\cos2\theta+\frac18\cos4\theta.$$
+<div class="box tip"><div class="bt">چک سریع با $\theta=0$</div>هر اتحاد کاهش توان را با $\theta=0$ امتحان کن: برای $\cos^4$: سمت چپ $1$، سمت راست $\frac38+\frac12+\frac18=1$ ✓. برای $\cos^3$: $\frac{3+1}{4}=1$ ✓. این چک ده ثانیه‌ای خیلی از اشتباه‌ها را می‌گیرد.</div>
+<h3>حل مسئله‌ی ۱۴۰۱/۹/۱۰</h3>
+<ol class="steps">
+<li>با $\theta=\pi x$: $\ \cos^4\pi x=\frac38+\frac12\cos2\pi x+\frac18\cos4\pi x$.</li>
+<li>مقایسه با $a_0'(0)+\sum a_n n\pi\cos n\pi x$: جمله‌ی ثابت: $a_0'(0)=\frac38$. جمله‌ی $\cos2\pi x$ (یعنی $n=2$): $2\pi a_2=\frac12$ ⇒ $a_2=\frac1{4\pi}$. جمله‌ی $\cos4\pi x$ ($n=4$): $4\pi a_4=\frac18$ ⇒ $a_4=\frac1{32\pi}$.</li>
+<li>بقیه‌ی $a_n$ صفرند، چون سمت چپ هیچ $\cos n\pi x$ دیگری ندارد (یکتایی بسط فوریه). در جواب نهایی سؤال همین اعداد ظاهر می‌شوند: $\frac38t+\frac1{4\pi}\cos2\pi x\sin2\pi t+\frac1{32\pi}\cos4\pi x\sin4\pi t+\cdots$</li>
+</ol>
+<p>همین الگو در تهران مدام تکرار می‌شود: $1+\cos^3x$ (۱۴۰۳/۲/۶ س۳)، $1+\cos^2 2\pi x$ (۱۴۰۳/۲/۶ س۴)، و در جلسه‌های بعد $\sin^3$ و $\cos^2$ های دیگر. <b>قانون:</b> هر وقت شرط اولیه یا مرزی توانی از $\sin/\cos$ بود، اول خطی‌اش کن.</p>
+
+<h3>ضرب به جمع</h3>
+<div class="box thm"><div class="bt">قضیه ۱.۳ (ضرب به جمع)</div>
+با جمع و تفریق فرمول‌های قضیه‌ی ۱.۲:
+$$\sin A\sin B=\tfrac12\big[\cos(A-B)-\cos(A+B)\big],\qquad \cos A\cos B=\tfrac12\big[\cos(A-B)+\cos(A+B)\big],$$
+$$\sin A\cos B=\tfrac12\big[\sin(A+B)+\sin(A-B)\big].$$
+</div>
+<div class="box ex"><div class="bt">مسئله‌ی امتحانی · تهران ۱۴۰۴/۲/۹ س۲ (محاسبه‌ی $B(\omega)$)</div>
+برای انتگرال فوریه‌ی سینوسی تابع $\sin x$ روی $(0,\pi)$ باید $\int_0^\pi\sin x\sin(\omega x)\,dx$ را حساب کنیم ($\omega\ne\pm1$).
+<ol class="steps">
+<li>ضرب به جمع با $A=x$، $B=\omega x$: $\ \sin x\sin\omega x=\frac12\left[\cos(1-\omega)x-\cos(1+\omega)x\right]$.</li>
+<li>هر جمله یک کسینوس ساده است: $\int_0^\pi\cos(kx)\,dx=\frac{\sin k\pi}{k}$. پس انتگرال برابر است با $\frac12\left[\frac{\sin(1-\omega)\pi}{1-\omega}-\frac{\sin(1+\omega)\pi}{1+\omega}\right]$.</li>
+<li>با قضیه‌ی ۱.۲: $\sin(\pi-\omega\pi)=\sin\pi\cos\omega\pi-\cos\pi\sin\omega\pi=\sin\omega\pi$ و $\sin(\pi+\omega\pi)=-\sin\omega\pi$.</li>
+<li>جایگذاری: $\frac12\sin\omega\pi\left[\frac1{1-\omega}+\frac1{1+\omega}\right]=\frac12\sin\omega\pi\cdot\frac{2}{1-\omega^2}=\dfrac{\sin\omega\pi}{1-\omega^2}$.</li>
+</ol>
+</div>
+<div class="box mistake"><div class="bt">اشتباه رایج</div>در پاسخ‌نامه‌ی همین سؤال اتحاد به‌صورت $\sin a\sin b=\cos(a-b)-\cos(a+b)$ (بدون $\frac12$) تایپ شده است. ضریب $\frac12$ را هیچ‌وقت جا نینداز؛ چک: با $a=b=\frac\pi2$ سمت چپ $1$ است و $\frac12[\cos0-\cos\pi]=1$ ✓.</div>
+</section>
+
+<section id="deriv">
+<h2><span class="num">۳</span> مشتق: قاعده‌ها و جدول <span class="tag core">هسته</span></h2>
+<p>مشتق $f'(x)$ «شیب لحظه‌ای» نمودار است: $f'(x)=\lim_{h\to0}\frac{f(x+h)-f(x)}{h}$. در این درس از مشتق دو استفاده داریم: (۱) <b>چک کردن پاد‌مشتق</b>: اگر فکر می‌کنی $\int g=G$، باید $G'=g$ شود؛ (۲) <b>چک کردن جواب معادله‌ی دیفرانسیل</b> (جلسه‌ی ۲). قاعده‌ها:</p>
+<div class="box thm"><div class="bt">قضیه ۱.۴ (قاعده‌های مشتق)</div>
+$$(f+g)'=f'+g',\quad (cf)'=cf',\quad (fg)'=f'g+fg',\quad \Big(\frac fg\Big)'=\frac{f'g-fg'}{g^2},\quad \big(f(g(x))\big)'=f'(g(x))\,g'(x).$$
+آخری <b>قاعده‌ی زنجیره‌ای</b> است: «مشتق بیرونی در درونی، ضربدر مشتق درونی».
+</div>
+<div class="tablewrap"><table>
+<tr><th>$f(x)$</th><th>$x^k$</th><th>$e^{ax}$</th><th>$\ln x$</th><th>$\sin ax$</th><th>$\cos ax$</th><th>$\sinh ax$</th><th>$\cosh ax$</th></tr>
+<tr><td>$f'(x)$</td><td>$kx^{k-1}$</td><td>$ae^{ax}$</td><td>$\frac1x$</td><td>$a\cos ax$</td><td>$-a\sin ax$</td><td>$a\cosh ax$</td><td>$a\sinh ax$</td></tr>
+</table></div>
+<div class="box ex"><div class="bt">مثال ۱.۱ (دو چک واقعی)</div>
+(الف) ادعا: $\int x\sin nx\,dx=-\frac{x\cos nx}{n}+\frac{\sin nx}{n^2}$. مشتق سمت راست با قاعده‌ی ضرب: $-\frac{\cos nx}{n}-\frac{x\cdot(-n\sin nx)}{n}+\frac{n\cos nx}{n^2}=-\frac{\cos nx}n+x\sin nx+\frac{\cos nx}n=x\sin nx$ ✓.<br>
+(ب) در ۱۴۰۳/۹/۱ س۵ جواب شامل $g(t)=4e^{-\pi^2t/4}+\pi^2t-4$ است. با زنجیره‌ای: $g'(t)=4\cdot\left(-\frac{\pi^2}{4}\right)e^{-\pi^2t/4}+\pi^2=-\pi^2e^{-\pi^2t/4}+\pi^2$. (در جلسه‌ی ۲ می‌بینیم این دقیقاً معادله‌ی $g'+\frac{\pi^2}4g=\frac{\pi^4t}{4}$ را برآورده می‌کند.)
+</div>
+</section>
+
+<section id="integ">
+<h2><span class="num">۴</span> انتگرال‌های پایه و تغییر متغیر <span class="tag core">هسته</span></h2>
+<div class="box ex"><div class="bt">مسئله‌ی امتحانی · تهران ۱۴۰۱/۲/۲۵ س۳ (قسمت بسط جمله‌ی منبع)</div>
+در حرارت ناهمگن، جمله‌ی منبع $e^{-t}\sin\pi x$ را روی $(0,1)$ بر حسب $\sin n\pi x$ بسط می‌دهیم: $g_n=2e^{-t}\int_0^1\sin\pi x\sin n\pi x\,dx$. جواب: $g_1=e^{-t}$ و بقیه صفر. چرا؟
+</div>
+<p>انتگرال معین $\int_a^bf\,dx$ مساحت علامت‌دار زیر نمودار است، و <b>قضیه‌ی اساسی</b> می‌گوید اگر $F'=f$ آن‌گاه $\int_a^bf\,dx=F(b)-F(a)=\big[F\big]_a^b$. پس کافی است جدول مشتق را برعکس بخوانیم:</p>
+<div class="tablewrap"><table>
+<tr><th>$f$</th><th>$x^k\ (k\ne-1)$</th><th>$\frac1x$</th><th>$e^{ax}$</th><th>$\cos ax$</th><th>$\sin ax$</th><th>$\cosh ax$</th><th>$\sinh ax$</th></tr>
+<tr><td>$\int f\,dx$</td><td>$\frac{x^{k+1}}{k+1}$</td><td>$\ln|x|$</td><td>$\frac{e^{ax}}a$</td><td>$\frac{\sin ax}a$</td><td>$-\frac{\cos ax}a$</td><td>$\frac{\sinh ax}a$</td><td>$\frac{\cosh ax}a$</td></tr>
+</table></div>
+<div class="box def"><div class="bt">تغییر متغیر (جانشانی)</div>
+اگر $u=g(x)$ آن‌گاه $du=g'(x)\,dx$ و $\int f(g(x))g'(x)\,dx=\int f(u)\,du$. در انتگرال معین حدود هم عوض می‌شوند. مثال: $\int_0^L\sin\frac{n\pi x}{L}dx$؛ با $u=\frac{n\pi x}{L}$، $dx=\frac{L}{n\pi}du$ و حدود $0\to n\pi$:
+$$\int_0^L\sin\frac{n\pi x}{L}dx=\frac{L}{n\pi}\int_0^{n\pi}\sin u\,du=\frac{L}{n\pi}\big[-\cos u\big]_0^{n\pi}=\frac{L\,(1-(-1)^n)}{n\pi}.$$
+</div>
+<h3>انتگرال‌های «تعامد» (پایه‌ی کل سری فوریه)</h3>
+<div class="box thm"><div class="bt">قضیه ۱.۵ (تعامد)</div>
+برای اعداد صحیح مثبت $m,n$:
+$$\int_0^\pi\sin mx\sin nx\,dx=\int_0^\pi\cos mx\cos nx\,dx=\begin{cases}0&m\ne n\\[2pt]\frac\pi2&m=n\end{cases}$$
+و با تغییر متغیر $x\to\frac{\pi x}{L}$: $\int_0^L\sin\frac{m\pi x}L\sin\frac{n\pi x}L\,dx=0$ یا $\frac L2$.
+</div>
+<p><b>اثبات (فقط ضرب به جمع):</b> برای $m\ne n$: $\sin mx\sin nx=\frac12[\cos(m-n)x-\cos(m+n)x]$ و $\int_0^\pi\cos kx\,dx=\frac{\sin k\pi}{k}=0$ برای $k$ صحیح ناصفر. برای $m=n$: $\sin^2nx=\frac{1-\cos2nx}{2}$ و انتگرالش $\frac\pi2-0$.</p>
+<h3>حل مسئله‌ی ۱۴۰۱/۲/۲۵</h3>
+<ol class="steps">
+<li>با $L=1$ در قضیه‌ی ۱.۵: $\int_0^1\sin\pi x\sin n\pi x\,dx=0$ برای $n\ne1$، پس $g_n=0$.</li>
+<li>برای $n=1$: $\int_0^1\sin^2\pi x\,dx=\int_0^1\frac{1-\cos2\pi x}2dx=\frac12-\frac{1}{2}\left[\frac{\sin2\pi x}{2\pi}\right]_0^1=\frac12$.</li>
+<li>پس $g_1=2e^{-t}\cdot\frac12=e^{-t}$. (در واقع نیازی به انتگرال هم نبود: $e^{-t}\sin\pi x$ خودش «یک جمله» از سری سینوسی است.)</li>
+</ol>
+</section>
+
+<section id="parts">
+<h2><span class="num">۵</span> انتگرال جزءبه‌جزء و روش جدولی <span class="tag core">هسته</span></h2>
+<div class="box ex"><div class="bt">مسئله‌ی امتحانی · تهران ۱۴۰۱/۹/۱۰ س۴ (محاسبه‌ی ضرایب)</div>
+بعد از جداسازی متغیرها با ویژه‌تابع‌های $\sin\frac{(2n-1)\pi x}{2}$ روی $(0,1)$ و شرط اولیه‌ی $w(x,0)=x^2$ باید این را حساب کنیم:
+$$A_n=2\int_0^1x^2\sin\frac{(2n-1)\pi x}{2}\,dx .$$
+</div>
+<div class="box thm"><div class="bt">قضیه ۱.۶ (جزءبه‌جزء)</div>
+از قاعده‌ی ضرب $(uv)'=u'v+uv'$ با انتگرال گرفتن:
+$$\int u\,dv=uv-\int v\,du,\qquad \int_a^bu\,v'\,dx=\big[uv\big]_a^b-\int_a^bu'\,v\,dx .$$
+انتخاب: $u$ را چیزی بگیر که با مشتق‌گیری ساده‌تر شود (چندجمله‌ای‌ها: $x$، $x^2$، …) و $dv$ را چیزی که انتگرالش را بلدی ($\sin$، $\cos$، $e^{ax}$).
+</div>
+<div class="box ex"><div class="bt">مثال ۱.۲ (پرکاربردترین انتگرال درس)</div>
+$\int_0^\pi x\sin nx\,dx$ با $u=x$، $dv=\sin nx\,dx$ ⇒ $du=dx$، $v=-\frac{\cos nx}{n}$:
+$$\int_0^\pi x\sin nx\,dx=\Big[-\frac{x\cos nx}{n}\Big]_0^\pi+\frac1n\int_0^\pi\cos nx\,dx=-\frac{\pi\cos n\pi}{n}+\frac1n\Big[\frac{\sin nx}{n}\Big]_0^\pi=-\frac{\pi(-1)^n}{n}=\frac{\pi(-1)^{n+1}}{n}.$$
+به‌همین ترتیب $\int_0^\pi x\cos nx\,dx=\frac{(-1)^n-1}{n^2}$.
+</div>
+<h3>روش جدولی (برای $x^k$ ضربدر $\sin/\cos/e^{ax}$)</h3>
+<p>وقتی $u=x^2$ یا $x^3$ است، باید جزءبه‌جزء را چند بار پشت سر هم بزنی. روش جدولی همین کار را مرتب می‌کند: ستون چپ را <b>مشتق</b> بگیر تا صفر شود، ستون راست را <b>انتگرال</b> بگیر به همان تعداد، بعد قطری ضرب کن با علامت‌های یکی‌درمیان $+,-,+,-,\dots$</p>
+<div class="tablewrap"><table>
+<tr><th>علامت</th><th>مشتق‌ها ($u$)</th><th>انتگرال‌ها ($dv$)</th></tr>
+<tr><td>$+$</td><td>$x^2$</td><td>$\sin kx$</td></tr>
+<tr><td>$-$</td><td>$2x$</td><td>$-\frac{\cos kx}{k}$</td></tr>
+<tr><td>$+$</td><td>$2$</td><td>$-\frac{\sin kx}{k^2}$</td></tr>
+<tr><td></td><td>$0$</td><td>$\frac{\cos kx}{k^3}$</td></tr>
+</table></div>
+<p>ضرب قطری (هر سطر چپ با سطر بعدیِ راست): </p>
+$$\int x^2\sin kx\,dx=+x^2\Big(-\frac{\cos kx}{k}\Big)-2x\Big(-\frac{\sin kx}{k^2}\Big)+2\Big(\frac{\cos kx}{k^3}\Big)=-\frac{x^2\cos kx}{k}+\frac{2x\sin kx}{k^2}+\frac{2\cos kx}{k^3}.$$
+<h3>حل مسئله‌ی ۱۴۰۱/۹/۱۰</h3>
+<ol class="steps">
+<li>بگذار $k=\frac{(2n-1)\pi}{2}$. از فرمول بالا: $\int_0^1x^2\sin kx\,dx=\Big[-\frac{x^2\cos kx}{k}+\frac{2x\sin kx}{k^2}+\frac{2\cos kx}{k^3}\Big]_0^1=-\frac{\cos k}{k}+\frac{2\sin k}{k^2}+\frac{2\cos k}{k^3}-\frac{2}{k^3}$ (در $x=0$ فقط جمله‌ی آخر $\frac{2}{k^3}$ می‌ماند که کم می‌شود).</li>
+<li>از قضیه‌ی ۱.۱: $\cos k=\cos\frac{(2n-1)\pi}2=0$ و $\sin k=(-1)^{n+1}$. پس انتگرال $=\frac{2(-1)^{n+1}}{k^2}-\frac{2}{k^3}$.</li>
+<li>با $k^2=\frac{(2n-1)^2\pi^2}{4}$ و $k^3=\frac{(2n-1)^3\pi^3}{8}$ و ضرب در ۲:
+$$A_n=\frac{16(-1)^{n+1}}{(2n-1)^2\pi^2}-\frac{32}{(2n-1)^3\pi^3}.$$</li>
+<li>چک عددی: $A_1=\frac{16}{\pi^2}-\frac{32}{\pi^3}\approx0.5891$، و انتگرال عددی $2\int_0^1x^2\sin\frac{\pi x}2dx$ هم $0.5891$ می‌دهد ✓.</li>
+</ol>
+<div class="box warn"><div class="bt">نکته: پاسخ‌نامه‌ی منبع این‌جا اشتباه دارد</div>در پاسخ‌نامه‌ی این سؤال (طبق رونویسی) $A_n=\frac{8(-1)^{n+1}}{(2n-1)^2\pi^2}-\frac{16}{(2n-1)^3\pi^3}$ آمده که دقیقاً <b>نصف</b> مقدار درست است (احتمالاً ضریب ۲ جلوی انتگرال جا افتاده). مقدار درست همان بالاست؛ با python هم چک شده است.</div>
+
+<h3>حلقه‌ی جزءبه‌جزء: $\int e^{ax}\cos bx\,dx$</h3>
+<div class="box ex"><div class="bt">مسئله‌ی امتحانی · تهران ۱۴۰۴/۲/۹ س۱ (ضرایب $\cosh ax$)</div>
+سری فوریه‌ی $f(x)=\cosh(ax)$ روی $[-\pi,\pi]$ را بخواهیم، باید $\int_0^\pi\cosh(ax)\cos(nx)\,dx$ را حساب کنیم. چون $\cosh ax=\frac{e^{ax}+e^{-ax}}2$ (بخش ۸)، کافی است $\int e^{ax}\cos bx\,dx$ را بلد باشیم.
+</div>
+<p>این‌جا هیچ‌کدام از دو عامل با مشتق‌گیری «تمام» نمی‌شود؛ ولی بعد از دو بار جزءبه‌جزء <b>خود انتگرال برمی‌گردد</b> و می‌شود مثل معادله حلش کرد. بگذار $I=\int e^{ax}\cos bx\,dx$:</p>
+<ol class="steps">
+<li>بار اول با $u=e^{ax}$، $dv=\cos bx\,dx$: $\ I=\frac{e^{ax}\sin bx}{b}-\frac ab\int e^{ax}\sin bx\,dx$.</li>
+<li>بار دوم روی انتگرال جدید با $u=e^{ax}$، $dv=\sin bx\,dx$: $\ \int e^{ax}\sin bx\,dx=-\frac{e^{ax}\cos bx}{b}+\frac ab I$.</li>
+<li>جایگذاری: $I=\frac{e^{ax}\sin bx}{b}+\frac{a\,e^{ax}\cos bx}{b^2}-\frac{a^2}{b^2}I$ ⇒ $I\Big(1+\frac{a^2}{b^2}\Big)=\frac{e^{ax}(b\sin bx+a\cos bx)}{b^2}$.</li>
+<li>نتیجه: $$\int e^{ax}\cos bx\,dx=\frac{e^{ax}(a\cos bx+b\sin bx)}{a^2+b^2},\qquad \int e^{ax}\sin bx\,dx=\frac{e^{ax}(a\sin bx-b\cos bx)}{a^2+b^2}.$$</li>
+</ol>
+<h3>حل مسئله‌ی ۱۴۰۴/۲/۹ (قسمت انتگرال)</h3>
+<ol class="steps">
+<li>با $b=n$ و حدود $0$ تا $\pi$ (و $\sin n\pi=0$، $\cos n\pi=(-1)^n$): $\int_0^\pi e^{ax}\cos nx\,dx=\frac{a\,e^{a\pi}(-1)^n-a}{a^2+n^2}$.</li>
+<li>همین با $a\to-a$: $\int_0^\pi e^{-ax}\cos nx\,dx=\frac{-a\,e^{-a\pi}(-1)^n+a}{a^2+n^2}$.</li>
+<li>نصفِ مجموع: جمله‌های $\pm a$ حذف می‌شوند و می‌ماند $\frac{a(-1)^n}{a^2+n^2}\cdot\frac{e^{a\pi}-e^{-a\pi}}{2}=\dfrac{a(-1)^n\sinh(a\pi)}{a^2+n^2}$.</li>
+<li>پس $a_n=\frac2\pi\int_0^\pi\cosh ax\cos nx\,dx=\frac{2a(-1)^n\sinh a\pi}{\pi(a^2+n^2)}$، دقیقاً همان که در پاسخ‌نامه آمده. (این‌که چرا $\frac2\pi\int_0^\pi$ و نه $\frac1\pi\int_{-\pi}^{\pi}$: بخش ۶.)</li>
+</ol>
+<div class="box tip"><div class="bt">یادآوری از صفر: انتگرال تا بی‌نهایت</div>$\int_0^\infty$ یعنی $\lim_{R\to\infty}\int_0^R$. با $a>0$، $e^{-aR}\to0$. پس از فرمول بالا با $a\to-a$: $\int_0^\infty e^{-ax}\cos bx\,dx=\frac{a}{a^2+b^2}$. همین در ۱۴۰۲/۲/۷ س۲ لازم است: $\int_0^\infty e^{-\omega}\cos\omega x\,d\omega=\frac{1}{1+x^2}$.</div>
+</section>
+
+<section id="evenodd">
+<h2><span class="num">۶</span> تابع زوج و فرد و انتگرال روی بازه‌ی متقارن <span class="tag core">هسته</span></h2>
+<div class="box ex"><div class="bt">مسئله‌ی امتحانی · تهران ۱۳۹۸/۱/۲۱ س۱</div>
+سری فوریه‌ی مثلثاتی $f(x)=x\cos x$ روی $-\pi\le x\le\pi$ را به‌دست آورید. پاسخ‌نامه در سطر اول می‌نویسد «تابع فرد است ⇒ $a_0=a_n=0$». این یعنی دو تا از سه دسته ضریب بدون محاسبه صفرند. چرا؟
+</div>
+<div class="box def"><div class="bt">تعریف</div>
+$f$ <b>زوج</b> است اگر $f(-x)=f(x)$ (نمودار نسبت به محور $y$ قرینه)، مثل $x^2$، $|x|$، $\cos x$، $\cosh x$، $e^{-|x|}$.<br>
+$f$ <b>فرد</b> است اگر $f(-x)=-f(x)$ (نمودار نسبت به مبدأ قرینه)، مثل $x$، $x^3$، $\sin x$، $\sinh x$.
+اکثر توابع نه زوج‌اند نه فرد (مثلاً $e^x$ یا $x+1$).
+</div>
+<p><b>جدول ضرب</b> (درست مثل علامت‌ها: زوج ↔ $+$، فرد ↔ $-$): زوج×زوج = زوج، فرد×فرد = زوج، زوج×فرد = فرد. مثال: $x\cos x$ = فرد×زوج = فرد. $x\sin x$ = فرد×فرد = زوج. $x\cos x\cdot\cos nx$ = فرد، $x\cos x\cdot\sin nx$ = زوج.</p>
+<div class="box thm"><div class="bt">قضیه ۱.۷ (انتگرال روی بازه‌ی متقارن)</div>
+$$f\ \text{even}:\ \int_{-a}^af\,dx=2\int_0^af\,dx,\qquad f\ \text{odd}:\ \int_{-a}^af\,dx=0 .$$
+دلیل: با $x\to-x$، $\int_{-a}^0f(x)dx=\int_0^af(-x)dx$، که برای زوج برابر $\int_0^af$ و برای فرد برابر $-\int_0^af$ است.
+</div>
+<h3>حل مسئله‌ی ۱۳۹۸ (قسمت تقارن)</h3>
+<ol class="steps">
+<li>$a_n=\frac1\pi\int_{-\pi}^{\pi}x\cos x\cos nx\,dx$: انتگرالده فرد×زوج×زوج = فرد ⇒ $a_n=0$؛ به‌همین ترتیب $a_0=0$.</li>
+<li>$b_n=\frac1\pi\int_{-\pi}^{\pi}x\cos x\sin nx\,dx$: انتگرالده زوج ⇒ $b_n=\frac2\pi\int_0^\pi x\cos x\sin nx\,dx$.</li>
+<li>ضرب به جمع: $\cos x\sin nx=\frac12[\sin(n+1)x+\sin(n-1)x]$، و از مثال ۱.۲ با $m=n\pm1$: $\int_0^\pi x\sin mx\,dx=\frac{\pi(-1)^{m+1}}{m}$. با $(-1)^{n+2}=(-1)^n$:
+$$b_n=\frac1\pi\Big[\frac{\pi(-1)^{n}}{n+1}+\frac{\pi(-1)^{n}}{n-1}\Big]=(-1)^n\frac{(n-1)+(n+1)}{n^2-1}=\frac{2n(-1)^n}{n^2-1}\qquad(n\ge2).$$</li>
+<li>$n=1$ جداست (چون $n-1=0$ در مخرج و $\sin0x=0$): $\cos x\sin x=\frac12\sin2x$ ⇒ $b_1=\frac2\pi\cdot\frac12\cdot\frac{\pi(-1)^3}{2}=-\frac12$.</li>
+<li>جواب: $x\cos x=-\frac12\sin x+\sum_{n=2}^\infty\frac{2n(-1)^n}{n^2-1}\sin nx$ (همه با python چک شد: $b_2=\frac43$، $b_3=-\frac34$، $b_4=\frac8{15}$).</li>
+</ol>
+<div class="box mistake"><div class="bt">دام: $n$ ای که مخرج را صفر می‌کند</div>هر وقت در فرمول ضریب $n-1$ یا $n^2-1$ یا $n^2-\alpha^2$ در مخرج آمد، آن $n$ خاص را <b>جدا</b> از اول حساب کن. فرمول کلی برایش معنا ندارد.</div>
+</section>
+
+<section id="piece">
+<h2><span class="num">۷</span> توابع چندضابطه‌ای و قدرمطلق <span class="tag core">هسته</span></h2>
+<div class="box ex"><div class="bt">مسئله‌ی امتحانی · تهران ۱۳۹۸/۱/۲۱ س۲</div>
+انتگرال فوریه‌ی کسینوسی $f(x)=|x-1|$ روی $0\le x\le2$ (و صفر بیرون آن) را بیابید و سپس $I=\int_0^\infty\frac{(\cos\omega-1)^2-\sin^2\omega+\omega\sin2\omega}{\omega^2}d\omega$ را حساب کنید.
+</div>
+<div class="box def"><div class="bt">قدرمطلق یعنی دو ضابطه</div>
+$|x|=x$ اگر $x\ge0$ و $|x|=-x$ اگر $x<0$. پس $|x-1|=x-1$ برای $x\ge1$ و $|x-1|=1-x$ برای $x<1$. <b>قانون طلایی:</b> انتگرالِ قدرمطلق را هرگز یک‌جا نگیر؛ در نقطه‌ای که داخل قدرمطلق صفر می‌شود بازه را بشکن.
+</div>
+<h3>حل گام‌به‌گام</h3>
+<ol class="steps">
+<li>ضریب کسینوسی: $A(\omega)=\frac2\pi\int_0^2|x-1|\cos\omega x\,dx=\frac2\pi\Big[\int_0^1(1-x)\cos\omega x\,dx+\int_1^2(x-1)\cos\omega x\,dx\Big]$.</li>
+<li>ابزارها: $\int\cos\omega x\,dx=\frac{\sin\omega x}{\omega}$ و (جزءبه‌جزء) $\int x\cos\omega x\,dx=\frac{x\sin\omega x}{\omega}+\frac{\cos\omega x}{\omega^2}$.</li>
+<li>تکه‌ی اول: $\int_0^1\cos\omega x=\frac{\sin\omega}\omega$ و $\int_0^1x\cos\omega x=\frac{\sin\omega}{\omega}+\frac{\cos\omega-1}{\omega^2}$. تفاضل: $\int_0^1(1-x)\cos\omega x\,dx=\frac{1-\cos\omega}{\omega^2}$.</li>
+<li>تکه‌ی دوم: $\int_1^2x\cos\omega x=\frac{2\sin2\omega-\sin\omega}{\omega}+\frac{\cos2\omega-\cos\omega}{\omega^2}$ و $\int_1^2\cos\omega x=\frac{\sin2\omega-\sin\omega}{\omega}$. تفاضل: $\frac{\sin2\omega}{\omega}+\frac{\cos2\omega-\cos\omega}{\omega^2}$.</li>
+<li>جمع: $A(\omega)=\frac2\pi\cdot\frac{1-2\cos\omega+\cos2\omega+\omega\sin2\omega}{\omega^2}$. با $\cos2\omega=\cos^2\omega-\sin^2\omega$: $1-2\cos\omega+\cos2\omega=(\cos\omega-1)^2-\sin^2\omega$؛ یعنی صورت دقیقاً صورتِ $I$ است: $A(\omega)=\frac2\pi\cdot(\text{integrand of }I)$.</li>
+<li>نمایش انتگرالی: $f(x)=\int_0^\infty A(\omega)\cos\omega x\,d\omega$. در $x=0$ (تابع زوج‌شده آن‌جا پیوسته است و مقدارش $|0-1|=1$): $1=\frac2\pi I$ ⇒ $I=\dfrac\pi2$.</li>
+</ol>
+<div class="box ex"><div class="bt">مثال ۱.۳ (۱۴۰۳/۹/۱ س۲: تابع مثلثی)</div>
+$f(x)=1-|x|$ برای $|x|<1$. چون زوج است: $\int_{-1}^1(1-|x|)\cos\omega x\,dx=2\int_0^1(1-x)\cos\omega x\,dx=\frac{2(1-\cos\omega)}{\omega^2}$ (از گام ۳ بالا!). و برای پارسوال: $\int_{-1}^1(1-|x|)^2dx=2\int_0^1(1-x)^2dx=2\cdot\frac13=\frac23$.
+</div>
+</section>
+
+<section id="explog">
+<h2><span class="num">۸</span> نمایی، لگاریتم، sinh و cosh، و فرمول اویلر <span class="tag core">هسته</span></h2>
+<div class="box ex"><div class="bt">مسئله‌ی امتحانی · تهران ۱۴۰۳/۹/۱ س۳ (لاپلاس در مستطیل)</div>
+بعد از جداسازی در $u_{xx}+u_{yy}=0$ به $G''-k^2G=0$ با $G(0)=0$ می‌رسیم و جواب $G=C\sinh ky$ است؛ جواب نهایی $U=\frac{1}{\sinh\frac12}\cos\frac x2\sinh\frac y2+\frac{1}{2\sinh\frac32}\cos\frac{3x}2\sinh\frac{3y}2$. برای فهمیدن این‌ها باید $\sinh$ و $\cosh$ را بشناسیم (حل معادله در جلسه‌ی ۲).
+</div>
+<h3>نمایی و لگاریتم</h3>
+<p>$e\approx2.718$. قواعد: $e^{a+b}=e^ae^b$، $(e^a)^b=e^{ab}$، $e^0=1$، $e^{-a}=\frac1{e^a}$. وقتی $x\to+\infty$: $e^{x}\to\infty$ و $e^{-x}\to0$ (و از هر چندجمله‌ای سریع‌تر، مثلاً $xe^{-x}\to0$). $\ln$ وارون $e$ است: $\ln e^x=x$، $e^{\ln x}=x$ ($x>0$)، $\ln(ab)=\ln a+\ln b$، $\ln a^k=k\ln a$. پس مثلاً $e^{-k^2\ln(1+t)}=(1+t)^{-k^2}$؛ دقیقاً همان که در ۱۴۰۲/۲/۷ س۳ لازم است.</p>
+<h3>سینوس و کسینوس هذلولوی</h3>
+<div class="box def"><div class="bt">تعریف</div>
+$$\cosh x=\frac{e^x+e^{-x}}{2},\qquad \sinh x=\frac{e^x-e^{-x}}{2},\qquad \tanh x=\frac{\sinh x}{\cosh x},\quad \coth x=\frac{\cosh x}{\sinh x}.$$
+</div>
+<div class="box thm"><div class="bt">قضیه ۱.۸ (خواص لازم)</div>
+<ul>
+<li>$\cosh0=1$، $\sinh0=0$؛ و $\sinh x=0$ <b>فقط</b> در $x=0$ (برخلاف $\sin$ که بی‌نهایت ریشه دارد). همچنین $\cosh x\ge1$ هرگز صفر نمی‌شود.</li>
+<li>$\cosh$ زوج و $\sinh$ فرد است.</li>
+<li>$(\sinh x)'=\cosh x$، $(\cosh x)'=\sinh x$ (بدون علامت منفی!).</li>
+<li>$\cosh^2x-\sinh^2x=1$ (به‌جای $+$ در مثلثات، $-$).</li>
+<li>$e^{x}=\cosh x+\sinh x$ و $e^{-x}=\cosh x-\sinh x$.</li>
+</ul>
+</div>
+<p>همین جمله‌ی اول است که در جلسه‌ی ۲ نشان می‌دهد چرا در مسئله‌ی مقدار ویژه حالت $\lambda<0$ فقط جواب صفر می‌دهد: $c\sinh(\mu L)=0$ ⇒ $c=0$.</p>
+<h3>فرمول اویلر</h3>
+<div class="box thm"><div class="bt">قضیه ۱.۹ (اویلر)</div>
+با $i^2=-1$:
+$$e^{ix}=\cos x+i\sin x,\qquad \cos x=\frac{e^{ix}+e^{-ix}}{2},\qquad \sin x=\frac{e^{ix}-e^{-ix}}{2i}.$$
+نتیجه‌ها: $e^{i\pi}=-1$، $e^{in\pi}=(-1)^n$، $|e^{ix}|=1$. شباهت با تعریف $\cosh,\sinh$ تصادفی نیست: $\cos x=\cosh(ix)$.
+</div>
+<div class="box ex"><div class="bt">مسئله‌ی امتحانی · تهران ۱۴۰۱/۲/۲۵ س۱ (قسمت $A(\omega)$ برای $e^{-|x|}$)</div>
+<ol class="steps">
+<li>$e^{-|x|}$ زوج است، پس $\int_{-\infty}^{\infty}e^{-|x|}\cos\omega x\,dx=2\int_0^\infty e^{-x}\cos\omega x\,dx$.</li>
+<li>با فرمول بخش ۵ (یا اویلر): $\int_0^\infty e^{-x}\cos\omega x\,dx=\frac{1}{1+\omega^2}$.</li>
+<li>پس $A(\omega)=\frac1\pi\cdot\frac{2}{1+\omega^2}$، و $e^{-|x|}=\frac2\pi\int_0^\infty\frac{\cos\omega x}{1+\omega^2}d\omega$.</li>
+<li>راه اویلری پاسخ‌نامه: $\cos\omega x=\frac{e^{i\omega x}+e^{-i\omega x}}{2}$ و $\int_0^\infty e^{-(1\mp i\omega)x}dx=\frac{1}{1\mp i\omega}$؛ جمع $\frac{1}{1-i\omega}+\frac1{1+i\omega}=\frac{2}{1+\omega^2}$، همان نتیجه.</li>
+</ol>
+</div>
+</section>
+
+<section id="traps">
+<h2><span class="num">۹</span> دام‌های رایج <span class="tag exam">امتحان</span></h2>
+<div class="box mistake"><div class="bt">فهرست اشتباه‌های پرتکرار</div>
+<ol>
+<li>نوشتن $\cos(n\pi)=0$ یا $\sin(n\pi)=(-1)^n$ (جای این دو را عوض کردن). یاد بگیر: نقطه‌ی $(\pm1,0)$ ⇐ $\sin$ صفر.</li>
+<li>جا انداختن $\frac12$ در ضرب به جمع یا $\frac1n$ در $\int\cos nx=\frac{\sin nx}{n}$.</li>
+<li>علامت منفی در $\int\sin ax\,dx=-\frac{\cos ax}{a}$ (و برعکس، اضافه کردن منفی به مشتق $\cosh$).</li>
+<li>حساب نکردن جداگانه‌ی $n=1$ وقتی $n^2-1$ در مخرج است (مثل $x\cos x$) و $n=0$ برای $a_0$.</li>
+<li>انتگرال‌گیری از $|x-1|$ بدون شکستن بازه در $x=1$.</li>
+<li>استفاده از $\sin(\alpha\pi)=0$ وقتی $\alpha$ صحیح نیست.</li>
+<li>در روش جدولی، جا انداختن علامت یکی‌درمیان یا مقداردهی $x=0$ در حد پایین (جمله‌ی $\frac{2\cos0}{k^3}$ صفر نیست!).</li>
+<li>$\cos^2x\ne\cos(x^2)$ و $\cos^2x\ne\cos2x$.</li>
+</ol>
+</div>
+</section>
+
+<section id="sheet">
+<h2><span class="num">۱۰</span> برگه‌ی فرمول این جلسه</h2>
+<div class="box note"><div class="bt">برگه‌ی فرمول</div>
+$$\sin n\pi=0,\quad \cos n\pi=(-1)^n,\quad \sin\tfrac{(2n-1)\pi}2=(-1)^{n+1},\quad \cos\tfrac{(2n-1)\pi}2=0$$
+$$\cos^2\theta=\tfrac{1+\cos2\theta}2,\ \ \sin^2\theta=\tfrac{1-\cos2\theta}2,\ \ \cos^3\theta=\tfrac{3\cos\theta+\cos3\theta}4,\ \ \cos^4\theta=\tfrac38+\tfrac12\cos2\theta+\tfrac18\cos4\theta$$
+$$\sin A\sin B=\tfrac12[\cos(A-B)-\cos(A+B)],\ \ \cos A\cos B=\tfrac12[\cos(A-B)+\cos(A+B)],\ \ \sin A\cos B=\tfrac12[\sin(A+B)+\sin(A-B)]$$
+$$\int_0^\pi x\sin nx\,dx=\tfrac{\pi(-1)^{n+1}}n,\quad \int_0^\pi x\cos nx\,dx=\tfrac{(-1)^n-1}{n^2},\quad \int_0^\pi x^2\cos nx\,dx=\tfrac{2\pi(-1)^n}{n^2}$$
+$$\int e^{ax}\cos bx\,dx=\tfrac{e^{ax}(a\cos bx+b\sin bx)}{a^2+b^2},\quad \int_0^\infty e^{-ax}\cos bx\,dx=\tfrac{a}{a^2+b^2}$$
+$$\int_{-a}^a\text{even}=2\int_0^a,\quad \int_{-a}^a\text{odd}=0,\quad \cosh x=\tfrac{e^x+e^{-x}}2,\ \sinh x=\tfrac{e^x-e^{-x}}2,\quad e^{ix}=\cos x+i\sin x$$
+</div>
+</section>
+
+<section id="exercises">
+<h2><span class="num">۱۱</span> تمرین‌ها</h2>
+<div class="exercise"><div class="et">تمرین ۱ <span class="lvl l1">· سطح ۱</span></div>
+ساده کنید ($n$ صحیح مثبت): (الف) $\cos(2n\pi)$ (ب) $\sin\frac{(2n-1)\pi}{2}\cos n\pi$ (ج) $\frac{1-\cos n\pi}{n}$ برای $n=1,\dots,4$ (د) $\cos(n\pi+\frac\pi2)$.
+<details><summary>راه‌حل</summary>
+(الف) $2n$ زوج است ⇒ $1$. (ب) $(-1)^{n+1}(-1)^n=(-1)^{2n+1}=-1$. (ج) $1-(-1)^n$: برای $n=1,2,3,4$: $2,0,\frac23,0$. (د) $\cos(A+B)$ با $A=n\pi$: $\cos n\pi\cos\frac\pi2-\sin n\pi\sin\frac\pi2=0-0=0$.
+</details></div>
+
+<div class="exercise"><div class="et">تمرین ۲ (تهران ۱۴۰۳/۲/۶ س۳) <span class="lvl l1">· سطح ۱</span></div>
+در حل موج با شرط نویمان، باید $1+\cos^3x=\sum_{n\ge0}A_n\cos nx$ را برآورده کنیم. $A_n$ ها را بیابید.
+<details><summary>راه‌حل</summary>
+$\cos^3x=\frac34\cos x+\frac14\cos3x$. پس $1+\cos^3x=1+\frac34\cos x+\frac14\cos3x$ ⇒ $A_0=1$، $A_1=\frac34$، $A_3=\frac14$ و بقیه صفر. (چک با $x=0$: $2=1+\frac34+\frac14$ ✓.) جواب نهایی آن سؤال: $u=1+\frac34\cos x\cos t+\frac14\cos3x\cos3t$.
+</details></div>
+
+<div class="exercise"><div class="et">تمرین ۳ (تهران ۱۴۰۳/۲/۶ س۴) <span class="lvl l1">· سطح ۱</span></div>
+$v(x,0)=1+\cos^2(2\pi x)$ را به‌صورت $C_0+\sum c_n\cos n\pi x$ بنویسید.
+<details><summary>راه‌حل</summary>
+$\cos^2(2\pi x)=\frac{1+\cos4\pi x}{2}$ ⇒ $1+\cos^22\pi x=\frac32+\frac12\cos4\pi x$. پس $C_0=\frac32$، $c_4=\frac12$ (چون $4\pi x=n\pi x$ با $n=4$) و بقیه صفر.
+</details></div>
+
+<div class="exercise"><div class="et">تمرین ۴ <span class="lvl l2">· سطح ۲</span></div>
+با روش جدولی $\int_0^\pi x^2\cos nx\,dx$ را حساب کنید ($n\ge1$ صحیح).
+<details><summary>راه‌حل</summary>
+جدول: مشتق‌ها $x^2,2x,2,0$؛ انتگرال‌ها $\cos nx,\ \frac{\sin nx}n,\ -\frac{\cos nx}{n^2},\ -\frac{\sin nx}{n^3}$. ضرب قطری با $+,-,+$:
+$\int x^2\cos nx\,dx=\frac{x^2\sin nx}{n}+\frac{2x\cos nx}{n^2}-\frac{2\sin nx}{n^3}$. در $\pi$: $0+\frac{2\pi(-1)^n}{n^2}-0$؛ در $0$: همه صفر. جواب: $\frac{2\pi(-1)^n}{n^2}$. (این همان چیزی است که برای سری $x^2$ و $\sum\frac1{n^2}=\frac{\pi^2}6$ لازم است.)
+</details></div>
+
+<div class="exercise"><div class="et">تمرین ۵ (تهران ۱۴۰۳/۲/۶ س۱) <span class="lvl l2">· سطح ۲</span></div>
+$\alpha$ غیرصحیح است. نشان دهید $a_n=\frac1\pi\int_{-\pi}^{\pi}\cos\alpha x\cos nx\,dx=\frac{(-1)^n\sin\alpha\pi}{\pi}\cdot\frac{2\alpha}{\alpha^2-n^2}$.
+<details><summary>راه‌حل</summary>
+ضرب به جمع: $\cos\alpha x\cos nx=\frac12[\cos(\alpha-n)x+\cos(\alpha+n)x]$. چون $\alpha\pm n$ صحیح نیست، $\int_{-\pi}^{\pi}\cos mx\,dx=\frac{2\sin m\pi}{m}$. پس $a_n=\frac1{2\pi}\Big[\frac{2\sin(\alpha-n)\pi}{\alpha-n}+\frac{2\sin(\alpha+n)\pi}{\alpha+n}\Big]$.
+با جمع زاویه: $\sin(\alpha\pm n)\pi=\sin\alpha\pi\cos n\pi\pm\cos\alpha\pi\sin n\pi=(-1)^n\sin\alpha\pi$. پس $a_n=\frac{(-1)^n\sin\alpha\pi}{\pi}\Big[\frac1{\alpha-n}+\frac1{\alpha+n}\Big]=\frac{(-1)^n\sin\alpha\pi}{\pi}\cdot\frac{2\alpha}{\alpha^2-n^2}$ ✓.
+</details></div>
+
+<div class="exercise"><div class="et">تمرین ۶ (تهران ۱۴۰۲/۲/۷ س۲) <span class="lvl l2">· سطح ۲</span></div>
+$\frac\pi2\int_0^\infty e^{-\omega}\cos(\omega x)\,d\omega$ را حساب کنید.
+<details><summary>راه‌حل</summary>
+از $\int_0^\infty e^{-a\omega}\cos b\omega\,d\omega=\frac{a}{a^2+b^2}$ با $a=1$، $b=x$: $\frac{1}{1+x^2}$. پس جواب $\frac{\pi}{2}\cdot\frac{1}{1+x^2}$، یعنی همان $f(x)$ آن سؤال.
+جزئیات: از فرمول $\int e^{-\omega}\cos x\omega\,d\omega=\frac{e^{-\omega}(-\cos x\omega+x\sin x\omega)}{1+x^2}$؛ در $\infty$ صفر و در $0$ برابر $\frac{-1}{1+x^2}$؛ تفاضل $\frac{1}{1+x^2}$.
+</details></div>
+
+<div class="exercise"><div class="et">تمرین ۷ (تهران ۱۴۰۴/۲/۹ س۱) <span class="lvl l2">· سطح ۲</span></div>
+برای $f(x)=\cosh ax$ روی $[-\pi,\pi]$: (الف) چرا $b_n=0$؟ (ب) $a_0=\frac{1}{2\pi}\int_{-\pi}^{\pi}\cosh ax\,dx$ را حساب کنید.
+<details><summary>راه‌حل</summary>
+(الف) $\cosh$ زوج و $\sin nx$ فرد ⇒ حاصل‌ضرب فرد ⇒ انتگرال روی بازه‌ی متقارن صفر.
+(ب) زوج ⇒ $a_0=\frac{1}{\pi}\int_0^\pi\cosh ax\,dx=\frac1\pi\Big[\frac{\sinh ax}{a}\Big]_0^\pi=\frac{\sinh a\pi}{\pi a}$ (چون $\sinh0=0$).
+</details></div>
+
+<div class="exercise"><div class="et">تمرین ۸ (تهران ۱۴۰۳/۹/۱ س۲) <span class="lvl l2">· سطح ۲</span></div>
+برای $f(x)=1-|x|$ روی $|x|<1$ (و صفر بیرون)، $\int_{-1}^{1}f(x)\cos\omega x\,dx$ و $\int_{-1}^1f(x)\sin\omega x\,dx$ را حساب کنید.
+<details><summary>راه‌حل</summary>
+$f$ زوج است ⇒ انتگرال با $\sin$ صفر است (فرد). با $\cos$: $2\int_0^1(1-x)\cos\omega x\,dx$. $\int_0^1\cos\omega x=\frac{\sin\omega}\omega$؛ $\int_0^1x\cos\omega x=\frac{\sin\omega}{\omega}+\frac{\cos\omega-1}{\omega^2}$. تفاضل $\frac{1-\cos\omega}{\omega^2}$ ⇒ جواب $\frac{2(1-\cos\omega)}{\omega^2}=\frac{4\sin^2(\omega/2)}{\omega^2}$ (با $1-\cos\omega=2\sin^2\frac\omega2$).
+</details></div>
+
+<div class="exercise"><div class="et">تمرین ۹ (تهران ۱۳۹۸/۱/۲۱ س۱، Parseval) <span class="lvl l3">· سطح ۳</span></div>
+$\frac1\pi\int_{-\pi}^{\pi}x^2\cos^2x\,dx$ را حساب کنید.
+<details><summary>راه‌حل</summary>
+زوج ⇒ $\frac2\pi\int_0^\pi x^2\cos^2x\,dx$. با $\cos^2x=\frac{1+\cos2x}2$: $\frac1\pi\Big[\int_0^\pi x^2dx+\int_0^\pi x^2\cos2x\,dx\Big]$. اولی $\frac{\pi^3}3$؛ دومی از تمرین ۴ با $n=2$: $\frac{2\pi}{4}=\frac\pi2$. جواب: $\frac1\pi\Big(\frac{\pi^3}{3}+\frac\pi2\Big)=\frac{\pi^2}3+\frac12$. (در جلسه‌ی ۴ با پارسوال: $\frac{\pi^2}{3}+\frac12=b_1^2+\sum_{n\ge2}b_n^2=\frac14+S$، پس $S=\sum_{n\ge2}\frac{4n^2}{(n^2-1)^2}=\frac{\pi^2}3+\frac14$. نکته: پاسخ‌نامه‌ی منبع این‌جا اشتباه دارد و ضریب $\frac12$ پارسوال را جا انداخته و $\frac{\pi^2}{6}$ نوشته است.)
+</details></div>
+</section>
+
+<section id="quiz"><h2><span class="num">۱۲</span> تست</h2><div class="quiz"></div></section>
+
+<script>
+const R=String.raw;
+window.QUIZ=[
+{q:R`برای $n$ صحیح، $\cos(n\pi)$ برابر است با:`,o:[R`$0$`,R`$(-1)^n$`,R`$(-1)^{n+1}$`,R`$1$`],a:1,e:R`$n$ نیم‌دور: زوج ⇒ $(1,0)$، فرد ⇒ $(-1,0)$. طول نقطه $(-1)^n$ است.`},
+{q:R`$\sin\frac{(2n-1)\pi}{2}$ برای $n=1,2,3,\dots$ برابر است با:`,o:[R`$0$`,R`$(-1)^n$`,R`$(-1)^{n+1}$`,R`$1$`],a:2,e:R`$n=1$: $\sin\frac\pi2=1$؛ $n=2$: $\sin\frac{3\pi}2=-1$؛ پس $(-1)^{n+1}$.`},
+{q:R`جمله‌ی ثابت در بسط $\cos^4\pi x$ چیست؟`,o:[R`$\frac12$`,R`$\frac14$`,R`$\frac38$`,R`$1$`],a:2,e:R`$\cos^4=\frac38+\frac12\cos2\theta+\frac18\cos4\theta$.`},
+{q:R`$\int_{-2}^{2}x^3\cos x\,dx$ برابر است با:`,o:[R`$0$`,R`$2\int_0^2x^3\cos x\,dx$`,R`$8\sin2$`,R`منفی`],a:0,e:R`فرد×زوج = فرد؛ روی بازه‌ی متقارن صفر.`},
+{q:R`$\int_0^\pi x\sin nx\,dx$ برابر است با:`,o:[R`$\frac{\pi(-1)^{n}}{n}$`,R`$\frac{\pi(-1)^{n+1}}{n}$`,R`$\frac{(-1)^n-1}{n^2}$`,R`$0$`],a:1,e:R`جزءبه‌جزء: $\big[-\frac{x\cos nx}{n}\big]_0^\pi=-\frac{\pi(-1)^n}n$؛ بقیه صفر.`},
+{q:R`کدام درست است؟`,o:[R`$(\cosh x)'=-\sinh x$`,R`$\sinh x=0$ بی‌نهایت ریشه دارد`,R`$\cosh^2x-\sinh^2x=1$`,R`$\cosh$ فرد است`],a:2,e:R`$\cosh^2-\sinh^2=1$؛ مشتق $\cosh$ بدون منفی $\sinh$ است و $\sinh$ فقط در $0$ صفر است.`},
+{q:R`$\sin x\sin\omega x$ برابر است با:`,o:[R`$\cos(1-\omega)x-\cos(1+\omega)x$`,R`$\frac12[\cos(1-\omega)x-\cos(1+\omega)x]$`,R`$\frac12[\cos(1-\omega)x+\cos(1+\omega)x]$`,R`$\frac12[\sin(1+\omega)x+\sin(1-\omega)x]$`],a:1,e:R`$\sin A\sin B=\frac12[\cos(A-B)-\cos(A+B)]$. چک: $A=B=\frac\pi2$.`},
+{q:R`$e^{in\pi}$ برای $n$ صحیح برابر است با:`,o:[R`$1$`,R`$i^n$`,R`$(-1)^n$`,R`$0$`],a:2,e:R`$e^{in\pi}=\cos n\pi+i\sin n\pi=(-1)^n$.`},
+{q:R`$\int_0^2|x-1|\,dx$ برابر است با:`,o:[R`$0$`,R`$1$`,R`$2$`,R`$\frac12$`],a:1,e:R`دو مثلث هرکدام با مساحت $\frac12$: $\int_0^1(1-x)+\int_1^2(x-1)=\frac12+\frac12$.`}
+];
+</script>
+</main>
+</body>
+</html>

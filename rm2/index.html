@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ریاضی مهندسی (نسخه‌ی جدید) · فهرست جلسه‌ها</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css"><link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/katex/katex.min.js"></script><script defer src="assets/katex/auto-render.min.js"></script><script defer src="assets/app.js"></script>
+<style>
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin:12px 0 20px}
+.cards>div.card{padding:12px 16px}
+.card{display:block;text-decoration:none;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 16px;position:relative;box-shadow:var(--shadow);transition:border-color .15s, transform .1s}
+.card:hover{border-color:var(--accent);transform:translateY(-2px)}
+.card .n{font-weight:900;color:var(--accent);font-size:1.3em}
+.card .t{font-weight:700;line-height:1.6;margin-top:4px}
+.card .s{font-size:.82em;color:var(--ink-3);margin-top:6px}
+.card.locked{opacity:.55;box-shadow:none;cursor:default;transform:none}
+.card.done{border-color:var(--good)}
+.card .badge{position:absolute;top:12px;left:14px;font-size:.75em;font-weight:700;border-radius:999px;padding:1px 8px}
+.card.done .badge{background:color-mix(in srgb,var(--good) 18%,transparent);color:var(--good)}
+.card.locked .badge{background:var(--proof-bg);color:var(--ink-3)}
+.bar{height:10px;border-radius:99px;background:var(--line);overflow:hidden;margin:8px 0}
+.bar>i{display:block;height:100%;background:var(--accent);width:0;transition:width .3s}
+.plan td:first-child{white-space:nowrap;font-weight:700}
+.cheat td:first-child{white-space:nowrap;font-weight:700}
+</style>
+</head>
+<body data-session="0">
+<main>
+<section class="hero">
+  <div class="kicker">ریاضی مهندسی · نسخه‌ی جدید · بر پایه‌ی میان‌ترم‌های دانشگاه تهران (۱۳۸۹ تا ۱۴۰۴)</div>
+  <h1>ریاضی مهندسی از صفر تا میان‌ترم: ۱۲ جلسه‌ی مسئله‌محور</h1>
+  <p class="lead">فرض این درس این است که از ریاضی ۱ و ۲ و معادلات چیزی یادت نیست. دو جلسه‌ی اول فقط همان پیش‌نیازهایی را از صفر می‌گویند که در سؤال‌های امتحان لازم می‌شوند. از جلسه‌ی ۳ به بعد هر بخش با یک سؤال واقعی میان‌ترم دانشگاه تهران شروع می‌شود، فقط به اندازه‌ی لازم نظریه می‌گوید و بعد حل کامل و قدم‌به‌قدم می‌دهد. همه‌ی جواب‌ها با محاسبه‌ی کامپیوتری چک شده‌اند و هر جا پاسخ‌نامه‌ی منبع اشتباه داشته، روی صفحه گفته شده.</p>
+  <div id="prog"></div>
+</section>
+
+<div class="box tip"><div class="bt">💡 مسیر پیشنهادی</div>
+اگر وقت داری از جلسه‌ی ۱ پشت سر هم برو. اگر وقت کم است: <a href="session-12.html"><b>جلسه‌ی ۱۲</b></a> (نقشه‌ی تصمیم، برگه‌ی فرمول، پنج میان‌ترم اخیر تهران با حل کامل و امتحان آزمایشی ۱۲۰ دقیقه‌ای) و هر جا گیر کردی لینک همان جلسه را بزن.
+</div>
+
+<div class="box note"><div class="bt">📋 میان‌ترم تهران معمولاً چه می‌پرسد؟</div>
+۴ یا ۵ سؤال در ۱۲۰ دقیقه: (۱) سری فوریه و محاسبه‌ی یک سری عددی یا پارسوال، (۲) انتگرال یا تبدیل فوریه و محاسبه‌ی یک انتگرال، (۳) و (۴) معادله‌ی حرارت یا موج (معمولاً ناهمگن)، و گاهی معادله‌ی لاپلاس یا حل با تبدیل لاپلاس. جدول خواص تبدیل فوریه معمولاً روی برگه داده می‌شود.
+</div>
+
+<section id="sessions">
+<h2><span class="num">◆</span> جلسه‌ها</h2>
+<div id="cards"></div>
+</section>
+
+<section id="sources">
+<h2><span class="num">◆</span> منبع‌ها</h2>
+<div class="box note"><div class="bt">📚 از کجا ساخته شد</div>
+میان‌ترم‌های ریاضی مهندسی دانشکده‌ی علوم مهندسی دانشگاه تهران: ۱۴۰۴/۲/۹، ۱۴۰۳/۹/۱، ۱۴۰۳/۲/۶، ۱۴۰۲/۲/۷، ۱۴۰۱/۹/۱۰، ۱۴۰۱/۲/۲۵، ۱۳۹۸/۱/۲۱، ۱۳۹۵/۱/۳۰ و نمونه‌سوال‌های سال‌های ۱۳۸۹ تا ۱۳۹۳، همراه پاسخ‌نامه‌ها؛ مثال‌های حل‌شده‌ی معادله‌ی حرارت، موج و دالامبر؛ و ده سؤال نمونه‌ی معادلات پاره‌ای با پاسخ.
+</div>
+</section>
+</main>
+<script>
+window.PAGE_INIT = function(ML){
+  const {SESSIONS,PARTS,fa,fileOf,loadProg} = ML;
+  const prog = loadProg();
+  const host = document.getElementById("cards");
+  let built=0, done=0;
+  Object.keys(PARTS).forEach(p=>{
+    const list = SESSIONS.filter(s=>s.part===p);
+    const h3 = document.createElement("h3"); h3.textContent = PARTS[p]; host.appendChild(h3);
+    const grid = document.createElement("div"); grid.className="cards";
+    list.forEach(s=>{
+      const st = prog[s.n]||{};
+      if(s.built) built++; if(st.done) done++;
+      const a = document.createElement(s.built?"a":"div");
+      a.className = "card"+(s.built?"":" locked")+(st.done?" done":"");
+      if(s.built) a.href = fileOf(s.n);
+      const quiz = st.quiz ? `بهترین نمره‌ی تست: ${fa(st.quiz[0])} از ${fa(st.quiz[1])}` : (s.built?"هنوز تست نزده‌ای":"هم‌پای برنامه ساخته می‌شود");
+      a.innerHTML = `<span class="badge">${st.done?"✓ تمام":(s.built?"آماده مطالعه":"به‌زودی")}</span><div class="n">${fa(s.n)}</div><div class="t">${s.title}</div><div class="s">${quiz}</div>`;
+      grid.appendChild(a);
+    });
+    host.appendChild(grid);
+  });
+  document.getElementById("prog").innerHTML = `<div class="bar"><i style="width:${100*done/SESSIONS.length}%"></i></div><div style="font-size:.9em;color:var(--ink-3)">${fa(done)} جلسه از ${fa(SESSIONS.length)} تمام شده · ${fa(built)} جلسه ساخته شده</div>`;
+};
+</script>
+</body>
+</html>

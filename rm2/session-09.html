@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>جلسه ۹ · معادله‌ی موج: جداسازی متغیرها و روش دالامبر</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css"><link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/katex/katex.min.js"></script><script defer src="assets/katex/auto-render.min.js"></script><script defer src="assets/app.js"></script>
+<style>main{contain:paint}.tablewrap{contain:paint}@media (max-width:640px){.topbar a.home{white-space:normal;min-width:0;font-size:.9em}}</style>
+</head>
+<body data-session="9">
+<main>
+<section class="hero">
+  <div class="kicker">جلسه‌ی ۹ · بخش ج: معادلات دیفرانسیل پاره‌ای</div>
+  <h1>معادله‌ی موج: جداسازی متغیرها و روش دالامبر</h1>
+  <p class="lead">در جلسه‌ی ۷ معادله‌ی گرما را با جداسازی متغیرها حل کردیم. معادله‌ی موج تقریباً همان دستورالعمل را دارد، با دو تفاوت: در زمان مشتق <b>دوم</b> داریم (پس جزء زمانی به‌جای نمایی، سینوس و کسینوس است) و به همین دلیل <b>دو</b> شرط اولیه لازم است: جابه‌جایی اولیه $u(x,0)$ و سرعت اولیه $u_t(x,0)$. بعد روش کاملاً متفاوت دالامبر را یاد می‌گیریم که جواب را به شکل «دو موج رونده» می‌نویسد و برای سؤال‌هایی مثل «مقدار $u(5,19)$ را بیابید» (تهران ۱۳۹۵) بهترین ابزار است.</p>
+  <div class="meta"><span>زمان پیشنهادی: ۱۲۰ دقیقه</span><span>منبع: میان‌ترم‌های دانشگاه تهران ۱۳۹۱ تا ۱۴۰۳ + مثال‌های حل‌شده‌ی دالامبر و موج</span></div>
+  <div class="goals"><b>بعد از این جلسه باید بتوانی:</b><ul>
+    <li>از روی شکل معادله، سرعت موج $c$ را بخوانی (مثلاً $4u_{tt}=49u_{xx}$ یعنی $c=\frac72$).</li>
+    <li>مسئله‌ی تار با دو سر ثابت، دو سر آزاد (نویمان) و حالت مخلوط را با جداسازی متغیرها کامل حل کنی و ضرایب را با هر دو شرط اولیه تطبیق دهی.</li>
+    <li>فرمول دالامبر را از صفر به دست بیاوری و برای تار بی‌نهایت به کار ببری.</li>
+    <li>برای تار متناهی، امتداد فرد و متناوب را بسازی و مقدار $u$ را در یک نقطه‌ی مشخص (مثل سؤال ۱۳۹۵) دقیق حساب کنی.</li>
+    <li>تار نیمه‌متناهی را با امتداد فرد حل کنی و بازتاب موج از سر ثابت را توضیح دهی (سؤال ۱۳۹۸).</li></ul></div>
+  <nav class="toc"></nav>
+</section>
+
+<section id="string">
+<h2><span class="num">۱</span> تار مرتعش و معادله‌ی موج <span class="tag core">هسته</span></h2>
+<p>یک تار (سیم گیتار) به طول $L$ را تصور کن که بین $x=0$ و $x=L$ کشیده شده است. $u(x,t)$ یعنی <b>جابه‌جایی عمودی</b> نقطه‌ی $x$ از تار در لحظه‌ی $t$. قانون نیوتن (جرم × شتاب = نیرو) برای یک تکه‌ی کوچک تار نتیجه می‌دهد:</p>
+$$u_{tt}=c^2\,u_{xx},\qquad c^2=\frac{T}{\rho}\quad(\text{T = tension},\ \rho=\text{mass per length}).$$
+<p>$u_{tt}$ شتاب است و $u_{xx}$ «انحنای» تار؛ هر جا تار خمیده‌تر باشد، شتاب بیشتری به سمت صاف شدن می‌گیرد. عدد $c$ <b>سرعت حرکت موج</b> روی تار است.</p>
+
+<div class="box tip"><div class="bt">یادآوری از صفر: خواندن $c$ از روی معادله</div>
+همیشه معادله را به شکل استاندارد $u_{tt}=c^2u_{xx}$ دربیاور، یعنی ضریب $u_{tt}$ را یک کن:
+<ul>
+<li>$u_{tt}=4u_{xx}$ ⇐ $c^2=4$ ⇐ $c=2$ (سؤال تهران ۱۳۹۵).</li>
+<li>$4u_{tt}=49u_{xx}$ ⇐ تقسیم بر ۴: $u_{tt}=\frac{49}{4}u_{xx}$ ⇐ $c=\frac72=3.5$.</li>
+<li>$u_{xx}=\frac19u_{tt}$ ⇐ ضرب در ۹: $u_{tt}=9u_{xx}$ ⇐ $c=3$ (سؤال تهران ۱۳۹۸).</li>
+<li>$u_{tt}-4u_{xx}=\dots$ ⇐ $c=2$.</li>
+</ul>
+<b>دقت:</b> $c$ جذر ضریب است، نه خود ضریب. اشتباه رایج: نوشتن $c=4$ برای $u_{tt}=4u_{xx}$.</div>
+
+<p><b>چرا دو شرط اولیه؟</b> در قانون نیوتن، برای پیش‌بینی حرکت یک جسم هم مکان اولیه لازم است هم سرعت اولیه. این‌جا هم:</p>
+$$u(x,0)=f(x)\ \ (\text{initial displacement}),\qquad u_t(x,0)=g(x)\ \ (\text{initial velocity}).$$
+<p>شرط‌های مرزی می‌گویند دو سر تار چه وضعی دارند: <b>سر ثابت</b> $u=0$ (دیریکله)، <b>سر آزاد</b> $u_x=0$ (نویمان، شیب صفر، مثل حلقه‌ای که روی میله‌ی عمودی بی‌اصطکاک می‌لغزد).</p>
+
+<div class="box tip"><div class="bt">یادآوری از صفر: معادله‌ی $y''+\lambda y=0$ (جلسه‌ی ۲)</div>
+جواب این معادله به علامت $\lambda$ بستگی دارد. معادله‌ی مشخصه $r^2+\lambda=0$ است:
+<ul>
+<li>$\lambda=\alpha^2>0$: $r=\pm i\alpha$ ⇐ $y=A\cos\alpha x+B\sin\alpha x$ (نوسانی).</li>
+<li>$\lambda=0$: $y''=0$ ⇐ $y=A+Bx$ (خط راست).</li>
+<li>$\lambda=-\alpha^2<0$: $r=\pm\alpha$ ⇐ $y=A\cosh\alpha x+B\sinh\alpha x$ (که $\cosh s=\frac{e^s+e^{-s}}2$ و $\sinh s=\frac{e^s-e^{-s}}2$).</li>
+</ul>
+برای جزء زمانی موج هم دقیقاً همین را داریم: $T''+\omega^2T=0$ ⇐ $T=A\cos\omega t+B\sin\omega t$، و اگر $\omega=0$ باشد $T=A+Bt$.</div>
+</section>
+
+<section id="fixed">
+<h2><span class="num">۲</span> تار با دو سر ثابت: جداسازی متغیرها <span class="tag core">هسته</span></h2>
+<p>مسئله‌ی استاندارد: $u_{tt}=c^2u_{xx}$ روی $0&lt;x&lt;L$، $u(0,t)=u(L,t)=0$، $u(x,0)=f(x)$، $u_t(x,0)=g(x)$.</p>
+<p><b>گام ۱ (حدس جواب ضربی).</b> فرض کن $u=X(x)T(t)$. پس $u_{tt}=XT''$ و $u_{xx}=X''T$. جای‌گذاری: $XT''=c^2X''T$. دو طرف را بر $c^2XT$ تقسیم کن:</p>
+$$\frac{T''}{c^2T}=\frac{X''}{X}=-\lambda.$$
+<p>طرف چپ فقط به $t$ و طرف راست فقط به $x$ بستگی دارد؛ تنها راه برابر بودنشان برای همه‌ی $x,t$ این است که هر دو یک عدد ثابت باشند (اسمش را $-\lambda$ گذاشتیم).</p>
+<p><b>گام ۲ (مسئله‌ی مکانی).</b> $X''+\lambda X=0$ و از شرط مرزی: $u(0,t)=X(0)T(t)=0$ برای هر $t$ ⇐ $X(0)=0$؛ همین‌طور $X(L)=0$.</p>
+<ul>
+<li>$\lambda=0$: $X=A+Bx$، $X(0)=0$ ⇐ $A=0$، $X(L)=BL=0$ ⇐ $B=0$. جواب صفر؛ قبول نیست.</li>
+<li>$\lambda=-\alpha^2&lt;0$: $X=A\cosh\alpha x+B\sinh\alpha x$، $X(0)=A=0$، $X(L)=B\sinh\alpha L=0$ و چون $\sinh\alpha L\ne0$ ⇐ $B=0$. باز صفر.</li>
+<li>$\lambda=\alpha^2&gt;0$: $X=A\cos\alpha x+B\sin\alpha x$، $X(0)=A=0$، $X(L)=B\sin\alpha L=0$. برای $B\ne0$ باید $\sin\alpha L=0$ ⇐ $\alpha L=n\pi$:</li>
+</ul>
+$$\alpha_n=\frac{n\pi}{L},\qquad X_n(x)=\sin\frac{n\pi x}{L},\qquad n=1,2,3,\dots$$
+<p><b>گام ۳ (مسئله‌ی زمانی).</b> $T''+c^2\alpha_n^2T=0$ ⇐ با $\omega_n=\frac{n\pi c}{L}$:</p>
+$$T_n(t)=A_n\cos\omega_nt+B_n\sin\omega_nt.$$
+<p><b>گام ۴ (برهم‌نهی).</b> مجموع جواب‌ها هم جواب است (معادله و شرط مرزی خطی و همگن‌اند):</p>
+<div class="box thm"><div class="bt">قضیه ۹.۱ · تار با دو سر ثابت</div>
+$$u(x,t)=\sum_{n=1}^\infty\Big[A_n\cos\frac{n\pi ct}{L}+B_n\sin\frac{n\pi ct}{L}\Big]\sin\frac{n\pi x}{L}$$
+$$A_n=\frac2L\int_0^Lf(x)\sin\frac{n\pi x}{L}\,dx,\qquad B_n=\frac{2}{n\pi c}\int_0^Lg(x)\sin\frac{n\pi x}{L}\,dx.$$
+</div>
+<p><b>از کجا آمدند؟</b> در $t=0$: $\cos0=1$ و $\sin0=0$ ⇐ $u(x,0)=\sum A_n\sin\frac{n\pi x}{L}=f(x)$؛ پس $A_n$ همان ضریب سری سینوسی نیم‌دامنه‌ی $f$ است (جلسه‌ی ۴). برای سرعت، اول نسبت به $t$ مشتق بگیر و بعد $t=0$ بگذار:</p>
+$$u_t(x,0)=\sum_{n=1}^\infty B_n\,\frac{n\pi c}{L}\,\sin\frac{n\pi x}{L}=g(x)\ \Rightarrow\ B_n\frac{n\pi c}{L}=\frac2L\int_0^Lg\sin\frac{n\pi x}{L}dx.$$
+<div class="box mistake"><div class="bt">اشتباه رایج</div>فراموش کردن ضریب $\frac{n\pi c}{L}$ در $B_n$. ضریب سری سینوسی $g$ برابر $B_n\omega_n$ است، نه $B_n$. همیشه بعد از مشتق‌گیری تطبیق بده.</div>
+
+<div class="box ex"><div class="bt">مثال ۹.۱ (مثال حل‌شده‌ی کلاسی دالامبر، این‌جا با جداسازی)</div>
+$4u_{tt}=49u_{xx}$، $0&lt;x&lt;\pi$؛ $u(0,t)=u(\pi,t)=0$؛ $u(x,0)=\sin2x$، $u_t(x,0)=0$.
+<ol>
+<li>$c=\frac72$ و $L=\pi$ ⇐ $X_n=\sin nx$ و $\omega_n=\frac72n$.</li>
+<li>$g=0$ ⇐ همه‌ی $B_n=0$.</li>
+<li>$f=\sin2x$ خودش یک جمله از سری است ⇐ $A_2=1$ و بقیه صفر (لازم نیست انتگرال بگیری؛ تعامد سینوس‌ها این را تضمین می‌کند).</li>
+<li>$\omega_2=\frac72\cdot2=7$ ⇐ $\boxed{u=\sin2x\cos7t}$.</li>
+<li>بررسی: $4u_{tt}=-196\sin2x\cos7t$ و $49u_{xx}=49\cdot(-4)\sin2x\cos7t=-196\sin2x\cos7t$ ✓.</li>
+</ol></div>
+
+<div class="box ex"><div class="bt">مثال ۹.۲ · داده‌های سؤال تهران ۱۳۹۵/۱/۳۰ (سری فوریه‌ی آن)</div>
+$u_{tt}=4u_{xx}$، $0&lt;x&lt;17$، دو سر ثابت، $u(x,0)=x$، $u_t(x,0)=6x^2$. ($c=2$، $L=17$.)
+<ol>
+<li>$A_n=\frac{2}{17}\int_0^{17}x\sin\frac{n\pi x}{17}dx$. با فرمول جزءبه‌جزء پایین و $k=\frac{n\pi}{17}$، $\sin(kL)=\sin n\pi=0$ و $\cos(kL)=(-1)^n$:
+$$\int_0^{17}x\sin kx\,dx=-\frac{17(-1)^n}{k}\ \Rightarrow\ A_n=\frac{2}{17}\cdot\frac{-17\cdot17(-1)^n}{n\pi}=\frac{34(-1)^{n+1}}{n\pi}.$$</li>
+<li>$B_n\cdot\frac{2n\pi}{17}=\frac2{17}\int_0^{17}6x^2\sin kx\,dx$ با $\int_0^Lx^2\sin kx\,dx=-\frac{L^2(-1)^n}{k}+\frac{2((-1)^n-1)}{k^3}$؛ نتیجه:
+$$B_n=\frac{6\cdot17^3\left[2((-1)^n-1)-(-1)^nn^2\pi^2\right]}{n^4\pi^4}.$$</li>
+<li>جواب یک سری بی‌نهایت است. اگر سؤال «مقدار $u(5,19)$» را بخواهد، با این سری فقط تقریب عددی می‌گیری (با ۲۰۰۰۰ جمله حدود $369.0001$). در بخش ۶ با دالامبر عدد <b>دقیق</b> $369$ را در چند خط می‌گیریم.</li>
+</ol></div>
+<div class="box tip"><div class="bt">یادآوری از صفر: جزءبه‌جزء و $\cos n\pi$</div>
+$\int u\,dv=uv-\int v\,du$. با $u=x$، $dv=\sin kx\,dx$ ⇐ $v=-\frac{\cos kx}{k}$:
+$$\int x\sin kx\,dx=-\frac{x\cos kx}{k}+\frac{\sin kx}{k^2}.$$
+و $\sin n\pi=0$، $\cos n\pi=(-1)^n$ (در $\pi,3\pi,\dots$ مقدار $-1$ و در $2\pi,4\pi,\dots$ مقدار $+1$).</div>
+</section>
+
+<section id="free">
+<h2><span class="num">۳</span> دو سر آزاد (نویمان) و «مد صفر» <span class="tag exam">امتحانی</span></h2>
+<div class="box ex"><div class="bt">مسئله‌ی امتحانی · میان‌ترم دانشگاه تهران ۱۴۰۳/۲/۶، سؤال ۳ (۴ نمره)</div>
+معادله‌ی همگن زیر را برای $0&lt;x&lt;\pi$ و $t&gt;0$ حل کنید:
+$$u_{tt}=u_{xx},\qquad u_x(0,t)=u_x(\pi,t)=0,\qquad u_t(x,0)=0,\quad u(x,0)=1+\cos^3x.$$
+</div>
+<p><b>تئوری لازم.</b> با $u=XT$ مثل قبل $X''+\lambda X=0$، ولی حالا شرط مرزی روی <b>مشتق</b> است: $u_x(0,t)=X'(0)T(t)=0$ ⇐ $X'(0)=0$ و $X'(\pi)=0$.</p>
+<ul>
+<li>$\lambda=0$: $X=A+Bx$، $X'=B=0$ ⇐ $X=A$ (ثابت). <b>قبول است!</b> ($X_0=1$.) این «مد صفر» است.</li>
+<li>$\lambda=-\alpha^2$: $X'=\alpha(A\sinh\alpha x+B\cosh\alpha x)$؛ $X'(0)=\alpha B=0$، $X'(\pi)=\alpha A\sinh\alpha\pi=0$ ⇐ $A=0$. رد.</li>
+<li>$\lambda=\alpha^2$: $X'=\alpha(-A\sin\alpha x+B\cos\alpha x)$؛ $X'(0)=\alpha B=0$ ⇐ $B=0$؛ $X'(\pi)=-\alpha A\sin\alpha\pi=0$ ⇐ $\alpha=n$ ⇐ $X_n=\cos nx$.</li>
+</ul>
+<p>جزء زمانی برای $n\ge1$: $T_n=A_n\cos nt+B_n\sin nt$. ولی برای مد صفر ($\lambda=0$): $T_0''=0$ ⇐ $T_0=A_0+B_0t$. <b>این $B_0t$ را فراموش نکن</b>: یعنی اگر سرعت اولیه میانگین ناصفر داشته باشد، کل تار با سرعت ثابت جابه‌جا می‌شود (دو سر آزادند و چیزی آن را نگه نمی‌دارد).</p>
+<div class="box thm"><div class="bt">قضیه ۹.۲ · دو سر آزاد روی $(0,L)$</div>
+$$u=A_0+B_0t+\sum_{n=1}^\infty\Big[A_n\cos\frac{n\pi ct}{L}+B_n\sin\frac{n\pi ct}{L}\Big]\cos\frac{n\pi x}{L}$$
+$A_0=\frac1L\int_0^Lf$، $B_0=\frac1L\int_0^Lg$ (میانگین‌ها)، $A_n=\frac2L\int_0^Lf\cos\frac{n\pi x}L$، $B_n\frac{n\pi c}{L}=\frac2L\int_0^Lg\cos\frac{n\pi x}L$.</div>
+<div class="box tip"><div class="bt">یادآوری از صفر: $\cos^3x$ و $\cos^2x$ بر حسب کسینوس‌های مضاعف</div>
+از $\cos3x=4\cos^3x-3\cos x$ (فرمول زاویه‌ی سه‌برابر) ⇐ $\cos^3x=\frac34\cos x+\frac14\cos3x$. و از $\cos2x=2\cos^2x-1$ ⇐ $\cos^2x=\frac12+\frac12\cos2x$ و $\sin^2x=\frac12-\frac12\cos2x$. با این‌ها توان‌ها به «مجموع چند مد» تبدیل می‌شوند و نیازی به انتگرال نیست.</div>
+<p><b>حل کامل سؤال ۱۴۰۳:</b></p>
+<ol>
+<li>$c=1$، $L=\pi$ ⇐ $X_n=\cos nx$ ($n\ge0$) و $\omega_n=n$.</li>
+<li>$u_t(x,0)=0$ ⇐ $B_0+\sum B_nn\cos nx=0$ ⇐ همه‌ی $B$ها صفرند. پس $u=A_0+\sum_{n\ge1}A_n\cos nt\cos nx$.</li>
+<li>$u(x,0)=A_0+\sum A_n\cos nx=1+\cos^3x=1+\frac34\cos x+\frac14\cos3x$.</li>
+<li>مقایسه‌ی ضرایب (تعامد کسینوس‌ها): $A_0=1$، $A_1=\frac34$، $A_3=\frac14$، بقیه صفر.</li>
+<li>$$\boxed{u(x,t)=1+\tfrac34\cos x\cos t+\tfrac14\cos3x\cos3t}$$</li>
+<li>بررسی: هر جمله $\cos nx\cos nt$ در $u_{tt}=u_{xx}$ صدق می‌کند (هر دو طرف $-n^2$ برابر)؛ $u_x=-\frac34\sin x\cos t-\frac34\sin3x\cos3t$ در $0$ و $\pi$ صفر است ✓؛ $u_t(x,0)=0$ ✓.</li>
+</ol>
+
+<div class="box ex"><div class="bt">مثال ۹.۳ · مثال حل‌شده‌ی کلاسی (موج با دو سر آزاد و مد صفر متحرک)</div>
+$u_{tt}=u_{xx}$، $0&lt;x&lt;4$؛ $u_x(0,t)=u_x(4,t)=0$؛ $u(x,0)=2\cos\pi x+5$، $u_t(x,0)=1-\cos2\pi x$.
+<ol>
+<li>$L=4$ ⇐ $X_n=\cos\frac{n\pi x}{4}$ و $\omega_n=\frac{n\pi}4$. توجه: $\cos\pi x$ یعنی $n=4$ و $\cos2\pi x$ یعنی $n=8$.</li>
+<li>$u(x,0)$: $A_0=5$، $A_4=2$، بقیه صفر.</li>
+<li>$u_t(x,0)=B_0+\sum B_n\omega_n\cos\frac{n\pi x}4=1-\cos2\pi x$ ⇐ $B_0=1$ و $B_8\cdot\frac{8\pi}{4}=-1$ ⇐ $B_8=-\frac1{2\pi}$.</li>
+<li>$\omega_4=\pi$، $\omega_8=2\pi$:
+$$\boxed{u=5+t+2\cos\pi x\cos\pi t-\frac{1}{2\pi}\cos2\pi x\,\sin2\pi t}$$</li>
+</ol>
+<p>نکته: پاسخ‌نامه‌ی منبع این‌جا اشتباه دارد و در جمله‌ی آخر $\cos2\pi t$ نوشته است. چون $B_8$ ضریب <b>سینوس</b> است، باید $\sin2\pi t$ باشد؛ با $\cos2\pi t$ شرط $u(x,0)$ هم خراب می‌شود (یک $-\frac1{2\pi}\cos2\pi x$ اضافه ظاهر می‌شود). جمله‌ی $t$ همان «حرکت کل تار با سرعت ۱» است.</p></div>
+</section>
+
+<section id="mixed">
+<h2><span class="num">۴</span> شرط مخلوط و جدول چهار حالت <span class="tag core">هسته</span></h2>
+<p>اگر یک سر ثابت و سر دیگر آزاد باشد، مثلاً $X(0)=0$ و $X'(L)=0$: از $X(0)=0$ داریم $X=B\sin\alpha x$؛ $X'(L)=B\alpha\cos\alpha L=0$ ⇐ $\alpha L=\frac{\pi}{2},\frac{3\pi}2,\dots$ ⇐ $\alpha_n=\frac{(2n-1)\pi}{2L}$. این حالت در سؤال‌های تهران (مثلاً ۱۳۹۱/۸/۲۵، جلسه‌ی ۱۰) پیش می‌آید.</p>
+<div class="tablewrap"><table>
+<tr><th>شرط در $x=0$</th><th>شرط در $x=L$</th><th>توابع ویژه $X_n$</th><th>$n$ از</th></tr>
+<tr><td>$u=0$</td><td>$u=0$</td><td>$\sin\frac{n\pi x}{L}$</td><td>۱</td></tr>
+<tr><td>$u_x=0$</td><td>$u_x=0$</td><td>$1,\ \cos\frac{n\pi x}{L}$</td><td>۰ (با $T_0=A_0+B_0t$)</td></tr>
+<tr><td>$u=0$</td><td>$u_x=0$</td><td>$\sin\frac{(2n-1)\pi x}{2L}$</td><td>۱</td></tr>
+<tr><td>$u_x=0$</td><td>$u=0$</td><td>$\cos\frac{(2n-1)\pi x}{2L}$</td><td>۱</td></tr>
+</table></div>
+<p>در هر حالت $\omega_n=c\,\alpha_n$ و $T_n=A_n\cos\omega_nt+B_n\sin\omega_nt$. ضرایب با انتگرال $\frac{\int_0^Lf X_n}{\int_0^LX_n^2}$ به دست می‌آیند؛ برای همه‌ی این توابع (به‌جز مد ثابت) $\int_0^LX_n^2dx=\frac L2$.</p>
+</section>
+
+<section id="dal">
+<h2><span class="num">۵</span> روش دالامبر: جواب به شکل دو موج رونده <span class="tag core">هسته</span></h2>
+<p>روش کاملاً دیگری هم هست که سری نمی‌خواهد. ایده: متغیرهای جدید $\xi=x+ct$ و $\eta=x-ct$.</p>
+<div class="box tip"><div class="bt">یادآوری از صفر: قاعده‌ی زنجیره‌ای برای دو متغیر</div>
+اگر $u$ را تابعی از $\xi,\eta$ ببینیم و $\xi,\eta$ خودشان به $x,t$ وابسته باشند:
+$$u_x=u_\xi\frac{\partial\xi}{\partial x}+u_\eta\frac{\partial\eta}{\partial x},\qquad u_t=u_\xi\frac{\partial\xi}{\partial t}+u_\eta\frac{\partial\eta}{\partial t}.$$
+این‌جا $\xi_x=1,\ \eta_x=1,\ \xi_t=c,\ \eta_t=-c$.</div>
+<p><b>اشتقاق قدم‌به‌قدم.</b></p>
+<ol>
+<li>$u_x=u_\xi+u_\eta$ ⇐ $u_{xx}=(u_\xi+u_\eta)_x=u_{\xi\xi}+2u_{\xi\eta}+u_{\eta\eta}$.</li>
+<li>$u_t=c\,u_\xi-c\,u_\eta$ ⇐ $u_{tt}=c(u_\xi-u_\eta)_t=c\big(c u_{\xi\xi}-cu_{\xi\eta}-cu_{\eta\xi}+cu_{\eta\eta}\big)=c^2(u_{\xi\xi}-2u_{\xi\eta}+u_{\eta\eta})$.</li>
+<li>جای‌گذاری در $u_{tt}=c^2u_{xx}$: جمله‌های $u_{\xi\xi}$ و $u_{\eta\eta}$ از دو طرف حذف می‌شوند و $-2c^2u_{\xi\eta}=2c^2u_{\xi\eta}$ ⇐ $\boxed{u_{\xi\eta}=0}$.</li>
+<li>$\frac{\partial}{\partial\eta}(u_\xi)=0$ ⇐ $u_\xi$ فقط تابع $\xi$ است، مثلاً $u_\xi=h(\xi)$. انتگرال نسبت به $\xi$: $u=\phi(\xi)+\psi(\eta)$ که $\phi'=h$ و $\psi$ «ثابت انتگرال‌گیری» است که می‌تواند به $\eta$ وابسته باشد.</li>
+</ol>
+$$u(x,t)=\phi(x+ct)+\psi(x-ct).$$
+<p>$\psi(x-ct)$ یعنی شکل $\psi$ که با سرعت $c$ به <b>راست</b> می‌رود؛ $\phi(x+ct)$ با سرعت $c$ به <b>چپ</b> می‌رود.</p>
+<p><b>تعیین $\phi,\psi$ از شرایط اولیه.</b></p>
+<ol>
+<li>$u(x,0)=\phi(x)+\psi(x)=f(x)$.</li>
+<li>$u_t(x,0)=c\phi'(x)-c\psi'(x)=g(x)$ ⇐ انتگرال از $0$ تا $x$: $\phi(x)-\psi(x)=\frac1c\int_0^xg(s)ds+K$.</li>
+<li>جمع و تفریق دو معادله: $\phi(x)=\frac12f(x)+\frac1{2c}\int_0^xg+\frac K2$ و $\psi(x)=\frac12f(x)-\frac1{2c}\int_0^xg-\frac K2$.</li>
+<li>$\phi(x+ct)+\psi(x-ct)$ را بساز؛ $K$ حذف می‌شود و دو انتگرال به یک انتگرال از $x-ct$ تا $x+ct$ تبدیل می‌شوند.</li>
+</ol>
+<div class="box thm"><div class="bt">قضیه ۹.۳ · فرمول دالامبر (تار بی‌نهایت)</div>
+$$u(x,t)=\frac{f(x+ct)+f(x-ct)}{2}+\frac{1}{2c}\int_{x-ct}^{x+ct}g(s)\,ds.$$
+</div>
+<div class="box ex"><div class="bt">مثال ۹.۴ · مثال حل‌شده‌ی کلاسی دالامبر</div>
+«معادله‌ی ارتعاش $4u_{tt}=49u_{xx}$ را با $u(x,0)=\sin2x$ و $u_t(x,0)=0$ به روش دالامبر حل کنید.»
+<ol>
+<li>$c=\frac72$؛ $g=0$ پس انتگرال صفر است.</li>
+<li>$u=\frac12\big[\sin(2x+7t)+\sin(2x-7t)\big]$ (چون $2(x\pm\frac72t)=2x\pm7t$).</li>
+<li>اتحاد $\sin(A+B)+\sin(A-B)=2\sin A\cos B$ ⇐ $u=\sin2x\cos7t$، همان جواب مثال ۹.۱.</li>
+<li>این‌جا $f=\sin2x$ خودش فرد و $2\pi$ـمتناوب است و شرط $u(0,t)=u(\pi,t)=0$ خودبه‌خود برقرار است. ولی اگر $f$ این‌طور نباشد (مثل $f=x$) باید اول امتداد مناسب بسازیم؛ موضوع بخش بعد.</li>
+</ol></div>
+</section>
+
+<section id="ext">
+<h2><span class="num">۶</span> تار متناهی با دالامبر: امتداد فرد و متناوب <span class="tag exam">امتحانی</span></h2>
+<div class="box ex"><div class="bt">مسئله‌ی امتحانی · میان‌ترم دانشگاه تهران ۱۳۹۵/۱/۳۰ (۱ نمره)</div>
+در معادله‌ی موج زیر با استفاده از روش دالامبر مقدار $u(5,19)$ را به دست آورید:
+$$u_{tt}=4u_{xx},\ \ 0&lt;x&lt;17;\qquad u(0,t)=u(17,t)=0;\qquad u(x,0)=x,\ \ u_t(x,0)=6x^2.$$
+</div>
+<p><b>مشکل.</b> فرمول دالامبر به $f(x+ct)$ نیاز دارد. این‌جا $x+ct=5+2\cdot19=43$ و $x-ct=-33$، که هر دو بیرون بازه‌ی $(0,17)$ هستند و $f$ آن‌جا تعریف نشده است. پس باید $f$ و $g$ را به کل خط <b>امتداد</b> دهیم، طوری که شرط‌های مرزی خودبه‌خود برقرار شوند.</p>
+<p><b>کدام امتداد؟</b> فرض کن $\tilde f,\tilde g$ امتدادها باشند.</p>
+<ul>
+<li>شرط $u(0,t)=0$: $\frac12[\tilde f(ct)+\tilde f(-ct)]+\frac1{2c}\int_{-ct}^{ct}\tilde g=0$ برای هر $t$. اگر $\tilde f$ و $\tilde g$ <b>فرد</b> باشند، $\tilde f(-ct)=-\tilde f(ct)$ و انتگرال یک تابع فرد روی بازه‌ی متقارن صفر است ✓.</li>
+<li>شرط $u(L,t)=0$: باید $\tilde f,\tilde g$ نسبت به $x=L$ هم فرد باشند: $\tilde f(L+s)=-\tilde f(L-s)$. ترکیب «فرد حول ۰» و «فرد حول $L$» یعنی $\tilde f(x+2L)=\tilde f(x)$: <b>امتداد فرد با دوره‌ی $2L$</b>.</li>
+</ul>
+<div class="box thm"><div class="bt">قانون امتداد</div>
+<ul>
+<li>سر ثابت ($u=0$) ⇐ امتداد <b>فرد</b> حول آن سر.</li>
+<li>سر آزاد ($u_x=0$) ⇐ امتداد <b>زوج</b> حول آن سر.</li>
+<li>دو سر ثابت روی $(0,L)$ ⇐ $\tilde f,\tilde g$ فرد و $2L$ـمتناوب.</li>
+</ul></div>
+<div class="box tip"><div class="bt">یادآوری از صفر: انتگرال تابع فرد متناوب روی یک دوره‌ی کامل</div>
+اگر $h$ فرد باشد، $\int_{-a}^ah=0$ (مساحت سمت چپ قرینه‌ی مساحت سمت راست است). اگر $h$ دوره‌ی $P$ هم داشته باشد، انتگرال روی <b>هر</b> بازه‌ای به طول $P$ برابر انتگرال روی $[-\frac P2,\frac P2]$ است، یعنی صفر. پس دوره‌های کامل را می‌توان از انتگرال دور ریخت.</div>
+<p><b>حل کامل سؤال ۱۳۹۵:</b></p>
+<ol>
+<li>$c^2=4$ ⇐ $c=2$؛ $L=17$ ⇐ دوره‌ی امتداد $2L=34$.</li>
+<li>$x+ct=5+38=43$ و $x-ct=5-38=-33$.</li>
+<li>$\tilde f(43)$: با کم کردن یک دوره $43-34=9\in(0,17)$ ⇐ $\tilde f(43)=f(9)=9$.</li>
+<li>$\tilde f(-33)$: با اضافه کردن یک دوره $-33+34=1\in(0,17)$ ⇐ $\tilde f(-33)=f(1)=1$.</li>
+<li>بخش اول: $\frac{9+1}{2}=5$.</li>
+<li>بخش دوم: $\frac1{2c}\int_{-33}^{43}\tilde g(s)ds=\frac14\int_{-33}^{43}\tilde g$. طول بازه $76=2\times34+8$. دو دوره‌ی کامل $[-33,35]$ سهم صفر دارند ⇐ می‌ماند $\int_{35}^{43}\tilde g=\int_{1}^{9}\tilde g$ (انتقال به اندازه‌ی یک دوره)، و $[1,9]\subset(0,17)$ پس $\tilde g=6s^2$:
+$$\int_1^96s^2ds=2s^3\Big|_1^9=2(729-1)=1456\ \Rightarrow\ \frac14\cdot1456=364.$$</li>
+<li>$$\boxed{u(5,19)=5+364=369}$$</li>
+<li>بررسی مستقل: جمع جزئی سری فوریه‌ی مثال ۹.۲ با ۲۰۰۰۰ جمله در $(5,19)$ عدد $369.0001$ می‌دهد ✓.</li>
+</ol>
+<div class="box mistake"><div class="bt">اشتباه رایج (و جواب غلط آن)</div>
+اگر بدون امتداد مستقیم بنویسی $f(43)=43$، $f(-33)=-33$ و $\int_{-33}^{43}6s^2ds$، به عدد بی‌معنی $57727$ می‌رسی. هر وقت $x\pm ct$ از بازه‌ی $(0,L)$ بیرون رفت، اول آن را با اضافه/کم کردن $2L$ به $(-L,L)$ برگردان و اگر منفی شد از فرد بودن استفاده کن: $\tilde f(-s)=-f(s)$.</div>
+<div class="box warn"><div class="bt">نکته‌ی ظریف</div>$f(x)=x$ در $x=17$ صفر نیست، پس امتداد فرد $34$ـمتناوب در $x=\pm17$ پرش دارد و جواب «کلاسیک» (مشتق‌پذیر) نیست؛ پرش‌ها با سرعت $c$ روی تار حرکت می‌کنند. ولی فرمول دالامبر همچنان جواب درست (همان چیزی که سری فوریه می‌دهد) را می‌دهد و نقطه‌های $9$ و $1$ روی پرش نیستند.</div>
+</section>
+
+<section id="semi">
+<h2><span class="num">۷</span> تار نیمه‌متناهی و بازتاب موج <span class="tag exam">امتحانی</span></h2>
+<div class="box ex"><div class="bt">مسئله‌ی امتحانی · میان‌ترم دانشگاه تهران ۱۳۹۸/۱/۲۱، سؤال ۳ (۴ نمره)</div>
+معادله‌ی موج زیر را با شرایط داده‌شده، در حوزه‌ی نیمه‌محدود $0\le x&lt;\infty$ حل نمایید:
+$$u_{xx}=\frac19u_{tt};\qquad u(0,t)=0,\quad u(x,0)=0,\quad u_t(x,0)=\begin{cases}\sin x,&amp;0\le x\le\frac\pi2\\0,&amp;\text{otherwise}\end{cases}$$
+</div>
+<p>پاسخ‌نامه‌ی منبع این را با انتگرال فوریه‌ی سینوسی (جلسه‌ی ۵) حل کرده است. ما اول با دالامبر حل می‌کنیم که جواب بسته و قابل‌فهم می‌دهد، بعد نشان می‌دهیم دو جواب یکی‌اند.</p>
+<p><b>روش ۱: دالامبر با امتداد فرد.</b></p>
+<ol>
+<li>$u_{tt}=9u_{xx}$ ⇐ $c=3$.</li>
+<li>یک سر ثابت در $x=0$ ⇐ $g$ را <b>فرد</b> امتداد می‌دهیم: $\tilde g(-s)=-g(s)$ (دیگر متناوب لازم نیست چون سر دومی نیست). $f=0$.</li>
+<li>$u=\frac1{6}\int_{x-3t}^{x+3t}\tilde g(s)ds$. یک «پادمشتق» بساز: $G(y)=\int_0^y\tilde g(s)ds$. پس $u=\frac{G(x+3t)-G(x-3t)}{6}$.</li>
+<li>برای $y\ge0$: اگر $0\le y\le\frac\pi2$ ⇐ $G=\int_0^y\sin s\,ds=1-\cos y$؛ اگر $y&gt;\frac\pi2$ ⇐ $G=1-\cos\frac\pi2=1$ (بعد از $\frac\pi2$ دیگر چیزی اضافه نمی‌شود).</li>
+<li>چون $\tilde g$ فرد است، $G$ <b>زوج</b> است: $G(-y)=\int_0^{-y}\tilde g=\int_0^{y}\tilde g(-r)(-dr)=G(y)$. پس برای همه‌ی $y$: $G(y)=1-\cos|y|$ اگر $|y|\le\frac\pi2$، و $G(y)=1$ اگر $|y|&gt;\frac\pi2$.</li>
+<li>$$\boxed{u(x,t)=\frac{G(x+3t)-G(x-3t)}{6}}$$</li>
+<li>مثال عددی: $u(0.5,0.5)$: $x+3t=2&gt;\frac\pi2$ ⇐ $G=1$؛ $x-3t=-1$ ⇐ $G=1-\cos1=0.4597$ ⇐ $u=\frac{1-0.4597}{6}=0.0901$.</li>
+</ol>
+<p><b>تعبیر: بازتاب.</b> قسمت $-\frac16G(x-3t)$ به راست می‌رود و قسمت $\frac16G(x+3t)$ به چپ. موجی که به چپ می‌رود به سر ثابت $x=0$ می‌خورد؛ در زبان امتداد فرد، «تصویر آینه‌ای وارونه‌ی» آن از سمت منفی وارد می‌شود. یعنی <b>موج از سر ثابت با علامت وارونه بازتاب می‌کند</b> (از سر آزاد، با امتداد زوج، بدون تغییر علامت). نتیجه‌ی جالب این‌جا: برای $t&gt;\frac{x+\pi/2}{3}$ هر دو آرگومان بیرون $[-\frac\pi2,\frac\pi2]$ هستند و $G=1$ ⇐ $u=0$: نقطه‌ی $x$ بعد از عبور موج و بازتابش دوباره به حالت سکون برمی‌گردد.</p>
+<p><b>روش ۲ (پاسخ‌نامه‌ی منبع): انتگرال فوریه‌ی سینوسی.</b> $u=\int_0^\infty\sin\alpha x\,[A(\alpha)\cos3\alpha t+B(\alpha)\sin3\alpha t]d\alpha$ (سینوس به خاطر $u(0,t)=0$). $u(x,0)=0$ ⇐ $A=0$. $u_t(x,0)=\int_0^\infty3\alpha B\sin\alpha x\,d\alpha=g(x)$ ⇐
+$$3\alpha B(\alpha)=\frac2\pi\int_0^{\pi/2}\sin x\sin\alpha x\,dx=\frac{-2\alpha\cos\frac{\alpha\pi}{2}}{\pi(\alpha^2-1)}\ \Rightarrow\ B(\alpha)=\frac{-2\cos\frac{\alpha\pi}2}{3\pi(\alpha^2-1)}.$$
+(از $\sin a\sin b=\frac12[\cos(a-b)-\cos(a+b)]$ و $\sin(\frac{\alpha\pi}2\mp\frac\pi2)=\mp\cos\frac{\alpha\pi}2$.) جواب: $u=\int_0^\infty B(\alpha)\sin\alpha x\sin3\alpha t\,d\alpha$. انتگرال‌گیری عددی این فرمول در $(0.5,0.5)$ همان $0.09005$ و در $(1,0.2)$ همان $0.15351$ دالامبر را می‌دهد ✓. (در $\alpha=1$ کسر مشکلی ندارد: حدش متناهی است.) در امتحان هر دو روش پذیرفته است؛ ولی اگر مقدار در یک نقطه را بخواهند، دالامبر خیلی سریع‌تر است.</p>
+</section>
+
+<section id="tool">
+<h2><span class="num">۸</span> ابزار: تار کشیده‌شده و دو موج رونده <span class="tag core">تعاملی</span></h2>
+<p>تار با $L=1$، $c=1$، دو سر ثابت، شکل اولیه‌ی «مثلثی» (تار را در نقطه‌ی $p$ کشیده و رها کرده‌ایم، $g=0$). جواب دالامبر $u=\frac12[\tilde f(x-t)+\tilde f(x+t)]$ است. زمان را جلو ببر و ببین دو نیمه‌ی موج چطور جدا می‌شوند، به دو سر می‌خورند و <b>وارونه</b> برمی‌گردند. در $t=1$ تار شکل وارونه‌ی آینه‌ای شکل اولیه را دارد و در $t=2$ (یک دوره‌ی کامل $\frac{2L}{c}$) به شکل اول برمی‌گردد.</p>
+<div class="widget" id="w-string"></div>
+</section>
+
+<section id="traps">
+<h2><span class="num">۹</span> دام‌های رایج <span class="tag core">هسته</span></h2>
+<div class="box mistake"><div class="bt">فهرست اشتباه‌هایی که نمره می‌برند</div><ol>
+<li><b>$c$ به‌جای $c^2$:</b> در $u_{tt}=4u_{xx}$، $c=2$ است نه $4$.</li>
+<li><b>فراموشی $\omega_n$ در $B_n$:</b> ضریب سری $g$ برابر $B_n\omega_n$ است.</li>
+<li><b>جا انداختن مد صفر در نویمان:</b> $X_0=1$ و $T_0=A_0+B_0t$؛ جمله‌ی $B_0t$ از میانگین سرعت اولیه می‌آید.</li>
+<li><b>جای سینوس و کسینوس زمانی:</b> ضریبی که از $u(x,0)$ می‌آید کنار $\cos\omega_nt$ و ضریبی که از $u_t(x,0)$ می‌آید کنار $\sin\omega_nt$ است (خطای پاسخ‌نامه‌ی مثال ۹.۳).</li>
+<li><b>دالامبر بدون امتداد:</b> برای تار متناهی، $f$ و $g$ را فرد و $2L$ـمتناوب (سر ثابت) یا زوج (سر آزاد) امتداد بده.</li>
+<li><b>ضریب $\frac1{2c}$:</b> جلوی انتگرال $\frac1{2c}$ است، نه $\frac12$ و نه $\frac1c$.</li>
+<li><b>نوشتن $\phi=\psi=\frac f2$ وقتی $g\ne0$:</b> این فقط برای سرعت اولیه‌ی صفر درست است.</li>
+</ol></div>
+</section>
+
+<section id="sheet">
+<h2><span class="num">۱۰</span> برگه‌ی فرمول این جلسه</h2>
+<div class="box thm"><div class="bt">از حفظ</div><ol>
+<li>$u_{tt}=c^2u_{xx}$؛ دو شرط اولیه‌ی $u(x,0)=f$ و $u_t(x,0)=g$.</li>
+<li>دو سر ثابت: $u=\sum[A_n\cos\frac{n\pi ct}L+B_n\sin\frac{n\pi ct}L]\sin\frac{n\pi x}L$، $A_n=\frac2L\int f\sin$، $B_n=\frac2{n\pi c}\int g\sin$.</li>
+<li>دو سر آزاد: $A_0+B_0t+\sum[\dots]\cos\frac{n\pi x}L$.</li>
+<li>مخلوط: $\sin\frac{(2n-1)\pi x}{2L}$ یا $\cos\frac{(2n-1)\pi x}{2L}$.</li>
+<li>دالامبر: $u=\frac{f(x+ct)+f(x-ct)}2+\frac1{2c}\int_{x-ct}^{x+ct}g$.</li>
+<li>تار متناهی با دو سر ثابت: امتداد فرد با دوره‌ی $2L$؛ سر آزاد: امتداد زوج.</li>
+<li>نیم‌خط با سر ثابت: امتداد فرد ⇐ بازتاب وارونه.</li>
+</ol></div>
+</section>
+
+<section id="ex">
+<h2><span class="num">۱۱</span> تمرین‌ها</h2>
+<div class="exercise"><div class="et">تمرین ۱ <span class="lvl l1">· سطح ۱</span></div>
+  (میان‌ترم تهران ۱۴۰۱/۲/۲۵، سؤال ۴؛ در امتحان خواسته شده با تبدیل فوریه حل شود) $u_{tt}=c^2u_{xx}$ روی کل خط، $u(x,0)=e^{-|x|}$، $u_t(x,0)=0$. جواب را با دالامبر بنویس و $u(0,t)$ را حساب کن.
+  <details><summary>راه‌حل</summary>
+  <ol><li>$g=0$ ⇐ $u=\frac12[f(x+ct)+f(x-ct)]$.</li>
+  <li>$$u(x,t)=\frac{e^{-|x+ct|}+e^{-|x-ct|}}{2}.$$</li>
+  <li>$u(0,t)=\frac{e^{-ct}+e^{-ct}}{2}=e^{-ct}$.</li>
+  <li>نکته: پاسخ‌نامه‌ی منبع (با تبدیل فوریه) در خط آخر $e^{|x+ct|}$ (بدون منفی) نوشته که غلط است؛ چنین جوابی در بی‌نهایت منفجر می‌شود و با $u(x,0)=e^{-|x|}$ نمی‌خواند.</li></ol></details>
+</div>
+<div class="exercise"><div class="et">تمرین ۲ <span class="lvl l1">· سطح ۱</span></div>
+  برای همان سؤال تهران ۱۳۹۵/۱/۳۰ ($u_{tt}=4u_{xx}$، $0&lt;x&lt;17$، $u(x,0)=x$، $u_t(x,0)=6x^2$) مقدار $u(5,1)$ را بیاب.
+  <details><summary>راه‌حل</summary>
+  <ol><li>$x\pm ct=5\pm2=7,\ 3$؛ هر دو داخل $(0,17)$، پس امتداد لازم نیست.</li>
+  <li>$\frac{7+3}2=5$.</li>
+  <li>$\frac14\int_3^76s^2ds=\frac14\cdot2(343-27)=158$.</li>
+  <li>$u(5,1)=163$ (سری فوریه هم $162.9998$ می‌دهد).</li></ol></details>
+</div>
+<div class="exercise"><div class="et">تمرین ۳ <span class="lvl l3">· سطح ۳</span></div>
+  همان مسئله‌ی ۱۳۹۵: $u(16,5)$ را بیاب.
+  <details><summary>راه‌حل</summary>
+  <ol><li>$x+ct=26$ و $x-ct=6$.</li>
+  <li>$\tilde f(26)=\tilde f(26-34)=\tilde f(-8)=-f(8)=-8$؛ $\tilde f(6)=6$ ⇐ $\frac{-8+6}2=-1$.</li>
+  <li>$\int_6^{26}\tilde g=\int_6^{17}6s^2ds+\int_{17}^{26}\tilde g$. برای $s\in(17,26)$: $\tilde g(s)=\tilde g(s-34)=-g(34-s)$ و با $r=34-s$: $\int_{17}^{26}\tilde g=-\int_8^{17}6r^2dr$.</li>
+  <li>جمع: $\int_6^{17}6s^2-\int_8^{17}6s^2=\int_6^86s^2ds=2(512-216)=592$ ⇐ $\frac{592}{4}=148$.</li>
+  <li>$u(16,5)=-1+148=147$ (سری فوریه: $147.0003$).</li></ol></details>
+</div>
+<div class="exercise"><div class="et">تمرین ۴ <span class="lvl l2">· سطح ۲</span></div>
+  (میان‌ترم تهران ۱۳۹۱/۱/۲۴، سؤال ۴) می‌دانیم جواب مسئله‌ی موج $u_{tt}=c^2u_{xx}$ برای میله‌ای به طول $L$ را می‌توان به شکل فرمول دالامبر نوشت که $f$ و $g$ به ترتیب انحراف و سرعت اولیه‌اند. نحوه‌ی گسترش این دو تابع را برای حالت $u_x(0,t)=u(L,t)=0$ ثابت نمایید.
+  <details><summary>راه‌حل</summary>
+  <ol><li>$u_x=\frac12[f'(x+ct)+f'(x-ct)]+\frac1{2c}[g(x+ct)-g(x-ct)]$ (مشتق انتگرال نسبت به حدهایش).</li>
+  <li>$x=0$: $\frac12[f'(ct)+f'(-ct)]+\frac1{2c}[g(ct)-g(-ct)]=0$ برای هر $t$. کافی است $f'$ فرد (یعنی $f$ <b>زوج</b>) و $g$ <b>زوج</b> باشد.</li>
+  <li>$x=L$: $\frac12[f(L+ct)+f(L-ct)]+\frac1{2c}\int_{L-ct}^{L+ct}g=0$ ⇐ $f$ و $g$ حول $L$ <b>فرد</b>: $f(L+s)=-f(L-s)$.</li>
+  <li>دوره: $f(x+2L)=f(L+(x+L))=-f(L-(x+L))=-f(-x)=-f(x)$ ⇐ $f(x+4L)=f(x)$. یعنی امتداد زوج حول ۰، فرد حول $L$، با دوره‌ی $4L$ (همین برای $g$).</li></ol></details>
+</div>
+<div class="exercise"><div class="et">تمرین ۵ <span class="lvl l2">· سطح ۲</span></div>
+  در سؤال تهران ۱۳۹۸ (بخش ۷)، الف) $u(\frac\pi2,\frac\pi6)$ را حساب کن. ب) نقطه‌ی $x=\pi$ در چه بازه‌ی زمانی حرکت دارد؟
+  <details><summary>راه‌حل</summary>
+  <ol><li>الف) $x+3t=\pi$ ⇐ $G=1$؛ $x-3t=0$ ⇐ $G=0$ ⇐ $u=\frac16$.</li>
+  <li>ب) $u(\pi,t)=\frac{G(\pi+3t)-G(\pi-3t)}{6}$. همیشه $G(\pi+3t)=1$. اگر $|\pi-3t|\ge\frac\pi2$ آن‌گاه $G(\pi-3t)=1$ و $u=0$. پس حرکت فقط وقتی است که $|\pi-3t|&lt;\frac\pi2$، یعنی $\frac\pi6&lt;t&lt;\frac\pi2$. قبل از آن موج نرسیده و بعد از آن موج (همراه بازتابش) گذشته است.</li></ol></details>
+</div>
+<div class="exercise"><div class="et">تمرین ۶ <span class="lvl l1">· سطح ۱</span></div>
+  (نمونه‌سؤال حل‌شده) با روش دالامبر حل کن: $u_{tt}=c^2u_{xx}$، $0&lt;x&lt;l$، $u(0,t)=u(l,t)=0$، $u(x,0)=-4\sin\frac{5\pi x}{l}+3\sin\frac{\pi x}{l}$، $u_t(x,0)=0$.
+  <details><summary>راه‌حل</summary>
+  هر دو جمله از پیش فرد و $2l$ـمتناوب‌اند، پس امتداد همان فرمول است. $u=\frac12[f(x+ct)+f(x-ct)]$ و با $\sin(A+B)+\sin(A-B)=2\sin A\cos B$:
+  $$u=-4\sin\frac{5\pi x}{l}\cos\frac{5\pi ct}{l}+3\sin\frac{\pi x}{l}\cos\frac{\pi ct}{l}.$$</details>
+</div>
+<div class="exercise"><div class="et">تمرین ۷ <span class="lvl l2">· سطح ۲</span></div>
+  (مشابه سؤال ۱۴۰۳) $u_{tt}=4u_{xx}$، $0&lt;x&lt;\pi$، $u_x(0,t)=u_x(\pi,t)=0$، $u(x,0)=0$، $u_t(x,0)=\sin^2x$.
+  <details><summary>راه‌حل</summary>
+  <ol><li>$c=2$ ⇐ $u=A_0+B_0t+\sum[A_n\cos2nt+B_n\sin2nt]\cos nx$.</li>
+  <li>$u(x,0)=0$ ⇐ همه‌ی $A$ها صفر.</li>
+  <li>$u_t(x,0)=B_0+\sum2nB_n\cos nx=\sin^2x=\frac12-\frac12\cos2x$ ⇐ $B_0=\frac12$، $4B_2=-\frac12$ ⇐ $B_2=-\frac18$.</li>
+  <li>$$u=\frac t2-\frac18\sin4t\cos2x.$$</li></ol></details>
+</div>
+<div class="exercise"><div class="et">تمرین ۸ <span class="lvl l3">· سطح ۳</span></div>
+  (شرط مخلوط) $u_{tt}=u_{xx}$، $0&lt;x&lt;\pi$، $u(0,t)=0$، $u_x(\pi,t)=0$، $u(x,0)=0$، $u_t(x,0)=1$.
+  <details><summary>راه‌حل</summary>
+  <ol><li>از جدول بخش ۴ با $L=\pi$: $X_n=\sin\frac{(2n-1)x}{2}$، $\omega_n=\frac{2n-1}2$.</li>
+  <li>$u(x,0)=0$ ⇐ فقط سینوس زمانی: $u=\sum B_n\sin\frac{(2n-1)t}2\sin\frac{(2n-1)x}2$.</li>
+  <li>$B_n\omega_n=\frac{\int_0^\pi\sin\frac{(2n-1)x}2dx}{\pi/2}=\frac2\pi\cdot\frac{2}{2n-1}=\frac{4}{\pi(2n-1)}$ ⇐ $B_n=\frac{8}{\pi(2n-1)^2}$.</li>
+  <li>$$u=\frac8\pi\sum_{n=1}^\infty\frac{1}{(2n-1)^2}\sin\frac{(2n-1)x}{2}\sin\frac{(2n-1)t}{2}.$$</li></ol></details>
+</div>
+</section>
+
+<section id="quiz">
+<h2><span class="num">۱۲</span> تست</h2>
+<div class="quiz"></div>
+</section>
+</main>
+<script>
+const R=String.raw;
+window.QUIZ=[
+ {q:R`در معادله‌ی $4u_{tt}=49u_{xx}$ سرعت موج $c$ چقدر است؟`, o:[R`$\frac72$`,R`$\frac{49}4$`,R`$\frac47$`,R`$49$`], a:0, e:R`تقسیم بر ۴: $u_{tt}=\frac{49}4u_{xx}$ ⇐ $c=\sqrt{49/4}=\frac72$.`},
+ {q:R`تار با دو سر ثابت روی $(0,L)$؛ فرکانس زاویه‌ای مد $n$ کدام است؟`, o:[R`$\frac{n\pi c}{L}$`,R`$\frac{n\pi}{L}$`,R`$\frac{n^2\pi^2c^2}{L^2}$`,R`$nc$`], a:0, e:R`$\omega_n=c\alpha_n=c\frac{n\pi}L$.`},
+ {q:R`در قضیه‌ی ۹.۱، $B_n$ برابر کدام است؟`, o:[R`$\frac{2}{n\pi c}\int_0^Lg\sin\frac{n\pi x}Ldx$`,R`$\frac2L\int_0^Lg\sin\frac{n\pi x}Ldx$`,R`$\frac{2}{n\pi}\int_0^Lg\sin\frac{n\pi x}Ldx$`,R`$\frac{n\pi c}{L}\int_0^Lg\sin\frac{n\pi x}Ldx$`], a:0, e:R`$B_n\frac{n\pi c}L=\frac2L\int g\sin$ ⇐ $B_n=\frac2{n\pi c}\int g\sin$.`},
+ {q:R`دو سر آزاد، $u_t(x,0)=1$ و $u(x,0)=0$ با $c=1$. جواب:`, o:[R`$u=t$`,R`$u=0$`,R`$u=\sin t$`,R`$u=x$`], a:0, e:R`مد صفر: $T_0=A_0+B_0t$ با $A_0=0,\ B_0=1$.`},
+ {q:R`ضریب انتگرال در فرمول دالامبر:`, o:[R`$\frac1{2c}$`,R`$\frac12$`,R`$\frac1c$`,R`$\frac{c}{2}$`], a:0, e:R`از $\phi-\psi=\frac1c\int g$ و تقسیم بر ۲.`},
+ {q:R`برای تار متناهی با دو سر ثابت روی $(0,L)$، $f$ را چگونه امتداد می‌دهیم؟`, o:[`فرد با دوره‌ی 2L`,`زوج با دوره‌ی 2L`,`فرد با دوره‌ی L`,`زوج با دوره‌ی 4L`], a:0, e:`فرد حول هر دو سر ⇐ دوره‌ی 2L.`},
+ {q:R`$L=17$ با دو سر ثابت و $f(x)=x$. مقدار امتداد $\tilde f(43)$:`, o:[R`$9$`,R`$43$`,R`$-9$`,R`$-8$`], a:0, e:R`$43-34=9\in(0,17)$ ⇐ $f(9)=9$.`},
+ {q:`موجی که به سر ثابت یک تار می‌خورد، چگونه بازتاب می‌کند؟`, o:[`وارونه (با علامت منفی)`,`بدون تغییر علامت`,`جذب می‌شود`,`با دو برابر دامنه`], a:0, e:`سر ثابت ⇐ امتداد فرد ⇐ تصویر وارونه. سر آزاد ⇐ امتداد زوج ⇐ بدون تغییر علامت.`},
+ {q:R`$u_{tt}=u_{xx}$ روی $(0,\pi)$ با دو سر آزاد و $u(x,0)=\cos^2x$، $u_t=0$. جواب:`, o:[R`$\frac12+\frac12\cos2x\cos2t$`,R`$\cos^2x\cos t$`,R`$\frac12\cos2x\cos2t$`,R`$\frac12+\frac12\cos2x\sin2t$`], a:0, e:R`$\cos^2x=\frac12+\frac12\cos2x$؛ مد ۲ با $\cos2t$.`},
+];
+window.PAGE_INIT=function(ML){
+  const el=document.getElementById("w-string"); if(!el) return; const {h,slider,css,Plot}=ML;
+  let p=0.3, t=0;
+  el.innerHTML='<div class="wt">ابزار: جواب دالامبر برای تار کشیده‌شده</div><div class="wd">سبز: $u(x,t)$. قرمز خط‌چین: نیمه‌ی راست‌رو $\\tfrac12\\tilde f(x-t)$. آبی خط‌چین: نیمه‌ی چپ‌رو $\\tfrac12\\tilde f(x+t)$. (هر دو با امتداد فرد و ۲ـمتناوب)</div>';
+  ML.renderMath(el);
+  const cv=h("canvas",{class:"wide"}); el.append(cv); const c=h("div",{class:"controls"}); el.append(c); const out=h("div",{class:"readout"}); el.append(out);
+  c.append(slider("نقطه‌ی کشیدن p",0.1,0.9,0.05,p,v=>{p=v;draw();},v=>v.toFixed(2)), slider("زمان t",0,2,0.01,t,v=>{t=v;draw();},v=>v.toFixed(2)));
+  const f0=x=>x<p? x/p : (1-x)/(1-p);
+  const F=x=>{ let s=((x%2)+2)%2; return s<=1? f0(s) : -f0(2-s); };
+  function draw(){
+    const xs=[]; for(let i=0;i<=400;i++) xs.push(i/400);
+    const P=new Plot(cv,[0,1],[-1.1,1.1]); P.axes("x","u",{xstep:0.1,ystep:0.5});
+    P.hline(0,css("--ink-3"),[2,3]);
+    P.line(xs.map(x=>[x,0.5*F(x-t)]),css("--plot-c2"),1.4,[5,4]);
+    P.line(xs.map(x=>[x,0.5*F(x+t)]),css("--plot-c3"),1.4,[5,4]);
+    P.line(xs.map(x=>[x,0.5*(F(x-t)+F(x+t))]),css("--plot-c1"),2.6);
+    const um=0.5*(F(0.5-t)+F(0.5+t));
+    const L=s=>'<bdi dir="ltr">'+s+'</bdi>';
+    let note="";
+    if(Math.abs(t-1)<0.006) note=" ← در "+L("t = 1")+" شکل، وارونه‌ی آینه‌ای شکل اولیه است: "+L("u(x,1) = −f(1−x)")+".";
+    else if(t>1.994) note=" ← یک دوره‌ی کامل گذشت ("+L("2L/c = 2")+") و تار به شکل اولیه برگشت.";
+    out.innerHTML="جابه‌جایی وسط تار: "+L("u(0.5, "+t.toFixed(2)+") = "+um.toFixed(4))+note;
+  }
+  ML.onResize(el,draw); draw();
+};
+</script>
+</body>
+</html>

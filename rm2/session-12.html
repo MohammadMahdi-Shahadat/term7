@@ -1,0 +1,527 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>جلسه ۱۲ · مرور: میان‌ترم‌های دانشگاه تهران با حل کامل + امتحان آزمایشی</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css"><link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/katex/katex.min.js"></script><script defer src="assets/katex/auto-render.min.js"></script><script defer src="assets/app.js"></script>
+<style>main{contain:paint}.tablewrap{contain:paint}@media (max-width:640px){.topbar a.home{white-space:normal;min-width:0;font-size:.9em}}
+.examhead{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.9em;color:var(--ink-2);margin:4px 0 10px}
+.examhead span{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:1px 10px}
+.pts{font-weight:700;color:var(--think)}</style>
+</head>
+<body data-session="12">
+<main>
+<section class="hero">
+  <div class="kicker">جلسه‌ی ۱۲ · بخش د: مرور و امتحان</div>
+  <h1>مرور: پنج میان‌ترم اخیر دانشگاه تهران با حل کامل + امتحان آزمایشی</h1>
+  <p class="lead">این صفحه را مثل یک «جلسه‌ی آخر شب امتحان» بخوان: اول یک نقشه‌ی یک‌صفحه‌ای که بگوید هر نوع سؤال را با چه روشی حل کنی، بعد برگه‌ی فرمول جامع، بعد <b>پنج میان‌ترم کامل اخیر</b> تهران (۱۴۰۴/۲/۹، ۱۴۰۳/۹/۱، ۱۴۰۳/۲/۶، ۱۴۰۲/۲/۷، ۱۴۰۱/۹/۱۰) هرکدام با بارم اصلی و حل قدم‌به‌قدمِ وارسی‌شده، و در آخر یک امتحان آزمایشی ۱۲۰ دقیقه‌ای. هرجا پاسخ‌نامه‌ی منبع غلط داشته، درستش را نوشته‌ایم و گفته‌ایم.</p>
+  <div class="meta"><span>⏱ زمان پیشنهادی: دو جلسه‌ی ۹۰ دقیقه‌ای + ۱۲۰ دقیقه امتحان آزمایشی</span><span>📚 منبع: میان‌ترم‌های دانشگاه تهران ۱۴۰۱ تا ۱۴۰۴ (همه‌ی جواب‌ها با sympy/numpy وارسی شده‌اند)</span></div>
+  <div class="goals"><b>روش استفاده:</b><ul>
+    <li>هر امتحان را اول <b>خودت</b> با ساعت حل کن (۱۲۰ دقیقه)، بعد حل را بخوان. خواندن حل بدون تلاش تقریباً هیچ فایده‌ای ندارد.</li>
+    <li>هرجا گیر کردی، به جلسه‌ای که کنار هر سؤال آمده برگرد.</li>
+    <li>امتحان آزمایشی را آخر از همه، در شرایط واقعی (بدون جزوه و ماشین‌حساب) بنویس.</li></ul></div>
+  <nav class="toc"></nav>
+</section>
+
+<!-- ============================================================ -->
+<section id="map">
+<h2><span class="num">۱</span> نقشه‌ی تصمیم: کدام روش برای کدام سؤال؟ <span class="tag core">هسته</span></h2>
+<p>هر میان‌ترم تهران تقریباً همین ترکیب را دارد: <b>یک سؤال سری فوریه/سری عددی</b>، <b>یک سؤال انتگرال یا تبدیل فوریه</b>، و <b>دو یا سه سؤال معادله‌ی پاره‌ای</b> (حرارت، موج، لاپلاس، گاهی با تبدیل). جدول زیر از «نشانه‌ی صورت سؤال» به «روش» می‌رسد:</p>
+<div class="tablewrap"><table>
+<tr><th>اگر در صورت سؤال دیدی…</th><th>روش</th><th>جلسه</th></tr>
+<tr><td>«سری فوریه‌ی $f$ را بیابید و حاصل سری عددی $\sum\dots$ را حساب کنید»، جمله‌ها مثل $\frac{1}{n^2}$ با الگوی علامت</td><td>ضرایب را حساب کن، در یک $x$ مناسب (معمولاً $0$، $\pi$، $\frac\pi2$ یا نقطه‌ی پرش) جای‌گذاری کن</td><td><a href="session-03.html">۳</a>، <a href="session-04.html">۴</a></td></tr>
+<tr><td>سری عددی با توان دو برابرِ توان ضرایب (مثلاً $b_n\sim\frac1{n^3}$ و سؤال $\sum\frac1{n^6}$)</td><td>اتحاد پارسوال</td><td><a href="session-04.html">۴</a></td></tr>
+<tr><td>«تابع روی $(0,L)$» یا «سینوسی/کسینوسی»</td><td>بسط نیم‌دامنه (توسیع فرد/زوج)</td><td><a href="session-04.html">۴</a></td></tr>
+<tr><td>«انتگرال فوریه‌ی (سینوسی/کسینوسی) … و به کمک آن انتگرال $\int_0^\infty$ را حساب کنید»</td><td>$A(\omega)$ یا $B(\omega)$ را بساز، در یک $x$ ارزیابی کن (در نقطه‌ی پرش: میانگین)</td><td><a href="session-05.html">۵</a></td></tr>
+<tr><td>«به کمک خواص، تبدیل فوریه‌ی …»</td><td>جدول پایه + انتقال، مدولاسیون ($e^{iax}$ یا $\cos ax$)، ضرب در $x$، دوگانی</td><td><a href="session-06.html">۶</a></td></tr>
+<tr><td>«با تبدیل فوریه‌ی $f$ … مقدار $\int\frac{\sin^4x}{x^4}$»</td><td>پارسوال تبدیل فوریه: $\int|f|^2=\frac1{2\pi}\int|F|^2$</td><td><a href="session-06.html">۶</a></td></tr>
+<tr><td>$u_t=c^2u_{xx}$ با شرط‌های مرزی صفر</td><td>جداسازی متغیرها</td><td><a href="session-07.html">۷</a></td></tr>
+<tr><td>حرارت با جمله‌ی اضافه یا مرز وابسته به زمان</td><td>$u=w+v$ (همگن‌سازی مرز) + بسط ویژه‌تابعی</td><td><a href="session-08.html">۸</a></td></tr>
+<tr><td>$u_{tt}=c^2u_{xx}$ روی بازه‌ی محدود</td><td>جداسازی؛ روی کل خط: دالامبر</td><td><a href="session-09.html">۹</a></td></tr>
+<tr><td>موج ناهمگن / مرز وابسته به زمان</td><td>همان روش حرارت ناهمگن، با $T''$ به‌جای $T'$</td><td><a href="session-10.html">۱۰</a></td></tr>
+<tr><td>$u_{xx}+u_{yy}=0$ در مستطیل یا نوار</td><td>ویژه‌تابع در جهتِ دو شرط صفر؛ $\sinh$ یا $e^{-nx}$ در جهت دیگر</td><td><a href="session-11.html">۱۱</a></td></tr>
+<tr><td>«به کمک تبدیل لاپلاس» با $x\ge0$ و $w(0,t)$ داده شده</td><td>لاپلاس در $t$ ⇐ معادله‌ی معمولی در $x$ ⇐ کران‌داری ⇐ قضیه‌ی انتقال</td><td><a href="session-11.html">۱۱</a></td></tr>
+<tr><td>کل خط یا نیم‌خط با «تبدیل فوریه / سینوسی»</td><td>فوریه در $x$؛ دیریکله ⇐ سینوسی، نویمان ⇐ کسینوسی</td><td><a href="session-11.html">۱۱</a></td></tr>
+<tr><td>«با تغییر متغیر $u=e^{at}w$» یا ضریب متغیر مثل $(t+1)u_t$</td><td>همان جداسازی؛ معادله‌ی $T$ فرق می‌کند</td><td><a href="session-07.html">۷</a></td></tr>
+</table></div>
+
+<div class="box thm"><div class="bt">الگوریتم چهارمرحله‌ای همه‌ی مسئله‌های حرارت/موج روی بازه‌ی محدود</div>
+<ol>
+<li><b>مرز همگن است؟</b> اگر نه، $u=w+v$ بگیر و $v$ را (معمولاً چندجمله‌ای در $x$ با ضرایب وابسته به $t$) طوری بساز که مرزها را بردارد (جدول بخش ۲).</li>
+<li><b>ویژه‌تابع‌ها</b> را فقط از نوع شرط‌های مرزی بخوان (جدول بخش ۲)؛ حالت $n=0$ را در نویمان-نویمان فراموش نکن.</li>
+<li><b>بسط:</b> $w=\sum T_n(t)X_n(x)$؛ جمله‌ی منبع را هم بر همان $X_n$ها بسط بده؛ برای هر $n$ یک معادله‌ی معمولی: $T_n'+\lambda_nT_n=q_n(t)$ (حرارت) یا $T_n''+c^2\lambda_nT_n=q_n(t)$ (موج).</li>
+<li><b>شرط اولیه</b>ی $w$ (یعنی $u(x,0)-v(x,0)$) ثابت‌ها را می‌دهد. در آخر $u=w+v$ و یک وارسی سریع در مرز و $t=0$.</li>
+</ol></div>
+<div class="box tip"><div class="bt">مدیریت ۱۲۰ دقیقه</div>
+بارم سؤال‌ها تقریباً برابر است (۳ تا ۶ نمره). قاعده‌ی سرانگشتی: <b>نمره × ۵ دقیقه</b>. اول سؤال سری/انتگرال فوریه را بنویس (کوتاه‌تر و مطمئن‌تر)، بعد معادلات پاره‌ای. در PDE‌ها حتی اگر به جواب آخر نرسیدی، مراحل «$v$، ویژه‌تابع‌ها، معادله‌ی $T_n$» هرکدام نمره‌ی جدا دارند (در پاسخ‌نامه‌های تهران بارم‌بندی جزئی دیده می‌شود).
+</div>
+</section>
+
+<!-- ============================================================ -->
+<section id="sheet">
+<h2><span class="num">۲</span> برگه‌ی فرمول جامع <span class="tag core">هسته</span></h2>
+
+<h3>سری فوریه (جلسه‌های <a href="session-03.html">۳</a> و <a href="session-04.html">۴</a>)</h3>
+<p>دوره‌ی $T=2L$. قرارداد پاسخ‌نامه‌های تهران: جمله‌ی ثابت <b>میانگین</b> تابع است:</p>
+$$f(x)=a_0+\sum_{n=1}^\infty\Big(a_n\cos\frac{n\pi x}{L}+b_n\sin\frac{n\pi x}{L}\Big),\quad a_0=\frac1{2L}\int_{-L}^{L}f,\quad a_n=\frac1L\int_{-L}^{L}f\cos\frac{n\pi x}L,\quad b_n=\frac1L\int_{-L}^{L}f\sin\frac{n\pi x}L .$$
+<ul>
+<li>زوج ⇒ $b_n=0$ و $a_n=\frac2L\int_0^Lf\cos$؛ فرد ⇒ $a_n=0$ و $b_n=\frac2L\int_0^Lf\sin$.</li>
+<li>دیریکله: در نقطه‌ی پرش سری به $\frac{f(x^+)+f(x^-)}2$ همگراست (در $x=\pm L$ هم پرش دوره‌ای را حساب کن).</li>
+<li>پارسوال: $\displaystyle\frac{1}{2L}\int_{-L}^{L}f^2=a_0^2+\frac12\sum_{n\ge1}(a_n^2+b_n^2)$.</li>
+<li>سری‌های معروف: $\sum\frac1{n^2}=\frac{\pi^2}6$، $\sum_{n\ \mathrm{odd}}\frac1{n^2}=\frac{\pi^2}8$، $\sum\frac{(-1)^{n+1}}{n^2}=\frac{\pi^2}{12}$، $\sum\frac1{n^4}=\frac{\pi^4}{90}$، $\sum\frac1{n^6}=\frac{\pi^6}{945}$.</li>
+</ul>
+
+<h3>انتگرال و تبدیل فوریه (جلسه‌های <a href="session-05.html">۵</a> و <a href="session-06.html">۶</a>)</h3>
+$$f(x)=\int_0^\infty\big[A(\omega)\cos\omega x+B(\omega)\sin\omega x\big]d\omega,\quad A=\frac1\pi\int_{-\infty}^\infty f\cos\omega x\,dx,\quad B=\frac1\pi\int_{-\infty}^\infty f\sin\omega x\,dx .$$
+<p>کسینوسی (توسیع زوج): $A=\frac2\pi\int_0^\infty f\cos\omega x\,dx$. سینوسی (توسیع فرد): $B=\frac2\pi\int_0^\infty f\sin\omega x\,dx$.</p>
+$$F(\omega)=\int_{-\infty}^\infty f(x)e^{-i\omega x}dx,\qquad f(x)=\frac1{2\pi}\int_{-\infty}^\infty F(\omega)e^{i\omega x}d\omega,\qquad \int|f|^2dx=\frac1{2\pi}\int|F|^2d\omega .$$
+<div class="tablewrap"><table>
+<tr><th>تابع</th><th>تبدیل</th><th>خاصیت</th><th>اثر</th></tr>
+<tr><td>$e^{-a|x|}$</td><td>$\frac{2a}{a^2+\omega^2}$</td><td>$f(x-x_0)$</td><td>$e^{-i\omega x_0}F(\omega)$</td></tr>
+<tr><td>$\frac{1}{a^2+x^2}$</td><td>$\frac\pi ae^{-a|\omega|}$</td><td>$e^{iax}f(x)$</td><td>$F(\omega-a)$</td></tr>
+<tr><td>پالس $1$ روی $|x|<a$</td><td>$\frac{2\sin a\omega}{\omega}$</td><td>$xf(x)$</td><td>$iF'(\omega)$</td></tr>
+<tr><td>مثلث $1-|x|$ روی $|x|<1$</td><td>$\frac{2(1-\cos\omega)}{\omega^2}$</td><td>$f'(x)$</td><td>$i\omega F(\omega)$</td></tr>
+<tr><td>$e^{-ax^2}$</td><td>$\sqrt{\frac\pi a}e^{-\omega^2/4a}$</td><td>دوگانی: $F(x)$</td><td>$2\pi f(-\omega)$</td></tr>
+</table></div>
+
+<h3>تبدیل لاپلاس</h3>
+<p>$1\to\frac1s$، $t\to\frac1{s^2}$، $e^{at}\to\frac1{s-a}$، $\cos bt\to\frac{s}{s^2+b^2}$، $\sin bt\to\frac{b}{s^2+b^2}$، $f(t-a)H(t-a)\to e^{-as}F(s)$، $\mathcal L\{u_t\}=sU-u(x,0)$، $\mathcal L\{u_{tt}\}=s^2U-su(x,0)-u_t(x,0)$.</p>
+
+<h3>مسئله‌ی ویژه‌مقداری $X''+\lambda X=0$ روی $[0,L]$</h3>
+<div class="tablewrap"><table>
+<tr><th>شرط‌ها</th><th>ویژه‌تابع</th><th>$\sqrt{\lambda_n}$</th></tr>
+<tr><td>$X(0)=X(L)=0$</td><td>$\sin\frac{n\pi x}L,\ n\ge1$</td><td>$\frac{n\pi}L$</td></tr>
+<tr><td>$X'(0)=X'(L)=0$</td><td>$1$ و $\cos\frac{n\pi x}L,\ n\ge1$</td><td>$\frac{n\pi}L$ (و $0$)</td></tr>
+<tr><td>$X(0)=0,\ X'(L)=0$</td><td>$\sin\frac{(2n-1)\pi x}{2L}$</td><td>$\frac{(2n-1)\pi}{2L}$</td></tr>
+<tr><td>$X'(0)=0,\ X(L)=0$</td><td>$\cos\frac{(2n-1)\pi x}{2L}$</td><td>$\frac{(2n-1)\pi}{2L}$</td></tr>
+</table></div>
+
+<h3>همگن‌سازی مرز: انتخاب $v(x,t)$</h3>
+<div class="tablewrap"><table>
+<tr><th>شرط‌ها</th><th>$v$</th></tr>
+<tr><td>$u(0,t)=p(t),\ u(L,t)=q(t)$</td><td>$p+\frac{(q-p)x}{L}$</td></tr>
+<tr><td>$u(0,t)=p(t),\ u_x(L,t)=q(t)$</td><td>$p+qx$</td></tr>
+<tr><td>$u_x(0,t)=p(t),\ u(L,t)=q(t)$</td><td>$q+p(x-L)$</td></tr>
+<tr><td>$u_x(0,t)=p(t),\ u_x(L,t)=q(t)$</td><td>$px+\frac{(q-p)x^2}{2L}$ (+ تابع دلخواه $c(t)$ در صورت نیاز)</td></tr>
+</table></div>
+
+<h3>اتحادها و انتگرال‌های پرتکرار</h3>
+<ul>
+<li>$\cos n\pi=(-1)^n$، $\sin n\pi=0$، $\cos\frac{n\pi}{2}$: $0,-1,0,1,\dots$ و $\sin\frac{(2n-1)\pi}2=(-1)^{n+1}$.</li>
+<li>$\cos^2\theta=\frac{1+\cos2\theta}2$، $\cos^3\theta=\frac{3\cos\theta+\cos3\theta}4$، $\cos^4\theta=\frac38+\frac12\cos2\theta+\frac18\cos4\theta$.</li>
+<li>$2\sin A\sin B=\cos(A-B)-\cos(A+B)$، $2\cos A\cos B=\cos(A-B)+\cos(A+B)$، $2\sin A\cos B=\sin(A+B)+\sin(A-B)$.</li>
+<li>$\int x\cos kx\,dx=\frac{x\sin kx}{k}+\frac{\cos kx}{k^2}$، $\int x\sin kx\,dx=-\frac{x\cos kx}{k}+\frac{\sin kx}{k^2}$، $\int x^2\sin kx\,dx=-\frac{x^2\cos kx}{k}+\frac{2x\sin kx}{k^2}+\frac{2\cos kx}{k^3}$.</li>
+<li>$\int e^{ax}\cos nx\,dx=\frac{e^{ax}(a\cos nx+n\sin nx)}{a^2+n^2}$، $\int_0^\infty e^{-ax}\cos\omega x\,dx=\frac{a}{a^2+\omega^2}$، $\int_0^\infty e^{-ax}\sin\omega x\,dx=\frac{\omega}{a^2+\omega^2}$.</li>
+<li>$\int_0^\infty\frac{\sin x}{x}dx=\frac\pi2$.</li>
+</ul>
+</section>
+
+<!-- ============================================================ -->
+<section id="e14042">
+<h2><span class="num">۳</span> میان‌ترم ۱۴۰۴/۲/۹ (نیمسال دوم ۱۴۰۳–۱۴۰۴) <span class="tag exam">امتحان کامل</span></h2>
+<div class="examhead"><span>۱۲۰ دقیقه</span><span>۴ سؤال · ۲۰ نمره</span><span>جزوه و ماشین‌حساب مجاز نیست</span></div>
+
+<div class="box ex"><div class="bt">سؤال ۱ · <span class="pts">۵ نمره</span> · سری فوریه و سری عددی (جلسه‌ی <a href="session-03.html">۳</a>)</div>
+ابتدا سری فوریه‌ی $f(x)=\cosh(ax)$ را در بازه‌ی $-\pi\le x\le\pi$ به دست آورید و سپس به کمک آن حاصل $A=\displaystyle\sum_{n=1}^\infty\frac{1}{a^2+n^2}$ را محاسبه کنید ($a>0$).</div>
+<ol class="steps">
+<li><b>تقارن.</b> $\cosh(-ax)=\cosh(ax)$، پس تابع زوج است و $b_n=0$. دوره $2\pi$ ($L=\pi$).</li>
+<li><b>$a_0$ (میانگین):</b> $a_0=\frac1\pi\int_0^\pi\cosh ax\,dx=\frac{\sinh a\pi}{a\pi}$ (چون $(\sinh ax)'=a\cosh ax$).</li>
+<li><b>$a_n$:</b> $a_n=\frac2\pi\int_0^\pi\cosh ax\cos nx\,dx$. با $\cosh ax=\frac{e^{ax}+e^{-ax}}2$ و فرمول $\int e^{ax}\cos nx\,dx=\frac{e^{ax}(a\cos nx+n\sin nx)}{a^2+n^2}$:
+$$\int_0^\pi e^{ax}\cos nx\,dx=\frac{a\big(e^{a\pi}(-1)^n-1\big)}{a^2+n^2},\qquad \int_0^\pi e^{-ax}\cos nx\,dx=\frac{-a\big(e^{-a\pi}(-1)^n-1\big)}{a^2+n^2}.$$
+نصف مجموعشان $\frac{a(-1)^n\sinh a\pi}{a^2+n^2}$ است (جمله‌های $\mp a$ با هم خنثی می‌شوند). پس
+$$a_n=\frac{2a(-1)^n\sinh a\pi}{\pi(a^2+n^2)},\qquad \cosh ax=\frac{\sinh a\pi}{a\pi}+\frac{2a\sinh a\pi}{\pi}\sum_{n=1}^\infty\frac{(-1)^n}{a^2+n^2}\cos nx .$$</li>
+<li><b>انتخاب نقطه.</b> برای حذف $(-1)^n$ باید $\cos nx=(-1)^n$ شود: $x=\pi$. توسیع دوره‌ای در $\pi$ پیوسته است ($\cosh a\pi=\cosh(-a\pi)$)، پس سری دقیقاً $\cosh a\pi$ می‌دهد:
+$$\cosh a\pi=\frac{\sinh a\pi}{a\pi}+\frac{2a\sinh a\pi}{\pi}\sum_{n=1}^\infty\frac{1}{a^2+n^2}.$$</li>
+<li><b>حل برای $A$.</b> دو طرف را بر $\frac{2a\sinh a\pi}{\pi}$ تقسیم کن:
+$$\boxed{A=\sum_{n=1}^\infty\frac1{a^2+n^2}=\frac{1}{2a}\Big(\pi\coth a\pi-\frac1a\Big)}$$
+وارسی عددی: برای $a=1.3$، مجموع جزئی تا $2\times10^5$ جمله $0.91313$ و فرمول $0.91313$.</li>
+</ol>
+
+<div class="box ex"><div class="bt">سؤال ۲ · <span class="pts">۵ نمره</span> · انتگرال فوریه‌ی سینوسی (جلسه‌ی <a href="session-05.html">۵</a>)</div>
+با استفاده از انتگرال فوریه‌ی سینوسی تابع $f(x)=\sin x$ برای $0<x\le\pi$ و $f(x)=0$ برای $x>\pi$، نشان دهید
+$$\int_0^\infty\frac{\sin\lambda x\,\sin\pi\lambda}{1-\lambda^2}\,d\lambda=\begin{cases}\frac\pi2\sin x,&0<x<\pi\\0,&x>\pi.\end{cases}$$</div>
+<ol class="steps">
+<li>$f(x)=\int_0^\infty B(\lambda)\sin\lambda x\,d\lambda$ با $B(\lambda)=\frac2\pi\int_0^\pi\sin x\sin\lambda x\,dx$.</li>
+<li>ضرب به جمع: $\sin x\sin\lambda x=\frac12\big[\cos(1-\lambda)x-\cos(1+\lambda)x\big]$. پس
+$$B=\frac1\pi\Big[\frac{\sin(1-\lambda)\pi}{1-\lambda}-\frac{\sin(1+\lambda)\pi}{1+\lambda}\Big].$$
+چون $\sin(\pi-\lambda\pi)=\sin\lambda\pi$ و $\sin(\pi+\lambda\pi)=-\sin\lambda\pi$:
+$$B=\frac{\sin\lambda\pi}{\pi}\Big[\frac1{1-\lambda}+\frac1{1+\lambda}\Big]=\frac{2\sin\lambda\pi}{\pi(1-\lambda^2)} .$$</li>
+<li>جای‌گذاری: $f(x)=\frac2\pi\int_0^\infty\frac{\sin\pi\lambda\,\sin\lambda x}{1-\lambda^2}d\lambda$. ضرب در $\frac\pi2$ دقیقاً حکم را می‌دهد. $f$ همه‌جا پیوسته است (حتی در $x=\pi$ که $\sin\pi=0$)، پس جای نگرانی از میانگین نیست؛ در $x=\pi$ هر دو شاخه صفر می‌دهند.</li>
+<li>نکته: در $\lambda=1$ مخرج صفر است ولی $\frac{\sin\pi\lambda}{1-\lambda^2}\to\frac{\pi}{2}$؛ تکینگی برداشتنی است. وارسی عددی در $x=1$: انتگرال $1.32178$ و $\frac\pi2\sin1=1.32178$.</li>
+</ol>
+<p class="note">پاسخ‌نامه‌ی منبع اتحاد را $\sin a\sin b=\cos(a-b)-\cos(a+b)$ (بدون $\frac12$) تایپ کرده، ولی ضریب $\frac1\pi$ در خط بعد درست است؛ جواب نهایی درست است.</p>
+
+<div class="box ex"><div class="bt">سؤال ۳ · <span class="pts">۵ نمره</span> · موج ناهمگن، نویمان (جلسه‌ی <a href="session-10.html">۱۰</a>)</div>
+$$u_{xx}=u_{tt}+\sin(3\pi t)+\cos(3\pi x),\quad 0<x<1,\ t>0;\qquad u(x,0)=u_t(x,0)=0,\quad u_x(0,t)=u_x(1,t)=0 .$$</div>
+<ol class="steps">
+<li><b>مرز همگن است</b> (نویمان صفر)، پس $v$ لازم نیست. ویژه‌تابع‌ها: $1,\cos\pi x,\cos2\pi x,\dots$؛ بسط $u=\sum_{n\ge0}T_n(t)\cos n\pi x$.</li>
+<li><b>بسط منبع.</b> $\sin3\pi t$ ثابت در $x$ است (مد $n=0$) و $\cos3\pi x$ خودش مد $n=3$ است: $P_0=\sin3\pi t$، $P_3=1$، بقیه صفر.</li>
+<li><b>معادله‌ی $T_n$.</b> جای‌گذاری: $-n^2\pi^2T_n=T_n''+P_n$، یعنی $T_n''+n^2\pi^2T_n=-P_n$ با $T_n(0)=T_n'(0)=0$.</li>
+<li><b>$n=0$:</b> $T_0''=-\sin3\pi t$ ⇒ $T_0'=\frac{\cos3\pi t}{3\pi}+C_1$؛ $T_0'(0)=0\Rightarrow C_1=-\frac1{3\pi}$ ⇒ $T_0=\frac{\sin3\pi t}{9\pi^2}-\frac{t}{3\pi}+C_2$، $T_0(0)=0\Rightarrow C_2=0$.</li>
+<li><b>$n=3$:</b> $T_3''+9\pi^2T_3=-1$. جواب خصوصی ثابت: $T_p=-\frac1{9\pi^2}$. عمومی: $A\cos3\pi t+B\sin3\pi t-\frac1{9\pi^2}$؛ $T_3(0)=0\Rightarrow A=\frac1{9\pi^2}$، $T_3'(0)=0\Rightarrow B=0$. پس $T_3=\frac{\cos3\pi t-1}{9\pi^2}$.
+<div class="box tip"><div class="bt">یادآوری از صفر: ضرایب نامعین</div>برای $y''+k^2y=$ ثابت، یک ثابت $y_p=c$ امتحان کن: $k^2c=$ ثابت. برای سمت راست $t$ یا $\sin\omega t$ ($\omega\ne k$) هم همان شکل را امتحان کن (جلسه‌ی <a href="session-02.html">۲</a>).</div></li>
+<li><b>بقیه‌ی $n$:</b> معادله‌ی همگن با شرط‌های صفر ⇒ $T_n\equiv0$.</li>
+<li>$$\boxed{u=\frac{\cos3\pi t-1}{9\pi^2}\cos3\pi x+\frac{\sin3\pi t}{9\pi^2}-\frac{t}{3\pi}}$$ وارسی sympy: معادله، دو شرط مرزی و دو شرط اولیه ✓.</li>
+</ol>
+
+<div class="box ex"><div class="bt">سؤال ۴ · <span class="pts">۵ نمره</span> · لاپلاس در نوار نیمه‌متناهی (جلسه‌ی <a href="session-11.html">۱۱</a>)</div>
+پاسخ کران‌دار $u_{xx}+u_{yy}=0$ برای $x\ge0$، $0\le y\le\pi$ با $u(x,0)=u(x,\pi)=0$ و $u(0,y)=0$ برای $0\le y<\frac\pi2$، $u(0,y)=1$ برای $\frac\pi2<y\le\pi$.</div>
+<ol class="steps">
+<li>$u=XY$ ⇒ $\frac{Y''}{Y}=-\frac{X''}{X}=-\alpha^2$. شرط‌های صفر در $y$ ⇒ $Y_n=\sin ny$، $\alpha=n\ge1$.</li>
+<li>$X''-n^2X=0$ ⇒ $X=Ce^{nx}+De^{-nx}$؛ کران‌داری وقتی $x\to\infty$ ⇒ $C=0$.</li>
+<li>$u=\sum B_ne^{-nx}\sin ny$ و در $x=0$: $B_n=\frac2\pi\int_{\pi/2}^\pi\sin ny\,dy=\frac{2}{n\pi}\big(\cos\frac{n\pi}2-(-1)^n\big)$.</li>
+<li>$$\boxed{u(x,y)=\frac2\pi\sum_{n=1}^\infty\frac{\cos\frac{n\pi}2-(-1)^n}{n}e^{-nx}\sin ny}$$ ($B_1=\frac2\pi$، $B_2=-\frac2\pi$، $B_3=\frac2{3\pi}$، $B_4=0$، …). حل مفصل و ابزار تعاملی در جلسه‌ی <a href="session-11.html#strip">۱۱</a>.</li>
+</ol>
+<p class="note">پاسخ‌نامه‌ی منبع در یک سطر حد بالا را $+\infty$ نوشته؛ درستش $\pi$ است. جواب نهایی‌اش درست است.</p>
+</section>
+
+<!-- ============================================================ -->
+<section id="e14031">
+<h2><span class="num">۴</span> میان‌ترم ۱۴۰۳/۹/۱ (نیمسال اول ۱۴۰۳–۱۴۰۴) <span class="tag exam">امتحان کامل</span></h2>
+<div class="examhead"><span>۵ سؤال · ۲۰ نمره</span><span>بارم: ۴٫۵ + ۴ + ۳٫۵ + ۳٫۵ + ۴٫۵</span></div>
+
+<div class="box ex"><div class="bt">سؤال ۱ · <span class="pts">۴٫۵ نمره</span> · سری فوریه و سری عددی (جلسه‌ی <a href="session-04.html">۴</a>)</div>
+سری فوریه‌ی تابع $f(x)=\frac12-x$ برای $0<x<\frac12$ و $f(x)=x-\frac12$ برای $\frac12<x<1$ با دوره‌ی $T=1$ را به دست آورید و به کمک آن مقدار
+$$A=\frac1{3^2}+\frac1{5^2}-\frac1{7^2}-\frac1{9^2}+\frac1{11^2}+\frac1{13^2}-\cdots$$ (الگوی علامت: دو مثبت، دو منفی، …)
+را محاسبه کنید.</div>
+<ol class="steps">
+<li><b>تقارن.</b> $f(x)=|x-\frac12|$ روی $(0,1)$. روی بازه‌ی متقارن $(-\frac12,\frac12)$ توسیع دوره‌ای برابر $\frac12-|x|$ است (برای $-\frac12<x<0$: $f(x)=f(x+1)=x+\frac12$). پس <b>زوج</b> است: $b_n=0$. با $T=1$ یعنی $L=\frac12$ و $\frac{n\pi x}{L}=2n\pi x$.</li>
+<li><b>$a_0$:</b> میانگین $=\int_0^1|x-\frac12|dx=2\int_0^{1/2}(\frac12-x)dx=2\cdot\frac18=\frac14$.</li>
+<li><b>$a_n$:</b> $a_n=\frac2L\int_0^{L}(\tfrac12-x)\cos2n\pi x\,dx=4\int_0^{1/2}(\tfrac12-x)\cos2n\pi x\,dx$. جمله‌ی $\frac12$: $\frac12\cdot\frac{\sin2n\pi x}{2n\pi}\Big|_0^{1/2}=0$. جمله‌ی $x$: $\int_0^{1/2}x\cos2n\pi x\,dx=\Big[\frac{x\sin2n\pi x}{2n\pi}+\frac{\cos2n\pi x}{4n^2\pi^2}\Big]_0^{1/2}=\frac{(-1)^n-1}{4n^2\pi^2}$. پس
+$$a_n=\frac{1-(-1)^n}{n^2\pi^2}=\begin{cases}\frac{2}{n^2\pi^2}&n\ \text{odd}\\0&n\ \text{even}\end{cases},\qquad f(x)=\frac14+\frac2{\pi^2}\sum_{n\ \mathrm{odd}}\frac{\cos2n\pi x}{n^2}.$$</li>
+<li><b>انتخاب نقطه.</b> الگوی علامت با دوره‌ی ۴ روی فردها ($+,-,-,+,+,\dots$ برای $n=1,3,5,7,9$) همان الگوی $\cos\frac{n\pi}4$ است: $\frac{\sqrt2}2,-\frac{\sqrt2}2,-\frac{\sqrt2}2,\frac{\sqrt2}2,\dots$ پس $2n\pi x=\frac{n\pi}4$ یعنی $x=\frac18$. آن‌جا $f(\frac18)=\frac12-\frac18=\frac38$:
+$$\frac38=\frac14+\frac2{\pi^2}\cdot\frac{\sqrt2}{2}\Big[1-\frac1{3^2}-\frac1{5^2}+\frac1{7^2}+\frac1{9^2}-\cdots\Big].$$</li>
+<li><b>حل.</b> کروشه $=S$: $\frac18=\frac{\sqrt2}{\pi^2}S\Rightarrow S=\frac{\pi^2}{8\sqrt2}$. و $S=1-A$ (همان جمله‌ها با علامت عوض‌شده، به‌جز $1$). پس
+$$\boxed{A=1-\frac{\pi^2}{8\sqrt2}\approx0.1276}$$
+وارسی عددی با $4\times10^5$ جمله: $0.127642$ ✓.</li>
+</ol>
+
+<div class="box ex"><div class="bt">سؤال ۲ · <span class="pts">۴ نمره</span> · تبدیل فوریه و پارسوال (جلسه‌ی <a href="session-06.html">۶</a>)</div>
+با استفاده از تبدیل فوریه‌ی $f(x)=1-|x|$ برای $|x|<1$ (و صفر بیرون)، حاصل $I=\displaystyle\int_0^\infty\frac{\sin^4x}{x^4}dx$ را به دست آورید.</div>
+<ol class="steps">
+<li><b>تبدیل.</b> $f$ زوج است پس $F(\omega)=2\int_0^1(1-x)\cos\omega x\,dx$. جزءبه‌جزء: $\int_0^1(1-x)\cos\omega x\,dx=\Big[\frac{(1-x)\sin\omega x}{\omega}\Big]_0^1+\frac1\omega\int_0^1\sin\omega x\,dx=\frac{1-\cos\omega}{\omega^2}$. پس
+$$F(\omega)=\frac{2(1-\cos\omega)}{\omega^2}=\frac{4\sin^2(\omega/2)}{\omega^2}\quad(1-\cos\omega=2\sin^2\tfrac\omega2).$$</li>
+<li><b>پارسوال:</b> $\int_{-\infty}^\infty f^2dx=\frac1{2\pi}\int_{-\infty}^\infty F^2d\omega$. چپ: $2\int_0^1(1-x)^2dx=\frac23$.</li>
+<li><b>راست:</b> $\frac1{2\pi}\int_{-\infty}^\infty\frac{16\sin^4(\omega/2)}{\omega^4}d\omega$. با $\omega=2\alpha$، $d\omega=2d\alpha$ و $\omega^4=16\alpha^4$: $=\frac1{2\pi}\int_{-\infty}^{\infty}\frac{\sin^4\alpha}{\alpha^4}\,2\,d\alpha=\frac1\pi\int_{-\infty}^\infty\frac{\sin^4\alpha}{\alpha^4}d\alpha=\frac{2I}{\pi}$ (انتگرال‌ده زوج است، پس $\int_{-\infty}^\infty=2\int_0^\infty$).</li>
+<li>$\frac23=\frac{2I}\pi$ ⇒ $$\boxed{I=\frac\pi3}$$ وارسی: sympy مستقیماً $\int_0^\infty\frac{\sin^4x}{x^4}dx=\frac\pi3$ می‌دهد.</li>
+</ol>
+<div class="box mistake"><div class="bt">نکته: پاسخ‌نامه‌ی منبع این‌جا اشتباه دارد</div>پاسخ‌نامه $\frac1\pi\int_{-\infty}^\infty\frac{\sin^4\alpha}{\alpha^4}d\alpha$ را با $\frac1\pi I$ برابر گرفته و به $I=\frac{2\pi}3$ رسیده؛ ولی $I$ روی $(0,\infty)$ تعریف شده و $\int_{-\infty}^\infty=2I$. جواب درست $\frac\pi3\approx1.0472$ است.</div>
+
+<div class="box ex"><div class="bt">سؤال ۳ · <span class="pts">۳٫۵ نمره</span> · لاپلاس در مستطیل (جلسه‌ی <a href="session-11.html#rect">۱۱</a>)</div>
+$U_{xx}+U_{yy}=0$ در $0\le x\le\pi$، $0\le y\le1$؛ $U_x(0,y)=0$، $U(\pi,y)=0$، $U(x,0)=0$، $U(x,1)=\cos\frac x2+\frac12\cos\frac{3x}2$. (برگه «$U(\pi,0)$» چاپ کرده که غلط تایپی است.)</div>
+<ol class="steps">
+<li>$U=FG$: $\frac{F''}{F}=-\frac{G''}{G}=-k^2$. $F=A\cos kx+B\sin kx$؛ $F'(0)=0\Rightarrow B=0$؛ $F(\pi)=0\Rightarrow\cos k\pi=0\Rightarrow k=\frac{2n+1}2$.</li>
+<li>$G''-k^2G=0$، $G(0)=0$ ⇒ $G=\sinh ky$. پس $U=\sum_{n\ge0}E_n\cos\frac{(2n+1)x}2\sinh\frac{(2n+1)y}2$.</li>
+<li>تطبیق در $y=1$: $E_0\sinh\frac12=1$، $E_1\sinh\frac32=\frac12$، بقیه صفر.</li>
+<li>$$\boxed{U=\frac{\sinh\frac y2}{\sinh\frac12}\cos\frac x2+\frac{\sinh\frac{3y}2}{2\sinh\frac32}\cos\frac{3x}2}$$ (در خط آخر پاسخ‌نامه آرگومان $\sinh$ به‌اشتباه $\frac x2$ نوشته شده.)</li>
+</ol>
+
+<div class="box ex"><div class="bt">سؤال ۴ · <span class="pts">۳٫۵ نمره</span> · به کمک تبدیل لاپلاس (جلسه‌ی <a href="session-11.html#lt">۱۱</a>)</div>
+$w_{xx}-25w_{tt}-20w_t=4w$، $t\ge0$، $x\ge0$؛ $w(x,0)=w_t(x,0)=0$، $w(0,t)=\cos t$.</div>
+<ol class="steps">
+<li>لاپلاس در $t$ با شرط‌های اولیه‌ی صفر: $W_{xx}-(25s^2+20s+4)W=0$ و $25s^2+20s+4=(5s+2)^2$.</li>
+<li>$W=Ae^{-(5s+2)x}+Be^{(5s+2)x}$؛ کران‌داری ⇒ $B=0$؛ $W(0,s)=\frac{s}{s^2+1}=A$.</li>
+<li>$W=e^{-2x}\,e^{-5xs}\frac{s}{s^2+1}$ ⇒ با قضیه‌ی انتقال
+$$\boxed{w(x,t)=e^{-2x}\cos(t-5x)\,H(t-5x)}$$ وارسی sympy برای $t>5x$ ✓.</li>
+</ol>
+
+<div class="box ex"><div class="bt">سؤال ۵ · <span class="pts">۴٫۵ نمره</span> · حرارت ناهمگن با مرز وابسته به زمان (جلسه‌ی <a href="session-08.html">۸</a>)</div>
+$$U_{xx}=U_t-1-3xt^2-\frac{\pi^4t}{4}\sin\frac{\pi x}2,\qquad U(0,t)=t,\quad U_x(1,t)=t^3,\quad U(x,0)=0 .$$</div>
+<ol class="steps">
+<li><b>همگن‌سازی مرز.</b> دیریکله در $0$ و نویمان در $1$ ⇒ $v=a(t)x+b(t)$. $v(0,t)=b=t$، $v_x(1,t)=a=t^3$ ⇒ $v=t^3x+t$. پس $v_{xx}=0$، $v_t=3t^2x+1$، $v(x,0)=0$.</li>
+<li><b>معادله‌ی $w=U-v$.</b> جای‌گذاری: $w_{xx}+0=w_t+3t^2x+1-1-3xt^2-\frac{\pi^4t}4\sin\frac{\pi x}2$. جمله‌های $1$ و $3xt^2$ خنثی شدند (طراح عمداً منبع را طوری گذاشته):
+$$w_t=w_{xx}+\frac{\pi^4t}{4}\sin\frac{\pi x}2,\qquad w(0,t)=0,\ w_x(1,t)=0,\ w(x,0)=0 .$$</li>
+<li><b>ویژه‌تابع‌ها.</b> $X(0)=0$، $X'(1)=0$ ⇒ $X_n=\sin\frac{(2n-1)\pi x}2$، $\lambda_n=\frac{(2n-1)^2\pi^2}4$. منبع فقط در مد $n=1$ است.</li>
+<li><b>مد $n=1$:</b> $g_1'+\frac{\pi^2}4g_1=\frac{\pi^4t}4$. خصوصی $g_p=\alpha t+\beta$: $\alpha+\frac{\pi^2}4(\alpha t+\beta)=\frac{\pi^4}4t$ ⇒ $\alpha=\pi^2$ و $\pi^2+\frac{\pi^2}4\beta=0\Rightarrow\beta=-4$. پس $g_1=Ce^{-\pi^2t/4}+\pi^2t-4$ و $g_1(0)=0\Rightarrow C=4$.</li>
+<li><b>بقیه:</b> $g_n=C_ne^{-\lambda_nt}$ و $g_n(0)=0$ ⇒ $g_n=0$.</li>
+<li>$$\boxed{U(x,t)=4\Big(e^{-\pi^2t/4}-1+\frac{\pi^2t}4\Big)\sin\frac{\pi x}2+t^3x+t}$$ وارسی sympy: معادله، $U(0,t)=t$، $U_x(1,t)=t^3$، $U(x,0)=0$ ✓. (پاسخ‌نامه در خط آخر $\sin\frac x2$ نوشته که لغزش قلم است.)</li>
+</ol>
+</section>
+
+<!-- ============================================================ -->
+<section id="e14022">
+<h2><span class="num">۵</span> میان‌ترم ۱۴۰۳/۲/۶ (نیمسال دوم ۱۴۰۲–۱۴۰۳) <span class="tag exam">امتحان کامل</span></h2>
+<div class="examhead"><span>۱۰۰ دقیقه</span><span>۴ سؤال</span><span>بارم: ۴(؟) + ۵ + ۴ + ۶ — رقم بارم سؤال ۱ در اسکن ناخواناست (با جمع ۲۰ احتمالاً ۵)</span></div>
+
+<div class="box ex"><div class="bt">سؤال ۱ · <span class="pts">۴ یا ۵ نمره</span> · سری فوریه (جلسه‌ی <a href="session-03.html">۳</a>)</div>
+با استفاده از سری فوریه‌ی $f(x)=\cos\alpha x$ (روی $-\pi<x<\pi$، متناوب، $\alpha$ غیرصحیح) نشان دهید
+$$\sum_{n=1}^\infty\frac{2\alpha}{n^2-\alpha^2}=\frac1\alpha-\pi\cot\pi\alpha .$$</div>
+<ol class="steps">
+<li>زوج ⇒ $b_n=0$. $a_0=\frac1{2\pi}\int_{-\pi}^{\pi}\cos\alpha x\,dx=\frac{\sin\alpha\pi}{\alpha\pi}$.</li>
+<li>$a_n=\frac1\pi\int_{-\pi}^\pi\cos\alpha x\cos nx\,dx=\frac1{2\pi}\int_{-\pi}^\pi\big[\cos(\alpha+n)x+\cos(\alpha-n)x\big]dx=\frac1\pi\Big[\frac{\sin(\alpha+n)\pi}{\alpha+n}+\frac{\sin(\alpha-n)\pi}{\alpha-n}\Big]$.</li>
+<li>$\sin(\alpha\pm n)\pi=\sin\alpha\pi\cos n\pi\pm\cos\alpha\pi\sin n\pi=(-1)^n\sin\alpha\pi$. پس
+$$a_n=\frac{(-1)^n\sin\alpha\pi}{\pi}\Big[\frac1{\alpha+n}+\frac1{\alpha-n}\Big]=\frac{(-1)^n\sin\alpha\pi}{\pi}\cdot\frac{2\alpha}{\alpha^2-n^2}.$$</li>
+<li>در $x=\pi$ (توسیع پیوسته است چون $\cos\alpha\pi=\cos(-\alpha\pi)$) و $\cos n\pi=(-1)^n$ که با $(-1)^n$ ضریب ضرب می‌شود و $1$ می‌دهد:
+$$\cos\alpha\pi=\frac{\sin\alpha\pi}{\pi}\Big[\frac1\alpha+\sum_{n=1}^\infty\frac{2\alpha}{\alpha^2-n^2}\Big]=\frac{\sin\alpha\pi}{\pi}\Big[\frac1\alpha-\sum_{n=1}^\infty\frac{2\alpha}{n^2-\alpha^2}\Big].$$</li>
+<li>چون $\alpha$ صحیح نیست، $\sin\alpha\pi\ne0$؛ دو طرف را در $\frac{\pi}{\sin\alpha\pi}$ ضرب کن: $\pi\cot\alpha\pi=\frac1\alpha-\sum\frac{2\alpha}{n^2-\alpha^2}$، که همان حکم است. (وارسی عددی برای $\alpha=0.3$ و $1.7$ ✓.) پاسخ‌نامه‌ی منبع درست ولی ناتمام است.</li>
+</ol>
+
+<div class="box ex"><div class="bt">سؤال ۲ · <span class="pts">۵ نمره</span> · تبدیل فوریه به کمک خواص (جلسه‌ی <a href="session-06.html">۶</a>)</div>
+به کمک خواص، تبدیل فوریه‌ی $f(x)=\dfrac{x\sin x}{1+x^2}$ را به دست آورید.</div>
+<ol class="steps">
+<li><b>پایه و دوگانی.</b> $\mathcal F\{e^{-|x|}\}=\frac{2}{1+\omega^2}$. دوگانی: اگر $\mathcal F\{g\}=G$، آن‌گاه $\mathcal F\{G(x)\}=2\pi g(-\omega)$. پس $\mathcal F\{\frac2{1+x^2}\}=2\pi e^{-|\omega|}$، یعنی $\mathcal F\{\frac1{1+x^2}\}=\pi e^{-|\omega|}$.</li>
+<li><b>ضرب در $x$.</b> از $G'(\omega)=\int g(x)(-ix)e^{-i\omega x}dx$ نتیجه می‌شود $\mathcal F\{xg\}=iG'(\omega)$. مشتق $e^{-|\omega|}$ برابر $-\operatorname{sgn}(\omega)e^{-|\omega|}$ است، پس
+$$H(\omega):=\mathcal F\Big\{\frac{x}{1+x^2}\Big\}=-i\pi\operatorname{sgn}(\omega)e^{-|\omega|}.$$</li>
+<li><b>مدولاسیون.</b> $\sin x=\frac{e^{ix}-e^{-ix}}{2i}$ و $\mathcal F\{e^{iax}h\}=H(\omega-a)$:
+$$F(\omega)=\frac{H(\omega-1)-H(\omega+1)}{2i}=\frac\pi2\Big[\operatorname{sgn}(\omega+1)e^{-|\omega+1|}-\operatorname{sgn}(\omega-1)e^{-|\omega-1|}\Big].$$</li>
+<li><b>ساده‌سازی تکه‌ای.</b> برای $|\omega|<1$: $\frac\pi2\big[e^{-\omega-1}+e^{\omega-1}\big]=\frac{\pi}{e}\cosh\omega$. برای $\omega>1$: $\frac\pi2e^{-\omega}(e^{-1}-e)=-\pi\sinh(1)\,e^{-\omega}$؛ و $F$ زوج است:
+$$\boxed{F(\omega)=\begin{cases}\dfrac{\pi}{e}\cosh\omega,&|\omega|<1\\[4pt]-\pi\sinh(1)\,e^{-|\omega|},&|\omega|>1\end{cases}}$$
+وارسی: $F(0)=\frac\pi e=\int_{-\infty}^\infty\frac{x\sin x}{1+x^2}dx$ ✓؛ و مقایسه‌ی عددی با انتگرال مستقیم در $\omega=0.5,\,2,\,-1.5,\,3$ تا ۹ رقم ✓. (پرش در $\omega=\pm1$ طبیعی است چون $f$ مثل $\frac{\sin x}{x}$ کند میرا می‌شود.)</li>
+</ol>
+<div class="box mistake"><div class="bt">نکته: پاسخ‌نامه‌ی منبع این‌جا اشتباه دارد</div>(۱) بعد از دوگانی ضریب $2\pi$ (و در نتیجه $\pi$) را جا انداخته و ضریب‌ها را $\frac14$ نوشته؛ ضریب درست $\frac\pi2$ است. (۲) علامت دو جمله‌ی آخر با $-\frac{H(\omega+1)}{2i}$ سازگار نیست. شکل درست همان کادر بالاست.</div>
+
+<div class="box ex"><div class="bt">سؤال ۳ · <span class="pts">۴ نمره</span> · موج همگن، نویمان (جلسه‌ی <a href="session-09.html">۹</a>)</div>
+$u_{tt}=u_{xx}$، $0<x<\pi$؛ $u_x(0,t)=u_x(\pi,t)=0$؛ $u_t(x,0)=0$، $u(x,0)=1+\cos^3x$.</div>
+<ol class="steps">
+<li>نویمان-نویمان ⇒ $X_n=\cos nx$، $n\ge0$. معادله‌ی زمان $T_n''+n^2T_n=0$: برای $n=0$، $T_0=A_0+B_0t$؛ برای $n\ge1$، $A_n\cos nt+B_n\sin nt$.</li>
+<li>$u_t(x,0)=0$ ⇒ همه‌ی $B$ها صفر: $u=A_0+\sum A_n\cos nt\cos nx$.</li>
+<li>$\cos3x=4\cos^3x-3\cos x$ ⇒ $\cos^3x=\frac34\cos x+\frac14\cos3x$. پس $1+\cos^3x=1+\frac34\cos x+\frac14\cos3x$ و $A_0=1$، $A_1=\frac34$، $A_3=\frac14$.</li>
+<li>$$\boxed{u=1+\tfrac34\cos x\cos t+\tfrac14\cos3x\cos3t}$$ وارسی sympy ✓.</li>
+</ol>
+
+<div class="box ex"><div class="bt">سؤال ۴ · <span class="pts">۶ نمره</span> · حرارت ناهمگن، نویمان وابسته به زمان (جلسه‌ی <a href="session-08.html">۸</a>)</div>
+$u_t=u_{xx}+x+t$، $0<x<1$؛ $u_x(0,t)=u_x(1,t)=t$؛ $u(x,0)=1+\cos^2(2\pi x)$.</div>
+<ol class="steps">
+<li><b>$v$:</b> نویمان-نویمان ⇒ $v=a(t)x^2+b(t)x$. $v_x(0)=b=t$؛ $v_x(1)=2a+t=t\Rightarrow a=0$. پس $v=xt$، $v_t=x$، $v_{xx}=0$، $v(x,0)=0$.</li>
+<li><b>$w=u-v$:</b> $w_t+x=w_{xx}+x+t$ ⇒ $w_t=w_{xx}+t$، $w_x(0,t)=w_x(1,t)=0$، و چون $v(x,0)=0$: $w(x,0)=1+\cos^2(2\pi x)=\frac32+\frac12\cos4\pi x$ (با $\cos^2\theta=\frac{1+\cos2\theta}2$).</li>
+<li><b>بسط:</b> $w=g_0(t)+\sum g_n(t)\cos n\pi x$. منبع $t$ فقط در مد ثابت است: $g_0'=t$، و $g_n'+n^2\pi^2g_n=0$.</li>
+<li>$g_0=\frac{t^2}2+\frac32$ (از $g_0(0)=\frac32$)؛ $g_4=\frac12e^{-16\pi^2t}$ ($4\pi x=n\pi x$ یعنی $n=4$)؛ بقیه صفر.</li>
+<li>$$\boxed{u=xt+\frac{t^2}2+\frac32+\frac12e^{-16\pi^2t}\cos4\pi x}$$ وارسی sympy ✓. (پاسخ‌نامه در یک سطر $n^2$ به‌جای $n^2\pi^2$ نوشته؛ جواب نهایی‌اش درست است.)</li>
+</ol>
+</section>
+
+<!-- ============================================================ -->
+<section id="e14012">
+<h2><span class="num">۶</span> میان‌ترم ۱۴۰۲/۲/۷ (نیمسال دوم ۱۴۰۱–۱۴۰۲) <span class="tag exam">امتحان کامل</span></h2>
+<div class="examhead"><span>۱۲۰ دقیقه</span><span>۴ سؤال · هرکدام ۵ نمره</span></div>
+
+<div class="box ex"><div class="bt">سؤال ۱ · <span class="pts">۵ نمره</span> · سری عددی (جلسه‌ی <a href="session-04.html">۴</a>)</div>
+ضرایب سری فوریه‌ی $f(x)=-\pi$ ($-\pi<x<0$) و $f(x)=x$ ($0<x<\pi$) برای $n\ge1$ عبارتند از $b_n=\frac{1-2(-1)^n}{n}$ و $a_n=\frac{(-1)^n-1}{\pi n^2}$. با محاسبه‌ی $a_0$ مقدار $\sum_{n=0}^\infty\frac{1}{(2n+1)^2}$ را به دست آورید.</div>
+<ol class="steps">
+<li>$a_0=\frac1{2\pi}\Big[\int_{-\pi}^0(-\pi)dx+\int_0^\pi x\,dx\Big]=\frac1{2\pi}\Big[-\pi^2+\frac{\pi^2}2\Big]=-\frac\pi4$. (ضرایب داده‌شده را هم با sympy بررسی کردیم؛ درست‌اند.)</li>
+<li>$a_n=-\frac{2}{\pi n^2}$ برای $n$ فرد و $0$ برای زوج.</li>
+<li><b>$x=0$:</b> همه‌ی سینوس‌ها صفرند و کسینوس‌ها یک. ولی $x=0$ نقطه‌ی پرش است ($f(0^-)=-\pi$، $f(0^+)=0$)، پس سری به $\frac{-\pi+0}2=-\frac\pi2$ همگراست:
+$$-\frac\pi2=-\frac\pi4-\frac2\pi\sum_{n\ \mathrm{odd}}\frac1{n^2}\ \Longrightarrow\ \boxed{\sum_{n=0}^\infty\frac1{(2n+1)^2}=\frac{\pi^2}8}$$</li>
+</ol>
+<div class="box warn"><div class="bt">دام</div>اگر $f(0)=0$ را جای میانگین بگذاری، به $\sum=-\frac{\pi^2}8$ (منفی!) می‌رسی. همیشه بپرس: «این نقطه پرش است؟»</div>
+
+<div class="box ex"><div class="bt">سؤال ۲ · <span class="pts">۵ نمره</span> · معادله‌ی انتگرالی (جلسه‌ی <a href="session-05.html">۵</a>)</div>
+تابع زوج $f$ در $\displaystyle\int_0^\infty f(x)\cos\omega x\,dx-\int_0^\infty xf(x)\sin\omega x\,dx=0$ صدق می‌کند و $f(0)=\frac\pi2$. ضابطه‌ی $f$ را بیابید.</div>
+<ol class="steps">
+<li>$f$ زوج ⇒ $f(x)=\int_0^\infty A(\omega)\cos\omega x\,d\omega$ با $A(\omega)=\frac2\pi\int_0^\infty f(x)\cos\omega x\,dx$. پس انتگرال اول $=\frac\pi2A(\omega)$.</li>
+<li>مشتق زیر انتگرال: $A'(\omega)=\frac2\pi\int_0^\infty f(x)(-x\sin\omega x)dx$ ⇒ انتگرال دوم $=-\frac\pi2A'(\omega)$.</li>
+<li>معادله: $\frac\pi2A+\frac\pi2A'=0$ ⇒ $A'=-A$ ⇒ $A=ke^{-\omega}$ (جلسه‌ی <a href="session-02.html">۲</a>: جواب $y'=-y$).</li>
+<li>$f(x)=k\int_0^\infty e^{-\omega}\cos\omega x\,d\omega=\frac{k}{1+x^2}$ (فرمول $\int_0^\infty e^{-a\omega}\cos x\omega\,d\omega=\frac{a}{a^2+x^2}$ با $a=1$). $f(0)=k=\frac\pi2$.</li>
+<li>$$\boxed{f(x)=\frac{\pi}{2(1+x^2)}}$$ وارسی عددی: دو انتگرال صورت سؤال در $\omega=1.3$ برابرند (اختلاف $6\times10^{-11}$).</li>
+</ol>
+
+<div class="box ex"><div class="bt">سؤال ۳ · <span class="pts">۵ نمره</span> · حرارت با ضریب متغیر (جلسه‌ی <a href="session-07.html">۷</a>)</div>
+با جداسازی متغیرها حل کنید: $u_{xx}-(t+1)u_t=0$، $0\le x\le1$، $t\ge1$؛ $u(0,t)=u(1,t)=0$؛ $u(x,1)=x$.</div>
+<ol class="steps">
+<li>$u=XT$: $X''T=(t+1)XT'$ ⇒ $\frac{X''}X=\frac{(t+1)T'}{T}=-k^2$.</li>
+<li>$X''+k^2X=0$، $X(0)=X(1)=0$ ⇒ $X_n=\sin n\pi x$، $k=n\pi$.</li>
+<li>$(t+1)T'=-k^2T$ ⇒ $\frac{dT}{T}=-k^2\frac{dt}{1+t}$ ⇒ $\ln|T|=-k^2\ln(1+t)+C$ ⇒ $T=C(1+t)^{-n^2\pi^2}$.
+<div class="box tip"><div class="bt">یادآوری از صفر</div>$\int\frac{dt}{1+t}=\ln(1+t)$ و $e^{-k^2\ln(1+t)}=(1+t)^{-k^2}$ چون $e^{\ln a}=a$ و $b\ln a=\ln a^b$.</div></li>
+<li>$u=\sum C_n(1+t)^{-n^2\pi^2}\sin n\pi x$. شرط در $t=1$ (توجه: زمان شروع ۱ است نه ۰): $\sum C_n2^{-n^2\pi^2}\sin n\pi x=x$ ⇒ $C_n2^{-n^2\pi^2}=2\int_0^1x\sin n\pi x\,dx=\frac{2(-1)^{n+1}}{n\pi}$.</li>
+<li>$$\boxed{u(x,t)=\sum_{n=1}^\infty\frac{2(-1)^{n+1}}{n\pi}\Big(\frac{1+t}{2}\Big)^{-n^2\pi^2}\sin n\pi x}$$ وارسی: هر جمله در معادله صدق می‌کند (sympy) و در $t=1$ مجموع ۴۰۰۰ جمله در $x=0.3$ برابر $0.29996$ است.</li>
+</ol>
+<p class="note">پاسخ‌نامه‌ی منبع این‌جا ناتمام است (با «…» تمام می‌شود) و پیش‌ضریب را $(\frac12)^{n^2\pi^2}$ نوشته؛ درستش $2^{n^2\pi^2}$ است، همان‌که در جواب بالا به شکل $(\frac{1+t}2)^{-n^2\pi^2}$ آمده.</p>
+
+<div class="box ex"><div class="bt">سؤال ۴ · <span class="pts">۵ نمره</span> · موج ناهمگن با نویمان وابسته به زمان (جلسه‌ی <a href="session-10.html">۱۰</a>)</div>
+$$u_{tt}-4u_{xx}=(1-x)\cos t,\ 0<x<\pi;\quad u_x(0,t)=\cos t-1,\ u_x(\pi,t)=\cos t;\quad u(x,0)=\frac{x^2}{2\pi},\ u_t(x,0)=\cos3x .$$</div>
+<ol class="steps">
+<li><b>$v$:</b> $v=a(t)x^2+b(t)x$، $v_x=2ax+b$. $v_x(0)=b=\cos t-1$؛ $v_x(\pi)=2a\pi+\cos t-1=\cos t\Rightarrow a=\frac1{2\pi}$. پس $v=\frac{x^2}{2\pi}+(\cos t-1)x$.</li>
+<li><b>مشتق‌ها:</b> $v_{tt}=-x\cos t$، $v_{xx}=\frac1\pi$، $v(x,0)=\frac{x^2}{2\pi}$، $v_t(x,0)=-x\sin0=0$.</li>
+<li><b>معادله‌ی $w$:</b> $w_{tt}-x\cos t-4w_{xx}-\frac4\pi=(1-x)\cos t$ ⇒ $w_{tt}-4w_{xx}=\cos t+\frac4\pi$. شرط‌ها: $w_x(0)=w_x(\pi)=0$، $w(x,0)=\frac{x^2}{2\pi}-\frac{x^2}{2\pi}=0$، $w_t(x,0)=\cos3x$.</li>
+<li><b>بسط:</b> $w=T_0+\sum T_n\cos nx$. منبع $\cos t+\frac4\pi$ ثابت در $x$ است ⇒ فقط مد صفر: $T_0''=\cos t+\frac4\pi$ ⇒ $T_0=-\cos t+\frac2\pi t^2+c_1t+c_2$. $T_0(0)=-1+c_2=0\Rightarrow c_2=1$؛ $T_0'(0)=c_1=0$. پس $T_0=1-\cos t+\frac2\pi t^2$.</li>
+<li>$n\ge1$: $T_n''+4n^2T_n=0$، $T_n(0)=0$ ⇒ $T_n=B_n\sin2nt$؛ $T_n'(0)=2nB_n$ باید ضریب $\cos nx$ در $\cos3x$ باشد ⇒ $B_3=\frac16$، بقیه صفر.</li>
+<li>$$\boxed{u=1-\cos t+\frac2\pi t^2+\frac16\sin6t\cos3x+\frac{x^2}{2\pi}+(\cos t-1)x}$$ وارسی sympy: معادله، دو شرط مرزی و دو شرط اولیه ✓.</li>
+</ol>
+<div class="box mistake"><div class="bt">نکته: پاسخ‌نامه‌ی منبع این‌جا اشتباه دارد</div>پاسخ‌نامه $c_2=0$ گرفته؛ آن‌وقت $u(x,0)=-1+\frac{x^2}{2\pi}$ می‌شود و شرط اولیه نقض می‌شود. از $T_0(0)=0$ باید $c_2=1$ باشد (جمله‌ی $1-\cos t$).</div>
+</section>
+
+<!-- ============================================================ -->
+<section id="e14011">
+<h2><span class="num">۷</span> میان‌ترم ۱۴۰۱/۹/۱۰ (نیمسال اول ۱۴۰۱–۱۴۰۲) <span class="tag exam">امتحان کامل</span></h2>
+<div class="examhead"><span>۱۲۰ دقیقه</span><span>۵ سؤال · ۲۰ نمره</span><span>بارم: ۴ + ۴ + ۳ + ۴ + ۵</span></div>
+
+<div class="box ex"><div class="bt">سؤال ۱ · <span class="pts">۴ نمره</span> · پارسوال (جلسه‌ی <a href="session-04.html">۴</a>)</div>
+ضرایب سری سینوسی $f(x)=\pi^2x-x^3$ روی $(0,\pi)$ برابر $b_n=\frac{12(-1)^{n+1}}{n^3}$ است. به کمک آن $\sum_{n=1}^\infty\frac1{n^6}$ را حساب کنید.</div>
+<ol class="steps">
+<li>توان ۶ = دو برابر توان ۳ ⇒ پارسوال. برای توسیع فرد روی $(-\pi,\pi)$: $\frac1{2\pi}\int_{-\pi}^\pi f^2=\frac12\sum b_n^2$، یعنی $\frac{2}{\pi}\int_0^\pi f^2=\sum b_n^2$.</li>
+<li>$\int_0^\pi(\pi^2x-x^3)^2dx=\int_0^\pi(\pi^4x^2-2\pi^2x^4+x^6)dx=\pi^7\Big(\frac13-\frac25+\frac17\Big)=\pi^7\cdot\frac{35-42+15}{105}=\frac{8\pi^7}{105}$.</li>
+<li>چپ: $\frac2\pi\cdot\frac{8\pi^7}{105}=\frac{16\pi^6}{105}$. راست: $144\sum\frac1{n^6}$.</li>
+<li>$$\boxed{\sum\frac1{n^6}=\frac{16\pi^6}{105\cdot144}=\frac{\pi^6}{945}}$$ (پاسخ‌نامه در یک سطر میانی $\pi^4$ نوشته؛ جواب نهایی درست است.)</li>
+</ol>
+
+<div class="box ex"><div class="bt">سؤال ۲ · <span class="pts">۴ نمره</span> · انتگرال فوریه‌ی سینوسی (جلسه‌ی <a href="session-05.html">۵</a>)</div>
+با انتگرال فوریه‌ی سینوسی $f(x)=1$ ($0<x<a$)، $0$ ($x>a$)، حاصل $I=\displaystyle\int_0^\infty\frac{1-\cos x}{x}\sin x\,dx$ را بیابید.</div>
+<ol class="steps">
+<li>$B(\omega)=\frac2\pi\int_0^a\sin\omega x\,dx=\frac2\pi\cdot\frac{1-\cos a\omega}{\omega}$.</li>
+<li>$f(x)=\frac2\pi\int_0^\infty\frac{1-\cos a\omega}{\omega}\sin\omega x\,d\omega$.</li>
+<li>با $a=1$ و $x=1$، انتگرال‌ده همان $I$ است (متغیر $\omega$ به‌جای $x$). ولی $x=1=a$ نقطه‌ی پرش است ⇒ مقدار $\frac{1+0}2=\frac12$:
+$\frac2\pi I=\frac12$ ⇒ $$\boxed{I=\frac\pi4}$$</li>
+<li>وارسی مستقل: $I=\int_0^\infty\frac{\sin x}{x}dx-\int_0^\infty\frac{\sin2x}{2x}dx=\frac\pi2-\frac\pi4$ ✓.</li>
+</ol>
+
+<div class="box ex"><div class="bt">سؤال ۳ · <span class="pts">۳ نمره</span> · تبدیل فوریه به کمک خواص (جلسه‌ی <a href="session-06.html">۶</a>)</div>
+تبدیل فوریه‌ی $f(x)=e^{-|x-2|}\cos\frac x2$ را به دست آورید.</div>
+<ol class="steps">
+<li>پایه: $\mathcal F\{e^{-|x|}\}=\frac2{1+\omega^2}$. انتقال: $G(\omega):=\mathcal F\{e^{-|x-2|}\}=\frac{2e^{-2i\omega}}{1+\omega^2}$.</li>
+<li>مدولاسیون: $\cos\frac x2=\frac{e^{ix/2}+e^{-ix/2}}2$ ⇒ $F=\frac12\big[G(\omega-\tfrac12)+G(\omega+\tfrac12)\big]$.</li>
+<li>$G(\omega-\frac12)=\frac{2e^{-2i\omega}e^{i}}{1+(\omega-\frac12)^2}$ و $G(\omega+\frac12)=\frac{2e^{-2i\omega}e^{-i}}{1+(\omega+\frac12)^2}$. پس
+$$\boxed{F(\omega)=e^{-2i\omega}\Big[\frac{e^{i}}{1+(\omega-\frac12)^2}+\frac{e^{-i}}{1+(\omega+\frac12)^2}\Big]}$$
+وارسی عددی با انتگرال مستقیم در $\omega=0,\,0.7,\,-1.2$ ✓.</li>
+</ol>
+
+<div class="box ex"><div class="bt">سؤال ۴ · <span class="pts">۴ نمره</span> · حرارت با جمله‌ی $u$ (جلسه‌ی <a href="session-07.html">۷</a>)</div>
+با تغییر متغیر $u=e^{at}w$ و انتخاب مناسب $a$ حل کنید: $u_{xx}=u_t+4u$، $0\le x\le1$؛ $u(0,t)=u_x(1,t)=0$؛ $u(x,0)=x^2$.</div>
+<ol class="steps">
+<li>$u_t=e^{at}(aw+w_t)$، $u_{xx}=e^{at}w_{xx}$ ⇒ $w_{xx}=w_t+(a+4)w$. با $a=-4$: $w_t=w_{xx}$، با همان شرط‌ها و $w(x,0)=x^2$.</li>
+<li>$X(0)=0$، $X'(1)=0$ ⇒ $X_n=\sin k_nx$، $k_n=\frac{(2n-1)\pi}2$؛ $w=\sum A_ne^{-k_n^2t}\sin k_nx$.</li>
+<li>$A_n=2\int_0^1x^2\sin k_nx\,dx$. با $\int x^2\sin kx=-\frac{x^2\cos kx}k+\frac{2x\sin kx}{k^2}+\frac{2\cos kx}{k^3}$ و $\cos k_n=0$، $\sin k_n=(-1)^{n+1}$:
+$\int_0^1=\frac{2(-1)^{n+1}}{k_n^2}-\frac{2}{k_n^3}$. پس
+$$A_n=\frac{4(-1)^{n+1}}{k_n^2}-\frac4{k_n^3}=\frac{16(-1)^{n+1}}{(2n-1)^2\pi^2}-\frac{32}{(2n-1)^3\pi^3}.$$</li>
+<li>$$\boxed{u=e^{-4t}\sum_{n=1}^\infty\Big[\frac{16(-1)^{n+1}}{(2n-1)^2\pi^2}-\frac{32}{(2n-1)^3\pi^3}\Big]e^{-\frac{(2n-1)^2\pi^2}{4}t}\sin\frac{(2n-1)\pi x}2}$$</li>
+</ol>
+<div class="box mistake"><div class="bt">نکته: پاسخ‌نامه‌ی منبع این‌جا اشتباه دارد</div>پاسخ‌نامه $A_n=\frac{8(-1)^{n+1}}{(2n-1)^2\pi^2}-\frac{16}{(2n-1)^3\pi^3}$ نوشته که <b>نصف</b> مقدار درست است (ضریب $2$ پیش از انتگرال، یعنی $\frac{2}{L}$ با $L=1$، جا افتاده). وارسی: $2\int_0^1x^2\sin\frac{\pi x}2dx\approx0.5891=\frac{16}{\pi^2}-\frac{32}{\pi^3}$، در حالی که فرمول منبع $0.2945$ می‌دهد.</div>
+
+<div class="box ex"><div class="bt">سؤال ۵ · <span class="pts">۵ نمره</span> · موج ناهمگن، نویمان وابسته به زمان (جلسه‌ی <a href="session-10.html">۱۰</a>)</div>
+$$u_{xx}-u_{tt}=\frac{t^2}2-\frac{x^2}2-x,\ 0\le x\le1;\quad u_x(0,t)=\frac{t^2}2,\ u_x(1,t)=t^2;\quad u(x,0)=0,\ u_t(x,0)=\cos^4\pi x .$$</div>
+<ol class="steps">
+<li><b>$v=a(t)x^2+b(t)x+c(t)$:</b> $v_x(0)=b=\frac{t^2}2$؛ $v_x(1)=2a+b=t^2\Rightarrow a=\frac{t^2}4$. $c(t)$ را آزاد نگه می‌داریم.</li>
+<li><b>جای‌گذاری:</b> $v_{xx}=2a=\frac{t^2}2$ و $v_{tt}=a''x^2+b''x+c''=\frac{x^2}2+x+c''$. پس $w_{xx}+\frac{t^2}2-w_{tt}-\frac{x^2}2-x-c''=\frac{t^2}2-\frac{x^2}2-x$ ⇒ $w_{xx}-w_{tt}=c''(t)$. با $c\equiv0$ معادله همگن می‌شود.</li>
+<li><b>شرط‌های $w$:</b> $w_x(0)=w_x(1)=0$؛ $w(x,0)=0-v(x,0)=0$؛ $w_t(x,0)=\cos^4\pi x-v_t(x,0)=\cos^4\pi x$ (چون $v_t=\frac{t}{2}x^2+tx$ در $t=0$ صفر است).</li>
+<li><b>جداسازی:</b> $w=a_0(t)+\sum\cos n\pi x\,(A_n\cos n\pi t+B_n\sin n\pi t)$ با $a_0''=0$. $w(x,0)=0$ ⇒ $a_0(0)=0$، $A_n=0$.</li>
+<li><b>بسط $\cos^4$:</b> $\cos^4\theta=\big(\frac{1+\cos2\theta}2\big)^2=\frac38+\frac12\cos2\theta+\frac18\cos4\theta$. تطبیق با $w_t(x,0)=a_0'(0)+\sum n\pi B_n\cos n\pi x$: $a_0=\frac38t$، $2\pi B_2=\frac12\Rightarrow B_2=\frac1{4\pi}$، $4\pi B_4=\frac18\Rightarrow B_4=\frac1{32\pi}$.</li>
+<li>$$\boxed{u=\frac{t^2x^2}4+\frac{t^2x}2+\frac38t+\frac{\cos2\pi x\sin2\pi t}{4\pi}+\frac{\cos4\pi x\sin4\pi t}{32\pi}}$$ وارسی sympy: همه‌ی پنج شرط ✓.</li>
+</ol>
+</section>
+
+<!-- ============================================================ -->
+<section id="errors">
+<h2><span class="num">۸</span> خلاصه‌ی خطاهای پاسخ‌نامه‌های منبع <span class="tag extra">مهم</span></h2>
+<div class="tablewrap"><table>
+<tr><th>امتحان و سؤال</th><th>پاسخ‌نامه‌ی منبع</th><th>درست</th></tr>
+<tr><td>۱۴۰۳/۹/۱ س۲</td><td>$I=\frac{2\pi}{3}$</td><td>$I=\frac\pi3$</td></tr>
+<tr><td>۱۴۰۳/۹/۱ س۳</td><td>برگه: $U(\pi,0)=0$؛ خط آخر: $\sinh\frac x2$</td><td>$U(\pi,y)=0$؛ $\sinh\frac y2$</td></tr>
+<tr><td>۱۴۰۳/۹/۱ س۵</td><td>خط آخر $\sin\frac x2$</td><td>$\sin\frac{\pi x}2$</td></tr>
+<tr><td>۱۴۰۳/۲/۶ س۲</td><td>ضریب $\frac14$ و علامت‌های جابه‌جا</td><td>ضریب $\frac\pi2$؛ کادر بخش ۵</td></tr>
+<tr><td>۱۴۰۲/۲/۷ س۳</td><td>ناتمام؛ پیش‌ضریب $(\frac12)^{n^2\pi^2}$</td><td>$2^{n^2\pi^2}\cdot\frac{2(-1)^{n+1}}{n\pi}$</td></tr>
+<tr><td>۱۴۰۲/۲/۷ س۴</td><td>$c_2=0$</td><td>$c_2=1$ (جمله‌ی $1-\cos t$)</td></tr>
+<tr><td>۱۴۰۱/۹/۱۰ س۴</td><td>$A_n$ با ضرایب $8$ و $16$</td><td>ضرایب $16$ و $32$</td></tr>
+<tr><td>۱۴۰۴/۲/۹ س۴</td><td>حد انتگرال $+\infty$ (فقط در یک سطر)</td><td>$\pi$</td></tr>
+</table></div>
+</section>
+
+<!-- ============================================================ -->
+<section id="mistakes">
+<h2><span class="num">۹</span> ده دام پرتکرار در این امتحان‌ها</h2>
+<div class="box mistake"><div class="bt">فهرست بررسی قبل از تحویل برگه</div><ol>
+<li>در نقطه‌ی پرش (یا $x=\pm L$ با پرش دوره‌ای) مقدار سری میانگین دو حد است (۱۴۰۲/۲/۷ س۱، ۱۴۰۱/۹/۱۰ س۲).</li>
+<li>$\int_{-\infty}^\infty$ تابع زوج $=2\int_0^\infty$ (خطای پاسخ‌نامه در ۱۴۰۳/۹/۱ س۲).</li>
+<li>ضریب $\frac2L$ در بسط نیم‌دامنه را جا نینداز (خطای پاسخ‌نامه در ۱۴۰۱/۹/۱۰ س۴).</li>
+<li>در نویمان-نویمان مد $n=0$ را بنویس؛ معادله‌اش $T_0'=\dots$ یا $T_0''=\dots$ است و منبع‌های ثابت در $x$ همین‌جا می‌روند (۱۴۰۴/۲/۹ س۳، ۱۴۰۳/۲/۶ س۴، ۱۴۰۲/۲/۷ س۴).</li>
+<li>بعد از پیدا کردن ثابت‌ها $u(x,0)$ را وارسی کن (خطای پاسخ‌نامه در ۱۴۰۲/۲/۷ س۴).</li>
+<li>شرط اولیه‌ی $w$ برابر $u(x,0)-v(x,0)$ است، نه $u(x,0)$.</li>
+<li>اگر زمان شروع $t=1$ است، شرط را در $t=1$ اعمال کن (۱۴۰۲/۲/۷ س۳).</li>
+<li>در تبدیل لاپلاس جمله‌ی رشدکننده را حذف کن و عکس تأخیر را با $H$ بنویس.</li>
+<li>داده‌ای که خودش ترکیب ویژه‌تابع‌هاست ($\cos^3$، $\cos^4$، $\cos^2$) را با اتحاد بنویس و ضرایب را تطبیق بده؛ انتگرال نگیر.</li>
+<li>قرارداد $a_0$ (میانگین یا $\frac{a_0}2$) را از صورت سؤال بخوان و تا آخر ثابت نگه دار.</li>
+</ol></div>
+</section>
+
+<!-- ============================================================ -->
+<section id="mock">
+<h2><span class="num">۱۰</span> امتحان آزمایشی (۱۲۰ دقیقه، ۲۰ نمره) <span class="tag exam">آزمون</span></h2>
+<p>این پنج سؤال با تغییر سؤال‌های تهران ساخته شده‌اند و همان سبک و سطح را دارند. ساعت بگذار، بدون جزوه و ماشین‌حساب بنویس، بعد حل‌ها را باز کن.</p>
+<div class="examhead"><span>۱۲۰ دقیقه</span><span>۵ سؤال · هرکدام ۴ نمره</span><span>جزوه و ماشین‌حساب مجاز نیست</span></div>
+
+<div class="exercise"><div class="et">سؤال ۱ <span class="lvl">· ۴ نمره · بر پایه‌ی ۱۴۰۱/۹/۱۰ س۱ و ۱۴۰۳/۹/۱ س۱</span></div>
+بسط سینوسی نیم‌دامنه‌ی $f(x)=x(\pi-x)$ روی $(0,\pi)$ را به دست آورید و به کمک آن (الف) $\displaystyle\sum_{k=0}^\infty\frac{(-1)^k}{(2k+1)^3}$ و (ب) $\displaystyle\sum_{k=0}^\infty\frac{1}{(2k+1)^6}$ را حساب کنید.
+<details><summary>راه‌حل</summary>
+<ol>
+<li>$b_n=\frac2\pi\int_0^\pi(\pi x-x^2)\sin nx\,dx$. با فرمول‌های $\int x\sin nx$ و $\int x^2\sin nx$ (برگه‌ی فرمول): $\int_0^\pi\pi x\sin nx\,dx=\frac{\pi^2(-1)^{n+1}}{n}$ و $\int_0^\pi x^2\sin nx\,dx=\frac{\pi^2(-1)^{n+1}}{n}+\frac{2((-1)^n-1)}{n^3}$. تفاضل: $\frac{2(1-(-1)^n)}{n^3}$. پس $b_n=\frac{4(1-(-1)^n)}{\pi n^3}$، یعنی $\frac{8}{\pi n^3}$ برای فرد و صفر برای زوج:
+$$x(\pi-x)=\frac8\pi\sum_{n\ \mathrm{odd}}\frac{\sin nx}{n^3}\quad(0\le x\le\pi).$$</li>
+<li>(الف) در $x=\frac\pi2$: $\sin\frac{n\pi}2=(-1)^k$ برای $n=2k+1$، و $f(\frac\pi2)=\frac{\pi^2}4$: $\frac{\pi^2}4=\frac8\pi\sum\frac{(-1)^k}{(2k+1)^3}$ ⇒ $\boxed{\sum\frac{(-1)^k}{(2k+1)^3}=\frac{\pi^3}{32}}$.</li>
+<li>(ب) پارسوال برای توسیع فرد: $\frac2\pi\int_0^\pi x^2(\pi-x)^2dx=\sum b_n^2$. $\int_0^\pi x^2(\pi-x)^2dx=\pi^5\big(\frac13-\frac12+\frac15\big)=\frac{\pi^5}{30}$، پس چپ $=\frac{\pi^4}{15}$. راست $=\frac{64}{\pi^2}\sum_{\mathrm{odd}}\frac1{n^6}$ ⇒ $\boxed{\sum\frac1{(2k+1)^6}=\frac{\pi^6}{960}}$.</li>
+<li>وارسی عددی: هر دو مجموع با numpy تا ۱۲ رقم ✓.</li>
+</ol>
+<p class="note">بارم پیشنهادی: $b_n$ = ۱٫۵، الف = ۱٫۲۵، ب = ۱٫۲۵.</p>
+</details></div>
+
+<div class="exercise"><div class="et">سؤال ۲ <span class="lvl">· ۴ نمره · بر پایه‌ی ۱۴۰۳/۹/۱ س۲ و ۱۴۰۴/۲/۹ س۲</span></div>
+تبدیل فوریه‌ی $f(x)=\cos x$ برای $|x|<\frac\pi2$ (و صفر بیرون) را به دست آورید و به کمک آن (الف) $\displaystyle\int_0^\infty\frac{\cos(\pi\omega/2)}{1-\omega^2}d\omega$ و (ب) $\displaystyle\int_0^\infty\frac{\cos^2(\pi\omega/2)}{(1-\omega^2)^2}d\omega$ را حساب کنید.
+<details><summary>راه‌حل</summary>
+<ol>
+<li>زوج ⇒ $F(\omega)=2\int_0^{\pi/2}\cos x\cos\omega x\,dx=\int_0^{\pi/2}\big[\cos(1-\omega)x+\cos(1+\omega)x\big]dx=\frac{\sin\frac{(1-\omega)\pi}2}{1-\omega}+\frac{\sin\frac{(1+\omega)\pi}2}{1+\omega}$. چون $\sin(\frac\pi2\mp\frac{\omega\pi}2)=\cos\frac{\omega\pi}2$:
+$$F(\omega)=\cos\frac{\pi\omega}2\Big[\frac1{1-\omega}+\frac1{1+\omega}\Big]=\frac{2\cos(\pi\omega/2)}{1-\omega^2}.$$</li>
+<li>(الف) وارون در $x=0$ (پیوسته، $f(0)=1$): $1=\frac1{2\pi}\int_{-\infty}^\infty F\,d\omega=\frac1\pi\int_0^\infty\frac{2\cos(\pi\omega/2)}{1-\omega^2}d\omega$ ⇒ $\boxed{\int_0^\infty\frac{\cos(\pi\omega/2)}{1-\omega^2}d\omega=\frac\pi2}$.</li>
+<li>(ب) پارسوال: $\int_{-\pi/2}^{\pi/2}\cos^2x\,dx=\frac\pi2=\frac1{2\pi}\int_{-\infty}^\infty\frac{4\cos^2(\pi\omega/2)}{(1-\omega^2)^2}d\omega=\frac{4}{\pi}\int_0^\infty\frac{\cos^2(\pi\omega/2)}{(1-\omega^2)^2}d\omega$ ⇒ $\boxed{\int_0^\infty\frac{\cos^2(\pi\omega/2)}{(1-\omega^2)^2}d\omega=\frac{\pi^2}8}$.</li>
+<li>نکته: در $\omega=1$ تکینگی برداشتنی است ($\frac{\cos(\pi\omega/2)}{1-\omega^2}\to\frac\pi4$). وارسی عددی هر دو انتگرال ✓.</li>
+</ol>
+<p class="note">بارم پیشنهادی: $F$ = ۲، الف = ۱، ب = ۱. دام: فراموش کردن $2$ در $\int_{-\infty}^\infty=2\int_0^\infty$ (همان خطای پاسخ‌نامه‌ی ۱۴۰۳/۹/۱).</p>
+</details></div>
+
+<div class="exercise"><div class="et">سؤال ۳ <span class="lvl">· ۴ نمره · بر پایه‌ی ۱۴۰۳/۹/۱ س۵</span></div>
+حل کنید: $u_t=u_{xx}+x\cos t+e^{-t}\sin\frac{3\pi x}2$، $0<x<1$؛ $u(0,t)=0$، $u_x(1,t)=\sin t$؛ $u(x,0)=\sin\frac{\pi x}2$.
+<details><summary>راه‌حل</summary>
+<ol>
+<li>$v=a(t)x+b(t)$: $b=0$، $a=\sin t$ ⇒ $v=x\sin t$، $v_t=x\cos t$، $v_{xx}=0$، $v(x,0)=0$.</li>
+<li>$w=u-v$: $w_t+x\cos t=w_{xx}+x\cos t+e^{-t}\sin\frac{3\pi x}2$ ⇒ $w_t=w_{xx}+e^{-t}\sin\frac{3\pi x}2$، $w(0)=w_x(1)=0$، $w(x,0)=\sin\frac{\pi x}2$.</li>
+<li>ویژه‌تابع‌ها $\sin\frac{(2n-1)\pi x}2$، $\lambda_n=\frac{(2n-1)^2\pi^2}4$. مد ۱: $g_1'+\frac{\pi^2}4g_1=0$، $g_1(0)=1$ ⇒ $g_1=e^{-\pi^2t/4}$. مد ۲ ($\frac{3\pi x}2$): $g_2'+\frac{9\pi^2}4g_2=e^{-t}$، $g_2(0)=0$. خصوصی $ce^{-t}$: $c(\frac{9\pi^2}4-1)=1$. پس $g_2=\frac{4}{9\pi^2-4}\big(e^{-t}-e^{-9\pi^2t/4}\big)$. بقیه صفر.</li>
+<li>$$u=x\sin t+e^{-\pi^2t/4}\sin\frac{\pi x}2+\frac{4\big(e^{-t}-e^{-9\pi^2t/4}\big)}{9\pi^2-4}\sin\frac{3\pi x}2$$ وارسی sympy ✓.</li>
+</ol>
+<p class="note">بارم: $v$ = ۱، ویژه‌تابع‌ها = ۰٫۵، $g_1$ = ۰٫۵، $g_2$ = ۱٫۵، جمع‌بندی = ۰٫۵.</p>
+</details></div>
+
+<div class="exercise"><div class="et">سؤال ۴ <span class="lvl">· ۴ نمره · بر پایه‌ی ۱۴۰۴/۲/۹ س۳ و ۱۴۰۱/۹/۱۰ س۵</span></div>
+حل کنید: $u_{tt}=u_{xx}+\cos2\pi x$، $0<x<1$؛ $u_x(0,t)=0$، $u_x(1,t)=t$؛ $u(x,0)=0$، $u_t(x,0)=\frac{x^2}2+\cos\pi x$.
+<details><summary>راه‌حل</summary>
+<ol>
+<li>$v=a(t)x^2+b(t)x$: $b=0$، $2a=t$ ⇒ $v=\frac{tx^2}2$؛ $v_{tt}=0$، $v_{xx}=t$، $v(x,0)=0$، $v_t(x,0)=\frac{x^2}2$.</li>
+<li>$w=u-v$: $w_{tt}=w_{xx}+t+\cos2\pi x$، نویمان صفر، $w(x,0)=0$، $w_t(x,0)=\cos\pi x$.</li>
+<li>$w=T_0+\sum T_n\cos n\pi x$، $T_n''+n^2\pi^2T_n=q_n$: $q_0=t$، $q_2=1$.
+ <ul><li>$T_0''=t$، $T_0(0)=T_0'(0)=0$ ⇒ $T_0=\frac{t^3}6$.</li>
+ <li>$T_1''+\pi^2T_1=0$، $T_1(0)=0$، $T_1'(0)=1$ ⇒ $T_1=\frac{\sin\pi t}\pi$.</li>
+ <li>$T_2''+4\pi^2T_2=1$، شرط‌های صفر ⇒ $T_2=\frac{1-\cos2\pi t}{4\pi^2}$.</li></ul></li>
+<li>$$u=\frac{tx^2}2+\frac{t^3}6+\frac{\sin\pi t}{\pi}\cos\pi x+\frac{1-\cos2\pi t}{4\pi^2}\cos2\pi x$$ وارسی sympy ✓.</li>
+</ol>
+<p class="note">بارم: $v$ = ۱، معادله‌ی $w$ = ۰٫۵، سه مد = ۲، جمع‌بندی = ۰٫۵.</p>
+</details></div>
+
+<div class="exercise"><div class="et">سؤال ۵ <span class="lvl">· ۴ نمره · بر پایه‌ی ۱۴۰۴/۲/۹ س۴</span></div>
+جواب کران‌دار معادله‌ی لاپلاس در نوار نیمه‌متناهی عمودی $0<x<\pi$، $y>0$ را بیابید:
+$$u_{xx}+u_{yy}=0,\qquad u_x(0,y)=u_x(\pi,y)=0,\qquad u(x,0)=x .$$
+<details><summary>راه‌حل</summary>
+<ol>
+<li>$u=XY$ با $\frac{X''}X=-\frac{Y''}Y=-\lambda$. نویمان-نویمان در $x$ ⇒ $X_0=1$ ($\lambda=0$) و $X_n=\cos nx$ ($\lambda=n^2$).</li>
+<li>$n\ge1$: $Y''-n^2Y=0$، کران‌دار ⇒ $Y_n=e^{-ny}$. $n=0$: $Y_0''=0$ ⇒ $Y_0=A+By$؛ کران‌داری ⇒ $B=0$. (دام: مد ثابت را جا نینداز!)</li>
+<li>$u=a_0+\sum a_ne^{-ny}\cos nx$ و در $y=0$ بسط کسینوسی $x$: $a_0=\frac1\pi\int_0^\pi x\,dx=\frac\pi2$، $a_n=\frac2\pi\int_0^\pi x\cos nx\,dx=\frac{2((-1)^n-1)}{\pi n^2}$ ($-\frac4{\pi n^2}$ برای فرد).</li>
+<li>$$u=\frac\pi2-\frac4\pi\sum_{n\ \mathrm{odd}}\frac{e^{-ny}\cos nx}{n^2}$$ وارسی عددی: در $y=0$ مقدار $x$ بازتولید می‌شود ($u(1,0)\approx1.0000$)؛ با $y\to\infty$، $u\to\frac\pi2$ (میانگین داده؛ منطقی چون دو دیواره عایق‌اند).</li>
+</ol>
+<p class="note">بارم: جداسازی و ویژه‌تابع = ۱، مد صفر = ۱، کران‌داری = ۰٫۵، ضرایب = ۱٫۵.</p>
+</details></div>
+</section>
+
+<section id="quiz">
+<h2><span class="num">۱۱</span> تست تشخیص روش</h2>
+<div class="quiz"></div>
+</section>
+</main>
+<script>
+const R=String.raw;
+window.QUIZ=[
+ {q:R`سؤال می‌گوید «با ضرایب $b_n=\frac{c(-1)^n}{n^3}$ مقدار $\sum\frac1{n^6}$ را بیابید». روش؟`, o:[`اتحاد پارسوال`,`جای‌گذاری $x=0$`,`جای‌گذاری $x=\pi$`,`تبدیل لاپلاس`], a:0, e:R`توان ۶ = مربع ضرایب ⇒ پارسوال.`},
+ {q:R`$u_x(0,t)=u_x(L,t)=0$. کدام ویژه‌تابع‌ها؟`, o:[R`$1,\cos\frac{n\pi x}L$`,R`$\sin\frac{n\pi x}L$`,R`$\sin\frac{(2n-1)\pi x}{2L}$`,R`$\cos\frac{(2n-1)\pi x}{2L}$`], a:0, e:R`نویمان-نویمان؛ مد ثابت هم هست.`},
+ {q:R`$u(0,t)=p(t)$ و $u_x(L,t)=q(t)$. تابع $v$ مناسب:`, o:[R`$p+qx$`,R`$p+\frac{(q-p)x}L$`,R`$px+\frac{q-p}{2L}x^2$`,R`$q+p(x-L)$`], a:0, e:R`$v(0)=p$ و $v_x=q$.`},
+ {q:R`$\int_0^\infty\frac{\sin^4x}{x^4}dx$ برابر است با`, o:[R`$\frac\pi3$`,R`$\frac{2\pi}3$`,R`$\frac\pi2$`,R`$\frac\pi6$`], a:0, e:R`پاسخ‌نامه‌ی منبع $\frac{2\pi}3$ نوشته که غلط است.`},
+ {q:R`برای «$x\ge0$، $w(0,t)=\cos t$، شرط اولیه صفر، به کمک …» کدام تبدیل؟`, o:[`لاپلاس در $t$`,`فوریه در $x$`,`فوریه‌ی کسینوسی`,`هیچ؛ جداسازی`], a:0, e:R`ورودی وابسته به زمان در مرز و شرط اولیه‌ی صفر ⇒ لاپلاس در $t$.`},
+ {q:R`در $x=0$، سری فوریه‌ی تابعی که $f(0^-)=-\pi$ و $f(0^+)=0$ دارد به چه همگراست؟`, o:[R`$-\frac\pi2$`,R`$0$`,R`$-\pi$`,R`$-\frac\pi4$`], a:0, e:R`میانگین دو حد.`},
+ {q:R`در لاپلاس روی نوار $0<x<\pi,\ y>0$ با نویمان در $x$، مد $n=0$ در $y$ چیست؟`, o:[`ثابت`,R`$e^{-y}$`,R`$y$`,`وجود ندارد`], a:0, e:R`$Y''=0\Rightarrow A+By$ و کران‌داری $B=0$ می‌دهد.`},
+ {q:R`$\mathcal F\{x\,g(x)\}$ برابر است با`, o:[R`$iG'(\omega)$`,R`$-iG'(\omega)$`,R`$i\omega G$`,R`$G'(\omega)$`], a:0, e:R`مشتق‌گیری از $\int g e^{-i\omega x}dx$ نسبت به $\omega$.`},
+];
+</script>
+</body>
+</html>

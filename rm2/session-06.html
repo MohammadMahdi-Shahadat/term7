@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>جلسه ۶ · تبدیل فوریه و خواص آن (و مرور تبدیل لاپلاس)</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css"><link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/katex/katex.min.js"></script><script defer src="assets/katex/auto-render.min.js"></script><script defer src="assets/app.js"></script>
+<style>main{contain:paint}.tablewrap{contain:paint}.topbar a.home{min-width:0;overflow:hidden;text-overflow:ellipsis}</style>
+</head>
+<body data-session="6">
+<main>
+<section class="hero">
+  <div class="kicker">جلسه‌ی ۶ · بخش ب: فوریه</div>
+  <h1>تبدیل فوریه و خواص آن (و مرور تبدیل لاپلاس)</h1>
+  <p class="lead">در جلسه‌ی ۵ دیدیم که کروشه‌ی داخل صورت مختلط انتگرال فوریه، یعنی $F(\omega)=\int f(x)e^{-i\omega x}dx$، «طیف» تابع است. حالا با این $F$ مثل یک ماشین‌حساب کار می‌کنیم: چند جفت پایه را یک بار حساب می‌کنیم و بقیه را با <b>خواص</b> (انتقال، مدولاسیون، مشتق، ضرب در $x$، دوگانی، کانولوشن، پارسوال) می‌سازیم. سؤال‌های تهران دقیقاً همین را می‌خواهند: «به کمک خواص، تبدیل فوریه‌ی ... را به دست آورید» یا «با پارسوال انتگرال ... را حساب کنید». آخر جلسه هم تبدیل لاپلاس را مرور می‌کنیم چون در حل معادلات پاره‌ای (جلسه‌ی ۱۱) لازم است.</p>
+  <div class="meta"><span>⏱ زمان پیشنهادی: ۱۲۰ دقیقه</span><span>📚 منبع: میان‌ترم‌های دانشگاه تهران ۱۳۸۹ تا ۱۴۰۳</span><span>🔗 پیش‌نیاز: جلسه‌ی ۵ (انتگرال فوریه)، جلسه‌ی ۱ (اویلر، جزءبه‌جزء)</span></div>
+  <div class="goals"><b>بعد از این جلسه باید بتوانی:</b><ul>
+    <li>قرارداد تعریف تبدیل را در صورت سؤال یا جدول تشخیص بدهی و بین قراردادها ترجمه کنی.</li>
+    <li>شش جفت پایه را از حفظ (و با دلیل) بنویسی.</li>
+    <li>تبدیل توابعی مثل $e^{-|x-2|}\cos\frac x2$، $\frac{\cos3x}{x^2+2}$، $\frac{x\sin x}{1+x^2}$ را فقط با خواص بسازی.</li>
+    <li>عکس تبدیل‌هایی مثل $\frac{e^{-2i\alpha}}{(3+i\alpha)^2}$ را با خواص یا کانولوشن پیدا کنی.</li>
+    <li>با اتحاد پارسوال انتگرال‌هایی مثل $\int_0^\infty\frac{\sin^4x}{x^4}dx$ را حساب کنی.</li>
+    <li>تبدیل لاپلاس و عکس آن (با کسرهای جزئی و قضیه‌های انتقال) را به کار ببری.</li></ul></div>
+  <nav class="toc"></nav>
+</section>
+
+<section id="def">
+<h2><span class="num">۱</span> تعریف و قراردادها <span class="tag core">هسته</span></h2>
+<div class="box ex"><div class="bt">از پاسخ‌نامه‌ی میان‌ترم دانشگاه تهران ۱۴۰۳/۹/۱، سؤال ۲</div>
+«$F(\omega)=\int_{-\infty}^{\infty}f(x)e^{-j\omega x}dx=\int_{-1}^{0}(1+x)e^{-j\omega x}dx+\int_0^1(1-x)e^{-j\omega x}dx$ ...» و بعد «پارسوال: $\int|f|^2dx=\frac1{2\pi}\int|F(\omega)|^2d\omega$».
+</div>
+<p>این خط یک پیام مهم دارد: در تهران تعریف <b>استاندارد مهندسی</b> به کار می‌رود (و $j$ همان $i$ است):</p>
+<div class="box def"><div class="bt">تعریف ۶.۱ (قرارداد تهران)</div>
+$$F(\omega)=\mathcal F\{f\}=\int_{-\infty}^{\infty}f(x)e^{-i\omega x}\,dx,\qquad f(x)=\mathcal F^{-1}\{F\}=\frac1{2\pi}\int_{-\infty}^{\infty}F(\omega)e^{i\omega x}\,d\omega .$$
+متغیر تبدیل را بعضی سؤال‌ها $\omega$، بعضی $\alpha$ و بعضی $w$ می‌نامند؛ فرقی ندارد.
+</div>
+<div class="box warn"><div class="bt">⚠ در امتحان تهران جدول خواص و قرارداد معمولاً داده می‌شود</div>
+در میان‌ترم‌های تهران جدول خواص تبدیل فوریه (همراه با قرارداد تعریف) داده می‌شود یا یک برگه‌ی فرمول مجاز است (مثلاً در میان‌ترم ۱۴۰۱/۲/۲۵ صریحاً «یک برگ فرمول مجاز» آمده). اول از همه به سطر اول آن جدول نگاه کن تا قرارداد را بفهمی. پس مهارت اصلی <b>حفظ کردن</b> نیست؛ <b>به کار بردن درست و پشت‌سرهم خواص</b> است. ولی باید بتوانی جدولی را که با قرارداد دیگری نوشته شده ترجمه کنی:
+</div>
+<div class="tablewrap"><table>
+<tr><th>قرارداد</th><th>تبدیل</th><th>معکوس</th><th>پارسوال</th><th>ترجمه به قرارداد (۱)</th></tr>
+<tr><td>(۱) تهران / مهندسی</td><td>$\int fe^{-i\omega x}dx$</td><td>$\frac1{2\pi}\int Fe^{i\omega x}d\omega$</td><td>$\int|f|^2=\frac1{2\pi}\int|F|^2$</td><td>—</td></tr>
+<tr><td>(۲) متقارن (کرویتسیگ)</td><td>$\frac1{\sqrt{2\pi}}\int fe^{-i\omega x}dx$</td><td>$\frac1{\sqrt{2\pi}}\int\hat fe^{i\omega x}d\omega$</td><td>$\int|f|^2=\int|\hat f|^2$</td><td>$F=\sqrt{2\pi}\,\hat f$</td></tr>
+<tr><td>(۳) علامت برعکس</td><td>$\int fe^{+i\alpha x}dx$</td><td>$\frac1{2\pi}\int Fe^{-i\alpha x}d\alpha$</td><td>مثل (۱)</td><td>$F_{(1)}(\omega)=F_{(3)}(-\omega)$</td></tr>
+<tr><td>(۴) ضریب جلو</td><td>$\frac1{2\pi}\int fe^{-i\omega x}dx$</td><td>$\int Fe^{i\omega x}d\omega$</td><td>$\int|f|^2=2\pi\int|F|^2$</td><td>$F_{(1)}=2\pi F_{(4)}$</td></tr>
+</table></div>
+<p><b>قاعده‌ی ترجمه:</b> قراردادها فقط در دو چیز فرق دارند: یک <b>ضریب ثابت</b> ($1$، $\frac1{\sqrt{2\pi}}$ یا $\frac1{2\pi}$) و <b>علامت توان</b>. پس جواب در یک قرارداد = جواب در قرارداد دیگر × ثابت، و شاید با $\omega\to-\omega$. برای تابع زوج علامت توان اثری ندارد. در قرارداد (۳) خواص علامتشان عوض می‌شود: مثلاً $\mathcal F\{f'\}=-i\alpha F$ و $\mathcal F\{xf\}=-iF'$.</p>
+<div class="box note"><div class="bt">رابطه با جلسه‌ی ۵</div>
+$F(\omega)=\int f\cos\omega x\,dx-i\int f\sin\omega x\,dx=\pi\big[A(\omega)-iB(\omega)\big]$. برای $f$ <b>حقیقی و زوج</b>، $F$ حقیقی و زوج است و $F(\omega)=2\int_0^\infty f(x)\cos\omega x\,dx$. برای $f$ حقیقی و فرد، $F=-2i\int_0^\infty f\sin\omega x\,dx$ (موهومی خالص).
+</div>
+</section>
+
+<section id="pairs">
+<h2><span class="num">۲</span> شش جفت پایه <span class="tag core">هسته</span></h2>
+<div class="tablewrap"><table>
+<tr><th>#</th><th>$f(x)$</th><th>$F(\omega)$</th></tr>
+<tr><td>۱</td><td>$e^{-a|x|}\ \ (a>0)$</td><td>$\dfrac{2a}{a^2+\omega^2}$</td></tr>
+<tr><td>۲</td><td>$e^{-ax}H(x)\ \ (a>0)$</td><td>$\dfrac{1}{a+i\omega}$</td></tr>
+<tr><td>۳</td><td>پالس: $1$ برای $|x|&lt;a$، صفر بیرون</td><td>$\dfrac{2\sin a\omega}{\omega}$</td></tr>
+<tr><td>۴</td><td>مثلث: $1-|x|$ برای $|x|&lt;1$</td><td>$\dfrac{2(1-\cos\omega)}{\omega^2}=\dfrac{\sin^2(\omega/2)}{(\omega/2)^2}$</td></tr>
+<tr><td>۵</td><td>گاوسی $e^{-ax^2}$</td><td>$\sqrt{\dfrac{\pi}{a}}\,e^{-\omega^2/(4a)}$</td></tr>
+<tr><td>۶</td><td>$\dfrac{1}{x^2+a^2}$</td><td>$\dfrac{\pi}{a}e^{-a|\omega|}$</td></tr>
+</table></div>
+<div class="box tip"><div class="bt">یادآوری از صفر: تابع پله‌ی هویساید</div>
+$H(x)=0$ برای $x&lt;0$ و $H(x)=1$ برای $x>0$. ضرب در $H(x)$ یعنی «تابع را فقط برای $x>0$ نگه دار». $H(x-2)$ یعنی «از $x=2$ به بعد روشن». (گاهی با $u(x)$ نشان می‌دهند.)
+</div>
+<p><b>دلیل‌ها (هر کدام دو سه خط):</b></p>
+<ol>
+<li><b>جفت ۲:</b> $\int_0^\infty e^{-ax}e^{-i\omega x}dx=\int_0^\infty e^{-(a+i\omega)x}dx=\Big[\frac{-e^{-(a+i\omega)x}}{a+i\omega}\Big]_0^\infty=\frac1{a+i\omega}$ (چون $|e^{-(a+i\omega)x}|=e^{-ax}\to0$).</li>
+<li><b>جفت ۱:</b> نیمه‌ی راست جفت ۲ است و نیمه‌ی چپ (با $x\to-x$) همان با $\omega\to-\omega$: $\frac1{a+i\omega}+\frac1{a-i\omega}=\frac{(a-i\omega)+(a+i\omega)}{a^2+\omega^2}=\frac{2a}{a^2+\omega^2}$.</li>
+<li><b>جفت ۳:</b> زوج است: $F=2\int_0^a\cos\omega x\,dx=\frac{2\sin a\omega}{\omega}$.</li>
+<li><b>جفت ۴:</b> زوج است: $F=2\int_0^1(1-x)\cos\omega x\,dx=2\cdot\frac{1-\cos\omega}{\omega^2}$ (همان محاسبه‌ی جلسه‌ی ۵ بخش ۷). با $1-\cos\omega=2\sin^2\frac\omega2$: $\frac{4\sin^2(\omega/2)}{\omega^2}=\frac{\sin^2(\omega/2)}{(\omega/2)^2}$.</li>
+<li><b>جفت ۵:</b> مربع کامل: $-ax^2-i\omega x=-a\big(x+\frac{i\omega}{2a}\big)^2-\frac{\omega^2}{4a}$. پس $F=e^{-\omega^2/(4a)}\int e^{-a(x+\frac{i\omega}{2a})^2}dx=e^{-\omega^2/(4a)}\sqrt{\pi/a}$ (انتقال مختلط مقدار انتگرال گاوسی را عوض نمی‌کند؛ این را بپذیر). یادآوری: $\int_{-\infty}^\infty e^{-x^2}dx=\sqrt\pi$ و با $u=\sqrt a\,x$: $\int e^{-ax^2}dx=\sqrt{\pi/a}$.</li>
+<li><b>جفت ۶:</b> با «دوگانی» (بخش ۳) از جفت ۱: $\frac{2a}{a^2+x^2}\to2\pi e^{-a|-\omega|}$، تقسیم بر $2a$.</li>
+</ol>
+</section>
+
+<section id="props">
+<h2><span class="num">۳</span> خواص (جعبه‌ابزار) <span class="tag core">هسته</span></h2>
+<div class="tablewrap"><table>
+<tr><th>خاصیت</th><th>$f(x)$</th><th>$F(\omega)$</th></tr>
+<tr><td>خطی</td><td>$af+bg$</td><td>$aF+bG$</td></tr>
+<tr><td>انتقال در $x$</td><td>$f(x-a)$</td><td>$e^{-ia\omega}F(\omega)$</td></tr>
+<tr><td>انتقال در $\omega$ (مدولاسیون)</td><td>$e^{iax}f(x)$</td><td>$F(\omega-a)$</td></tr>
+<tr><td>ضرب در کسینوس</td><td>$\cos(ax)f(x)$</td><td>$\frac12\big[F(\omega-a)+F(\omega+a)\big]$</td></tr>
+<tr><td>ضرب در سینوس</td><td>$\sin(ax)f(x)$</td><td>$\frac1{2i}\big[F(\omega-a)-F(\omega+a)\big]$</td></tr>
+<tr><td>مقیاس</td><td>$f(kx)$</td><td>$\frac1{|k|}F\big(\frac\omega k\big)$</td></tr>
+<tr><td>مشتق</td><td>$f^{(n)}(x)$</td><td>$(i\omega)^nF(\omega)$</td></tr>
+<tr><td>ضرب در $x$</td><td>$x^nf(x)$</td><td>$i^nF^{(n)}(\omega)$</td></tr>
+<tr><td>دوگانی</td><td>$F(x)$</td><td>$2\pi f(-\omega)$</td></tr>
+<tr><td>کانولوشن</td><td>$(f*g)(x)=\int f(t)g(x-t)dt$</td><td>$F(\omega)G(\omega)$</td></tr>
+<tr><td>پارسوال</td><td colspan="2">$\int_{-\infty}^\infty|f(x)|^2dx=\frac1{2\pi}\int_{-\infty}^\infty|F(\omega)|^2d\omega$</td></tr>
+</table></div>
+<p><b>اثبات‌های کوتاه (برای این‌که اشتباه علامت نکنی):</b></p>
+<ul>
+<li><b>انتقال:</b> $\int f(x-a)e^{-i\omega x}dx$ با $u=x-a$: $=\int f(u)e^{-i\omega(u+a)}du=e^{-ia\omega}F(\omega)$.</li>
+<li><b>مدولاسیون:</b> $\int e^{iax}f(x)e^{-i\omega x}dx=\int f(x)e^{-i(\omega-a)x}dx=F(\omega-a)$. کسینوس و سینوس از اویلر: $\cos ax=\frac{e^{iax}+e^{-iax}}2$.</li>
+<li><b>مشتق:</b> جزءبه‌جزء: $\int f'e^{-i\omega x}dx=\big[fe^{-i\omega x}\big]_{-\infty}^{\infty}+i\omega\int fe^{-i\omega x}dx=i\omega F$ (چون $f\to0$ در $\pm\infty$).</li>
+<li><b>ضرب در $x$:</b> $F'(\omega)=\int f(x)\cdot(-ix)e^{-i\omega x}dx=-i\,\mathcal F\{xf\}$، پس $\mathcal F\{xf\}=\frac{F'}{-i}=iF'$.</li>
+<li><b>دوگانی:</b> فرمول معکوس را بنویس: $2\pi f(x)=\int F(\omega)e^{i\omega x}d\omega$. جای $x$ بگذار $-\omega$ و نام متغیر انتگرال را $x$ کن: $2\pi f(-\omega)=\int F(x)e^{-i\omega x}dx=\mathcal F\{F(x)\}$.</li>
+</ul>
+<div class="box tip"><div class="bt">یادآوری از صفر: کانولوشن</div>
+$(f*g)(x)=\int_{-\infty}^{\infty}f(t)\,g(x-t)\,dt$: «$g$ را برعکس کن، به اندازه‌ی $x$ جابه‌جا کن، در $f$ ضرب کن، مساحت را بگیر». خاصیت مهم: $f*g=g*f$. در عمل وقتی $F$ حاصل‌ضرب دو تبدیل آشناست، عکسش کانولوشن دو تابع آشناست.
+</div>
+<div class="box warn"><div class="bt">⚠ ترتیب انتقال و مدولاسیون</div>
+$\mathcal F\{f(x-a)\}=e^{-ia\omega}F$ (ضرب در نمایی) و $\mathcal F\{e^{iax}f\}=F(\omega-a)$ (انتقال). این دو «دوگان» هم‌اند. علامت را با اثبات یک‌خطی بالا چک کن، نه از حافظه.
+</div>
+</section>
+
+<section id="shiftmod">
+<h2><span class="num">۴</span> انتقال + مدولاسیون: سؤال ۱۴۰۱ <span class="tag exam">امتحانی</span></h2>
+<div class="box ex"><div class="bt">مسئله‌ی امتحانی · میان‌ترم دانشگاه تهران ۱۴۰۱/۹/۱۰، سؤال ۳ (۳ نمره)</div>
+به کمک خواص، تبدیل فوریه‌ی $f(x)=e^{-|x-2|}\cos\frac{x}{2}$ را به دست آورید.
+</div>
+<ol>
+<li><b>جفت پایه (۱) با $a=1$:</b> $\ \mathcal F\{e^{-|x|}\}=\frac{2}{1+\omega^2}$.</li>
+<li><b>انتقال به اندازه‌ی ۲:</b> $\ g(x)=e^{-|x-2|}\ \Rightarrow\ G(\omega)=e^{-2i\omega}\frac{2}{1+\omega^2}$.</li>
+<li><b>ضرب در $\cos\frac x2$ ($a=\frac12$):</b> $\ F(\omega)=\frac12\big[G(\omega-\tfrac12)+G(\omega+\tfrac12)\big]$.</li>
+<li><b>جایگذاری:</b> $G(\omega-\frac12)=e^{-2i(\omega-\frac12)}\frac{2}{1+(\omega-\frac12)^2}=e^{-2i\omega}e^{i}\frac{2}{1+(\omega-\frac12)^2}$ و به همین ترتیب $G(\omega+\frac12)=e^{-2i\omega}e^{-i}\frac{2}{1+(\omega+\frac12)^2}$.</li>
+<li><b>جواب:</b>
+$$\boxed{F(\omega)=e^{-2i\omega}\left[\frac{e^{i}}{1+(\omega-\frac12)^2}+\frac{e^{-i}}{1+(\omega+\frac12)^2}\right]}$$</li>
+</ol>
+<div class="box mistake"><div class="bt">✗ اشتباه رایج: ترتیب برعکس</div>
+اگر اول $\mathcal F\{e^{-|x|}\cos\frac x2\}$ را حساب کنی و <b>بعد</b> انتقال ۲ را اعمال کنی، تبدیل $e^{-|x-2|}\cos\frac{x-2}{2}$ را حساب کرده‌ای، نه تابع سؤال را (کسینوس هم جابه‌جا شده). جواب آن $e^{-2i\omega}\big[\frac{1}{1+(\omega-\frac12)^2}+\frac{1}{1+(\omega+\frac12)^2}\big]$ است که ضرایب $e^{\pm i}$ را ندارد. قاعده: <b>عملی که روی «بیرونی‌ترین» لایه است را آخر انجام بده</b>؛ این‌جا $\cos\frac x2$ روی تابعِ جابه‌جاشده ضرب شده، پس مدولاسیون آخر است.
+</div>
+<div class="box tip"><div class="bt">✓ بررسی عددی</div>
+در $\omega=0.3$: انتگرال عددی $0.867831-0.235055i$ و فرمول بالا هم $0.867831-0.235055i$.
+</div>
+</section>
+
+<section id="inverse">
+<h2><span class="num">۵</span> تبدیل معکوس با خواص: سؤال تکراری ۱۳۸۹ و ۱۳۹۵ <span class="tag exam">امتحانی</span></h2>
+<div class="box ex"><div class="bt">مسئله‌ی امتحانی · میان‌ترم دانشگاه تهران ۱۳۸۹/۳/۲۰ س۲ و دوباره ۱۳۹۵/۱/۳۰</div>
+(الف) $\displaystyle\mathcal F^{-1}\left\{\frac{e^{-2i\alpha}}{(3+i\alpha)^2}\right\}$ و (ب) $\displaystyle\mathcal F\left\{\frac{\cos3x}{x^2+2}\right\}$ را بیابید.
+</div>
+<p><b>(الف)</b> سه قطعه‌ی پازل: $\frac{1}{3+i\alpha}$ (جفت ۲)، توان ۲ (ضرب در $x$ یا کانولوشن)، $e^{-2i\alpha}$ (انتقال).</p>
+<ol>
+<li>جفت ۲ با $a=3$: $\ e^{-3x}H(x)\ \leftrightarrow\ \frac{1}{3+i\alpha}$.</li>
+<li>ضرب در $x$: $\ \mathcal F\{xe^{-3x}H(x)\}=i\frac{d}{d\alpha}\Big(\frac1{3+i\alpha}\Big)=i\cdot\frac{-i}{(3+i\alpha)^2}=\frac{1}{(3+i\alpha)^2}$. (مشتق $(3+i\alpha)^{-1}$ برابر $-i(3+i\alpha)^{-2}$ است و $i\cdot(-i)=1$.)</li>
+<li>انتقال: $e^{-2i\alpha}F(\alpha)$ تبدیل $f(x-2)$ است. پس
+$$\boxed{\mathcal F^{-1}\left\{\frac{e^{-2i\alpha}}{(3+i\alpha)^2}\right\}=(x-2)\,e^{-3(x-2)}\,H(x-2)}$$</li>
+</ol>
+<div class="box note"><div class="bt">راه دوم: کانولوشن</div>
+$\frac1{(3+i\alpha)^2}=\frac1{3+i\alpha}\cdot\frac1{3+i\alpha}$ ⇒ عکسش $e^{-3x}H*e^{-3x}H=\int_0^xe^{-3t}e^{-3(x-t)}dt=e^{-3x}\int_0^xdt=xe^{-3x}$ برای $x>0$ (و صفر برای $x&lt;0$). همان نتیجه.
+</div>
+<p><b>(ب)</b></p>
+<ol>
+<li>جفت ۶ با $a=\sqrt2$: $\ \frac{1}{x^2+2}\leftrightarrow\frac{\pi}{\sqrt2}e^{-\sqrt2|\omega|}$.</li>
+<li>ضرب در $\cos3x$: میانگین دو انتقال به $\pm3$:
+$$\boxed{\mathcal F\left\{\frac{\cos3x}{x^2+2}\right\}=\frac{\pi}{2\sqrt2}\Big[e^{-\sqrt2|\omega-3|}+e^{-\sqrt2|\omega+3|}\Big]}$$</li>
+</ol>
+<div class="box tip"><div class="bt">✓ بررسی</div>
+(الف) با sympy: $\int_2^\infty(x-2)e^{-3(x-2)}e^{-i\omega x}dx-\frac{e^{-2i\omega}}{(3+i\omega)^2}=0$. (ب) در $\omega=3.2$ عددی $0.837255$، فرمول $0.837255$.
+</div>
+</section>
+
+<section id="xsin">
+<h2><span class="num">۶</span> دوگانی + ضرب در $x$ + مدولاسیون: سؤال ۱۴۰۳ <span class="tag exam">امتحانی</span></h2>
+<div class="box ex"><div class="bt">مسئله‌ی امتحانی · میان‌ترم دانشگاه تهران ۱۴۰۳/۲/۶، سؤال ۲ (۵ نمره)</div>
+به کمک خواص، تبدیل فوریه‌ی $f(x)=\dfrac{x\sin x}{1+x^2}$ را به دست آورید.
+</div>
+<div class="box tip"><div class="bt">یادآوری از صفر: مشتق $e^{-|\omega|}$ و تابع علامت</div>
+$\operatorname{sgn}(\omega)=1$ برای $\omega>0$، $-1$ برای $\omega&lt;0$. برای $\omega>0$: $(e^{-\omega})'=-e^{-\omega}$؛ برای $\omega&lt;0$: $(e^{\omega})'=e^{\omega}$. یک‌جا: $\frac{d}{d\omega}e^{-|\omega|}=-\operatorname{sgn}(\omega)e^{-|\omega|}$ (در $\omega=0$ مشتق ندارد، ولی این یک نقطه مهم نیست).
+</div>
+<ol>
+<li><b>پایه (جفت ۶، $a=1$):</b> $\ \frac{1}{1+x^2}\leftrightarrow\pi e^{-|\omega|}$.</li>
+<li><b>ضرب در $x$:</b> $\ \frac{x}{1+x^2}\leftrightarrow i\frac{d}{d\omega}\big(\pi e^{-|\omega|}\big)=-i\pi\operatorname{sgn}(\omega)e^{-|\omega|}=:H(\omega)$.</li>
+<li><b>ضرب در $\sin x$ ($a=1$):</b> $\ F(\omega)=\frac1{2i}\big[H(\omega-1)-H(\omega+1)\big]$.</li>
+<li><b>ساده‌سازی:</b> $\frac{-i\pi}{2i}=-\frac\pi2$، پس
+$$F(\omega)=\frac\pi2\Big[\operatorname{sgn}(\omega+1)e^{-|\omega+1|}-\operatorname{sgn}(\omega-1)e^{-|\omega-1|}\Big].$$</li>
+<li><b>به‌صورت چندضابطه‌ای:</b>
+<ul>
+<li>$|\omega|&lt;1$: $\operatorname{sgn}(\omega+1)=1$، $\operatorname{sgn}(\omega-1)=-1$ ⇒ $\frac\pi2\big[e^{-\omega-1}+e^{\omega-1}\big]=\frac{\pi}{e}\cosh\omega$.</li>
+<li>$\omega>1$: هر دو $+1$ ⇒ $\frac\pi2e^{-\omega}\big[e^{-1}-e\big]=-\pi\sinh(1)\,e^{-\omega}$.</li>
+<li>$\omega&lt;-1$: هر دو $-1$ ⇒ $\frac\pi2e^{\omega}\big[-e+e^{-1}\big]=-\pi\sinh(1)\,e^{\omega}$.</li>
+</ul>
+$$\boxed{\mathcal F\left\{\frac{x\sin x}{1+x^2}\right\}=\begin{cases}\dfrac{\pi}{e}\cosh\omega, & |\omega|&lt;1\\[2mm] -\pi\sinh(1)\,e^{-|\omega|}, & |\omega|>1\end{cases}}$$</li>
+</ol>
+<div class="box tip"><div class="bt">✓ سه بررسی</div>
+(۱) $f$ حقیقی و زوج است ⇒ $F$ باید حقیقی و زوج باشد ✓. (۲) $F(0)=\int\frac{x\sin x}{1+x^2}dx=\frac\pi e$ (همان سؤال ۱۴۰۱/۲/۲۵ جلسه‌ی ۵ با $m=1$، دو برابر) ✓. (۳) عددی در $\omega=1.7$: $-0.674468$ و فرمول $-0.674468$ ✓.
+</div>
+<div class="box note"><div class="bt">نکته: پاسخ‌نامه‌ی منبع این‌جا اشتباه دارد</div>
+در حل دست‌نویس این سؤال (۱) ضریب $2\pi$ دوگانی جا افتاده (جواب‌ها به‌جای $\frac\pi2$ ضریب $\frac14$ دارند) و (۲) علامت دو جمله‌ی آخر برعکس نوشته شده است. با جواب منبع $F$ حتی زوج هم نمی‌شود، در حالی که $f$ زوج است. جواب درست همان کادر بالاست.
+</div>
+</section>
+
+<section id="dual">
+<h2><span class="num">۷</span> دوگانی و ترفند $x^2$: سؤال ۱۳۹۳ <span class="tag exam">امتحانی</span></h2>
+<div class="box ex"><div class="bt">مسئله‌ی امتحانی · میان‌ترم دانشگاه تهران ۱۳۹۳/۱/۲۸ س۲ (در نمونه‌سؤال‌ها با تاریخ ۱۳۹۲/۱/۲۸ هم آمده)</div>
+تبدیل فوریه‌ی $f(x)=\left(\dfrac{\sin x}{x}\right)^2$ را به دست آورید. (راهنمایی: طرفین را در $x^2$ ضرب کرده و از دو طرف تبدیل بگیرید.)
+</div>
+<p><b>راه ۱ (دوگانی، سریع‌ترین):</b></p>
+<ol>
+<li>مثلث پهن‌تر $\Lambda_2(x)=1-\frac{|x|}{2}$ برای $|x|&lt;2$ را با مقیاس از جفت ۴ بساز: $\Lambda_2(x)=\Lambda(x/2)$ و $\mathcal F\{f(x/2)\}=2F(2\omega)$:
+$$\mathcal F\{\Lambda_2\}=2\cdot\frac{2(1-\cos2\omega)}{4\omega^2}=\frac{1-\cos2\omega}{\omega^2}=\frac{2\sin^2\omega}{\omega^2}.$$</li>
+<li>دوگانی: $\mathcal F\Big\{\frac{2\sin^2x}{x^2}\Big\}=2\pi\Lambda_2(-\omega)=2\pi\Lambda_2(\omega)$.</li>
+<li>تقسیم بر ۲:
+$$\boxed{\mathcal F\left\{\frac{\sin^2x}{x^2}\right\}=\begin{cases}\pi\big(1-\frac{|\omega|}2\big), & |\omega|\le2\\ 0, & |\omega|>2\end{cases}}$$</li>
+</ol>
+<p><b>راه ۲ (راهنمایی سؤال):</b> $x^2f(x)=\sin^2x=\frac{1-\cos2x}{2}$. با ضرب در $x$ دو بار: $\mathcal F\{x^2f\}=i^2F''=-F''$. تبدیل ثابت ۱ برابر $2\pi\delta(\omega)$ است (دوگانی روی $\delta\leftrightarrow1$)، پس
+$$-F''(\omega)=\pi\delta(\omega)-\frac\pi2\big[\delta(\omega-2)+\delta(\omega+2)\big].$$
+یعنی $F''$ همه‌جا صفر است جز در $0,\pm2$: $F$ تکه‌ای خطی است، شیبش در $\omega=0$ به اندازه‌ی $-\pi$ و در $\pm2$ به اندازه‌ی $+\frac\pi2$ عوض می‌شود، و در بی‌نهایت صفر است. تنها تابع با این ویژگی‌ها همان مثلث با ارتفاع $\pi$ و پایه‌ی $[-2,2]$ است (شیب‌ها $\pm\frac\pi2$). ✓</p>
+<div class="box tip"><div class="bt">یادآوری از صفر: تابع دلتا (فقط در حد لازم)</div>
+$\delta(\omega)$ «ضربه‌ی واحد» است: همه‌جا صفر جز در صفر، با مساحت ۱. خاصیت اصلی: $\int\delta(x)g(x)dx=g(0)$. پس $\mathcal F\{\delta\}=1$ و با دوگانی $\mathcal F\{1\}=2\pi\delta(\omega)$. اگر مشتق دوم یک تابع $c\,\delta(\omega-a)$ باشد، یعنی شیب تابع در $a$ به اندازه‌ی $c$ می‌پرد.
+</div>
+</section>
+
+<section id="parseval">
+<h2><span class="num">۸</span> پارسوال برای محاسبه‌ی انتگرال: سؤال ۱۴۰۳ <span class="tag exam">امتحانی</span></h2>
+<div class="box ex"><div class="bt">مسئله‌ی امتحانی · میان‌ترم دانشگاه تهران ۱۴۰۳/۹/۱، سؤال ۲ (۴ نمره)</div>
+با استفاده از تبدیل فوریه‌ی تابع $f(x)=1-|x|$ برای $|x|&lt;1$ (صفر برای $|x|>1$)، حاصل $\displaystyle I=\int_0^\infty\frac{\sin^4x}{x^4}dx$ را به دست آورید.
+</div>
+<ol>
+<li><b>تبدیل (جفت ۴):</b> $F(\omega)=\frac{\sin^2(\omega/2)}{(\omega/2)^2}$. (اگر جدول نداری: $F=2\int_0^1(1-x)\cos\omega x\,dx=\frac{2(1-\cos\omega)}{\omega^2}$.)</li>
+<li><b>سمت $x$ پارسوال:</b> $\int_{-1}^1(1-|x|)^2dx=2\int_0^1(1-x)^2dx=2\Big[-\frac{(1-x)^3}{3}\Big]_0^1=\frac23$.</li>
+<li><b>سمت $\omega$:</b> $\frac{1}{2\pi}\int_{-\infty}^{\infty}\frac{\sin^4(\omega/2)}{(\omega/2)^4}d\omega$. تغییر متغیر $t=\frac\omega2$، $d\omega=2dt$:
+$$=\frac{1}{2\pi}\cdot2\int_{-\infty}^\infty\frac{\sin^4t}{t^4}dt=\frac1\pi\cdot2\int_0^\infty\frac{\sin^4t}{t^4}dt=\frac{2I}{\pi}.$$
+(انتگرال‌ده زوج است، پس $\int_{-\infty}^\infty=2\int_0^\infty$.)</li>
+<li><b>برابر قرار دادن:</b> $\frac{2I}{\pi}=\frac23$ ⇒ $\boxed{I=\frac\pi3}$.</li>
+</ol>
+<div class="box note"><div class="bt">نکته: پاسخ‌نامه‌ی منبع این‌جا اشتباه دارد</div>
+در پاسخ‌نامه‌ی این امتحان $\frac1\pi\int_{-\infty}^{\infty}\frac{\sin^4\alpha}{\alpha^4}d\alpha$ مستقیماً با $\frac1\pi I$ برابر گرفته شده و جواب $\frac{2\pi}{3}$ اعلام شده است. ولی $I$ روی $(0,\infty)$ تعریف شده و $\int_{-\infty}^{\infty}=2I$. جواب درست $\frac\pi3\approx1.0472$ است (بررسی عددی با پایتون: $1.04720$).
+</div>
+<div class="box tip"><div class="bt">💡 الگوی کلی سؤال‌های پارسوال</div>
+(۱) تابع ساده‌ی $f$ را بشناس (پالس، مثلث، سهمی، نمایی). (۲) $F$ را حساب کن. (۳) $\int|f|^2dx$ (ساده) $=\frac1{2\pi}\int|F|^2d\omega$ (عجیب). (۴) تغییر متغیر و تقارن را دقیق انجام بده تا به انتگرال خواسته‌شده برسی. نمونه‌ها: پالس ⇒ $\int_0^\infty\frac{\sin^2x}{x^2}=\frac\pi2$؛ مثلث ⇒ $\int_0^\infty\frac{\sin^4x}{x^4}=\frac\pi3$؛ سهمی $1-x^2$ ⇒ $\int_0^\infty\frac{(x\cos x-\sin x)^2}{x^6}=\frac\pi{15}$ (تمرین ۱)؛ $e^{-|x|}$ ⇒ $\int_{-\infty}^\infty\frac{d\omega}{(1+\omega^2)^2}=\frac\pi2$.
+</div>
+</section>
+
+<section id="conv">
+<h2><span class="num">۹</span> کانولوشن برای تبدیل معکوس: سؤال ۱۳۹۰ <span class="tag exam">امتحانی</span></h2>
+<div class="box ex"><div class="bt">مسئله‌ی امتحانی · میان‌ترم دانشگاه تهران ۱۳۹۰/۲/۱، سؤال ۲ (۲ نمره)</div>
+تبدیل فوریه‌ی معکوس $\displaystyle F(\alpha)=\frac{4b\sin(\pi\alpha)}{\alpha b^2+\alpha^3}$ را بیابید ($b>0$).
+</div>
+<ol>
+<li><b>تجزیه به دو تبدیل آشنا:</b> $\alpha b^2+\alpha^3=\alpha(b^2+\alpha^2)$، پس
+$$F(\alpha)=\underbrace{\frac{2\sin\pi\alpha}{\alpha}}_{\text{pulse }|x|\lt\pi}\cdot\underbrace{\frac{2b}{b^2+\alpha^2}}_{e^{-b|x|}}.$$</li>
+<li><b>کانولوشن:</b> $f(x)=\int_{-\infty}^{\infty}p(t)e^{-b|x-t|}dt=\int_{-\pi}^{\pi}e^{-b|x-t|}dt$ (چون پالس فقط روی $|t|&lt;\pi$ برابر ۱ است).</li>
+<li><b>حالت $x\ge\pi$:</b> برای همه‌ی $t\in[-\pi,\pi]$، $x-t\ge0$:
+$\int_{-\pi}^{\pi}e^{-b(x-t)}dt=e^{-bx}\Big[\frac{e^{bt}}{b}\Big]_{-\pi}^{\pi}=\frac{e^{b\pi}-e^{-b\pi}}{b}e^{-bx}=\frac{2\sinh b\pi}{b}e^{-bx}$.</li>
+<li><b>حالت $x\le-\pi$:</b> به همین شکل (یا از زوج بودن $F$ ⇒ $f$ زوج): $\frac{2\sinh b\pi}{b}e^{bx}$.</li>
+<li><b>حالت $|x|&lt;\pi$:</b> انتگرال را در $t=x$ بشکن:
+$$\int_{-\pi}^{x}e^{-b(x-t)}dt+\int_x^{\pi}e^{-b(t-x)}dt=\frac{1-e^{-b(x+\pi)}}{b}+\frac{1-e^{-b(\pi-x)}}{b}=\frac{2}{b}\Big(1-e^{-b\pi}\cosh bx\Big).$$</li>
+<li>$$\boxed{f(x)=\begin{cases}\dfrac{2\sinh b\pi}{b}e^{-b|x|}, & |x|\ge\pi\\[2mm] \dfrac2b\big(1-e^{-b\pi}\cosh bx\big), & |x|&lt;\pi\end{cases}}$$</li>
+</ol>
+<div class="box tip"><div class="bt">یادآوری از صفر: sinh و cosh</div>
+$\sinh u=\frac{e^u-e^{-u}}2$، $\cosh u=\frac{e^u+e^{-u}}2$. پس $e^{-bx}+e^{bx}=2\cosh bx$ و $e^{b\pi}-e^{-b\pi}=2\sinh b\pi$.
+</div>
+<div class="box tip"><div class="bt">✓ بررسی</div>
+پیوستگی در $x=\pi$: $1-e^{-b\pi}\cosh b\pi=1-\frac{1+e^{-2b\pi}}{2}=\frac{1-e^{-2b\pi}}{2}$، پس تکه‌ی میانی می‌دهد $\frac{1-e^{-2b\pi}}{b}$ و $\frac{2\sinh b\pi}{b}e^{-b\pi}=\frac{1-e^{-2b\pi}}{b}$ ✓. عددی ($b=1.3$، $x=0.5$): $1.506888$ در هر دو.
+</div>
+</section>
+
+<section id="laplace">
+<h2><span class="num">۱۰</span> مرور فشرده‌ی تبدیل لاپلاس <span class="tag core">ابزار PDE</span></h2>
+<div class="box ex"><div class="bt">پیش‌نمایش · میان‌ترم دانشگاه تهران ۱۴۰۳/۹/۱، سؤال ۴ (۳٫۵ نمره)</div>
+به کمک تبدیل لاپلاس حل کنید: $w_{xx}-25w_{tt}-20w_t=4w$، $t\ge0,\ x\ge0$، $w(x,0)=w_t(x,0)=0$، $w(0,t)=\cos t$.<br>
+حل کامل در جلسه‌ی ۱۱. این‌جا فقط ابزار لاپلاس لازم برای دو گام آن را می‌سازیم: (۱) تبدیل مشتق‌های $t$ و (۲) عکس $\frac{s}{s^2+1}e^{-5xs}$.
+</div>
+<div class="box def"><div class="bt">تعریف ۶.۲</div>
+$$\mathcal L\{f\}(s)=F(s)=\int_0^\infty e^{-st}f(t)\,dt .$$
+فقط $t\ge0$ را می‌بیند؛ برای همین برای متغیر <b>زمان</b> با <b>شرط اولیه</b> مناسب است (فوریه برای $-\infty&lt;x&lt;\infty$).
+</div>
+<div class="tablewrap"><table>
+<tr><th>$f(t)$</th><th>$F(s)$</th><th>$f(t)$</th><th>$F(s)$</th></tr>
+<tr><td>$1$</td><td>$\frac1s$</td><td>$t^n$</td><td>$\frac{n!}{s^{n+1}}$</td></tr>
+<tr><td>$e^{at}$</td><td>$\frac{1}{s-a}$</td><td>$te^{at}$</td><td>$\frac{1}{(s-a)^2}$</td></tr>
+<tr><td>$\sin bt$</td><td>$\frac{b}{s^2+b^2}$</td><td>$\cos bt$</td><td>$\frac{s}{s^2+b^2}$</td></tr>
+<tr><td>$\sinh bt$</td><td>$\frac{b}{s^2-b^2}$</td><td>$\cosh bt$</td><td>$\frac{s}{s^2-b^2}$</td></tr>
+</table></div>
+<div class="tablewrap"><table>
+<tr><th>خاصیت</th><th>$f(t)$</th><th>$F(s)$</th></tr>
+<tr><td>انتقال اول ($s$)</td><td>$e^{at}f(t)$</td><td>$F(s-a)$</td></tr>
+<tr><td>انتقال دوم ($t$)</td><td>$f(t-a)H(t-a)$</td><td>$e^{-as}F(s)$</td></tr>
+<tr><td>مشتق اول</td><td>$f'(t)$</td><td>$sF(s)-f(0)$</td></tr>
+<tr><td>مشتق دوم</td><td>$f''(t)$</td><td>$s^2F(s)-sf(0)-f'(0)$</td></tr>
+<tr><td>ضرب در $t$</td><td>$tf(t)$</td><td>$-F'(s)$</td></tr>
+<tr><td>کانولوشن</td><td>$\int_0^tf(\tau)g(t-\tau)d\tau$</td><td>$F(s)G(s)$</td></tr>
+</table></div>
+<p><b>چرا $\mathcal L\{f'\}=sF-f(0)$؟</b> جزءبه‌جزء: $\int_0^\infty e^{-st}f'dt=\big[e^{-st}f\big]_0^\infty+s\int_0^\infty e^{-st}f\,dt=-f(0)+sF$. این همان جایی است که <b>شرط اولیه</b> خودش وارد معادله می‌شود؛ مزیت اصلی لاپلاس.</p>
+<div class="box tip"><div class="bt">یادآوری از صفر: کسر جزئی (روش پوشاندن)</div>
+$\frac{s+3}{(s+1)(s+2)}=\frac{A}{s+1}+\frac{B}{s+2}$. برای $A$: عامل $(s+1)$ را «بپوشان» و بقیه را در $s=-1$ حساب کن: $A=\frac{-1+3}{-1+2}=2$. برای $B$: $(s+2)$ را بپوشان، $s=-2$: $B=\frac{-2+3}{-2+1}=-1$. اگر مخرج درجه‌ی دوم بدون ریشه‌ی حقیقی است، مربع کامل کن: $s^2+2s+5=(s+1)^2+4$.
+</div>
+<div class="box ex"><div class="bt">مثال ۶.۱ (سه عکس پرکاربرد)</div>
+<ol>
+<li>$\frac{s+3}{(s+1)(s+2)}=\frac{2}{s+1}-\frac{1}{s+2}\ \Rightarrow\ 2e^{-t}-e^{-2t}$.</li>
+<li>$\frac{2s+3}{s^2+2s+5}=\frac{2(s+1)+1}{(s+1)^2+4}=2\cdot\frac{s+1}{(s+1)^2+2^2}+\frac12\cdot\frac{2}{(s+1)^2+2^2}\ \Rightarrow\ e^{-t}\big(2\cos2t+\tfrac12\sin2t\big)$ (انتقال اول با $a=-1$).</li>
+<li>$\frac{e^{-2s}}{s^2+1}\ \Rightarrow\ \sin(t-2)H(t-2)$ (انتقال دوم).</li>
+</ol>
+</div>
+<div class="box ex"><div class="bt">مثال ۶.۲ (معادله‌ی دیفرانسیل با لاپلاس)</div>
+$y''+3y'+2y=e^{-3t}$، $y(0)=0$، $y'(0)=1$.
+<ol>
+<li>تبدیل: $\big[s^2Y-s\cdot0-1\big]+3\big[sY-0\big]+2Y=\frac{1}{s+3}$.</li>
+<li>$(s^2+3s+2)Y=1+\frac{1}{s+3}$ ⇒ $Y=\frac{1}{(s+1)(s+2)}+\frac{1}{(s+1)(s+2)(s+3)}$.</li>
+<li>کسر جزئی (پوشاندن): $Y=\frac{3/2}{s+1}-\frac{2}{s+2}+\frac{1/2}{s+3}$.</li>
+<li>$y(t)=\frac32e^{-t}-2e^{-2t}+\frac12e^{-3t}$. بررسی: $y(0)=\frac32-2+\frac12=0$ ✓، $y'(0)=-\frac32+4-\frac32=1$ ✓.</li>
+</ol>
+</div>
+<div class="box ex"><div class="bt">گام آخر سؤال ۱۴۰۳/۹/۱ (پیش‌نمایش جلسه‌ی ۱۱)</div>
+بعد از تبدیل لاپلاس نسبت به $t$ (با شرط‌های اولیه‌ی صفر، $\mathcal L\{w_{tt}\}=s^2W$ و $\mathcal L\{w_t\}=sW$) معادله می‌شود $W_{xx}=(25s^2+20s+4)W=(5s+2)^2W$، و جواب کران‌دار $W=\frac{s}{s^2+1}e^{-(5s+2)x}$ است. عکس آن:
+<ol>
+<li>$e^{-2x}$ به $s$ ربطی ندارد؛ ثابت است و بیرون می‌آید.</li>
+<li>$\frac{s}{s^2+1}\leftrightarrow\cos t$.</li>
+<li>$e^{-5x\,s}$ یعنی انتقال دوم با $a=5x$: $\ \cos(t-5x)H(t-5x)$.</li>
+<li>$$\boxed{w(x,t)=e^{-2x}\cos(t-5x)\,H(t-5x)}$$ (با sympy بررسی شد که در معادله صدق می‌کند.) تعبیر: موجی که با سرعت $\frac15$ جلو می‌رود و با $e^{-2x}$ میرا می‌شود؛ قبل از رسیدن موج ($t&lt;5x$) جابه‌جایی صفر است.</li>
+</ol>
+</div>
+<div class="box tip"><div class="bt">💡 فوریه یا لاپلاس؟</div>
+متغیری که روی کل محور $(-\infty,\infty)$ است ⇒ فوریه (و برای نیم‌محور $x>0$ با شرط $u(0)$ ⇒ فوریه‌ی سینوسی، با شرط $u_x(0)$ ⇒ کسینوسی). متغیر زمان $t\ge0$ با شرط اولیه ⇒ لاپلاس. در هر دو حالت معادله‌ی پاره‌ای به یک معادله‌ی معمولی تبدیل می‌شود.
+</div>
+</section>
+
+<section id="mistakes">
+<h2><span class="num">۱۱</span> دام‌های رایج <span class="tag core">هسته</span></h2>
+<div class="box mistake"><div class="bt">✗ جا انداختن $2\pi$ در دوگانی</div>
+$\mathcal F\{F(x)\}=2\pi f(-\omega)$؛ پاسخ‌نامه‌ی ۱۴۰۳/۲/۶ دقیقاً همین را جا انداخته است. چک سریع: $\mathcal F\{\frac1{1+x^2}\}$ در $\omega=0$ باید $\int\frac{dx}{1+x^2}=\pi$ شود.
+</div>
+<div class="box mistake"><div class="bt">✗ $\int_{-\infty}^{\infty}$ در برابر $\int_0^\infty$ در پارسوال</div>
+پارسوال همیشه روی کل محور است. اگر سؤال $\int_0^\infty$ خواسته، آخر کار تقسیم بر ۲ (برای انتگرال‌ده زوج). پاسخ‌نامه‌ی ۱۴۰۳/۹/۱ همین‌جا اشتباه کرده.
+</div>
+<div class="box mistake"><div class="bt">✗ فراموش کردن تغییر متغیر در پارسوال</div>
+وقتی $F$ بر حسب $\frac\omega2$ است و $t=\frac\omega2$ می‌گذاری، $d\omega=2dt$ را فراموش نکن.
+</div>
+<div class="box mistake"><div class="bt">✗ علامت در ضرب در $x$</div>
+در قرارداد تهران $\mathcal F\{xf\}=+iF'$ و $\mathcal F\{f'\}=+i\omega F$. در قرارداد با $e^{+i\alpha x}$ هر دو منفی می‌شوند. اگر شک داری اثبات یک‌خطی را بنویس.
+</div>
+<div class="box mistake"><div class="bt">✗ ترتیب انتقال و ضرب در کسینوس</div>
+$e^{-|x-2|}\cos\frac x2$ با $e^{-|x-2|}\cos\frac{x-2}{2}$ فرق دارد (بخش ۴).
+</div>
+<div class="box mistake"><div class="bt">✗ لاپلاس: جا انداختن شرط اولیه</div>
+$\mathcal L\{y''\}=s^2Y-sy(0)-y'(0)$؛ وقتی شرط‌ها صفر نیستند، این جمله‌ها جواب را عوض می‌کنند.
+</div>
+</section>
+
+<section id="sheet">
+<h2><span class="num">۱۲</span> برگه‌ی فرمول این جلسه</h2>
+<div class="box thm"><div class="bt">از حفظ (قرارداد تهران)</div><ol>
+<li>$F(\omega)=\int fe^{-i\omega x}dx$، $f=\frac1{2\pi}\int Fe^{i\omega x}d\omega$.</li>
+<li>$e^{-a|x|}\leftrightarrow\frac{2a}{a^2+\omega^2}$؛ $e^{-ax}H\leftrightarrow\frac1{a+i\omega}$؛ پالس $|x|&lt;a\leftrightarrow\frac{2\sin a\omega}\omega$؛ مثلث $\leftrightarrow\frac{2(1-\cos\omega)}{\omega^2}$؛ $e^{-ax^2}\leftrightarrow\sqrt{\frac\pi a}e^{-\omega^2/4a}$؛ $\frac1{x^2+a^2}\leftrightarrow\frac\pi ae^{-a|\omega|}$.</li>
+<li>$f(x-a)\to e^{-ia\omega}F$؛ $e^{iax}f\to F(\omega-a)$؛ $\cos ax\,f\to\frac12[F(\omega-a)+F(\omega+a)]$.</li>
+<li>$f'\to i\omega F$؛ $xf\to iF'$؛ $f(kx)\to\frac1{|k|}F(\frac\omega k)$؛ $F(x)\to2\pi f(-\omega)$.</li>
+<li>$f*g\to FG$؛ $\int|f|^2=\frac1{2\pi}\int|F|^2$.</li>
+<li>لاپلاس: $\int_0^\infty e^{-st}f\,dt$؛ $e^{at}f\to F(s-a)$؛ $f(t-a)H(t-a)\to e^{-as}F$؛ $f'\to sF-f(0)$؛ $f''\to s^2F-sf(0)-f'(0)$.</li></ol></div>
+</section>
+
+<section id="ex">
+<h2><span class="num">۱۳</span> تمرین‌ها</h2>
+<div class="exercise"><div class="et">تمرین ۱ <span class="lvl">· سطح ۲ · میان‌ترم تهران ۱۳۸۹/۹/۲۹</span></div>
+تبدیل فوریه‌ی $f(x)=1-x^2$ برای $|x|&lt;1$ (صفر بیرون) را بیابید و به کمک آن $I=\int_0^\infty\frac{(x\cos x-\sin x)^2}{x^6}dx$ را حساب کنید.
+<details><summary>راه‌حل</summary>
+<ol>
+<li>زوج ⇒ $F=2\int_0^1(1-x^2)\cos\omega x\,dx$. با جزءبه‌جزء: $\int_0^1\cos\omega x=\frac{\sin\omega}\omega$ و $\int_0^1x^2\cos\omega x\,dx=\frac{\sin\omega}{\omega}+\frac{2\cos\omega}{\omega^2}-\frac{2\sin\omega}{\omega^3}$.</li>
+<li>تفاضل: $\int_0^1(1-x^2)\cos\omega x\,dx=\frac{2\sin\omega}{\omega^3}-\frac{2\cos\omega}{\omega^2}=\frac{2(\sin\omega-\omega\cos\omega)}{\omega^3}$، پس $F=\frac{4(\sin\omega-\omega\cos\omega)}{\omega^3}$.</li>
+<li>$\int_{-1}^1(1-x^2)^2dx=2\int_0^1(1-2x^2+x^4)dx=2(1-\frac23+\frac15)=\frac{16}{15}$.</li>
+<li>پارسوال: $\frac{1}{2\pi}\int_{-\infty}^\infty\frac{16(\omega\cos\omega-\sin\omega)^2}{\omega^6}d\omega=\frac{16}{15}$ ⇒ $\int_{-\infty}^\infty\frac{(\ldots)^2}{\omega^6}=\frac{2\pi}{15}$ ⇒ $I=\frac{\pi}{15}$.</li>
+</ol>(عددی: $0.209440=\frac\pi{15}$ ✓.)</details>
+</div>
+<div class="exercise"><div class="et">تمرین ۲ <span class="lvl">· سطح ۳ · میان‌ترم تهران ۱۳۹۱/۸/۲۵</span></div>
+$f=0$ برای $x&lt;-1$؛ $f=1$ روی $(-1,0)$؛ خط راست از $(0,1)$ تا $(1,2)$؛ خط راست از $(1,2)$ تا $(2,1)$؛ $f=1$ روی $(2,3)$؛ $f=0$ برای $x>3$. تبدیل فوریه را بیابید و $\int_{-\infty}^\infty|F(\alpha)|^2d\alpha$ را حساب کنید.
+<details><summary>راه‌حل</summary>
+<ol>
+<li>نمودار حول $x=1$ متقارن است. $g(x)=f(x+1)$ زوج است: $g=2-|x|$ برای $|x|&lt;1$ و $g=1$ برای $1&lt;|x|&lt;2$.</li>
+<li>$G=2\Big[\int_0^1(2-x)\cos\alpha x\,dx+\int_1^2\cos\alpha x\,dx\Big]$. $\int_0^1(2-x)\cos\alpha x=\int_0^1(1-x)\cos\alpha x+\int_0^1\cos\alpha x=\frac{1-\cos\alpha}{\alpha^2}+\frac{\sin\alpha}\alpha$ و $\int_1^2\cos\alpha x=\frac{\sin2\alpha-\sin\alpha}{\alpha}$. جمع: $G=2\Big(\frac{1-\cos\alpha}{\alpha^2}+\frac{\sin2\alpha}{\alpha}\Big)$.</li>
+<li>$f(x)=g(x-1)$ ⇒ $F(\alpha)=e^{-i\alpha}G(\alpha)=2e^{-i\alpha}\Big(\frac{1-\cos\alpha}{\alpha^2}+\frac{\sin2\alpha}{\alpha}\Big)$.</li>
+<li>$\int f^2dx=1+\int_0^1(1+x)^2dx+\int_1^2(3-x)^2dx+1=1+\frac73+\frac73+1=\frac{20}{3}$.</li>
+<li>پارسوال: $\int|F|^2d\alpha=2\pi\cdot\frac{20}3=\frac{40\pi}{3}$.</li>
+</ol></details>
+</div>
+<div class="exercise"><div class="et">تمرین ۳ <span class="lvl">· سطح ۲ · میان‌ترم تهران ۱۳۹۲/۸/۳۰</span></div>
+تبدیل فوریه‌ی $f(x)=xe^{-ix-|x|}$ را بیابید.
+<details><summary>راه‌حل</summary>
+$e^{-|x|}\to\frac{2}{1+\omega^2}$. ضرب در $e^{-ix}$ (مدولاسیون با $a=-1$): $\frac{2}{1+(\omega+1)^2}$. ضرب در $x$: $i\frac{d}{d\omega}\frac{2}{1+(\omega+1)^2}=i\cdot\frac{-4(\omega+1)}{(1+(\omega+1)^2)^2}$. پس $F=\dfrac{-4i(\omega+1)}{\big(1+(\omega+1)^2\big)^2}$. (عددی در $\omega=0.4$: $-0.63915i$ ✓.)</details>
+</div>
+<div class="exercise"><div class="et">تمرین ۴ <span class="lvl">· سطح ۲ · میان‌ترم تهران ۱۳۹۳/۸/۲۹ (ب)</span></div>
+اگر $\mathcal F\{f(x)\}=\hat f(\alpha)$، تبدیل فوریه‌ی $xf(x-3)$ را بر حسب $\hat f$ بیابید.
+<details><summary>راه‌حل</summary>
+$\mathcal F\{f(x-3)\}=e^{-3i\alpha}\hat f(\alpha)$. ضرب در $x$: $i\frac{d}{d\alpha}\big(e^{-3i\alpha}\hat f\big)=i\big(-3ie^{-3i\alpha}\hat f+e^{-3i\alpha}\hat f'\big)=e^{-3i\alpha}\big(3\hat f(\alpha)+i\hat f'(\alpha)\big)$.<br>
+نکته: در حل دست‌نویس منبع در خط آخر $3\hat f-i\hat f'$ نوشته شده که اشتباه علامت است؛ مشتق‌گیری مستقیم $+i\hat f'$ می‌دهد.</details>
+</div>
+<div class="exercise"><div class="et">تمرین ۵ <span class="lvl">· سطح ۳ · میان‌ترم تهران ۱۳۹۰/۸/۲۶</span></div>
+معادله‌ی $y''+3y'+2y=f(x)$ با $f=1$ برای $|x|&lt;1$ و صفر بیرون را با تبدیل فوریه حل کنید (جواب را به‌صورت کانولوشن و سپس صریح بنویسید؛ $y\to0$ در $\pm\infty$).
+<details><summary>راه‌حل</summary>
+<ol>
+<li>$(i\alpha)^2Y+3i\alpha Y+2Y=F$ ⇒ $Y=\frac{F}{(1+i\alpha)(2+i\alpha)}=F\Big[\frac1{1+i\alpha}-\frac1{2+i\alpha}\Big]$.</li>
+<li>$\frac1{1+i\alpha}-\frac1{2+i\alpha}\leftrightarrow g(x)=(e^{-x}-e^{-2x})H(x)$ ⇒ $y=f*g=\int_{-1}^{1}g(x-t)dt$.</li>
+<li>$x\le-1$: $x-t&lt;0$ برای همه‌ی $t$ ⇒ $y=0$.</li>
+<li>$-1\le x\le1$: فقط $t&lt;x$: $\int_{-1}^x\big(e^{-(x-t)}-e^{-2(x-t)}\big)dt=\frac12-e^{-(x+1)}+\frac12e^{-2(x+1)}$.</li>
+<li>$x\ge1$: $\int_{-1}^{1}\ldots=e^{-x}(e-e^{-1})-\frac12e^{-2x}(e^2-e^{-2})=2\sinh(1)e^{-x}-\sinh(2)e^{-2x}$.</li>
+</ol>(بررسی با sympy: هر تکه در معادله صدق می‌کند و $y,y'$ در $x=\pm1$ پیوسته‌اند.)</details>
+</div>
+<div class="exercise"><div class="et">تمرین ۶ <span class="lvl">· سطح ۱</span></div>
+تبدیل فوریه‌ی $e^{-|x-2|}\cos x$ را بیابید.
+<details><summary>راه‌حل</summary>مثل بخش ۴ با $a=1$: $G=e^{-2i\omega}\frac{2}{1+\omega^2}$ و $F=\frac12[G(\omega-1)+G(\omega+1)]=e^{-2i\omega}\Big[\frac{e^{2i}}{1+(\omega-1)^2}+\frac{e^{-2i}}{1+(\omega+1)^2}\Big]$.</details>
+</div>
+<div class="exercise"><div class="et">تمرین ۷ <span class="lvl">· سطح ۲</span></div>
+(الف) $\mathcal F\{e^{-x^2/2}\}$ و (ب) $\mathcal F\{xe^{-x^2}\}$.
+<details><summary>راه‌حل</summary>(الف) $a=\frac12$: $\sqrt{2\pi}e^{-\omega^2/2}$ (گاوسی تقریباً «خودش» است). (ب) $e^{-x^2}\to\sqrt\pi e^{-\omega^2/4}$؛ ضرب در $x$: $i\frac{d}{d\omega}\sqrt\pi e^{-\omega^2/4}=-\frac{i\sqrt\pi}{2}\omega e^{-\omega^2/4}$.</details>
+</div>
+<div class="exercise"><div class="et">تمرین ۸ <span class="lvl">· سطح ۱</span></div>
+عکس لاپلاس: (الف) $\frac{1}{s^2(s+1)}$، (ب) $\frac{1}{(s+2)^3}$، (ج) $\frac{s\,e^{-3s}}{s^2+4}$.
+<details><summary>راه‌حل</summary>(الف) $\frac1{s^2(s+1)}=\frac{1}{s^2}-\frac1s+\frac1{s+1}$ ⇒ $t-1+e^{-t}$. (ب) $\frac{2!}{s^3}\to t^2$، انتقال اول ⇒ $\frac12t^2e^{-2t}$. (ج) $\cos2(t-3)\,H(t-3)$.</details>
+</div>
+<div class="exercise"><div class="et">تمرین ۹ <span class="lvl">· سطح ۲</span></div>
+با پارسوال روی $e^{-|x|}$، مقدار $\int_0^\infty\frac{d\omega}{(1+\omega^2)^2}$ را بیابید.
+<details><summary>راه‌حل</summary>$\int e^{-2|x|}dx=1$، و $|F|^2=\frac{4}{(1+\omega^2)^2}$. پس $\frac1{2\pi}\int_{-\infty}^\infty\frac{4}{(1+\omega^2)^2}=1$ ⇒ $\int_{-\infty}^\infty=\frac\pi2$ ⇒ $\int_0^\infty=\frac\pi4$.</details>
+</div>
+</section>
+
+<section id="quiz">
+<h2><span class="num">۱۴</span> تست</h2>
+<div class="quiz"></div>
+</section>
+</main>
+<script>
+const R=String.raw;
+window.QUIZ=[
+ {q:R`در قرارداد تهران $\mathcal F\{f(x-3)\}$ برابر است با:`, o:[R`$e^{-3i\omega}F(\omega)$`,R`$e^{3i\omega}F(\omega)$`,R`$F(\omega-3)$`,R`$F(\omega+3)$`], a:0, e:R`تغییر متغیر $u=x-3$.`},
+ {q:R`$\mathcal F\{e^{-2|x|}\}$:`, o:[R`$\frac{4}{4+\omega^2}$`,R`$\frac{2}{4+\omega^2}$`,R`$\frac{1}{2+i\omega}$`,R`$\frac{4}{1+\omega^2}$`], a:0, e:R`$\frac{2a}{a^2+\omega^2}$ با $a=2$.`},
+ {q:R`$\mathcal F\{xf(x)\}$ در قرارداد $F=\int fe^{-i\omega x}dx$:`, o:[R`$iF'(\omega)$`,R`$-iF'(\omega)$`,R`$i\omega F$`,R`$F'(\omega)$`], a:0, e:R`$F'=-i\mathcal F\{xf\}$.`},
+ {q:R`اگر $\mathcal F\{f\}=F$، آن‌گاه $\mathcal F\{F(x)\}$:`, o:[R`$2\pi f(-\omega)$`,R`$f(\omega)$`,R`$f(-\omega)$`,R`$\frac{1}{2\pi}f(\omega)$`], a:0, e:R`دوگانی؛ $2\pi$ را فراموش نکن.`},
+ {q:R`$\mathcal F\{\frac{1}{1+x^2}\}$ در $\omega=0$:`, o:[R`$\pi$`,R`$1$`,R`$2\pi$`,R`$\frac\pi2$`], a:0, e:R`$\int\frac{dx}{1+x^2}=\pi$؛ و فرمول $\pi e^{-|\omega|}$.`},
+ {q:R`$\int_0^\infty\frac{\sin^4x}{x^4}dx$ (تهران ۱۴۰۳/۹/۱):`, o:[R`$\frac\pi3$`,R`$\frac{2\pi}{3}$`,R`$\frac\pi2$`,R`$\frac{\pi}{6}$`], a:0, e:R`پارسوال روی مثلث؛ $\frac{2I}{\pi}=\frac23$.`},
+ {q:R`$\mathcal F^{-1}\{\frac{1}{(3+i\alpha)^2}\}$:`, o:[R`$xe^{-3x}H(x)$`,R`$e^{-6x}H(x)$`,R`$x^2e^{-3x}H(x)$`,R`$e^{-3|x|}$`], a:0, e:R`ضرب در $x$ روی $e^{-3x}H$، یا کانولوشن.`},
+ {q:R`$\mathcal F\{\cos(2x)f(x)\}$:`, o:[R`$\frac12[F(\omega-2)+F(\omega+2)]$`,R`$F(\omega-2)+F(\omega+2)$`,R`$\cos(2\omega)F$`,R`$\frac12[F(\omega-2)-F(\omega+2)]$`], a:0, e:R`اویلر + مدولاسیون.`},
+ {q:R`$\mathcal L\{y''\}$:`, o:[R`$s^2Y-sy(0)-y'(0)$`,R`$s^2Y$`,R`$s^2Y-y(0)-sy'(0)$`,R`$s^2Y+sy(0)+y'(0)$`], a:0, e:R`دو بار $\mathcal L\{f'\}=sF-f(0)$.`},
+ {q:R`$\mathcal L^{-1}\{\frac{e^{-2s}}{s}\}$:`, o:[R`$H(t-2)$`,R`$e^{-2t}$`,R`$t-2$`,R`$H(t+2)$`], a:0, e:R`انتقال دوم روی $\frac1s\leftrightarrow1$.`},
+];
+</script>
+</body>
+</html>

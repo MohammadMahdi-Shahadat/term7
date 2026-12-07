@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>جلسه ۱۱ · معادله‌ی لاپلاس و حل معادلات پاره‌ای با تبدیل فوریه و لاپلاس</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css"><link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/katex/katex.min.js"></script><script defer src="assets/katex/auto-render.min.js"></script><script defer src="assets/app.js"></script>
+<style>main{contain:paint}.tablewrap{contain:paint}@media (max-width:640px){.topbar a.home{white-space:normal;min-width:0;font-size:.9em}}</style>
+</head>
+<body data-session="11">
+<main>
+<section class="hero">
+  <div class="kicker">جلسه‌ی ۱۱ · بخش ج: معادلات دیفرانسیل پاره‌ای</div>
+  <h1>معادله‌ی لاپلاس و حل معادلات پاره‌ای با تبدیل فوریه و لاپلاس</h1>
+  <p class="lead">تا این‌جا (جلسه‌های <a href="session-07.html">۷</a> تا <a href="session-10.html">۱۰</a>) همه‌ی مسئله‌ها «یک میله یا تار به طول محدود» بودند و جواب یک <b>سری</b> بود. این جلسه دو چیز تازه دارد: (۱) معادله‌ی لاپلاس $u_{xx}+u_{yy}=0$ که در آن هر دو متغیر مکانی‌اند (مستطیل و نوار نیمه‌متناهی)، و (۲) مسئله‌هایی که دامنه‌شان <b>بی‌کران</b> است (نیم‌خط یا کل خط)؛ آن‌جا به‌جای سری از <b>تبدیل</b> استفاده می‌کنیم: تبدیل لاپلاس در $t$، تبدیل فوریه در $x$، یا تبدیل فوریه‌ی سینوسی/کسینوسی روی نیم‌خط. در هر دو میان‌ترم اخیر تهران (۱۴۰۳/۹/۱ و ۱۴۰۴/۲/۹) دقیقاً یکی از همین‌ها آمده است.</p>
+  <div class="meta"><span>⏱ زمان پیشنهادی: ۹۰ دقیقه</span><span>📚 منبع: میان‌ترم‌های دانشگاه تهران ۱۳۹۱ تا ۱۴۰۴</span></div>
+  <div class="goals"><b>بعد از این جلسه باید بتوانی:</b><ul>
+    <li>معادله‌ی لاپلاس در مستطیل را وقتی فقط یک ضلع ناصفر است حل کنی، و با برهم‌نهی چهار ضلع را پوشش دهی.</li>
+    <li>در نوار نیمه‌متناهی، با شرط «کران‌دار بودن» جمله‌ی $e^{+nx}$ را حذف کنی (سؤال ۴ میان‌ترم ۱۴۰۴/۲/۹).</li>
+    <li>با تبدیل لاپلاس در $t$ یک معادله‌ی پاره‌ای روی نیم‌خط را به یک معادله‌ی معمولی در $x$ تبدیل و حل کنی (سؤال ۴ میان‌ترم ۱۴۰۳/۹/۱).</li>
+    <li>با تبدیل فوریه در $x$ معادله‌ی حرارت و موج روی کل خط را حل کنی (هسته‌ی حرارت).</li>
+    <li>تشخیص دهی برای نیم‌خط تبدیل <b>سینوسی</b> لازم است یا <b>کسینوسی</b>.</li></ul></div>
+  <nav class="toc"></nav>
+</section>
+
+<!-- ============================================================ -->
+<section id="idea">
+<h2><span class="num">۱</span> معادله‌ی لاپلاس چیست و نقشه‌ی کلی حل <span class="tag core">هسته</span></h2>
+<p>اگر در معادله‌ی حرارت دوبعدی $u_t=c^2(u_{xx}+u_{yy})$ مدت زیادی صبر کنیم، دما دیگر تغییر نمی‌کند: $u_t=0$. آن‌چه می‌ماند</p>
+$$u_{xx}+u_{yy}=0$$
+<p>است: <b>معادله‌ی لاپلاس</b>، یعنی «دمای حالت پایا» در یک صفحه. این‌جا زمانی در کار نیست، پس شرط اولیه هم نداریم؛ فقط <b>شرط مرزی روی همه‌ی ضلع‌ها</b>.</p>
+
+<div class="box thm"><div class="bt">نقشه‌ی سه‌خطی حل (حفظ کن)</div>
+<ol>
+<li>جهتی را پیدا کن که شرط‌های مرزی‌اش <b>هر دو همگن</b> (صفر) هستند. در آن جهت مسئله‌ی ویژه‌مقداری حل می‌شود و $\sin$ یا $\cos$ می‌دهد (همان جدول جلسه‌ی <a href="session-07.html">۷</a>).</li>
+<li>در جهت دیگر، معادله به شکل $Y''-k^2Y=0$ درمی‌آید و جواب‌ها $\sinh,\cosh$ (برای بازه‌ی محدود) یا $e^{\pm kx}$ (برای بازه‌ی بی‌کران) هستند. شرط صفرِ آن جهت (یا کران‌داری) یکی از دو ثابت را حذف می‌کند.</li>
+<li>جواب را به‌صورت سری $\sum$ بنویس و ضرایب را با بسط فوریه‌ی داده‌ی ضلع ناصفر پیدا کن (جلسه‌ی <a href="session-04.html">۴</a>).</li>
+</ol></div>
+
+<div class="box tip"><div class="bt">یادآوری از صفر: $\sinh$ و $\cosh$ و معادله‌ی $Y''-k^2Y=0$</div>
+تعریف: $\cosh z=\dfrac{e^{z}+e^{-z}}{2}$ و $\sinh z=\dfrac{e^{z}-e^{-z}}{2}$. پس $\cosh0=1$، $\sinh0=0$، $(\sinh z)'=\cosh z$ و $(\cosh z)'=\sinh z$ (بدون علامت منفی، برخلاف $\sin,\cos$). $\sinh$ فرد و $\cosh$ زوج است و $\sinh z=0$ فقط در $z=0$.<br>
+معادله‌ی $Y''-k^2Y=0$ (با $k>0$): حدس $Y=e^{ry}$ می‌دهد $r^2-k^2=0$ یعنی $r=\pm k$، پس
+$$Y=Ce^{ky}+De^{-ky}$$ یا به‌طور هم‌ارز $$Y=C'\cosh ky+D'\sinh ky .$$
+فرم $\cosh/\sinh$ برای بازه‌ی محدود راحت‌تر است (چون $\sinh(0)=0$)، و فرم نمایی برای بازه‌ی بی‌کران (چون $e^{ky}\to\infty$). ترفند مفید: تابع $\sinh\big(k(b-y)\big)$ هم جواب است و در $y=b$ صفر می‌شود.<br>
+معادله‌ی $X''+k^2X=0$: جواب $X=A\cos kx+B\sin kx$ (جلسه‌ی <a href="session-02.html">۲</a>).
+</div>
+</section>
+
+<!-- ============================================================ -->
+<section id="rect">
+<h2><span class="num">۲</span> مستطیل: یک ضلع ناصفر <span class="tag exam">امتحانی</span></h2>
+
+<div class="box ex"><div class="bt">مسئله‌ی امتحانی · تهران ۱۴۰۳/۹/۱ س۳ (۳٫۵ نمره)</div>
+اگر $U(x,y)$ جواب مسئله‌ی مقدار مرزی زیر داخل مستطیل $0\le x\le\pi$، $0\le y\le1$ باشد، $U(x,y)$ را به دست آورید.
+$$U_{xx}+U_{yy}=0,$$
+$$U_x(0,y)=0,\quad U(\pi,y)=0\quad(0\le y\le1);\qquad U(x,0)=0,\quad U(x,1)=\cos\frac x2+\frac12\cos\frac{3x}{2}\quad(0\le x\le\pi).$$
+<p class="note"><b>نکته:</b> در برگه‌ی امتحان «$U(\pi,0)=0$» چاپ شده که غلط تایپی است؛ منظور $U(\pi,y)=0$ است (پاسخ‌نامه هم همین را استفاده کرده). در خط آخر پاسخ‌نامه‌ی دست‌نویس هم آرگومان $\sinh$ به اشتباه $\frac x2$ نوشته شده؛ درستش $\frac y2$ است.</p>
+</div>
+
+<p><b>اول ببینیم چه داریم.</b> چهار ضلع داریم. روی ضلع‌های عمودی ($x=0$ و $x=\pi$) هر دو شرط صفرند: $U_x(0,y)=0$ و $U(\pi,y)=0$. روی ضلع‌های افقی، پایین صفر و بالا ناصفر است. پس طبق نقشه: <b>جهت $x$ جهت ویژه‌تابع‌هاست</b>، و در جهت $y$ سینوس هذلولوی می‌آید.</p>
+
+<ol class="steps">
+<li><b>جداسازی.</b> فرض $U=F(x)G(y)$. جای‌گذاری: $F''G+FG''=0$. تقسیم بر $FG$:
+$$\frac{F''}{F}=-\frac{G''}{G}=-k^2 .$$
+(ثابت را منفی گرفتیم چون در جهت $x$ نوسان $\sin/\cos$ می‌خواهیم؛ حالت‌های $0$ و مثبت فقط جواب صفر می‌دهند، مثل جلسه‌ی ۷.) پس دو معادله‌ی معمولی داریم: $F''+k^2F=0$ و $G''-k^2G=0$.</li>
+<li><b>مسئله‌ی ویژه‌مقداری در $x$.</b> $F=A\cos kx+B\sin kx$، پس $F'=-Ak\sin kx+Bk\cos kx$.
+ <ul><li>$U_x(0,y)=0\Rightarrow F'(0)=0\Rightarrow Bk=0\Rightarrow B=0$. پس $F=A\cos kx$.</li>
+ <li>$U(\pi,y)=0\Rightarrow F(\pi)=0\Rightarrow\cos k\pi=0$. کسینوس در مضرب‌های فرد $\frac\pi2$ صفر است، پس $k\pi=\frac{\pi}{2},\frac{3\pi}2,\dots$ یعنی
+ $$k_n=\frac{2n+1}{2},\qquad F_n(x)=\cos\frac{(2n+1)x}{2},\quad n=0,1,2,\dots$$</li></ul></li>
+<li><b>معادله‌ی $y$.</b> $G''-k_n^2G=0\Rightarrow G=C\cosh k_ny+D\sinh k_ny$. شرط $U(x,0)=0\Rightarrow G(0)=0\Rightarrow C=0$. پس $G_n=\sinh k_ny$.</li>
+<li><b>برهم‌نهی.</b>
+$$U(x,y)=\sum_{n=0}^{\infty}E_n\cos\frac{(2n+1)x}{2}\,\sinh\frac{(2n+1)y}{2}.$$</li>
+<li><b>ضلع ناصفر.</b> در $y=1$:
+$$\sum_{n=0}^\infty E_n\sinh\frac{2n+1}{2}\cos\frac{(2n+1)x}{2}=\cos\frac x2+\frac12\cos\frac{3x}2 .$$
+داده خودش ترکیبی از ویژه‌تابع‌هاست ($n=0$ و $n=1$)، پس لازم نیست انتگرال بگیریم؛ فقط ضرایب را <b>تطبیق</b> می‌دهیم:
+$$E_0\sinh\tfrac12=1,\qquad E_1\sinh\tfrac32=\tfrac12,\qquad E_n=0\ (n\ge2).$$</li>
+<li><b>جواب نهایی.</b>
+$$\boxed{U(x,y)=\frac{\sinh\frac y2}{\sinh\frac12}\cos\frac x2+\frac{\sinh\frac{3y}2}{2\sinh\frac32}\cos\frac{3x}2}$$
+<b>وارسی:</b> $U_{xx}=-\frac14(\dots)$ و $U_{yy}=+\frac14(\dots)$ برای جمله‌ی اول (و $\mp\frac94$ برای دومی) پس جمعشان صفر است؛ در $y=0$ هر $\sinh$ صفر است؛ در $y=1$ کسرها یک می‌شوند. (با sympy هم بررسی شد.)</li>
+</ol>
+
+<div class="box thm"><div class="bt">قالب کلی: کدام ضلع ناصفر است؟</div>
+مستطیل $0<x<a$، $0<y<b$ با شرط دیریکله‌ی صفر روی سه ضلع:
+<div class="tablewrap"><table>
+<tr><th>ضلع ناصفر</th><th>جواب</th><th>ضریب</th></tr>
+<tr><td>بالا: $u(x,b)=f(x)$</td><td>$\sum c_n\sin\frac{n\pi x}{a}\,\sinh\frac{n\pi y}{a}$</td><td>$c_n\sinh\frac{n\pi b}{a}=\frac2a\int_0^af\sin\frac{n\pi x}a dx$</td></tr>
+<tr><td>پایین: $u(x,0)=f(x)$</td><td>$\sum c_n\sin\frac{n\pi x}{a}\,\sinh\frac{n\pi (b-y)}{a}$</td><td>$c_n\sinh\frac{n\pi b}{a}=\frac2a\int_0^af\sin\frac{n\pi x}a dx$</td></tr>
+<tr><td>راست: $u(a,y)=g(y)$</td><td>$\sum d_n\sin\frac{n\pi y}{b}\,\sinh\frac{n\pi x}{b}$</td><td>$d_n\sinh\frac{n\pi a}{b}=\frac2b\int_0^bg\sin\frac{n\pi y}b dy$</td></tr>
+<tr><td>چپ: $u(0,y)=g(y)$</td><td>$\sum d_n\sin\frac{n\pi y}{b}\,\sinh\frac{n\pi (a-x)}{b}$</td><td>همان</td></tr>
+</table></div>
+قانون: $\sinh$ همیشه طوری انتخاب می‌شود که روی ضلعِ <b>روبه‌روی</b> ضلع ناصفر صفر شود. اگر یک ضلع عمودی شرط نویمان ($u_x=0$) داشت، $\sin$ به $\cos$ (یا $\cos\frac{(2n+1)\pi x}{2a}$ مثل مسئله‌ی بالا) تبدیل می‌شود.
+</div>
+
+<h3>اگر بیش از یک ضلع ناصفر باشد: برهم‌نهی</h3>
+<p>معادله و شرط‌ها خطی‌اند، پس مسئله را به چند مسئله‌ی کوچک می‌شکنیم که در هرکدام <b>فقط یک ضلع</b> ناصفر است، و جواب‌ها را جمع می‌کنیم.</p>
+<div class="box ex"><div class="bt">مثال ۱۱.۱ (دو ضلع ناصفر)</div>
+در مربع $0<x<\pi$، $0<y<\pi$: $u_{xx}+u_{yy}=0$ با $u(0,y)=0$، $u(\pi,y)=\sin y$، $u(x,0)=0$، $u(x,\pi)=\sin2x$.
+<ol class="steps">
+<li><b>شکستن.</b> $u=u_1+u_2$ که $u_1$ فقط روی ضلع بالا ناصفر است ($u_1(x,\pi)=\sin2x$، سه ضلع دیگر صفر) و $u_2$ فقط روی ضلع راست ($u_2(\pi,y)=\sin y$، بقیه صفر). جمعشان همه‌ی چهار شرط را برقرار می‌کند.</li>
+<li><b>$u_1$:</b> از سطر «بالا» در جدول با $a=b=\pi$: $u_1=\sum c_n\sin nx\sinh ny$. در $y=\pi$ باید $\sin2x$ شود: فقط $c_2\sinh2\pi=1$. پس $u_1=\dfrac{\sinh 2y}{\sinh2\pi}\sin2x$.</li>
+<li><b>$u_2$:</b> از سطر «راست»: $u_2=\sum d_n\sin ny\sinh nx$، در $x=\pi$: $d_1\sinh\pi=1$. پس $u_2=\dfrac{\sinh x}{\sinh\pi}\sin y$.</li>
+<li>$$u(x,y)=\frac{\sinh2y}{\sinh2\pi}\sin2x+\frac{\sinh x}{\sinh\pi}\sin y .$$ (وارسی با sympy: معادله و هر چهار شرط برقرارند.)</li>
+</ol></div>
+</section>
+
+<!-- ============================================================ -->
+<section id="strip">
+<h2><span class="num">۳</span> نوار نیمه‌متناهی و شرط کران‌داری <span class="tag exam">امتحانی</span></h2>
+
+<div class="box ex"><div class="bt">مسئله‌ی امتحانی · تهران ۱۴۰۴/۲/۹ س۴ (۵ نمره)</div>
+پاسخ متناهی (کران‌دار) معادله‌ی لاپلاس در نوار نیمه‌محدود افقی با شرایط مرزی داده‌شده را به دست آورید.
+$$u_{xx}+u_{yy}=0,\qquad x\ge0,\quad 0\le y\le\pi,$$
+$$u(x,0)=0,\quad u(x,\pi)=0,\qquad u(0,y)=\begin{cases}0,&0\le y<\frac\pi2\\[2pt]1,&\frac\pi2< y\le\pi\end{cases}$$
+</div>
+
+<p><b>شکل مسئله:</b> نواری افقی به پهنای $\pi$ که از $x=0$ تا بی‌نهایت به سمت راست ادامه دارد. لبه‌ی پایین و بالا دمای صفر دارند و لبه‌ی چپ یک «پله» است: نیمه‌ی پایینی صفر و نیمه‌ی بالایی یک. شرط چهارم (در $x=+\infty$) به‌جای یک ضلع، «کران‌دار بودن» است.</p>
+
+<ol class="steps">
+<li><b>جداسازی.</b> $u=X(x)Y(y)$: $\dfrac{Y''}{Y}=-\dfrac{X''}{X}=-\alpha^2$. این بار جهت $y$ دو شرط صفر دارد، پس ویژه‌تابع‌ها در $y$ هستند: $Y''+\alpha^2Y=0$ و $X''-\alpha^2X=0$.</li>
+<li><b>ویژه‌مقدارها.</b> $Y=A\cos\alpha y+B\sin\alpha y$. $Y(0)=0\Rightarrow A=0$. $Y(\pi)=0\Rightarrow\sin\alpha\pi=0\Rightarrow\alpha=n$ ($n=1,2,\dots$). پس $Y_n=\sin ny$.</li>
+<li><b>جهت $x$ و کران‌داری.</b> $X''-n^2X=0\Rightarrow X=Ce^{nx}+De^{-nx}$. وقتی $x\to\infty$، $e^{nx}\to\infty$ و جواب کران‌دار نمی‌ماند. پس $C=0$ و $X_n=e^{-nx}$.
+<div class="box warn"><div class="bt">چرا این‌جا $e^{\pm}$ و نه $\sinh/\cosh$؟</div>چون $\sinh nx$ و $\cosh nx$ <b>هر دو</b> با رشد $x$ بی‌نهایت می‌شوند و نمی‌شود یکی را دور انداخت؛ فقط ترکیب $\cosh nx-\sinh nx=e^{-nx}$ کران‌دار است. پس برای بازه‌ی بی‌کران مستقیم فرم نمایی را بنویس.</div></li>
+<li><b>برهم‌نهی.</b> $$u(x,y)=\sum_{n=1}^\infty B_ne^{-nx}\sin ny .$$</li>
+<li><b>ضلع $x=0$.</b> $u(0,y)=\sum B_n\sin ny$: یعنی $B_n$ ضرایب <b>بسط سینوسی نیم‌دامنه</b>ی داده روی $(0,\pi)$ هستند (جلسه‌ی <a href="session-04.html">۴</a>):
+$$B_n=\frac2\pi\int_0^\pi u(0,y)\sin ny\,dy=\frac2\pi\int_{\pi/2}^{\pi}\sin ny\,dy=\frac2\pi\Big[-\frac{\cos ny}{n}\Big]_{\pi/2}^{\pi}=\frac{2}{n\pi}\Big(\cos\frac{n\pi}{2}-\cos n\pi\Big).$$
+<div class="box tip"><div class="bt">یادآوری از صفر: $\cos n\pi$ و $\cos\frac{n\pi}2$</div>
+$\cos n\pi=(-1)^n$ (یک در میان $-1,1,-1,\dots$). $\cos\frac{n\pi}{2}$ برای $n=1,2,3,4,\dots$ برابر $0,-1,0,1,0,-1,\dots$ است (دوره‌ی ۴). جدول کمک می‌کند:
+<div class="tablewrap"><table><tr><th>$n$</th><td>۱</td><td>۲</td><td>۳</td><td>۴</td><td>۵</td><td>۶</td><td>۷</td><td>۸</td></tr>
+<tr><th>$\cos\frac{n\pi}2-\cos n\pi$</th><td>$1$</td><td>$-2$</td><td>$1$</td><td>$0$</td><td>$1$</td><td>$-2$</td><td>$1$</td><td>$0$</td></tr>
+<tr><th>$B_n$</th><td>$\frac2\pi$</td><td>$-\frac2\pi$</td><td>$\frac{2}{3\pi}$</td><td>$0$</td><td>$\frac2{5\pi}$</td><td>$-\frac{2}{3\pi}$</td><td>$\frac2{7\pi}$</td><td>$0$</td></tr></table></div></div></li>
+<li><b>جواب نهایی.</b>
+$$\boxed{u(x,y)=\frac2\pi\sum_{n=1}^\infty\frac{\cos\frac{n\pi}{2}-(-1)^n}{n}\,e^{-nx}\sin ny}$$
+<b>وارسی عددی:</b> با ۲۰۰ جمله، $u(0,1)\approx0.0008\approx0$ و $u(0,2.5)\approx1.005\approx1$ (مقدار پله)، و $u(1,\frac\pi2)\approx0.224$. با دور شدن از لبه‌ی چپ، $e^{-nx}$ همه‌ی جمله‌ها را میرا می‌کند و $u\to0$.</li>
+</ol>
+<p class="note">نکته‌ی پاسخ‌نامه‌ی منبع: در یک سطر میانی حد بالای انتگرال $+\infty$ نوشته شده؛ درستش $\pi$ است (ضریب بسط سینوسی روی $(0,\pi)$).</p>
+
+<div class="widget" id="w-strip"></div>
+</section>
+
+<!-- ============================================================ -->
+<section id="lt">
+<h2><span class="num">۴</span> تبدیل لاپلاس در $t$: مسئله‌ی روی نیم‌خط <span class="tag exam">امتحانی</span></h2>
+<p>وقتی $x$ از $0$ تا $\infty$ است و در $x=0$ یک «ورودی وابسته به زمان» داریم (مثل $w(0,t)=\cos t$)، جداسازی متغیرها گیر می‌کند (شرط مرزی همگن نیست و بازه هم محدود نیست). راه: <b>از کل معادله نسبت به $t$ تبدیل لاپلاس بگیر</b>. مشتق‌های $t$ به ضرب در $s$ تبدیل می‌شوند و یک معادله‌ی <b>معمولی</b> در $x$ باقی می‌ماند.</p>
+
+<div class="box tip"><div class="bt">یادآوری از صفر: تبدیل لاپلاس (جلسه‌ی <a href="session-06.html">۶</a>)</div>
+$\mathcal L\{f\}(s)=F(s)=\int_0^\infty f(t)e^{-st}dt$. جدول لازم:
+<div class="tablewrap"><table>
+<tr><th>$f(t)$</th><td>$1$</td><td>$t$</td><td>$e^{at}$</td><td>$\cos bt$</td><td>$\sin bt$</td><td>$f(t-a)H(t-a)$</td><td>$e^{-ct}f(t)$</td></tr>
+<tr><th>$F(s)$</th><td>$\frac1s$</td><td>$\frac1{s^2}$</td><td>$\frac1{s-a}$</td><td>$\frac{s}{s^2+b^2}$</td><td>$\frac{b}{s^2+b^2}$</td><td>$e^{-as}F(s)$</td><td>$F(s+c)$</td></tr></table></div>
+مشتق‌ها (با انتگرال جزءبه‌جزء ثابت می‌شوند):
+$$\mathcal L\{u_t\}=sU-u(x,0),\qquad \mathcal L\{u_{tt}\}=s^2U-s\,u(x,0)-u_t(x,0).$$
+مشتق نسبت به $x$ از انتگرال بیرون می‌آید: $\mathcal L\{u_{xx}\}=U_{xx}$. تابع پله‌ی هویساید $H(t-a)$ برای $t<a$ صفر و برای $t>a$ یک است؛ $f(t-a)H(t-a)$ یعنی «همان $f$ با $a$ ثانیه تأخیر».
+</div>
+
+<div class="box ex"><div class="bt">مسئله‌ی امتحانی · تهران ۱۴۰۳/۹/۱ س۴ (۳٫۵ نمره)</div>
+به کمک تبدیل لاپلاس، معادله‌ی زیر را حل کنید.
+$$w_{xx}-25w_{tt}-20w_t=4w,\qquad t\ge0,\ x\ge0,$$
+$$w(x,0)=w_t(x,0)=0,\qquad w(0,t)=\cos t .$$
+(جواب کران‌دار در $x\to\infty$ مدنظر است.)
+</div>
+<ol class="steps">
+<li><b>تبدیل گرفتن.</b> $W(x,s)=\mathcal L\{w(x,t)\}$. با شرط‌های اولیه‌ی صفر: $\mathcal L\{w_{tt}\}=s^2W$ و $\mathcal L\{w_t\}=sW$. پس
+$$W_{xx}-25s^2W-20sW=4W\ \Longrightarrow\ W_{xx}-(25s^2+20s+4)W=0 .$$</li>
+<li><b>مربع کامل.</b> $25s^2+20s+4=(5s+2)^2$ (چون $(5s)^2+2\cdot5s\cdot2+2^2$). پس معادله‌ی معمولی $W_{xx}-(5s+2)^2W=0$ است با جواب
+$$W=A(s)e^{-(5s+2)x}+B(s)e^{(5s+2)x}.$$</li>
+<li><b>کران‌داری.</b> وقتی $x\to\infty$ جمله‌ی $e^{(5s+2)x}$ منفجر می‌شود، پس $B=0$.</li>
+<li><b>شرط مرزی.</b> $w(0,t)=\cos t\Rightarrow W(0,s)=\dfrac{s}{s^2+1}=A$. پس
+$$W(x,s)=\frac{s}{s^2+1}e^{-(5s+2)x}=e^{-2x}\cdot\Big[e^{-5xs}\,\frac{s}{s^2+1}\Big].$$</li>
+<li><b>برگشت.</b> $e^{-2x}$ به $s$ ربطی ندارد و ثابت می‌ماند. $\frac{s}{s^2+1}$ تبدیل $\cos t$ است و ضرب در $e^{-5x\,s}$ یعنی تأخیر به اندازه‌ی $a=5x$:
+$$\boxed{w(x,t)=e^{-2x}\cos(t-5x)\,H(t-5x)}$$
+یعنی تا لحظه‌ی $t=5x$ هنوز موج به نقطه‌ی $x$ نرسیده ($w=0$)، بعد از آن همان نوسان مرز، با تأخیر $5x$ و میرایی $e^{-2x}$ می‌رسد (سرعت موج $\frac15$).</li>
+<li><b>وارسی.</b> برای $t>5x$ با sympy: $w_{xx}-25w_{tt}-20w_t-4w=0$ ✓؛ $w(0,t)=\cos t$ ✓؛ برای $t<5x$ تابع صفر است پس شرط اولیه ✓.</li>
+</ol>
+<div class="box warn"><div class="bt">ریشه‌ی عبارت را درست بگیر</div>
+اگر عبارت مربع کامل نبود (مثلاً $W_{xx}-(s^2+3s)W=0$) جواب $e^{-x\sqrt{s^2+3s}}$ می‌شد که برگرداندنش سخت است. طراح‌های تهران معمولاً ضرایب را طوری می‌گذارند که مربع کامل شود: همیشه اول $as^2+bs+c$ را با $(\sqrt a\,s+\sqrt c)^2$ مقایسه کن.
+</div>
+<div class="box ex"><div class="bt">مثال ۱۱.۲ (همان روش، معادله‌ی موج ساده)</div>
+$u_{tt}=c^2u_{xx}$ روی $x>0$، با $u(x,0)=u_t(x,0)=0$ و $u(0,t)=f(t)$ (سر تار را تکان می‌دهیم). تبدیل: $s^2U=c^2U_{xx}$ ⇒ $U=A e^{-sx/c}$ (کران‌دار) و $A=F(s)$. پس $U=F(s)e^{-(x/c)s}$ و
+$$u(x,t)=f\Big(t-\frac xc\Big)H\Big(t-\frac xc\Big):$$
+همان حرکت سر تار با تأخیر $x/c$ (سرعت $c$). در مسئله‌ی امتحان، جمله‌های $-20w_t-4w$ فقط ضریب میرایی $e^{-2x}$ را اضافه کردند.
+</div>
+</section>
+
+<!-- ============================================================ -->
+<section id="ft">
+<h2><span class="num">۵</span> تبدیل فوریه در $x$: میله یا تار بی‌نهایت <span class="tag core">هسته</span></h2>
+<p>وقتی $-\infty<x<\infty$ است، مرزی نداریم؛ به‌جای سری فوریه از <b>تبدیل فوریه نسبت به $x$</b> استفاده می‌کنیم. قرارداد این صفحه (همان قرارداد پاسخ‌نامه‌های تهران؛ آن‌ها به‌جای $i$ گاهی $j$ می‌نویسند):</p>
+$$\hat u(\omega,t)=\int_{-\infty}^{\infty}u(x,t)e^{-i\omega x}dx,\qquad u(x,t)=\frac1{2\pi}\int_{-\infty}^\infty\hat u(\omega,t)e^{i\omega x}d\omega .$$
+<div class="box thm"><div class="bt">خاصیت کلیدی</div>
+اگر $u$ و $u_x$ در $\pm\infty$ صفر شوند، با دو بار جزءبه‌جزء: $\mathcal F\{u_x\}=i\omega\hat u$ و $\mathcal F\{u_{xx}\}=(i\omega)^2\hat u=-\omega^2\hat u$. مشتق نسبت به $t$ دست‌نخورده می‌ماند: $\mathcal F\{u_t\}=\hat u_t$.<br>
+یعنی معادله‌ی پاره‌ای به یک معادله‌ی معمولی در $t$ برای هر $\omega$ تبدیل می‌شود.
+</div>
+<div class="box tip"><div class="bt">یادآوری: دو تبدیل که باید بدانی (جلسه‌ی <a href="session-06.html">۶</a>)</div>
+$$\mathcal F\{e^{-a|x|}\}=\frac{2a}{a^2+\omega^2},\qquad \mathcal F\{e^{-ax^2}\}=\sqrt{\frac\pi a}\,e^{-\omega^2/(4a)}\quad(a>0).$$
+دومی یعنی «گاوسی به گاوسی می‌رود»: هرچه $a$ کوچک‌تر (گاوسی پهن‌تر)، تبدیل باریک‌تر.
+</div>
+
+<h3>معادله‌ی حرارت روی کل خط</h3>
+<div class="box ex"><div class="bt">مثال ۱۱.۳</div>
+$u_t=c^2u_{xx}$، $-\infty<x<\infty$، $u(x,0)=e^{-x^2}$.
+<ol class="steps">
+<li>تبدیل از دو طرف: $\hat u_t=-c^2\omega^2\hat u$. این برای هر $\omega$ یک معادله‌ی مرتبه‌ی اول است: $\hat u(\omega,t)=\hat u(\omega,0)e^{-c^2\omega^2t}$.</li>
+<li>شرط اولیه: $\hat u(\omega,0)=\mathcal F\{e^{-x^2}\}=\sqrt\pi\,e^{-\omega^2/4}$ (فرمول بالا با $a=1$). پس
+$$\hat u=\sqrt\pi\,e^{-\omega^2\left(\frac14+c^2t\right)} .$$</li>
+<li>برگشت: این هم یک گاوسی است. اگر $\frac1{4a}=\frac14+c^2t$ یعنی $a=\frac1{1+4c^2t}$، آن‌گاه $\mathcal F\{e^{-ax^2}\}=\sqrt{\pi/a}\,e^{-\omega^2/(4a)}$. پس $\hat u=\sqrt{a}\cdot\sqrt{\pi/a}\,e^{-\omega^2/(4a)}$ و
+$$\boxed{u(x,t)=\frac{1}{\sqrt{1+4c^2t}}\exp\Big(-\frac{x^2}{1+4c^2t}\Big)}$$
+تپه‌ی دما پهن‌تر و کوتاه‌تر می‌شود ولی مساحت زیرش ثابت می‌ماند (گرما پایسته است). وارسی sympy: $u_t-c^2u_{xx}=0$ و $u(x,0)=e^{-x^2}$ ✓.</li>
+</ol></div>
+<div class="box thm"><div class="bt">فرمول کلی: هسته‌ی حرارت</div>
+برای داده‌ی اولیه‌ی دلخواه $f$، چون $\hat u=\hat f\cdot e^{-c^2\omega^2t}$ و حاصل‌ضرب تبدیل‌ها تبدیلِ <b>پیچش</b> است:
+$$u(x,t)=\frac{1}{2c\sqrt{\pi t}}\int_{-\infty}^\infty f(\xi)\,e^{-\frac{(x-\xi)^2}{4c^2t}}\,d\xi .$$
+تابع $\frac{1}{2c\sqrt{\pi t}}e^{-x^2/(4c^2t)}$ را «هسته‌ی حرارت» می‌گویند (عکس تبدیل $e^{-c^2\omega^2t}$).
+</div>
+
+<h3>معادله‌ی موج روی کل خط</h3>
+<div class="box ex"><div class="bt">مسئله‌ی امتحانی · تهران ۱۴۰۱/۲/۲۵ س۴ (۴ نمره)</div>
+معادله‌ی موج زیر را به کمک تبدیل فوریه حل کنید:
+$$u_{tt}=c^2u_{xx},\quad -\infty<x<\infty,\ t>0;\qquad u(x,0)=e^{-|x|},\quad u_t(x,0)=0,\quad \lim_{x\to\pm\infty}u=0 .$$
+</div>
+<ol class="steps">
+<li>تبدیل: $\hat u_{tt}=c^2(i\omega)^2\hat u$ یعنی $\hat u_{tt}+c^2\omega^2\hat u=0$. معادله‌ی مشخصه $r^2+c^2\omega^2=0$، $r=\pm ic\omega$، پس $\hat u=A(\omega)\cos c\omega t+B(\omega)\sin c\omega t$.</li>
+<li>$\hat u_t(\omega,0)=0\Rightarrow B=0$. $\hat u(\omega,0)=\mathcal F\{e^{-|x|}\}=\frac{2}{1+\omega^2}\Rightarrow A=\frac{2}{1+\omega^2}$.</li>
+<li>$\hat u=\frac{2}{1+\omega^2}\cos(c\omega t)=\frac{2}{1+\omega^2}\cdot\frac{e^{ic\omega t}+e^{-ic\omega t}}{2}$. خاصیت انتقال: ضرب در $e^{-i\omega a}$ یعنی $f(x-a)$. با $a=\mp ct$:
+$$\boxed{u(x,t)=\frac{e^{-|x+ct|}+e^{-|x-ct|}}{2}}$$
+همان جواب دالامبر (جلسه‌ی <a href="session-09.html">۹</a>): دو نیمه‌ی موج اولیه به چپ و راست می‌روند.</li>
+</ol>
+<p class="note"><b>نکته: پاسخ‌نامه‌ی منبع این‌جا اشتباه دارد</b>؛ در خط آخر $e^{|x+ct|}$ (بدون منفی) نوشته که با رشد $x$ منفجر می‌شود و شرط $u\to0$ را نقض می‌کند. درستش $e^{-|x+ct|}$ است.</p>
+</section>
+
+<!-- ============================================================ -->
+<section id="fs">
+<h2><span class="num">۶</span> نیم‌خط: تبدیل فوریه‌ی سینوسی یا کسینوسی؟ <span class="tag core">هسته</span></h2>
+<p>روی $x>0$ با شرط مرزی در $x=0$، تبدیل معمولی فوریه کار نمی‌کند (تابع روی $x<0$ تعریف نشده). به‌جایش:</p>
+$$U_s(\omega,t)=\int_0^\infty u\sin\omega x\,dx,\quad u=\frac2\pi\int_0^\infty U_s\sin\omega x\,d\omega;\qquad U_c=\int_0^\infty u\cos\omega x\,dx,\quad u=\frac2\pi\int_0^\infty U_c\cos\omega x\,d\omega .$$
+<div class="box thm"><div class="bt">قانون انتخاب (از دو بار جزءبه‌جزء)</div>
+$$\mathcal F_s\{u_{xx}\}=-\omega^2U_s+\omega\,u(0,t),\qquad \mathcal F_c\{u_{xx}\}=-\omega^2U_c-u_x(0,t).$$
+پس <b>اگر $u(0,t)$ داده شده (دیریکله) ⇐ سینوسی</b>؛ <b>اگر $u_x(0,t)$ داده شده (نویمان) ⇐ کسینوسی</b>. هرکدام دقیقاً همان کمیتی را لازم دارد که داریم.
+</div>
+<div class="box tip"><div class="bt">یادآوری از صفر: از کجا آمد؟</div>
+جزءبه‌جزء: $\int_0^\infty u_{xx}\sin\omega x\,dx=\big[u_x\sin\omega x\big]_0^\infty-\omega\int_0^\infty u_x\cos\omega x\,dx$. کروشه صفر است ($\sin0=0$ و $u_x\to0$ در بی‌نهایت). دوباره: $\int_0^\infty u_x\cos\omega x\,dx=\big[u\cos\omega x\big]_0^\infty+\omega\int_0^\infty u\sin\omega x\,dx=-u(0,t)+\omega U_s$. پس حاصل $\omega u(0,t)-\omega^2U_s$.
+</div>
+
+<div class="box ex"><div class="bt">مسئله‌ی امتحانی · تهران ۱۳۹۱/۱۰/۱۹ س۱ (۳ نمره)</div>
+مسئله‌ی حرارت در ناحیه‌ی نیمه‌متناهی زیر را با استفاده از تبدیل فوریه‌ی سینوسی حل نمایید.
+$$u_t=4u_{xx},\ x>0;\qquad u(x,0)=e^{-x};\qquad u(0,t)=0 .$$
+</div>
+<ol class="steps">
+<li>شرط $u(0,t)$ داده شده ⇐ سینوسی. تبدیل از دو طرف: $\dfrac{\partial U_s}{\partial t}=4\big(-\omega^2U_s+\omega\cdot0\big)$ ⇒ $U_s=A(\omega)e^{-4\omega^2t}$.</li>
+<li>$A(\omega)=U_s(\omega,0)=\int_0^\infty e^{-x}\sin\omega x\,dx=\dfrac{\omega}{1+\omega^2}$.
+<div class="box tip"><div class="bt">یادآوری: دو انتگرال پرکاربرد</div>
+$\int_0^\infty e^{-ax}\cos\omega x\,dx=\frac{a}{a^2+\omega^2}$ و $\int_0^\infty e^{-ax}\sin\omega x\,dx=\frac{\omega}{a^2+\omega^2}$. سریع‌ترین اثبات: $\int_0^\infty e^{-(a-i\omega)x}dx=\frac1{a-i\omega}=\frac{a+i\omega}{a^2+\omega^2}$؛ بخش حقیقی و موهومی را جدا کن.</div></li>
+<li>برگشت:
+$$\boxed{u(x,t)=\frac2\pi\int_0^\infty\frac{\omega}{1+\omega^2}\,e^{-4\omega^2t}\sin\omega x\,d\omega}$$
+(وارسی عددی: این انتگرال با فرمول بسته‌ی حاصل از توسیع فرد و هسته‌ی حرارت در سه نقطه تا ۱۰ رقم یکی است.)</li>
+</ol>
+
+<div class="box ex"><div class="bt">مثال ۱۱.۴ (نویمان ⇐ کسینوسی؛ از مجموعه‌ی نمونه‌سؤال‌های حل‌شده‌ی PDE، سؤال ۳)</div>
+$u_t=c^2u_{xx}$ برای $x>0$، $u_x(0,t)=0$ (سر میله عایق)، $u(x,0)=1$ برای $0<x<a$ و $0$ برای $x>a$.
+<ol class="steps">
+<li>نویمان ⇐ کسینوسی: $\partial_tU_c=c^2(-\omega^2U_c-0)$ ⇒ $U_c=U_c(\omega,0)e^{-c^2\omega^2t}$.</li>
+<li>$U_c(\omega,0)=\int_0^a\cos\omega x\,dx=\frac{\sin a\omega}{\omega}$.</li>
+<li>$$u(x,t)=\frac2\pi\int_0^\infty\frac{\sin a\omega}{\omega}e^{-c^2\omega^2t}\cos\omega x\,d\omega=\frac12\Big[\operatorname{erf}\frac{a+x}{2c\sqrt t}+\operatorname{erf}\frac{a-x}{2c\sqrt t}\Big],$$
+که شکل دوم از توسیع زوج و هسته‌ی حرارت می‌آید ($\operatorname{erf}z=\frac2{\sqrt\pi}\int_0^ze^{-s^2}ds$). هر دو شکل به‌طور عددی بررسی شدند.</li>
+</ol></div>
+</section>
+
+<!-- ============================================================ -->
+<section id="choose">
+<h2><span class="num">۷</span> کدام روش؟ جدول تصمیم <span class="tag core">هسته</span></h2>
+<div class="tablewrap"><table>
+<tr><th>دامنه و شرط‌ها</th><th>روش</th><th>شکل جواب</th></tr>
+<tr><td>مستطیل، لاپلاس، یک ضلع ناصفر</td><td>جداسازی؛ ویژه‌تابع در جهتِ دو صفر</td><td>$\sum\sin(\cdot)\sinh(\cdot)$</td></tr>
+<tr><td>مستطیل، چند ضلع ناصفر</td><td>برهم‌نهی چند مسئله‌ی یک‌ضلعی</td><td>جمع چند سری</td></tr>
+<tr><td>نوار نیمه‌متناهی، لاپلاس</td><td>جداسازی + کران‌داری</td><td>$\sum B_ne^{-nx}\sin ny$</td></tr>
+<tr><td>ربع صفحه یا نیم‌صفحه، لاپلاس</td><td>انتگرال فوریه (سینوسی/کسینوسی)</td><td>$\int_0^\infty A(\lambda)e^{-\lambda y}\cos\lambda x\,d\lambda$</td></tr>
+<tr><td>نیم‌خط $x>0$، ورودی $u(0,t)=f(t)$، شرط اولیه صفر، عبارت «به کمک تبدیل لاپلاس»</td><td>لاپلاس در $t$</td><td>$e^{-\beta x}f(t-\alpha x)H(t-\alpha x)$</td></tr>
+<tr><td>کل خط $-\infty<x<\infty$</td><td>فوریه در $x$</td><td>هسته‌ی حرارت / دالامبر</td></tr>
+<tr><td>نیم‌خط، $u(0,t)$ داده شده</td><td>فوریه‌ی سینوسی</td><td>$\frac2\pi\int U_s\sin\omega x$</td></tr>
+<tr><td>نیم‌خط، $u_x(0,t)$ داده شده</td><td>فوریه‌ی کسینوسی</td><td>$\frac2\pi\int U_c\cos\omega x$</td></tr>
+</table></div>
+</section>
+
+<!-- ============================================================ -->
+<section id="mistakes">
+<h2><span class="num">۸</span> دام‌های رایج <span class="tag exam">امتحانی</span></h2>
+<div class="box mistake"><div class="bt">دام ۱: ویژه‌تابع را در جهت اشتباه گرفتن</div>
+ویژه‌تابع‌های $\sin/\cos$ همیشه در جهتی هستند که <b>هر دو</b> شرطش صفر است. در مسئله‌ی ۱۴۰۴/۲/۹ این جهت $y$ است (نه $x$). اگر جهت را اشتباه بگیری، به $\sin$ در جهت $x$ می‌رسی و کران‌داری خراب می‌شود.</div>
+<div class="box mistake"><div class="bt">دام ۲: $\sinh$ را برای بازه‌ی بی‌کران نگه داشتن</div>
+$\sinh nx$ کران‌دار نیست. برای $x\to\infty$ فقط $e^{-nx}$ مجاز است.</div>
+<div class="box mistake"><div class="bt">دام ۳: فراموش کردن تقسیم بر $\sinh(\dots)$</div>
+در مستطیل، ضریب بسط داده برابر $c_n\sinh\frac{n\pi b}{a}$ است، نه خود $c_n$. جواب نهایی کسری مثل $\dfrac{\sinh(n\pi y/a)}{\sinh(n\pi b/a)}$ دارد (صورت: متغیر، مخرج: مقدار روی مرز).</div>
+<div class="box mistake"><div class="bt">دام ۴: جابه‌جا کردن سینوسی و کسینوسی روی نیم‌خط</div>
+دیریکله ($u(0,t)$) ⇐ سینوسی؛ نویمان ($u_x(0,t)$) ⇐ کسینوسی. اگر اشتباه بگیری، در فرمول تبدیل $u_{xx}$ کمیتی ظاهر می‌شود که نداری.</div>
+<div class="box mistake"><div class="bt">دام ۵: تأخیر را بدون $H$ نوشتن</div>
+عکس $e^{-as}F(s)$ برابر $f(t-a)H(t-a)$ است، نه $f(t-a)$. بدون $H$ جواب در $t<5x$ ناصفر می‌شود و شرط اولیه‌ی صفر نقض می‌شود.</div>
+<div class="box mistake"><div class="bt">دام ۶: علامت در شرط کران‌داری لاپلاس</div>
+در $W=Ae^{-(5s+2)x}+Be^{(5s+2)x}$ این $B$ است که صفر می‌شود (جمله‌ی رشدکننده)، نه $A$.</div>
+</section>
+
+<!-- ============================================================ -->
+<section id="ex">
+<h2><span class="num">۹</span> تمرین‌ها</h2>
+<div class="exercise"><div class="et">تمرین ۱ <span class="lvl">· سطح ۲ · تهران ۱۳۹۲/۳/۱۲</span></div>
+معادله‌ی لاپلاس را در ربع اول ($x\ge0$، $y\ge0$) حل کنید؛ $|u|$ کران‌دار است و
+$$u_x(0,y)=0,\qquad u(x,0)=f(x)=\begin{cases}1-x,&0<x<1\\0,&x>1.\end{cases}$$
+<details><summary>راه‌حل</summary>
+<ol>
+<li>$u=XY$: $\frac{X''}{X}=-\frac{Y''}{Y}=-\lambda^2$. $X=c_1\cos\lambda x+c_2\sin\lambda x$؛ $X'(0)=0\Rightarrow c_2=0$. $Y=c_3e^{\lambda y}+c_4e^{-\lambda y}$؛ کران‌داری ⇒ $c_3=0$.</li>
+<li>چون $x$ تا بی‌نهایت می‌رود، $\lambda$ گسسته نیست و به‌جای سری <b>انتگرال</b> داریم (جلسه‌ی <a href="session-05.html">۵</a>): $u=\int_0^\infty A(\lambda)e^{-\lambda y}\cos\lambda x\,d\lambda$.</li>
+<li>در $y=0$: $f(x)=\int_0^\infty A(\lambda)\cos\lambda x\,d\lambda$، پس $A$ ضریب انتگرال فوریه‌ی کسینوسی است:
+$A(\lambda)=\frac2\pi\int_0^1(1-x)\cos\lambda x\,dx$. جزءبه‌جزء: $\int_0^1(1-x)\cos\lambda x\,dx=\Big[\frac{(1-x)\sin\lambda x}{\lambda}\Big]_0^1+\frac1\lambda\int_0^1\sin\lambda x\,dx=0+\frac{1-\cos\lambda}{\lambda^2}$.</li>
+<li>$$u(x,y)=\frac2\pi\int_0^\infty\frac{1-\cos\lambda}{\lambda^2}e^{-\lambda y}\cos\lambda x\,d\lambda .$$</li></ol>
+</details></div>
+
+<div class="exercise"><div class="et">تمرین ۲ <span class="lvl">· سطح ۱ · در سبک تهران ۱۴۰۴/۲/۹</span></div>
+همان نوار $x\ge0$، $0\le y\le\pi$ با $u(x,0)=u(x,\pi)=0$ ولی $u(0,y)=1$ برای همه‌ی $y$. جواب کران‌دار؟
+<details><summary>راه‌حل</summary>
+مراحل دقیقاً مثل بخش ۳: $u=\sum B_ne^{-nx}\sin ny$ و $B_n=\frac2\pi\int_0^\pi\sin ny\,dy=\frac{2(1-(-1)^n)}{n\pi}$، یعنی $\frac4{n\pi}$ برای $n$ فرد و $0$ برای زوج:
+$$u=\frac4\pi\sum_{n\ \mathrm{odd}}\frac{e^{-nx}\sin ny}{n}.$$
+</details></div>
+
+<div class="exercise"><div class="et">تمرین ۳ <span class="lvl">· سطح ۲</span></div>
+در مربع واحد: $u_{xx}+u_{yy}=0$، $u(0,y)=0$، $u(x,0)=u(x,1)=0$، $u(1,y)=y(1-y)$.
+<details><summary>راه‌حل</summary>
+ضلع ناصفر راست است ⇒ ویژه‌تابع در $y$: $u=\sum d_n\sin n\pi y\sinh n\pi x$. در $x=1$: $d_n\sinh n\pi=2\int_0^1y(1-y)\sin n\pi y\,dy$. با دو بار جزءبه‌جزء این انتگرال $\frac{4(1-(-1)^n)}{n^3\pi^3}$ است ($\frac{8}{n^3\pi^3}$ برای فرد، صفر برای زوج؛ با sympy وارسی شد). پس
+$$u=\frac8{\pi^3}\sum_{n\ \mathrm{odd}}\frac{\sinh n\pi x}{n^3\sinh n\pi}\sin n\pi y .$$
+</details></div>
+
+<div class="exercise"><div class="et">تمرین ۴ <span class="lvl">· سطح ۲ · در سبک تهران ۱۴۰۳/۹/۱</span></div>
+به کمک تبدیل لاپلاس: $w_{xx}-w_{tt}-2w_t=w$، $x,t\ge0$، $w(x,0)=w_t(x,0)=0$، $w(0,t)=\sin t$، جواب کران‌دار.
+<details><summary>راه‌حل</summary>
+$W_{xx}-(s^2+2s+1)W=0$ و $s^2+2s+1=(s+1)^2$. کران‌داری: $W=Ae^{-(s+1)x}$ و $A=\frac{1}{s^2+1}$. پس $W=e^{-x}\big[e^{-xs}\frac{1}{s^2+1}\big]$ و
+$$w=e^{-x}\sin(t-x)\,H(t-x).$$
+وارسی: برای $t>x$، $w_{xx}-w_{tt}-2w_t-w=0$ (sympy).
+</details></div>
+
+<div class="exercise"><div class="et">تمرین ۵ <span class="lvl">· سطح ۱</span></div>
+با تبدیل لاپلاس: $u_{tt}=4u_{xx}$، $x>0$، شرط‌های اولیه صفر و $u(0,t)=t$.
+<details><summary>راه‌حل</summary>
+$s^2U=4U_{xx}$ ⇒ $U=Ae^{-sx/2}$، $A=\frac1{s^2}$. پس $u=\big(t-\frac x2\big)H\big(t-\frac x2\big)$.
+</details></div>
+
+<div class="exercise"><div class="et">تمرین ۶ <span class="lvl">· سطح ۲</span></div>
+$u_t=u_{xx}$ برای $x>0$، $u_x(0,t)=0$، $u(x,0)=e^{-x}$. جواب را به شکل انتگرال بنویس.
+<details><summary>راه‌حل</summary>
+نویمان ⇒ کسینوسی. $\partial_tU_c=-\omega^2U_c$ ⇒ $U_c=U_c(\omega,0)e^{-\omega^2t}$ و $U_c(\omega,0)=\int_0^\infty e^{-x}\cos\omega x\,dx=\frac{1}{1+\omega^2}$. پس
+$$u=\frac2\pi\int_0^\infty\frac{e^{-\omega^2t}\cos\omega x}{1+\omega^2}\,d\omega .$$
+</details></div>
+
+<div class="exercise"><div class="et">تمرین ۷ <span class="lvl">· سطح ۳</span></div>
+مستطیل $0<x<\pi$، $0<y<1$ با $u(0,y)=0$، $u_x(\pi,y)=0$، $u(x,1)=0$ و $u(x,0)=\sin\frac x2+2\sin\frac{5x}{2}$.
+<details><summary>راه‌حل</summary>
+ویژه‌تابع در $x$ با $X(0)=0$، $X'(\pi)=0$: $X=\sin kx$ و $\cos k\pi=0$ ⇒ $k=\frac{2n-1}{2}$. ضلع ناصفر پایین است ⇒ $\sinh\big(k(1-y)\big)$ که در $y=1$ صفر است:
+$u=\sum c_n\sin k_nx\sinh k_n(1-y)$. در $y=0$ تطبیق: $k=\frac12$ و $k=\frac52$.
+$$u=\frac{\sinh\frac{1-y}{2}}{\sinh\frac12}\sin\frac x2+\frac{2\sinh\frac{5(1-y)}{2}}{\sinh\frac52}\sin\frac{5x}2 .$$
+(وارسی sympy: معادله و هر چهار شرط ✓.)
+</details></div>
+
+<div class="exercise"><div class="et">تمرین ۸ <span class="lvl">· سطح ۲</span></div>
+با تبدیل فوریه: $u_t=u_{xx}$ روی کل خط، $u(x,0)=e^{-x^2/2}$.
+<details><summary>راه‌حل</summary>
+$\hat u(\omega,0)=\sqrt{2\pi}e^{-\omega^2/2}$ ($a=\frac12$)، $\hat u=\sqrt{2\pi}e^{-\omega^2(\frac12+t)}$. با $\frac1{4a}=\frac12+t$ یعنی $a=\frac1{2+4t}$:
+$$u=\frac{1}{\sqrt{1+2t}}\exp\Big(-\frac{x^2}{2(1+2t)}\Big).$$
+(همان فرمول مثال ۱۱.۳ با مقیاس دیگر؛ مستقیم: $u_t=u_{xx}$ برقرار است.)
+</details></div>
+</section>
+
+<!-- ============================================================ -->
+<section id="sheet">
+<h2><span class="num">۱۰</span> برگه‌ی فرمول این جلسه</h2>
+<div class="box thm"><div class="bt">از حفظ</div><ol>
+<li>لاپلاس: ویژه‌تابع در جهتِ دو شرط صفر؛ جهت دیگر $\sinh$ (محدود) یا $e^{-kx}$ (بی‌کران).</li>
+<li>مستطیل، ضلع بالا ناصفر: $u=\sum c_n\sin\frac{n\pi x}a\sinh\frac{n\pi y}a$، $c_n=\frac{2}{a\sinh(n\pi b/a)}\int_0^af\sin\frac{n\pi x}a dx$.</li>
+<li>چند ضلع ناصفر ⇐ برهم‌نهی.</li>
+<li>لاپلاس در $t$: $\mathcal L\{u_t\}=sU-u(x,0)$، $\mathcal L\{u_{tt}\}=s^2U-su(x,0)-u_t(x,0)$؛ $e^{-as}F(s)\leftrightarrow f(t-a)H(t-a)$.</li>
+<li>فوریه در $x$: $\mathcal F\{u_{xx}\}=-\omega^2\hat u$؛ $\mathcal F\{e^{-ax^2}\}=\sqrt{\pi/a}\,e^{-\omega^2/4a}$؛ $\mathcal F\{e^{-a|x|}\}=\frac{2a}{a^2+\omega^2}$.</li>
+<li>سینوسی: $\mathcal F_s\{u_{xx}\}=-\omega^2U_s+\omega u(0,t)$؛ کسینوسی: $\mathcal F_c\{u_{xx}\}=-\omega^2U_c-u_x(0,t)$؛ برگشت هر دو با $\frac2\pi\int_0^\infty$.</li>
+<li>$\int_0^\infty e^{-ax}\cos\omega x=\frac{a}{a^2+\omega^2}$، $\int_0^\infty e^{-ax}\sin\omega x=\frac{\omega}{a^2+\omega^2}$.</li></ol></div>
+</section>
+
+<section id="quiz">
+<h2><span class="num">۱۱</span> تست</h2>
+<div class="quiz"></div>
+</section>
+</main>
+<script>
+const R=String.raw;
+window.QUIZ=[
+ {q:R`در مستطیل $0<x<\pi,\ 0<y<1$ با $u(0,y)=u(\pi,y)=0$ و $u(x,0)=0$، شکل جواب کدام است؟`, o:[R`$\sum c_n\sin nx\,\sinh ny$`,R`$\sum c_n\sinh nx\,\sin ny$`,R`$\sum c_n\sin nx\,e^{ny}$`,R`$\sum c_n\cos nx\,\cosh ny$`], a:0, e:R`ویژه‌تابع در $x$ (دو صفر)، و $\sinh ny$ چون $u(x,0)=0$.`},
+ {q:R`در نوار $x\ge0,\ 0\le y\le\pi$ با جواب کران‌دار، تابع $x$ کدام است؟`, o:[R`$e^{-nx}$`,R`$\sinh nx$`,R`$\cosh nx$`,R`$e^{nx}$`], a:0, e:R`فقط $e^{-nx}$ وقتی $x\to\infty$ کران‌دار است.`},
+ {q:R`در مسئله‌ی ۱۴۰۴/۲/۹، ضریب $B_4$ چقدر است؟`, o:[R`$0$`,R`$\frac{1}{2\pi}$`,R`$-\frac{1}{\pi}$`,R`$\frac{2}{\pi}$`], a:0, e:R`$\cos2\pi-\cos4\pi=1-1=0$.`},
+ {q:R`$\mathcal L^{-1}\Big\{\frac{s}{s^2+1}e^{-3s}\Big\}$ برابر است با`, o:[R`$\cos(t-3)H(t-3)$`,R`$\cos(t)H(t-3)$`,R`$e^{-3t}\cos t$`,R`$\cos(t+3)$`], a:0, e:R`قضیه‌ی انتقال در زمان.`},
+ {q:R`در $w_{xx}-25w_{tt}-20w_t=4w$ پس از تبدیل لاپلاس، ضریب $W$ چیست؟`, o:[R`$(5s+2)^2$`,R`$(5s-2)^2$`,R`$25s^2+4$`,R`$(25s+2)^2$`], a:0, e:R`$25s^2+20s+4=(5s+2)^2$.`},
+ {q:R`روی نیم‌خط با شرط $u_x(0,t)=0$ کدام تبدیل؟`, o:[`فوریه‌ی کسینوسی`,`فوریه‌ی سینوسی`,`فوریه‌ی معمولی`,`هیچ‌کدام`], a:0, e:R`$\mathcal F_c\{u_{xx}\}=-\omega^2U_c-u_x(0,t)$ دقیقاً $u_x(0,t)$ را لازم دارد.`},
+ {q:R`$\mathcal F\{u_{xx}\}$ با قرارداد $\hat u=\int u e^{-i\omega x}dx$:`, o:[R`$-\omega^2\hat u$`,R`$\omega^2\hat u$`,R`$i\omega\hat u$`,R`$-i\omega\hat u$`], a:0, e:R`$(i\omega)^2=-\omega^2$.`},
+ {q:R`جواب $u_t=u_{xx}$ روی کل خط با $u(x,0)=e^{-x^2}$ در $x=0$ و زمان $t$:`, o:[R`$\frac{1}{\sqrt{1+4t}}$`,R`$e^{-4t}$`,R`$\frac{1}{1+4t}$`,R`$1$`], a:0, e:R`$u=\frac1{\sqrt{1+4t}}e^{-x^2/(1+4t)}$.`},
+];
+window.PAGE_INIT=function(ML){
+  const el=document.getElementById("w-strip"); if(!el) return; const {h,slider,css,Plot}=ML;
+  let X=0.05, N=20;
+  el.innerHTML='<div class="wt">🔧 ابزار: جواب نوار نیمه‌متناهی (۱۴۰۴/۲/۹ س۴)</div><div class="wd">نمودار $u(x_0,y)$ بر حسب $y\\in[0,\\pi]$ برای یک $x_0$ ثابت. خاکستری: داده‌ی پله‌ای روی $x=0$. با بزرگ شدن $x_0$ ببین چطور پله صاف و کوچک می‌شود.</div>';
+  const cv=h("canvas",{class:"wide"}); el.append(cv); const c=h("div",{class:"controls"}); el.append(c); const out=h("div",{class:"readout"}); el.append(out);
+  c.append(slider("x₀",0,2,0.01,X,v=>{X=v;draw();}), slider("N (تعداد جمله)",1,200,1,N,v=>{N=v;draw();}));
+  const B=n=>2*(Math.cos(n*Math.PI/2)-Math.cos(n*Math.PI))/(n*Math.PI);
+  function u(x,y){ let s=0; for(let n=1;n<=N;n++) s+=B(n)*Math.exp(-n*x)*Math.sin(n*y); return s; }
+  function draw(){
+    const P=new Plot(cv,[0,Math.PI],[-0.25,1.25]); P.axes("y","u",{xstep:Math.PI/4,xfmt:v=>(v/Math.PI).toFixed(2)+"π"});
+    P.line([[0,0],[Math.PI/2,0]],css("--ink-3"),2); P.line([[Math.PI/2,1],[Math.PI,1]],css("--ink-3"),2);
+    const pts=[]; for(let i=0;i<=600;i++){ const y=Math.PI*i/600; pts.push([y,u(X,y)]); }
+    P.line(pts,css("--plot-c1"),2);
+    out.textContent="u(x₀, π/2) = "+u(X,Math.PI/2).toFixed(4)+"   ·   u(x₀, 3π/4) = "+u(X,3*Math.PI/4).toFixed(4);
+  }
+  ML.onResize(el,draw); draw();
+};
+</script>
+</body>
+</html>

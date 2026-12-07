@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>جلسه ۳ · سری فوریه: دوره‌ی 2π و 2L، ضرایب، همگرایی، توابع نمودار‌دار</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css"><link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/katex/katex.min.js"></script><script defer src="assets/katex/auto-render.min.js"></script><script defer src="assets/app.js"></script>
+<style>main{contain:paint}.tablewrap{contain:paint}.topbar a.home{min-width:0;overflow:hidden;text-overflow:ellipsis}</style>
+</head>
+<body data-session="3">
+<main>
+<section class="hero">
+  <div class="kicker">جلسه‌ی ۳ · بخش ب: سری، انتگرال و تبدیل فوریه</div>
+  <h1>سری فوریه: دوره‌ی $2\pi$ و $2L$، ضرایب، همگرایی و توابعی که با نمودار داده می‌شوند</h1>
+  <p class="lead">سؤال ۱ تقریباً همه‌ی میان‌ترم‌های دانشگاه تهران با جمله‌ی «سری فوریه‌ی تابع زیر را به‌دست آورید» شروع می‌شود. این جلسه همین قسمت را کامل یاد می‌دهد: تابع متناوب چیست، چرا سینوس و کسینوس‌ها «بر هم عمود»اند، فرمول ضرایب از کجا می‌آید، زوج و فرد بودن چطور نصف کار را حذف می‌کند، دوره‌ی دلخواه $T=2L$ و تابعی که فقط نمودارش را داده‌اند، و این‌که سری در نقطه‌ی پرش به چه عددی می‌رسد. قسمت دوم سؤال‌ها (محاسبه‌ی سری عددی و پارسوال) موضوع جلسه‌ی ۴ است.</p>
+  <div class="meta"><span>⏱ زمان پیشنهادی: ۱۲۰ دقیقه</span><span>📚 منبع: میان‌ترم‌های دانشگاه تهران ۱۳۸۹ تا ۱۴۰۴</span></div>
+  <div class="goals"><b>بعد از این جلسه باید بتوانی:</b><ul>
+    <li>برای هر تابع تکه‌ای روی یک دوره، $a_0$، $a_n$ و $b_n$ را با انتگرال جزءبه‌جزء بدون اشتباه حساب کنی.</li>
+    <li>با زوج یا فرد بودن، قبل از هر محاسبه نیمی از ضرایب را صفر کنی و حالت خاص $n=1$ را جا نیندازی.</li>
+    <li>تابعی را که با نمودار و دوره‌ی $T$ داده شده به فرمول تبدیل کنی و سری‌اش را بنویسی.</li>
+    <li>با قضیه‌ی دیریکله بگویی سری در هر نقطه (از جمله نقطه‌ی پرش و دو سر بازه) به چه عددی همگراست.</li>
+    <li>سری $x\sin x$، $x\cos x$، $\cosh(ax)$ و $\cos(\alpha x)$ را که بارها در امتحان آمده‌اند بلد باشی.</li></ul></div>
+  <nav class="toc"></nav>
+</section>
+
+<section id="idea">
+<h2><span class="num">۱</span> ایده: تابع متناوب و دستگاه مثلثاتی <span class="tag core">هسته</span></h2>
+<p>تابع $f$ را <b>متناوب با دوره‌ی $T$</b> می‌گوییم اگر برای همه‌ی $x$ داشته باشیم $f(x+T)=f(x)$؛ یعنی نمودارش هر $T$ واحد عیناً تکرار شود. $\sin x$ و $\cos x$ دوره‌ی $2\pi$ دارند. $\sin(nx)$ و $\cos(nx)$ (با $n$ طبیعی) $n$ بار سریع‌تر نوسان می‌کنند و دوره‌شان $\frac{2\pi}{n}$ است؛ پس $2\pi$ هم یک دوره‌ی آن‌هاست (چون $n$ تا دوره‌ی کوچک کنار هم می‌شود $2\pi$).</p>
+<p>ایده‌ی فوریه: <b>هر</b> تابع معقولِ متناوب با دوره‌ی $2\pi$ را می‌شود به شکل مجموع بی‌نهایت سینوس و کسینوس نوشت:</p>
+$$f(x)=a_0+\sum_{n=1}^{\infty}\big(a_n\cos nx+b_n\sin nx\big).$$
+<p>$a_0$ «سطح میانگین» تابع است و هر جفت $a_n,b_n$ می‌گوید چقدر از «نُت» با فرکانس $n$ در تابع هست. کار ما در امتحان: پیدا کردن این اعداد.</p>
+
+<div class="box tip"><div class="bt">یادآوری از صفر: تبدیل ضرب به جمع</div>
+از فرمول‌های $\cos(A\pm B)=\cos A\cos B\mp\sin A\sin B$ و $\sin(A\pm B)=\sin A\cos B\pm\cos A\sin B$ با جمع و تفریق به‌دست می‌آید:
+$$\cos A\cos B=\tfrac12\big[\cos(A-B)+\cos(A+B)\big],\qquad \sin A\sin B=\tfrac12\big[\cos(A-B)-\cos(A+B)\big],$$
+$$\sin A\cos B=\tfrac12\big[\sin(A+B)+\sin(A-B)\big].$$
+این سه فرمول در این جلسه بارها به کار می‌روند (مثلاً در $x\sin x\cos nx$). همچنین برای عدد صحیح $k\neq0$: $\int_{-\pi}^{\pi}\cos kx\,dx=\frac{\sin kx}{k}\Big|_{-\pi}^{\pi}=0$ و $\int_{-\pi}^{\pi}\sin kx\,dx=0$ (مساحت مثبت و منفی یک دوره‌ی کامل هم را خنثی می‌کنند). جزئیات بیشتر در <a href="session-01.html">جلسه‌ی ۱</a>.
+</div>
+
+<div class="box thm"><div class="bt">قضیه‌ی ۳.۱ (تعامد)</div>
+برای اعداد طبیعی $m,n$:
+$$\int_{-\pi}^{\pi}\cos mx\cos nx\,dx=\begin{cases}0& m\ne n\\ \pi & m=n\end{cases},\qquad \int_{-\pi}^{\pi}\sin mx\sin nx\,dx=\begin{cases}0& m\ne n\\ \pi & m=n\end{cases},\qquad \int_{-\pi}^{\pi}\sin mx\cos nx\,dx=0.$$
+به‌علاوه $\int_{-\pi}^{\pi}1\cdot\cos nx\,dx=\int_{-\pi}^{\pi}1\cdot\sin nx\,dx=0$ و $\int_{-\pi}^{\pi}1\,dx=2\pi$.
+</div>
+<div class="box proof"><div class="bt">چرا؟</div>
+مثلاً برای $m\ne n$: $\cos mx\cos nx=\frac12[\cos(m-n)x+\cos(m+n)x]$ و هر دو جمله انتگرال صفر دارند چون $m-n\ne0$ و $m+n\ne0$. برای $m=n$: $\cos^2nx=\frac12[1+\cos2nx]$ و انتگرالش $\frac12\cdot2\pi=\pi$. بقیه هم همین‌طور.
+</div>
+<p>معنی تعامد: مثل بردارهای $\vec i,\vec j,\vec k$ که ضرب داخلی دوبه‌دوشان صفر است. اگر «ضرب داخلی» دو تابع را $\int_{-\pi}^{\pi}fg\,dx$ بگیریم، سینوس‌ها و کسینوس‌ها دوبه‌دو عمودند، و برای پیدا کردن «مؤلفه‌ی» $f$ در راستای $\cos nx$ کافی است $f$ را در $\cos nx$ ضرب و انتگرال بگیریم (همان کاری که برای مؤلفه‌ی $x$ یک بردار می‌کنیم: ضرب داخلی با $\vec i$).</p>
+</section>
+
+<section id="coef">
+<h2><span class="num">۲</span> فرمول ضرایب برای دوره‌ی $2\pi$ <span class="tag core">هسته</span> <span class="tag exam">امتحانی</span></h2>
+
+<div class="box ex"><div class="bt">مسئله‌ی امتحانی · میان‌ترم دانشگاه تهران ۱۴۰۱/۲/۲۵، سؤال ۲</div>
+اگر سری فوریه‌ی تابع
+$$f(x)=\begin{cases}2x+1,& 0<x<\pi\\ 4-2x,& \pi<x<2\pi\end{cases}$$
+با دوره‌ی تناوب $T=2\pi$ به صورت $a_0+\sum(a_n\cos nx+b_n\sin nx)$ باشد، حاصل سری $\sum_{n=1}^\infty(-1)^{n+1}a_n$ را به‌دست آورید. (راهنمایی: $\sum_{n\ \text{odd}}\frac1{n^2}=\frac{\pi^2}{8}$.)
+</div>
+
+<h3>نظریه‌ی لازم: ضرایب از کجا می‌آیند؟</h3>
+<p>دو طرف $f(x)=a_0+\sum(a_n\cos nx+b_n\sin nx)$ را از $-\pi$ تا $\pi$ انتگرال بگیر. طبق قضیه‌ی ۳.۱ همه‌ی جمله‌های سینوس و کسینوس صفر می‌شوند و فقط $\int a_0\,dx=2\pi a_0$ می‌ماند. حالا دو طرف را در $\cos kx$ ضرب و انتگرال بگیر: از کل مجموع فقط جمله‌ی $n=k$ زنده می‌ماند و $\pi a_k$ می‌دهد. با $\sin kx$ هم $\pi b_k$. نتیجه:</p>
+<div class="box thm"><div class="bt">قضیه‌ی ۳.۲ (ضرایب فوریه، دوره‌ی $2\pi$)</div>
+$$a_0=\frac{1}{2\pi}\int_{-\pi}^{\pi}f(x)\,dx,\qquad a_n=\frac1\pi\int_{-\pi}^{\pi}f(x)\cos nx\,dx,\qquad b_n=\frac1\pi\int_{-\pi}^{\pi}f(x)\sin nx\,dx.$$
+چون همه‌چیز دوره‌ی $2\pi$ دارد، به‌جای $[-\pi,\pi]$ می‌توانی روی <b>هر بازه‌ای به طول $2\pi$</b> انتگرال بگیری، مثلاً $[0,2\pi]$. هر بازه‌ای که تابع در آن داده شده، همان را بردار.
+</div>
+<div class="box warn"><div class="bt">⚠ قرارداد $a_0$</div>
+در سؤال‌های تهران سری به شکل $a_0+\sum\cdots$ نوشته می‌شود، پس $a_0$ <b>میانگین</b> تابع است (ضریب $\frac1{2\pi}$). در بعضی کتاب‌ها $\frac{a_0}{2}+\sum\cdots$ می‌نویسند و آن‌جا $a_0=\frac1\pi\int f$. هر کدام را بنویسی، با همان تا آخر برو. این جزوه همیشه قرارداد تهران را به کار می‌برد.
+</div>
+
+<div class="box tip"><div class="bt">یادآوری از صفر: انتگرال جزءبه‌جزء و دو فرمول آماده</div>
+قاعده: $\int u\,dv=uv-\int v\,du$. برای $\int x\cos nx\,dx$ بگیر $u=x$ ($du=dx$) و $dv=\cos nx\,dx$ ($v=\frac{\sin nx}{n}$):
+$$\int x\cos nx\,dx=\frac{x\sin nx}{n}-\int\frac{\sin nx}{n}dx=\frac{x\sin nx}{n}+\frac{\cos nx}{n^2}.$$
+به همین ترتیب
+$$\int x\sin nx\,dx=-\frac{x\cos nx}{n}+\frac{\sin nx}{n^2}.$$
+این دو را حفظ کن؛ نصف سؤال‌های فصل با این دو تمام می‌شوند. برای چندجمله‌ای درجه‌ی بالاتر (مثل $x^2$) روش «جدولی» را به کار ببر: $u$ را پشت سر هم مشتق بگیر، $dv$ را پشت سر هم انتگرال، و حاصل‌ضرب‌های قطری را با علامت‌های $+,-,+,\dots$ جمع کن.
+</div>
+<div class="box tip"><div class="bt">یادآوری از صفر: $\cos n\pi$ و $\sin n\pi$</div>
+روی دایره‌ی مثلثاتی، زاویه‌ی $n\pi$ یعنی $n$ نیم‌دور. بعد از تعداد زوج نیم‌دور به نقطه‌ی $(1,0)$ و بعد از تعداد فرد به $(-1,0)$ می‌رسیم. پس
+$$\sin n\pi=0,\qquad \cos n\pi=(-1)^n,\qquad \cos 2n\pi=1,\qquad (-1)^n-1=\begin{cases}0&n\ \text{even}\\-2&n\ \text{odd}\end{cases}.$$
+</div>
+
+<div class="box ex"><div class="bt">حل کامل · تهران ۱۴۰۱/۲/۲۵ س۲</div>
+<ol>
+<li><b>بازه:</b> تابع روی $[0,2\pi]$ داده شده؛ پس همه‌ی انتگرال‌ها را روی $[0,2\pi]$ می‌گیریم و آن را دو تکه می‌کنیم: $(0,\pi)$ و $(\pi,2\pi)$.</li>
+<li><b>$a_0$:</b> $\int_0^\pi(2x+1)dx=\big[x^2+x\big]_0^\pi=\pi^2+\pi$ و $\int_\pi^{2\pi}(4-2x)dx=\big[4x-x^2\big]_\pi^{2\pi}=(8\pi-4\pi^2)-(4\pi-\pi^2)=4\pi-3\pi^2$. پس
+$$a_0=\frac{1}{2\pi}\big(\pi^2+\pi+4\pi-3\pi^2\big)=\frac{5\pi-2\pi^2}{2\pi}=\frac52-\pi.$$</li>
+<li><b>تکه‌ی اول $a_n$:</b> با جزءبه‌جزء ($u=2x+1$، $dv=\cos nx\,dx$):
+$$\int_0^\pi(2x+1)\cos nx\,dx=\Big[\frac{(2x+1)\sin nx}{n}+\frac{2\cos nx}{n^2}\Big]_0^\pi=0+\frac{2\big((-1)^n-1\big)}{n^2}.$$
+(جمله‌ی سینوسی در $0$ و $\pi$ صفر است.)</li>
+<li><b>تکه‌ی دوم:</b> با $u=4-2x$ ($du=-2dx$):
+$$\int_\pi^{2\pi}(4-2x)\cos nx\,dx=\Big[\frac{(4-2x)\sin nx}{n}-\frac{2\cos nx}{n^2}\Big]_\pi^{2\pi}=-\frac{2}{n^2}\big(1-(-1)^n\big)=\frac{2\big((-1)^n-1\big)}{n^2}.$$</li>
+<li><b>جمع:</b> $a_n=\frac1\pi\cdot\frac{4\big((-1)^n-1\big)}{n^2}$، یعنی
+$$a_n=\begin{cases}0& n\ \text{even}\\ -\dfrac{8}{\pi n^2}& n\ \text{odd}\end{cases}.$$</li>
+<li><b>سری خواسته‌شده:</b> جمله‌های زوج صفرند. برای $n$ فرد، $n+1$ زوج است و $(-1)^{n+1}=1$. پس
+$$\sum_{n=1}^\infty(-1)^{n+1}a_n=\sum_{n\ \text{odd}}a_n=-\frac8\pi\sum_{n\ \text{odd}}\frac1{n^2}=-\frac8\pi\cdot\frac{\pi^2}8=\boxed{-\pi}.$$</li>
+</ol>
+برای کامل بودن (در این سؤال لازم نبود): با همین روش $b_n=\frac{(4\pi-3)\big(1-(-1)^n\big)}{\pi n}$. در بخش ۵ همین جواب $-\pi$ را بدون راهنمایی و فقط با قضیه‌ی دیریکله دوباره به‌دست می‌آوریم.
+</div>
+</section>
+
+<section id="parity">
+<h2><span class="num">۳</span> زوج و فرد: نصف کار را قبل از شروع حذف کن <span class="tag core">هسته</span> <span class="tag exam">امتحانی</span></h2>
+
+<div class="box ex"><div class="bt">مسئله‌ی امتحانی · میان‌ترم دانشگاه تهران ۱۳۹۱/۸/۲۵، سؤال ۱ (عین همین تابع: ۱۳۸۹/۳/۲۰ و ۱۳۹۱/۱/۲۴)</div>
+سری فوریه‌ی تابع $f(x)=x\sin x$ را در بازه‌ی $-\pi\le x\le\pi$ (با $T=2\pi$) به‌دست آورید.
+</div>
+
+<div class="box tip"><div class="bt">یادآوری از صفر: زوج و فرد</div>
+$f$ <b>زوج</b> است اگر $f(-x)=f(x)$ (نمودار نسبت به محور $y$ قرینه است؛ مثل $x^2$، $\cos x$، $|x|$، $\cosh x$). $f$ <b>فرد</b> است اگر $f(-x)=-f(x)$ (قرینه نسبت به مبدأ؛ مثل $x$، $x^3$، $\sin x$، $\sinh x$).
+<br>قاعده‌ی ضرب مثل علامت‌ها: زوج×زوج=زوج، فرد×فرد=زوج، زوج×فرد=فرد. پس $x\sin x$ (فرد×فرد) زوج است و $x\cos x$ (فرد×زوج) فرد.
+<br>انتگرال روی بازه‌ی قرینه: اگر $g$ فرد باشد $\int_{-a}^{a}g=0$؛ اگر زوج باشد $\int_{-a}^{a}g=2\int_0^a g$.
+</div>
+<div class="box thm"><div class="bt">قضیه‌ی ۳.۳ (میان‌بُر زوج/فرد)</div>
+اگر $f$ <b>زوج</b> باشد، $f\sin nx$ فرد است پس $b_n=0$ و
+$$a_0=\frac1\pi\int_0^\pi f\,dx,\qquad a_n=\frac2\pi\int_0^\pi f\cos nx\,dx$$ (سری فقط کسینوسی است.)
+اگر $f$ <b>فرد</b> باشد، $a_0=a_n=0$ و
+$$b_n=\frac2\pi\int_0^\pi f\sin nx\,dx$$ (سری فقط سینوسی است.)
+</div>
+
+<div class="box ex"><div class="bt">حل کامل · تهران ۱۳۹۱/۸/۲۵ س۱: $x\sin x$</div>
+<ol>
+<li><b>تقارن:</b> $f(-x)=(-x)\sin(-x)=x\sin x$، پس زوج است و $b_n=0$.</li>
+<li><b>$a_0$:</b> $\int_0^\pi x\sin x\,dx=\big[-x\cos x+\sin x\big]_0^\pi=-\pi\cdot(-1)=\pi$، پس $a_0=\frac1\pi\cdot\pi=1$.</li>
+<li><b>ضرب به جمع:</b> $\sin x\cos nx=\frac12\big[\sin(n+1)x-\sin(n-1)x\big]$ (فرمول $\sin A\cos B$ با $A=x$، $B=nx$ و این‌که $\sin(1-n)x=-\sin(n-1)x$).</li>
+<li><b>یک انتگرال کمکی:</b> برای عدد صحیح $m\ne0$، از فرمول آماده: $\int_0^\pi x\sin mx\,dx=\Big[-\frac{x\cos mx}{m}+\frac{\sin mx}{m^2}\Big]_0^\pi=-\frac{\pi(-1)^m}{m}$.</li>
+<li><b>$a_n$ برای $n\ge2$</b> (این‌جا $n-1\ne0$ است):
+$$a_n=\frac2\pi\cdot\frac12\Big[-\frac{\pi(-1)^{n+1}}{n+1}+\frac{\pi(-1)^{n-1}}{n-1}\Big]=(-1)^n\Big[\frac1{n+1}-\frac1{n-1}\Big]=\frac{-2(-1)^n}{n^2-1}.$$
+(از $(-1)^{n+1}=(-1)^{n-1}=-(-1)^n$ استفاده شد.)</li>
+<li><b>$a_1$ جدا:</b> در فرمول بالا $n=1$ مخرج صفر می‌دهد، چون جمله‌ی $\sin(n-1)x$ برای $n=1$ اصلاً وجود ندارد. مستقیم: $\sin x\cos x=\frac12\sin2x$ و
+$$a_1=\frac2\pi\cdot\frac12\int_0^\pi x\sin2x\,dx=\frac1\pi\cdot\Big(-\frac{\pi}{2}\Big)=-\frac12.$$</li>
+<li><b>جواب:</b>
+$$\boxed{x\sin x=1-\frac12\cos x-2\sum_{n=2}^\infty\frac{(-1)^n}{n^2-1}\cos nx=1-\frac12\cos x-2\Big(\frac{\cos2x}{1\cdot3}-\frac{\cos3x}{2\cdot4}+\frac{\cos4x}{3\cdot5}-\cdots\Big)}$$</li>
+</ol>
+</div>
+<div class="box mistake"><div class="bt">✗ اشتباه رایج: فراموش کردن $n=1$</div>
+هر بار که در ضرب به جمع $\sin(n-1)x$ یا $\cos(n-1)x$ ظاهر شد و در جواب $n^2-1$ (یا $n-1$) در مخرج آمد، <b>$n=1$ را جدا حساب کن</b>. در پاسخ‌نامه‌های تهران همیشه برای $a_1$ یا $b_1$ نمره‌ی جدا گذاشته شده است.
+</div>
+
+<div class="box ex"><div class="bt">مسئله‌ی امتحانی · میان‌ترم دانشگاه تهران ۱۳۹۲/۱/۲۸، سؤال ۱ (الف و ب)</div>
+الف) فرض کنید ضرایب سری فوریه‌ی $f(x)$ در $(-\pi,\pi)$ برابر $a_0,a_n,b_n$ باشند. ضرایب سری فوریه‌ی $f(x)\cos x$ را بر حسب این ضرایب به‌دست آورید.
+ب) به کمک قسمت قبل یا به روش معمول، سری فوریه‌ی $x\cos x$ را در $(-\pi,\pi)$ بیابید.
+<ol>
+<li><b>الف:</b> سری $f$ را در $\cos x$ ضرب کن و از ضرب به جمع استفاده کن:
+$$f\cos x=a_0\cos x+\sum_{n\ge1}\Big[\frac{a_n}2\big(\cos(n+1)x+\cos(n-1)x\big)+\frac{b_n}2\big(\sin(n+1)x+\sin(n-1)x\big)\Big].$$</li>
+<li>حالا ضریب هر $\cos kx$ و $\sin kx$ را جمع کن. $\cos kx$ از $n=k-1$ (با $\cos(n+1)x$) و از $n=k+1$ (با $\cos(n-1)x$) می‌آید. جمله‌ی ثابت فقط از $n=1$ و $\cos0=1$:
+$$A_0=\frac{a_1}2,\quad A_1=a_0+\frac{a_2}2,\quad A_k=\frac{a_{k-1}+a_{k+1}}2\ (k\ge2),\quad B_1=\frac{b_2}2,\quad B_k=\frac{b_{k-1}+b_{k+1}}2\ (k\ge2).$$
+($B_1$ فقط از $n=2$ می‌آید چون $\sin0=0$.)</li>
+<li><b>ب:</b> سری $x$ را لازم داریم. $x$ فرد است و $b_n=\frac2\pi\int_0^\pi x\sin nx\,dx=\frac2\pi\cdot\frac{-\pi(-1)^n}{n}=\frac{2(-1)^{n+1}}{n}$. پس برای $f=x$: $a$ها صفر، $b_n=\frac{2(-1)^{n+1}}n$.</li>
+<li>طبق الف: $B_1=\frac{b_2}2=-\frac12$ و برای $k\ge2$:
+$$B_k=\frac12\Big[\frac{2(-1)^k}{k-1}+\frac{2(-1)^{k+2}}{k+1}\Big]=(-1)^k\Big[\frac1{k-1}+\frac1{k+1}\Big]=\frac{2k(-1)^k}{k^2-1}.$$</li>
+<li><b>جواب:</b>
+$$\boxed{x\cos x=-\frac12\sin x+\sum_{n=2}^\infty\frac{2n(-1)^n}{n^2-1}\sin nx}$$
+روش معمول (مستقیم با $\cos x\sin nx=\frac12[\sin(n+1)x+\sin(n-1)x]$ و $n=1$ جدا) دقیقاً همین را می‌دهد؛ در تمرین ۵ آن را انجام بده. این سری در جلسه‌ی ۴ با پارسوال یک سؤال کامل امتحانی (۱۳۹۸/۱/۲۱) را حل می‌کند.</li>
+</ol>
+</div>
+</section>
+
+<section id="period2L">
+<h2><span class="num">۴</span> دوره‌ی دلخواه $T=2L$ و تابعی که با نمودار داده شده <span class="tag core">هسته</span> <span class="tag exam">امتحانی</span></h2>
+<p>اگر دوره $2\pi$ نباشد و $T=2L$ باشد، متغیر را عوض می‌کنیم تا یک دوره‌ی $f$ روی یک دوره‌ی $2\pi$ بنشیند: $nx$ تبدیل می‌شود به $\frac{n\pi x}{L}$.</p>
+<div class="box thm"><div class="bt">قضیه‌ی ۳.۴ (دوره‌ی $T=2L$)</div>
+$$f(x)=a_0+\sum_{n=1}^\infty\Big(a_n\cos\frac{n\pi x}{L}+b_n\sin\frac{n\pi x}{L}\Big),$$
+$$a_0=\frac1{2L}\int_{-L}^{L}f\,dx,\qquad a_n=\frac1L\int_{-L}^{L}f\cos\frac{n\pi x}{L}dx,\qquad b_n=\frac1L\int_{-L}^{L}f\sin\frac{n\pi x}{L}dx.$$
+باز هم هر بازه‌ای به طول $2L$ مجاز است. برای $f$ زوج: $a_0=\frac1L\int_0^Lf$ و $a_n=\frac2L\int_0^Lf\cos\frac{n\pi x}L$؛ برای $f$ فرد: $b_n=\frac2L\int_0^Lf\sin\frac{n\pi x}L$.
+<br>به زبان $T$: $\frac{n\pi}{L}=\frac{2n\pi}{T}$. مثلاً برای $T=1$ توابع پایه $\cos2n\pi x$ و $\sin2n\pi x$ هستند.
+</div>
+
+<div class="box ex"><div class="bt">مسئله‌ی امتحانی · میان‌ترم دانشگاه تهران ۱۳۹۵/۱/۳۰، سؤال ۱</div>
+الف) سری فوریه‌ی تابع زیر را به‌دست آورید $(T=16)$. ب) به کمک سری به‌دست‌آمده حاصل سری عددی زیر را بیابید.
+$$A=\sum_{n=1}^\infty\frac{2\cos\frac{n\pi}{2}-\cos\frac{3n\pi}{4}}{n^2}$$
+<figure class="fig">
+<svg viewBox="0 0 640 250" style="direction:ltr" role="img" aria-label="نمودار تابع متناوب با دوره‌ی ۱۶">
+  <g style="stroke:var(--plot-grid);stroke-width:1">
+    <line x1="32" y1="65" x2="608" y2="65"/><line x1="32" y1="95" x2="608" y2="95"/><line x1="32" y1="155" x2="608" y2="155"/><line x1="32" y1="185" x2="608" y2="185"/>
+  </g>
+  <g style="stroke:var(--plot-axis);stroke-width:1.3"><line x1="22" y1="125" x2="618" y2="125"/><line x1="320" y1="40" x2="320" y2="215"/></g>
+  <polyline fill="none" style="stroke:var(--plot-c1);stroke-width:3" points="32,65 104,185 140,125 212,125 248,185 320,65 392,185 428,125 500,125 536,185 608,65"/>
+  <g style="fill:var(--ink-3)" font-size="13" text-anchor="middle">
+    <text x="32" y="142">-16</text><text x="176" y="142">-8</text><text x="248" y="142">-4</text><text x="392" y="142">4</text><text x="428" y="142">6</text><text x="464" y="142">8</text><text x="608" y="142">16</text>
+    <text x="304" y="60">2</text><text x="300" y="200">-2</text>
+  </g>
+  <g style="stroke:var(--ink-3)" stroke-width="1"><line x1="176" y1="225" x2="464" y2="225"/><line x1="176" y1="219" x2="176" y2="231"/><line x1="464" y1="219" x2="464" y2="231"/></g>
+  <text x="320" y="245" font-size="13" text-anchor="middle" style="fill:var(--ink-2)">T = 16</text>
+</svg>
+<figcaption>نمودار سؤال (هر خانه‌ی شطرنجی یک واحد): زوج، خطی‌تکه‌ای؛ از $(0,2)$ تا $(4,-2)$، بعد تا $(6,0)$، بعد صفر تا $x=8$.</figcaption>
+</figure>
+</div>
+<h3>روش خواندن نمودار</h3>
+<ol>
+<li><b>دوره و $L$:</b> $T=16$ پس $L=8$. یک دوره‌ی کامل $[-8,8]$ است.</li>
+<li><b>تقارن:</b> نمودار نسبت به محور $y$ قرینه است، پس زوج است: $b_n=0$ و فقط $[0,8]$ را لازم داریم.</li>
+<li><b>ضابطه‌ی هر تکه (معادله‌ی خط از دو نقطه):</b> شیب $=\frac{\Delta y}{\Delta x}$. از $(0,2)$ تا $(4,-2)$: شیب $-1$، پس $f=2-x$. از $(4,-2)$ تا $(6,0)$: شیب $+1$ و از $(6,0)$ می‌گذرد، پس $f=x-6$. بعد $f=0$.
+$$f(x)=\begin{cases}2-x&0\le x\le4\\ x-6&4\le x\le6\\ 0&6\le x\le8\end{cases}$$ و زوج</li>
+</ol>
+<div class="box ex"><div class="bt">حل کامل · تهران ۱۳۹۵/۱/۳۰ س۱</div>
+<ol>
+<li><b>$a_0$ (میانگین) با مساحت:</b> روی $[0,4]$ یک مثلث بالای محور (مساحت $\frac12\cdot2\cdot2=2$) و یک مثلث زیر محور (مساحت $-2$)؛ روی $[4,6]$ مثلث زیر محور با مساحت $-\frac12\cdot2\cdot2=-2$. پس $\int_0^8f=0-2=-2$ و $a_0=\frac18\cdot(-2)=-\frac14$.</li>
+<li><b>نماد کوتاه:</b> $\omega=\frac{n\pi}{8}$. پس $a_n=\frac28\int_0^8f\cos\omega x\,dx=\frac14\Big[\int_0^4(2-x)\cos\omega x\,dx+\int_4^6(x-6)\cos\omega x\,dx\Big]$.</li>
+<li><b>پادمشتق‌ها</b> (جزءبه‌جزء، مثل قبل؛ با مشتق‌گیری چک کن):
+$$\int(2-x)\cos\omega x\,dx=\frac{(2-x)\sin\omega x}{\omega}-\frac{\cos\omega x}{\omega^2},\qquad \int(x-6)\cos\omega x\,dx=\frac{(x-6)\sin\omega x}{\omega}+\frac{\cos\omega x}{\omega^2}.$$</li>
+<li><b>جای‌گذاری:</b>
+$$\int_0^4=\Big(-\frac{2\sin4\omega}{\omega}-\frac{\cos4\omega}{\omega^2}\Big)-\Big(0-\frac1{\omega^2}\Big),\qquad \int_4^6=\frac{\cos6\omega}{\omega^2}-\Big(-\frac{2\sin4\omega}{\omega}+\frac{\cos4\omega}{\omega^2}\Big).$$
+با جمع، جمله‌های $\sin4\omega$ یکدیگر را خنثی می‌کنند (چون تابع در $x=4$ پیوسته است):
+$$\int_0^8f\cos\omega x\,dx=\frac{1-2\cos4\omega+\cos6\omega}{\omega^2}.$$</li>
+<li><b>برگرداندن $\omega$:</b> $4\omega=\frac{n\pi}2$، $6\omega=\frac{3n\pi}4$ و $\frac1{\omega^2}=\frac{64}{n^2\pi^2}$:
+$$a_n=\frac14\cdot\frac{64}{n^2\pi^2}\Big(1-2\cos\frac{n\pi}2+\cos\frac{3n\pi}4\Big)=\frac{16}{n^2\pi^2}\Big(1-2\cos\frac{n\pi}2+\cos\frac{3n\pi}4\Big).$$</li>
+<li><b>جواب الف:</b>
+$$\boxed{f(x)=-\frac14+\frac{16}{\pi^2}\sum_{n=1}^\infty\frac{1-2\cos\frac{n\pi}2+\cos\frac{3n\pi}4}{n^2}\cos\frac{n\pi x}{8}}$$</li>
+<li><b>ب) انتخاب $x$:</b> در $A$ عبارت $2\cos\frac{n\pi}2-\cos\frac{3n\pi}4$ هست که دقیقاً منفی بخشی از صورت $a_n$ است. اگر $x=0$ بگذاریم $\cos0=1$ و صورت کامل $a_n$ ظاهر می‌شود. $f$ در $0$ پیوسته است و $f(0)=2$:
+$$2=-\frac14+\frac{16}{\pi^2}\Big(\sum\frac1{n^2}-A\Big)=-\frac14+\frac{16}{\pi^2}\Big(\frac{\pi^2}6-A\Big).$$</li>
+<li><b>حل برای $A$:</b> $\frac94=\frac{16}{6}-\frac{16A}{\pi^2}$ ⇒ $\frac{16A}{\pi^2}=\frac83-\frac94=\frac{32-27}{12}=\frac5{12}$ ⇒
+$$\boxed{A=\frac{5\pi^2}{192}\approx0.2570}$$
+(با پایتون تا ۴۰۰٬۰۰۰ جمله: $0.25702$ ✓.)</li>
+</ol>
+</div>
+<div class="box tip"><div class="bt">یادآوری از صفر: $\sum\frac1{n^2}=\frac{\pi^2}6$</div>
+این عدد (مسئله‌ی بازل) را در امتحان معمولاً «معلوم» می‌گیرند، ولی اگر نخواستند، در جلسه‌ی ۴ آن را از سری $x(\pi-x)$ به‌دست می‌آوریم. هم‌خانواده‌اش: $\sum_{n\ \text{odd}}\frac1{n^2}=\frac{\pi^2}8$ (چون جمله‌های زوج $\frac14\sum\frac1{n^2}$ هستند و $\frac{\pi^2}6-\frac{\pi^2}{24}=\frac{\pi^2}8$).
+</div>
+<div class="box note"><div class="bt">💡 نکته برای نمودارهای خطی‌تکه‌ای</div>
+اگر نمودار پیوسته و خطی‌تکه‌ای باشد، بعد از جزءبه‌جزء همه‌ی جمله‌های $\frac{\sin}{\omega}$ خنثی می‌شوند و فقط $\frac{\cos}{\omega^2}$ها در نقاط شکست می‌مانند. پس ضریب‌ها مثل $\frac1{n^2}$ کوچک می‌شوند. اگر نمودار پرش داشته باشد، جمله‌ی $\frac1n$ هم می‌ماند. این یک چک سریع برای جوابت است.
+</div>
+</section>
+
+<section id="dirichlet">
+<h2><span class="num">۵</span> همگرایی: سری در هر نقطه به چه عددی می‌رسد؟ <span class="tag core">هسته</span></h2>
+<div class="box thm"><div class="bt">قضیه‌ی ۳.۵ (دیریکله)</div>
+فرض کن $f$ متناوب با دوره‌ی $2L$ و روی یک دوره <b>تکه‌ای هموار</b> باشد (تعداد متناهی تکه، و روی هر تکه $f$ و $f'$ پیوسته با حد یک‌طرفه‌ی متناهی در دو سر). آن‌گاه سری فوریه در هر نقطه‌ی $x$ همگراست و
+$$S(x)=\frac{f(x^+)+f(x^-)}{2},$$ که $S(x)$ مجموع سری در نقطه‌ی $x$ است.
+یعنی در نقطه‌ی پیوستگی همان $f(x)$، و در نقطه‌ی پرش <b>میانگین</b> حد چپ و راست.
+</div>
+<div class="box warn"><div class="bt">⚠ دو سر بازه</div>
+دو سر بازه‌ی تعریف (مثلاً $\pm\pi$) برای <b>توسیع متناوب</b> معمولاً نقطه‌ی پرش‌اند: حد چپ در $\pi$ همان $f(\pi^-)$ است ولی حد راست در $\pi$ برابر $f(-\pi^+)$ است (تکرار دوره). پس مجموع سری در $x=\pi$:
+$$\frac{f(\pi^-)+f(-\pi^+)}{2}.$$
+برای $x\cos x$: $f(\pi^-)=-\pi$ و $f(-\pi^+)=\pi$، پس سری در $\pi$ به $0$ می‌رسد (با سری هم بخوان: همه‌ی $\sin n\pi=0$ ✓). برای تابع زوج مثل $x\sin x$ یا $\cosh ax$ دو مقدار برابرند و پرشی نیست.
+</div>
+
+<div class="box ex"><div class="bt">مثال · دوباره تهران ۱۴۰۱/۲/۲۵: بدون راهنمایی</div>
+<ol>
+<li>سری در $x=\pi$: $\cos n\pi=(-1)^n$ و $\sin n\pi=0$، پس مجموع سری $=a_0+\sum a_n(-1)^n$.</li>
+<li>$f$ در $\pi$ پرش دارد: $f(\pi^-)=2\pi+1$ و $f(\pi^+)=4-2\pi$. میانگین $=\frac{5}{2}$.</li>
+<li>دیریکله: $a_0+\sum(-1)^na_n=\frac52$ ⇒ $\sum(-1)^{n+1}a_n=a_0-\frac52=\big(\frac52-\pi\big)-\frac52=\boxed{-\pi}$.</li>
+</ol>
+همان جواب، بدون $\frac{\pi^2}8$! و برعکس: چون $\sum(-1)^{n+1}a_n=-\frac8\pi\sum_{\text{odd}}\frac1{n^2}$، از این‌جا $\sum_{\text{odd}}\frac1{n^2}=\frac{\pi^2}8$ <b>اثبات</b> هم می‌شود. این همان ترفندی است که در جلسه‌ی ۴ بارها به کار می‌بریم.
+</div>
+<div class="box ex"><div class="bt">مثال · مقدار سری در چند نقطه</div>
+برای همان تابع: در $x=\frac\pi2$ تابع پیوسته است، پس سری به $f(\frac\pi2)=\pi+1$ می‌رسد. در $x=0$ (که همان $2\pi$ است) پرش داریم: $f(0^+)=1$ و $f(0^-)=f(2\pi^-)=4-4\pi$، پس سری به $\frac{5-4\pi}{2}$ می‌رسد.
+</div>
+<div class="box mistake"><div class="bt">✗ اشتباه رایج: مقدار تابع به‌جای میانگین</div>
+اگر در نقطه‌ی پرش $f(x_0)$ را بگذاری (مثلاً $f(0)=1$ در مثال بالا) جواب سری عددی غلط درمی‌آید. سری «نمی‌داند» تابع در خود آن نقطه چه مقداری دارد؛ فقط حد چپ و راست را می‌بیند.
+</div>
+<div class="box note"><div class="bt">پدیده‌ی گیبس (فقط برای فهم)</div>
+نزدیک پرش، مجموع‌های جزئی $S_N$ حدود ۹٪ ارتفاع پرش از تابع بالاتر می‌زنند و این بیرون‌زدگی با بزرگ شدن $N$ از بین نمی‌رود، فقط باریک‌تر می‌شود. در ابزار بخش ۷ ببین. این تضادی با دیریکله ندارد: در هر نقطه‌ی <b>ثابت</b> همگرایی برقرار است.
+</div>
+</section>
+
+<section id="cosh">
+<h2><span class="num">۶</span> جدیدترین میان‌ترم: $\cosh(ax)$ و ترفند «جزءبه‌جزء دو بار» <span class="tag core">هسته</span> <span class="tag exam">امتحانی</span></h2>
+<div class="box ex"><div class="bt">مسئله‌ی امتحانی · میان‌ترم دانشگاه تهران ۱۴۰۴/۲/۹، سؤال ۱ (۵ نمره)</div>
+ابتدا سری فوریه‌ی تابع $f(x)=\cosh(ax)$ را در بازه‌ی $-\pi\le x\le\pi$ به‌دست آورید و سپس به کمک آن حاصل $A=\sum_{n=1}^\infty\frac1{a^2+n^2}$ را محاسبه نمایید.
+</div>
+<div class="box tip"><div class="bt">یادآوری از صفر: $\sinh$ و $\cosh$</div>
+$$\cosh u=\frac{e^u+e^{-u}}2,\qquad \sinh u=\frac{e^u-e^{-u}}2,\qquad \coth u=\frac{\cosh u}{\sinh u}.$$
+$\cosh$ زوج است ($\cosh0=1$) و $\sinh$ فرد ($\sinh0=0$). مشتق‌ها بدون منفی: $(\cosh ax)'=a\sinh ax$ و $(\sinh ax)'=a\cosh ax$. اتحاد: $\cosh^2u-\sinh^2u=1$. توضیح کامل در <a href="session-01.html">جلسه‌ی ۱</a>.
+</div>
+<div class="box ex"><div class="bt">حل کامل · تهران ۱۴۰۴/۲/۹ س۱ (قسمت سری فوریه)</div>
+<ol>
+<li><b>تقارن:</b> $\cosh(-ax)=\cosh(ax)$، پس زوج: $b_n=0$ (پاسخ‌نامه برای همین جمله نمره داده است).</li>
+<li><b>$a_0$:</b> $a_0=\frac1\pi\int_0^\pi\cosh ax\,dx=\frac1\pi\Big[\frac{\sinh ax}{a}\Big]_0^\pi=\frac{\sinh a\pi}{a\pi}$.</li>
+<li><b>$a_n$:</b> بگذار $I=\int_0^\pi\cosh(ax)\cos(nx)\,dx$. جزءبه‌جزء با $u=\cosh ax$، $dv=\cos nx\,dx$:
+$$I=\Big[\frac{\cosh ax\sin nx}{n}\Big]_0^\pi-\frac an\int_0^\pi\sinh ax\sin nx\,dx=0-\frac an J.$$</li>
+<li><b>بار دوم</b> روی $J=\int_0^\pi\sinh ax\sin nx\,dx$ با $u=\sinh ax$، $dv=\sin nx\,dx$ ($v=-\frac{\cos nx}{n}$):
+$$J=\Big[-\frac{\sinh ax\cos nx}{n}\Big]_0^\pi+\frac an\int_0^\pi\cosh ax\cos nx\,dx=-\frac{(-1)^n\sinh a\pi}{n}+\frac an I.$$</li>
+<li><b>حلقه بسته شد:</b> $I$ دوباره ظاهر شد. جای‌گذاری:
+$$I=-\frac an\Big(-\frac{(-1)^n\sinh a\pi}{n}+\frac anI\Big)=\frac{a(-1)^n\sinh a\pi}{n^2}-\frac{a^2}{n^2}I.$$
+$I$ها را یک طرف ببر: $I\big(1+\frac{a^2}{n^2}\big)=\frac{a(-1)^n\sinh a\pi}{n^2}$، پس $I=\frac{a(-1)^n\sinh a\pi}{a^2+n^2}$.</li>
+<li><b>ضریب:</b> $a_n=\frac2\pi I=\frac{2a(-1)^n\sinh a\pi}{\pi(a^2+n^2)}$.</li>
+<li><b>سری:</b>
+$$\boxed{\cosh ax=\frac{\sinh a\pi}{\pi}\Big[\frac1a+\sum_{n=1}^\infty\frac{2a(-1)^n}{a^2+n^2}\cos nx\Big]},\qquad -\pi\le x\le\pi.$$</li>
+<li><b>سری عددی (خلاصه؛ بحث کامل در جلسه‌ی ۴):</b> در $x=\pi$ تابع زوج است پس توسیع متناوب پیوسته است و سری به $\cosh a\pi$ می‌رسد. با $\cos n\pi=(-1)^n$ و $(-1)^n(-1)^n=1$:
+$$\cosh a\pi=\frac{\sinh a\pi}\pi\Big[\frac1a+2a\sum\frac1{a^2+n^2}\Big]\ \Rightarrow\ \boxed{\sum_{n=1}^\infty\frac1{a^2+n^2}=\frac1{2a}\Big(\pi\coth a\pi-\frac1a\Big)}$$
+(برای $a=1.3$: سری عددی $0.913132$ و فرمول $0.913132$ ✓.)</li>
+</ol>
+</div>
+<div class="box note"><div class="bt">راه دوم با نمایی (برای کسی که جزءبه‌جزء دوباره را دوست ندارد)</div>
+$\cosh ax\cos nx=\mathrm{Re}\big[\frac{e^{(a+in)x}+e^{(-a+in)x}}{2}\big]$ و $\int_0^\pi e^{(a+in)x}dx=\frac{e^{a\pi}(-1)^n-1}{a+in}$. با گرفتن قسمت حقیقی ($\mathrm{Re}\frac1{a+in}=\frac a{a^2+n^2}$) همان $I$ به‌دست می‌آید. همین ترفند برای $e^{ax}\sin bx$ و $e^{ax}\cos bx$ هم کار می‌کند.
+</div>
+</section>
+
+<section id="tool">
+<h2><span class="num">۷</span> ابزار: مجموع جزئی سری فوریه <span class="tag core">تعاملی</span></h2>
+<p>یکی از توابع امتحانی را انتخاب کن و $N$ (تعداد جمله‌ها) را زیاد کن. خاکستری: تابع (توسیع متناوب)، رنگی: $S_N$. در کادر پایین مقدار $S_N$ در نقطه‌ی مهم (معمولاً نقطه‌ی پرش) با پیش‌بینی دیریکله مقایسه شده است. ضرایب با انتگرال عددی حساب می‌شوند.</p>
+<div class="widget" id="w-partial"></div>
+</section>
+
+<section id="mistakes">
+<h2><span class="num">۸</span> دام‌های رایج <span class="tag core">هسته</span></h2>
+<div class="box mistake"><div class="bt">✗ هفت دام که در پاسخ‌نامه‌ها نمره کم می‌کنند</div><ol>
+<li>قاطی کردن دو قرارداد $a_0$ (میانگین در برابر $\frac{a_0}2$). یکی را انتخاب کن.</li>
+<li>فراموش کردن $a_1$ یا $b_1$ وقتی در جواب $n^2-1$ در مخرج آمده.</li>
+<li>نوشتن $\cos n\pi=1$ یا $\sin\frac{n\pi}2=0$. فقط $\sin n\pi=0$ همیشه صفر است.</li>
+<li>برای $T\ne2\pi$ نوشتن $\cos nx$ به‌جای $\cos\frac{n\pi x}{L}$ یا جا انداختن ضریب $\frac1L$.</li>
+<li>ضابطه‌ی غلط از نمودار: شیب را از دو نقطه حساب کن و با یک نقطه‌ی سوم چک کن.</li>
+<li>در نقطه‌ی پرش (و در $\pm\pi$ برای توسیع متناوب) $f(x_0)$ را گذاشتن به‌جای میانگین.</li>
+<li>در جزءبه‌جزء علامت $v=-\frac{\cos nx}{n}$ (انتگرال سینوس) را گم کردن. همیشه با مشتق گرفتن از پادمشتق چک کن.</li>
+</ol></div>
+</section>
+
+<section id="sheet">
+<h2><span class="num">۹</span> برگه‌ی فرمول این جلسه</h2>
+<div class="box thm"><div class="bt">از حفظ</div>
+<div class="tablewrap"><table>
+<tr><th>موضوع</th><th>فرمول</th></tr>
+<tr><td>دوره‌ی $2L$</td><td>$a_0=\frac1{2L}\int_{-L}^Lf$، $a_n=\frac1L\int_{-L}^Lf\cos\frac{n\pi x}L$، $b_n=\frac1L\int_{-L}^Lf\sin\frac{n\pi x}L$</td></tr>
+<tr><td>زوج</td><td>$b_n=0$، $a_0=\frac1L\int_0^Lf$، $a_n=\frac2L\int_0^Lf\cos\frac{n\pi x}L$</td></tr>
+<tr><td>فرد</td><td>$a_0=a_n=0$، $b_n=\frac2L\int_0^Lf\sin\frac{n\pi x}L$</td></tr>
+<tr><td>جزءبه‌جزء</td><td>$\int x\cos nx=\frac{x\sin nx}n+\frac{\cos nx}{n^2}$، $\int x\sin nx=-\frac{x\cos nx}n+\frac{\sin nx}{n^2}$</td></tr>
+<tr><td>دیریکله</td><td>مجموع سری $=\frac{f(x^+)+f(x^-)}2$؛ در $\pm L$: $\frac{f(L^-)+f(-L^+)}2$</td></tr>
+<tr><td>سری‌های آماده</td><td>$x=2\sum\frac{(-1)^{n+1}}n\sin nx$؛ $x\sin x=1-\frac12\cos x-2\sum_{n\ge2}\frac{(-1)^n\cos nx}{n^2-1}$؛ $x\cos x=-\frac12\sin x+\sum_{n\ge2}\frac{2n(-1)^n\sin nx}{n^2-1}$</td></tr>
+<tr><td>$\cosh ax$</td><td>$\frac{\sinh a\pi}\pi\big[\frac1a+\sum\frac{2a(-1)^n}{a^2+n^2}\cos nx\big]$</td></tr>
+<tr><td>$\cos\alpha x$</td><td>$\frac{\sin\alpha\pi}\pi\big[\frac1\alpha+\sum\frac{2\alpha(-1)^n}{\alpha^2-n^2}\cos nx\big]$ ($\alpha$ غیرصحیح)</td></tr>
+</table></div>
+</div>
+</section>
+
+<section id="ex">
+<h2><span class="num">۱۰</span> تمرین‌ها</h2>
+
+<div class="exercise"><div class="et">تمرین ۱ <span class="lvl">· سطح ۱ · تهران ۱۳۸۹/۹/۲۹</span></div>
+سری فوریه‌ی $f(x)=|\sin x|$ را در $-\pi\le x\le\pi$ ($T=2\pi$) به‌دست آورید و به کمک آن $A=\sum_{n=1}^\infty\frac1{4n^2-1}$ را حساب کنید.
+<details><summary>راه‌حل</summary><ol>
+<li>زوج است ⇒ $b_n=0$. روی $(0,\pi)$: $|\sin x|=\sin x$.</li>
+<li>$a_0=\frac1\pi\int_0^\pi\sin x\,dx=\frac2\pi$.</li>
+<li>$\sin x\cos nx=\frac12[\sin(1+n)x+\sin(1-n)x]$ و $\int_0^\pi\sin mx\,dx=\frac{1-(-1)^m}{m}$. برای $n\ge2$:
+$a_n=\frac1\pi\Big[\frac{1-(-1)^{n+1}}{n+1}+\frac{1-(-1)^{n-1}}{1-n}\Big]=\frac{1+(-1)^n}{\pi}\Big[\frac1{n+1}-\frac1{n-1}\Big]=\frac{-2(1+(-1)^n)}{\pi(n^2-1)}$.</li>
+<li>برای $n$ فرد صفر و برای $n=2k$: $a_{2k}=-\frac{4}{\pi(4k^2-1)}$. $a_1=\frac2\pi\int_0^\pi\sin x\cos x=\frac1\pi\int_0^\pi\sin2x=0$.</li>
+<li>$|\sin x|=\frac2\pi-\frac4\pi\sum_{k=1}^\infty\frac{\cos2kx}{4k^2-1}$.</li>
+<li>$x=0$ (پیوسته، $f(0)=0$): $0=\frac2\pi-\frac4\pi A$ ⇒ $\boxed{A=\frac12}$. (چک: $\frac1{4k^2-1}=\frac12\big(\frac1{2k-1}-\frac1{2k+1}\big)$ تلسکوپی است و جمعش $\frac12$ ✓.)</li>
+</ol></details>
+</div>
+
+<div class="exercise"><div class="et">تمرین ۲ <span class="lvl">· سطح ۲ · تهران ۱۴۰۳/۲/۶ س۱ (و ۱۳۹۰/۸/۲۶)</span></div>
+با استفاده از سری فوریه‌ی $f(x)=\cos(\alpha x)$ در $-\pi<x<\pi$ ($\alpha$ غیرصحیح) نشان دهید $\sum_{n=1}^\infty\frac{2\alpha}{n^2-\alpha^2}=\frac1\alpha-\pi\cot(\pi\alpha)$.
+<details><summary>راه‌حل</summary><ol>
+<li>زوج ⇒ $b_n=0$. $a_0=\frac1\pi\int_0^\pi\cos\alpha x\,dx=\frac{\sin\alpha\pi}{\alpha\pi}$.</li>
+<li>$a_n=\frac2\pi\int_0^\pi\cos\alpha x\cos nx\,dx=\frac1\pi\int_0^\pi[\cos(\alpha+n)x+\cos(\alpha-n)x]dx=\frac1\pi\Big[\frac{\sin(\alpha+n)\pi}{\alpha+n}+\frac{\sin(\alpha-n)\pi}{\alpha-n}\Big]$. (چون $\alpha$ صحیح نیست، $\alpha\pm n\ne0$ و حالت خاصی نداریم.)</li>
+<li>$\sin(\alpha\pi\pm n\pi)=\sin\alpha\pi\cos n\pi=(-1)^n\sin\alpha\pi$. پس $a_n=\frac{(-1)^n\sin\alpha\pi}{\pi}\Big(\frac1{\alpha+n}+\frac1{\alpha-n}\Big)=\frac{(-1)^n\sin\alpha\pi}\pi\cdot\frac{2\alpha}{\alpha^2-n^2}$.</li>
+<li>در $x=\pi$ (تابع زوج، پیوسته): $\cos\alpha\pi=\frac{\sin\alpha\pi}\pi\Big[\frac1\alpha+\sum\frac{2\alpha}{\alpha^2-n^2}\Big]$.</li>
+<li>تقسیم بر $\frac{\sin\alpha\pi}{\pi}$: $\pi\cot\alpha\pi=\frac1\alpha-\sum\frac{2\alpha}{n^2-\alpha^2}$ ⇒ $\boxed{\sum\frac{2\alpha}{n^2-\alpha^2}=\frac1\alpha-\pi\cot\pi\alpha}$. (برای $\alpha=0.3$ هر دو طرف $1.05083$ ✓.)</li>
+</ol></details>
+</div>
+
+<div class="exercise"><div class="et">تمرین ۳ <span class="lvl">· سطح ۲ · تهران ۱۳۸۹/۳/۲۰ س۱</span></div>
+به کمک سری $x\sin x$ (بخش ۳) حاصل $A=\frac1{1\times3}-\frac1{3\times5}+\frac1{5\times7}-\frac1{7\times9}+\cdots$ را حساب کنید.
+<details><summary>راه‌حل</summary><ol>
+<li>مخرج‌ها $(2k-1)(2k+1)=4k^2-1=n^2-1$ با $n=2k$ زوج‌اند؛ پس فقط جمله‌های زوج سری را لازم داریم. $x=\frac\pi2$ این کار را می‌کند چون $\cos\frac{n\pi}2=0$ برای $n$ فرد.</li>
+<li>در $x=\frac\pi2$: $f=\frac\pi2$ و $\cos\frac\pi2=0$. برای $n=2k$: $(-1)^n=1$ و $\cos k\pi=(-1)^k$:
+$\frac\pi2=1-2\sum_{k\ge1}\frac{(-1)^k}{4k^2-1}$.</li>
+<li>$\sum_{k\ge1}\frac{(-1)^k}{4k^2-1}=-\frac1{1\cdot3}+\frac1{3\cdot5}-\cdots=-A$. پس $\frac\pi2=1+2A$ ⇒ $\boxed{A=\frac{\pi-2}4}\approx0.2854$ ✓.</li>
+</ol></details>
+</div>
+
+<div class="exercise"><div class="et">تمرین ۴ <span class="lvl">· سطح ۱ · تهران ۱۴۰۳/۹/۱ س۱ (و ۱۳۹۰/۲/۱)، فقط قسمت سری</span></div>
+سری فوریه‌ی $f(x)=\begin{cases}0.5-x&0<x<0.5\\x-0.5&0.5<x<1\end{cases}$ با $T=1$ را بیابید. (قسمت سری عددی همین سؤال در جلسه‌ی ۴ حل می‌شود.)
+<details><summary>راه‌حل</summary><ol>
+<li>$T=1$ ⇒ $L=\frac12$ و $\frac{n\pi x}{L}=2n\pi x$. یک دوره را $[-\frac12,\frac12]$ بگیر: با توسیع متناوب، روی $(-\frac12,0)$ تابع همان مقدار روی $(\frac12,1)$ است، یعنی $f(x)=(x+1)-0.5=x+\frac12$. روی $(0,\frac12)$: $\frac12-x$. یعنی $f=\frac12-|x|$: <b>زوج</b> ⇒ $b_n=0$.</li>
+<li>$a_0=\frac1L\int_0^L f=2\int_0^{1/2}(\tfrac12-x)dx=2\cdot\frac18=\frac14$.</li>
+<li>$a_n=\frac2L\int_0^{1/2}(\tfrac12-x)\cos2n\pi x\,dx=4\Big[\frac{(\frac12-x)\sin2n\pi x}{2n\pi}-\frac{\cos2n\pi x}{4n^2\pi^2}\Big]_0^{1/2}=4\cdot\frac{1-(-1)^n}{4n^2\pi^2}=\frac{1-(-1)^n}{n^2\pi^2}$.</li>
+<li>$a_n=\frac2{n^2\pi^2}$ برای $n$ فرد، صفر برای زوج: $\boxed{f(x)=\frac14+\frac2{\pi^2}\sum_{n\ \text{odd}}\frac{\cos2n\pi x}{n^2}}$. چک در $x=0$: $\frac12=\frac14+\frac2{\pi^2}\cdot\frac{\pi^2}8$ ✓.</li>
+</ol></details>
+</div>
+
+<div class="exercise"><div class="et">تمرین ۵ <span class="lvl">· سطح ۲ · تهران ۱۳۹۸/۱/۲۱ س۱ الف</span></div>
+سری فوریه‌ی $f(x)=x\cos x$ در $-\pi\le x\le\pi$ را <b>مستقیم</b> (بدون فرمول $f\cos x$) به‌دست آورید.
+<details><summary>راه‌حل</summary><ol>
+<li>فرد ⇒ $a_0=a_n=0$، $b_n=\frac2\pi\int_0^\pi x\cos x\sin nx\,dx$.</li>
+<li>$\cos x\sin nx=\frac12[\sin(n+1)x+\sin(n-1)x]$ و $\int_0^\pi x\sin mx\,dx=-\frac{\pi(-1)^m}{m}$.</li>
+<li>$n\ge2$: $b_n=\frac1\pi\Big[-\frac{\pi(-1)^{n+1}}{n+1}-\frac{\pi(-1)^{n-1}}{n-1}\Big]=(-1)^n\Big[\frac1{n+1}+\frac1{n-1}\Big]=\frac{2n(-1)^n}{n^2-1}$.</li>
+<li>$n=1$: $\cos x\sin x=\frac12\sin2x$ ⇒ $b_1=\frac1\pi\int_0^\pi x\sin2x\,dx=\frac1\pi\cdot\big(-\frac\pi2\big)=-\frac12$.</li>
+<li>$x\cos x=-\frac12\sin x+\sum_{n\ge2}\frac{2n(-1)^n}{n^2-1}\sin nx$ ✓ (همان جواب بخش ۳).</li>
+</ol></details>
+</div>
+
+<div class="exercise"><div class="et">تمرین ۶ <span class="lvl">· سطح ۲ · تهران ۱۳۹۲/۱/۲۸ س۱ ج</span></div>
+به کمک سری $x\cos x$ حاصل $A=\frac3{2\times4}-\frac5{4\times6}+\frac7{6\times8}-\frac9{8\times10}+\cdots$ را به‌دست آورید.
+<details><summary>راه‌حل</summary><ol>
+<li>$\frac{2n}{n^2-1}=\frac{2n}{(n-1)(n+1)}$. برای $n=3$: $\frac{6}{2\cdot4}=2\cdot\frac{3}{2\cdot4}$. پس جمله‌های $A$ نصفِ $\frac{2n}{n^2-1}$ برای $n=3,5,7,\dots$ (فرد) هستند.</li>
+<li>برای حذف $n$ زوج، $x=\frac\pi2$ می‌گذاریم: $\sin\frac{n\pi}2=0$ برای $n$ زوج و $(-1)^{(n-1)/2}$ برای $n$ فرد. $f(\frac\pi2)=\frac\pi2\cos\frac\pi2=0$.</li>
+<li>$0=-\frac12\cdot1+\sum_{n\ \text{odd}\ge3}\frac{2n(-1)^n}{n^2-1}(-1)^{(n-1)/2}$. برای $n=3$: $(-1)^3(-1)^1=+1$؛ $n=5$: $(-1)(+1)=-1$؛ ... پس مجموع $=\frac{6}{8}-\frac{10}{24}+\frac{14}{48}-\cdots=2A$.</li>
+<li>$0=-\frac12+2A$ ⇒ $\boxed{A=\frac14}$ (عددی: $0.249999$ ✓).</li>
+</ol></details>
+</div>
+
+<div class="exercise"><div class="et">تمرین ۷ <span class="lvl">· سطح ۱ · بر اساس تهران ۱۴۰۲/۲/۷ س۱</span></div>
+$f(x)=-\pi$ برای $-\pi<x<0$ و $f(x)=x$ برای $0<x<\pi$ (دوره‌ی $2\pi$). بدون حساب ضرایب بگویید سری فوریه در $x=0$، $x=\frac\pi2$ و $x=\pi$ به چه عددی همگراست.
+<details><summary>راه‌حل</summary><ol>
+<li>$x=0$: پرش از $-\pi$ به $0$ ⇒ $\frac{-\pi+0}2=-\frac\pi2$.</li>
+<li>$x=\frac\pi2$: پیوسته ⇒ $\frac\pi2$.</li>
+<li>$x=\pi$: $f(\pi^-)=\pi$ و $f(-\pi^+)=-\pi$ ⇒ $\frac{\pi-\pi}2=0$.</li>
+</ol>در جلسه‌ی ۴ از نتیجه‌ی $x=0$ برای محاسبه‌ی $\sum\frac1{(2n+1)^2}$ استفاده می‌کنیم.</details>
+</div>
+</section>
+
+<section id="quiz">
+<h2><span class="num">۱۱</span> تست</h2>
+<div class="quiz"></div>
+</section>
+</main>
+<script>
+const R=String.raw;
+window.QUIZ=[
+ {q:R`در قرارداد تهران $f=a_0+\sum(a_n\cos nx+b_n\sin nx)$ با دوره‌ی $2\pi$، $a_0$ برابر است با`, o:[R`$\frac1{2\pi}\int_{-\pi}^{\pi}f\,dx$`,R`$\frac1{\pi}\int_{-\pi}^{\pi}f\,dx$`,R`$\frac2{\pi}\int_{-\pi}^{\pi}f\,dx$`,R`$\int_{-\pi}^{\pi}f\,dx$`], a:0, e:R`$a_0$ میانگین تابع روی یک دوره است.`},
+ {q:R`سری فوریه‌ی $x^2\sin x$ روی $(-\pi,\pi)$ کدام جمله‌ها را دارد؟`, o:[`فقط سینوسی`,`فقط کسینوسی و ثابت`,`هر دو`,`هیچ‌کدام`], a:0, e:R`زوج×فرد = فرد، پس $a_0=a_n=0$.`},
+ {q:R`برای $T=16$، تابع پایه‌ی $n$ام کسینوسی کدام است؟`, o:[R`$\cos\frac{n\pi x}{8}$`,R`$\cos\frac{n\pi x}{16}$`,R`$\cos 16nx$`,R`$\cos\frac{2n x}{16}$`], a:0, e:R`$L=8$ و $\frac{n\pi x}{L}$.`},
+ {q:R`$f=-1$ روی $(-\pi,0)$ و $f=3$ روی $(0,\pi)$. سری فوریه در $x=\pi$ به چه عددی همگراست؟`, o:[`۱`,`۳`,`صفر`,`−۱`], a:0, e:R`$\frac{f(\pi^-)+f(-\pi^+)}2=\frac{3+(-1)}2=1$.`},
+ {q:R`در سری $x\sin x$، ضریب $a_1$ برابر است با`, o:[R`$-\frac12$`,R`$\frac{2}{n^2-1}$ با $n=1$ (تعریف‌نشده)`,R`$0$`,R`$1$`], a:0, e:R`$a_1=\frac1\pi\int_0^\pi x\sin2x\,dx=-\frac12$. حالت خاص را جدا حساب کن.`},
+ {q:R`$\cos\frac{n\pi}{2}$ برای $n=1,2,3,4,\dots$ کدام دنباله است؟`, o:[R`$0,-1,0,1,\dots$`,R`$1,-1,1,-1,\dots$`,R`$1,0,-1,0,\dots$`,R`$0,1,0,-1,\dots$`], a:0, e:R`زاویه‌های $90^\circ,180^\circ,270^\circ,360^\circ$.`},
+ {q:R`ضرایب یک تابع پیوسته‌ی خطی‌تکه‌ای (بدون پرش) معمولاً با چه سرعتی کوچک می‌شوند؟`, o:[R`مثل $\frac1{n^2}$`,R`مثل $\frac1n$`,R`مثل $e^{-n}$`,`کوچک نمی‌شوند`], a:0, e:R`جمله‌های $\frac{\sin}{n}$ در جزءبه‌جزء خنثی می‌شوند.`},
+ {q:R`در سری $\cosh ax$ روی $(-\pi,\pi)$، $a_n$ کدام است؟`, o:[R`$\frac{2a(-1)^n\sinh a\pi}{\pi(a^2+n^2)}$`,R`$\frac{2a(-1)^n\sinh a\pi}{\pi(a^2-n^2)}$`,R`$\frac{2a\cosh a\pi}{\pi(a^2+n^2)}$`,R`$\frac{(-1)^n\sinh a\pi}{a\pi}$`], a:0, e:R`جزءبه‌جزء دو بار و حل برای $I$.`},
+];
+window.PAGE_INIT=function(ML){
+  const el=document.getElementById("w-partial"); if(!el) return; const {h,slider,css,Plot}=ML;
+  const PI=Math.PI;
+  const F=[
+    {name:"تهران ۱۴۰۱/۲/۲۵: 2x+1 و 4−2x", c:0, T:2*PI, f:x=>x<PI?2*x+1:4-2*x, x0:PI, v0:2.5, lab:"x = π"},
+    {name:"تهران ۱۴۰۲/۲/۷: −π و x", c:-PI, T:2*PI, f:x=>x<0?-PI:x, x0:0, v0:-PI/2, lab:"x = 0"},
+    {name:"تهران ۱۳۹۵/۱/۳۰: نمودار T=16", c:-8, T:16, f:x=>{const t=Math.abs(x); return t<4?2-t:(t<6?t-6:0);}, x0:0, v0:2, lab:"x = 0"},
+    {name:"x cos x", c:-PI, T:2*PI, f:x=>x*Math.cos(x), x0:PI, v0:0, lab:"x = π"},
+    {name:"cosh x (a = 1)", c:-PI, T:2*PI, f:x=>Math.cosh(x), x0:PI, v0:Math.cosh(PI), lab:"x = π"}
+  ];
+  const NMAX=80, M=4000;
+  F.forEach(o=>{
+    const a=new Float64Array(NMAX+1), b=new Float64Array(NMAX+1), dx=o.T/M;
+    for(let i=0;i<M;i++){ const x=o.c+(i+0.5)*dx, y=o.f(x); a[0]+=y*dx;
+      for(let n=1;n<=NMAX;n++){ const w=2*PI*n*x/o.T; a[n]+=y*Math.cos(w)*dx; b[n]+=y*Math.sin(w)*dx; } }
+    a[0]/=o.T; for(let n=1;n<=NMAX;n++){ a[n]*=2/o.T; b[n]*=2/o.T; }
+    o.a=a; o.b=b;
+    let lo=Infinity, hi=-Infinity; for(let i=0;i<=400;i++){ const y=o.f(o.c+o.T*i/400.0001); lo=Math.min(lo,y); hi=Math.max(hi,y); }
+    const m=(hi-lo)*0.2+0.1; o.yr=[lo-m,hi+m];
+  });
+  let k=0, N=5;
+  const fp=(o,x)=>{ const t=((x-o.c)%o.T+o.T)%o.T; return o.f(o.c+t); };
+  const S=(o,x)=>{ let s=o.a[0]; for(let n=1;n<=N;n++){ const w=2*PI*n*x/o.T; s+=o.a[n]*Math.cos(w)+o.b[n]*Math.sin(w); } return s; };
+  el.innerHTML='<div class="wt">🔧 ابزار: مجموع جزئی و قضیه‌ی دیریکله</div><div class="wd">خاکستری: تابع روی دو دوره. سبز: مجموع N جمله‌ی اول. خط‌چین: نقطه‌ی بررسی.</div>';
+  const cv=h("canvas",{class:"wide"}); el.append(cv);
+  const c=h("div",{class:"controls"}); el.append(c);
+  const out=h("div",{class:"readout"}); el.append(out);
+  const sel=h("select"); F.forEach((o,i)=>{ const op=h("option",{value:i}); op.textContent=o.name; sel.append(op); });
+  sel.onchange=()=>{ k=+sel.value; draw(); };
+  const lb=h("label"); lb.append("تابع: ",sel);
+  c.append(lb, slider("N",1,NMAX,1,N,v=>{N=v;draw();}));
+  function draw(){
+    const o=F[k], xr=[-o.T,o.T], P=new Plot(cv,xr,o.yr);
+    P.axes("x","y",{xstep:o.T/4, xfmt:v=>(o.T===16? String(Math.round(v)) : (Math.abs(v)<1e-9?"0":(v/PI).toFixed(1)+"π"))});
+    const pts=[], ps=[]; let prev=null;
+    for(let i=0;i<=800;i++){ const x=xr[0]+(xr[1]-xr[0])*i/800, y=fp(o,x);
+      if(prev!==null && Math.abs(y-prev)>(o.yr[1]-o.yr[0])*0.25) pts.push([x,NaN]);
+      pts.push([x,y]); prev=y; ps.push([x,S(o,x)]); }
+    P.line(pts,css("--ink-3"),1.6);
+    P.vline(o.x0,css("--plot-c2"));
+    P.line(ps,css("--plot-c1"),2.2);
+    const sx=S(o,o.x0); P.dot(o.x0,sx,css("--plot-c2"),4);
+    const L=s=>'<bdi dir="ltr">'+s+'</bdi>';
+    out.innerHTML="در "+L(o.lab)+" : "+L("S_N = "+sx.toFixed(4))+" ، پیش‌بینی دیریکله "+L(o.v0.toFixed(4))+" ، اختلاف "+L(Math.abs(sx-o.v0).toExponential(2))+"\n"+
+      "ضرایب اول: "+L("a0 = "+o.a[0].toFixed(4)+" , a1 = "+o.a[1].toFixed(4)+" , b1 = "+o.b[1].toFixed(4));
+  }
+  ML.onResize(el,draw); draw();
+};
+</script>
+</body>
+</html>

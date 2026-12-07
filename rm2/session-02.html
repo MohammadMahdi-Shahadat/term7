@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>جلسه ۲ · پیش‌نیاز ۲: معادله‌ی دیفرانسیل معمولی لازم و سری‌های عددی</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css"><link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/katex/katex.min.js"></script><script defer src="assets/katex/auto-render.min.js"></script><script defer src="assets/app.js"></script>
+<style>main{contain:paint}.tablewrap{contain:paint}.topbar a.home{min-width:0;overflow:hidden;text-overflow:ellipsis}</style>
+</head>
+<body data-session="2">
+<main>
+<section class="hero">
+  <div class="kicker">جلسه‌ی ۲ · بخش الف: پیش‌نیازها از صفر</div>
+  <h1>پیش‌نیاز ۲: معادله‌ی دیفرانسیل معمولی لازم و سری‌های عددی</h1>
+  <p class="lead">روش جداسازی متغیرها یک معادله‌ی پاره‌ای را به <b>دو یا سه معادله‌ی دیفرانسیل معمولی</b> می‌شکند: یکی در $x$ که «مسئله‌ی مقدار ویژه» است ($X''+\lambda X=0$ با شرط مرزی)، و یکی در $t$ که یا $T'+\lambda T=g(t)$ است (گرما) یا $T''+\lambda T=g(t)$ (موج). اگر این چند معادله را بی‌فکر حل کنی، نیمی از هر سؤال PDE تهران را گرفته‌ای. نیمه‌ی دوم جلسه درباره‌ی سری‌های عددی است: سؤال ۱ تقریباً همه‌ی میان‌ترم‌های تهران با «مقدار این سری را بیابید» تمام می‌شود.</p>
+  <div class="meta"><span>⏱ زمان پیشنهادی: ۱۲۰ دقیقه</span><span>📚 منبع: ریاضی ۲ و معادلات از صفر</span></div>
+  <div class="goals"><b>بعد از این جلسه باید بتوانی:</b><ul>
+    <li>نمادهای $u_x$، $u_{xx}$، $u_t$ را بخوانی و درستی یک جواب PDE را با جایگذاری چک کنی.</li>
+    <li>$y'=ky$ و $T'+\lambda T=0$ (و حتی $T'+\frac{k^2}{1+t}T=0$) را با جداسازی حل کنی.</li>
+    <li>مسئله‌ی $X''+\lambda X=0$ را با شرط‌های دیریکله، نویمان و مختلط در هر سه حالت $\lambda<0$، $\lambda=0$، $\lambda>0$ کامل حل کنی.</li>
+    <li>$Y''-k^2Y=0$ را بسته به شرط، با $\sinh$/$\cosh$ یا $e^{\pm kx}$ بنویسی.</li>
+    <li>$T'+aT=g(t)$ و $T''+\omega^2T=g(t)$ را با عامل انتگرال‌ساز یا ضرایب نامعین حل کنی.</li>
+    <li>سری‌های هندسی و تلسکوپی را جمع بزنی و از $\sum\frac1{n^2}=\frac{\pi^2}6$ مقدار سری فردها و متناوب را دربیاوری.</li></ul></div>
+  <nav class="toc"></nav>
+</section>
+
+<section id="partial">
+<h2><span class="num">۱</span> مشتق جزئی و نمادهای $u_x,\,u_{xx},\,u_t$ <span class="tag core">هسته</span></h2>
+<div class="box ex"><div class="bt">مسئله‌ی امتحانی · تهران ۱۴۰۳/۲/۶ س۴</div>
+معادله‌ی $u_t=u_{xx}+x+t$ ($0<x<1$) با $u_x(0,t)=u_x(1,t)=t$ و $u(x,0)=1+\cos^2(2\pi x)$ را حل کنید. پاسخ‌نامه به این جواب می‌رسد:
+$$u(x,t)=xt+\frac{t^2}{2}+\frac32+\frac12e^{-16\pi^2t}\cos4\pi x .$$
+قبل از این‌که یاد بگیریم چطور به آن رسیدند، بیا یاد بگیریم <b>چطور چکش کنیم</b>. این مهارت در امتحان طلاست: دو دقیقه وقت می‌گیرد و اشتباه را پیدا می‌کند.
+</div>
+<div class="box def"><div class="bt">تعریف: مشتق جزئی</div>
+$u(x,t)$ تابعی از دو متغیر است. <b>مشتق جزئی نسبت به $x$</b>، که با $u_x$ یا $\frac{\partial u}{\partial x}$ نشان می‌دهیم، یعنی مشتق معمولی نسبت به $x$ در حالی که $t$ را <b>عدد ثابت</b> فرض می‌کنیم. به‌همین ترتیب $u_t$. مشتق‌های مرتبه‌ی دوم: $u_{xx}=(u_x)_x$، $u_{tt}=(u_t)_t$، $u_{xt}=(u_x)_t$.
+</div>
+<div class="box ex"><div class="bt">مثال ۲.۱</div>
+$u=e^{-4t}\sin2x$. با ثابت گرفتن $t$: $u_x=2e^{-4t}\cos2x$، $u_{xx}=-4e^{-4t}\sin2x$. با ثابت گرفتن $x$: $u_t=-4e^{-4t}\sin2x$. پس $u_t=u_{xx}$: این تابع جوابی از معادله‌ی گرماست. به‌طور کلی $e^{-n^2t}\sin nx$ و $e^{-n^2t}\cos nx$ در $u_t=u_{xx}$ صدق می‌کنند.
+</div>
+<h3>چک کامل جواب ۱۴۰۳/۲/۶</h3>
+<ol class="steps">
+<li>$u_t$ (با $x$ ثابت): $x+t+\frac12\cdot(-16\pi^2)e^{-16\pi^2t}\cos4\pi x=x+t-8\pi^2e^{-16\pi^2t}\cos4\pi x$.</li>
+<li>$u_x$ (با $t$ ثابت): $t+\frac12e^{-16\pi^2t}\cdot(-4\pi\sin4\pi x)=t-2\pi e^{-16\pi^2t}\sin4\pi x$؛ و $u_{xx}=-8\pi^2e^{-16\pi^2t}\cos4\pi x$.</li>
+<li>معادله: $u_{xx}+x+t=-8\pi^2e^{-16\pi^2t}\cos4\pi x+x+t=u_t$ ✓.</li>
+<li>مرز: $u_x(0,t)=t-0=t$ ✓ و $u_x(1,t)=t-2\pi e^{-16\pi^2t}\sin4\pi=t$ ✓ (چون $\sin4\pi=0$).</li>
+<li>شرط اولیه: $u(x,0)=0+0+\frac32+\frac12\cos4\pi x$ و از جلسه‌ی ۱: $1+\cos^22\pi x=1+\frac{1+\cos4\pi x}{2}=\frac32+\frac12\cos4\pi x$ ✓.</li>
+</ol>
+<h3>از PDE به ODE: جداسازی متغیرها در یک خط</h3>
+<p>اگر $u=X(x)T(t)$ باشد، آن‌وقت $u_t=X(x)T'(t)$ و $u_{xx}=X''(x)T(t)$. معادله‌ی گرمای $u_t=c^2u_{xx}$ می‌شود $XT'=c^2X''T$، و با تقسیم بر $c^2XT$:
+$$\frac{T'(t)}{c^2T(t)}=\frac{X''(x)}{X(x)} .$$
+سمت چپ فقط به $t$ و سمت راست فقط به $x$ بستگی دارد؛ پس هر دو برابر یک عدد ثابت‌اند که آن را $-\lambda$ می‌نامیم. نتیجه: <b>دو معادله‌ی دیفرانسیل معمولی</b> $X''+\lambda X=0$ و $T'+c^2\lambda T=0$. بقیه‌ی این جلسه یعنی حل همین‌ها.</p>
+<div class="box ex"><div class="bt">مسئله‌ی امتحانی · تهران ۱۴۰۱/۹/۱۰ س۴ (تغییر متغیر)</div>
+در $u_{xx}=u_t+4u$ با تغییر متغیر $u=e^{at}w(x,t)$، $a$ را طوری بیابید که معادله‌ی $w$ همگن و ساده شود.
+<ol class="steps">
+<li>قاعده‌ی ضرب برای $u_t$ ($x$ ثابت): $u_t=ae^{at}w+e^{at}w_t$. برای $u_{xx}$ عامل $e^{at}$ نسبت به $x$ ثابت است: $u_{xx}=e^{at}w_{xx}$.</li>
+<li>جایگذاری: $e^{at}w_{xx}=ae^{at}w+e^{at}w_t+4e^{at}w$، و تقسیم بر $e^{at}\ne0$: $w_{xx}=w_t+(a+4)w$.</li>
+<li>با $a=-4$ جمله‌ی اضافه حذف می‌شود: $w_t=w_{xx}$، و $u=e^{-4t}w$.</li>
+</ol>
+</div>
+</section>
+
+<section id="first">
+<h2><span class="num">۲</span> معادله‌ی دیفرانسیل چیست؟ $y'=ky$ و $T'+\lambda T=0$ <span class="tag core">هسته</span></h2>
+<div class="box ex"><div class="bt">مسئله‌ی امتحانی · تهران ۱۴۰۲/۲/۷ س۳</div>
+معادله‌ی $u_{xx}-(t+1)u_t=0$ ($0\le x\le1$، $t\ge1$) با $u(0,t)=u(1,t)=0$ و $u(x,1)=x$ را با جداسازی حل کنید. بعد از جداسازی، معادله‌ی زمانی این است:
+$$T'+\frac{k^2}{1+t}T=0 .$$
+این دیگر $e^{-\lambda t}$ نیست! باید بلد باشیم معادله‌ی مرتبه‌ی اول را خودمان حل کنیم.
+</div>
+<div class="box def"><div class="bt">تعریف</div>
+<b>معادله‌ی دیفرانسیل معمولی</b> (ODE) رابطه‌ای بین یک تابع مجهولِ <b>یک‌متغیره</b> و مشتق‌هایش است، مثل $y'=3y$ یا $X''+4X=0$. <b>مرتبه</b> = بالاترین مشتق. <b>جواب</b> = تابعی که با جایگذاری، معادله را به اتحاد تبدیل کند. جواب عمومی ثابت(های) دلخواه دارد (مرتبه‌ی اول یکی، مرتبه‌ی دوم دوتا) که با شرط اولیه یا مرزی تعیین می‌شوند.
+</div>
+<div class="box thm"><div class="bt">قضیه ۲.۱ (رشد/میرایی نمایی)</div>
+جواب عمومی $y'=ky$ برابر $y=Ce^{kt}$ است و $C=y(0)$. به‌خصوص:
+$$T'+\lambda T=0\ \Longrightarrow\ T(t)=T(0)\,e^{-\lambda t}.$$
+در گرما $\lambda_n=\left(\frac{n\pi c}{L}\right)^2>0$ و $T_n=e^{-\lambda_nt}$ با زمان میرا می‌شود.
+</div>
+<p><b>روش جداسازی (برای معادله‌ی مرتبه‌ی اول):</b> $\frac{dy}{dt}=ky$ را به $\frac{dy}{y}=k\,dt$ تبدیل کن و از دو طرف انتگرال بگیر: $\ln|y|=kt+C_1$، پس $|y|=e^{C_1}e^{kt}$، یعنی $y=Ce^{kt}$. همین روش برای هر $y'=f(t)g(y)$ کار می‌کند.</p>
+<h3>حل مسئله‌ی ۱۴۰۲/۲/۷ (کامل)</h3>
+<ol class="steps">
+<li>جداسازی $u=X(x)T(t)$: $X''T=(t+1)XT'$ ⇒ $\frac{X''}{X}=\frac{(t+1)T'}{T}=-k^2$.</li>
+<li>مسئله‌ی $X$: $X''+k^2X=0$، $X(0)=X(1)=0$ ⇒ (بخش ۳) $k=n\pi$، $X_n=\sin n\pi x$.</li>
+<li>مسئله‌ی $T$: $\frac{dT}{T}=-\frac{k^2}{1+t}dt$ ⇒ $\ln|T|=-k^2\ln(1+t)+C$ ⇒ $T=B\,e^{-k^2\ln(1+t)}=B(1+t)^{-k^2}=B(1+t)^{-n^2\pi^2}$.</li>
+<li>برهم‌نهی: $u=\sum_{n\ge1}A_n(1+t)^{-n^2\pi^2}\sin n\pi x$.</li>
+<li>شرط در $t=1$: $x=\sum A_n2^{-n^2\pi^2}\sin n\pi x$؛ ضریب سینوسی $x$ روی $(0,1)$: $2\int_0^1x\sin n\pi x\,dx=\frac{2(-1)^{n+1}}{n\pi}$ (جزءبه‌جزء، جلسه‌ی ۱). پس $A_n=2^{n^2\pi^2}\cdot\frac{2(-1)^{n+1}}{n\pi}$ و
+$$u(x,t)=\sum_{n=1}^\infty\frac{2(-1)^{n+1}}{n\pi}\Big(\frac{2}{1+t}\Big)^{n^2\pi^2}\sin n\pi x .$$</li>
+</ol>
+<div class="box warn"><div class="bt">نکته درباره‌ی منبع</div>پاسخ‌نامه‌ی منبع در همین گام آخر متوقف شده است (با «....») و ضریب پیشوند را $(\frac12)^{n^2\pi^2}$ نوشته؛ درستش $2^{n^2\pi^2}$ است، چون باید $2^{-n^2\pi^2}$ را خنثی کند. چک: در $t=1$، $\big(\frac{2}{2}\big)^{n^2\pi^2}=1$ و سری سینوسی $x$ برمی‌گردد ✓.</div>
+</section>
+
+<section id="eigen">
+<h2><span class="num">۳</span> $X''+\lambda X=0$ و مسئله‌ی مقدار ویژه <span class="tag core">هسته</span></h2>
+<div class="box ex"><div class="bt">مسئله‌ی امتحانی · تهران ۱۴۰۳/۹/۱ س۳</div>
+$U_{xx}+U_{yy}=0$ در مستطیل $0\le x\le\pi$، $0\le y\le1$ با $U_x(0,y)=0$، $U(\pi,y)=0$، $U(x,0)=0$، $U(x,1)=\cos\frac x2+\frac12\cos\frac{3x}2$. با $U=F(x)G(y)$ به $F''+k^2F=0$ با $F'(0)=0$ و $F(\pi)=0$ می‌رسیم. کدام $k$ ها مجازند؟
+</div>
+<h3>اول: جواب عمومی معادله‌ی مرتبه‌ی دوم با ضرایب ثابت</h3>
+<div class="box thm"><div class="bt">قضیه ۲.۲ (معادله‌ی مشخصه)</div>
+برای $ay''+by'+cy=0$ امتحان کن $y=e^{rx}$: به $ar^2+br+c=0$ می‌رسیم.
+<ul>
+<li>دو ریشه‌ی حقیقی متمایز $r_1\ne r_2$: $\ y=c_1e^{r_1x}+c_2e^{r_2x}$.</li>
+<li>ریشه‌ی مضاعف $r$: $\ y=(c_1+c_2x)e^{rx}$.</li>
+<li>ریشه‌های مختلط $\alpha\pm i\beta$: $\ y=e^{\alpha x}(c_1\cos\beta x+c_2\sin\beta x)$ (از فرمول اویلر، جلسه‌ی ۱).</li>
+</ul>
+</div>
+<p>برای $X''+\lambda X=0$ معادله‌ی مشخصه $r^2+\lambda=0$ است. سه حالت:</p>
+<div class="tablewrap"><table>
+<tr><th>حالت</th><th>ریشه‌ها</th><th>جواب عمومی</th></tr>
+<tr><td>$\lambda=-\mu^2<0$</td><td>$r=\pm\mu$</td><td>$X=c_1\cosh\mu x+c_2\sinh\mu x$ (یا $c_1e^{\mu x}+c_2e^{-\mu x}$)</td></tr>
+<tr><td>$\lambda=0$</td><td>$r=0$ (مضاعف)</td><td>$X=c_1+c_2x$</td></tr>
+<tr><td>$\lambda=k^2>0$</td><td>$r=\pm ik$</td><td>$X=c_1\cos kx+c_2\sin kx$</td></tr>
+</table></div>
+<div class="box def"><div class="bt">تعریف: مسئله‌ی مقدار ویژه</div>
+$X''+\lambda X=0$ روی $[0,L]$ با دو شرط مرزی <b>همگن</b> (مثل $X(0)=0$) همیشه جواب $X\equiv0$ دارد، که برای ما بی‌فایده است. $\lambda$ هایی را که به‌ازایشان جواب <b>ناصفر</b> وجود دارد <b>مقدار ویژه</b> و آن جواب‌ها را <b>تابع ویژه</b> می‌نامیم.
+</div>
+<h3>حالت دیریکله: $X(0)=0$، $X(L)=0$ (سه حالت کامل)</h3>
+<ol class="steps">
+<li>$\lambda=-\mu^2<0$: $X(0)=c_1=0$؛ $X(L)=c_2\sinh\mu L=0$. چون $\mu L\ne0$، $\sinh\mu L\ne0$ (جلسه‌ی ۱) ⇒ $c_2=0$. فقط جواب صفر ⇒ مقدار ویژه‌ی منفی نداریم.</li>
+<li>$\lambda=0$: $X(0)=c_1=0$؛ $X(L)=c_2L=0$ ⇒ $c_2=0$. باز فقط صفر.</li>
+<li>$\lambda=k^2>0$: $X(0)=c_1=0$؛ $X(L)=c_2\sin kL=0$. برای جواب ناصفر $c_2\ne0$ ⇒ $\sin kL=0$ ⇒ $kL=n\pi$.</li>
+<li>نتیجه: $\lambda_n=\left(\frac{n\pi}{L}\right)^2$، $X_n=\sin\frac{n\pi x}{L}$، $n=1,2,3,\dots$ ($n=0$ جواب صفر می‌دهد و $n$ منفی تکراری است).</li>
+</ol>
+<h3>حالت نویمان: $X'(0)=0$، $X'(L)=0$</h3>
+<ol class="steps">
+<li>$\lambda<0$: $X'=\mu(c_1\sinh\mu x+c_2\cosh\mu x)$؛ $X'(0)=\mu c_2=0$ ⇒ $c_2=0$؛ $X'(L)=\mu c_1\sinh\mu L=0$ ⇒ $c_1=0$. هیچ.</li>
+<li>$\lambda=0$: $X'=c_2$، پس $c_2=0$ و $X=c_1$ <b>ثابت ناصفر مجاز است</b>! $\lambda_0=0$، $X_0=1$.</li>
+<li>$\lambda=k^2$: $X'=-c_1k\sin kx+c_2k\cos kx$؛ $X'(0)=c_2k=0$ ⇒ $c_2=0$؛ $X'(L)=-c_1k\sin kL=0$ ⇒ $kL=n\pi$.</li>
+<li>نتیجه: $\lambda_n=\left(\frac{n\pi}{L}\right)^2$، $X_n=\cos\frac{n\pi x}{L}$، $n=0,1,2,\dots$ (این‌جا از $n=0$!). به همین دلیل در جواب‌های نویمان همیشه یک جمله‌ی «ثابت» یا $T_0(t)$ هست.</li>
+</ol>
+<h3>حل مسئله‌ی ۱۴۰۳/۹/۱ (شرط مختلط $F'(0)=0$، $F(\pi)=0$)</h3>
+<ol class="steps">
+<li>$\lambda=-\mu^2$: $F'(0)=\mu c_2=0$؛ $F(\pi)=c_1\cosh\mu\pi=0$ و $\cosh\ge1$ ⇒ $c_1=0$. هیچ. $\lambda=0$: $F'(0)=c_2=0$، $F(\pi)=c_1=0$. هیچ.</li>
+<li>$\lambda=k^2$: $F=c_1\cos kx+c_2\sin kx$؛ $F'(0)=c_2k=0$ ⇒ $c_2=0$؛ $F(\pi)=c_1\cos k\pi=0$ ⇒ $\cos k\pi=0$.</li>
+<li>$\cos\theta=0$ یعنی $\theta=\frac\pi2,\frac{3\pi}2,\dots$ (جلسه‌ی ۱) ⇒ $k\pi=\frac{(2n+1)\pi}{2}$ ⇒ $k=\frac{2n+1}{2}$، $n=0,1,2,\dots$ و $F_n=\cos\frac{(2n+1)x}{2}$.</li>
+<li>تطبیق با $U(x,1)=\cos\frac x2+\frac12\cos\frac{3x}2$: فقط $n=0$ ($k=\frac12$) و $n=1$ ($k=\frac32$) لازم‌اند. ادامه با $G$ در بخش ۴.</li>
+</ol>
+<div class="tablewrap"><table>
+<tr><th>شرط مرزی روی $[0,L]$</th><th>$\lambda_n$</th><th>$X_n$</th><th>از کجا</th></tr>
+<tr><td>$X(0)=0,\ X(L)=0$</td><td>$\left(\frac{n\pi}L\right)^2$</td><td>$\sin\frac{n\pi x}L,\ n\ge1$</td><td>تار با دو سر بسته، دمای صفر</td></tr>
+<tr><td>$X'(0)=0,\ X'(L)=0$</td><td>$\left(\frac{n\pi}L\right)^2$</td><td>$\cos\frac{n\pi x}L,\ n\ge0$</td><td>دو سر عایق</td></tr>
+<tr><td>$X(0)=0,\ X'(L)=0$</td><td>$\left(\frac{(2n-1)\pi}{2L}\right)^2$</td><td>$\sin\frac{(2n-1)\pi x}{2L},\ n\ge1$</td><td>۱۴۰۱/۹/۱۰ س۴، ۱۴۰۳/۹/۱ س۵، ۱۳۹۸ س۴</td></tr>
+<tr><td>$X'(0)=0,\ X(L)=0$</td><td>$\left(\frac{(2n-1)\pi}{2L}\right)^2$</td><td>$\cos\frac{(2n-1)\pi x}{2L},\ n\ge1$</td><td>۱۴۰۳/۹/۱ س۳</td></tr>
+</table></div>
+<div class="box tip"><div class="bt">قانون حفظی</div>هر شرط «$X=0$» در $x=0$ ⇒ $\sin$؛ هر شرط «$X'=0$» در $x=0$ ⇒ $\cos$. اگر دو سر از یک نوع باشند ضریب $n\pi$ و اگر مختلط باشند ضریب «نیمه‌فرد» $\frac{(2n-1)\pi}{2}$. فقط نویمان-نویمان $\lambda=0$ را هم دارد.</div>
+<div class="widget" id="w-eig"></div>
+</section>
+
+<section id="hyper">
+<h2><span class="num">۴</span> $Y''-k^2Y=0$: سینوس هذلولوی یا نمایی؟ <span class="tag core">هسته</span></h2>
+<p>در معادله‌ی لاپلاس، بعد از گرفتن $\sin$/$\cos$ در یک جهت، در جهت دیگر علامت عوض می‌شود: $Y''-k^2Y=0$. ریشه‌ها $r=\pm k$ حقیقی‌اند. دو شکل <b>هم‌ارز</b> برای جواب داریم:</p>
+$$Y=c_1e^{ky}+c_2e^{-ky}\qquad\text{or}\qquad Y=C\cosh ky+D\sinh ky .$$
+<div class="box thm"><div class="bt">قضیه ۲.۳ (انتخاب شکل مناسب)</div>
+<ul>
+<li>شرط $Y(0)=0$ ⇒ شکل $\cosh/\sinh$ و $C=0$: $\ Y=D\sinh ky$.</li>
+<li>شرط $Y'(0)=0$ ⇒ $Y=C\cosh ky$.</li>
+<li>بازه‌ی بی‌کران ($y\to\infty$) با جواب کران‌دار ⇒ شکل نمایی و $c_1=0$: $\ Y=c_2e^{-ky}$.</li>
+</ul>
+</div>
+<h3>ادامه‌ی ۱۴۰۳/۹/۱ س۳</h3>
+<ol class="steps">
+<li>$G''-k^2G=0$ با $U(x,0)=0$ ⇒ $G(0)=0$ ⇒ $G=\sinh ky$. پس $U=\sum_{n\ge0}E_n\cos\frac{(2n+1)x}{2}\sinh\frac{(2n+1)y}{2}$.</li>
+<li>در $y=1$: $E_0\sinh\frac12\cos\frac x2+E_1\sinh\frac32\cos\frac{3x}2+\cdots=\cos\frac x2+\frac12\cos\frac{3x}2$.</li>
+<li>مقایسه: $E_0=\frac{1}{\sinh\frac12}$، $E_1=\frac{1}{2\sinh\frac32}$، بقیه صفر:
+$$U(x,y)=\frac{\cos\frac x2\,\sinh\frac y2}{\sinh\frac12}+\frac{\cos\frac{3x}2\,\sinh\frac{3y}2}{2\sinh\frac32}.$$
+(با python چک شد: $U_{xx}+U_{yy}=0$ و هر چهار شرط مرزی برقرار است.)</li>
+</ol>
+<div class="box ex"><div class="bt">مسئله‌ی امتحانی · تهران ۱۴۰۴/۲/۹ س۴ (نوار نیمه‌محدود)</div>
+$u_{xx}+u_{yy}=0$، $x\ge0$، $0\le y\le\pi$ با $u(x,0)=u(x,\pi)=0$. جداسازی ⇒ $Y_n=\sin ny$ و $X''-n^2X=0$ ⇒ $X=C_ne^{nx}+D_ne^{-nx}$. چون جواب «متناهی» خواسته شده و $e^{nx}\to\infty$ وقتی $x\to\infty$، باید $C_n=0$. پس $u=\sum B_ne^{-nx}\sin ny$ (ضرایب $B_n$ را در جلسه‌ی ۱ بخش ۱ حساب کردیم).
+</div>
+<div class="box mistake"><div class="bt">اشتباه رایج</div>نوشتن $Y=c_1\cos ky+c_2\sin ky$ برای $Y''-k^2Y=0$. علامت را نگاه کن: $Y''=+k^2Y$ یعنی تابعی که مشتق دومش هم‌علامت خودش است: نمایی، نه نوسانی.</div>
+</section>
+
+<section id="linear1">
+<h2><span class="num">۵</span> معادله‌ی خطی مرتبه‌ی اول ناهمگن: $T'+aT=g(t)$ <span class="tag core">هسته</span></h2>
+<div class="box ex"><div class="bt">مسئله‌ی امتحانی · تهران ۱۴۰۳/۹/۱ س۵</div>
+در حل $U_{xx}=U_t-1-3xt^2-\frac{\pi^4t}{4}\sin\frac{\pi x}{2}$ (با $U(0,t)=t$، $U_x(1,t)=t^3$، $U(x,0)=0$)، بعد از همگن کردن مرزها و بسط بر حسب $\sin\frac{(2n-1)\pi x}{2}$، ضریب اول باید این را برآورده کند:
+$$g_1'+\frac{\pi^2}{4}g_1=\frac{\pi^4}{4}t,\qquad g_1(0)=0 .$$
+</div>
+<div class="box thm"><div class="bt">قضیه ۲.۴ (عامل انتگرال‌ساز)</div>
+برای $T'+aT=g(t)$ ($a$ ثابت)، دو طرف را در $e^{at}$ ضرب کن. سمت چپ دقیقاً مشتق یک حاصل‌ضرب می‌شود: $e^{at}T'+ae^{at}T=(e^{at}T)'$. پس
+$$(e^{at}T)'=e^{at}g(t)\ \Longrightarrow\ T(t)=e^{-at}\Big[\int e^{at}g(t)\,dt+C\Big].$$
+ساختار جواب همیشه: $T=\underbrace{Ce^{-at}}_{\text{homogeneous}}+\underbrace{T_p(t)}_{\text{particular}}$.
+</div>
+<p><b>میان‌بُر ضرایب نامعین:</b> وقتی $g$ چندجمله‌ای، $e^{bt}$ یا $\sin/\cos$ است، لازم نیست انتگرال بگیری. $T_p$ را هم‌شکل $g$ حدس بزن: چندجمله‌ای درجه‌ی $m$ ⇒ چندجمله‌ای درجه‌ی $m$؛ $e^{bt}$ ⇒ $Ae^{bt}$ (اگر $b\ne-a$)؛ $\cos\omega t$ ⇒ $A\cos\omega t+B\sin\omega t$.</p>
+<h3>حل مسئله‌ی ۱۴۰۳/۹/۱ (معادله‌ی $g_1$)</h3>
+<ol class="steps">
+<li>حدس $g_p=Pt+Q$ ⇒ $g_p'=P$. جایگذاری: $P+\frac{\pi^2}{4}(Pt+Q)=\frac{\pi^4}4t$.</li>
+<li>مقایسه‌ی ضریب $t$: $\frac{\pi^2}4P=\frac{\pi^4}4$ ⇒ $P=\pi^2$. مقایسه‌ی ثابت: $P+\frac{\pi^2}4Q=0$ ⇒ $Q=-4$.</li>
+<li>جواب عمومی: $g_1=A e^{-\pi^2t/4}+\pi^2t-4$. شرط $g_1(0)=0$ ⇒ $A-4=0$ ⇒ $A=4$.</li>
+<li>$g_1=4e^{-\pi^2t/4}+\pi^2t-4=4\big[e^{-\pi^2t/4}-1+\frac{\pi^2}{4}t\big]$، همان پاسخ‌نامه. (راه عامل انتگرال‌ساز: $\int e^{\pi^2t/4}\frac{\pi^4t}4dt=e^{\pi^2t/4}(\pi^2t-4)$ با جزءبه‌جزء؛ همان نتیجه.) جواب کامل: $U=4\big[e^{-\pi^2t/4}-1+\frac{\pi^2}4t\big]\sin\frac{\pi x}2+t^3x+t$ (با python در معادله و هر سه شرط چک شد).</li>
+</ol>
+<div class="box ex"><div class="bt">مسئله‌ی امتحانی · تهران ۱۴۰۱/۲/۲۵ س۳ (معادله‌ی $T_1$)</div>
+بعد از جداسازی به $T_1'+\pi^2T_1=e^{-t}$ با $T_1(0)=1$ می‌رسیم (از $V(x,0)=\sin\pi x$).
+<ol class="steps">
+<li>حدس $T_p=Ae^{-t}$: $-Ae^{-t}+\pi^2Ae^{-t}=e^{-t}$ ⇒ $A=\frac{1}{\pi^2-1}$.</li>
+<li>$T_1=Ce^{-\pi^2t}+\frac{e^{-t}}{\pi^2-1}$؛ $T_1(0)=C+\frac1{\pi^2-1}=1$ ⇒ $C=\frac{\pi^2-2}{\pi^2-1}$.</li>
+<li>جواب درست کل مسئله: $u=\Big[\frac{\pi^2-2}{\pi^2-1}e^{-\pi^2t}+\frac{e^{-t}}{\pi^2-1}\Big]\sin\pi x+2(1-e^{-t})x+2e^{-t}$.</li>
+</ol>
+</div>
+<div class="box warn"><div class="bt">نکته: پاسخ‌نامه‌ی منبع این‌جا اشتباه دارد</div>پاسخ‌نامه‌ی این سؤال معادله را $T_n'-\lambda_nT_n=g_n$ نوشته (علامت اشتباه) و به $T_1=-\frac{e^{-t}}{\pi^2+1}$ رسیده است. همیشه از $\frac{T'}{T}=-\lambda$ شروع کن: $T'=-\lambda T+g$، یعنی $T'+\lambda T=g$. چک فیزیکی: بدون منبع، دما باید <b>میرا</b> شود ($e^{-\lambda t}$)، نه منفجر.</div>
+</section>
+
+<section id="linear2">
+<h2><span class="num">۶</span> معادله‌ی مرتبه‌ی دوم ناهمگن با ضرایب ثابت <span class="tag core">هسته</span></h2>
+<div class="box ex"><div class="bt">مسئله‌ی امتحانی · تهران ۱۴۰۴/۲/۹ س۳</div>
+در موج ناهمگن $u_{xx}=u_{tt}+\sin3\pi t+\cos3\pi x$ با شرط نویمان و $u(x,0)=u_t(x,0)=0$، بسط $u=\sum T_n(t)\cos n\pi x$ این دو معادله را می‌دهد:
+$$T_0''=-\sin3\pi t,\qquad T_3''+9\pi^2T_3=-1,\qquad T_n(0)=T_n'(0)=0 .$$
+</div>
+<div class="box thm"><div class="bt">قضیه ۲.۵ (ساختار جواب)</div>
+جواب عمومی $ay''+by'+cy=g$ برابر است با $y=y_h+y_p$: $y_h$ جواب عمومی معادله‌ی همگن (قضیه‌ی ۲.۲) و $y_p$ <b>یک</b> جواب خاص. ثابت‌ها را <b>بعد از</b> جمع کردن، از شرط‌های اولیه پیدا کن.
+</div>
+<div class="tablewrap"><table>
+<tr><th>$g(t)$</th><th>حدس $y_p$</th></tr>
+<tr><td>ثابت $c$</td><td>$A$</td></tr>
+<tr><td>چندجمله‌ای درجه‌ی $m$</td><td>$A_mt^m+\cdots+A_0$</td></tr>
+<tr><td>$e^{bt}$</td><td>$Ae^{bt}$</td></tr>
+<tr><td>$\cos\omega t$ یا $\sin\omega t$</td><td>$A\cos\omega t+B\sin\omega t$</td></tr>
+<tr><td colspan="2">اگر حدس (یا جزئی از آن) خودش جواب معادله‌ی همگن بود، آن را در $t$ (و اگر لازم شد $t^2$) ضرب کن (<b>تشدید</b>).</td></tr>
+</table></div>
+<h3>حل مسئله‌ی ۱۴۰۴/۲/۹</h3>
+<ol class="steps">
+<li>$T_0''=-\sin3\pi t$ را مستقیم دوبار انتگرال بگیر: $T_0'=\frac{\cos3\pi t}{3\pi}+C_1$؛ $T_0'(0)=0$ ⇒ $C_1=-\frac{1}{3\pi}$. سپس $T_0=\frac{\sin3\pi t}{9\pi^2}-\frac{t}{3\pi}+C_2$ و $T_0(0)=0$ ⇒ $C_2=0$.</li>
+<li>$T_3''+9\pi^2T_3=-1$. همگن: $r^2+9\pi^2=0$ ⇒ $r=\pm3\pi i$ ⇒ $T_h=A\cos3\pi t+B\sin3\pi t$. خاص: $g$ ثابت ⇒ $T_p=c$: $9\pi^2c=-1$ ⇒ $c=-\frac{1}{9\pi^2}$.</li>
+<li>$T_3(0)=A-\frac1{9\pi^2}=0$ ⇒ $A=\frac1{9\pi^2}$؛ $T_3'(0)=3\pi B=0$ ⇒ $B=0$. پس $T_3=\frac{\cos3\pi t-1}{9\pi^2}$.</li>
+<li>بقیه‌ی $n$ ها معادله‌ی همگن با شرط صفر دارند ⇒ $T_n\equiv0$. جواب: $u=\frac{\cos3\pi t-1}{9\pi^2}\cos3\pi x+\frac{\sin3\pi t}{9\pi^2}-\frac{t}{3\pi}$.</li>
+</ol>
+<div class="box ex"><div class="bt">مثال ۲.۲ (تشدید)</div>
+$T''+T=\sin t$. همگن: $\cos t,\sin t$. حدس $A\cos t+B\sin t$ کار نمی‌کند (سمت چپ صفر می‌شود). پس $T_p=t(A\cos t+B\sin t)$. با جایگذاری: $T_p''+T_p=-2A\sin t+2B\cos t=\sin t$ ⇒ $A=-\frac12$، $B=0$: $T_p=-\frac t2\cos t$. در موج ناهمگن وقتی فرکانس منبع با فرکانس یک مد برابر شود همین اتفاق می‌افتد و دامنه با $t$ رشد می‌کند.
+</div>
+<div class="box mistake"><div class="bt">اشتباه رایج: تعیین ثابت‌ها قبل از اضافه کردن $y_p$</div>شرط اولیه را باید روی $y_h+y_p$ اعمال کرد، نه روی $y_h$ تنها. در ۱۴۰۲/۲/۷ س۴ ($T_0''=\cos t+\frac4\pi$، $T_0(0)=0$) جواب $T_0=-\cos t+\frac2\pi t^2+c_1t+c_2$ است و $T_0(0)=-1+c_2=0$ ⇒ $c_2=1$؛ پاسخ‌نامه‌ی منبع $c_2=0$ نوشته که اشتباه است (تمرین ۶).</div>
+</section>
+
+<section id="series">
+<h2><span class="num">۷</span> سری‌های عددی <span class="tag core">هسته</span></h2>
+<div class="box ex"><div class="bt">مسئله‌ی امتحانی · تهران ۱۴۰۲/۲/۷ س۱ (قسمت آخر)</div>
+از سری فوریه‌ی یک تابع، با گذاشتن $x=0$ به این رابطه می‌رسیم:
+$$-\frac\pi2=-\frac\pi4+\sum_{n\ \text{odd}}\frac{-2}{\pi n^2}.$$
+مقدار $\sum_{n=0}^\infty\frac{1}{(2n+1)^2}$ را بیابید. (و چطور می‌شود از $\sum\frac1{n^2}=\frac{\pi^2}6$ همین را بدون فوریه چک کرد؟)
+</div>
+<div class="box def"><div class="bt">تعریف: سری و همگرایی</div>
+$\sum_{n=1}^\infty a_n$ یعنی حد مجموع‌های جزئی $S_N=a_1+\cdots+a_N$ وقتی $N\to\infty$. اگر این حد عددی متناهی باشد سری <b>همگرا</b> است، وگرنه <b>واگرا</b>.
+</div>
+<div class="box thm"><div class="bt">قضیه ۲.۶ (ابزارهای همگرایی)</div>
+<ul>
+<li><b>شرط لازم:</b> اگر $a_n\not\to0$ سری واگراست. (عکسش غلط است: $\sum\frac1n$ واگراست.)</li>
+<li><b>سری $p$:</b> $\sum\frac1{n^p}$ همگراست اگر و فقط اگر $p>1$.</li>
+<li><b>مقایسه:</b> اگر $|a_n|\le\frac{C}{n^2}$ آن‌گاه $\sum a_n$ (مطلقاً) همگراست. مثال: $\sum\frac{1}{a^2+n^2}\le\sum\frac1{n^2}$ (سؤال ۱۴۰۴/۲/۹ س۱).</li>
+<li><b>متناوب (لایب‌نیتس):</b> اگر $b_n$ نزولی و $\to0$ باشد، $\sum(-1)^{n+1}b_n$ همگراست. مثال: $1-\frac12+\frac13-\cdots=\ln2$.</li>
+</ul>
+</div>
+<h3>سری هندسی و تلسکوپی (دو سری‌ای که جمعشان را واقعاً می‌شود حساب کرد)</h3>
+<div class="box thm"><div class="bt">قضیه ۲.۷</div>
+$$\sum_{n=0}^\infty r^n=\frac{1}{1-r}\quad(|r|<1),\qquad \sum_{n=1}^\infty(b_n-b_{n+1})=b_1-\lim_{n\to\infty}b_n .$$
+اثبات هندسی: $S_N=1+r+\cdots+r^N$ و $rS_N=r+\cdots+r^{N+1}$؛ تفاضل: $(1-r)S_N=1-r^{N+1}\to1$. تلسکوپی: در $S_N$ همه‌ی جمله‌های میانی حذف می‌شوند و $b_1-b_{N+1}$ می‌ماند.
+</div>
+<div class="box ex"><div class="bt">مثال ۲.۳ (تلسکوپی با کسرهای جزئی)</div>
+$\sum_{n=2}^\infty\frac{1}{n^2-1}$: چون $\frac{1}{n^2-1}=\frac12\Big(\frac1{n-1}-\frac1{n+1}\Big)$، مجموع جزئی $\frac12\Big(1+\frac12-\frac1N-\frac1{N+1}\Big)\to\frac12\cdot\frac32=\frac34$. (این نوع کسر در ضرایب $x\cos x$ و $x\sin x$ ظاهر می‌شود.)
+</div>
+<h3>مقادیر معروف و ترفند «جدا کردن زوج‌ها»</h3>
+<div class="box thm"><div class="bt">قضیه ۲.۸ (مقادیر معروف؛ همه از فوریه‌ی جلسه‌های بعد اثبات می‌شوند)</div>
+$$\sum_{n=1}^\infty\frac1{n^2}=\frac{\pi^2}{6},\qquad \sum_{n=1}^\infty\frac1{n^4}=\frac{\pi^4}{90},\qquad \sum_{n=1}^\infty\frac1{n^6}=\frac{\pi^6}{945}.$$
+</div>
+<p><b>ترفند:</b> جمع روی همه‌ی $n$ = جمع روی فردها + جمع روی زوج‌ها. زوج‌ها یعنی $n=2m$: $\sum_m\frac{1}{(2m)^2}=\frac14\sum_m\frac1{m^2}$. پس:</p>
+$$\sum_{n\ \text{odd}}\frac1{n^2}=\Big(1-\frac14\Big)\frac{\pi^2}{6}=\frac{\pi^2}{8},\qquad \sum_{n=1}^\infty\frac{(-1)^{n+1}}{n^2}=\text{odd}-\text{even}=\frac{\pi^2}8-\frac{\pi^2}{24}=\frac{\pi^2}{12}.$$
+<p>و به همین ترتیب $\sum_{n\ \text{odd}}\frac1{n^4}=\frac{15}{16}\cdot\frac{\pi^4}{90}=\frac{\pi^4}{96}$.</p>
+<h3>حل مسئله‌ی ۱۴۰۲/۲/۷</h3>
+<ol class="steps">
+<li>$\frac\pi4$ را به چپ ببر: $-\frac\pi2+\frac\pi4=-\frac\pi4=-\frac{2}{\pi}\sum_{n\ \text{odd}}\frac1{n^2}$.</li>
+<li>ضرب در $-\frac\pi2$: $\sum_{n\ \text{odd}}\frac1{n^2}=\frac{\pi}{4}\cdot\frac{\pi}{2}=\frac{\pi^2}8$. «$n$ فرد» یعنی $n=2k+1$، $k=0,1,\dots$؛ پس $\sum_{k=0}^\infty\frac{1}{(2k+1)^2}=\frac{\pi^2}{8}$.</li>
+<li>چک با ترفند بالا: $\frac34\cdot\frac{\pi^2}6=\frac{\pi^2}8$ ✓.</li>
+</ol>
+<div class="box ex"><div class="bt">مسئله‌ی امتحانی · تهران ۱۴۰۱/۲/۲۵ س۲</div>
+ضرایب کسینوسی یک تابع $a_n=0$ برای $n$ زوج و $a_n=-\frac{8}{\pi n^2}$ برای $n$ فرد است. $\sum_{n=1}^\infty(-1)^{n+1}a_n$ چیست؟
+<ol class="steps">
+<li>جمله‌های زوج صفرند. برای $n$ فرد، $n+1$ زوج است ⇒ $(-1)^{n+1}=1$.</li>
+<li>پس $\sum(-1)^{n+1}a_n=\sum_{n\ \text{odd}}\Big(-\frac{8}{\pi n^2}\Big)=-\frac8\pi\cdot\frac{\pi^2}{8}=-\pi$.</li>
+</ol>
+</div>
+<div class="box ex"><div class="bt">مسئله‌ی امتحانی · تهران ۱۴۰۱/۹/۱۰ س۱ (گام آخر)</div>
+با پارسوال به $\frac{8\pi^6}{105}=72\sum\frac{1}{n^6}$ می‌رسیم. پس $\sum\frac1{n^6}=\frac{8\pi^6}{105\cdot72}=\frac{\pi^6}{945}$ (چون $105\cdot9=945$). (پاسخ‌نامه در یک سطر میانی $\pi^4$ نوشته ولی جواب نهایی‌اش درست است.)
+</div>
+</section>
+
+<section id="traps">
+<h2><span class="num">۸</span> دام‌های رایج <span class="tag exam">امتحان</span></h2>
+<div class="box mistake"><div class="bt">فهرست اشتباه‌های پرتکرار</div>
+<ol>
+<li>علامت $T'+\lambda T$: از $\frac{T'}{T}=-\lambda$ نتیجه می‌شود $T'=-\lambda T$، نه $+\lambda T$ (خطای پاسخ‌نامه‌ی ۱۴۰۱/۲/۲۵).</li>
+<li>فراموش کردن $\lambda=0$ در نویمان (و بنابراین جا انداختن جمله‌ی ثابت $A_0$ یا $T_0(t)$).</li>
+<li>استفاده از $\sin/\cos$ برای $Y''-k^2Y=0$.</li>
+<li>اعمال شرط اولیه فقط روی جواب همگن، یا محاسبه‌ی اشتباه $c_2$ از $T(0)=0$ وقتی $y_p(0)\ne0$.</li>
+<li>در شرط مختلط، نوشتن $k=n\pi$ به‌جای $k=\frac{(2n-1)\pi}{2}$.</li>
+<li>تشدید: حدس $A\cos\omega t$ وقتی $\cos\omega t$ خودش جواب همگن است.</li>
+<li>در سری‌ها: قاطی کردن $\sum_{n\ \text{odd}}$ با $\sum_{n=0}^\infty\frac{1}{(2n+1)^2}$ (یکی‌اند) و با $\sum\frac{1}{(2n-1)^2}$ از $n=1$ (آن هم یکی است!)؛ ولی $\sum_{n=1}^\infty\frac1{(2n+1)^2}=\frac{\pi^2}8-1$.</li>
+</ol>
+</div>
+</section>
+
+<section id="sheet">
+<h2><span class="num">۹</span> برگه‌ی فرمول این جلسه</h2>
+<div class="box note"><div class="bt">برگه‌ی فرمول</div>
+$$T'+\lambda T=0\Rightarrow T=T(0)e^{-\lambda t};\qquad T'+aT=g\Rightarrow T=e^{-at}\Big[\int e^{at}g\,dt+C\Big]$$
+$$r^2+\lambda=0:\ \lambda<0\to\cosh,\sinh;\quad \lambda=0\to c_1+c_2x;\quad \lambda=k^2\to\cos kx,\sin kx$$
+$$\text{DD}:\sin\tfrac{n\pi x}L\ (n\ge1),\ \ \text{NN}:\cos\tfrac{n\pi x}L\ (n\ge0),\ \ \text{DN}:\sin\tfrac{(2n-1)\pi x}{2L},\ \ \text{ND}:\cos\tfrac{(2n-1)\pi x}{2L}$$
+$$Y''-k^2Y=0:\ Y(0)=0\to\sinh ky;\ \ \text{bounded on }(0,\infty)\to e^{-ky}$$
+$$\sum r^n=\tfrac1{1-r},\quad \sum\tfrac1{n^2}=\tfrac{\pi^2}6,\quad \sum_{\text{odd}}\tfrac1{n^2}=\tfrac{\pi^2}8,\quad \sum\tfrac{(-1)^{n+1}}{n^2}=\tfrac{\pi^2}{12},\quad \sum\tfrac1{n^4}=\tfrac{\pi^4}{90},\quad \sum_{\text{odd}}\tfrac1{n^4}=\tfrac{\pi^4}{96}$$
+</div>
+</section>
+
+<section id="exercises">
+<h2><span class="num">۱۰</span> تمرین‌ها</h2>
+<div class="exercise"><div class="et">تمرین ۱ <span class="lvl l1">· سطح ۱</span></div>
+$T'+4\pi^2T=0$ با $T(0)=3$ را حل کنید و مقدار $T$ را وقتی $t\to\infty$ بگویید.
+<details><summary>راه‌حل</summary>
+قضیه‌ی ۲.۱: $T=3e^{-4\pi^2t}$؛ وقتی $t\to\infty$، $T\to0$. چک: $T'=-12\pi^2e^{-4\pi^2t}=-4\pi^2T$ ✓.
+</details></div>
+
+<div class="exercise"><div class="et">تمرین ۲ (تهران ۱۴۰۱/۹/۱۰ س۴) <span class="lvl l2">· سطح ۲</span></div>
+مقادیر و توابع ویژه‌ی $X''+\lambda X=0$، $X(0)=0$، $X'(1)=0$ را بیابید (سه حالت $\lambda$ را کامل بررسی کنید).
+<details><summary>راه‌حل</summary>
+$\lambda=-\mu^2$: $X=c_1\cosh\mu x+c_2\sinh\mu x$؛ $X(0)=c_1=0$؛ $X'(1)=c_2\mu\cosh\mu=0$ و $\cosh\mu\ge1$ ⇒ $c_2=0$. هیچ.<br>
+$\lambda=0$: $X=c_1+c_2x$؛ $c_1=0$، $X'(1)=c_2=0$. هیچ.<br>
+$\lambda=k^2$: $X=c_1\cos kx+c_2\sin kx$؛ $c_1=0$؛ $X'(1)=c_2k\cos k=0$ ⇒ $\cos k=0$ ⇒ $k=\frac{(2n-1)\pi}{2}$.<br>
+پس $\lambda_n=\frac{(2n-1)^2\pi^2}{4}$، $X_n=\sin\frac{(2n-1)\pi x}{2}$، $n\ge1$.
+</details></div>
+
+<div class="exercise"><div class="et">تمرین ۳ <span class="lvl l2">· سطح ۲</span></div>
+مسئله‌ی $X''+\lambda X=0$، $X'(0)=0$، $X'(\pi)=0$. چرا در جواب معادله‌ی گرما با دو سر عایق روی $(0,\pi)$ جمله‌ای داریم که با زمان صفر نمی‌شود؟
+<details><summary>راه‌حل</summary>
+از جدول نویمان با $L=\pi$: $\lambda_n=n^2$، $X_n=\cos nx$، $n\ge0$. برای $n=0$: $\lambda_0=0$ و $T_0'+0=0$ ⇒ $T_0$ ثابت. پس $u=A_0+\sum_{n\ge1}A_ne^{-n^2t}\cos nx$ و وقتی $t\to\infty$، $u\to A_0$ (میانگین دمای اولیه). بقیه‌ی جمله‌ها میرا می‌شوند.
+</details></div>
+
+<div class="exercise"><div class="et">تمرین ۴ (تهران ۱۳۹۸/۱/۲۱ س۴) <span class="lvl l2">· سطح ۲</span></div>
+$w_1'+\frac14w_1=e^{-t}$ با $w_1(0)=0$ را حل کنید.
+<details><summary>راه‌حل</summary>
+حدس $Ce^{-t}$: $-C+\frac C4=1$ ⇒ $C=-\frac43$. جواب عمومی $w_1=Ae^{-t/4}-\frac43e^{-t}$؛ $w_1(0)=A-\frac43=0$ ⇒ $A=\frac43$. پس $w_1=\frac43\big(e^{-t/4}-e^{-t}\big)$. (در آن سؤال جواب کامل $u=\frac43(e^{-t/4}-e^{-t})\sin\frac x2+e^{-9t/4}\sin\frac{3x}2+x\cos t+t^2$ است.)
+</details></div>
+
+<div class="exercise"><div class="et">تمرین ۵ (تهران ۱۴۰۳/۲/۶ س۴) <span class="lvl l1">· سطح ۱</span></div>
+$g_0'=t$ با $g_0(0)=\frac32$ و $g_4'+16\pi^2g_4=0$ با $g_4(0)=\frac12$ را حل کنید و $v=g_0+g_4\cos4\pi x$ را بنویسید.
+<details><summary>راه‌حل</summary>
+$g_0=\frac{t^2}2+\frac32$؛ $g_4=\frac12e^{-16\pi^2t}$. پس $v=\frac{t^2}2+\frac32+\frac12e^{-16\pi^2t}\cos4\pi x$ و $u=v+xt$ همان جوابی است که در بخش ۱ چک کردیم.
+</details></div>
+
+<div class="exercise"><div class="et">تمرین ۶ (تهران ۱۴۰۲/۲/۷ س۴) <span class="lvl l2">· سطح ۲</span></div>
+$T_0''=\cos t+\frac4\pi$ با $T_0(0)=0$ و $T_0'(0)=0$ را حل کنید.
+<details><summary>راه‌حل</summary>
+انتگرال اول: $T_0'=\sin t+\frac4\pi t+c_1$؛ $T_0'(0)=c_1=0$. انتگرال دوم: $T_0=-\cos t+\frac{2}{\pi}t^2+c_2$؛ $T_0(0)=-1+c_2=0$ ⇒ $c_2=1$. پس $T_0=1-\cos t+\frac2\pi t^2$.<br>
+نکته: پاسخ‌نامه‌ی منبع این‌جا اشتباه دارد ($c_2=0$ گرفته و جواب نهایی‌اش شرط $u(x,0)=\frac{x^2}{2\pi}$ را برآورده نمی‌کند). جواب درست آن سؤال: $u=1-\cos t+\frac2\pi t^2+\frac16\sin6t\cos3x+\frac{x^2}{2\pi}+(\cos t-1)x$.
+</details></div>
+
+<div class="exercise"><div class="et">تمرین ۷ <span class="lvl l2">· سطح ۲</span></div>
+(الف) $T''+4T=3\cos t$ (ب) $T''+4T=t$. یک جواب خاص و جواب عمومی بیابید.
+<details><summary>راه‌حل</summary>
+همگن: $r^2+4=0$ ⇒ $T_h=c_1\cos2t+c_2\sin2t$.<br>
+(الف) حدس $A\cos t+B\sin t$: $(-A+4A)\cos t+(-B+4B)\sin t=3\cos t$ ⇒ $A=1$، $B=0$. $T=c_1\cos2t+c_2\sin2t+\cos t$.<br>
+(ب) حدس $Pt+Q$: $4Pt+4Q=t$ ⇒ $P=\frac14$، $Q=0$. $T=c_1\cos2t+c_2\sin2t+\frac t4$.
+</details></div>
+
+<div class="exercise"><div class="et">تمرین ۸ <span class="lvl l1">· سطح ۱</span></div>
+با دانستن $\sum\frac1{n^2}=\frac{\pi^2}6$ و $\sum\frac1{n^4}=\frac{\pi^4}{90}$: (الف) $\sum_{n=1}^\infty\frac{1}{(2n-1)^4}$ (ب) $\sum_{n=1}^\infty\frac{(-1)^{n+1}}{n^2}$ (ج) $\sum_{n=1}^\infty\frac1{(2n)^2}$.
+<details><summary>راه‌حل</summary>
+(الف) فردها = کل − زوج‌ها $=\frac{\pi^4}{90}-\frac1{16}\cdot\frac{\pi^4}{90}=\frac{15}{16}\cdot\frac{\pi^4}{90}=\frac{\pi^4}{96}$.
+(ب) فرد − زوج $=\frac{\pi^2}8-\frac{\pi^2}{24}=\frac{\pi^2}{12}$.
+(ج) $\frac14\cdot\frac{\pi^2}6=\frac{\pi^2}{24}$.
+</details></div>
+
+<div class="exercise"><div class="et">تمرین ۹ <span class="lvl l2">· سطح ۲</span></div>
+(الف) $\sum_{n=1}^\infty\frac{1}{4n^2-1}$ (ب) $\sum_{n=0}^\infty\left(-\frac13\right)^n$ (ج) آیا $\sum\frac{n}{n+1}$ همگراست؟
+<details><summary>راه‌حل</summary>
+(الف) $\frac{1}{4n^2-1}=\frac{1}{(2n-1)(2n+1)}=\frac12\Big(\frac1{2n-1}-\frac1{2n+1}\Big)$؛ تلسکوپی ⇒ $\frac12\cdot1=\frac12$.
+(ب) هندسی با $r=-\frac13$: $\frac{1}{1+\frac13}=\frac34$.
+(ج) نه؛ جمله‌ی عمومی به $1\ne0$ میل می‌کند (شرط لازم).
+</details></div>
+
+<div class="exercise"><div class="et">تمرین ۱۰ (تهران ۱۴۰۴/۲/۹ س۱، گام آخر) <span class="lvl l3">· سطح ۳</span></div>
+از سری فوریه‌ی $\cosh ax$ در $x=\pi$ به این می‌رسیم: $\cosh a\pi=\frac{\sinh a\pi}{\pi a}+\frac{2a\sinh a\pi}{\pi}\sum_{n=1}^\infty\frac{1}{a^2+n^2}$. مقدار $A=\sum\frac1{a^2+n^2}$ را بیابید. چرا این سری همگراست؟
+<details><summary>راه‌حل</summary>
+دو طرف را بر $\frac{2a\sinh a\pi}{\pi}$ تقسیم کن: $\frac{\pi\cosh a\pi}{2a\sinh a\pi}=\frac{1}{2a^2}+A$ ⇒ $A=\frac{\pi\coth a\pi}{2a}-\frac{1}{2a^2}=\frac1{2a}\Big(\pi\coth\pi a-\frac1a\Big)$. همگراست چون $\frac1{a^2+n^2}<\frac1{n^2}$ (مقایسه). (چک عددی با $a=1$: $\frac12(\pi\coth\pi-1)\approx1.0767$.)
+</details></div>
+</section>
+
+<section id="quiz"><h2><span class="num">۱۱</span> تست</h2><div class="quiz"></div></section>
+
+<script>
+const R=String.raw;
+window.QUIZ=[
+{q:R`جواب $T'+9T=0$ با $T(0)=2$:`,o:[R`$2e^{9t}$`,R`$2e^{-9t}$`,R`$2\cos3t$`,R`$9e^{-2t}$`],a:1,e:R`$T=T(0)e^{-\lambda t}$ با $\lambda=9$.`},
+{q:R`توابع ویژه‌ی $X''+\lambda X=0$ با $X'(0)=X'(L)=0$:`,o:[R`$\sin\frac{n\pi x}L,\ n\ge1$`,R`$\cos\frac{n\pi x}L,\ n\ge0$`,R`$\cos\frac{n\pi x}L,\ n\ge1$`,R`$\sin\frac{(2n-1)\pi x}{2L}$`],a:1,e:R`نویمان-نویمان: کسینوس، و $\lambda=0$ با $X=1$ هم مجاز است.`},
+{q:R`برای $X(0)=0$، $X'(\pi)=0$ مقادیر $k$ در $X=\sin kx$:`,o:[R`$k=n$`,R`$k=\frac{2n-1}{2}$`,R`$k=2n$`,R`$k=n\pi$`],a:1,e:R`$X'(\pi)=k\cos k\pi=0$ ⇒ $k\pi$ مضرب فرد $\frac\pi2$.`},
+{q:R`جواب $Y''-4Y=0$ با $Y(0)=0$:`,o:[R`$C\sin2y$`,R`$C\cosh2y$`,R`$C\sinh2y$`,R`$Ce^{2y}$`],a:2,e:R`ریشه‌ها $\pm2$ حقیقی؛ $\cosh(0)=1\ne0$ پس فقط $\sinh$.`},
+{q:R`جواب خاص $T'+\pi^2T=e^{-t}$:`,o:[R`$\frac{e^{-t}}{\pi^2+1}$`,R`$-\frac{e^{-t}}{\pi^2+1}$`,R`$\frac{e^{-t}}{\pi^2-1}$`,R`$te^{-t}$`],a:2,e:R`$Ae^{-t}(-1+\pi^2)=e^{-t}$ ⇒ $A=\frac1{\pi^2-1}$.`},
+{q:R`حدس مناسب برای جواب خاص $T''+9T=\cos3t$:`,o:[R`$A\cos3t$`,R`$A\cos3t+B\sin3t$`,R`$t(A\cos3t+B\sin3t)$`,R`$At^2$`],a:2,e:R`$\cos3t$ جواب همگن است (تشدید) ⇒ ضرب در $t$.`},
+{q:R`$\sum_{n=0}^\infty\frac1{(2n+1)^2}$ برابر است با:`,o:[R`$\frac{\pi^2}6$`,R`$\frac{\pi^2}8$`,R`$\frac{\pi^2}{12}$`,R`$\frac{\pi^2}{24}$`],a:1,e:R`$\frac34\cdot\frac{\pi^2}6$.`},
+{q:R`$\sum_{n=1}^\infty\frac{(-1)^{n+1}}{n^2}$:`,o:[R`$\frac{\pi^2}{12}$`,R`$-\frac{\pi^2}{12}$`,R`$\frac{\pi^2}8$`,R`واگرا`],a:0,e:R`فردها منهای زوج‌ها: $\frac{\pi^2}8-\frac{\pi^2}{24}$.`},
+{q:R`اگر $u=e^{-t}\sin x$، آن‌گاه $u_t-u_{xx}$ برابر است با:`,o:[R`$0$`,R`$-2e^{-t}\sin x$`,R`$2e^{-t}\sin x$`,R`$e^{-t}\cos x$`],a:0,e:R`$u_t=-e^{-t}\sin x$ و $u_{xx}=-e^{-t}\sin x$.`},
+{q:R`$\sum_{n=2}^\infty\frac{1}{n^2-1}$:`,o:[R`$1$`,R`$\frac12$`,R`$\frac34$`,R`واگرا`],a:2,e:R`تلسکوپی: $\frac12(1+\frac12)$.`}
+];
+window.PAGE_INIT=function(ML){
+  const el=document.getElementById("w-eig"); if(!el) return; const {h,slider,css,Plot}=ML;
+  const P_=Math.PI;
+  const B=[
+    {name:"X(0)=0 , X(1)=0  (دیریکله)", k:n=>n*P_, f:(k,x)=>Math.sin(k*x), n0:1, kt:"nπ", ft:"sin"},
+    {name:"X'(0)=0 , X'(1)=0  (نویمان)", k:n=>n*P_, f:(k,x)=>Math.cos(k*x), n0:0, kt:"nπ", ft:"cos"},
+    {name:"X(0)=0 , X'(1)=0  (مختلط)", k:n=>(2*n-1)*P_/2, f:(k,x)=>Math.sin(k*x), n0:1, kt:"(2n−1)π/2", ft:"sin"},
+    {name:"X'(0)=0 , X(1)=0  (مختلط)", k:n=>(2*n-1)*P_/2, f:(k,x)=>Math.cos(k*x), n0:1, kt:"(2n−1)π/2", ft:"cos"}
+  ];
+  let bi=0, n=1;
+  el.innerHTML='<div class="wt">🔧 ابزار: توابع ویژه‌ی چهار نوع شرط مرزی روی [0,1]</div><div class="wd">نوع شرط و شماره‌ی مد را عوض کن. خط پررنگ $X_n$ است و خط‌چین‌ها مدهای قبلی. ببین شیب یا مقدار در دو سر چطور شرط را برآورده می‌کند.</div>';
+  const cv=h("canvas",{class:"wide"}); el.append(cv); const c=h("div",{class:"controls"}); el.append(c); const out=h("div",{class:"readout"}); el.append(out);
+  const sel=h("select"); B.forEach((o,i)=>{const op=h("option",{value:i}); op.textContent=o.name; sel.append(op);}); sel.onchange=()=>{bi=+sel.value;draw();};
+  const lb=h("label"); lb.append("شرط مرزی: ",sel); c.append(lb, slider("شماره‌ی مد",1,5,1,n,v=>{n=v;draw();}));
+  function draw(){
+    const o=B[bi], idx=o.n0===0? n-1 : n;
+    const xs=[]; for(let i=0;i<=400;i++) xs.push(i/400);
+    const P=new Plot(cv,[0,1],[-1.2,1.2]); P.axes("x","X(x)",{xstep:0.25,ystep:0.5});
+    for(let m=o.n0;m<idx;m++){ const k=o.k(m); P.line(xs.map(x=>[x,o.f(k,x)]),css("--ink-3"),1,[4,4]); }
+    const k=o.k(idx); P.line(xs.map(x=>[x,o.f(k,x)]),css("--plot-c1"),2.5);
+    P.dot(0,o.f(k,0),css("--plot-c2")); P.dot(1,o.f(k,1),css("--plot-c2"));
+    const L=t=>'⁦'+t+'⁩';
+    out.textContent="n = "+idx+" :  "+L("k = "+o.kt+" = "+k.toFixed(4)+" ,  λ = k² = "+(k*k).toFixed(3)+" ,  X = "+o.ft+"("+k.toFixed(3)+" x)")+
+      (o.n0===0&&idx===0?"\nمد صفرِ نویمان: λ = 0 و X = 1 (ثابت). فقط در نویمان-نویمان وجود دارد.":"");
+  }
+  ML.onResize(el,draw); draw();
+};
+</script>
+</main>
+</body>
+</html>
