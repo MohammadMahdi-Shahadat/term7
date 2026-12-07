@@ -162,7 +162,7 @@ $$\varphi(a+b)=4(a+b)\ \overset{\checkmark}{=}\ 4a+4b=\varphi(a)+\varphi(b).$$
 
 <div class="box ex"><div class="bt">✏️ مثال ۴ (نامثال) — ضرب در ۴ روی $(\mathbb{Q}^{+},\cdot)$</div>
 $f:(\mathbb{Q}^{+},\cdot)\to(\mathbb{Q}^{+},\cdot)$ با $f(x)=4x$. حالا عمل، ضرب معمولی است:
-$$f(ab)=4ab\qquad\text{ولی}\qquad f(a)f(b)=4a\cdot4b=16ab .$$
+$$f(ab)=4ab,\qquad f(a)f(b)=4a\cdot4b=16ab .$$
 چون $ab\neq0$، داریم $4ab\neq16ab$؛ مثلاً $f(1\cdot1)=4$ ولی $f(1)f(1)=16$. پس $f$ <b>همریختی نیست</b>.
 <br><b>درس:</b> «همریختی بودن» به عمل‌ها بستگی دارد، نه فقط به ضابطه. همان ضابطه‌ی $4x$ با جمع همریختی است و با ضرب نیست.
 </div>
@@ -250,7 +250,7 @@ $$[\varphi(e)]^{-1}\varphi(e)=[\varphi(e)]^{-1}\varphi(e)\,\varphi(e)\ \Longrigh
 <br><i>پایه:</i> برای $n=1$: $(\varphi(a))^1=\varphi(a)=\varphi(a^1)$ ✓. (برای نمونه $n=2$: $\varphi(a^2)=\varphi(a\,a)=\varphi(a)\varphi(a)=(\varphi(a))^2$.)
 <br><i>فرض استقرا:</i> $(\varphi(a))^n=\varphi(a^n)$.
 <br><i>گام استقرا:</i>
-$$\varphi(a^{n+1})=\varphi(a^n\,a)=\varphi(a^n)\,\varphi(a)\overset{\text{فرض}}{=}(\varphi(a))^n\varphi(a)=(\varphi(a))^{n+1}.$$
+$$\varphi(a^{n+1})=\varphi(a^n\,a)=\varphi(a^n)\,\varphi(a)=(\varphi(a))^n\varphi(a)=(\varphi(a))^{n+1}.$$ (تساوی سوم بنا به فرض استقرا.)
 پس حکم برای همه‌ی عددهای طبیعی برقرار است.
 <p><b>حالت $n=0$:</b> بدیهی است: $\varphi(a^0)=\varphi(e)=e'=(\varphi(a))^0$ بنا به (الف).</p>
 <p><b>حالت $n=-1$:</b> از $e=aa^{-1}$ و (الف):
@@ -263,7 +263,7 @@ $$\varphi(a^n)=\varphi\big((a^{-1})^{-n}\big)=\big(\varphi(a^{-1})\big)^{-n}=\bi
 
 <details class="proof"><summary>اثبات (ج): $o(\varphi(a))\mid o(a)$</summary><div class="inner">
 فرض کنیم $o(a)=n$ و $o(\varphi(a))=m$. بنا به (ب) و (الف):
-$$(\varphi(a))^n\overset{\text{(ب)}}{=}\varphi(a^n)=\varphi(e)\overset{\text{(الف)}}{=}e'.$$
+$$(\varphi(a))^n=\varphi(a^n)=\varphi(e)=e'$$ (تساوی اول بنا به (ب) و آخری بنا به (الف)).
 می‌دانیم اگر $x^k=e'$ آن‌گاه $o(x)\mid k$ (از جلسه‌های قبل: $x^k=e\iff o(x)\mid k$). پس $m=o(\varphi(a))\mid n=o(a)$.
 <span class="qed">∎</span></div></details>
 
@@ -353,8 +353,8 @@ $$\varphi(x)=\varphi(a)\varphi(b)=h\,e'=h\ \Longrightarrow\ x\in\varphi^{-1}(\{h
 <p><b>جهت «⇐» — روش ۱ (مستقیم، مثل جزوه).</b> فرض کنیم $\varphi(a)=\varphi(b)$. نشان می‌دهیم $b\ker\varphi\subseteq a\ker\varphi$. فرض کنیم $x\in b\ker\varphi$؛ پس $x=bc$ با $\varphi(c)=e'$. از $b^{-1}x=c$ نتیجه می‌شود
 $$\varphi(b^{-1})\varphi(x)=\varphi(c)=e'.\qquad(1)$$
 حال $x=bc=ebc=a\,(a^{-1}bc)$ و
-$$\varphi(a^{-1}bc)=\varphi(a^{-1})\varphi(bc)=[\varphi(a)]^{-1}\varphi(x)\overset{\text{فرض}}{=}[\varphi(b)]^{-1}\varphi(x)=\varphi(b^{-1})\varphi(x)\overset{(1)}{=}e'.$$
-پس $a^{-1}bc\in\ker\varphi$ و $x=a(a^{-1}bc)\in a\ker\varphi$؛ یعنی $b\ker\varphi\subseteq a\ker\varphi$. شمول دیگر، $a\ker\varphi\subseteq b\ker\varphi$، «مشابه است» (جزوه) — اثباتش را در <b>تمرین کلاس ۲</b> کامل نوشته‌ایم.</p>
+$$\varphi(a^{-1}bc)=\varphi(a^{-1})\varphi(bc)=[\varphi(a)]^{-1}\varphi(x)\overset{(\ast)}{=}[\varphi(b)]^{-1}\varphi(x)=\varphi(b^{-1})\varphi(x)\overset{(1)}{=}e'.$$
+(تساوی $(\ast)$ همان فرض $\varphi(a)=\varphi(b)$ است.) پس $a^{-1}bc\in\ker\varphi$ و $x=a(a^{-1}bc)\in a\ker\varphi$؛ یعنی $b\ker\varphi\subseteq a\ker\varphi$. شمول دیگر، $a\ker\varphi\subseteq b\ker\varphi$، «مشابه است» (جزوه) — اثباتش را در <b>تمرین کلاس ۲</b> کامل نوشته‌ایم.</p>
 <p><b>جهت «⇐» — روش ۲ (با قسمت ج، کوتاه‌تر).</b> اگر $\varphi(a)=\varphi(b)=h$، بنا به (ج):
 $$a\ker\varphi=\varphi^{-1}(\{h\})=b\ker\varphi .$$</p>
 <p><b>جهت «⇒».</b> فرض کنیم $a\ker\varphi=b\ker\varphi$. چون $a=ae$ و $e\in\ker\varphi$ (زیرا $\varphi(e)=e'$)، داریم $a\in a\ker\varphi$. بنا به فرض $a\in b\ker\varphi$؛ پس $c$ هست که $a=bc$ و $\varphi(c)=e'$. بنابراین
@@ -363,7 +363,7 @@ $$\varphi(a)=\varphi(bc)=\varphi(b)\varphi(c)=\varphi(b)e'=\varphi(b).$$
 
 <div class="box idea"><div class="bt">💡 نتیجه‌ی مهم: یک‌به‌یک بودن را از روی هسته بخوان</div>
 از (ب) با $b=e$: $\ \varphi(a)=e'\iff a\ker\varphi=\ker\varphi$. اگر $\ker\varphi=\{e\}$، هر دسته $a\ker\varphi=\{a\}$ تک‌عضوی است و (ب) می‌گوید $\varphi(a)=\varphi(b)\Rightarrow\{a\}=\{b\}\Rightarrow a=b$. پس
-$$\varphi\ \text{یک‌به‌یک}\iff\ker\varphi=\{e\}.$$
+«$\varphi$ یک‌به‌یک است» $\iff$ $\ker\varphi=\{e\}$.
 (اثبات مستقل در مسئله ۶؛ کتاب: گزاره‌ی ۳.۸.)
 </div>
 

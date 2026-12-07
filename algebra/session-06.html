@@ -43,8 +43,8 @@
   <line x1="255" y1="80" x2="269" y2="107" stroke="var(--amber)" stroke-width="4" stroke-linecap="round"/>
   <circle cx="85" cy="80" r="4" fill="var(--accent)"/><circle cx="255" cy="80" r="4" fill="var(--amber)"/>
   <text x="170" y="86" text-anchor="middle" font-size="22" fill="var(--ink-3)">×</text>
-  <text x="85" y="155" text-anchor="middle" font-size="13" fill="var(--accent)">Z₄ : عقربه روی 3</text>
-  <text x="255" y="155" text-anchor="middle" font-size="13" fill="var(--amber)">Z₅ : عقربه روی 2</text>
+  <text x="85" y="152" text-anchor="middle" font-size="13" fill="var(--accent)" direction="ltr">Z₄ ∋ 3</text>
+  <text x="255" y="152" text-anchor="middle" font-size="13" fill="var(--amber)" direction="ltr">Z₅ ∋ 2</text>
 </svg>
 <figcaption>وضعیت میز = زوج $(3,2)\in\mathbb{Z}_4\times\mathbb{Z}_5$. هر حرکت، روی هر ساعت جداگانه اثر می‌کند.</figcaption>
 </figure>
@@ -62,7 +62,7 @@
   <g stroke="var(--teal)" stroke-width="2" fill="none" marker-end="url(#m2)">
     <path d="M104,36 Q125,40 130,50"/><path d="M140,78 Q138,95 132,104"/><path d="M110,122 Q90,130 70,122"/><path d="M48,104 Q40,90 40,78"/><path d="M50,50 Q60,34 75,30"/>
   </g>
-  <text x="90" y="165" text-anchor="middle" font-size="12" fill="var(--ink-2)">O(a)=n : یک حلقه‌ی n تایی</text>
+  <text x="90" y="160" text-anchor="middle" font-size="13" fill="var(--ink-2)" direction="ltr">O(a) = n</text><text x="90" y="178" text-anchor="middle" font-size="12" fill="var(--ink-2)">یک حلقه‌ی بسته</text>
   <g font-size="12" text-anchor="middle" fill="var(--ink)">
     <line x1="190" y1="80" x2="335" y2="80" stroke="var(--line)" stroke-width="2"/>
     <circle cx="205" cy="80" r="14" fill="var(--paper)" stroke="var(--rose)" stroke-width="2"/><text x="205" y="84">a⁻¹</text>
@@ -71,8 +71,8 @@
     <circle cx="322" cy="80" r="14" fill="var(--paper)" stroke="var(--rose)" stroke-width="2"/><text x="322" y="84">a²</text>
   </g>
   <g stroke="var(--rose)" stroke-width="2" fill="none" marker-end="url(#m3)"><path d="M215,62 Q225,52 237,62"/><path d="M255,62 Q265,52 277,62"/><path d="M295,62 Q303,52 312,62"/></g>
-  <text x="262" y="125" text-anchor="middle" font-size="12" fill="var(--ink-2)">O(a)=∞ : یک خط بی‌پایان</text>
-  <text x="262" y="145" text-anchor="middle" font-size="12" fill="var(--ink-2)">هیچ دو توانی برابر نیستند</text>
+  <text x="262" y="120" text-anchor="middle" font-size="13" fill="var(--ink-2)" direction="ltr">O(a) = ∞</text><text x="262" y="138" text-anchor="middle" font-size="12" fill="var(--ink-2)">یک خط بی‌پایان</text>
+  <text x="262" y="156" text-anchor="middle" font-size="12" fill="var(--ink-2)">هیچ دو توانی برابر نیستند</text>
 </svg>
 <figcaption>دو حالت ممکن برای توان‌های یک عضو: یا روی یک حلقه‌ی $n$ تایی می‌چرخند ($O(a)=n$)، یا روی یک خط بی‌پایان پخش می‌شوند ($O(a)=\infty$). کل این جلسه همین تصویر است.</figcaption>
 </figure>
@@ -340,7 +340,7 @@ $$\{a_i\}_{i\in\mathbb{N}}+\{a_i\}_{i\in\mathbb{N}}=\{a_i+a_i\}_{i\in\mathbb{N}}
   <text x="85" y="86" font-size="14" text-anchor="middle" fill="var(--sky)">S</text>
   <text x="268" y="86" font-size="14" text-anchor="middle" fill="var(--rose)">gT⁻¹</text>
   <circle cx="175" cy="82" r="6" fill="var(--accent)"/><text x="175" y="70" font-size="12" text-anchor="middle" fill="var(--accent)">s = g t⁻¹</text>
-  <text x="170" y="162" font-size="12" text-anchor="middle" fill="var(--ink-2)">|S|+|gT⁻¹| &gt; |G| ⇒ حتماً هم‌پوشانی دارند</text>
+  <text x="170" y="162" font-size="12" text-anchor="middle" fill="var(--ink-2)" direction="ltr">|S| + |gT⁻¹| &gt; |G|</text>
 </svg>
 <figcaption>دو مجموعه با مجموع اندازه‌ی بیشتر از $|G|$ داخل $G$ جا نمی‌شوند مگر اینکه اشتراک داشته باشند.</figcaption>
 </figure>
@@ -603,7 +603,7 @@ window.PAGE_INIT=function(){
   const out=document.getElementById('w1out');
   out.innerHTML=`<p>در $\\mathbb{Z}_{${n}}$: $O(a)=O(${a})=${N}$ و $a^{k}=${k}\\cdot ${a}=${ak}$.</p>
   <p>$d=(O(a),k)=(${N},${k})=${d}$ و $O(a^{k})=\\dfrac{${N}}{${d}}=${N/d}$.</p>
-  <p>خانه‌های روشن ($\\langle ${ak}\\rangle$): <bdi class="ltr">${orb.map(fa).join(' → ')} → ${fa(0)}</bdi> — ${fa(orb.length)} عضو.</p>
+  <p>خانه‌های روشن، یعنی $\\langle ${ak}\\rangle$، به ترتیب پیمایش: $${orb.join('\\to ')}\\to 0$ (${fa(orb.length)} عضو).</p>
   <p>$\\langle a^{k}\\rangle=\\langle a^{d}\\rangle=\\langle ${md(a*d,n)}\\rangle$.</p>`;
   ALG.render(out)};
  ['w1n','w1a','w1k'].forEach(id=>document.getElementById(id).addEventListener('input',w1));w1();

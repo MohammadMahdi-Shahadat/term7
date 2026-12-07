@@ -11,7 +11,7 @@
 <section class="hero">
   <div class="kicker">جلسه‌ی ۱۲ کلاس · جزوه‌ی ۱۲</div>
   <h1>معادله‌ی رده‌ای، p-گروه‌ها، زیرگروه جابه‌جاگر و قضیه‌ی اول یک‌ریختی</h1>
-  <p class="lead">این جلسه سه قدم بزرگ دارد. اول با «شمردن» اعضای گروه، دسته‌به‌دسته (کلاس‌های تزویج)، ثابت می‌کنیم گروهی که مرتبه‌اش توانی از یک عدد اول است، هیچ‌وقت مرکز بدیهی ندارد؛ و نتیجه می‌گیریم هر گروه از مرتبه‌ی $p^2$ آبلی است. بعد «جابه‌جاگر» $[x,y]$ را معرفی می‌کنیم: عددی که می‌گوید $xy$ چقدر با $yx$ فرق دارد. همه‌ی جابه‌جاگرها با هم زیرگروه $G'$ را می‌سازند که دقیقاً «مقدار ناآبلی بودن» گروه را اندازه می‌گیرد. در آخر قضیه‌ی اول یک‌ریختی را می‌بینیم: هر همریختی، بعد از اینکه هسته‌اش را «یکی» کنیم، یک یک‌ریختی است.</p>
+  <p class="lead">این جلسه سه قدم بزرگ دارد. اول با «شمردن» اعضای گروه، دسته‌به‌دسته (کلاس‌های تزویج)، ثابت می‌کنیم گروهی که مرتبه‌اش توانی از یک عدد اول است، هیچ‌وقت مرکز بدیهی ندارد؛ و نتیجه می‌گیریم هر گروه از مرتبه‌ی $p^2$ آبلی است. بعد «جابه‌جاگر» $[x,y]$ را معرفی می‌کنیم: عضوی که می‌گوید $xy$ چقدر با $yx$ فرق دارد. همه‌ی جابه‌جاگرها با هم زیرگروه $G'$ را می‌سازند که دقیقاً «مقدار ناآبلی بودن» گروه را اندازه می‌گیرد. در آخر قضیه‌ی اول یک‌ریختی را می‌بینیم: هر همریختی، بعد از اینکه هسته‌اش را «یکی» کنیم، یک یک‌ریختی است.</p>
   <div class="meta"><span>⏱ زمان پیشنهادی: ۱۵۰ دقیقه</span><span>📒 منبع: جزوه‌ی جلسه‌ی ۱۲ کلاس دکتر پورنکی (+ فصل ۷ و ۸ کتاب)</span></div>
   <div class="goals"><b>بعد از این جلسه باید بتوانی:</b><ul>
     <li>معادله‌ی رده‌ای را بنویسی و با آن ثابت کنی مرکز هر $p$-گروه متناهی نابدیهی است.</li>
@@ -79,12 +79,12 @@ $\operatorname{cl}(a)=\{xax^{-1}\mid x\in G\}$.
 <p>یک واقعیت کلیدی از جلسه‌ی قبل (و یادآوری جزوه):</p>
 $$a\in Z(G)\iff |\operatorname{cl}(a)|=1\iff \operatorname{cl}(a)=\{a\}.$$
 <p>چون $a\in Z(G)$ یعنی برای هر $x$، $xa=ax$، یعنی $xax^{-1}=a$؛ پس تنها مزدوج $a$ خودش است. همچنین از جلسه‌ی قبل می‌دانیم اندازه‌ی هر کلاس برابر شاخص مرکزساز است:
-$$|\operatorname{cl}(a)|=[G:C(a)],\qquad C(a)=\{x\in G\mid xa=ax\}.$$</p>
+$$\begin{aligned}|\operatorname{cl}(a)|&=[G:C(a)],\\ C(a)&=\{x\in G\mid xa=ax\}.\end{aligned}$$</p>
 <div class="box thm"><div class="bt">📐 معادله‌ی رده‌ای (معادله‌ی کلاس)</div>
 چون رابطه‌ی تزویج یک رابطه‌ی هم‌ارزی است، $G$ را افراز می‌کند. پس
 $$G=Z(G)\ \cup\ \bigcup_{a\in T_0}\operatorname{cl}(a),$$
 که در آن $T_0$ مجموعه‌ای است که <b>از هر کلاس تزویجِ حداقل دو عضوی، دقیقاً یک نماینده</b> دارد. چون این اجتماع مجزاست، اگر $G$ متناهی باشد:
-$$|G|=|Z(G)|+\sum_{a\in T_0}|\operatorname{cl}(a)|=|Z(G)|+\sum_{a\in T_0}[G:C(a)].$$
+$$\begin{aligned}|G|&=|Z(G)|+\sum_{a\in T_0}|\operatorname{cl}(a)|\\&=|Z(G)|+\sum_{a\in T_0}[G:C(a)].\end{aligned}$$
 </div>
 <div class="box ex"><div class="bt">🔎 مثال</div>
 در $S_3$: مرکز $\{e\}$ است؛ کلاس‌ها: $\{(1\,2),(1\,3),(2\,3)\}$ و $\{(1\,2\,3),(1\,3\,2)\}$. معادله‌ی رده‌ای: $6=1+3+2$.
@@ -153,7 +153,7 @@ $$|G|=|Z(G)|+\sum_{a\in T_0}[G:C(a)].$$
 </figure>
 <details class="proof"><summary>اثبات (ب)</summary><div class="inner">
 <b>گام ۱ (افراز $N$).</b> چون $G=Z(G)\cup\bigcup_{a\in T_0}\operatorname{cl}(a)$،
-$$N=N\cap G=\big(N\cap Z(G)\big)\ \cup\ \bigcup_{a\in T_0}\big(N\cap\operatorname{cl}(a)\big).$$
+$$\begin{aligned}N&=N\cap G\\&=\big(N\cap Z(G)\big)\ \cup\ \bigcup_{a\in T_0}\big(N\cap\operatorname{cl}(a)\big).\end{aligned}$$
 <b>گام ۲.</b> طبق ادعا، هر $N\cap\operatorname{cl}(a)$ یا تهی است یا تمام $\operatorname{cl}(a)$. فرض کنیم $T_0'\subseteq T_0$ مجموعه‌ی آن $a$هایی از $T_0$ باشد که $\operatorname{cl}(a)\cap N\ne\varnothing$. چون اجتماع مجزاست:
 $$|N|=|N\cap Z(G)|+\sum_{a\in T_0'}|\operatorname{cl}(a)|.\qquad(\ast)$$
 <b>گام ۳.</b> در اثبات (الف) دیدیم برای هر $a\in T_0$، $p\mid|\operatorname{cl}(a)|=[G:C(a)]$؛ پس $p\mid\sum_{a\in T_0'}|\operatorname{cl}(a)|$.
@@ -231,9 +231,9 @@ $$(G\times H)'=G'\times H'.$$
 </div>
 <details class="proof"><summary>اثبات</summary><div class="inner">
 محاسبه‌ی اصلی این است که جابه‌جاگر در حاصل‌ضرب مستقیم، مؤلفه‌به‌مؤلفه حساب می‌شود:
-$$\big[(g,h),(g',h')\big]=(g,h)(g',h')(g^{-1},h^{-1})(g'^{-1},h'^{-1})=\big(gg'g^{-1}g'^{-1},\ hh'h^{-1}h'^{-1}\big)=\big([g,g'],[h,h']\big).$$
+$$\begin{aligned}\big[(g,h),(g',h')\big]&=(g,h)(g',h')(g^{-1},h^{-1})(g'^{-1},h'^{-1})\\&=\big(gg'g^{-1}g'^{-1},\ hh'h^{-1}h'^{-1}\big)\\&=\big([g,g'],[h,h']\big).\end{aligned}$$
 <b>($\subseteq$)</b> اگر $x\in(G\times H)'$، آنگاه $x=[(g_1,h_1),(g_1',h_1')]\cdots[(g_n,h_n),(g_n',h_n')]$. طبق محاسبه‌ی بالا
-$$x=\big([g_1,g_1'],[h_1,h_1']\big)\cdots\big([g_n,g_n'],[h_n,h_n']\big)=\big([g_1,g_1']\cdots[g_n,g_n'],\ [h_1,h_1']\cdots[h_n,h_n']\big)\in G'\times H'.$$
+$$\begin{aligned}x&=\big([g_1,g_1'],[h_1,h_1']\big)\cdots\big([g_n,g_n'],[h_n,h_n']\big)\\&=\big([g_1,g_1']\cdots[g_n,g_n'],\ [h_1,h_1']\cdots[h_n,h_n']\big)\in G'\times H'.\end{aligned}$$
 <b>($\supseteq$)</b> اگر $(u,v)\in G'\times H'$، بنویسیم $u=[g_1,g_1']\cdots[g_m,g_m']$ و $v=[h_1,h_1']\cdots[h_k,h_k']$. اگر $m\ne k$، به ضرب کوتاه‌تر چند بار $[e,e]=e$ اضافه می‌کنیم تا طول‌ها برابر ($=n$) شوند. آنگاه همان تساوی بالا از راست به چپ نشان می‌دهد $(u,v)=\prod_{i=1}^n[(g_i,h_i),(g_i',h_i')]\in(G\times H)'$. <span class="qed">∎</span>
 </div></details>
 <div class="box ex"><div class="bt">🔎 مثلاً</div>
@@ -253,12 +253,12 @@ $$x=\big([g_1,g_1'],[h_1,h_1']\big)\cdots\big([g_n,g_n'],[h_n,h_n']\big)=\big([g
 <p><b>یعنی چه؟</b> $G'$ را مثل «زباله‌دان ناجابه‌جایی» تصور کن. اگر آن را صفر (همانی) فرض کنیم، یعنی به $G/G'$ برویم، همه‌چیز جابه‌جا می‌شود. و هر زیرگروه نرمالی که خارج‌قسمتش آبلی باشد، باید دست‌کم این زباله‌دان را شامل شود. <b>نتیجه (جزوه): $G'$ کوچک‌ترین زیرگروه (نرمالی) است که $G/G'$ آبلی است.</b></p>
 <details class="proof"><summary>اثبات (الف)</summary><div class="inner">
 فرض کنیم $t\in G$ و $y\in G'$ دلخواه باشند. می‌نویسیم $y=[x_1,y_1]\cdots[x_n,y_n]$. آنگاه با گذاشتن $t^{-1}t=e$ بین عامل‌ها:
-$$tyt^{-1}=t[x_1,y_1]t^{-1}\ t[x_2,y_2]t^{-1}\cdots t[x_n,y_n]t^{-1}=[tx_1t^{-1},ty_1t^{-1}]\cdots[tx_nt^{-1},ty_nt^{-1}],$$
+$$\begin{aligned}tyt^{-1}&=t[x_1,y_1]t^{-1}\ t[x_2,y_2]t^{-1}\cdots t[x_n,y_n]t^{-1}\\&=[tx_1t^{-1},ty_1t^{-1}]\cdots[tx_nt^{-1},ty_nt^{-1}],\end{aligned}$$
 که ضربی از جابه‌جاگرهاست؛ پس $tyt^{-1}\in G'$. یعنی $G'\trianglelefteq G$. <span class="qed">∎</span>
 </div></details>
 <details class="proof"><summary>اثبات (ب)</summary><div class="inner">
 طبق (الف) گروه $G/G'$ معنی دارد. برای $x,y\in G$:
-$$(xG')(yG')=(yG')(xG')\iff xyG'=yxG'\iff (yx)^{-1}(xy)\in G'.$$
+$$\begin{aligned}(xG')(yG')=(yG')(xG')&\iff xyG'=yxG'\\&\iff (yx)^{-1}(xy)\in G'.\end{aligned}$$
 (از قاعده‌ی $aH=bH\iff a^{-1}b\in H$ با $a=yx$ و $b=xy$.) اما $(yx)^{-1}xy=x^{-1}y^{-1}xy=[x^{-1},y^{-1}]$ که یک جابه‌جاگر است و در $G'$ قرار دارد ✓. پس $G/G'$ آبلی است. <span class="qed">∎</span>
 </div></details>
 <details class="proof"><summary>اثبات (ج)</summary><div class="inner">
@@ -311,7 +311,7 @@ $$\frac{G}{\ker\varphi}\cong\operatorname{Im}\varphi.$$
 </div>
 <div class="box idea"><div class="bt">⭐ نکته‌ی جزوه ($\ast$)</div>
 <b>$\ker\varphi$ همیشه نرمال است</b> (پس $G/\ker\varphi$ معنی دارد). چرا؟ اگر $x\in G$ و $y\in\ker\varphi$:
-$$\varphi(xyx^{-1})=\varphi(x)\,\underbrace{\varphi(y)}_{e_H}\,\varphi(x^{-1})=\varphi(x)\varphi(x^{-1})=\varphi(xx^{-1})=\varphi(e)=e_H,$$
+$$\begin{aligned}\varphi(xyx^{-1})&=\varphi(x)\,\underbrace{\varphi(y)}_{e_H}\,\varphi(x^{-1})=\varphi(x)\varphi(x^{-1})\\&=\varphi(xx^{-1})=\varphi(e)=e_H,\end{aligned}$$
 پس $xyx^{-1}\in\ker\varphi$.
 <br><b>اما</b> $\operatorname{Im}\varphi\le H$ لزوماً نرمال نیست: کافی است یک زیرگروه غیرنرمال $K$ از یک گروه $H$ را در نظر بگیریم و یک تک‌ریختی (همریختی یک‌به‌یک) به آن تعریف کنیم، مثلاً نشاندن $K\hookrightarrow H$. (جزئیات: <a href="#p4">تمرین کلاس ۴</a>.)
 </div>
@@ -339,19 +339,19 @@ $$\varphi(xyx^{-1})=\varphi(x)\,\underbrace{\varphi(y)}_{e_H}\,\varphi(x^{-1})=\
 </figure>
 <details class="proof"><summary>اثبات قضیه (به روش جزوه)</summary><div class="inner">
 برای راحتی $K=\ker\varphi$. تابع زیر را تعریف می‌کنیم:
-$$g:\frac{G}{K}\longrightarrow\operatorname{Im}\varphi,\qquad g(xK)=\varphi(x)\quad(\forall x\in G).$$
+$$g:\frac{G}{K}\longrightarrow\operatorname{Im}\varphi,\qquad g(xK)=\varphi(x).$$
 <b>۱) خوش‌تعریفی و ۲) یک‌به‌یک بودن</b> (هر دو با یک زنجیره‌ی «اگر و فقط اگر»): برای $x,y\in G$،
-$$xK=yK\iff x^{-1}y\in K\iff\varphi(x^{-1}y)=e_H\iff\varphi(x)^{-1}\varphi(y)=e_H\iff\varphi(x)=\varphi(y).$$
+$$\begin{aligned}xK=yK&\iff x^{-1}y\in K\iff\varphi(x^{-1}y)=e_H\\&\iff\varphi(x)^{-1}\varphi(y)=e_H\iff\varphi(x)=\varphi(y).\end{aligned}$$
 جهت «$\Rightarrow$» می‌گوید اگر یک هم‌مجموعه را با دو نماینده‌ی مختلف بنویسیم، $g$ یک جواب می‌دهد (خوش‌تعریفی). جهت «$\Leftarrow$» می‌گوید اگر $g(xK)=g(yK)$ آنگاه $xK=yK$ (یک‌به‌یک).
 <br><b>۳) پوشا بودن.</b> هر عضو $\operatorname{Im}\varphi$ به شکل $\varphi(x)$ با $x\in G$ است، و $\varphi(x)=g(xK)$ ✓.
 <br><b>۴) همریختی بودن.</b>
-$$g\big((xK)(yK)\big)=g(xyK)=\varphi(xy)=\varphi(x)\varphi(y)=g(xK)\,g(yK).$$
+$$\begin{aligned}g\big((xK)(yK)\big)&=g(xyK)=\varphi(xy)\\&=\varphi(x)\varphi(y)=g(xK)\,g(yK).\end{aligned}$$
 پس $g$ یک یک‌ریختی است و $G/\ker\varphi\cong\operatorname{Im}\varphi$. اگر $\varphi$ پوشا باشد، $\operatorname{Im}\varphi=H$. <span class="qed">∎</span>
 </div></details>
 <p style="font-size:.92em">(کتاب هم‌مجموعه‌ی راست $Kx$ می‌نویسد و شرط را $xy^{-1}\in K$؛ جزوه هم‌مجموعه‌ی چپ $xK$ را به کار برده است. چون $K$ نرمال است، $xK=Kx$ و فرقی نمی‌کند.)</p>
 <div class="box ex"><div class="bt">🔎 مثال جزوه: $\mathbb Z/n\mathbb Z\cong\mathbb Z_n$</div>
 $\varphi:\mathbb Z\to\mathbb Z_n$ با $\varphi(x)=\bar x$ (کلاس $x$ به پیمانه‌ی $n$). همریختی است: $\varphi(x+y)=\overline{x+y}=\bar x+\bar y$. پوشاست: $\bar k=\varphi(k)$. هسته: $\varphi(x)=\bar 0\iff n\mid x$، پس $\ker\varphi=n\mathbb Z$. طبق قضیه:
-$$\frac{\mathbb Z}{n\mathbb Z}\cong\mathbb Z_n,\qquad 0+n\mathbb Z\mapsto\bar0,\ \ 1+n\mathbb Z\mapsto\bar1,\ \ \dots,\ \ k+n\mathbb Z\mapsto\bar k.$$
+$$\frac{\mathbb Z}{n\mathbb Z}\cong\mathbb Z_n,$$ $$0+n\mathbb Z\mapsto\bar0,\ \ 1+n\mathbb Z\mapsto\bar1,\ \dots,\ k+n\mathbb Z\mapsto\bar k.$$
 </div>
 <figure class="fig">
 <svg viewBox="0 0 340 210" width="100%" style="max-width:360px" role="img" aria-label="Z به Z4 با رنگ باقی‌مانده">
@@ -605,7 +605,7 @@ $a_1\cdots a_n\,a_{\sigma(1)}^{-1}\cdots a_{\sigma(n)}^{-1}\in G'$.
 <details><summary>راهنما</summary><div class="inner">به $G/G'$ برو که آبلی است؛ آنجا ترتیب مهم نیست.</div></details>
 <details><summary>راه‌حل کامل</summary><div class="inner">
 فرض کنیم $\bar x=xG'$. طبق قضیه ۳(ب) $G/G'$ آبلی است، پس در آن می‌توانیم عامل‌ها را جابه‌جا کنیم:
-$$\overline{a_1\cdots a_n\,a_{\sigma(1)}^{-1}\cdots a_{\sigma(n)}^{-1}}=\bar a_1\cdots\bar a_n\cdot\bar a_{\sigma(1)}^{-1}\cdots\bar a_{\sigma(n)}^{-1}=\prod_{i=1}^n\bar a_i\cdot\prod_{i=1}^n\bar a_i^{-1}=\bar e,$$
+$$\begin{aligned}\overline{a_1\cdots a_n\,a_{\sigma(1)}^{-1}\cdots a_{\sigma(n)}^{-1}}&=\bar a_1\cdots\bar a_n\cdot\bar a_{\sigma(1)}^{-1}\cdots\bar a_{\sigma(n)}^{-1}\\&=\prod_{i=1}^n\bar a_i\cdot\prod_{i=1}^n\bar a_i^{-1}=\bar e,\end{aligned}$$
 چون $\sigma$ فقط ترتیب $\bar a_i^{-1}$ها را عوض می‌کند و هر $\bar a_i$ با $\bar a_i^{-1}$ خود حذف می‌شود. یعنی آن عضو در هم‌مجموعه‌ی $G'$ است، یعنی در $G'$. <span class="qed">∎</span>
 </div></details>
 </div>
