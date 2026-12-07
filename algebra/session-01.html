@@ -1,0 +1,861 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>جلسه ۱ · عمل دوتایی، نیم‌گروه، تکوار و وارون</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css"><link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/katex/katex.min.js"></script><script defer src="assets/katex/auto-render.min.js"></script><script defer src="assets/app.js"></script>
+<style>
+.lab td{cursor:pointer;user-select:none}
+.lab td:hover{outline:2px solid var(--accent)}
+.verdict{display:grid;gap:4px;margin-top:.5em}
+.verdict .ok{color:var(--green);font-weight:700}.verdict .no{color:var(--rose);font-weight:700}
+.chain{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;font-weight:700}
+.chain span{background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:2px 12px}
+.chain i{font-style:normal;color:var(--ink-3)}
+</style>
+</head>
+<body data-session="1">
+<main>
+<section class="hero">
+  <div class="kicker">جلسه‌ی ۱ کلاس · جزوه‌ی ۱</div>
+  <h1>عمل دوتایی، نیم‌گروه، تکوار و وارون</h1>
+  <p class="lead">جبر یعنی مطالعه‌ی «ترکیب کردن». هر روز دو چیز را با هم ترکیب می‌کنیم و یک چیز تازه می‌گیریم: دو عدد را جمع می‌کنیم، دو عدد را ضرب می‌کنیم، دو حرکت را پشت سر هم انجام می‌دهیم. در این اولین جلسه، از صفرِ صفر شروع می‌کنیم: اول «مجموعه»، «تابع» و «اثبات» را مرور می‌کنیم؛ بعد «عمل» را دقیق تعریف می‌کنیم و پله‌پله بالا می‌رویم: <b>عمل ← نیم‌گروه ← تکوار ← وارون</b>. هر پله یک ویژگیِ «خوب» به پله‌ی قبل اضافه می‌کند. همه‌ی مثال‌ها و تمرین‌های جزوه‌ی کلاس، با اثبات کامل، این‌جا هستند.</p>
+  <div class="meta"><span>⏱ زمان پیشنهادی: ۱۲۰ دقیقه</span><span>📒 منبع: جزوه‌ی جلسه‌ی ۱ کلاس دکتر پورنکی (+ فصل ۱ کتاب)</span></div>
+  <div class="goals"><b>بعد از این جلسه باید بتوانی:</b><ul>
+    <li>بگویی «عمل» روی یک مجموعه یعنی چه و بررسی کنی که یک قانون ترکیب واقعاً عمل هست یا نه (بسته بودن).</li>
+    <li>شرکت‌پذیری را ثابت کنی، یا با یک مثال نقض عددی ردش کنی.</li>
+    <li>عضو همانی چپ، راست و دوطرفه را پیدا کنی یا ثابت کنی وجود ندارد؛ و یکتایی عضو همانی را ثابت کنی.</li>
+    <li>تکوار را بشناسی و در آن وارون چپ، راست و وارون را تشخیص دهی؛ ثابت کنی وارون چپ = وارون راست.</li>
+    <li>قاعده‌ی «جوراب و کفش» $(ab)^{-1}=b^{-1}a^{-1}$ را ثابت کنی و از آن برای مسئله‌های وارون‌پذیری استفاده کنی.</li>
+  </ul></div>
+  <nav class="toc"></nav>
+</section>
+
+<!-- ============ 1 ============ -->
+<section id="s1"><h2><span class="num">۱</span> شهود: ماشینِ ترکیب</h2>
+<div class="box story"><div class="bt">📖 یک داستان</div>
+<p>یک ماشین آبمیوه‌گیری را تصور کن که <b>دو</b> دهانه‌ی ورودی دارد و <b>یک</b> لوله‌ی خروجی. در دهانه‌ی چپ یک میوه می‌اندازی، در دهانه‌ی راست یک میوه، و از لوله یک لیوان آبمیوه بیرون می‌آید. یک ماشینِ «درست و حسابی» دو ویژگی دارد:</p>
+<ul>
+<li><b>همیشه کار کند:</b> هر دو میوه‌ای که از قفسه برداری، ماشین چیزی تحویل بدهد (گیر نکند).</li>
+<li><b>خروجی‌اش معلوم باشد:</b> برای یک جفت ورودی مشخص، همیشه همان یک خروجی را بدهد، نه دو چیز مختلف.</li>
+</ul>
+<p>حالا فرض کن خروجی هم باید دوباره در <b>همان قفسه</b> جا شود تا بتوانیم آن را دوباره در ماشین بیندازیم. این دقیقاً همان چیزی است که ریاضی‌دان‌ها «عمل دوتایی» می‌نامند: ماشینی که دو عضو از یک مجموعه می‌گیرد و یک عضو از <b>همان</b> مجموعه پس می‌دهد. جمع اعداد صحیح یک چنین ماشینی است: $3$ و $5$ را می‌دهی، $8$ می‌گیری و $8$ هم عدد صحیح است.</p>
+</div>
+<figure class="fig">
+<svg viewBox="0 0 360 200" width="100%" role="img" aria-label="ماشین عمل دوتایی">
+ <defs><marker id="m1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--teal)"/></marker></defs>
+ <rect x="8" y="10" width="344" height="180" rx="18" fill="var(--accent-soft)" stroke="var(--accent)" stroke-dasharray="6 5"/>
+ <text x="330" y="34" font-size="13" fill="var(--accent)" text-anchor="middle">S</text>
+ <circle cx="60" cy="60" r="20" fill="var(--paper)" stroke="var(--sky)" stroke-width="2"/><text x="60" y="66" text-anchor="middle" font-size="16" fill="var(--ink)">a</text>
+ <circle cx="60" cy="140" r="20" fill="var(--paper)" stroke="var(--sky)" stroke-width="2"/><text x="60" y="146" text-anchor="middle" font-size="16" fill="var(--ink)">b</text>
+ <rect x="135" y="65" width="90" height="70" rx="14" fill="var(--paper)" stroke="var(--ink)" stroke-width="2"/>
+ <text x="180" y="108" text-anchor="middle" font-size="26" fill="var(--accent)">∗</text>
+ <line x1="82" y1="66" x2="133" y2="88" stroke="var(--teal)" stroke-width="2.5" marker-end="url(#m1)"/>
+ <line x1="82" y1="134" x2="133" y2="112" stroke="var(--teal)" stroke-width="2.5" marker-end="url(#m1)"/>
+ <line x1="227" y1="100" x2="262" y2="100" stroke="var(--teal)" stroke-width="2.5" marker-end="url(#m1)"/>
+ <circle cx="295" cy="100" r="30" fill="var(--paper)" stroke="var(--amber)" stroke-width="2.5"/><text x="295" y="106" text-anchor="middle" font-size="16" fill="var(--ink)">a∗b</text>
+ <text x="180" y="168" text-anchor="middle" font-size="13" fill="var(--ink-2)">دو ورودی از S ← یک خروجی که آن هم در S است</text>
+</svg>
+<figcaption>شکل ۱. عمل دوتایی: به هر جفت مرتب $(a,b)$ از عضوهای $S$ دقیقاً یک عضو $a\ast b$ از خودِ $S$ نسبت داده می‌شود.</figcaption>
+</figure>
+<p>بقیه‌ی جلسه یعنی پرسیدن چند سؤال درباره‌ی این ماشین: آیا ترتیبِ انجام چند ترکیب پشت سر هم مهم است؟ (<b>شرکت‌پذیری</b>) آیا میوه‌ای هست که ترکیب با آن هیچ چیزی را عوض نکند؟ (<b>عضو همانی</b>) آیا می‌شود اثر یک ترکیب را «خنثی» کرد؟ (<b>وارون</b>)</p>
+</section>
+
+<!-- ============ 2 ============ -->
+<section id="s2"><h2><span class="num">۲</span> پیش‌نیاز: مجموعه، تابع و «اثبات»</h2>
+<p>چون این اولین جلسه است، سه ابزار پایه را خیلی کوتاه مرور می‌کنیم. هرچه بعداً می‌آید روی همین سه بنا شده است.</p>
+
+<h3>مجموعه</h3>
+<div class="box def"><div class="bt">📘 مجموعه</div>
+<p><b>مجموعه</b> یعنی یک «کیسه» از چیزها (که به آن‌ها <b>عضو</b> می‌گوییم)، به‌طوری که برای هر چیز روشن باشد که در کیسه هست یا نه. ترتیب و تکرار مهم نیست: $\{1,2\}=\{2,1\}=\{1,1,2\}$. می‌نویسیم $x\in A$ یعنی «$x$ عضو $A$ است» و $x\notin A$ یعنی «نیست».</p>
+</div>
+<p>مجموعه‌های عددی که در این درس مدام می‌بینیم:</p>
+<ul>
+<li>$\mathbb{N}=\{1,2,3,\dots\}$ اعداد طبیعی (در این درس، مثل کتاب، $0$ را جزو $\mathbb{N}$ نمی‌گیریم)،</li>
+<li>$\mathbb{Z}=\{\dots,-2,-1,0,1,2,\dots\}$ اعداد صحیح،</li>
+<li>$\mathbb{Q}$ اعداد گویا (کسرهای $\tfrac{m}{n}$ با $m,n$ صحیح و $n\neq 0$)، و $\mathbb{Q}^{+}$ گویاهای مثبت، $\mathbb{Q}^{\ge 0}$ گویاهای نامنفی،</li>
+<li>$\mathbb{R}$ اعداد حقیقی، و $\mathbb{Q}'=\mathbb{R}\setminus\mathbb{Q}$ اعداد گنگ (مثل $\sqrt2$ و $\pi$).</li>
+</ul>
+<p>چند عملِ مجموعه‌ای: اشتراک $A\cap B$ (چیزهایی که در هر دو هستند)، اجتماع $A\cup B$ (در حداقل یکی)، تفاضل $A-B$ (در $A$ هستند ولی در $B$ نه). $A\subseteq X$ یعنی هر عضو $A$ عضو $X$ هم هست. مجموعه‌ی <b>تهی</b> $\varnothing$ هیچ عضوی ندارد. برای یک مجموعه‌ی $X$، مجموعه‌ی <b>توانی</b> $\mathcal{P}(X)$ یعنی مجموعه‌ی <b>همه‌ی زیرمجموعه‌های</b> $X$؛ مثلاً اگر $X=\{1,2\}$ آن‌گاه $\mathcal{P}(X)=\{\varnothing,\{1\},\{2\},\{1,2\}\}$.</p>
+
+<figure class="fig">
+<svg viewBox="0 0 360 170" width="100%" role="img" aria-label="اشتراک و تفاضل">
+ <rect x="6" y="6" width="348" height="158" rx="14" fill="none" stroke="var(--line)" stroke-width="2"/>
+ <text x="22" y="28" font-size="14" fill="var(--ink-3)">X</text>
+ <g opacity=".95">
+ <circle cx="95" cy="88" r="52" fill="var(--sky)" fill-opacity=".18" stroke="var(--sky)" stroke-width="2"/>
+ <circle cx="145" cy="88" r="52" fill="var(--rose)" fill-opacity=".18" stroke="var(--rose)" stroke-width="2"/>
+ <text x="70" y="92" font-size="15" fill="var(--sky)" text-anchor="middle">A</text>
+ <text x="170" y="92" font-size="15" fill="var(--rose)" text-anchor="middle">B</text>
+ <text x="120" y="155" font-size="12" fill="var(--ink-2)" text-anchor="middle">وسطِ مشترک: A∩B</text>
+ </g>
+ <circle cx="265" cy="88" r="52" fill="var(--amber)" fill-opacity=".35" stroke="var(--amber)" stroke-width="2"/>
+ <circle cx="305" cy="88" r="40" fill="var(--paper)" stroke="var(--teal)" stroke-width="2"/>
+ <text x="240" y="92" font-size="15" fill="var(--amber)" text-anchor="middle">A</text>
+ <text x="312" y="92" font-size="15" fill="var(--teal)" text-anchor="middle">B</text>
+ <text x="270" y="155" font-size="12" fill="var(--ink-2)" text-anchor="middle">بخش رنگی: A−B</text>
+</svg>
+<figcaption>شکل ۲. اشتراک $A\cap B$ (چپ) و تفاضل $A-B$ (راست، بخش رنگی) دو زیرمجموعه از $X$.</figcaption>
+</figure>
+
+<h3>حاصل‌ضرب دکارتی و تابع</h3>
+<div class="box def"><div class="bt">📘 جفت مرتب و $A\times B$</div>
+<p><b>جفت مرتب</b> $(a,b)$ یعنی دو چیز که ترتیبشان مهم است: $(1,2)\neq(2,1)$. حاصل‌ضرب دکارتی $A\times B$ مجموعه‌ی همه‌ی جفت‌های $(a,b)$ با $a\in A$ و $b\in B$ است. مخصوصاً $S\times S$ یعنی همه‌ی جفت‌هایی که هر دو مؤلفه‌شان از $S$ است.</p>
+</div>
+<div class="box def"><div class="bt">📘 تابع</div>
+<p><b>تابع</b> $f:A\to B$ قانونی است که به <b>هر</b> عضو $A$ <b>دقیقاً یک</b> عضو $B$ نسبت می‌دهد. دو شرط دارد: (۱) هیچ عضوی از $A$ بی‌جواب نماند؛ (۲) هیچ عضوی دو جواب نداشته باشد. $A$ را دامنه و $B$ را هم‌دامنه می‌نامیم؛ و اگر $f$ یک تابع باشد، مقدار آن در نقطه‌ی $x$ را با $f(x)$ نشان می‌دهیم که حتماً عضوی از $B$ است.</p>
+</div>
+
+<h3>اثبات یعنی چه؟</h3>
+<div class="box idea"><div class="bt">💡 اثبات</div>
+<p><b>اثبات</b> یک زنجیره از جمله‌هاست که از فرض‌ها شروع می‌شود و هر حلقه‌اش یا یک تعریف است، یا یک فرض، یا نتیجه‌ی منطقی حلقه‌های قبلی؛ و به حکم ختم می‌شود. چند قاعده‌ی طلایی که در کل این درس به کار می‌آید:</p>
+<ul>
+<li><b>«برای هر»</b> را با چند مثال نمی‌شود ثابت کرد؛ باید یک عضو <b>دلخواه</b> برداری («فرض کنید $a,b,c\in S$ دلخواه باشند…») و برای آن استدلال کنی.</li>
+<li><b>«برای هر» را با یک مثال نقض رد می‌کنی:</b> برای نشان دادن اینکه یک ویژگی <b>برقرار نیست</b> کافی است فقط <b>یک</b> مثال مشخص با عدد نشان دهی که در آن خراب می‌شود.</li>
+<li><b>«وجود دارد»</b> را با نشان دادن یک نمونه‌ی مشخص ثابت می‌کنی؛ و برای رد «وجود دارد» باید نشان دهی <b>هیچ</b> عضوی کار نمی‌کند (معمولاً با فرض خلف).</li>
+<li><b>برهان خلف:</b> فرض کن حکم غلط است، و به یک تناقض برس.</li>
+</ul>
+</div>
+</section>
+
+<!-- ============ 3 ============ -->
+<section id="s3"><h2><span class="num">۳</span> عمل (عمل دوتایی)</h2>
+<div class="box def"><div class="bt">📘 تعریف (جزوه)</div>
+<p>فرض کنیم $S$ یک مجموعه‌ی ناتهی باشد. منظور از یک <b>عمل</b> (عمل دوتایی) روی $S$، یک <b>تابع</b> به صورت</p>
+$$f:S\times S\longrightarrow S$$
+<p>است. گاهی می‌گویند «$S$ تحت این عمل <b>بسته</b> است».</p>
+<p>برای سادگی، به‌جای $f(a,b)$ از نمادهای $a\cdot b$ یا $a\ast b$ یا حتی فقط $ab$ استفاده می‌کنیم. معمولاً مجموعه‌ی $S$ را همراه با عملش به صورت $(S,\cdot)$ نمایش می‌دهیم.</p>
+</div>
+<h3>یعنی چه؟</h3>
+<p>عمل بودن یعنی سه چیز:</p>
+<ol>
+<li>به <b>هر</b> جفت $(a,b)$ از $S\times S$ جواب بدهد (هیچ جفتی «تعریف‌نشده» نماند)؛</li>
+<li>جوابش <b>یکتا</b> باشد؛</li>
+<li>و جواب <b>داخل خود $S$</b> باشد (بسته بودن). این شرط سوم همان جایی است که بیشتر مثال‌ها خراب می‌شوند.</li>
+</ol>
+<p>دقت کن که $(a,b)$ یک جفت <b>مرتب</b> است؛ پس $a\ast b$ و $b\ast a$ لزوماً برابر نیستند (مثل $5-2\neq 2-5$).</p>
+
+<div class="box ex"><div class="bt">🧪 مثال‌ها (جزوه)</div>
+<ul>
+<li>$+$ روی $\mathbb{R}$ یک عمل است: جمع دو عدد حقیقی، یک عدد حقیقیِ یکتاست.</li>
+<li>$+$ روی $\mathbb{N}$ یک عمل است: جمع دو عدد طبیعی، طبیعی است.</li>
+<li>$-$ روی $\mathbb{N}$ <b>عمل نیست</b>: مثلاً $2,5\in\mathbb{N}$ ولی $2-5=-3\notin\mathbb{N}$.</li>
+<li>$+$ روی $\mathbb{Q}$ یک عمل است: $\tfrac{m}{n}+\tfrac{p}{q}=\tfrac{mq+np}{nq}$ و $nq\neq 0$.</li>
+<li>$+$ روی $\mathbb{Q}'$ (اعداد گنگ) <b>عمل نیست</b>: $\sqrt2$ و $-\sqrt2$ هر دو گنگ‌اند ولی $\sqrt2+(-\sqrt2)=0\notin\mathbb{Q}'$.</li>
+</ul>
+</div>
+<p>یک مثال دیگر از کتاب که نشان می‌دهد عمل می‌تواند «عجیب» هم باشد: روی $\mathbb{R}$ تعریف کن $a\ast b=a+b-8ab$. هر دو عدد حقیقی یک خروجیِ حقیقیِ یکتا دارند؛ پس این هم یک عمل روی $\mathbb{R}$ است. لازم نیست عمل همان جمع و ضرب آشنا باشد؛ <b>هر</b> تابع $S\times S\to S$ یک عمل است.</p>
+
+<figure class="fig">
+<svg viewBox="0 0 360 230" width="100%" role="img" aria-label="جدول عمل روی سه عضو">
+ <text x="180" y="20" text-anchor="middle" font-size="13" fill="var(--ink-2)">عمل روی S = {a, b, c} یعنی پر کردن یک جدول ۳×۳ با عضوهای S</text>
+ <g font-size="16" text-anchor="middle">
+ <rect x="90" y="35" width="45" height="40" fill="var(--accent-soft)"/><text x="112" y="62" fill="var(--accent)">∗</text>
+ <rect x="135" y="35" width="45" height="40" fill="var(--accent-soft)"/><text x="157" y="62" fill="var(--accent)">a</text>
+ <rect x="180" y="35" width="45" height="40" fill="var(--accent-soft)"/><text x="202" y="62" fill="var(--accent)">b</text>
+ <rect x="225" y="35" width="45" height="40" fill="var(--accent-soft)"/><text x="247" y="62" fill="var(--accent)">c</text>
+ <rect x="90" y="75" width="45" height="40" fill="var(--accent-soft)"/><text x="112" y="102" fill="var(--accent)">a</text>
+ <rect x="90" y="115" width="45" height="40" fill="var(--accent-soft)"/><text x="112" y="142" fill="var(--accent)">b</text>
+ <rect x="90" y="155" width="45" height="40" fill="var(--accent-soft)"/><text x="112" y="182" fill="var(--accent)">c</text>
+ <g fill="var(--ink)">
+ <text x="157" y="102">a</text><text x="202" y="102">b</text><text x="247" y="102">c</text>
+ <text x="157" y="142">b</text><text x="202" y="142">c</text><text x="247" y="142">a</text>
+ <text x="157" y="182">c</text><text x="202" y="182">a</text><text x="247" y="182">b</text>
+ </g>
+ <rect x="180" y="155" width="45" height="40" fill="var(--amber)" fill-opacity=".3" stroke="var(--amber)" stroke-width="2"/>
+ </g>
+ <g stroke="var(--line)" stroke-width="1.5" fill="none"><rect x="90" y="35" width="180" height="160"/><line x1="135" y1="35" x2="135" y2="195"/><line x1="180" y1="35" x2="180" y2="195"/><line x1="225" y1="35" x2="225" y2="195"/><line x1="90" y1="75" x2="270" y2="75"/><line x1="90" y1="115" x2="270" y2="115"/><line x1="90" y1="155" x2="270" y2="155"/></g>
+ <text x="180" y="220" text-anchor="middle" font-size="13" fill="var(--ink-2)">خانه‌ی سطر c و ستون b یعنی c∗b = a (سطر = ورودی چپ)</text>
+</svg>
+<figcaption>شکل ۳. روی یک مجموعه‌ی متناهی، عمل را می‌شود با یک «جدول ضرب» نشان داد. هر خانه دقیقاً یک عضو از $S$ دارد = تعریف تابع $S\times S\to S$.</figcaption>
+</figure>
+
+<div class="widget"><div class="wt">🔬 آزمایشگاه بسته بودن: آیا این یک عمل است؟</div>
+<div class="ctl">مجموعه:
+<select id="clS"><option value="N">ℕ (طبیعی)</option><option value="Z">ℤ (صحیح)</option><option value="Q">ℚ (گویا)</option><option value="Qp">ℚ⁺ (گویای مثبت)</option><option value="I">ℚ′ (گنگ)</option></select>
+عمل:
+<select id="clO"><option value="+">جمع +</option><option value="-">تفریق −</option><option value="*">ضرب ×</option><option value="/">تقسیم ÷</option></select></div>
+<div class="out" id="clOut"></div>
+</div>
+</section>
+
+<!-- ============ 4 ============ -->
+<section id="s4"><h2><span class="num">۴</span> نیم‌گروه: وقتی جای پرانتز مهم نیست</h2>
+<div class="box def"><div class="bt">📘 تعریف (جزوه)</div>
+<p>مجموعه‌ی ناتهی $S$ به همراه عمل $\cdot$ را یک <b>نیم‌گروه</b> (semigroup) می‌نامیم هرگاه این عمل <b>شرکت‌پذیر</b> باشد؛ یعنی</p>
+$$\forall a,b,c\in S:\qquad (a\cdot b)\cdot c=a\cdot (b\cdot c).$$
+</div>
+<h3>یعنی چه؟</h3>
+<p>وقتی سه چیز را پشت سر هم ترکیب می‌کنیم، دو راه داریم: اول دو تای اول را ترکیب کنیم و بعد سومی را، یا اول دو تای آخر را و بعد اولی را. شرکت‌پذیری می‌گوید <b>هر دو راه یک جواب می‌دهند</b>. پس می‌توانیم بی‌خیال پرانتز شویم و بنویسیم $a\cdot b\cdot c$. (کتاب در گزاره‌ی ۱.۱ ثابت می‌کند که این برای هر تعداد عضو هم درست است: در یک نیم‌گروه $a_1a_2\cdots a_n$ بدون پرانتز معنی دارد، و تعریف توان $a^n=a\cdots a$ و قاعده‌های $a^ma^n=a^{m+n}$ و $(a^m)^n=a^{mn}$ از همین‌جا می‌آیند.)</p>
+<p>دقت کن: شرکت‌پذیری <b>ترتیب</b> عضوها را عوض نمی‌کند (آن «جابه‌جایی» است)؛ فقط جای <b>پرانتز</b> را عوض می‌کند. $a,b,c$ همیشه به همان ترتیب چپ‌به‌راست می‌مانند.</p>
+
+<figure class="fig">
+<svg viewBox="0 0 360 170" width="100%" role="img" aria-label="دو راه ترکیب سه عضو">
+ <defs><marker id="m2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--ink-3)"/></marker></defs>
+ <g font-size="15" text-anchor="middle" fill="var(--ink)">
+ <text x="90" y="24" fill="var(--sky)">راه ۱: (a·b)·c</text>
+ <text x="270" y="24" fill="var(--rose)">راه ۲: a·(b·c)</text>
+ <circle cx="40" cy="55" r="15" fill="var(--paper)" stroke="var(--sky)" stroke-width="2"/><text x="40" y="60">a</text>
+ <circle cx="90" cy="55" r="15" fill="var(--paper)" stroke="var(--sky)" stroke-width="2"/><text x="90" y="60">b</text>
+ <circle cx="140" cy="55" r="15" fill="var(--paper)" stroke="var(--sky)" stroke-width="2"/><text x="140" y="60">c</text>
+ <ellipse cx="65" cy="100" rx="26" ry="15" fill="var(--sky)" fill-opacity=".15" stroke="var(--sky)" stroke-width="2"/><text x="65" y="105" font-size="13">a·b</text>
+ <ellipse cx="100" cy="145" rx="40" ry="16" fill="var(--amber)" fill-opacity=".25" stroke="var(--amber)" stroke-width="2"/><text x="100" y="150" font-size="13">جواب</text>
+ <line x1="44" y1="70" x2="58" y2="85" stroke="var(--ink-3)" marker-end="url(#m2)"/><line x1="86" y1="70" x2="72" y2="85" stroke="var(--ink-3)" marker-end="url(#m2)"/>
+ <line x1="72" y1="115" x2="88" y2="129" stroke="var(--ink-3)" marker-end="url(#m2)"/><line x1="138" y1="70" x2="112" y2="129" stroke="var(--ink-3)" marker-end="url(#m2)"/>
+ <circle cx="220" cy="55" r="15" fill="var(--paper)" stroke="var(--rose)" stroke-width="2"/><text x="220" y="60">a</text>
+ <circle cx="270" cy="55" r="15" fill="var(--paper)" stroke="var(--rose)" stroke-width="2"/><text x="270" y="60">b</text>
+ <circle cx="320" cy="55" r="15" fill="var(--paper)" stroke="var(--rose)" stroke-width="2"/><text x="320" y="60">c</text>
+ <ellipse cx="295" cy="100" rx="26" ry="15" fill="var(--rose)" fill-opacity=".15" stroke="var(--rose)" stroke-width="2"/><text x="295" y="105" font-size="13">b·c</text>
+ <ellipse cx="260" cy="145" rx="40" ry="16" fill="var(--amber)" fill-opacity=".25" stroke="var(--amber)" stroke-width="2"/><text x="260" y="150" font-size="13">جواب</text>
+ <line x1="274" y1="70" x2="288" y2="85" stroke="var(--ink-3)" marker-end="url(#m2)"/><line x1="316" y1="70" x2="302" y2="85" stroke="var(--ink-3)" marker-end="url(#m2)"/>
+ <line x1="288" y1="115" x2="272" y2="129" stroke="var(--ink-3)" marker-end="url(#m2)"/><line x1="222" y1="70" x2="248" y2="129" stroke="var(--ink-3)" marker-end="url(#m2)"/>
+ <text x="180" y="150" font-size="22" fill="var(--green)">=?</text>
+ </g>
+</svg>
+<figcaption>شکل ۴. شرکت‌پذیری: دو مسیر مختلف برای ترکیب $a,b,c$ (به همان ترتیب) باید به یک جواب برسند.</figcaption>
+</figure>
+
+<div class="box ex"><div class="bt">🧪 مثال‌ها و نامثال‌ها (جزوه)</div>
+<ol>
+<li>$(\mathbb{Q},\cdot)$ که $x\cdot y=xy$ (ضرب معمولی)، <b>نیم‌گروه است</b>؛ چون ضرب معمولی اعداد شرکت‌پذیر است.</li>
+<li>$(\mathbb{Q},\ast)$ که $x\ast y=x^2y$، <b>نیم‌گروه نیست</b>. دلیل:
+$$(a\ast b)\ast c=(a^2b)\ast c=(a^2b)^2c=a^4b^2c,\qquad a\ast(b\ast c)=a^2(b\ast c)=a^2b^2c,$$
+و این دو در حالت کلی برابر نیستند؛ مثلاً با $a=2,\ b=c=1$: $\ (2\ast1)\ast1=16$ ولی $2\ast(1\ast1)=4$.</li>
+<li>اگر $X$ یک مجموعه‌ی ناتهی باشد، $(\mathcal{P}(X),\cap)$ <b>نیم‌گروه است</b>. دلیل: شرکت‌پذیری عمل اشتراک.</li>
+<li>$(\mathcal{P}(X),-)$ <b>نیم‌گروه نیست</b>. دلیل:
+$$(X-X)-X=\varnothing-X=\varnothing,\qquad X-(X-X)=X-\varnothing=X,$$
+و چون $X\neq\varnothing$ این دو برابر نیستند.</li>
+</ol>
+<p>اثبات کامل هر چهار مورد (با همه‌ی جزئیات) در <a href="#s9">مسئله‌های حل‌شده</a> آمده است.</p>
+</div>
+
+<div class="widget"><div class="wt">🔬 دو طرف شرکت‌پذیری را حساب کن: $x\ast y=x^2y$ روی $\mathbb{Q}$</div>
+<div class="ctl">$a=$ <input type="number" id="asA" value="2"> $b=$ <input type="number" id="asB" value="1"> $c=$ <input type="number" id="asC" value="1"></div>
+<div class="out" id="asOut"></div>
+<p style="font-size:.9em;color:var(--ink-2)">امتحان کن: با $a=0$ یا $a=\pm1$ یا $b=0$ یا $c=0$ دو طرف برابر می‌شوند (چون $a^4=a^2$ یا یک طرف صفر است). اما <b>یک</b> سه‌تایی نابرابر کافی است تا بگوییم عمل شرکت‌پذیر نیست.</p>
+</div>
+</section>
+
+<!-- ============ 5 ============ -->
+<section id="s5"><h2><span class="num">۵</span> عضو همانی (خنثی): چپ، راست و دوطرفه</h2>
+<div class="box def"><div class="bt">📘 تعریف (جزوه)</div>
+<p>فرض کنیم $(S,\cdot)$ یک نیم‌گروه باشد. $e\in S$ را <b>همانی چپ</b> یا <b>عضو خنثی چپ</b> می‌نامیم هرگاه</p>
+$$\forall x\in S:\qquad e\cdot x=x.$$
+<p><b>عضو همانی راست</b> به همین صورت تعریف می‌شود: $f\in S$ همانی راست است هرگاه $\forall x\in S:\ x\cdot f=x$.</p>
+<p>عضو $e\in S$ را <b>عضو خنثی</b> یا <b>همانی</b> می‌نامیم هرگاه $e$ هم همانی چپ باشد و هم همانی راست: $\ e\cdot x=x\cdot e=x$ برای هر $x\in S$.</p>
+</div>
+<h3>یعنی چه؟</h3>
+<p>همانی یعنی «عضوی که ترکیب با آن هیچ تغییری ایجاد نمی‌کند»؛ مثل $0$ برای جمع ($0+x=x$) و $1$ برای ضرب ($1\cdot x=x$). کلمه‌ی «چپ» یعنی $e$ <b>سمت چپ</b> $x$ می‌نشیند. چون عمل لزوماً جابه‌جایی نیست، «از چپ بی‌اثر بودن» و «از راست بی‌اثر بودن» دو ویژگی جدا هستند. مهم: همانی باید برای <b>همه‌ی</b> $x$ کار کند، نه فقط برای یکی.</p>
+<p>جزوه تأکید می‌کند: <b>یک نیم‌گروه می‌تواند همانی چپ نداشته باشد، یا حتی چندین همانی چپ داشته باشد.</b></p>
+
+<div class="box ex"><div class="bt">🧪 مثال‌ها (جزوه)</div>
+<ul>
+<li>$(\mathbb{R},-)$ (تفریق معمولی) <b>فاقد همانی چپ</b> است. ($0$ همانی راست است: $x-0=x$؛ ولی هیچ $e$ای نیست که برای همه‌ی $x$ داشته باشیم $e-x=x$.) دقت کن که $(\mathbb{R},-)$ نیم‌گروه هم نیست؛ این مثال فقط برای مفهوم همانی چپ است.</li>
+<li>$(\mathbb{R},\cdot)$ با عمل عجیب $a\cdot b=b$ (یعنی «جواب همیشه عضو سمت راست است»): <b>تمام اعضای $\mathbb{R}$ همانی چپ هستند</b>؛ چون برای هر $e$ و هر $x$: $e\cdot x=x$.</li>
+<li>$(\mathbb{R},\cdot)$ با $a\cdot b=a$: نیم‌گروه است، چون $(a\cdot b)\cdot c=a\cdot b=a$ و $a\cdot(b\cdot c)=a$. <b>همه‌ی اعضای $\mathbb{R}$ همانی راست‌اند</b>، ولی <b>همانی چپ ندارد</b>.</li>
+<li>$(\mathbb{Q}^{\ge0},\ast)$ با $a\ast b=\max\{a,b\}$: نیم‌گروه است و <b>عضو خنثی آن $0$ است</b>. اگر به‌جای $\mathbb{Q}^{\ge0}$ مجموعه‌ی $\mathbb{Q}^{+}$ بود، عضو خنثی نداشتیم؛ و اگر $\mathbb{N}$ بود، عضو خنثی $1$ می‌شد.</li>
+</ul>
+</div>
+
+<figure class="fig">
+<svg viewBox="0 0 360 150" width="100%" role="img" aria-label="ماکسیمم">
+ <line x1="25" y1="80" x2="340" y2="80" stroke="var(--ink-3)" stroke-width="2"/>
+ <g font-size="13" text-anchor="middle" fill="var(--ink)">
+ <circle cx="40" cy="80" r="7" fill="var(--green)"/><text x="40" y="105">0</text>
+ <text x="40" y="128" fill="var(--green)">همانی</text>
+ <circle cx="140" cy="80" r="6" fill="var(--sky)"/><text x="140" y="105">a</text>
+ <circle cx="250" cy="80" r="6" fill="var(--rose)"/><text x="250" y="105">b</text>
+ <path d="M140,70 C175,30 215,30 250,70" fill="none" stroke="var(--amber)" stroke-width="2"/>
+ <text x="195" y="32" fill="var(--amber)">max{a,b} = b</text>
+ <path d="M40,70 C70,45 110,45 140,70" fill="none" stroke="var(--green)" stroke-width="2" stroke-dasharray="4 3"/>
+ <text x="90" y="44" fill="var(--green)">max{0,a} = a</text>
+ </g>
+</svg>
+<figcaption>شکل ۵. در $(\mathbb{Q}^{\ge0},\max)$، $0$ کوچک‌ترین عضو است و بنابراین هرگز «برنده‌ی» ماکسیمم نمی‌شود: $\max\{0,a\}=a$. در $\mathbb{Q}^{+}$ کوچک‌ترین عضو وجود ندارد، پس همانی هم ندارد.</figcaption>
+</figure>
+
+<div class="box thm"><div class="bt">🏛 گزاره (کتاب: گزاره‌ی ۴.۱)</div>
+<p>اگر $e$ یک همانی چپ و $f$ یک همانی راست برای $(S,\cdot)$ باشد، آن‌گاه $e=f$.</p>
+<details class="proof"><summary>اثبات</summary><div class="inner">
+<p>عضو $e\cdot f$ را از دو راه حساب می‌کنیم:</p>
+$$e\;=\;e\cdot f\;=\;f.$$
+<p>تساوی اول درست است چون $f$ همانی راست است (و $x\cdot f=x$ را برای $x=e$ به کار بردیم)؛ تساوی دوم درست است چون $e$ همانی چپ است (و $e\cdot x=x$ را برای $x=f$ به کار بردیم). <span class="qed">∎</span></p>
+</div></details>
+</div>
+<p><b>نتیجه:</b> اگر نیم‌گروهی هم همانی چپ داشته باشد و هم همانی راست، همه‌ی آن‌ها با هم برابرند و فقط یک همانی دوطرفه دارد. پس مثال‌های «همه همانی چپ‌اند» ($a\cdot b=b$) حتماً هیچ همانی راستی ندارند.</p>
+
+<div class="widget"><div class="wt">🔬 آزمایشگاه جدول عمل (روی سه عضو $0,1,2$)</div>
+<p style="margin:.2em 0">یک عمل از پیش‌آماده انتخاب کن، یا روی هر خانه‌ی جدول کلیک کن تا مقدارش عوض شود. سطر = ورودی چپ، ستون = ورودی راست. ابزار همه‌ی ۲۷ سه‌تایی را برای شرکت‌پذیری چک می‌کند و همانی‌ها و وارون‌ها را پیدا می‌کند.</p>
+<div class="ctl"><select id="labP">
+<option value="right">x·y = y</option><option value="left">x·y = x</option><option value="max">max{x,y}</option>
+<option value="add">x+y (پیمانه‌ی ۳)</option><option value="mul">xy (پیمانه‌ی ۳)</option><option value="sub">x−y (پیمانه‌ی ۳)</option><option value="x2y">x²y (پیمانه‌ی ۳)</option></select>
+<button class="btn ghost" id="labR">جدول تصادفی</button></div>
+<div id="labT" class="lab"></div>
+<div class="verdict" id="labV"></div>
+</div>
+</section>
+
+<!-- ============ 6 ============ -->
+<section id="s6"><h2><span class="num">۶</span> تکوار (مونوئید)</h2>
+<div class="box def"><div class="bt">📘 تعریف (جزوه)</div>
+<p>نیم‌گروه $(S,\cdot)$ را یک <b>تکوار</b> (monoid) می‌نامیم هرگاه این نیم‌گروه دارای <b>عضو خنثی</b> (دوطرفه) باشد.</p>
+</div>
+<div class="box thm"><div class="bt">🏛 گزاره (جزوه؛ کتاب: گزاره‌ی ۵.۱)</div>
+<p>عضو خنثی (در صورت وجود) <b>یکتاست</b>.</p>
+<details class="proof"><summary>اثبات</summary><div class="inner">
+<p>فرض کنیم $e$ و $e'$ هر دو عضو خنثی باشند. عضو $e\cdot e'$ را در نظر می‌گیریم:</p>
+$$e'\;\overset{(1)}{=}\;e\cdot e'\;\overset{(2)}{=}\;e.$$
+<p>(۱): با احتساب $e$ به عنوان عضو خنثی (از چپ بی‌اثر است). (۲): با احتساب $e'$ به عنوان عضو خنثی (از راست بی‌اثر است). پس $e=e'$. <span class="qed">∎</span></p>
+</div></details>
+</div>
+<p>به خاطر همین یکتایی، می‌توانیم بگوییم «<b>عضو</b> خنثی» (با حرف تعریف) و برایش نماد بگذاریم: در نماد ضربی معمولاً $e$ یا $1$، در نماد جمعی $0$.</p>
+
+<div class="box ex"><div class="bt">🧪 مثال‌ها (جزوه)</div>
+<ul>
+<li>$(\mathbb{Z},+)$ تکوار است، با عضو خنثی $0$.</li>
+<li>$(\mathbb{Z},\times)$ تکوار است، با عضو خنثی $1$.</li>
+<li>$(\mathbb{Z},-)$ تکوار <b>نیست</b>: عضو خنثی چپ ندارد (عضو خنثی راستش $0$ است)، و اصلاً نیم‌گروه هم نیست؛ فاقد خاصیت شرکت‌پذیری است: $(a-b)-c\neq a-(b-c)$.</li>
+<li>$(\mathbb{Q}^{+},\div)$ تکوار <b>نیست</b>؛ این هم نیم‌گروه نیست و فاقد خاصیت شرکت‌پذیری است:
+$$(a\div b)\div c=\frac{a}{bc}\neq \frac{ac}{b}=a\div(b\div c)\quad(\text{مثلاً } a=b=1,\ c=2).$$</li>
+<li>(از کتاب) $(\mathbb{N},+)$ نیم‌گروه است ولی تکوار نیست ($0\notin\mathbb{N}$)؛ و $(\mathbb{N},\max)$ تکوار است با خنثی $1$.</li>
+</ul>
+</div>
+</section>
+
+<!-- ============ 7 ============ -->
+<section id="s7"><h2><span class="num">۷</span> وارون: «پس گرفتن» یک ترکیب</h2>
+<div class="box def"><div class="bt">📘 تعریف (جزوه)</div>
+<p>فرض کنیم $(S,\cdot)$ یک تکوار با عضو همانی $e$ باشد. منظور از <b>وارون چپ</b> عنصر $a\in S$، عنصر $b\in S$ است به‌طوری که</p>
+$$b\cdot a=e.$$
+<p><b>وارون راست</b> مشابهاً تعریف می‌شود: $c\in S$ وارون راست $a$ است اگر $a\cdot c=e$.</p>
+</div>
+<p><b>یعنی چه؟</b> اگر $a$ را ترکیب کنی و بعد بخواهی «برگردی به نقطه‌ی بی‌اثر» $e$، وارون همان چیزی است که باید با $a$ ترکیب کنی. مثلاً در $(\mathbb{Z},+)$ وارون $5$ عدد $-5$ است چون $5+(-5)=0$. ولی در $(\mathbb{Z},\times)$ عدد $2$ هیچ وارونی ندارد، چون هیچ عدد صحیح $b$ای نیست که $2b=1$.</p>
+
+<div class="box thm"><div class="bt">🏛 گزاره (جزوه؛ کتاب: گزاره‌ی ۶.۱)</div>
+<p>در تکوار $(S,\cdot)$ با همانی $e$، اگر $b$ و $c$ به ترتیب وارون چپ و وارون راست $a$ باشند، آن‌گاه $b=c$.</p>
+<details class="proof"><summary>اثبات</summary><div class="inner">
+<p>فرض‌ها: $b\cdot a=e$ و $a\cdot c=e$. حال</p>
+$$b\overset{(1)}{=}b\cdot e\overset{(2)}{=}b\cdot(a\cdot c)\overset{(3)}{=}(b\cdot a)\cdot c\overset{(4)}{=}e\cdot c\overset{(5)}{=}c\;\Longrightarrow\; b=c.$$
+<p>(۱) $e$ همانی راست است؛ (۲) $e=a\cdot c$؛ (۳) <b>شرکت‌پذیری</b>؛ (۴) $b\cdot a=e$؛ (۵) $e$ همانی چپ است. <span class="qed">∎</span></p>
+<p>توجه کن که در گام (۳) شرکت‌پذیری واقعاً لازم است؛ به همین خاطر این حکم را در نیم‌گروه/تکوار بیان می‌کنیم.</p>
+</div></details>
+</div>
+
+<div class="box def"><div class="bt">📘 تعریف: وارون‌پذیر (جزوه)</div>
+<p>عنصر $a$ در تکوار $(S,\cdot)$ را <b>وارون‌پذیر</b> می‌نامیم هرگاه هم وارون چپ داشته باشد و هم وارون راست. (بنابر گزاره‌ی بالا این دو برابرند.) این عنصرِ وارونِ یکتا برای $a$ را با نماد $a^{-1}$ نمایش می‌دهیم؛ بنابراین</p>
+$$a\cdot a^{-1}=a^{-1}\cdot a=e.$$
+<p>اگر عمل داده‌شده «جمع» باشد ($+$)، معمولاً به‌جای $a^{-1}$ از نماد $-a$ استفاده می‌کنیم (و آن را «قرینه» می‌نامیم).</p>
+</div>
+<p><b>چرا یکتاست؟</b> اگر $b$ و $b'$ هر دو وارون $a$ باشند، $b$ وارون چپ و $b'$ وارون راست $a$ است، پس طبق گزاره $b=b'$ (کتاب: گزاره‌ی ۷.۱). پس نوشتن «$a^{-1}$» بی‌ابهام است.</p>
+
+<div class="box thm"><div class="bt">🏛 گزاره (جزوه): قاعده‌ی «جوراب و کفش»</div>
+<p>فرض کنیم $(S,\cdot)$ یک تکوار باشد و $a,b\in S$ به‌طوری که $a$ و $b$ وارون‌پذیر باشند. در این صورت $a\cdot b$ نیز وارون‌پذیر است و</p>
+$$(a\cdot b)^{-1}=b^{-1}\cdot a^{-1}.$$
+<details class="proof"><summary>اثبات</summary><div class="inner">
+<p>کاندیدای ما $b^{-1}\cdot a^{-1}$ است. کافی است نشان دهیم هم وارون چپ $a\cdot b$ است و هم وارون راست آن.</p>
+<p><b>وارون چپ:</b></p>
+$$(b^{-1}\cdot a^{-1})\cdot(a\cdot b)=b^{-1}\cdot(a^{-1}\cdot a)\cdot b=b^{-1}\cdot e\cdot b=b^{-1}\cdot b=e.$$
+<p><b>وارون راست:</b></p>
+$$(a\cdot b)\cdot(b^{-1}\cdot a^{-1})=a\cdot(b\cdot b^{-1})\cdot a^{-1}=a\cdot e\cdot a^{-1}=a\cdot a^{-1}=e.$$
+<p>(در هر دو سطر، جابه‌جا کردن پرانتزها به خاطر شرکت‌پذیری مجاز است.) پس $b^{-1}a^{-1}$ وارون $ab$ است، یعنی $ab$ وارون‌پذیر است و $(ab)^{-1}=b^{-1}a^{-1}$. <span class="qed">∎</span></p>
+</div></details>
+</div>
+
+<figure class="fig">
+<svg viewBox="0 0 360 160" width="100%" role="img" aria-label="جوراب و کفش">
+ <defs><marker id="m3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--teal)"/></marker>
+ <marker id="m4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--rose)"/></marker></defs>
+ <g font-size="13" text-anchor="middle" fill="var(--ink)">
+ <rect x="15" y="40" width="80" height="34" rx="10" fill="var(--paper)" stroke="var(--ink-3)"/><text x="55" y="62">پای برهنه</text>
+ <rect x="140" y="40" width="80" height="34" rx="10" fill="var(--paper)" stroke="var(--sky)"/><text x="180" y="62">با جوراب</text>
+ <rect x="265" y="40" width="80" height="34" rx="10" fill="var(--paper)" stroke="var(--amber)"/><text x="305" y="62">با کفش</text>
+ <line x1="97" y1="50" x2="138" y2="50" stroke="var(--teal)" stroke-width="2" marker-end="url(#m3)"/><text x="117" y="35" fill="var(--teal)">اول جوراب</text>
+ <line x1="222" y1="50" x2="263" y2="50" stroke="var(--teal)" stroke-width="2" marker-end="url(#m3)"/><text x="242" y="35" fill="var(--teal)">بعد کفش</text>
+ <line x1="263" y1="66" x2="222" y2="66" stroke="var(--rose)" stroke-width="2" marker-end="url(#m4)"/><text x="242" y="95" fill="var(--rose)">اول کفش را درآر</text>
+ <line x1="138" y1="66" x2="97" y2="66" stroke="var(--rose)" stroke-width="2" marker-end="url(#m4)"/><text x="117" y="95" fill="var(--rose)">بعد جوراب را</text>
+ <text x="180" y="135" font-size="14" fill="var(--ink-2)">برگرداندنِ «اول b بعد a» = «اول a⁻¹ بعد b⁻¹» (ترتیب برعکس)</text>
+ </g>
+</svg>
+<figcaption>شکل ۶. چرا ترتیب در $(ab)^{-1}=b^{-1}a^{-1}$ برعکس می‌شود: برای خنثی کردن دو کار پشت سر هم، آخرین کار را اول خنثی می‌کنیم.</figcaption>
+</figure>
+
+<div class="box thm"><div class="bt">❓ سؤال کلاس: حاصل‌ضرب یک وارون‌پذیر و یک وارون‌ناپذیر</div>
+<p>$b$ وارون‌پذیر است و $a$ وارون‌ناپذیر. وضعیت $a\cdot b$ چگونه است؟ <b>جواب: $a\cdot b$ حتماً وارون‌ناپذیر است.</b></p>
+<details class="proof"><summary>اثبات (برهان خلف، طبق جزوه)</summary><div class="inner">
+<p><b>فرض خلف:</b> فرض کنیم $a\cdot b$ وارون‌پذیر باشد. می‌دانیم طبق گزاره‌ی قبل، ضرب دو عنصر وارون‌پذیر، عنصری وارون‌پذیر است. پس</p>
+$$(a\cdot b)\cdot b^{-1}=a\cdot(b\cdot b^{-1})=a\cdot e=a$$
+<p>سمت چپ، حاصل‌ضرب دو عنصر وارون‌پذیر است: $a\cdot b$ (طبق فرض خلف) و $b^{-1}$ (وارونِ $b^{-1}$ خودِ $b$ است). پس $a$ وارون‌پذیر است؛ که با فرض «$a$ وارون‌ناپذیر است» تناقض دارد. پس $a\cdot b$ وارون‌ناپذیر است. <span class="qed">∎</span></p>
+</div></details>
+</div>
+
+<h3>تا این‌جا: نقشه‌ی راه</h3>
+<div class="chain"><span>عمل</span><i>← + شرکت‌پذیری ←</i><span>نیم‌گروه</span><i>← + عضو خنثی ←</i><span>تکوار</span><i>← + وارون‌پذیری ←</i><span>وارون</span></div>
+<figure class="fig">
+<svg viewBox="0 0 360 230" width="100%" role="img" aria-label="سلسله‌مراتب ساختارها">
+ <g font-size="13" text-anchor="middle">
+ <ellipse cx="180" cy="118" rx="172" ry="108" fill="var(--sky)" fill-opacity=".08" stroke="var(--sky)" stroke-width="2"/>
+ <text x="180" y="28" fill="var(--sky)">مجموعه + عمل</text>
+ <ellipse cx="180" cy="132" rx="130" ry="80" fill="var(--teal)" fill-opacity=".1" stroke="var(--teal)" stroke-width="2"/>
+ <text x="180" y="72" fill="var(--teal)">نیم‌گروه</text>
+ <ellipse cx="180" cy="148" rx="85" ry="50" fill="var(--amber)" fill-opacity=".15" stroke="var(--amber)" stroke-width="2"/>
+ <text x="180" y="122" fill="var(--amber)">تکوار</text>
+ <text x="180" y="146" fill="var(--ink)" font-size="12">(ℤ,+) · (ℤ,×) · (ℚ≥0,max)</text>
+ <text x="180" y="96" fill="var(--ink)" font-size="12">(ℕ,+) · (ℝ, a·b=b) · (𝒫(X),∩)</text>
+ <text x="60" y="130" fill="var(--ink)" font-size="12">(ℤ,−)</text>
+ <text x="300" y="130" fill="var(--ink)" font-size="12">(ℚ⁺,÷)</text>
+ <text x="180" y="176" fill="var(--ink-2)" font-size="11">هسته: تکوارهایی که هر عضوشان وارون‌پذیر است</text>
+ </g>
+</svg>
+<figcaption>شکل ۷. هر تکوار یک نیم‌گروه است و هر نیم‌گروه یک مجموعه با عمل؛ ولی برعکس نه. ($(\mathcal{P}(X),\cap)$ در واقع تکوار است با خنثی $X$؛ ولی در جزوه فقط نیم‌گروه بودنش بررسی شد.) تکوارهایی که همه‌ی عضوهایشان وارون‌پذیر باشند، در جلسه‌ی بعد نام «گروه» می‌گیرند.</figcaption>
+</figure>
+</section>
+
+<!-- ============ 8 ============ -->
+<section id="s8"><h2><span class="num">۸</span> جعبه‌ابزار اثبات</h2>
+<div class="box tech"><div class="bt">🧰 نشان دادن اینکه «∗ یک عمل روی S است»</div>
+<ol><li>عضوهای دلخواه $a,b\in S$ بردار.</li><li>نشان بده $a\ast b$ تعریف شده است (مثلاً مخرج صفر نمی‌شود) و یکتاست.</li><li>نشان بده $a\ast b\in S$ (بسته بودن).</li></ol>
+<p>جمله‌ی شروع: «فرض کنید $a,b\in S$ دلخواه باشند. در این صورت $a\ast b=\dots$ و چون $\dots$، داریم $a\ast b\in S$.»</p>
+<p><b>رد کردن:</b> دو عضو مشخص پیدا کن که حاصلشان بیرون از $S$ بیفتد (مثل $2-5\notin\mathbb{N}$).</p>
+</div>
+<div class="box tech"><div class="bt">🧰 اثبات شرکت‌پذیری</div>
+<ol><li>«فرض کنید $a,b,c\in S$ دلخواه باشند.»</li><li>$(a\ast b)\ast c$ را با تعریف باز کن تا به یک عبارت صریح برسی.</li><li>$a\ast(b\ast c)$ را جداگانه باز کن.</li><li>نشان بده دو عبارت برابرند (برای مجموعه‌ها: «$x$ عضو سمت چپ است ⇔ … ⇔ $x$ عضو سمت راست است»).</li></ol>
+<p><b>رد کردن:</b> بعد از باز کردن دو طرف، <b>یک</b> سه‌تایی عددی مشخص پیدا کن که دو طرف را متفاوت کند و هر دو مقدار را صریح بنویس. (فقط نوشتنِ «$a^4b^2c\neq a^2b^2c$» کافی نیست؛ باید عدد بگذاری.)</p>
+</div>
+<div class="box tech"><div class="bt">🧰 پیدا کردن عضو همانی (یا رد وجودش)</div>
+<ol><li>معادله‌ی $e\ast x=x$ را برای <b>هر</b> $x$ بنویس و $e$ را حل کن (یا حدس بزن).</li><li>چک کن $x\ast e=x$ هم برقرار است (برای خنثی دوطرفه) و $e\in S$.</li><li>برای رد: فرض کن $e$ همانی است، معادله را برای <b>دو</b> مقدار مشخص $x$ بنویس و به دو جواب متفاوت برای $e$ یا یک تناقض برس.</li></ol>
+<p>جمله‌ی شروع برای رد: «به برهان خلف، فرض کنید $e\in S$ عضو همانی باشد. در این صورت به‌ازای هر $x\in S$ داریم $e\ast x=x$. به‌خصوص برای $x=\dots$ …»</p>
+</div>
+<div class="box tech"><div class="bt">🧰 اثبات «$c$ وارون $a$ است»</div>
+<p>دو محاسبه لازم است: $c\ast a=e$ و $a\ast c=e$. هر کدام را یک زنجیره‌ی تساوی بنویس و بالای هر «=» بگو چرا (شرکت‌پذیری، تعریف وارون، تعریف همانی). یکتایی وارون تضمین می‌کند که بعد از این دو محاسبه می‌توانی بنویسی $a^{-1}=c$.</p>
+</div>
+<div class="box tech"><div class="bt">🧰 حقه‌ی «ضرب در $e$ به شکل مناسب»</div>
+<p>در اثبات‌های تکوار، $e$ را با $a\cdot a^{-1}$ یا $b\cdot a$ (وارون چپ) جایگزین کن و پرانتزها را جابه‌جا کن: $b=b\,e=b(ac)=(ba)c=ec=c$. همین الگو در اثبات یکتایی همانی، وارون، و سؤال وارون‌ناپذیری استفاده شد.</p>
+</div>
+</section>
+
+<!-- ============ 9 ============ -->
+<section id="s9"><h2><span class="num">۹</span> مسئله‌های حل‌شده</h2>
+<p>اول همه‌ی تمرین‌ها و «دلیل؟»های جزوه‌ی کلاس، به ترتیب جزوه؛ بعد چند مسئله‌ی امتحانی اضافه روی همین مطالب.</p>
+
+<div class="problem"><div class="pt">تمرین کلاس ۱ <span class="lvl">ساده</span></div>
+<p>(از مثال‌های جزوه) نشان دهید $+$ روی $\mathbb{R}$، $\mathbb{N}$ و $\mathbb{Q}$ یک عمل است، ولی $-$ روی $\mathbb{N}$ و $+$ روی $\mathbb{Q}'$ عمل نیستند.</p>
+<p class="hint">💡 ایده: عمل بودن = تابع بودن از $S\times S$ به $S$؛ مهم‌ترین شرط بسته بودن است. برای رد، یک جفت مشخص کافی است.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step"><b>$+$ روی $\mathbb{R}$:</b> برای هر $a,b\in\mathbb{R}$، عدد $a+b$ یک عدد حقیقیِ یکتاست. پس $+:\mathbb{R}\times\mathbb{R}\to\mathbb{R}$ تابع است.</div>
+<div class="step"><b>$+$ روی $\mathbb{N}$:</b> جمع دو عدد طبیعی (عدد مثبت صحیح) یک عدد صحیح مثبت است: اگر $a,b\ge1$ صحیح باشند، $a+b$ صحیح است و $a+b\ge 2\ge 1$. پس $a+b\in\mathbb{N}$.</div>
+<div class="step"><b>$+$ روی $\mathbb{Q}$:</b> اگر $a=\tfrac{m}{n}$ و $b=\tfrac{p}{q}$ با $m,n,p,q\in\mathbb{Z}$ و $n,q\neq0$، آن‌گاه $a+b=\tfrac{mq+np}{nq}$ که صورتش صحیح و مخرجش صحیح و ناصفر است ($nq\neq0$). پس $a+b\in\mathbb{Q}$.</div>
+<div class="step"><b>$-$ روی $\mathbb{N}$:</b> $2\in\mathbb{N}$ و $5\in\mathbb{N}$ ولی $2-5=-3\notin\mathbb{N}$. پس تفریق، جفت $(2,5)\in\mathbb{N}\times\mathbb{N}$ را به عضوی از $\mathbb{N}$ نمی‌برد؛ تابعی از $\mathbb{N}\times\mathbb{N}$ به $\mathbb{N}$ نیست.</div>
+<div class="step"><b>$+$ روی $\mathbb{Q}'$:</b> $\sqrt2\in\mathbb{Q}'$ و $-\sqrt2\in\mathbb{Q}'$ (اگر $-\sqrt2$ گویا بود، $\sqrt2=-(-\sqrt2)$ هم گویا می‌شد). اما $\sqrt2+(-\sqrt2)=0\in\mathbb{Q}$، یعنی $0\notin\mathbb{Q}'$. پس $+$ روی $\mathbb{Q}'$ عمل نیست.</div>
+</div></div></details>
+</div>
+
+<div class="problem"><div class="pt">تمرین کلاس ۲ <span class="lvl">ساده</span></div>
+<p>«$(\mathbb{Q},\ast)$ که $x\ast y=x^2y$، نیم‌گروه نیست. دلیل؟»</p>
+<p class="hint">💡 ایده: دو طرف شرکت‌پذیری را باز کن، بعد عدد بگذار.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step">اول توجه کن $\ast$ واقعاً عمل روی $\mathbb{Q}$ است: اگر $x,y\in\mathbb{Q}$ آن‌گاه $x^2y=x\cdot x\cdot y\in\mathbb{Q}$ (ضرب گویاها گویاست) و یکتاست. پس سؤال فقط درباره‌ی شرکت‌پذیری است.</div>
+<div class="step">برای $a,b,c\in\mathbb{Q}$:
+$$(a\ast b)\ast c=(a^2b)\ast c=(a^2b)^2c=a^4b^2c.$$</div>
+<div class="step">$$a\ast(b\ast c)=a^2(b\ast c)=a^2(b^2c)=a^2b^2c.$$</div>
+<div class="step">مثال نقض: $a=2,\ b=1,\ c=1$:
+$$(2\ast1)\ast1=2^4\cdot1\cdot1=16,\qquad 2\ast(1\ast1)=2^2\cdot1\cdot1=4.$$
+چون $16\neq4$، عمل $\ast$ شرکت‌پذیر نیست؛ پس $(\mathbb{Q},\ast)$ نیم‌گروه نیست. <span class="qed">∎</span></div>
+</div></div></details>
+</div>
+
+<div class="problem"><div class="pt">تمرین کلاس ۳ <span class="lvl">ساده</span></div>
+<p>«فرض کنیم $X$ مجموعه‌ای ناتهی است. $(\mathcal{P}(X),\cap)$ نیم‌گروه است.» (دلیل: شرکت‌پذیری عمل $\cap$.) این را کامل ثابت کنید.</p>
+<p class="hint">💡 ایده: دو مجموعه برابرند اگر هر عضو یکی عضو دیگری باشد؛ «و» منطقی شرکت‌پذیر است.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step"><b>عمل بودن:</b> اگر $A,B\in\mathcal{P}(X)$ یعنی $A,B\subseteq X$، آن‌گاه $A\cap B\subseteq A\subseteq X$، پس $A\cap B\in\mathcal{P}(X)$. اشتراک دو مجموعه هم یکتاست. پس $\cap:\mathcal{P}(X)\times\mathcal{P}(X)\to\mathcal{P}(X)$ یک عمل است.</div>
+<div class="step"><b>شرکت‌پذیری:</b> فرض کنید $A,B,C\in\mathcal{P}(X)$ دلخواه باشند. برای هر $x$:
+$$x\in(A\cap B)\cap C\iff (x\in A\ \text{and}\ x\in B)\ \text{and}\ x\in C$$
+$$\iff x\in A\ \text{and}\ (x\in B\ \text{and}\ x\in C)\iff x\in A\cap(B\cap C).$$</div>
+<div class="step">پس دو مجموعه‌ی $(A\cap B)\cap C$ و $A\cap(B\cap C)$ دقیقاً همان عضوها را دارند (هر دو = «عضوهای مشترک هر سه»)، پس برابرند. بنابراین $(\mathcal{P}(X),\cap)$ نیم‌گروه است. <span class="qed">∎</span></div>
+<div class="step"><b>نکته‌ی اضافه:</b> $X$ عضو خنثی است: برای هر $A\subseteq X$ داریم $X\cap A=A\cap X=A$. پس $(\mathcal{P}(X),\cap)$ حتی تکوار است. (وارون‌پذیرها؟ $A\cap B=X$ ایجاب می‌کند $A=X$؛ پس فقط $X$ وارون‌پذیر است.)</div>
+</div></div></details>
+</div>
+
+<div class="problem"><div class="pt">تمرین کلاس ۴ <span class="lvl">ساده</span></div>
+<p>«$(\mathcal{P}(X),-)$ نیم‌گروه نیست. دلیل؟»</p>
+<p class="hint">💡 ایده: هر سه مجموعه را خودِ $X$ بگیر.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step"><b>عمل بودن:</b> برای $A,B\subseteq X$ داریم $A-B\subseteq A\subseteq X$؛ پس $-$ یک عمل روی $\mathcal{P}(X)$ است و مسئله فقط شرکت‌پذیری است.</div>
+<div class="step">$A=B=C=X$ را در نظر بگیر (چون $X\subseteq X$، $X\in\mathcal{P}(X)$):
+$$(X-X)-X=\varnothing-X=\varnothing.$$</div>
+<div class="step">$$X-(X-X)=X-\varnothing=X.$$</div>
+<div class="step">چون $X$ ناتهی است، $X\neq\varnothing$؛ پس $(X-X)-X\neq X-(X-X)$ و عمل تفاضل شرکت‌پذیر نیست. <span class="qed">∎</span></div>
+<div class="step"><b>ظرافت:</b> فرض ناتهی بودن $X$ لازم است! اگر $X=\varnothing$ آن‌گاه $\mathcal{P}(X)=\{\varnothing\}$ فقط یک عضو دارد و $(\varnothing-\varnothing)-\varnothing=\varnothing=\varnothing-(\varnothing-\varnothing)$؛ در آن صورت نیم‌گروه است.</div>
+</div></div></details>
+</div>
+
+<div class="problem"><div class="pt">تمرین کلاس ۵ <span class="lvl">ساده</span></div>
+<p>«$(\mathbb{R},-)$ فاقد همانی چپ است» و «در $(\mathbb{R},\cdot)$ به‌طوری که $a\cdot b=b$، تمام اعضای $\mathbb{R}$ همانی چپ برای این نیم‌گروه هستند.» هر دو را ثابت کنید؛ و نشان دهید دومی همانی راست ندارد.</p>
+<p class="hint">💡 ایده: برای رد وجود، معادله‌ی $e-x=x$ را برای دو مقدار $x$ بنویس.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step"><b>$(\mathbb{R},-)$:</b> به برهان خلف فرض کنید $e\in\mathbb{R}$ همانی چپ باشد؛ یعنی برای هر $x\in\mathbb{R}$: $e-x=x$. با $x=0$ نتیجه می‌شود $e=0$. با $x=1$ نتیجه می‌شود $e-1=1$ یعنی $e=2$. پس $0=2$، تناقض. پس همانی چپ ندارد. (در عوض $0$ همانی راست است: $x-0=x$.)</div>
+<div class="step"><b>$a\cdot b=b$ نیم‌گروه است:</b> برای $a,b,c\in\mathbb{R}$: $(a\cdot b)\cdot c=c$ (چون جواب همیشه عضو راست است) و $a\cdot(b\cdot c)=b\cdot c=c$. برابرند. (و بدیهی است که $a\cdot b=b\in\mathbb{R}$، پس عمل است.)</div>
+<div class="step"><b>همه همانی چپ‌اند:</b> $e\in\mathbb{R}$ دلخواه. برای هر $x$: $e\cdot x=x$ طبق تعریف. پس $e$ همانی چپ است؛ و چون $e$ دلخواه بود، هر عضو $\mathbb{R}$ همانی چپ است.</div>
+<div class="step"><b>همانی راست ندارد:</b> اگر $f$ همانی راست بود، برای هر $x$: $x=x\cdot f=f$؛ یعنی همه‌ی اعداد حقیقی با $f$ برابر می‌شدند؛ ولی $0\neq1$. تناقض. (راه دیگر: اگر همانی راست $f$ وجود داشت، طبق گزاره‌ی ۴.۱ هر همانی چپ با $f$ برابر بود؛ ولی $0$ و $1$ هر دو همانی چپ‌اند و برابر نیستند.) <span class="qed">∎</span></div>
+</div></details>
+</div>
+
+<div class="problem"><div class="pt">تمرین کلاس ۶ <span class="lvl">ساده</span></div>
+<p>«$(\mathbb{R},\cdot)$ را در نظر بگیرید که $a\cdot b=a$. نیم‌گروه است؛ عضو همانی راست دارد (همه‌ی اعضای $\mathbb{R}$ عضو همانی راست آن هستند)؛ عضو همانی چپ ندارد.»</p>
+<p class="hint">💡 ایده: این آینه‌ی تمرین قبل است.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step"><b>نیم‌گروه:</b> برای $a,b,c$: $(a\cdot b)\cdot c=a\cdot b=a$ و $a\cdot(b\cdot c)=a$. برابرند. ✓</div>
+<div class="step"><b>همانی راست:</b> هر $f\in\mathbb{R}$ و هر $x$: $x\cdot f=x$. پس هر عضو، همانی راست است.</div>
+<div class="step"><b>همانی چپ ندارد:</b> اگر $e$ همانی چپ بود، برای هر $x$: $x=e\cdot x=e$؛ با $x=e+1$ نتیجه می‌شود $e+1=e$، تناقض. <span class="qed">∎</span></div>
+<div class="step"><b>درس:</b> یک نیم‌گروه ممکن است همانی چپ داشته باشد و همانی راست نه (تمرین ۵)، و برعکس (همین تمرین).</div>
+</div></details>
+</div>
+
+<div class="problem"><div class="pt">تمرین کلاس ۷ <span class="lvl mid">متوسط</span></div>
+<p>«$(\mathbb{Q}^{\ge0},\ast)$ به‌طوری که $a\ast b=\max\{a,b\}$ نیم‌گروه است. عضو خنثی: $0$. اگر $\mathbb{Q}^{+}$ بود، عضو خنثی نداشتیم. اگر $\mathbb{N}$ بود، عضو خنثی $1$ می‌شد.»</p>
+<p class="hint">💡 ایده (همان استدلال جزوه): هر دو طرف شرکت‌پذیری، «کوچک‌ترین عددی است که از هر سه‌ی $a,b,c$ بزرگ‌تر یا مساوی است»، یعنی $\max\{a,b,c\}$.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step"><b>عمل است:</b> $\max\{a,b\}$ یکی از خود $a$ یا $b$ است، پس در $\mathbb{Q}^{\ge0}$ است و یکتاست.</div>
+<div class="step"><b>شرکت‌پذیری:</b> قرار دهید $m=\max\{a,b,c\}$. $(a\ast b)\ast c=\max\{\max\{a,b\},c\}$. عدد $\max\{a,b\}$ هم $\ge a$ است هم $\ge b$؛ پس حاصل نهایی $\ge a,b,c$ است، یعنی $\ge m$. از طرف دیگر حاصل یکی از $a,b,c$ است، پس $\le m$. لذا $(a\ast b)\ast c=m$.</div>
+<div class="step">به همین ترتیب $a\ast(b\ast c)=\max\{a,\max\{b,c\}\}$ هم $\ge a,b,c$ است و یکی از آن‌هاست؛ پس $=m$. بنابراین دو طرف برابرند و نیم‌گروه است.</div>
+<div class="step"><b>عضو خنثی $0$:</b> $0\in\mathbb{Q}^{\ge0}$ و برای هر $a\ge0$: $\max\{0,a\}=a=\max\{a,0\}$. پس $0$ خنثی است (و طبق یکتایی، تنها خنثی است). پس حتی تکوار است.</div>
+<div class="step"><b>$\mathbb{Q}^{+}$:</b> به برهان خلف فرض کنید $e\in\mathbb{Q}^{+}$ خنثی باشد. $\tfrac{e}{2}\in\mathbb{Q}^{+}$؛ پس باید $\max\{e,\tfrac e2\}=\tfrac e2$. ولی $\max\{e,\tfrac e2\}=e$ (چون $e>\tfrac e2$). پس $e=\tfrac e2$، یعنی $e=0\notin\mathbb{Q}^{+}$. تناقض. (هنوز نیم‌گروه است؛ همان اثبات شرکت‌پذیری کار می‌کند.)</div>
+<div class="step"><b>$\mathbb{N}=\{1,2,\dots\}$:</b> برای هر $n\in\mathbb{N}$، $n\ge1$، پس $\max\{1,n\}=\max\{n,1\}=n$. پس $1$ خنثی است. <span class="qed">∎</span><br>الگوی کلی: خنثی‌ی $\max$ دقیقاً «کوچک‌ترین عضو» مجموعه است، اگر وجود داشته باشد.</div>
+</div></details>
+</div>
+
+<div class="problem"><div class="pt">تمرین کلاس ۸ <span class="lvl">ساده</span></div>
+<p>(برهان جزوه) ثابت کنید عضو خنثی‌ی یک نیم‌گروه، در صورت وجود، یکتاست.</p>
+<p class="hint">💡 ایده: $e\cdot e'$ را از دو دید نگاه کن.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step">فرض کنید $e,e'\in S$ هر دو عضو خنثی باشند. عضو $e\cdot e'$ را در نظر می‌گیریم.</div>
+<div class="step">با احتساب $e$ به عنوان عضو خنثی (از چپ): $e\cdot e'=e'$.</div>
+<div class="step">با احتساب $e'$ به عنوان عضو خنثی (از راست): $e\cdot e'=e$.</div>
+<div class="step">پس $e'=e\cdot e'=e$. یعنی هر دو عضو خنثی برابرند. <span class="qed">∎</span> (دقت کن که حتی شرکت‌پذیری لازم نشد.)</div>
+</div></details>
+</div>
+
+<div class="problem"><div class="pt">تمرین کلاس ۹ <span class="lvl">ساده</span></div>
+<p>«$(\mathbb{Z},+)$ و $(\mathbb{Z},\times)$ تکوارند؛ $(\mathbb{Z},-)$ تکوار نیست (عضو خنثی چپ ندارد، عضو خنثی راستش $0$ است، و اصلاً نیم‌گروه نیست)؛ $(\mathbb{Q}^{+},\div)$ تکوار نیست و نیم‌گروه هم نیست.» همه را ثابت کنید.</p>
+<p class="hint">💡 ایده: برای «نیست» یک سه‌تایی عددی بیاور؛ برای همانی‌ها معادله را برای دو مقدار $x$ بنویس.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step"><b>$(\mathbb{Z},+)$:</b> جمع دو صحیح، صحیح است؛ جمع شرکت‌پذیر است؛ $0\in\mathbb{Z}$ و $0+a=a+0=a$. پس تکوار با خنثی $0$.</div>
+<div class="step"><b>$(\mathbb{Z},\times)$:</b> ضرب دو صحیح، صحیح است؛ شرکت‌پذیر است؛ $1\cdot a=a\cdot1=a$. پس تکوار با خنثی $1$.</div>
+<div class="step"><b>$(\mathbb{Z},-)$ نیم‌گروه نیست:</b> $(1-1)-1=-1$ ولی $1-(1-1)=1$. <br><b>خنثی راست $0$:</b> $a-0=a$. <b>خنثی چپ ندارد:</b> اگر $e-x=x$ برای همه‌ی $x$، با $x=0$: $e=0$؛ با $x=1$: $e=2$؛ تناقض. پس تکوار نیست (هم چون نیم‌گروه نیست و هم چون خنثی دوطرفه ندارد).</div>
+<div class="step"><b>$(\mathbb{Q}^{+},\div)$ عمل است:</b> اگر $a,b>0$ گویا باشند، $a\div b=\tfrac ab$ گویا و مثبت است (و $b\neq0$). <br><b>شرکت‌پذیر نیست:</b> $(a\div b)\div c=\tfrac{a}{bc}$ و $a\div(b\div c)=\tfrac{ac}{b}$. با $a=b=1,\ c=2$: سمت چپ $\tfrac12$، سمت راست $2$. پس نیم‌گروه نیست و در نتیجه تکوار هم نیست. <span class="qed">∎</span><br>(اضافه: $1$ خنثی راست است، $a\div1=a$؛ ولی خنثی چپ ندارد: $e\div x=x$ یعنی $e=x^2$ برای همه‌ی $x$، که با $x=1,2$ تناقض می‌دهد.)</div>
+</div></details>
+</div>
+
+<div class="problem"><div class="pt">تمرین کلاس ۱۰ <span class="lvl mid">متوسط</span></div>
+<p>(گزاره‌ی جزوه) فرض کنیم $(S,\cdot)$ یک تکوار با عضو همانی $e$ باشد. اگر $b$ و $c$ به ترتیب وارون چپ و راست $a$ باشند، آن‌گاه $b=c$.</p>
+<p class="hint">💡 ایده: $b$ را بنویس $b\,e$ و $e$ را با $a\,c$ عوض کن.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step">فرض‌ها: $b\cdot a=e$ (وارون چپ) و $a\cdot c=e$ (وارون راست).</div>
+<div class="step">$b=b\cdot e$ چون $e$ همانی است.</div>
+<div class="step">$b\cdot e=b\cdot(a\cdot c)$ چون $e=a\cdot c$.</div>
+<div class="step">$b\cdot(a\cdot c)=(b\cdot a)\cdot c$ به‌خاطر شرکت‌پذیری.</div>
+<div class="step">$(b\cdot a)\cdot c=e\cdot c=c$. پس $b=c$. <span class="qed">∎</span></div>
+</div></details>
+</div>
+
+<div class="problem"><div class="pt">تمرین کلاس ۱۱ <span class="lvl mid">متوسط</span></div>
+<p>(گزاره‌ی جزوه) فرض کنیم $(S,\cdot)$ یک تکوار باشد و $a,b\in S$ وارون‌پذیر. در این صورت $a\cdot b$ نیز وارون‌پذیر است و $(a\cdot b)^{-1}=b^{-1}\cdot a^{-1}$.</p>
+<p class="hint">💡 ایده: نامزد را حدس بزن، بعد هر دو طرف را چک کن.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step">قرار دهید $c=b^{-1}\cdot a^{-1}$. می‌خواهیم نشان دهیم $c\cdot(ab)=e$ و $(ab)\cdot c=e$.</div>
+<div class="step">$$(b^{-1}a^{-1})(ab)=b^{-1}(a^{-1}a)b=b^{-1}\,e\,b=b^{-1}b=e.$$ پس $c$ وارون چپ $ab$ است.</div>
+<div class="step">$$(ab)(b^{-1}a^{-1})=a(bb^{-1})a^{-1}=a\,e\,a^{-1}=aa^{-1}=e.$$ پس $c$ وارون راست $ab$ است.</div>
+<div class="step">پس $ab$ وارون‌پذیر است و چون وارون یکتاست، $(ab)^{-1}=b^{-1}a^{-1}$. <span class="qed">∎</span></div>
+</div></details>
+</div>
+
+<div class="problem"><div class="pt">تمرین کلاس ۱۲ <span class="lvl mid">متوسط</span></div>
+<p>«سؤال: $b$ وارون‌پذیر، $a$ وارون‌ناپذیر. وضعیت $a\cdot b$ چگونه است؟»</p>
+<p class="hint">💡 ایده: اگر $ab$ وارون‌پذیر بود، $a=(ab)b^{-1}$ حاصل‌ضرب دو وارون‌پذیر می‌شد.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step"><b>ادعا:</b> $a\cdot b$ حتماً وارون‌ناپذیر است.</div>
+<div class="step"><b>فرض خلف:</b> فرض کنید $a\cdot b$ وارون‌پذیر باشد.</div>
+<div class="step">$b^{-1}$ وارون‌پذیر است (وارونش $b$ است، چون $b\,b^{-1}=b^{-1}b=e$).</div>
+<div class="step">طبق تمرین ۱۱، حاصل‌ضرب دو عنصر وارون‌پذیر، وارون‌پذیر است؛ پس $(a\cdot b)\cdot b^{-1}$ وارون‌پذیر است.</div>
+<div class="step">ولی $(a\cdot b)\cdot b^{-1}=a\cdot(b\cdot b^{-1})=a\cdot e=a$. پس $a$ وارون‌پذیر است؛ تناقض با فرض. بنابراین $a\cdot b$ وارون‌ناپذیر است. <span class="qed">∎</span></div>
+<div class="step"><b>مشابهاً</b> $b\cdot a$ هم وارون‌ناپذیر است: اگر $ba$ وارون‌پذیر بود، $a=b^{-1}(ba)$ وارون‌پذیر می‌شد.</div>
+</div></details>
+</div>
+
+<h3>مسئله‌های امتحانی اضافه</h3>
+
+<div class="problem"><div class="pt">مسئله ۱۳ <span class="lvl mid">متوسط</span></div>
+<p>(عمل مقدمه‌ی کتاب) روی $\mathbb{R}$ تعریف کنید $a\ast b=a+b-8ab$. ثابت کنید $(\mathbb{R},\ast)$ یک تکوار است و عضوهای وارون‌پذیر آن را پیدا کنید.</p>
+<p class="hint">💡 ایده: دو طرف شرکت‌پذیری را باز کن و ببین «متقارن» در $a,b,c$ هستند.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step"><b>عمل:</b> برای $a,b\in\mathbb{R}$، $a+b-8ab$ یک عدد حقیقی یکتاست.</div>
+<div class="step"><b>شرکت‌پذیری:</b>
+$$(a\ast b)\ast c=(a+b-8ab)+c-8(a+b-8ab)c=a+b+c-8ab-8ac-8bc+64abc.$$
+$$a\ast(b\ast c)=a+(b+c-8bc)-8a(b+c-8bc)=a+b+c-8ab-8ac-8bc+64abc.$$
+دو عبارت یکسان‌اند. پس نیم‌گروه است.</div>
+<div class="step"><b>خنثی:</b> $0\ast a=0+a-0=a$ و $a\ast0=a$. پس $0$ خنثی است و $(\mathbb{R},\ast)$ تکوار است.</div>
+<div class="step"><b>وارون:</b> دنبال $b$ با $a\ast b=0$: $a+b-8ab=0\iff b(1-8a)=-a$. اگر $a\neq\tfrac18$: $b=\dfrac{a}{8a-1}$. چون $\ast$ جابه‌جایی است ($a+b-8ab=b+a-8ba$)، همین $b$ وارون چپ هم هست. پس هر $a\neq\tfrac18$ وارون‌پذیر است.</div>
+<div class="step"><b>$a=\tfrac18$:</b> $\tfrac18\ast b=\tfrac18+b-b=\tfrac18\neq0$ برای هر $b$. پس $\tfrac18$ وارون ندارد. <br>جواب: وارون‌پذیرها $=\mathbb{R}\setminus\{\tfrac18\}$ و $a^{-1}=\dfrac{a}{8a-1}$. (چک: $a=1$: $a^{-1}=\tfrac17$ و $1+\tfrac17-\tfrac87=0$ ✓.) <span class="qed">∎</span></div>
+</div></details>
+</div>
+
+<div class="problem"><div class="pt">مسئله ۱۴ <span class="lvl mid">متوسط</span></div>
+<p>در تکوار $S$، اگر $a$ و $ab$ وارون‌پذیر باشند، ثابت کنید $b$ وارون‌پذیر است.</p>
+<p class="hint">💡 ایده: $b$ را به صورت حاصل‌ضرب دو وارون‌پذیر بنویس.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step">$a^{-1}(ab)=(a^{-1}a)b=eb=b$ (شرکت‌پذیری).</div>
+<div class="step">$a^{-1}$ وارون‌پذیر است (وارونش $a$) و $ab$ طبق فرض وارون‌پذیر است.</div>
+<div class="step">طبق گزاره‌ی جوراب و کفش، حاصل‌ضرب آن‌ها، یعنی $b$، وارون‌پذیر است و $b^{-1}=(ab)^{-1}a$. <span class="qed">∎</span></div>
+</div></details>
+</div>
+
+<div class="problem"><div class="pt">مسئله ۱۵ <span class="lvl hard">سخت</span></div>
+<p>نشان دهید در یک تکوار ممکن است عضوی وارون چپ داشته باشد ولی وارون‌پذیر نباشد. (راهنما: مجموعه‌ی همه‌ی توابع $\mathbb{N}\to\mathbb{N}$ با عمل ترکیب توابع.)</p>
+<p class="hint">💡 ایده: «یکی جلو برو» و «یکی عقب برو» را بساز.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step">فرض کنید $M$ مجموعه‌ی همه‌ی توابع $f:\mathbb{N}\to\mathbb{N}$ باشد و عمل $f\circ g$ (یعنی $(f\circ g)(n)=f(g(n))$). ترکیب دو تابع $\mathbb{N}\to\mathbb{N}$ دوباره چنین تابعی است؛ ترکیب توابع شرکت‌پذیر است چون هر دو طرف $n\mapsto f(g(h(n)))$ است؛ و تابع همانی $\mathrm{id}(n)=n$ خنثی است. پس $(M,\circ)$ تکوار است.</div>
+<div class="step">تعریف کنید $s(n)=n+1$ و $t(n)=n-1$ برای $n\ge2$، و $t(1)=1$.</div>
+<div class="step">$(t\circ s)(n)=t(n+1)=n$ برای هر $n$ (چون $n+1\ge2$). پس $t\circ s=\mathrm{id}$: $t$ وارون چپ $s$ است.</div>
+<div class="step">اگر $s$ وارون‌پذیر بود، وارون راستی مثل $u$ داشت: $s\circ u=\mathrm{id}$. آن‌گاه $1=s(u(1))=u(1)+1$، یعنی $u(1)=0\notin\mathbb{N}$؛ تناقض. پس $s$ وارون راست ندارد و وارون‌پذیر نیست، با اینکه وارون چپ دارد. <span class="qed">∎</span><br>(به همین دلیل در تعریف وارون‌پذیر، هر دو وارون چپ و راست را می‌خواهیم.)</div>
+</div></details>
+</div>
+</section>
+
+<!-- ============ 10 ============ -->
+<section id="s10"><h2><span class="num">۱۰</span> دام‌های رایج</h2>
+<div class="box warn"><div class="bt">⚠️ مراقب باش</div>
+<ul>
+<li><b>فراموش کردن بسته بودن.</b> قبل از هر چیز چک کن $a\ast b\in S$. «تفریق روی $\mathbb{N}$» اصلاً عمل نیست که بخواهیم درباره‌ی شرکت‌پذیری‌اش حرف بزنیم.</li>
+<li><b>اثبات «برای هر» با یک مثال.</b> اینکه $(2\ast3)\ast4=2\ast(3\ast4)$ برای یک سه‌تایی درست باشد، شرکت‌پذیری را ثابت نمی‌کند. ولی برعکس، یک مثال نقض برای رد کافی است.</li>
+<li><b>مثال نقض بدون عدد.</b> نوشتن «$a^4b^2c\neq a^2b^2c$» به‌تنهایی کافی نیست؛ برای بعضی مقادیر برابرند ($a=1$). یک سه‌تایی مشخص بنویس.</li>
+<li><b>قاطی کردن شرکت‌پذیری و جابه‌جایی.</b> $(ab)c=a(bc)$ ربطی به $ab=ba$ ندارد.</li>
+<li><b>همانی‌ای که فقط برای یک $x$ کار می‌کند.</b> $e$ باید برای <b>همه‌ی</b> $x$ بی‌اثر باشد. مثلاً در $(\mathbb{Z},-)$، $e=2x$ برای هر $x$ عوض می‌شود، پس همانی چپ نیست.</li>
+<li><b>نوشتن $(ab)^{-1}=a^{-1}b^{-1}$.</b> ترتیب برعکس می‌شود: $b^{-1}a^{-1}$ (جوراب و کفش).</li>
+<li><b>استفاده از $a^{-1}$ قبل از اثبات وجودش.</b> در تکوار، همه‌ی عضوها وارون ندارند؛ مثل $2$ در $(\mathbb{Z},\times)$.</li>
+<li><b>چک کردن فقط یک طرف وارون.</b> برای وارون‌پذیری هر دو $ba=e$ و $ab=e$ لازم است (مسئله ۱۵ را ببین).</li>
+<li><b>استفاده از حذف (cancel) بدون مجوز.</b> از $ab=ac$ نمی‌توان نتیجه گرفت $b=c$ مگر $a$ وارون چپ داشته باشد (آن‌وقت از چپ در $a^{-1}$ ضرب کن). مثلاً در $(\mathbb{Z},\times)$: $0\cdot1=0\cdot2$.</li>
+</ul>
+</div>
+</section>
+
+<!-- ============ 11 ============ -->
+<section id="s11"><h2><span class="num">۱۱</span> تمرین تشریحی</h2>
+<p>تمرین‌های فصل ۱ کتاب «نخستین درس در مبانی جبر» که به مطالب این جلسه مربوط‌اند. اول خودت تلاش کن، بعد راهنما را ببین.</p>
+
+<div class="problem"><div class="pt">تمرین ۱ (کتاب، مسئله‌ی ۱) <span class="lvl mid">متوسط</span></div>
+<p>فرض کنید $S$ یک مجموعه‌ی $n$ عضوی باشد. تعداد عمل‌های دوتایی که می‌توان روی $S$ تعریف کرد چندتاست؟ چه تعدادی از این‌ها جابه‌جایی‌اند؟</p>
+<details><summary>راهنما</summary><div class="inner">عمل = پر کردن یک جدول $n\times n$ با عضوهای $S$. برای جابه‌جایی، جدول باید نسبت به قطر اصلی متقارن باشد.</div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+<p>یک عمل $S\times S\to S$ دقیقاً با انتخاب یک مقدار برای هر یک از $|S\times S|=n^2$ جفت مرتب مشخص می‌شود و هر مقدار $n$ انتخاب دارد. انتخاب‌ها مستقل‌اند، پس تعداد عمل‌ها $n^{n^2}$ است.</p>
+<p>جابه‌جایی یعنی $a\ast b=b\ast a$؛ پس کافی است مقدار را روی قطر ($n$ خانه‌ی $a\ast a$) و بالای قطر ($\tfrac{n(n-1)}{2}$ خانه) انتخاب کنیم؛ خانه‌های زیر قطر با تقارن تعیین می‌شوند. تعداد خانه‌های آزاد $n+\tfrac{n(n-1)}{2}=\tfrac{n(n+1)}{2}$، پس تعداد عمل‌های جابه‌جایی $n^{n(n+1)/2}$ است. (مثلاً برای $n=2$: $16$ عمل که $8$ تا جابه‌جایی‌اند.)</p>
+</div></details>
+</div>
+
+<div class="problem"><div class="pt">تمرین ۲ (کتاب، مسئله‌ی ۲) <span class="lvl">ساده</span></div>
+<p>فرض کنید $E$ مجموعه‌ی اعداد صحیح زوج باشد و $a\ast b=a+b+4$. ثابت کنید $\ast$ عمل روی $E$ است. آیا $(E,\ast)$ نیم‌گروه/تکوار است؟ کدام عضوها وارون‌پذیرند؟</p>
+<details><summary>راهنما</summary><div class="inner">خنثی را از $e+a+4=a$ پیدا کن. وارون را از $a+b+4=e$.</div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+<p><b>عمل:</b> اگر $a=2k,\ b=2l$، آن‌گاه $a+b+4=2(k+l+2)$ زوج است.</p>
+<p><b>شرکت‌پذیری:</b> $(a\ast b)\ast c=(a+b+4)+c+4=a+b+c+8$ و $a\ast(b\ast c)=a+(b+c+4)+4=a+b+c+8$. برابرند؛ نیم‌گروه است.</p>
+<p><b>خنثی:</b> $e\ast a=e+a+4=a\iff e=-4$؛ و $-4$ زوج است و $a\ast(-4)=a$ هم برقرار است. پس تکوار با خنثی $-4$.</p>
+<p><b>وارون:</b> $a\ast b=-4\iff b=-8-a$، که زوج است، و $b\ast a=-4$ هم برقرار است (عمل جابه‌جایی است). پس <b>هر</b> عضو وارون‌پذیر است با $a^{-1}=-8-a$. (چک: $2\ast(-10)=2-10+4=-4$ ✓.) چنین ساختاری را جلسه‌ی بعد «گروه» می‌نامیم.</p>
+</div></details>
+</div>
+
+<div class="problem"><div class="pt">تمرین ۳ (کتاب، مسئله‌ی ۳) <span class="lvl">ساده</span></div>
+<p>روی $\mathbb{Q}^{+}$ تعریف کنید $a\ast b=a+b+3ab$. ثابت کنید $\ast$ عمل است. آیا $(\mathbb{Q}^{+},\ast)$ نیم‌گروه/تکوار است؟</p>
+<details><summary>راهنما</summary><div class="inner">شرکت‌پذیری را مثل مسئله‌ی ۱۳ باز کن. برای خنثی، معادله‌ی $e+a+3ea=a$ را حل کن و ببین جواب در $\mathbb{Q}^{+}$ هست یا نه.</div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+<p><b>عمل:</b> برای $a,b>0$ گویا، $a+b+3ab$ گویا و مثبت است.</p>
+<p><b>شرکت‌پذیری:</b>
+$$(a\ast b)\ast c=a+b+3ab+c+3(a+b+3ab)c=a+b+c+3ab+3ac+3bc+9abc,$$
+$$a\ast(b\ast c)=a+b+c+3bc+3a(b+c+3bc)=a+b+c+3ab+3ac+3bc+9abc.$$ برابرند؛ نیم‌گروه است.</p>
+<p><b>خنثی ندارد:</b> اگر $e\in\mathbb{Q}^{+}$ خنثی باشد، $e\ast1=1$ یعنی $e+1+3e=1$، پس $4e=0$ و $e=0\notin\mathbb{Q}^{+}$. تناقض. (حتی ساده‌تر: $e\ast a=a+e(1+3a)>a$ برای هر $e>0$.) پس تکوار نیست.</p>
+</div></details>
+</div>
+
+<div class="problem"><div class="pt">تمرین ۴ (کتاب، مسئله‌ی ۴) <span class="lvl mid">متوسط</span></div>
+<p>روی $\mathbb{Z}\times\mathbb{Z}$ تعریف کنید $(a,b)\ast(c,d)=(ac,\ bc+d)$. ثابت کنید $\ast$ عمل است. آیا نیم‌گروه/تکوار است؟ آیا هر عضو وارون‌پذیر است؟</p>
+<details><summary>راهنما</summary><div class="inner">دو طرف شرکت‌پذیری را مؤلفه‌به‌مؤلفه حساب کن. خنثی را با حدس $(1,0)$ امتحان کن. به $(0,0)$ نگاه کن.</div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+<p><b>عمل:</b> $ac$ و $bc+d$ صحیح‌اند.</p>
+<p><b>شرکت‌پذیری:</b>
+$$((a,b)\ast(c,d))\ast(e,f)=(ac,\,bc+d)\ast(e,f)=(ace,\,(bc+d)e+f)=(ace,\,bce+de+f),$$
+$$(a,b)\ast((c,d)\ast(e,f))=(a,b)\ast(ce,\,de+f)=(ace,\,bce+de+f).$$ برابرند؛ نیم‌گروه است.</p>
+<p><b>خنثی $(1,0)$:</b> $(1,0)\ast(c,d)=(c,\,0\cdot c+d)=(c,d)$ و $(a,b)\ast(1,0)=(a,\,b+0)=(a,b)$. پس تکوار است.</p>
+<p><b>همه وارون‌پذیر نیستند:</b> $(0,0)\ast(c,d)=(0,d)\neq(1,0)$ برای هر $(c,d)$ (مؤلفه‌ی اول $0\neq1$). پس $(0,0)$ وارون چپ ندارد. (در واقع $(a,b)$ وارون‌پذیر است دقیقاً وقتی $a=\pm1$: وارونش $(a,-ab)$ است، چون $(a,b)\ast(a,-ab)=(a^2,ab-ab)=(1,0)$ و $(a,-ab)\ast(a,b)=(a^2,-a^2b+b)=(1,0)$.)</p>
+</div></details>
+</div>
+
+<div class="problem"><div class="pt">تمرین ۵ (کتاب، مسئله‌ی ۵) <span class="lvl hard">سخت</span></div>
+<p>برای مجموعه‌ی $X$ و $A,B\in\mathcal{P}(X)$ تعریف کنید $A\,\Delta\,B=(A-B)\cup(B-A)$ (تفاضل متقارن). ثابت کنید $\Delta$ عمل روی $\mathcal{P}(X)$ است، $(\mathcal{P}(X),\Delta)$ تکوار است و هر عضوش وارون‌پذیر است (و عمل جابه‌جایی است).</p>
+<details><summary>راهنما</summary><div class="inner">$x\in A\Delta B$ یعنی $x$ دقیقاً در یکی از $A,B$ است. برای شرکت‌پذیری بشمار $x$ در چندتا از $A,B,C$ است. خنثی: $\varnothing$. وارون: خودِ $A$.</div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+<p><b>عمل:</b> $A-B$ و $B-A$ زیرمجموعه‌ی $X$اند، پس اجتماعشان هم زیرمجموعه‌ی $X$ است.</p>
+<p><b>کلید:</b> $x\in A\Delta B$ اگر و فقط اگر $x$ دقیقاً در <b>یکی</b> از $A$ و $B$ باشد؛ یعنی تعداد مجموعه‌هایی از میان $A,B$ که $x$ در آن‌هاست <b>فرد</b> باشد.</p>
+<p><b>شرکت‌پذیری:</b> ادعا: $x\in(A\Delta B)\Delta C$ اگر و فقط اگر $x$ در تعداد فردی از $A,B,C$ باشد. فرض کنید $k$ تعداد عضویت‌های $x$ در $A,B$ باشد ($k\in\{0,1,2\}$) و $\epsilon=1$ اگر $x\in C$ و وگرنه $0$. $x\in A\Delta B$ دقیقاً وقتی $k$ فرد است. پس $x\in(A\Delta B)\Delta C$ دقیقاً وقتی از دو عدد «[$k$ فرد]» و $\epsilon$ دقیقاً یکی $1$ باشد، یعنی وقتی $k+\epsilon$ فرد باشد. به همین ترتیب $x\in A\Delta(B\Delta C)$ دقیقاً وقتی تعداد عضویت‌ها در $A,B,C$ فرد باشد. هر دو طرف = «عضوهایی که در تعداد فردی از $A,B,C$ هستند»، پس برابرند.</p>
+<p><b>جابه‌جایی:</b> تعریف نسبت به $A,B$ متقارن است: $A\Delta B=(A-B)\cup(B-A)=(B-A)\cup(A-B)=B\Delta A$.</p>
+<p><b>خنثی:</b> $A\Delta\varnothing=(A-\varnothing)\cup(\varnothing-A)=A\cup\varnothing=A$ و با جابه‌جایی $\varnothing\Delta A=A$. پس تکوار با خنثی $\varnothing$.</p>
+<p><b>وارون:</b> $A\Delta A=(A-A)\cup(A-A)=\varnothing$. پس هر $A$ وارون‌پذیر است و $A^{-1}=A$. (کتاب این را «گروه آبلی» می‌نامد؛ تعریف گروه جلسه‌ی بعد می‌آید.)</p>
+</div></details>
+</div>
+
+<div class="problem"><div class="pt">تمرین ۶ (کتاب، مسئله‌ی ۶) <span class="lvl mid">متوسط</span></div>
+<p>فرض کنید $(S,\ast)$ نیم‌گروه باشد و $T=\{a\in S\mid a\ast x=x\ast a\ \text{for all}\ x\in S\}$. ثابت کنید اگر $T$ ناتهی باشد، $\ast$ روی $T$ عمل است و $(T,\ast)$ نیم‌گروه است. اگر $S$ تکوار باشد، آیا $T$ تکوار است؟</p>
+<details><summary>راهنما</summary><div class="inner">برای $a,b\in T$ و $x\in S$، $(a\ast b)\ast x$ را با شرکت‌پذیری قدم‌به‌قدم به $x\ast(a\ast b)$ برسان.</div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+<p><b>بسته بودن:</b> فرض کنید $a,b\in T$ و $x\in S$ دلخواه.
+$$(a\ast b)\ast x=a\ast(b\ast x)=a\ast(x\ast b)=(a\ast x)\ast b=(x\ast a)\ast b=x\ast(a\ast b).$$
+(به ترتیب: شرکت‌پذیری، $b\in T$، شرکت‌پذیری، $a\in T$، شرکت‌پذیری.) پس $a\ast b\in T$ و تحدید $\ast$ به $T\times T$ عمل روی $T$ است.</p>
+<p><b>نیم‌گروه:</b> شرکت‌پذیری برای همه‌ی عضوهای $S$ برقرار است، پس مخصوصاً برای عضوهای $T$. پس $(T,\ast)$ نیم‌گروه است.</p>
+<p><b>تکوار:</b> اگر $e$ خنثی‌ی $S$ باشد، برای هر $x$: $e\ast x=x=x\ast e$، پس $e\in T$ (و $T$ ناتهی است). $e$ برای عضوهای $T$ هم خنثی است. پس $T$ تکوار است با همان خنثی.</p>
+</div></details>
+</div>
+
+<div class="problem"><div class="pt">تمرین ۷ (کتاب، مسئله‌ی ۹) <span class="lvl hard">سخت</span></div>
+<p>ساختار $(S,\ast)$ (نه لزوماً شرکت‌پذیر) را در نظر بگیرید و فرض کنید برای هر $a,b\in S$: $(a\ast b)\ast a=b$. ثابت کنید برای هر $a,b\in S$: $a\ast(b\ast a)=b$.</p>
+<details><summary>راهنما</summary><div class="inner">فرض را یک بار برای جفت $(b,a)$ به کار ببر تا $(b\ast a)\ast b=a$ بگیری؛ بعد فرض را برای جفت $(b\ast a,\ b)$ به کار ببر.</div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+<p>فرض: برای هر $x,y$: $(x\ast y)\ast x=y$. (∗)</p>
+<p>با $x=b,\ y=a$ در (∗): $(b\ast a)\ast b=a$. (۱)</p>
+<p>با $x=b\ast a,\ y=b$ در (∗): $\big((b\ast a)\ast b\big)\ast(b\ast a)=b$.</p>
+<p>طبق (۱)، $(b\ast a)\ast b=a$؛ با جایگذاری: $a\ast(b\ast a)=b$. <span class="qed">∎</span></p>
+</div></details>
+</div>
+
+<div class="problem"><div class="pt">تمرین ۸ (کتاب، مسئله‌ی ۱۰) <span class="lvl hard">سخت</span></div>
+<p>فرض کنید برای هر $a,b\in S$: $a\ast(a\ast b)=b$ و $(b\ast a)\ast a=b$. ثابت کنید $\ast$ جابه‌جایی است، ولی لزوماً شرکت‌پذیر نیست.</p>
+<details><summary>راهنما</summary><div class="inner">قرار بده $c=a\ast b$. از قانون اول $a\ast c=b$؛ بعد قانون دوم را روی $(a\ast c)\ast c$ به کار ببر. برای مثال نقض: $a\ast b=-a-b$ روی $\mathbb{Z}$.</div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+<p>قانون (I): $x\ast(x\ast y)=y$. قانون (II): $(y\ast x)\ast x=y$.</p>
+<p>قرار دهید $c=a\ast b$. طبق (I) با $x=a,y=b$: $a\ast c=b$.</p>
+<p>طبق (II) با $y=a,x=c$: $(a\ast c)\ast c=a$؛ یعنی $b\ast c=a$.</p>
+<p>طبق (I) با $x=b,y=c$: $b\ast(b\ast c)=c$؛ یعنی $b\ast a=c=a\ast b$. پس جابه‌جایی است.</p>
+<p><b>لزوماً شرکت‌پذیر نیست:</b> روی $\mathbb{Z}$ بگیرید $a\ast b=-a-b$. (I): $a\ast(a\ast b)=-a-(-a-b)=b$ ✓. (II): $(b\ast a)\ast a=-(-b-a)-a=b$ ✓. ولی $(1\ast0)\ast0=(-1)\ast0=1$ و $1\ast(0\ast0)=1\ast0=-1$؛ پس شرکت‌پذیر نیست. <span class="qed">∎</span></p>
+</div></details>
+</div>
+
+<div class="problem"><div class="pt">تمرین ۹ (کتاب، مسئله‌ی ۱۱) <span class="lvl hard">سخت</span></div>
+<p>فرض کنید برای هر $a,b\in S$: $a\ast(b\ast a)=b$. ثابت کنید برای هر $a,b$ معادله‌های $a\ast x=b$ و $x\ast a=b$ هر کدام جواب یکتا در $S$ دارند.</p>
+<details><summary>راهنما</summary><div class="inner">نامزد جواب اول $b\ast a$ و دومی $a\ast b$ است. برای یکتایی، فرض را روی جواب فرضی $x$ دو بار به کار ببر.</div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+<p>فرض (P): $u\ast(v\ast u)=v$ برای هر $u,v$.</p>
+<p><b>$a\ast x=b$، وجود:</b> $x=b\ast a$ کار می‌کند، چون طبق (P) با $u=a,v=b$: $a\ast(b\ast a)=b$.</p>
+<p><b>یکتایی:</b> اگر $a\ast x=b$، طبق (P) با $u=x,v=a$: $x\ast(a\ast x)=a$، یعنی $x\ast b=a$. دوباره طبق (P) با $u=b,v=x$: $b\ast(x\ast b)=x$، یعنی $b\ast a=x$. پس هر جواب برابر $b\ast a$ است.</p>
+<p><b>$x\ast a=b$، یکتایی:</b> اگر $x\ast a=b$، طبق (P) با $u=a,v=x$: $a\ast(x\ast a)=x$، یعنی $x=a\ast b$.</p>
+<p><b>وجود:</b> باید نشان دهیم $(a\ast b)\ast a=b$. طبق (P) با $u=b,v=a$: $b\ast(a\ast b)=a$. حالا (P) با $u=a\ast b,\ v=b$: $(a\ast b)\ast\big(b\ast(a\ast b)\big)=b$، یعنی $(a\ast b)\ast a=b$ ✓. <span class="qed">∎</span></p>
+</div></details>
+</div>
+
+<div class="problem"><div class="pt">تمرین ۱۰ (کتاب، مسئله‌ی ۱۲) <span class="lvl hard">سخت</span></div>
+<p>فرض کنید (الف) $e\in S$ عضو خنثی راست برای $(S,\ast)$ باشد، و (ب) برای هر $a,b,c$: $(a\ast b)\ast c=(c\ast a)\ast b$. ثابت کنید $(S,\ast)$ یک نیم‌گروه جابه‌جایی است.</p>
+<details><summary>راهنما</summary><div class="inner">در (ب) قرار بده $b=e$ و بعد $c=e$… در واقع $a\ast b=(a\ast e)\ast b$ را با (ب) بازنویسی کن.</div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+<p><b>جابه‌جایی:</b> $a\ast b\overset{\text{(a)}}{=}(a\ast e)\ast b\overset{\text{(b)}}{=}(b\ast a)\ast e\overset{\text{(a)}}{=}b\ast a$. (در گام وسط (ب) را با سه‌تایی $(a,e,b)$ به کار بردیم: $(a\ast e)\ast b=(b\ast a)\ast e$.)</p>
+<p><b>شرکت‌پذیری:</b> (ب) با سه‌تایی $(b,c,a)$: $(b\ast c)\ast a=(a\ast b)\ast c$. با جابه‌جایی، سمت چپ $=a\ast(b\ast c)$. پس $a\ast(b\ast c)=(a\ast b)\ast c$. <span class="qed">∎</span></p>
+</div></details>
+</div>
+</section>
+
+<!-- ============ 12 ============ -->
+<section id="s12"><h2><span class="num">۱۲</span> خلاصه</h2>
+<div class="box recap"><div class="bt">🧾 در یک نگاه</div>
+<ul>
+<li><b>عمل</b> روی $S$: تابع $S\times S\to S$. مهم‌ترین شرط: بسته بودن.</li>
+<li><b>نیم‌گروه:</b> عمل شرکت‌پذیر، $(ab)c=a(bc)$.</li>
+<li><b>همانی چپ/راست:</b> $ex=x$ / $xf=x$ برای همه‌ی $x$. ممکن است نباشد، یا چندتا باشد. اگر هم چپ باشد هم راست، برابرند و یکتا.</li>
+<li><b>تکوار:</b> نیم‌گروه با عضو خنثی (یکتا).</li>
+<li><b>وارون چپ/راست:</b> $ba=e$ / $ac=e$. در تکوار، اگر هر دو باشند، برابرند: $b=c$.</li>
+<li><b>وارون‌پذیر:</b> هم وارون چپ و هم راست؛ وارون یکتاست و $a^{-1}$ نامیده می‌شود (در نماد جمعی $-a$).</li>
+<li><b>جوراب و کفش:</b> $(ab)^{-1}=b^{-1}a^{-1}$. نتیجه: وارون‌پذیر × وارون‌ناپذیر = وارون‌ناپذیر.</li>
+</ul>
+</div>
+<dl class="vocab">
+<dt>مجموعه</dt><dd>set — گردآیه‌ای از عضوها که برای هر چیز روشن است عضو هست یا نه.</dd>
+<dt>تابع</dt><dd>function — قانونی که به هر عضو دامنه دقیقاً یک عضو هم‌دامنه نسبت می‌دهد.</dd>
+<dt>حاصل‌ضرب دکارتی</dt><dd>Cartesian product — مجموعه‌ی جفت‌های مرتب $(a,b)$.</dd>
+<dt>مجموعه‌ی توانی</dt><dd>power set — مجموعه‌ی همه‌ی زیرمجموعه‌ها، $\mathcal{P}(X)$.</dd>
+<dt>عمل (دوتایی)</dt><dd>binary operation — تابع $S\times S\to S$.</dd>
+<dt>بسته</dt><dd>closed — حاصل عمل روی عضوهای $S$ در خود $S$ می‌ماند.</dd>
+<dt>شرکت‌پذیر</dt><dd>associative — $(ab)c=a(bc)$.</dd>
+<dt>جابه‌جایی</dt><dd>commutative — $ab=ba$.</dd>
+<dt>نیم‌گروه</dt><dd>semigroup — مجموعه با عمل شرکت‌پذیر.</dd>
+<dt>همانی (عضو خنثی)</dt><dd>identity (neutral) element — $ex=xe=x$.</dd>
+<dt>همانی چپ / راست</dt><dd>left / right identity — فقط از یک طرف بی‌اثر.</dd>
+<dt>تکوار</dt><dd>monoid — نیم‌گروه با عضو خنثی.</dd>
+<dt>وارون چپ / راست</dt><dd>left / right inverse — $ba=e$ / $ac=e$.</dd>
+<dt>وارون‌پذیر</dt><dd>invertible (unit) — عضوی که وارون دوطرفه دارد.</dd>
+<dt>برهان خلف</dt><dd>proof by contradiction — فرض نقیض حکم و رسیدن به تناقض.</dd>
+<dt>مثال نقض</dt><dd>counterexample — یک نمونه‌ی مشخص که یک ادعای «برای هر» را رد می‌کند.</dd>
+</dl>
+</section>
+</main>
+
+<script>
+window.PAGE_INIT=function(){
+ /* ---------- closure lab ---------- */
+ const CL={
+  'N+':['بسته است ✓','جمع دو عدد طبیعی، طبیعی است.'],
+  'N-':['بسته نیست ✗','مثال نقض: 2 − 5 = −3 ∉ ℕ'],
+  'N*':['بسته است ✓','ضرب دو عدد طبیعی، طبیعی است.'],
+  'N/':['بسته نیست ✗','مثال نقض: 1 ÷ 2 = 1/2 ∉ ℕ'],
+  'Z+':['بسته است ✓','جمع دو صحیح، صحیح است.'],
+  'Z-':['بسته است ✓','تفاضل دو صحیح، صحیح است (ولی شرکت‌پذیر نیست).'],
+  'Z*':['بسته است ✓','ضرب دو صحیح، صحیح است.'],
+  'Z/':['عمل نیست ✗','مثال نقض: 1 ÷ 2 ∉ ℤ ، و 1 ÷ 0 اصلاً تعریف نشده است.'],
+  'Q+':['بسته است ✓','m/n + p/q = (mq+np)/(nq)'],
+  'Q-':['بسته است ✓','m/n − p/q = (mq−np)/(nq)'],
+  'Q*':['بسته است ✓','(m/n)(p/q) = mp/(nq)'],
+  'Q/':['عمل نیست ✗','1 ÷ 0 تعریف نشده است؛ پس به جفت (1,0) جوابی داده نمی‌شود.'],
+  'Qp+':['بسته است ✓','جمع دو گویای مثبت، گویای مثبت است.'],
+  'Qp-':['بسته نیست ✗','مثال نقض: 1 − 2 = −1 ∉ ℚ⁺'],
+  'Qp*':['بسته است ✓','ضرب دو گویای مثبت، گویای مثبت است.'],
+  'Qp/':['بسته است ✓','a/b گویا و مثبت است (و b ≠ 0). ولی شرکت‌پذیر نیست!'],
+  'I+':['بسته نیست ✗','مثال نقض: √2 + (−√2) = 0 ∉ ℚ′'],
+  'I-':['بسته نیست ✗','مثال نقض: √2 − √2 = 0 ∉ ℚ′'],
+  'I*':['بسته نیست ✗','مثال نقض: √2 · √2 = 2 ∉ ℚ′'],
+  'I/':['بسته نیست ✗','مثال نقض: √2 ÷ √2 = 1 ∉ ℚ′']};
+ const cS=document.getElementById('clS'),cO=document.getElementById('clO'),cOut=document.getElementById('clOut');
+ const cu=()=>{const r=CL[cS.value+cO.value];cOut.style.direction='rtl';cOut.innerHTML='<b>'+r[0]+'</b><br><bdi class="ltr">'+r[1]+'</bdi>'};
+ cS.onchange=cu;cO.onchange=cu;cu();
+
+ /* ---------- associativity of x^2 y ---------- */
+ const aA=document.getElementById('asA'),aB=document.getElementById('asB'),aC=document.getElementById('asC'),aO=document.getElementById('asOut');
+ const st=(x,y)=>x*x*y;
+ const au=()=>{const a=+aA.value,b=+aB.value,c=+aC.value;const L=st(st(a,b),c),R=st(a,st(b,c));
+  aO.textContent=`(a∗b)∗c = (${a}²·${b})²·${c} = ${L}\na∗(b∗c) = ${a}²·(${b}²·${c}) = ${R}\n`+(L===R?'برابرند (برای این سه‌تایی)':'نابرابر! ← مثال نقض شرکت‌پذیری');};
+ [aA,aB,aC].forEach(i=>i.oninput=au);au();
+
+ /* ---------- operation table lab ---------- */
+ const n=3;let T=[];
+ const P={right:(i,j)=>j,left:(i,j)=>i,max:(i,j)=>Math.max(i,j),add:(i,j)=>(i+j)%3,mul:(i,j)=>(i*j)%3,sub:(i,j)=>((i-j)%3+3)%3,x2y:(i,j)=>(i*i*j)%3};
+ const sel=document.getElementById('labP'),tb=document.getElementById('labT'),vd=document.getElementById('labV');
+ const load=k=>{T=[...Array(n)].map((_,i)=>[...Array(n)].map((_,j)=>P[k](i,j)))};
+ function draw(){
+  let h='<div class="tablewrap"><table class="cayley"><tr><th>·</th>'+[0,1,2].map(x=>'<th>'+fa(x)+'</th>').join('')+'</tr>';
+  for(let i=0;i<n;i++){h+='<tr><th>'+fa(i)+'</th>';for(let j=0;j<n;j++)h+=`<td data-i="${i}" data-j="${j}">${fa(T[i][j])}</td>`;h+='</tr>'}
+  tb.innerHTML=h+'</table></div>';
+  tb.querySelectorAll('td').forEach(td=>td.onclick=()=>{const i=+td.dataset.i,j=+td.dataset.j;T[i][j]=(T[i][j]+1)%3;draw()});
+  analyse();
+ }
+ function analyse(){
+  const op=(a,b)=>T[a][b];let bad=null;
+  for(let a=0;a<n&&!bad;a++)for(let b=0;b<n&&!bad;b++)for(let c=0;c<n&&!bad;c++)if(op(op(a,b),c)!==op(a,op(b,c)))bad=[a,b,c];
+  const L=[],R=[];for(let e=0;e<n;e++){if([0,1,2].every(x=>op(e,x)===x))L.push(e);if([0,1,2].every(x=>op(x,e)===x))R.push(e)}
+  const E=L.filter(x=>R.includes(x));let out=[];
+  out.push(bad?`<span class="no">✗ شرکت‌پذیر نیست</span> — مثال نقض: (${fa(bad[0])}·${fa(bad[1])})·${fa(bad[2])} = ${fa(op(op(bad[0],bad[1]),bad[2]))} ولی ${fa(bad[0])}·(${fa(bad[1])}·${fa(bad[2])}) = ${fa(op(bad[0],op(bad[1],bad[2])))}`:'<span class="ok">✓ شرکت‌پذیر است ← نیم‌گروه</span>');
+  out.push('همانی‌های چپ: '+(L.length?L.map(fa).join('، '):'ندارد')+' &nbsp;|&nbsp; همانی‌های راست: '+(R.length?R.map(fa).join('، '):'ندارد'));
+  if(E.length){const e=E[0];out.push(`<span class="ok">عضو خنثی: ${fa(e)}</span>`+(bad?' (ولی چون شرکت‌پذیر نیست، تکوار نیست)':' ← <b>تکوار</b>'));
+   const inv=[];for(let a=0;a<n;a++){const l=[0,1,2].filter(b=>op(b,a)===e),r=[0,1,2].filter(c=>op(a,c)===e);const both=l.filter(x=>r.includes(x));
+    inv.push(`${fa(a)}: وارون چپ {${l.map(fa).join('،')}}، وارون راست {${r.map(fa).join('،')}}`+(l.length&&r.length?(both.length?` ← وارون‌پذیر، وارون = ${fa(both[0])}`:' ← چپ و راست متفاوت!'):' ← وارون‌ناپذیر'))}
+   out.push(inv.join('<br>'));}
+  else out.push('عضو خنثی (دوطرفه) ندارد ← تکوار نیست');
+  vd.innerHTML=out.map(x=>'<div>'+x+'</div>').join('');
+ }
+ sel.onchange=()=>{load(sel.value);draw()};
+ document.getElementById('labR').onclick=()=>{T=[...Array(n)].map(()=>[...Array(n)].map(()=>Math.floor(Math.random()*3)));draw()};
+ load('right');draw();
+};
+</script>
+</body></html>

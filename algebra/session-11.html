@@ -1,0 +1,631 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>جلسه ۱۱ · گروه خارج‌قسمتی، نرمال‌ساز و کلاس تزویج</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css"><link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/katex/katex.min.js"></script><script defer src="assets/katex/auto-render.min.js"></script><script defer src="assets/app.js"></script>
+<style>
+.fig svg{display:block;margin:0 auto;max-width:360px;direction:ltr}
+.cls-list span{display:inline-block;margin:2px 4px;padding:0 8px;border-radius:999px;background:var(--accent-soft);direction:ltr}
+.elbtn{font-family:inherit;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:2px 10px;margin:2px;cursor:pointer;direction:ltr}
+.elbtn.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.elbtn.cl{background:var(--amber-soft);border-color:var(--amber)}
+.elbtn.cz{outline:2px dashed var(--teal)}
+.note-src{font-size:.9em;color:var(--ink-2)}
+</style>
+</head>
+<body data-session="11">
+<main>
+<section class="hero">
+  <div class="kicker">جلسه‌ی ۱۱ کلاس · جزوه‌ی ۱۱</div>
+  <h1>گروه خارج‌قسمتی، نرمال‌ساز و کلاس تزویج</h1>
+  <p class="lead">جلسه‌ی قبل دیدیم زیرگروه نرمال یعنی زیرگروهی که «مزدوج کردن» آن را جابه‌جا نمی‌کند. امروز می‌فهمیم چرا این‌قدر مهم است: فقط با زیرگروه نرمال می‌شود گروه را «تقسیم» کرد، یعنی هم‌مجموعه‌ها را مثل عضوهای یک گروه تازه در هم ضرب کرد. بعد با دو ابزار تازه آشنا می‌شویم: نرمال‌ساز (چه کسانی یک مجموعه را سر جایش نگه می‌دارند؟) و کلاس تزویج (یک عضو با مزدوج کردن به کجاها می‌رود؟).</p>
+  <div class="meta"><span>⏱ زمان پیشنهادی: ۱۵۰ دقیقه</span><span>📒 منبع: جزوه‌ی جلسه‌ی ۱۱ کلاس دکتر پورنکی (+ فصل ۷ کتاب)</span></div>
+  <div class="goals"><b>بعد از این جلسه باید بتوانی:</b><ul>
+    <li>چهار شرط معادل نرمال بودن را بیان کنی و دوری‌وار (الف ⇐ ب ⇐ ج ⇐ د ⇐ الف) ثابت کنی؛</li>
+    <li>ثابت کنی $NH=HN$ زیرگروه است، $NN'$ نرمال است، $H\cap N\trianglelefteq H$، و اگر $N\cap N'=\{e\}$ عضوهایشان جابه‌جا می‌شوند؛</li>
+    <li>گروه خارج‌قسمتی $G/N$ را بسازی، خوش‌تعریفی ضربش را اثبات کنی و همریختی طبیعی $\Phi(x)=xN$ را بشناسی؛</li>
+    <li>جدول $U(15)/\{1,4\}$ را بنویسی و ببینی گروه چهارعضوی کلاین است؛</li>
+    <li>قضیه‌ی «$G/Z(G)$ دوری ⇒ $G$ آبلی» و گزاره‌ی «$[G:N]=m\Rightarrow x^m\in N$» را اثبات کنی؛</li>
+    <li>با نرمال‌ساز $N_G(S)$، مرکزساز $C(a)$ و کلاس تزویج $cl(a)$ کار کنی و $|cl(a)|=[G:C(a)]$ را ثابت کنی.</li>
+  </ul></div>
+  <nav class="toc"></nav>
+</section>
+
+<!-- ============ 1 ============ -->
+<section id="s1"><h2><span class="num">۱</span> شهود: کیسه‌هایی که می‌شود در هم ضربشان کرد</h2>
+<div class="box story"><div class="bt">📖 داستان: کیسه‌های تیله</div>
+<p>فرض کن همه‌ی عضوهای یک گروه، تیله‌هایی هستند که در چند کیسه‌ی هم‌اندازه ریخته‌ایم (این کیسه‌ها همان هم‌مجموعه‌های $xN$ هستند). یک بازی تعریف می‌کنیم: «از کیسه‌ی اول یک تیله و از کیسه‌ی دوم یک تیله بردار، در هم ضربشان کن و ببین حاصل در کدام کیسه افتاد.»</p>
+<p>اگر هر بار، هر تیله‌ای که برداری، حاصل در <b>همان یک کیسه</b> بیفتد، آن‌وقت می‌توانیم بگوییم «کیسه ضرب‌در کیسه مساوی فلان کیسه» و با خودِ کیسه‌ها حساب کنیم؛ یعنی کیسه‌ها خودشان یک گروه کوچک‌تر می‌سازند. این گروه کوچک، <b>گروه خارج‌قسمتی</b> است. امروز ثابت می‌کنیم این «جادو» دقیقاً وقتی کار می‌کند که $N$ نرمال باشد.</p>
+<p>مثل زوج و فرد: «زوج + فرد = فرد» همیشه درست است، هر زوج و هر فردی را برداری. پس دو کیسه‌ی «زوج» و «فرد» یک گروه دوعضوی می‌سازند.</p>
+</div>
+<figure class="fig"><svg viewBox="0 0 360 200" width="100%" role="img">
+  <rect x="8" y="8" width="344" height="184" rx="18" fill="var(--paper)" stroke="var(--line)" stroke-width="2"/>
+  <text x="180" y="30" text-anchor="middle" font-size="14" fill="var(--ink)">G = U(15)</text>
+  <g font-size="13" text-anchor="middle">
+    <rect x="20" y="48" width="74" height="96" rx="14" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+    <text x="57" y="80" fill="var(--ink)">1</text><text x="57" y="110" fill="var(--ink)">4</text>
+    <text x="57" y="165" fill="var(--accent)">N</text>
+    <rect x="104" y="48" width="74" height="96" rx="14" fill="var(--teal-soft)" stroke="var(--teal)" stroke-width="2"/>
+    <text x="141" y="80" fill="var(--ink)">2</text><text x="141" y="110" fill="var(--ink)">8</text>
+    <text x="141" y="165" fill="var(--teal)">2N</text>
+    <rect x="188" y="48" width="74" height="96" rx="14" fill="var(--amber-soft)" stroke="var(--amber)" stroke-width="2"/>
+    <text x="225" y="80" fill="var(--ink)">7</text><text x="225" y="110" fill="var(--ink)">13</text>
+    <text x="225" y="165" fill="var(--amber)">7N</text>
+    <rect x="272" y="48" width="74" height="96" rx="14" fill="var(--rose-soft)" stroke="var(--rose)" stroke-width="2"/>
+    <text x="309" y="80" fill="var(--ink)">11</text><text x="309" y="110" fill="var(--ink)">14</text>
+    <text x="309" y="165" fill="var(--rose)">11N</text>
+  </g>
+</svg><figcaption>شکل ۱. گروه $U(15)=\{1,2,4,7,8,11,13,14\}$ با ضرب پیمانه‌ی ۱۵، بریده‌شده به چهار «کیسه»ی هم‌مجموعه‌ی $N=\{1,4\}$. مثلاً هر عضو کیسه‌ی سبزآبی را در هر عضو کیسه‌ی نارنجی ضرب کنی ($2\cdot 7=14$، $8\cdot 13=104\equiv 14$، $2\cdot13=26\equiv 11$، …) حاصل همیشه در کیسه‌ی صورتی است.</figcaption></figure>
+<div class="box idea"><div class="bt">💡 نقشه‌ی جلسه</div>
+<p>۱) نرمال بودن را به چهار زبانِ معادل می‌گوییم. ۲) چند خاصیت ساده‌ی زیرگروه‌های نرمال. ۳) گروه خارج‌قسمتی و همریختی طبیعی، با مثال $U(15)$. ۴) یک کاربرد زیبا: $G/Z(G)$ دوری ⇒ $G$ آبلی. ۵) نرمال‌ساز. ۶) مرکزساز و کلاس‌های تزویج.</p>
+<p class="note-src">در جزوه از هم‌مجموعه‌های <b>چپ</b> $xN$ استفاده شده؛ کتاب با هم‌مجموعه‌های راست $Nx$ کار می‌کند. برای زیرگروه نرمال این دو یکی‌اند (شرط ج پایین)، پس فرقی ندارد. ما مثل جزوه می‌نویسیم.</p>
+</div>
+</section>
+
+<!-- ============ 2 ============ -->
+<section id="s2"><h2><span class="num">۲</span> چهار زبانِ معادل برای «نرمال»</h2>
+<p>یادآوری: برای $x\in G$ و زیرمجموعه‌های $A,B\subseteq G$ می‌نویسیم $xAx^{-1}=\{xax^{-1}\mid a\in A\}$ و $AB=\{ab\mid a\in A,\ b\in B\}$. زیرگروه $N$ را <b>نرمال</b> می‌گوییم و می‌نویسیم $N\trianglelefteq G$ هرگاه به‌ازای هر $x\in G$ داشته باشیم $xNx^{-1}\subseteq N$؛ یعنی به‌ازای هر $x\in G$ و هر $n\in N$، $xnx^{-1}\in N$.</p>
+<div class="box thm"><div class="bt">قضیه ۱ (شرط‌های معادل نرمال بودن)</div>
+<p>فرض کنیم $N$ زیرگروهی از $G$ باشد. در این صورت شرایط زیر معادل‌اند:</p>
+<p>(الف) $N\trianglelefteq G$؛ &nbsp; (ب) به‌ازای هر $x\in G$، $xNx^{-1}=N$؛ &nbsp; (ج) به‌ازای هر $x\in G$، $xN=Nx$؛ &nbsp; (د) به‌ازای هر $x,y\in G$، $xNyN=xyN$.</p>
+</div>
+<figure class="fig"><svg viewBox="0 0 300 190" width="100%" role="img">
+  <defs><marker id="m1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--accent)"/></marker></defs>
+  <g font-size="14" text-anchor="middle">
+    <circle cx="230" cy="45" r="28" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/><text x="230" y="50" fill="var(--ink)">الف</text>
+    <circle cx="230" cy="145" r="28" fill="var(--teal-soft)" stroke="var(--teal)" stroke-width="2"/><text x="230" y="150" fill="var(--ink)">ب</text>
+    <circle cx="70" cy="145" r="28" fill="var(--amber-soft)" stroke="var(--amber)" stroke-width="2"/><text x="70" y="150" fill="var(--ink)">ج</text>
+    <circle cx="70" cy="45" r="28" fill="var(--rose-soft)" stroke="var(--rose)" stroke-width="2"/><text x="70" y="50" fill="var(--ink)">د</text>
+  </g>
+  <g stroke="var(--accent)" stroke-width="2" fill="none" marker-end="url(#m1)">
+    <line x1="230" y1="75" x2="230" y2="115"/><line x1="200" y1="145" x2="100" y2="145"/>
+    <line x1="70" y1="115" x2="70" y2="75"/><line x1="100" y1="45" x2="200" y2="45"/>
+  </g>
+  <g font-size="11" fill="var(--ink-2)" text-anchor="middle">
+    <text x="272" y="100">x , x⁻¹</text><text x="150" y="165">xNx⁻¹ · x</text>
+    <text x="35" y="100">NN=N</text><text x="150" y="35">y = x⁻¹</text>
+  </g>
+</svg><figcaption>شکل ۲. نقشه‌ی اثبات دوری قضیه‌ی ۱. روی هر پیکان، ترفند اصلیِ آن گام نوشته شده است.</figcaption></figure>
+<details class="proof"><summary>اثبات (همان ترتیب جزوه)</summary><div class="inner">
+<p><b>(الف ⇐ ب).</b> فرض کنیم $x\in G$ داده شده باشد. بنا به (الف)، $xNx^{-1}\subseteq N$ ‏(①). مجدداً از (الف)، این بار برای عضو $x^{-1}$، داریم $x^{-1}N(x^{-1})^{-1}=x^{-1}Nx\subseteq N$. دو طرف را از چپ در $x$ و از راست در $x^{-1}$ ضرب می‌کنیم: $N\subseteq xNx^{-1}$. با ① نتیجه می‌گیریم $xNx^{-1}=N$.</p>
+<p>(می‌توان این‌طور هم دید: از $x^{-1}Nx\subseteq N$ با ضرب از چپ در $x$ داریم $Nx\subseteq xN$، و با ضرب از راست در $x^{-1}$، $N\subseteq xNx^{-1}$.)</p>
+<p><b>(ب ⇐ ج).</b> $x$ داده شده است. از $xNx^{-1}=N$، با ضرب دو طرف از راست در $x$، به‌دست می‌آید $xN=Nx$.</p>
+<p><b>(ج ⇐ د).</b> برای $x,y\in G$، با شرکت‌پذیری ضرب مجموعه‌ها و (ج) برای $y$ (یعنی $Ny=yN$):</p>
+$$xNyN=x(Ny)N=x(yN)N=xy(NN)=xyN.$$
+<p>در گام آخر از این حقیقت استفاده کردیم که <b>اگر $H\le G$ آنگاه $HH=H$</b> (این در جزوه به‌عنوان «اثبات ساده، چک شود» آمده؛ تمرین کلاس ۱ در بخش مسئله‌ها). توجه کن $HH=\bigcup_{h\in H}hH$.</p>
+<p><b>(د ⇐ الف).</b> $x$ داده شده است. در (د) قرار می‌دهیم $y=x^{-1}$:</p>
+$$xNx^{-1}N=xx^{-1}N=eN=N.$$
+<p>حال از این حقیقت استفاده می‌کنیم: <b>اگر $H\le G$ و $A$ زیرمجموعه‌ی ناتهی $G$ باشد، آنگاه $AH=H \iff A\subseteq H$</b> (تمرین کلاس ۲). با $A=xNx^{-1}$ و $H=N$ نتیجه می‌شود $xNx^{-1}\subseteq N$. چون $x$ دلخواه بود، $N\trianglelefteq G$.<span class="qed">∎</span></p>
+</div></details>
+<div class="box idea"><div class="bt">یعنی چه؟</div>
+<ul>
+<li>(ب): مزدوج کردن با هر $x$، مجموعه‌ی $N$ را «روی خودش» می‌برد؛ ممکن است عضوها را جابه‌جا کند ولی کل مجموعه سر جایش می‌ماند.</li>
+<li>(ج): کیسه‌ی چپ و کیسه‌ی راستِ هر عضو یکی است. <b>نه</b> اینکه $xn=nx$ برای تک‌تک $n$ها؛ فقط «به‌عنوان مجموعه» برابرند.</li>
+<li>(د): حاصل‌ضرب دو کیسه (به‌عنوان مجموعه) دوباره یک کیسه است: دقیقاً همان چیزی که در داستان می‌خواستیم.</li>
+</ul></div>
+<div class="box def"><div class="bt">نماد $G/N$</div>
+<p>اگر $N$ نرمال باشد، آنگاه (بنا به ج) مجموعه‌ی هم‌مجموعه‌های چپ و راست $N$ در $G$ بر هم منطبق‌اند. مجموعه‌ی همه‌ی هم‌مجموعه‌های $N$ را با $G/N$ یا $\dfrac{G}{N}$ نمایش می‌دهیم:</p>
+$$G/N=\{xN\mid x\in G\}.$$
+</div>
+</section>
+
+<!-- ============ 3 ============ -->
+<section id="s3"><h2><span class="num">۳</span> چند خاصیت زیرگروه‌های نرمال</h2>
+<p>در جزوه پس از قضیه‌ی ۱، چند نکته آمده که «دلیل؟» آن‌ها به خودت سپرده شده. این‌جا صورت هرکدام را می‌آوریم؛ اثبات کامل هر کدام در بخش «مسئله‌های حل‌شده» (تمرین‌های کلاس ۳ تا ۶) آمده است.</p>
+<div class="box thm"><div class="bt">نکته ۱</div>
+<p>اگر $N\trianglelefteq G$ و $H\le G$، آنگاه $NH$ و $HN$ زیرگروه $G$ هستند و $NH=HN$.</p>
+<p>ایده‌ی جزوه: $HN=\bigcup_{h\in H}hN=\bigcup_{h\in H}Nh=NH$ (چون $hN=Nh$).</p>
+</div>
+<div class="box thm"><div class="bt">نکته ۲</div>
+<p>اگر $N,N'\trianglelefteq G$، آنگاه $NN'\trianglelefteq G$.</p>
+<p>ایده‌ی جزوه: به‌ازای هر $x\in G$: $\;xNN'x^{-1}=NxN'x^{-1}=NN'xx^{-1}=NN'$.</p>
+</div>
+<div class="box thm"><div class="bt">نکته ۳</div>
+<p>اگر $N\trianglelefteq G$ و $H\le G$، آنگاه $H\cap N\trianglelefteq H$.</p>
+</div>
+<div class="box thm"><div class="bt">نکته ۴</div>
+<p>اگر $N,N'\trianglelefteq G$ و $N\cap N'=\{e\}$، آنگاه هر عضو $N$ با هر عضو $N'$ جابه‌جا می‌شود.</p>
+<p>ایده‌ی جزوه: برای $a\in N$ و $b\in N'$ به عضو $aba^{-1}b^{-1}$ نگاه کن؛ هم در $N$ است هم در $N'$.</p>
+</div>
+<figure class="fig"><svg viewBox="0 0 360 190" width="100%" role="img">
+  <rect x="6" y="6" width="348" height="178" rx="18" fill="var(--paper)" stroke="var(--line)" stroke-width="2"/>
+  <text x="330" y="28" font-size="14" fill="var(--ink)" text-anchor="middle">G</text>
+  <ellipse cx="140" cy="100" rx="95" ry="62" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2" opacity=".85"/>
+  <ellipse cx="220" cy="100" rx="95" ry="62" fill="var(--teal-soft)" stroke="var(--teal)" stroke-width="2" opacity=".75"/>
+  <circle cx="180" cy="100" r="6" fill="var(--rose)"/>
+  <g font-size="13" text-anchor="middle" fill="var(--ink)">
+    <text x="85" y="104">a ∈ N</text><text x="275" y="104">b ∈ N′</text>
+    <text x="180" y="125">e</text>
+    <text x="180" y="178" fill="var(--ink-2)">aba⁻¹b⁻¹ ∈ N ∩ N′ = {e}</text>
+  </g>
+</svg><figcaption>شکل ۳. نکته‌ی ۴: دو زیرگروه نرمال که فقط در $e$ هم را قطع می‌کنند. جابه‌جاگرِ $a$ و $b$ هم باید در $N$ باشد هم در $N'$، پس $e$ است؛ یعنی $ab=ba$.</figcaption></figure>
+</section>
+
+<!-- ============ 4 ============ -->
+<section id="s4"><h2><span class="num">۴</span> گروه خارج‌قسمتی و همریختی طبیعی</h2>
+<div class="box thm"><div class="bt">قضیه ۲ (گروه خارج‌قسمتی)</div>
+<p>فرض کنیم $G$ گروه است و $N\trianglelefteq G$.</p>
+<p>(الف) $G/N$ با عمل</p>
+$$(xN)\ast(yN)=xyN$$
+<p>یک گروه است. این گروه را <b>گروه خارج‌قسمتی</b> می‌نامیم.</p>
+<p>(ب) نگاشت $\Phi:G\to G/N$ با ضابطه‌ی $\Phi(x)=xN$ یک اپی‌مورفیسم (همریختی پوشا) است و $\ker\Phi=N$. $\Phi$ را <b>همریختی طبیعی</b> می‌نامیم.</p>
+</div>
+<details class="proof"><summary>اثبات</summary><div class="inner">
+<p><b>(الف) خوش‌تعریفی.</b> مهم‌ترین گام همین است، چون یک کیسه را با عضوهای مختلفی می‌شود نام برد. فرض کنیم $xN=x'N$ و $yN=y'N$. باید نشان دهیم $xyN=x'y'N$. با استفاده از $yN=y'N$، سپس $Ny'=y'N$ (نرمال بودن)، سپس $xN=x'N$:</p>
+$$xyN=x(yN)=x(y'N)=x(Ny')=(xN)y'=(x'N)y'=x'(Ny')=x'(y'N)=x'y'N.$$
+<p><b>بسته بودن.</b> حاصل $xyN$ خودش یک هم‌مجموعه است و $xy\in G$؛ پس عمل از $G/N\times G/N$ به $G/N$ می‌رود.</p>
+<p><b>شرکت‌پذیری</b> از $G$ به ارث می‌رسد:</p>
+$$\big((xN)(yN)\big)(zN)=(xy)zN=x(yz)N=(xN)\big((yN)(zN)\big).$$
+<p><b>عضو خنثی:</b> $N=eN$، چون $(eN)(xN)=exN=xN$ و $(xN)(eN)=xN$.</p>
+<p><b>وارون:</b> وارون $xN$ برابر $x^{-1}N$ است، چون $(xN)(x^{-1}N)=xx^{-1}N=N$ و $(x^{-1}N)(xN)=N$. پس $G/N$ گروه است.</p>
+<p><b>(ب) همریختی:</b> $\Phi(x)\ast\Phi(y)=(xN)\ast(yN)=xyN=\Phi(xy)$.</p>
+<p><b>پوشا:</b> هر عضو $G/N$ به شکل $xN$ است و $xN=\Phi(x)$.</p>
+<p><b>هسته:</b> عضو خنثی‌ی $G/N$ خودِ $N$ است، پس</p>
+$$\ker\Phi=\{x\in G\mid \Phi(x)=N\}=\{x\in G\mid xN=N\}=\{x\in G\mid x\in N\}=G\cap N=N.$$
+<p>(از این واقعیت جلسه‌ی هم‌مجموعه‌ها استفاده کردیم که $xN=N\iff x\in N$.)<span class="qed">∎</span></p>
+</div></details>
+<div class="box idea"><div class="bt">یعنی چه؟</div>
+<p>$G/N$ یعنی «$G$ را با عینکی ببین که عضوهای $N$ را مثل $e$ می‌بیند». همه‌ی عضوهای یک کیسه برای این عینک یکسان‌اند. همریختی طبیعی $\Phi$ همان عینک است: هر عضو را به کیسه‌اش می‌فرستد و کل $N$ را به خنثی.</p>
+<p>چند نتیجه‌ی فوری: $|G/N|=[G:N]$ و اگر $G$ متناهی باشد $|G/N|=|G|/|N|$. همچنین با استقرا $(xN)^t=x^tN$ برای هر عدد صحیح $t$.</p>
+</div>
+<figure class="fig"><svg viewBox="0 0 360 200" width="100%" role="img">
+  <defs><marker id="m2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--ink-2)"/></marker></defs>
+  <ellipse cx="85" cy="100" rx="72" ry="88" fill="var(--paper)" stroke="var(--line)" stroke-width="2"/>
+  <ellipse cx="290" cy="100" rx="58" ry="80" fill="var(--paper)" stroke="var(--line)" stroke-width="2"/>
+  <g font-size="12" text-anchor="middle">
+    <text x="20" y="20" fill="var(--ink)">G</text><text x="290" y="14" fill="var(--ink)">G/N</text>
+    <rect x="40" y="25" width="90" height="34" rx="10" fill="var(--accent-soft)" stroke="var(--accent)"/><text x="85" y="47" fill="var(--ink)">1 , 4</text>
+    <rect x="40" y="65" width="90" height="34" rx="10" fill="var(--teal-soft)" stroke="var(--teal)"/><text x="85" y="87" fill="var(--ink)">2 , 8</text>
+    <rect x="40" y="105" width="90" height="34" rx="10" fill="var(--amber-soft)" stroke="var(--amber)"/><text x="85" y="127" fill="var(--ink)">7 , 13</text>
+    <rect x="40" y="145" width="90" height="34" rx="10" fill="var(--rose-soft)" stroke="var(--rose)"/><text x="85" y="167" fill="var(--ink)">11 , 14</text>
+    <circle cx="290" cy="42" r="17" fill="var(--accent)"/><text x="290" y="47" fill="#fff">N</text>
+    <circle cx="290" cy="82" r="17" fill="var(--teal)"/><text x="290" y="87" fill="#fff">2N</text>
+    <circle cx="290" cy="122" r="17" fill="var(--amber)"/><text x="290" y="127" fill="#fff">7N</text>
+    <circle cx="290" cy="162" r="17" fill="var(--rose)"/><text x="290" y="167" fill="#fff">11N</text>
+    <text x="200" y="98" fill="var(--ink-2)">Φ(x) = xN</text>
+  </g>
+  <g stroke="var(--ink-2)" stroke-width="1.6" marker-end="url(#m2)" fill="none">
+    <line x1="132" y1="42" x2="270" y2="42"/><line x1="132" y1="82" x2="270" y2="82"/>
+    <line x1="132" y1="122" x2="270" y2="122"/><line x1="132" y1="162" x2="270" y2="162"/>
+  </g>
+</svg><figcaption>شکل ۴. همریختی طبیعی $\Phi:U(15)\to U(15)/N$ با $N=\{1,4\}$: هر کیسه کامل به یک نقطه فشرده می‌شود. هسته (آنچه به خنثی، یعنی $N$، می‌رود) دقیقاً کیسه‌ی بنفش، یعنی خودِ $N$ است.</figcaption></figure>
+
+<div class="box ex"><div class="bt">مثال جزوه: $G=U(15)$ و $N=\{1,4\}$</div>
+<p>$U(15)=\{1,2,4,7,8,11,13,14\}$ با ضرب پیمانه‌ی ۱۵. $N=\{1,4\}$ زیرگروه است ($4\cdot4=16\equiv1$) و چون $U(15)$ آبلی است، $N$ نرمال است ✓.</p>
+<p>هم‌مجموعه‌ها: $N=\{1,4\}$، $2N=\{2,8\}$، $7N=\{7,13\}$، $11N=\{11,14\}$. پس</p>
+$$\frac{G}{N}=\{N,\ 2N,\ 7N,\ 11N\}.$$
+<p>برابری‌ها: $13N=7N$ چون $13\cdot4=52\equiv7$ (یعنی ۱۳ عضو $7N$ است)، و $14N=11N$ چون $14\cdot 4=56\equiv 11$.</p>
+<p>وارون‌ها: $(2N)(2N)=4N=N$، $(7N)(7N)=49N=4N=N$، $(11N)(11N)=121N=1N=N$. پس وارون $2N$ خودش است (همان $8N$، چون $2\cdot8=16\equiv1$)، وارون $7N$ همان $13N=7N$ و وارون $11N$ خودش. همچنین $(2N)(7N)=14N=11N$، $(2N)(11N)=22N=7N$، $(7N)(11N)=77N=2N$.</p>
+<p><b>نتیجه:</b> این یک گروه چهارعضوی است که هر عضو غیرخنثی‌اش مرتبه‌ی ۲ دارد؛ یعنی <b>یکریخت با گروه چهارعضوی کلاین</b> است (جدولش را در تمرین کلاس ۸ کامل می‌نویسیم).</p>
+<div id="cay15"></div>
+</div>
+
+<div class="widget"><div class="wt">🔬 آزمایشگاه: $U(n)/\langle h\rangle$</div>
+<p>یک $n$ و یک عضو $h\in U(n)$ انتخاب کن. چون $U(n)$ آبلی است، $N=\langle h\rangle$ همیشه نرمال است. کیسه‌ها و جدول گروه خارج‌قسمتی را ببین (روی خانه‌های جدول نشانگر را نگه دار).</p>
+<div class="ctl">$n=$ <input type="number" id="un" value="15" min="3" max="60"> &nbsp; $h=$ <select id="uh"></select></div>
+<div class="out" id="uout"></div>
+<div id="utab"></div>
+</div>
+</section>
+
+<!-- ============ 5 ============ -->
+<section id="s5"><h2><span class="num">۵</span> یک کاربرد: $G/Z(G)$ دوری ⇒ $G$ آبلی</h2>
+<p>یادآوری: مرکز $G$ یعنی $Z(G)=\{z\in G\mid zx=xz,\ \forall x\in G\}$ و همیشه $Z(G)\trianglelefteq G$ (چون $xzx^{-1}=zxx^{-1}=z$). پس می‌توان از $G/Z(G)$ صحبت کرد.</p>
+<div class="box thm"><div class="bt">قضیه ۳</div><p>اگر $\dfrac{G}{Z(G)}$ دوری باشد، آنگاه $G$ آبلی است.</p></div>
+<details class="proof"><summary>اثبات</summary><div class="inner">
+<p>بنا به فرض، عضوی مثل $a\in G$ هست که $\dfrac{G}{Z(G)}=\langle aZ(G)\rangle$. فرض کنیم $x,y\in G$ دلخواه باشند. چون $xZ(G)\in G/Z(G)$، عدد صحیح $t$ هست که</p>
+$$xZ(G)=\big(aZ(G)\big)^t=a^tZ(G)$$
+<p>(تساوی دوم از تعریف عمل در گروه خارج‌قسمتی). پس $a^{-t}x\in Z(G)$؛ یعنی $a^{-t}x=g$ برای یک $g\in Z(G)$، یا $x=a^tg$. به همین صورت عدد صحیح $s$ و $g'\in Z(G)$ هست که $y=a^sg'$. اکنون</p>
+$$xy=a^tg\,a^sg'=a^ta^s\,gg'=a^sa^t\,g'g=a^sg'\,a^tg=yx.$$
+<p>در این محاسبه از دو چیز استفاده کردیم: $g,g'$ مرکزی‌اند و با همه جابه‌جا می‌شوند، و $a^t,a^s$ دو توان از یک عضوند و جابه‌جا می‌شوند. پس $G$ آبلی است.<span class="qed">∎</span></p>
+</div></details>
+<div class="box warn"><div class="bt">عکس قضیه</div>
+<p>عکس هم درست است ولی کاربردی ندارد: اگر $G$ آبلی باشد آنگاه $Z(G)=G$ و $\dfrac{G}{Z(G)}=\dfrac{G}{G}=\{G\}$ گروه تک‌عضوی است که البته دوری است. نکته‌ی واقعی این قضیه، شکل معکوسش است: <b>اگر $G$ آبلی نباشد، $G/Z(G)$ دوری نیست</b>؛ مثلاً هرگز مرتبه‌ی اول ندارد (تمرین تشریحی ۴).</p>
+</div>
+<div class="box thm"><div class="bt">گزاره ۴</div><p>اگر $N\trianglelefteq G$ و $[G:N]=m$ (متناهی)، آنگاه به‌ازای هر $x\in G$، $x^m\in N$.</p></div>
+<details class="proof"><summary>اثبات</summary><div class="inner">
+<p>$xN\in G/N$ و $|G/N|=[G:N]=m$. بنا به نتیجه‌ی لاگرانژ (در هر گروه متناهی $K$، برای هر $k\in K$ داریم $k^{|K|}=e$):</p>
+$$(xN)^{m}=N\ \Longrightarrow\ x^mN=N\ \Longrightarrow\ x^m\in N.\qquad\qquad\text{∎}$$
+</div></details>
+</section>
+
+<!-- ============ 6 ============ -->
+<section id="s6"><h2><span class="num">۶</span> نرمال‌ساز</h2>
+<div class="box story"><div class="bt">📖 تصویر</div><p>یک مجموعه‌ی $S$ را در نظر بگیر. بعضی از عضوهای $G$ وقتی $S$ را مزدوج می‌کنند، $S$ را «روی خودش» می‌برند. این عضوها را جمع می‌کنیم: یک باشگاهِ «نگه‌دارنده‌های $S$». قضیه می‌گوید این باشگاه همیشه یک زیرگروه است.</p></div>
+<div class="box def"><div class="bt">تعریف (نرمال‌ساز)</div>
+<p>فرض کنیم $G$ یک گروه است و $\emptyset\ne S\subseteq G$. <b>نرمال‌ساز</b> $S$ در $G$ را با $N_G(S)$ یا $N(S)$ نمایش می‌دهیم:</p>
+$$N_G(S):=\{x\in G\mid xSx^{-1}=S\}.$$
+</div>
+<ul>
+<li>اگر $H\trianglelefteq G$، آنگاه (بنا به شرط ب قضیه‌ی ۱) هر $x$ در $xHx^{-1}=H$ صدق می‌کند، پس $N(H)=G$. برعکس، اگر $N(H)=G$ آنگاه $H$ نرمال است. پس: $H\trianglelefteq G\iff N_G(H)=G$.</li>
+<li>همیشه $N_G(G)=G$ و $N_G(\{e\})=G$ (چون $xGx^{-1}=G$ و $xex^{-1}=e$).</li>
+</ul>
+<p class="note-src">⚠️ در جزوه سطری آمده که به شکل «اگر $S=G$ آنگاه $N_G(S)=\{e\}$» خوانده می‌شود؛ این را با احتیاط بخوان: همان‌طور که دیدیم $N_G(G)=G$ است، نه $\{e\}$. احتمالاً منظور چیز دیگری بوده (مثلاً یک مثال حدی). آنچه همیشه درست است: $N_G(S)$ شامل $e$ است، پس هرگز تهی نیست.</p>
+<div class="box thm"><div class="bt">قضیه ۵</div>
+<p>فرض کنیم $G$ یک گروه است و $\emptyset\ne S\subseteq G$.</p>
+<p>(الف) $N(S)\le G$.</p>
+<p>(ب) اگر $H\le G$، آنگاه $N(H)$ بزرگ‌ترین زیرگروه $G$ است که $H$ در آن نرمال است؛ یعنی: $H\subseteq N(H)$، $H\trianglelefteq N(H)$، و اگر $K\le G$ و $H\trianglelefteq K$ آنگاه $K\subseteq N(H)$.</p>
+</div>
+<details class="proof"><summary>اثبات</summary><div class="inner">
+<p><b>(الف)</b> $eSe^{-1}=S$، پس $e\in N(S)$ و $N(S)$ ناتهی است. فرض کنیم $a,b\in N(S)$. از $bSb^{-1}=S$ با ضرب از چپ در $b^{-1}$ و از راست در $b$ داریم $S=b^{-1}Sb$. پس</p>
+$$(ab^{-1})S(ab^{-1})^{-1}=a\,(b^{-1}Sb)\,a^{-1}=aSa^{-1}=S,$$
+<p>یعنی $ab^{-1}\in N(S)$. بنا به محک زیرگروه، $N(S)\le G$.</p>
+<p><b>(ب) اولاً</b> برای $h\in H$: $hHh^{-1}=H$ (چون $hH=H=Hh$)، پس $h\in N(H)$؛ یعنی $H\subseteq N(H)$. چون $H$ خودش زیرگروه است، $H\le N(H)$.</p>
+<p><b>ثانیاً</b> $H\trianglelefteq N(H)$: برای هر $x\in N(H)$ بنا به تعریف $xHx^{-1}=H$، پس $xHx^{-1}\subseteq H$.</p>
+<p><b>ثالثاً</b> فرض کنیم $K\le G$ و $H\trianglelefteq K$. نشان می‌دهیم $K\subseteq N(H)$: برای هر $y\in K$، چون $H$ در گروه $K$ نرمال است، بنا به شرط (ب) قضیه‌ی ۱ (اعمال‌شده در گروه $K$)، $yHy^{-1}=H$؛ پس $y\in N(H)$.<span class="qed">∎</span></p>
+</div></details>
+<figure class="fig"><svg viewBox="0 0 300 220" width="100%" role="img">
+  <g stroke="var(--ink-3)" stroke-width="2"><line x1="150" y1="40" x2="150" y2="95"/><line x1="150" y1="125" x2="80" y2="160"/><line x1="150" y1="125" x2="220" y2="160"/><line x1="80" y1="185" x2="150" y2="200"/><line x1="220" y1="185" x2="150" y2="200"/></g>
+  <g font-size="13" text-anchor="middle">
+    <rect x="125" y="15" width="50" height="28" rx="10" fill="var(--paper)" stroke="var(--ink-2)"/><text x="150" y="34" fill="var(--ink)">G</text>
+    <rect x="105" y="95" width="90" height="30" rx="10" fill="var(--teal-soft)" stroke="var(--teal)" stroke-width="2"/><text x="150" y="115" fill="var(--ink)">N(H)</text>
+    <rect x="45" y="158" width="70" height="28" rx="10" fill="var(--amber-soft)" stroke="var(--amber)"/><text x="80" y="177" fill="var(--ink)">K</text>
+    <rect x="185" y="158" width="70" height="28" rx="10" fill="var(--amber-soft)" stroke="var(--amber)"/><text x="220" y="177" fill="var(--ink)">K′</text>
+    <circle cx="150" cy="203" r="13" fill="var(--accent)"/><text x="150" y="208" fill="#fff">H</text>
+    <text x="250" y="115" fill="var(--teal)" font-size="11">H ⊴ N(H)</text>
+    <text x="50" y="140" fill="var(--amber)" font-size="11">H ⊴ K</text>
+  </g>
+</svg><figcaption>شکل ۵. هر زیرگروه $K$ که $H$ در آن نرمال است، زیر $N(H)$ قرار می‌گیرد؛ $N(H)$ «سقف» همه‌ی آن‌هاست. وقتی $H\trianglelefteq G$ این سقف خودِ $G$ است.</figcaption></figure>
+</section>
+
+<!-- ============ 7 ============ -->
+<section id="s7"><h2><span class="num">۷</span> مرکزساز، مزدوج و کلاس تزویج</h2>
+<div class="box def"><div class="bt">قرارداد (مرکزساز)</div>
+<p>اگر $S=\{a\}$ تک‌عضوی باشد، به‌جای $N(\{a\})$ می‌نویسیم $N(a)$، و آن را <b>مرکزساز</b> $a$ می‌نامیم و با $C(a)$ نشان می‌دهیم:</p>
+$$N(a)=C(a)=\{x\in G\mid xax^{-1}=a\}=\{x\in G\mid xa=ax\}.$$
+<p>پس $C(a)$ یعنی همه‌ی عضوهایی که با $a$ جابه‌جا می‌شوند، و بنا به قضیه‌ی ۵(الف)، $C(a)\le G$. همیشه $a\in C(a)$ و $Z(G)\subseteq C(a)$.</p>
+</div>
+<div class="box def"><div class="bt">نام‌گذاری: مزدوج</div><p>به عضو $xax^{-1}$ یک <b>مزدوج</b> $a$ می‌گوییم.</p></div>
+<div class="box thm"><div class="bt">گزاره ۶</div>
+<p>رابطه‌ی $\sim$ روی $G$ با تعریف</p>
+$$a\sim b\iff \exists x\in G:\ xax^{-1}=b$$
+<p>یک رابطه‌ی هم‌ارزی است.</p></div>
+<details class="proof"><summary>اثبات</summary><div class="inner">
+<p><b>بازتابی:</b> با $x=e$، $eae^{-1}=a$، پس $a\sim a$ ✓.</p>
+<p><b>تقارنی:</b> اگر $xax^{-1}=b$، دو طرف را از چپ در $x^{-1}$ و از راست در $x$ ضرب می‌کنیم: $a=x^{-1}bx=x^{-1}b(x^{-1})^{-1}$؛ پس با عضو $x^{-1}$، $b\sim a$ ✓.</p>
+<p><b>تعدی:</b> اگر $a\sim b$ و $b\sim c$، یعنی $b=xax^{-1}$ و $c=yby^{-1}$، آنگاه با جایگذاری:</p>
+$$c=y(xax^{-1})y^{-1}=(yx)a(yx)^{-1},$$
+<p>پس $a\sim c$ ✓.<span class="qed">∎</span></p>
+</div></details>
+<div class="box def"><div class="bt">تعریف (کلاس تزویج)</div>
+<p>کلاس هم‌ارزیِ شامل $a$ را <b>کلاس تزویجی</b> $a$ می‌نامیم و با $cl(a)$ نمایش می‌دهیم:</p>
+$$cl(a)=\{xax^{-1}\mid x\in G\}.$$
+<p>چون کلاس‌های یک رابطه‌ی هم‌ارزی افرازند، کلاس‌های تزویج، $G$ را به تکه‌های جدا از هم تقسیم می‌کنند.</p>
+</div>
+<div class="box thm"><div class="bt">گزاره ۷</div><p>اگر $G$ متناهی (یا دست‌کم $[G:C(a)]$ متناهی) و $a\in G$، آنگاه $|cl(a)|=[G:C(a)]$.</p></div>
+<details class="proof"><summary>اثبات</summary><div class="inner">
+<p>$\dfrac{G}{C(a)}$ را این‌جا فقط به معنای «مجموعه‌ی هم‌مجموعه‌های چپ $C(a)$» می‌گیریم ($C(a)$ لزوماً نرمال نیست و نیازی هم به ساختار گروهی نداریم). تعریف می‌کنیم</p>
+$$f:cl(a)\to \frac{G}{C(a)},\qquad f(xax^{-1})=xC(a).$$
+<p>کلید کار این زنجیره‌ی «اگر و فقط اگر» است: برای $x_1,x_2\in G$،</p>
+$$x_1ax_1^{-1}=x_2ax_2^{-1}\iff a\,x_1^{-1}x_2=x_1^{-1}x_2\,a\iff x_1^{-1}x_2\in C(a)\iff x_1C(a)=x_2C(a).$$
+<p>(گام اول: ضرب از چپ در $x_1^{-1}$ و از راست در $x_2$؛ گام آخر: محک برابری هم‌مجموعه‌ها.)</p>
+<p><b>جهت ⇐</b> می‌گوید $f$ <b>خوش‌تعریف</b> است: یک مزدوج را با دو $x$ مختلف بنویسی، تصویر یکی است.</p>
+<p><b>جهت ⇒</b> می‌گوید $f$ <b>یک‌به‌یک</b> است: اگر $f(x_1ax_1^{-1})=f(x_2ax_2^{-1})$ آنگاه خودِ مزدوج‌ها برابرند.</p>
+<p><b>پوشا:</b> هر هم‌مجموعه‌ی $xC(a)$ تصویر $xax^{-1}$ است.</p>
+<p>پس $f$ دوسویی است و $|cl(a)|=|G/C(a)|=[G:C(a)]$.<span class="qed">∎</span></p>
+</div></details>
+<figure class="fig"><svg viewBox="0 0 360 170" width="100%" role="img">
+  <rect x="6" y="6" width="348" height="158" rx="16" fill="var(--paper)" stroke="var(--line)" stroke-width="2"/>
+  <text x="180" y="26" font-size="13" text-anchor="middle" fill="var(--ink)">S₃ : 6 = 1 + 3 + 2</text>
+  <g font-size="12" text-anchor="middle">
+    <rect x="20" y="45" width="60" height="100" rx="14" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+    <text x="50" y="100" fill="var(--ink)">e</text>
+    <rect x="95" y="45" width="140" height="100" rx="14" fill="var(--teal-soft)" stroke="var(--teal)" stroke-width="2"/>
+    <text x="165" y="75" fill="var(--ink)">(1 2)</text><text x="165" y="100" fill="var(--ink)">(1 3)</text><text x="165" y="125" fill="var(--ink)">(2 3)</text>
+    <rect x="250" y="45" width="90" height="100" rx="14" fill="var(--amber-soft)" stroke="var(--amber)" stroke-width="2"/>
+    <text x="295" y="85" fill="var(--ink)">(1 2 3)</text><text x="295" y="112" fill="var(--ink)">(1 3 2)</text>
+  </g>
+</svg><figcaption>شکل ۶. افراز $S_3$ به کلاس‌های تزویج. مثلاً $C((1\,2))=\{e,(1\,2)\}$ دوعضوی است، پس $|cl((1\,2))|=6/2=3$؛ و $C((1\,2\,3))=\langle(1\,2\,3)\rangle$ سه‌عضوی است، پس کلاسش ۲ عضو دارد.</figcaption></figure>
+
+<h3>مرکزساز، کلاس تزویج و مرکز</h3>
+<div class="box thm"><div class="bt">گزاره ۸</div>
+<p>(۱) $C(a)=G\iff a\in Z(G)$. &nbsp; (۲) $cl(a)=\{a\}\iff a\in Z(G)$.</p>
+</div>
+<p class="note-src">⚠️ در جزوه گزاره‌ی (۱) به شکل «$N(a)=C(a)=Z(G)\iff a\in Z(G)$» نوشته شده. دقت کن: اگر $a\in Z(G)$ آنگاه $a$ با <b>همه</b> جابه‌جا می‌شود، پس $C(a)=G$ (نه $Z(G)$). جهت دیگرِ جزوه درست است: اگر $C(a)=Z(G)$ آنگاه چون همیشه $a\in C(a)$، داریم $a\in Z(G)$ (و در این حالت $G=C(a)=Z(G)$، یعنی $G$ آبلی است). صورت درست و مفید همان (۱) بالاست.</p>
+<details class="proof"><summary>اثبات</summary><div class="inner">
+<p><b>(۱)</b> $a\in Z(G)\iff \forall x\in G:\ xa=ax\iff\forall x\in G:\ x\in C(a)\iff C(a)=G$.</p>
+<p><b>(۲) ⇐:</b> اگر $a\in Z(G)$، برای هر $x\in G$: $xax^{-1}=axx^{-1}=a$. پس تنها مزدوج $a$ خودِ $a$ است و $cl(a)=\{a\}$ (در $cl(a)$ فقط $a\sim a$؛ چون حاصل $xax^{-1}$ فقط می‌تواند $a$ باشد).</p>
+<p><b>(۲) ⇒ (برهان خلف، مثل جزوه):</b> فرض کنیم $cl(a)=\{a\}$، یعنی برای هر $y\ne a$ و هر $x\in G$، $xax^{-1}\ne y$. فرض خلف: $a\notin Z(G)$. پس $x\in G$ هست که $ax\ne xa$، یعنی $xax^{-1}\ne a$. قرار دهید $b=xax^{-1}$. آنگاه $a\sim b$، پس $b\in cl(a)$ و $b\ne a$؛ که با تک‌عضوی بودن $cl(a)$ تناقض دارد. پس $a\in Z(G)$.<span class="qed">∎</span></p>
+<p>(راه کوتاه دیگر: با گزاره‌ی ۷، $|cl(a)|=1\iff[G:C(a)]=1\iff C(a)=G\iff a\in Z(G)$.)</p>
+</div></details>
+
+<div class="widget"><div class="wt">🔬 آزمایشگاه: کلاس تزویج و مرکزساز</div>
+<p>گروه را انتخاب کن و روی یک عضو بزن. عضوهای کلاس تزویجش نارنجی و عضوهای مرکزسازش با قاب نقطه‌چین سبزآبی نشان داده می‌شوند. ببین همیشه $|cl(a)|\cdot|C(a)|=|G|$.</p>
+<div class="ctl"><select id="cg"><option value="S3">S₃ (۶ عضو)</option><option value="D8">D₈ تقارن‌های مربع (۸ عضو)</option></select></div>
+<div id="cbtns"></div>
+<div class="out" id="cout"></div>
+</div>
+</section>
+
+<!-- ============ 8 ============ -->
+<section id="s8"><h2><span class="num">۸</span> جعبه‌ابزار اثبات</h2>
+<div class="box tech"><div class="bt">🧰 نشان دادن $N\trianglelefteq G$</div>
+<p>۱) اول بگو $N\le G$ (اگر داده نشده، با محک زیرگروه). ۲) «فرض کنیم $x\in G$ و $n\in N$ دلخواه باشند.» ۳) نشان بده $xnx^{-1}\in N$. ۴) «چون $x$ و $n$ دلخواه بودند، $N\trianglelefteq G$.»</p>
+<p>میان‌بُرها: گروه آبلی ⇐ هر زیرگروه نرمال است؛ $[G:N]=2$ ⇐ نرمال؛ $N=\ker$ یک همریختی ⇐ نرمال؛ $N(H)=G$ ⇐ نرمال.</p>
+</div>
+<div class="box tech"><div class="bt">🧰 کار با ضرب مجموعه‌ها</div>
+<p>ابزارهای مجاز: شرکت‌پذیری ($x(Ny)N=(xN)(yN)$)، $HH=H$ برای زیرگروه، $AH=H\iff A\subseteq H$، $hH=H$ برای $h\in H$، و برای $N$ نرمال: $xN=Nx$. ممنوع: $xN=Nx$ را به $xn=nx$ تبدیل کنی!</p>
+</div>
+<div class="box tech"><div class="bt">🧰 اثبات خوش‌تعریفی</div>
+<p>جمله‌ی شروع: «فرض کنیم $xN=x'N$ و $yN=y'N$. باید نشان دهیم $xyN=x'y'N$.» سپس زنجیره را بنویس و در هر گام بگو از چه چیزی استفاده کردی (فرض اول، نرمال بودن، فرض دوم). برای نگاشت روی کلاس‌ها (مثل $f$ در گزاره‌ی ۷): «اگر دو نماینده یک عضو را بدهند، تصویرشان یکی است.»</p>
+</div>
+<div class="box tech"><div class="bt">🧰 دو عضو جابه‌جا می‌شوند</div>
+<p>برای اثبات $ab=ba$ نشان بده جابه‌جاگر $aba^{-1}b^{-1}$ برابر $e$ است؛ معمولاً با گروه‌بندی $(aba^{-1})b^{-1}$ و $a(ba^{-1}b^{-1})$ نشان بده در دو زیرگروه با اشتراک $\{e\}$ است.</p>
+</div>
+<div class="box tech"><div class="bt">🧰 استفاده از گروه خارج‌قسمتی</div>
+<p>هر حکمی درباره‌ی «$x^k\in N$» را به «$(xN)^k=N$» در $G/N$ ترجمه کن و از ابزارهای گروه‌های متناهی (لاگرانژ، مرتبه‌ی عضو) استفاده کن. برای «$G$ آبلی است» از قضیه‌ی ۳: کافی است $G/Z(G)$ دوری باشد. هر عضو $x$ را به شکل $x=a^tg$ با $g\in Z(G)$ بنویس.</p>
+</div>
+<div class="box tech"><div class="bt">🧰 شمردن کلاس تزویج</div>
+<p>به‌جای فهرست کردن همه‌ی مزدوج‌ها: ۱) $C(a)$ را پیدا کن (چه کسانی با $a$ جابه‌جا می‌شوند)، ۲) $|cl(a)|=|G|/|C(a)|$. چک نهایی: مجموع اندازه‌ی کلاس‌ها باید $|G|$ شود.</p>
+</div>
+</section>
+
+<!-- ============ 9 ============ -->
+<section id="s9"><h2><span class="num">۹</span> مسئله‌های حل‌شده</h2>
+<p>اول همه‌ی تمرین‌هایی که در جزوه آمده (یا با «دلیل؟» / «اثبات ساده، چک شود» به دانشجو سپرده شده)، سپس دو مسئله‌ی امتحانی دیگر.</p>
+
+<div class="problem"><div class="pt">تمرین کلاس ۱ <span class="lvl">ساده</span></div>
+<p>«اگر $H\le G$، آنگاه $HH=H$. اثبات ساده، چک شود.» (توجه: $HH=\bigcup_{h\in H}hH$.)</p>
+<p class="hint">💡 ایده: تساوی دو مجموعه = دو شمول. یکی با بسته بودن، دیگری با $e\in H$.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step"><b>$HH\subseteq H$:</b> فرض کنیم $z\in HH$. پس $z=h_1h_2$ با $h_1,h_2\in H$. چون $H$ زیرگروه است و تحت ضرب بسته است، $z\in H$.</div>
+<div class="step"><b>$H\subseteq HH$:</b> فرض کنیم $h\in H$. چون $e\in H$، می‌توان نوشت $h=h\cdot e\in HH$.</div>
+<div class="step">پس $HH=H$. همچنین چون $HH=\{h_1h_2\}=\bigcup_{h\in H}\{hh_2\mid h_2\in H\}=\bigcup_{h\in H}hH$، و هر $hH=H$ (برای $h\in H$)، دوباره دیده می‌شود که این اجتماع برابر $H$ است.<span class="qed">∎</span></div>
+</div></div></details></div>
+
+<div class="problem"><div class="pt">تمرین کلاس ۲ <span class="lvl">ساده</span></div>
+<p>«اگر $H\le G$ و $\emptyset\ne A\subseteq G$، آنگاه $AH=H\iff A\subseteq H$.» (در اثبات د ⇐ الف از آن استفاده شد.)</p>
+<p class="hint">💡 ایده: در یک جهت $a=ae$؛ در جهت دیگر از تمرین ۱ و نوشتن $h=a(a^{-1}h)$ کمک بگیر.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step"><b>(⇒)</b> فرض کنیم $AH=H$ و $a\in A$. چون $e\in H$، $a=ae\in AH=H$. پس $A\subseteq H$.</div>
+<div class="step"><b>(⇐) شمول $AH\subseteq H$:</b> اگر $A\subseteq H$ آنگاه $AH\subseteq HH=H$ (تمرین ۱).</div>
+<div class="step"><b>(⇐) شمول $H\subseteq AH$:</b> چون $A$ ناتهی است، $a\in A$ را ثابت بگیر. برای هر $h\in H$: $a^{-1}h\in H$ (چون $a\in H$) و $h=a(a^{-1}h)\in AH$.</div>
+<div class="step">پس $AH=H$. (توجه: شرط ناتهی بودن لازم است؛ $\emptyset H=\emptyset\ne H$.)<span class="qed">∎</span></div>
+</div></div></details></div>
+
+<div class="problem"><div class="pt">تمرین کلاس ۳ <span class="lvl mid">متوسط</span></div>
+<p>«نکته: اگر $N\trianglelefteq G$ و $H\le G$ آنگاه $NH,HN\le G$ و $NH=HN$. دلیل؟»</p>
+<p class="hint">💡 ایده: $NH=HN$ را با نوشتن به‌صورت اجتماع کیسه‌ها و شرط (ج) نشان بده؛ برای زیرگروه بودن از محک $ab^{-1}$ و ترفند «$h_2 n h_2^{-1}\in N$» استفاده کن.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step"><b>$HN=NH$:</b> $HN=\bigcup_{h\in H}hN$ و $NH=\bigcup_{h\in H}Nh$. چون $N\trianglelefteq G$، بنا به قضیه‌ی ۱(ج)، $hN=Nh$ برای هر $h$. پس دو اجتماع جمله‌به‌جمله برابرند و $HN=NH$.</div>
+<div class="step"><b>ناتهی:</b> $e=e\cdot e\in HN$.</div>
+<div class="step"><b>محک زیرگروه:</b> فرض کنیم $a=h_1n_1$ و $b=h_2n_2$ در $HN$ باشند. آنگاه
+$$ab^{-1}=h_1n_1n_2^{-1}h_2^{-1}=(h_1h_2^{-1})\,\big(h_2\,(n_1n_2^{-1})\,h_2^{-1}\big).$$</div>
+<div class="step">$h_1h_2^{-1}\in H$ (زیرگروه)، و $n_1n_2^{-1}\in N$ پس با نرمال بودن $h_2(n_1n_2^{-1})h_2^{-1}\in N$. بنابراین $ab^{-1}\in HN$ و $HN\le G$.</div>
+<div class="step">چون $NH=HN$، $NH$ هم زیرگروه است.<span class="qed">∎</span></div>
+</div></div></details></div>
+
+<div class="problem"><div class="pt">تمرین کلاس ۴ <span class="lvl mid">متوسط</span></div>
+<p>«اگر $N,N'\trianglelefteq G$ آنگاه $NN'\trianglelefteq G$. دلیل: $xNN'x^{-1}=NxN'x^{-1}=NN'xx^{-1}=NN'$.» این را کامل و دقیق بنویس.</p>
+<p class="hint">💡 ایده: اول زیرگروه بودن (از تمرین ۳)، بعد نرمال بودن با شرط (ب) یا مستقیم با عضوها.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step"><b>زیرگروه:</b> $N'\le G$ و $N\trianglelefteq G$، پس بنا به تمرین ۳ (با $H=N'$)، $NN'\le G$.</div>
+<div class="step"><b>نرمال (روش جزوه با مجموعه‌ها):</b> برای $x\in G$، با شرط (ج) برای $N$ ($xN=Nx$) و برای $N'$ ($xN'=N'x$):
+$$xNN'x^{-1}=(Nx)N'x^{-1}=N(xN')x^{-1}=N(N'x)x^{-1}=NN'.$$
+پس بنا به قضیه‌ی ۱ (ب ⇐ الف)، $NN'\trianglelefteq G$.</div>
+<div class="step"><b>روش عضوی (برای اطمینان):</b> برای $n\in N$، $n'\in N'$ و $x\in G$:
+$$x(nn')x^{-1}=(xnx^{-1})(xn'x^{-1})\in NN'.$$<span class="qed">∎</span></div>
+</div></div></details></div>
+
+<div class="problem"><div class="pt">تمرین کلاس ۵ <span class="lvl">ساده</span></div>
+<p>«اگر $N\trianglelefteq G$ و $H\le G$ آنگاه $H\cap N\trianglelefteq H$. اثبات؟»</p>
+<p class="hint">💡 ایده: مزدوج یک عضو اشتراک با عضوی از $H$: در $H$ است چون بسته است، در $N$ است چون نرمال است.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step">$H\cap N$ اشتراک دو زیرگروه است، پس زیرگروه $G$ و در نتیجه زیرگروه $H$ است.</div>
+<div class="step">فرض کنیم $h\in H$ و $y\in H\cap N$ دلخواه باشند و $x=hyh^{-1}$.</div>
+<div class="step">$h,y,h^{-1}\in H$ و $H$ بسته است ⇐ $x\in H$.</div>
+<div class="step">$y\in N$ و $N\trianglelefteq G$ و $h\in G$ ⇐ $x=hyh^{-1}\in N$.</div>
+<div class="step">پس $x\in H\cap N$. چون $h$ و $y$ دلخواه بودند، $h(H\cap N)h^{-1}\subseteq H\cap N$ و $H\cap N\trianglelefteq H$.<span class="qed">∎</span></div>
+</div></div></details></div>
+
+<div class="problem"><div class="pt">تمرین کلاس ۶ <span class="lvl mid">متوسط</span></div>
+<p>«اگر $N,N'\trianglelefteq G$ و $N\cap N'=\{e\}$، آنگاه هر عضو $N$ با هر عضو $N'$ جابه‌جا می‌شود.»</p>
+<p class="hint">💡 ایده: جابه‌جاگر $aba^{-1}b^{-1}$ را دو جور پرانتز بگذار.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step">فرض کنیم $a\in N$ و $b\in N'$ دلخواه باشند. عضو $c=aba^{-1}b^{-1}$ را در نظر می‌گیریم.</div>
+<div class="step">$c=(aba^{-1})\,b^{-1}$: چون $N'$ نرمال است $aba^{-1}\in N'$، و $b^{-1}\in N'$؛ پس $c\in N'$.</div>
+<div class="step">$c=a\,(ba^{-1}b^{-1})$: چون $N$ نرمال است $ba^{-1}b^{-1}\in N$، و $a\in N$؛ پس $c\in N$.</div>
+<div class="step">پس $c\in N\cap N'=\{e\}$، یعنی $aba^{-1}b^{-1}=e$. با ضرب از راست در $b$ و سپس در $a$: $ab=ba$.<span class="qed">∎</span></div>
+</div></div></details></div>
+
+<div class="problem"><div class="pt">تمرین کلاس ۷ <span class="lvl mid">متوسط</span></div>
+<p>«$H\trianglelefteq N(H)$. دلیل؟» و به‌طور کلی: ثابت کنید $H\subseteq N(H)$، $H\trianglelefteq N(H)$ و اگر $K\le G$ و $H\trianglelefteq K$ آنگاه $K\subseteq N(H)$.</p>
+<p class="hint">💡 ایده: همه از تعریف $N(H)$ و شرط (ب) قضیه‌ی ۱ می‌آیند.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step"><b>$H\subseteq N(H)$:</b> برای $h\in H$: $hHh^{-1}\subseteq H$ (بسته بودن). و هر $k\in H$ را می‌توان نوشت $k=h(h^{-1}kh)h^{-1}$ با $h^{-1}kh\in H$، پس $H\subseteq hHh^{-1}$. پس $hHh^{-1}=H$ و $h\in N(H)$.</div>
+<div class="step"><b>$H\le N(H)$:</b> $H$ زیرگروه $G$ است و در زیرگروه $N(H)$ (قضیه‌ی ۵ الف) قرار دارد، پس زیرگروه آن است.</div>
+<div class="step"><b>$H\trianglelefteq N(H)$:</b> برای $x\in N(H)$ بنا به تعریف $xHx^{-1}=H$، پس به‌خصوص $xHx^{-1}\subseteq H$. یعنی $H$ در گروه $N(H)$ نرمال است.</div>
+<div class="step"><b>ماکسیمال بودن:</b> فرض کنیم $K\le G$ و $H\trianglelefteq K$. برای $y\in K$، قضیه‌ی ۱ (الف ⇐ ب) در گروه $K$ می‌دهد $yHy^{-1}=H$؛ پس $y\in N(H)$. یعنی $K\subseteq N(H)$.<span class="qed">∎</span></div>
+</div></div></details></div>
+
+<div class="problem"><div class="pt">تمرین کلاس ۸ <span class="lvl">ساده</span></div>
+<p>«$G=U(15)$ و $N=\{1,4\}$. $G/N=\{N,2N,7N,11N\}$ … این یک یکریختی با گروه ۴عضوی کلاین است.» جدول ضرب $G/N$ را کامل بنویسید و ادعا را ثابت کنید.</p>
+<p class="hint">💡 ایده: ضرب نماینده‌ها پیمانه‌ی ۱۵، سپس پیدا کردن کیسه‌ی حاصل. گروه کلاین = گروه ۴عضوی که هر عضو غیرخنثی‌اش مرتبه‌ی ۲ دارد.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step"><b>کیسه‌ها:</b> $N=\{1,4\}$، $2N=\{2,8\}$، $7N=\{7,13\}$، $11N=\{11,14\}$؛ این چهار کیسه $U(15)$ را افراز می‌کنند، پس $|G/N|=4$ (همچنین $8/2=4$).</div>
+<div class="step"><b>مربع‌ها:</b> $(2N)^2=4N=N$؛ $(7N)^2=49N=4N=N$ ($49\equiv4$)؛ $(11N)^2=121N=1N=N$ ($121\equiv1$).</div>
+<div class="step"><b>ضرب‌های مختلط:</b> $(2N)(7N)=14N=11N$؛ $(2N)(11N)=22N=7N$ ($22\equiv7$)؛ $(7N)(11N)=77N=2N$ ($77\equiv2$). ترتیب مهم نیست چون $U(15)$ آبلی است.</div>
+<div class="step"><b>جدول:</b>
+<div class="tablewrap"><table><tr><th>∗</th><th>N</th><th>2N</th><th>7N</th><th>11N</th></tr>
+<tr><th>N</th><td>N</td><td>2N</td><td>7N</td><td>11N</td></tr>
+<tr><th>2N</th><td>2N</td><td>N</td><td>11N</td><td>7N</td></tr>
+<tr><th>7N</th><td>7N</td><td>11N</td><td>N</td><td>2N</td></tr>
+<tr><th>11N</th><td>11N</td><td>7N</td><td>2N</td><td>N</td></tr></table></div></div>
+<div class="step"><b>نتیجه:</b> قطر اصلی تماماً $N$ است، پس هر عضو غیرخنثی مرتبه‌ی ۲ دارد و $G/N$ دوری نیست (عضو مرتبه‌ی ۴ ندارد). یکریختی با گروه کلاین $V=\{e,a,b,c\}$ (که $a^2=b^2=c^2=e$ و $ab=c$، $bc=a$، $ac=b$): $N\mapsto e$، $2N\mapsto a$، $7N\mapsto b$، $11N\mapsto c$؛ جدول‌ها خانه‌به‌خانه یکسان‌اند.<span class="qed">∎</span></div>
+</div></div></details></div>
+
+<div class="problem"><div class="pt">مسئله ۹ <span class="lvl mid">متوسط</span></div>
+<p>فرض کنید $H\le G$ و $[G:H]=2$. ثابت کنید $H\trianglelefteq G$ و به‌ازای هر $x\in G$، $x^2\in H$. سپس برای $G=S_3$ و $H=\langle(1\,2\,3)\rangle$ نتیجه بگیرید که مربع هر جایگشت در $S_3$ یک جایگشت زوج (عضوی از $H$) است.</p>
+<p class="hint">💡 ایده: با شاخص ۲، کیسه‌ی چپ و راستِ هر $x\notin H$ هر دو «$G$ منهای $H$» هستند؛ بعد گزاره‌ی ۴ با $m=2$.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step"><b>نرمال بودن:</b> فرض کنیم $x\in G$. اگر $x\in H$، آنگاه $xH=H=Hx$. اگر $x\notin H$، چون فقط دو هم‌مجموعه‌ی چپ داریم و آن‌ها افرازند، $xH=G\setminus H$؛ به همین ترتیب برای هم‌مجموعه‌های راست $Hx=G\setminus H$. پس $xH=Hx$ و بنا به قضیه‌ی ۱(ج)، $H\trianglelefteq G$.</div>
+<div class="step"><b>$x^2\in H$:</b> حالا $H$ نرمال است و $[G:H]=2$؛ بنا به گزاره‌ی ۴ با $m=2$، $x^2\in H$. (مستقیم: $|G/H|=2$ پس $(xH)^2=H$، یعنی $x^2H=H$.)</div>
+<div class="step"><b>کاربرد:</b> در $S_3$، $H=\{e,(1\,2\,3),(1\,3\,2)\}$ و $[S_3:H]=6/3=2$. پس برای هر $\sigma\in S_3$، $\sigma^2\in H$. مثلاً $(1\,2)^2=e\in H$ و $(1\,2\,3)^2=(1\,3\,2)\in H$ ✓.<span class="qed">∎</span></div>
+</div></div></details></div>
+
+<div class="problem"><div class="pt">مسئله ۱۰ <span class="lvl mid">متوسط</span></div>
+<p>کلاس‌های تزویج $S_3$ را با استفاده از $|cl(a)|=[G:C(a)]$ به‌دست آورید و نتیجه بگیرید $Z(S_3)=\{e\}$.</p>
+<p class="hint">💡 ایده: برای هر نوع عضو، مرکزساز را پیدا کن؛ بعد جمع اندازه‌ها را با ۶ چک کن.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step">$cl(e)=\{e\}$ چون $xex^{-1}=e$.</div>
+<div class="step"><b>$a=(1\,2)$:</b> $\langle a\rangle=\{e,(1\,2)\}\subseteq C(a)$. اما $(1\,3)(1\,2)=(1\,2\,3)$ و $(1\,2)(1\,3)=(1\,3\,2)$ متفاوت‌اند، پس $(1\,3)\notin C(a)$؛ به همین ترتیب $(2\,3)\notin C(a)$. $C(a)$ زیرگروه است و مرتبه‌اش ۶ را می‌شمارد؛ چون شامل $\{e,(1\,2)\}$ و مخالف $G$ است و ۳ نمی‌تواند باشد (۲ مرتبه‌ی ۳ را نمی‌شمارد)، $|C(a)|=2$. پس $|cl(a)|=6/2=3$. چون مزدوج یک ترانهش یک ترانهش است (مثلاً $(1\,3)(1\,2)(1\,3)=(2\,3)$)، $cl((1\,2))=\{(1\,2),(1\,3),(2\,3)\}$.</div>
+<div class="step"><b>$b=(1\,2\,3)$:</b> $\langle b\rangle\subseteq C(b)$ و $|\langle b\rangle|=3$. $(1\,2)\notin C(b)$ چون $(1\,2)(1\,2\,3)(1\,2)=(1\,3\,2)\ne b$. پس $C(b)\ne G$ و $|C(b)|=3$، و $|cl(b)|=6/3=2$: $cl(b)=\{(1\,2\,3),(1\,3\,2)\}$.</div>
+<div class="step"><b>چک:</b> $1+3+2=6$ ✓. تنها کلاس تک‌عضوی $\{e\}$ است، پس بنا به گزاره‌ی ۸، $Z(S_3)=\{e\}$.<span class="qed">∎</span></div>
+</div></div></details></div>
+</section>
+
+<!-- ============ 10 ============ -->
+<section id="s10"><h2><span class="num">۱۰</span> دام‌های رایج</h2>
+<div class="box warn"><div class="bt">⚠️ مراقب باش</div><ul>
+<li>$xN=Nx$ <b>به این معنا نیست</b> که $xn=nx$ برای هر $n$. فقط می‌گوید برای هر $n$ یک $n'\in N$ هست با $xn=n'x$.</li>
+<li>خوش‌تعریفی ضرب در $G/N$ را «بدیهی» فرض نکن؛ این همان جایی است که نرمال بودن لازم است. برای $H$ غیرنرمال (مثل $\langle(1\,2)\rangle$ در $S_3$) این ضرب خوش‌تعریف نیست.</li>
+<li>در $AH=H\iff A\subseteq H$ شرط ناتهی بودن $A$ را فراموش نکن.</li>
+<li>$C(a)=G$ (نه $Z(G)$) معادل $a\in Z(G)$ است. $C(a)$ همیشه شامل $Z(G)$ و خودِ $a$ است.</li>
+<li>در گزاره‌ی $|cl(a)|=[G:C(a)]$، $G/C(a)$ فقط «مجموعه‌ی کیسه‌ها»ست؛ $C(a)$ لازم نیست نرمال باشد.</li>
+<li>در قضیه‌ی «$G/Z(G)$ دوری»، نمای $t$ در $xZ(G)=a^tZ(G)$ عدد صحیح است (برای گروه نامتناهی ممکن است منفی باشد).</li>
+<li>در $U(15)/\{1,4\}$ نام یک کیسه یکتا نیست: $13N=7N$ و $8N=2N$. قبل از نوشتن جدول همه را به یک نماینده برگردان.</li>
+<li>عکس قضیه‌ی ۳ درست اما بی‌فایده است؛ از آن برای اثبات آبلی نبودن استفاده نکن، بلکه از شکل معکوسش: «$G$ آبلی نیست ⇒ $G/Z(G)$ دوری نیست».</li>
+</ul></div>
+</section>
+
+<!-- ============ 11 ============ -->
+<section id="s11"><h2><span class="num">۱۱</span> تمرین تشریحی</h2>
+<p>تمرین‌هایی از فصل ۷ (و یکی از فصل ۴) کتاب که دقیقاً به موضوع این جلسه مربوط‌اند.</p>
+
+<div class="problem"><div class="pt">تمرین ۱ <span class="lvl">ساده</span> <span class="tag">تمرین ۱ فصل ۷</span></div>
+<p>$G=S_3$ و $H=\{e,(1\,2)\}$. آیا $H\trianglelefteq G$؟</p>
+<details><summary>راهنما</summary><div class="inner"><p>یک مزدوج $(1\,2)$ پیدا کن که در $H$ نباشد.</p></div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+<p>خیر. $x=(1\,3)$ (که $x^{-1}=x$): $x(1\,2)x^{-1}=(1\,3)(1\,2)(1\,3)$. محاسبه (ترکیب از راست به چپ): $1\xrightarrow{(13)}3\xrightarrow{(12)}3\xrightarrow{(13)}1$، $\;2\xrightarrow{(13)}2\xrightarrow{(12)}1\xrightarrow{(13)}3$، $\;3\xrightarrow{(13)}1\xrightarrow{(12)}2\xrightarrow{(13)}2$. پس حاصل $(2\,3)\notin H$. بنابراین $H$ نرمال نیست. (به زبان شرط ج: $(1\,3)H=\{(1\,3),(1\,3)(1\,2)\}=\{(1\,3),(1\,2\,3)\}$ اما $H(1\,3)=\{(1\,3),(1\,3\,2)\}$.)</p>
+</div></details></div>
+
+<div class="problem"><div class="pt">تمرین ۲ <span class="lvl">ساده</span> <span class="tag">تمرین ۵ فصل ۷</span></div>
+<p>در نکته‌ی ۳ دیدیم $H\cap N\trianglelefteq H$. آیا لزوماً $H\cap N\trianglelefteq G$؟</p>
+<details><summary>راهنما</summary><div class="inner"><p>$N=G$ را بگیر.</p></div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+<p>خیر. $G=S_3$، $N=G$ (که بدیهتاً نرمال است) و $H=\{e,(1\,2)\}$. آنگاه $H\cap N=H$ که بنا به تمرین ۱ در $G$ نرمال نیست، در حالی که در $H$ نرمال است.</p>
+</div></details></div>
+
+<div class="problem"><div class="pt">تمرین ۳ <span class="lvl mid">متوسط</span> <span class="tag">تمرین ۶ فصل ۷</span></div>
+<p>$H\le G$ و به‌ازای هر $a\in G$، $a^2\in H$. ثابت کنید $H\trianglelefteq G$ و $G/H$ آبلی است.</p>
+<details><summary>راهنما</summary><div class="inner"><p>$aha^{-1}$ را به‌صورت حاصل‌ضرب سه مربع/عضو $H$ بنویس: $(ah)^2h^{-1}(a^{-1})^2$. برای آبلی بودن: در گروهی که هر عضو وارون خودش است، $xy=(xy)^{-1}=y^{-1}x^{-1}=yx$.</p></div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+<p><b>نرمال:</b> برای $a\in G$، $h\in H$:</p>
+$$(ah)^2\,h^{-1}\,(a^{-1})^2=ahah\,h^{-1}\,a^{-1}a^{-1}=aha\,a^{-1}a^{-1}=aha^{-1}.$$
+<p>$(ah)^2\in H$ و $(a^{-1})^2\in H$ (فرض) و $h^{-1}\in H$؛ پس $aha^{-1}\in H$ و $H\trianglelefteq G$.</p>
+<p><b>آبلی:</b> برای هر $xH\in G/H$: $(xH)^2=x^2H=H$ چون $x^2\in H$. پس هر عضو $G/H$ وارون خودش است. برای $\alpha,\beta\in G/H$: $\alpha\beta=(\alpha\beta)^{-1}=\beta^{-1}\alpha^{-1}=\beta\alpha$.<span class="qed">∎</span></p>
+</div></details></div>
+
+<div class="problem"><div class="pt">تمرین ۴ <span class="lvl mid">متوسط</span> <span class="tag">تمرین ۱۲ فصل ۷</span></div>
+<p>آیا گروهی مثل $G$ وجود دارد که $|G/Z(G)|$ عددی اول باشد؟ چرا؟</p>
+<details><summary>راهنما</summary><div class="inner"><p>گروه از مرتبه‌ی اول دوری است؛ از قضیه‌ی ۳ استفاده کن.</p></div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+<p>خیر. فرض خلف: $|G/Z(G)|=p$ اول. هر گروه از مرتبه‌ی اول دوری است (هر عضو غیرخنثی، بنا به لاگرانژ، مرتبه‌ی $p$ دارد و کل گروه را تولید می‌کند). پس $G/Z(G)$ دوری است و بنا به قضیه‌ی ۳، $G$ آبلی است. اما آنگاه $Z(G)=G$ و $|G/Z(G)|=1$ که اول نیست؛ تناقض.<span class="qed">∎</span></p>
+</div></details></div>
+
+<div class="problem"><div class="pt">تمرین ۵ <span class="lvl mid">متوسط</span> <span class="tag">تمرین ۱۴ فصل ۷</span></div>
+<p>$a\in G$ و $H\le G$. ثابت کنید $aHa^{-1}$ زیرگروه $G$ است و $aHa^{-1}\cong H$؛ به‌خصوص اگر $H$ متناهی باشد $|aHa^{-1}|=|H|$.</p>
+<details><summary>راهنما</summary><div class="inner"><p>محک زیرگروه با $(ah_1a^{-1})(ah_2a^{-1})^{-1}=a(h_1h_2^{-1})a^{-1}$؛ یکریختی $\varphi(h)=aha^{-1}$.</p></div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+<p><b>زیرگروه:</b> $e=aea^{-1}\in aHa^{-1}$. برای $ah_1a^{-1},ah_2a^{-1}$: $(ah_2a^{-1})^{-1}=ah_2^{-1}a^{-1}$، پس حاصل‌ضرب $ah_1a^{-1}ah_2^{-1}a^{-1}=a(h_1h_2^{-1})a^{-1}\in aHa^{-1}$.</p>
+<p><b>یکریختی:</b> $\varphi:H\to aHa^{-1}$، $\varphi(h)=aha^{-1}$. همریختی: $\varphi(h_1)\varphi(h_2)=ah_1a^{-1}ah_2a^{-1}=a(h_1h_2)a^{-1}=\varphi(h_1h_2)$. یک‌به‌یک: $ah_1a^{-1}=ah_2a^{-1}$ با حذف از دو طرف می‌دهد $h_1=h_2$. پوشا: بنا به تعریف $aHa^{-1}$. پس $\varphi$ یکریختی است و به‌خصوص دوسویی، لذا $|aHa^{-1}|=|H|$.<span class="qed">∎</span></p>
+</div></details></div>
+
+<div class="problem"><div class="pt">تمرین ۶ <span class="lvl mid">متوسط</span> <span class="tag">تمرین ۱۶ فصل ۷</span></div>
+<p>اگر $H$ تنها زیرگروه $G$ از مرتبه‌ی $n$ باشد، ثابت کنید $H\trianglelefteq G$.</p>
+<details><summary>راهنما</summary><div class="inner"><p>تمرین ۵: هر مزدوج $aHa^{-1}$ هم زیرگروهی از مرتبه‌ی $n$ است.</p></div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+<p>برای $a\in G$، بنا به تمرین ۵، $aHa^{-1}$ زیرگروه $G$ است و $|aHa^{-1}|=|H|=n$. چون $H$ تنها زیرگروه مرتبه‌ی $n$ است، $aHa^{-1}=H$. این برای هر $a$ برقرار است؛ پس بنا به قضیه‌ی ۱ (ب)، $H\trianglelefteq G$ (یا: $N_G(H)=G$).<span class="qed">∎</span></p>
+</div></details></div>
+
+<div class="problem"><div class="pt">تمرین ۷ <span class="lvl mid">متوسط</span> <span class="tag">تمرین ۲۱ فصل ۷</span></div>
+<p>$N\trianglelefteq G$ و $a\in G$. ثابت کنید $o(aN)\mid n \iff a^n\in N$، و اگر $o(a)$ متناهی باشد آنگاه $o(aN)\mid o(a)$.</p>
+<details><summary>راهنما</summary><div class="inner"><p>در هر گروه: $o(g)\mid n\iff g^n=e$. این را در $G/N$ با $g=aN$ به کار ببر.</p></div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+<p>در گروه $G/N$ (خنثی = $N$) داریم $(aN)^n=a^nN$. بنا به خاصیت مرتبه، $o(aN)\mid n\iff (aN)^n=N\iff a^nN=N\iff a^n\in N$.</p>
+<p>اگر $o(a)=k$ متناهی باشد، $a^k=e\in N$؛ پس با $n=k$ در حکم اول، $o(aN)\mid k=o(a)$.<span class="qed">∎</span></p>
+</div></details></div>
+
+<div class="problem"><div class="pt">تمرین ۸ <span class="lvl hard">سخت</span> <span class="tag">تمرین ۱۳ فصل ۴ (+ کلاس تزویج)</span></div>
+<p>در $D_8$ (گروه تقارن‌های مربع؛ کتاب آن را $D_8$ می‌نامد) با $r$ = دوران ۹۰ درجه، $s$ = یک بازتاب و رابطه‌ی $srs^{-1}=r^{-1}$، مرکزساز همه‌ی عضوها، مرکز و کلاس‌های تزویج را پیدا کنید.</p>
+<details><summary>راهنما</summary><div class="inner"><p>عضوها: $e,r,r^2,r^3,s,rs,r^2s,r^3s$. از $sr=r^{-1}s$ برای جابه‌جا کردن استفاده کن. سپس $|cl(a)|=8/|C(a)|$.</p></div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+<p><b>توان‌های $r$:</b> $r^k$ با همه‌ی توان‌های $r$ جابه‌جا می‌شود. با $s$: $sr^k=r^{-k}s$، پس $r^k s=sr^k\iff r^k=r^{-k}\iff r^{2k}=e\iff k\in\{0,2\}$. به همین ترتیب برای $r^js$. پس $r^2$ با همه جابه‌جا می‌شود: $C(r^2)=G$، و $C(r)=C(r^3)=\{e,r,r^2,r^3\}$ (شامل $\langle r\rangle$ با مرتبه‌ی ۴، و $\ne G$).</p>
+<p><b>بازتاب‌ها:</b> $s\cdot r^js=r^{-j}$ و $r^js\cdot s=r^j$؛ برابرند اگر و فقط اگر $j\in\{0,2\}$. پس $C(s)=\{e,r^2,s,r^2s\}$ و مشابهاً $C(r^2s)=C(s)$؛ و $C(rs)=C(r^3s)=\{e,r^2,rs,r^3s\}$.</p>
+<p><b>مرکز:</b> $Z(D_8)=\{a\mid C(a)=G\}=\{e,r^2\}$.</p>
+<p><b>کلاس‌ها</b> ($|cl(a)|=8/|C(a)|$): $\{e\}$، $\{r^2\}$، $cl(r)=\{r,r^3\}$ (چون $srs^{-1}=r^3$)، $cl(s)=\{s,r^2s\}$ (چون $sr^{-1}=rs$، پس $rsr^{-1}=r(rs)=r^2s$)، $cl(rs)=\{rs,r^3s\}$. چک: $1+1+2+2+2=8$ ✓. می‌توانی همه را در آزمایشگاه بخش ۷ ببینی.<span class="qed">∎</span></p>
+</div></details></div>
+</section>
+
+<!-- ============ 12 ============ -->
+<section id="s12"><h2><span class="num">۱۲</span> خلاصه</h2>
+<div class="box recap"><div class="bt">📌 آنچه باید در ذهنت بماند</div><ul>
+<li>$N\trianglelefteq G\iff xNx^{-1}=N\ \forall x\iff xN=Nx\ \forall x\iff xNyN=xyN\ \forall x,y$.</li>
+<li>$N\trianglelefteq G,\ H\le G\Rightarrow HN=NH\le G$ و $H\cap N\trianglelefteq H$؛ $N,N'\trianglelefteq G\Rightarrow NN'\trianglelefteq G$؛ اگر علاوه بر آن $N\cap N'=\{e\}$، عضوهایشان جابه‌جا می‌شوند.</li>
+<li>$G/N$ با $(xN)(yN)=xyN$ گروه است: خنثی $N$، وارون $x^{-1}N$، مرتبه $[G:N]$. $\Phi(x)=xN$ اپی‌مورفیسم با هسته‌ی $N$.</li>
+<li>$U(15)/\{1,4\}\cong$ گروه کلاین.</li>
+<li>$G/Z(G)$ دوری ⇒ $G$ آبلی. $[G:N]=m\Rightarrow x^m\in N$.</li>
+<li>$N_G(S)=\{x\mid xSx^{-1}=S\}\le G$؛ $N(H)$ بزرگ‌ترین زیرگروهی است که $H$ در آن نرمال است؛ $H\trianglelefteq G\iff N(H)=G$.</li>
+<li>$C(a)=\{x\mid xa=ax\}$، $cl(a)=\{xax^{-1}\}$، $|cl(a)|=[G:C(a)]$، و $cl(a)=\{a\}\iff C(a)=G\iff a\in Z(G)$.</li>
+</ul></div>
+<dl class="vocab">
+<dt>زیرگروه نرمال</dt><dd>normal subgroup — زیرگروهی که با هر مزدوج کردن روی خودش می‌رود.</dd>
+<dt>گروه خارج‌قسمتی</dt><dd>quotient group — مجموعه‌ی هم‌مجموعه‌ها با ضرب $(xN)(yN)=xyN$.</dd>
+<dt>همریختی طبیعی</dt><dd>natural (canonical) homomorphism — $x\mapsto xN$، پوشا با هسته‌ی $N$.</dd>
+<dt>اپی‌مورفیسم</dt><dd>epimorphism — همریختی پوشا.</dd>
+<dt>خوش‌تعریف</dt><dd>well-defined — نتیجه به انتخاب نماینده بستگی ندارد.</dd>
+<dt>گروه کلاین</dt><dd>Klein four-group — گروه ۴عضوی که هر عضو غیرخنثی‌اش مرتبه‌ی ۲ دارد.</dd>
+<dt>مرکز</dt><dd>center $Z(G)$ — عضوهایی که با همه جابه‌جا می‌شوند.</dd>
+<dt>نرمال‌ساز</dt><dd>normalizer $N_G(S)$ — عضوهایی که $S$ را با مزدوج کردن ثابت نگه می‌دارند.</dd>
+<dt>مرکزساز</dt><dd>centralizer $C(a)$ — عضوهایی که با $a$ جابه‌جا می‌شوند.</dd>
+<dt>مزدوج</dt><dd>conjugate — عضو $xax^{-1}$.</dd>
+<dt>کلاس تزویج</dt><dd>conjugacy class $cl(a)$ — همه‌ی مزدوج‌های $a$.</dd>
+<dt>جابه‌جاگر</dt><dd>commutator — $aba^{-1}b^{-1}$؛ برابر $e$ است اگر و فقط اگر $ab=ba$.</dd>
+</dl>
+</section>
+</main>
+<script>
+window.PAGE_INIT=function(){
+ const gcd=ALG.gcd;
+ // U(15)/N cayley
+ (function(){const reps=[1,2,7,11],N=[1,4];const lab=['N','2N','7N','11N'];
+  const which=v=>reps.findIndex(r=>N.some(n=>(r*n)%15===v));
+  ALG.cayley(document.getElementById('cay15'),lab,(i,j)=>which((reps[i]*reps[j])%15),{e:0,sym:'∗'});})();
+ // U(n)/<h> widget
+ const un=document.getElementById('un'),uh=document.getElementById('uh'),uo=document.getElementById('uout'),ut=document.getElementById('utab');
+ function units(n){const u=[];for(let k=1;k<n;k++)if(gcd(k,n)===1)u.push(k);return u}
+ function fillH(){let n=Math.max(3,Math.min(60,+un.value||15));const U=units(n);const old=+uh.value;uh.innerHTML=U.map(k=>`<option value="${k}">${k}</option>`).join('');uh.value=U.includes(old)?old:(n===15?4:U[1]||1);draw()}
+ function draw(){const n=Math.max(3,Math.min(60,+un.value||15)),h=+uh.value;const U=units(n);
+  const N=[1];let p=h%n;while(p!==1){N.push(p);p=(p*h)%n}N.sort((a,b)=>a-b);
+  const reps=[],cos=[];const seen=new Set();for(const x of U){if(seen.has(x))continue;const c=N.map(m=>(x*m)%n).sort((a,b)=>a-b);c.forEach(v=>seen.add(v));reps.push(x);cos.push(c)}
+  const lab=reps.map(r=>r===1?'N':r+'N');const idx=v=>cos.findIndex(c=>c.includes(v));
+  const ord=reps.map(r=>{let k=1,v=r;while(!N.includes(v)){v=(v*r)%n;k++}return k});
+  let s=`U(${n}) = {${U.join(', ')}}   |U(${n})| = ${U.length}\nN = <${h}> = {${N.join(', ')}}   |N| = ${N.length}\n|G/N| = ${U.length}/${N.length} = ${reps.length}\n\n`;
+  cos.forEach((c,i)=>{s+=`${lab[i]} = {${c.join(', ')}}   order in G/N: ${ord[i]}\n`});
+  const cyc=ord.includes(reps.length);s+=`\nG/N is ${cyc?'cyclic':'NOT cyclic'}`+(reps.length===4&&!cyc?'  (Klein four-group)':'');
+  uo.textContent=s;
+  if(reps.length<=12)ALG.cayley(ut,lab,(i,j)=>idx((reps[i]*reps[j])%n),{e:0,sym:'∗'});else ut.innerHTML='<p>جدول برای بیش از ۱۲ کیسه نشان داده نمی‌شود.</p>';}
+ un.addEventListener('change',fillH);un.addEventListener('input',fillH);uh.addEventListener('change',draw);fillH();
+ // conjugacy widget
+ const comp=(p,q)=>q.map(i=>p[i]); // (p∘q)(i)=p(q(i))
+ const inv=p=>{const r=[];p.forEach((v,i)=>r[v]=i);return r};
+ function cyc(p){const seen=[],out=[];for(let i=0;i<p.length;i++){if(seen[i]||p[i]===i)continue;let c=[],j=i;while(!seen[j]){seen[j]=1;c.push(j+1);j=p[j]}out.push('('+c.join(' ')+')')}return out.join('')||'e'}
+ function S3(){const L=[[0,1,2],[1,0,2],[0,2,1],[2,1,0],[1,2,0],[2,0,1]];return L.map(p=>({p,name:cyc(p)}))}
+ function D8(){const r=[1,2,3,0],s=[0,3,2,1],e=[0,1,2,3];const out=[];let rk=e;const nm=['e','r','r²','r³'];
+  for(let k=0;k<4;k++){out.push({p:rk,name:nm[k]});rk=comp(r,rk)}
+  rk=e;for(let k=0;k<4;k++){out.push({p:comp(rk,s),name:(k?nm[k]:'')+'s'});rk=comp(r,rk)}return out}
+ const cg=document.getElementById('cg'),cb=document.getElementById('cbtns'),co=document.getElementById('cout');let G=[],sel=0;
+ const key=p=>p.join(',');
+ function show(){const a=G[sel].p;const cl=new Set(),C=new Set();
+  G.forEach(x=>{const c=comp(comp(x.p,a),inv(x.p));cl.add(key(c));if(key(comp(x.p,a))===key(comp(a,x.p)))C.add(key(x.p))});
+  [...cb.children].forEach((b,i)=>{const k=key(G[i].p);b.className='elbtn'+(i===sel?' on':'')+(cl.has(k)&&i!==sel?' cl':'')+(C.has(k)?' cz':'')});
+  const nm=k=>G.find(x=>key(x.p)===k).name;
+  const Z=G.filter(x=>G.every(y=>key(comp(x.p,y.p))===key(comp(y.p,x.p)))).map(x=>x.name);
+  co.textContent=`a = ${G[sel].name}\ncl(a) = {${[...cl].map(nm).join(', ')}}   |cl(a)| = ${cl.size}\nC(a)  = {${[...C].map(nm).join(', ')}}   |C(a)| = ${C.size}\n|cl(a)| · |C(a)| = ${cl.size} · ${C.size} = ${cl.size*C.size} = |G|\nZ(G) = {${Z.join(', ')}}`;}
+ function build(){G=cg.value==='S3'?S3():D8();sel=1;cb.innerHTML='';G.forEach((x,i)=>{const b=document.createElement('button');b.className='elbtn';b.textContent=x.name;b.onclick=()=>{sel=i;show()};cb.appendChild(b)});show()}
+ cg.addEventListener('change',build);build();
+};
+</script>
+</body></html>

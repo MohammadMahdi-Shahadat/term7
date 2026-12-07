@@ -1,0 +1,687 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>جلسه ۳ · توان در گروه، کواترنیون، گروه جایگشت‌ها، محک‌های گروه بودن و زیرگروه</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css"><link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/katex/katex.min.js"></script><script defer src="assets/katex/auto-render.min.js"></script><script defer src="assets/app.js"></script>
+</head>
+<body data-session="3">
+<main>
+<section class="hero">
+  <div class="kicker">جلسه‌ی ۳ کلاس · جزوه‌ی ۳</div>
+  <h1>توان در گروه، کواترنیون، گروه جایگشت‌ها، محک‌های گروه بودن و زیرگروه</h1>
+  <p class="lead">این جلسه پنج قدم برمی‌دارد، درست به ترتیب جزوه‌ی کلاس: اول یاد می‌گیریم «چند بار پشت سر هم ضرب کردن» یعنی چه و توان (حتی توان منفی) را در گروه تعریف می‌کنیم. بعد دو گروه مهم و «ناآبلی» را می‌شناسیم: <b>گروه کواترنیون</b> $Q_8$ که فقط ۸ عضو دارد ولی در آن $ij\neq ji$، و <b>گروه جایگشت‌ها</b> $S(X)$ که همه‌ی «جابه‌جاکردن‌های» یک مجموعه است. سپس دو <b>محک</b> می‌بینیم که به ما می‌گوید یک نیم‌گروه کِی گروه است: «هر معادله‌ی $ax=b$ و $ya=b$ جواب دارد» و، اگر نیم‌گروه متناهی باشد، «قوانین حذف برقرارند». در آخر با <b>زیرگروه</b> آشنا می‌شویم: گروهی کوچک‌تر که داخل گروهی بزرگ‌تر زندگی می‌کند.</p>
+  <div class="meta"><span>⏱ زمان پیشنهادی: ۱۵۰ تا ۱۸۰ دقیقه</span><span>📒 منبع: جزوه‌ی جلسه‌ی ۳ کلاس دکتر پورنکی (+ فصل‌های ۲، ۳ و ۴ کتاب)</span></div>
+  <div class="goals"><b>بعد از این جلسه باید بتوانی:</b><ul>
+    <li>ضرب چندتایی $a_1\cdots a_n$ و توان $a^n$ (برای هر $n\in\mathbb{Z}$) را دقیق تعریف کنی و قانون‌های $a^na^m=a^{n+m}$ و $(a^n)^m=a^{nm}$ را ثابت کنی؛</li>
+    <li>با نماد جمعی راحت باشی: $a^{-1}\to -a$، $a^n\to na$، $e\to 0$؛</li>
+    <li>در $Q_8$ هر ضربی را سریع حساب کنی و تعریف ماتریسی آن را بدانی؛</li>
+    <li>ثابت کنی $S(X)$ گروه است، $|S(X)|=|X|!$ و برای $|X|\ge 3$ آبلی نیست؛ و بگویی چرا توابع پیوسته‌ی $\mathbb{R}\to\mathbb{R}$ با ترکیب گروه نیستند؛</li>
+    <li>دو محک «حل‌پذیری معادله‌ها» و «قوانین حذف در نیم‌گروه متناهی» را با اثبات کامل بنویسی و لازم بودن شرط‌هایشان را با مثال نشان دهی؛</li>
+    <li>زیرگروه، زیرگروه سره و زیرگروه بدیهی را تعریف کنی و ثابت کنی اشتراک دو زیرگروه، زیرگروه است.</li>
+  </ul></div>
+  <nav class="toc"></nav>
+</section>
+
+<!-- ================= 1 ================= -->
+<section id="s1"><h2><span class="num">۱</span> شهود: تکرار یک حرکت، و حرکت‌هایی که ترتیبشان مهم است</h2>
+<div class="box story"><div class="bt">📖 داستان پله‌ها و کارت‌ها</div>
+<p>فرض کن روی یک پلکان ایستاده‌ای و حرکت $a$ یعنی «یک پله بالا رفتن». سه بار پشت سر هم انجام دادنش را می‌نویسیم $a\cdot a\cdot a=a^3$. «یک پله پایین رفتن» همان وارون است: $a^{-1}$. حالا $a^{-3}$ یعنی سه پله پایین. «هیچ کاری نکردن» همان $e=a^0$ است. پس توان در گروه یعنی «یک حرکت را چند بار تکرار کن؛ اگر توان منفی است، حرکت برعکس را تکرار کن». واضح است که «۵ پله بالا و بعد ۲ پله پایین» همان «۳ پله بالا» است؛ این همان قانون $a^5a^{-2}=a^{3}$ است.</p>
+<p>حالا یک دسته کارت را در نظر بگیر. «کارت اول و دوم را جابه‌جا کن» یک حرکت است و «کارت آخر را بگذار اول» یک حرکت دیگر. اگر این دو حرکت را به دو ترتیب مختلف انجام دهی، معمولاً به دو چیدمان متفاوت می‌رسی! این دنیای <b>ناآبلی</b> است: ترتیب انجام کارها مهم است. گروه جایگشت‌ها $S(X)$ دقیقاً همین «همه‌ی بُر زدن‌های ممکن» است.</p>
+</div>
+<figure class="fig">
+<svg viewBox="0 0 340 150" width="100%" role="img" aria-label="توان‌ها روی پلکان">
+  <line x1="20" y1="120" x2="320" y2="120" stroke="var(--line)" stroke-width="2"/>
+  <g font-size="13" text-anchor="middle" fill="var(--ink)">
+    <circle cx="40" cy="120" r="14" fill="var(--paper)" stroke="var(--rose)" stroke-width="2"/><text x="40" y="125">a⁻³</text>
+    <circle cx="85" cy="120" r="14" fill="var(--paper)" stroke="var(--rose)" stroke-width="2"/><text x="85" y="125">a⁻²</text>
+    <circle cx="130" cy="120" r="14" fill="var(--paper)" stroke="var(--rose)" stroke-width="2"/><text x="130" y="125">a⁻¹</text>
+    <circle cx="175" cy="120" r="16" fill="var(--accent)" stroke="var(--accent)" stroke-width="2"/><text x="175" y="125" fill="#fff">e</text>
+    <circle cx="220" cy="120" r="14" fill="var(--paper)" stroke="var(--teal)" stroke-width="2"/><text x="220" y="125">a</text>
+    <circle cx="265" cy="120" r="14" fill="var(--paper)" stroke="var(--teal)" stroke-width="2"/><text x="265" y="125">a²</text>
+    <circle cx="310" cy="120" r="14" fill="var(--paper)" stroke="var(--teal)" stroke-width="2"/><text x="310" y="125">a³</text>
+  </g>
+  <defs><marker id="m1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--teal)"/></marker>
+  <marker id="m2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--rose)"/></marker></defs>
+  <path d="M178,100 Q200,70 218,100" fill="none" stroke="var(--teal)" stroke-width="2" marker-end="url(#m1)"/>
+  <path d="M223,100 Q245,70 263,100" fill="none" stroke="var(--teal)" stroke-width="2" marker-end="url(#m1)"/>
+  <path d="M268,100 Q290,70 308,100" fill="none" stroke="var(--teal)" stroke-width="2" marker-end="url(#m1)"/>
+  <path d="M172,100 Q150,70 132,100" fill="none" stroke="var(--rose)" stroke-width="2" marker-end="url(#m2)"/>
+  <path d="M127,100 Q105,70 87,100" fill="none" stroke="var(--rose)" stroke-width="2" marker-end="url(#m2)"/>
+  <path d="M82,100 Q60,70 42,100" fill="none" stroke="var(--rose)" stroke-width="2" marker-end="url(#m2)"/>
+  <text x="245" y="40" font-size="13" text-anchor="middle" fill="var(--teal)">ضرب در a</text>
+  <text x="105" y="40" font-size="13" text-anchor="middle" fill="var(--rose)">ضرب در a⁻¹</text>
+</svg>
+<figcaption>توان مثبت یعنی تکرار $a$، توان منفی یعنی تکرار $a^{-1}$، و $a^0=e$ نقطه‌ی شروع است.</figcaption>
+</figure>
+<div class="box idea"><div class="bt">💡 نقشه‌ی این جلسه (به ترتیب جزوه)</div>
+<ol>
+<li>ضرب چندتایی و توان در گروه (و نماد جمعی).</li>
+<li>مثال‌های تازه از گروه: کواترنیون $Q_8$؛ چرا توابع پیوسته گروه نیستند؛ گروه جایگشت‌ها $S(X)$؛ جدول «متناهی/آبلی».</li>
+<li>محک‌های گروه بودن یک نیم‌گروه: محک ① (جلسه‌ی قبل)، محک ② (معادله‌ها)، محک ③ (قوانین حذف در حالت متناهی) و لازم بودن شرط‌ها.</li>
+<li>زیرگروه‌ها: تعریف، سره، بدیهی، مثال‌ها و سؤال اشتراک.</li>
+</ol></div>
+</section>
+
+<!-- ================= 2 ================= -->
+<section id="s2"><h2><span class="num">۲</span> ضرب چندتایی و توان در گروه</h2>
+<p>در یک نیم‌گروه، عمل دوتایی است: هر بار فقط <b>دو</b> عضو را در هم ضرب می‌کنیم. پس عبارتی مثل $a_1\cdot a_2\cdot a_3$ در نگاه اول معنی ندارد؛ باید بگوییم اول کدام دو را ضرب کنیم. جزوه آن را این‌طور (بازگشتی) تعریف می‌کند:</p>
+<div class="box def"><div class="bt">تعریف (ضرب $n$تایی)</div>
+<p>اگر $S$ یک نیم‌گروه باشد و $a_1,\dots,a_n\in S$، آنگاه $a_1\cdot a_2\cdots a_n$ را چنین تعریف می‌کنیم:</p>
+$$n=3:\quad a_1a_2a_3:=(a_1a_2)a_3,\qquad n>3:\quad a_1\cdots a_{n-1}a_n:=(a_1\cdots a_{n-1})\,a_n .$$
+</div>
+<p><b>یعنی چه؟</b> همیشه از چپ شروع کن: اول دو تای اول، بعد حاصل را در سومی، بعد در چهارمی و… . چون عمل شرکت‌پذیر است، هر جای دیگری هم که پرانتز بگذاری همین جواب را می‌گیری (مثلاً $(a_1a_2)(a_3a_4)=((a_1a_2)a_3)a_4$ مستقیم از شرکت‌پذیری)؛ به همین دلیل از این به بعد پرانتز را اصلاً نمی‌نویسیم.</p>
+
+<div class="box def"><div class="bt">قرارداد (توان $n$ام)</div>
+<p>فرض کنیم $G$ یک گروه با عضو خنثی $e$ باشد و $a\in G$. تعریف می‌کنیم:</p>
+$$a^n:=\begin{cases}\underbrace{a\cdot a\cdots a}_{n\ \text{times}} & n\in\mathbb{N}\\[4pt] e & n=0\\[4pt] \underbrace{a^{-1}\cdot a^{-1}\cdots a^{-1}}_{-n\ \text{times}} & -n\in\mathbb{N}\end{cases}$$
+<p>به $a^n$ «توان $n$ام $a$» می‌گوییم (در سطر آخر $-n$ مثبت است و $a^{-1}$ را $-n$ بار در خودش ضرب کرده‌ایم).</p>
+</div>
+<div class="box ex"><div class="bt">مثال‌های کوچک</div>
+<ul>
+<li>در $(\mathbb{R}\setminus\{0\},\cdot)$ با $a=2$: $a^3=8$، $a^0=1$، $a^{-2}=\tfrac12\cdot\tfrac12=\tfrac14$. همان توان معمولی!</li>
+<li>در $Q_8$ (بخش بعد) با $a=i$: $i^2=-1$، $i^3=-i$، $i^4=1$، $i^{-1}=-i$.</li>
+<li>تذکر: در یک <b>نیم‌گروه</b> فقط $a^n$ با $n\ge 1$ معنی دارد؛ $a^0$ و توان منفی نیاز به خنثی و وارون دارند.</li>
+</ul></div>
+
+<div class="box thm"><div class="bt">قانون‌های توان (گزاره‌ی ۴.۳ کتاب)</div>
+<p>برای هر $a\in G$ و هر $m,n\in\mathbb{Z}$:</p>
+<p>(الف) $a^n\,a^m=a^{n+m}$ &nbsp;&nbsp;&nbsp; (ب) $(a^n)^m=a^{nm}$.</p>
+<p>جزوه می‌گوید «می‌توان به سهولت نشان داد»؛ اثبات کامل را در <a href="#p1">تمرین کلاس ۱</a> نوشته‌ایم.</p>
+</div>
+<div class="box warn"><div class="bt">⚠ ولی این یکی همیشه درست نیست</div>
+<p>$(ab)^n=a^nb^n$ فقط وقتی تضمین شده است که $ab=ba$. مثلاً در $Q_8$: $(ij)^2=k^2=-1$ ولی $i^2j^2=(-1)(-1)=1$.</p></div>
+
+<h3>نماد جمعی</h3>
+<p>وقتی عمل گروه را با $+$ نشان می‌دهیم (مثل $(\mathbb{Z},+)$)، همه‌چیز «ترجمه» می‌شود. این جدول را جزوه داخل یک ابر کشیده است:</p>
+<div class="tablewrap"><table>
+<tr><th>نماد ضربی ($\cdot$)</th><th>نماد جمعی ($+$)</th><th>به زبان ساده</th></tr>
+<tr><td>$a^{-1}$</td><td>$-a$</td><td>قرینه</td></tr>
+<tr><td>$e$ یا $1$</td><td>$0$</td><td>عضو خنثی</td></tr>
+<tr><td>$ab^{-1}$</td><td>$a-b$</td><td>تفریق</td></tr>
+<tr><td>$a^n$</td><td>$na$</td><td>$n$ بار $a$ را با خودش جمع کن</td></tr>
+<tr><td>$a^{-n}$</td><td>$-na$</td><td>$n$ بار $-a$ را جمع کن</td></tr>
+</table></div>
+<p>با این ترجمه، قانون‌های توان در نماد جمعی می‌شوند $na+ma=(n+m)a$ و $m(na)=(mn)a$.</p>
+</section>
+
+<!-- ================= 3 ================= -->
+<section id="s3"><h2><span class="num">۳</span> گروه کواترنیون $Q_8$ (چهارگان)</h2>
+<div class="box def"><div class="bt">تعریف (نسخه‌ی کلاس)</div>
+$$Q_8=\{\pm1,\ \pm i,\ \pm j,\ \pm k\}$$
+<p>با ضربی که با این قاعده‌ها ساخته می‌شود:</p>
+<ul>
+<li>$i^2=j^2=k^2=-1$؛</li>
+<li>برای هر $x\in Q_8$: $1\cdot x=x\cdot 1=x$؛</li>
+<li>علامت‌ها مثل اعداد حقیقی ضرب می‌شوند: برای $x,y\in\{1,i,j,k\}$ و $\varepsilon_1,\varepsilon_2\in\{1,-1\}$: $(\varepsilon_1x)(\varepsilon_2y)=(\varepsilon_1\varepsilon_2)(xy)$؛</li>
+<li>$ij=k$ و $ji=-k$؛ &nbsp; $jk=i$ و $kj=-i$؛ &nbsp; $ki=j$ و $ik=-j$.</li>
+</ul>
+</div>
+<figure class="fig">
+<svg viewBox="0 0 300 220" width="100%" role="img" aria-label="دایره‌ی i j k">
+  <defs><marker id="q1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--accent)"/></marker></defs>
+  <circle cx="150" cy="110" r="70" fill="none" stroke="var(--line)" stroke-width="2" stroke-dasharray="4 4"/>
+  <path d="M168,44 A70,70 0 0 1 214,140" fill="none" stroke="var(--accent)" stroke-width="2.5" marker-end="url(#q1)"/>
+  <path d="M196,166 A70,70 0 0 1 104,166" fill="none" stroke="var(--accent)" stroke-width="2.5" marker-end="url(#q1)"/>
+  <path d="M86,140 A70,70 0 0 1 132,44" fill="none" stroke="var(--accent)" stroke-width="2.5" marker-end="url(#q1)"/>
+  <g font-size="18" text-anchor="middle" font-weight="700">
+  <circle cx="150" cy="40" r="17" fill="var(--paper)" stroke="var(--teal)" stroke-width="2"/><text x="150" y="46" fill="var(--ink)">i</text>
+  <circle cx="211" cy="145" r="17" fill="var(--paper)" stroke="var(--teal)" stroke-width="2"/><text x="211" y="151" fill="var(--ink)">j</text>
+  <circle cx="89" cy="145" r="17" fill="var(--paper)" stroke="var(--teal)" stroke-width="2"/><text x="89" y="151" fill="var(--ink)">k</text>
+  </g>
+  <text x="150" y="105" font-size="13" text-anchor="middle" fill="var(--teal)">در جهت فلش: +</text>
+  <text x="150" y="125" font-size="13" text-anchor="middle" fill="var(--rose)">خلاف جهت: −</text>
+  <text x="150" y="212" font-size="12" text-anchor="middle" fill="var(--ink)">ij = k ، jk = i ، ki = j</text>
+</svg>
+<figcaption>شکل جزوه برای به‌خاطر سپردن: اگر در جهت فلش حرکت کنی (مثلاً $i$ سپس $j$)، حاصل سومی با علامت مثبت است: $ij=k$. خلاف جهت فلش، علامت منفی: $ji=-k$.</figcaption>
+</figure>
+<p><b>یعنی چه؟</b> برای ضرب دو عضو: علامت‌ها را جدا ضرب کن، «حروف» را با دایره ضرب کن. جزوه چند نمونه حساب کرده است (حل گام‌به‌گام همه در <a href="#p2">تمرین کلاس ۲</a>):</p>
+<div class="box ex"><div class="bt">مثال‌های جزوه</div>
+$$(-1)(-k)=(-1)(-1)k=k,\qquad kj=-i,\qquad i(-i)=1,$$
+$$(-k)(-k)=-1,\qquad i(-k)\,j(-j)=j,\qquad k^2(-k)=k.$$
+</div>
+<div class="box idea"><div class="bt">خنثی، وارون، شرکت‌پذیری</div>
+<ul>
+<li><b>عضو خنثی:</b> $1$.</li>
+<li><b>عضو وارون:</b> برای $x\in\{\pm i,\pm j,\pm k\}$ داریم $x^{-1}=-x$ (مثلاً $i(-i)=-i^2=1$)؛ برای $x=\pm1$ داریم $x^{-1}=x$ (چون $1\cdot1=1$ و $(-1)(-1)=1$).</li>
+<li><b>عمل بودن:</b> با کشیدن جدول (جدول کیلی) می‌بینیم حاصل هر ضرب دوباره در $Q_8$ است ✓.</li>
+<li><b>شرکت‌پذیری:</b> ✓ — اما بررسی حالت‌به‌حالت آن طاقت‌فرساست ($8^3=512$ حالت!). راه تمیز آن تعریف دقیق‌تر زیر است.</li>
+</ul></div>
+<div class="box warn"><div class="bt">⚠ نکته‌ی جزوه</div>
+<p>البته تعریف دقیقِ $Q_8$ به صورت جدول کیلی است و عباراتی مثل $-x=(-1)(x)$ صرفاً نمادگذاری‌اند؛ «$-$» در اینجا تفریق اعداد نیست، بلکه بخشی از نام عضو است.</p></div>
+
+<div class="widget"><div class="wt">🔬 جدول ضرب $Q_8$ (روی هر خانه برو)</div>
+<p>سطر = عضو سمت چپ، ستون = عضو سمت راست. خانه‌های خنثی رنگی‌اند؛ ببین هر سطر و هر ستون دقیقاً یک بار $1$ دارد (هر عضو وارون دارد) و جدول نسبت به قطر متقارن نیست (ناآبلی).</p>
+<div id="q8tab"></div>
+<div class="out" id="q8out">روی یک خانه برو تا حاصل‌ضرب را ببینی.</div>
+</div>
+
+<h3>تعریف دقیق‌تر: ماتریس‌ها</h3>
+<div class="box def"><div class="bt">تعریف ماتریسی $Q_8$</div>
+<p>در ماتریس‌های $2\times 2$ با درایه‌های مختلط (که $i^2=-1$ عدد مختلط است) قرار می‌دهیم:</p>
+$$E=\begin{bmatrix}1&amp;0\\0&amp;1\end{bmatrix},\quad I=\begin{bmatrix}i&amp;0\\0&amp;-i\end{bmatrix},\quad J=\begin{bmatrix}0&amp;1\\-1&amp;0\end{bmatrix},\quad K=\begin{bmatrix}0&amp;i\\i&amp;0\end{bmatrix}$$
+$$Q_8=\{E,-E,I,-I,J,-J,K,-K\}$$
+<p>و نام‌گذاری می‌کنیم: $1:=E,\ i:=I,\ j:=J,\ k:=K$ و $-1:=-E$ و… . حالا خواص $Q_8$ (گروه بودن و ویژگی‌هایش) به راحتی با ضرب ماتریسی ثابت می‌شود (<a href="#p3">تمرین کلاس ۳</a>).</p>
+</div>
+<p>مزیت بزرگ این تعریف: <b>شرکت‌پذیری مجانی است</b>، چون ضرب ماتریس‌ها شرکت‌پذیر است. دیگر لازم نیست ۵۱۲ حالت را بررسی کنیم.</p>
+</section>
+
+<!-- ================= 4 ================= -->
+<section id="s4"><h2><span class="num">۴</span> چرا توابع پیوسته با ترکیب، گروه نیستند؟</h2>
+<p>جزوه می‌پرسد: چرا $(T,\circ)$ گروه نیست، که در آن</p>
+$$T=\{f:\mathbb{R}\to\mathbb{R}\ \mid\ f \text{ continuous}\}$$
+<p>و عمل، ترکیب توابع است؟ (ترکیب دو تابع پیوسته پیوسته است و ترکیب توابع شرکت‌پذیر است، پس $T$ نیم‌گروه است.)</p>
+<ul>
+<li><b>عضو خنثی وجود دارد:</b> تابع همانی $I_x$ (یعنی $I_x(x)=x$). هم خنثی چپ است و هم خنثی راست: $I_x\circ f=f\circ I_x=f$.</li>
+<li><b>وارون؟</b> اگر می‌توانستیم ثابت کنیم برای هر $f$ توابع $g$ و $h$ هست که $f\circ g=I_x$ و $h\circ f=I_x$، کار تمام بود. ولی $f\circ g=I_x$ ایجاب می‌کند $f$ <b>پوشا</b> باشد و $h\circ f=I_x$ ایجاب می‌کند $f$ <b>یک‌به‌یک</b> باشد؛ و شاید $f$ پوشا یا یک‌به‌یک نباشد (شاید برد $f$ برابر $\mathbb{R}$ نباشد). پس با قطعیت می‌توان گفت: عضو وارون (برای همه) وجود ندارد.</li>
+</ul>
+<figure class="fig">
+<svg viewBox="0 0 340 170" width="100%" role="img" aria-label="تابع ثابت و تابع نمایی">
+  <line x1="10" y1="120" x2="160" y2="120" stroke="var(--line)" stroke-width="1.5"/><line x1="85" y1="15" x2="85" y2="160" stroke="var(--line)" stroke-width="1.5"/>
+  <line x1="15" y1="120" x2="155" y2="120" stroke="var(--rose)" stroke-width="3"/>
+  <text x="85" y="150" font-size="12" text-anchor="middle" fill="var(--ink)">f(x)=0 : یک‌به‌یک نیست</text>
+  <line x1="180" y1="120" x2="330" y2="120" stroke="var(--line)" stroke-width="1.5"/><line x1="255" y1="15" x2="255" y2="160" stroke="var(--line)" stroke-width="1.5"/>
+  <path d="M185,118 C230,116 245,108 255,100 C268,88 280,60 292,20" fill="none" stroke="var(--amber)" stroke-width="3"/>
+  <text x="255" y="150" font-size="12" text-anchor="middle" fill="var(--ink)">f(x)=eˣ : پوشا نیست</text>
+  <text x="85" y="30" font-size="12" text-anchor="middle" fill="var(--rose)">همه به 0 می‌روند</text>
+  <text x="300" y="70" font-size="12" text-anchor="middle" fill="var(--amber)">هرگز ≤ 0 نمی‌شود</text>
+</svg>
+<figcaption>دو عضو $T$ که وارون ترکیبی ندارند: تابع ثابت (یک‌به‌یک نیست) و تابع نمایی (پوشا نیست). اثبات دقیق در <a href="#p4">تمرین کلاس ۴</a>.</figcaption>
+</figure>
+<p>درس اصلی: برای اینکه توابع با ترکیب گروه بسازند، باید خودمان را به توابع <b>دوسویی</b> (یک‌به‌یک و پوشا) محدود کنیم. این ما را به بخش بعد می‌برد.</p>
+</section>
+
+<!-- ================= 5 ================= -->
+<section id="s5"><h2><span class="num">۵</span> گروه جایگشت‌ها $S(X)$</h2>
+<div class="box def"><div class="bt">تعریف</div>
+<p>فرض کنیم $X$ یک مجموعه‌ی ناتهی باشد. در این صورت</p>
+$$S(X)=\{f:X\to X\ \mid\ f \text{ is a bijection}\}$$
+<p>(یعنی $f$ یک‌به‌یک و پوشاست). عمل این گروه، <b>ترکیب توابع</b> است. هر عضو $S(X)$ را یک <b>جایگشت</b> $X$ می‌نامند.</p>
+</div>
+<div class="box thm"><div class="bt">حکم</div>
+<p>$(S(X),\circ)$ واقعاً یک گروه است. اگر $X$ متناهی باشد، مرتبه‌ی آن $|S(X)|=|X|!$ است.</p>
+<details class="proof"><summary>اثبات (خلاصه‌ی جزوه؛ نسخه‌ی کامل در تمرین کلاس ۵)</summary><div class="inner">
+<p><b>عمل بودن:</b> اگر $f,g\in S(X)$ آنگاه $f\circ g$ هم دوسویی است، پس $f\circ g\in S(X)$ ✓.</p>
+<p><b>شرکت‌پذیری:</b> چون ترکیب توابع شرکت‌پذیر است ✓.</p>
+<p><b>خنثی:</b> تابع همانی $I_X$ که دوسویی است ✓.</p>
+<p><b>وارون:</b> وارون $f\in S(X)$ عبارت است از تابع وارون آن، یعنی $f^{-1}$، که خودش دوسویی است و $f\circ f^{-1}=f^{-1}\circ f=I_X$ ✓.<span class="qed">∎</span></p>
+</div></details>
+</div>
+<h3>آیا $S(X)$ آبلی است؟</h3>
+<p><b>حالت $|X|=2$:</b> اگر $X=\{a,b\}$، فقط دو تابع دوسویی داریم: همانی $g$ ($g(a)=a,\ g(b)=b$) و جابه‌جاکننده‌ی $f$ ($f(a)=b,\ f(b)=a$). هر دو تابع با هم و با خودشان جابه‌جا می‌شوند، پس آبلی است ✓. در واقع جزوه نکته‌ی کلی‌تری دارد:</p>
+<div class="box thm"><div class="bt">نکته (جزوه)</div>
+<p>هر گروه ۲ عضوی آبلی است.</p>
+<details class="proof"><summary>اثبات</summary><div class="inner">
+<p>گروه ۲ عضوی را $\{e,a\}$ بگیر. برای آبلی بودن باید برای هر دو عضو $x,y$ داشته باشیم $xy=yx$. اگر $x=y$ چیزی برای ثابت کردن نیست ($aa=aa$ و $ee=ee$). تنها جفت متمایز $\{e,a\}$ است و $ea=ae=a$ چون $e$ خنثی است. پس گروه آبلی است.<span class="qed">∎</span></p>
+</div></details></div>
+<p><b>حالت $|X|\ge 3$:</b> حالا می‌خواهیم ثابت کنیم $S(X)$ <b>آبلی نیست</b>. چون $|X|\ge3$، سه عضو متمایز $a,b,c\in X$ وجود دارند. دو تابع زیر را در نظر می‌گیریم:</p>
+<div class="tablewrap"><table>
+<tr><th>$f:X\to X$</th><th>$g:X\to X$</th></tr>
+<tr><td>$a\mapsto b$</td><td>$a\mapsto b$</td></tr>
+<tr><td>$b\mapsto a$</td><td>$b\mapsto c$</td></tr>
+<tr><td>$y\mapsto y$ برای هر $y$ به جز $a,b$</td><td>$c\mapsto a$</td></tr>
+<tr><td></td><td>$y\mapsto y$ برای هر $y$ به جز $a,b,c$</td></tr>
+</table></div>
+<p>هر دو دوسویی‌اند، پس $f,g\in S(X)$. حال</p>
+$$(f\circ g)(c)=f(g(c))=f(a)=b,\qquad (g\circ f)(c)=g(f(c))=g(c)=a.$$
+<p>چون $a\ne b$، پس $f\circ g\ne g\circ f$؛ پس $S(X)$ آبلی نیست.</p>
+<figure class="fig">
+<svg viewBox="0 0 340 200" width="100%" role="img" aria-label="f و g روی a b c">
+  <defs><marker id="pa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--rose)"/></marker>
+  <marker id="pb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--teal)"/></marker></defs>
+  <g font-size="14" text-anchor="middle" fill="var(--ink)">
+  <text x="85" y="20" fill="var(--rose)" font-weight="700">f∘g : c ↦ b</text>
+  <text x="255" y="20" fill="var(--teal)" font-weight="700">g∘f : c ↦ a</text>
+  <!-- left: c -g-> a -f-> b -->
+  <circle cx="30" cy="60" r="14" fill="var(--paper)" stroke="var(--accent)" stroke-width="2"/><text x="30" y="65">c</text>
+  <circle cx="85" cy="110" r="14" fill="var(--paper)" stroke="var(--accent)" stroke-width="2"/><text x="85" y="115">a</text>
+  <circle cx="140" cy="160" r="14" fill="var(--paper)" stroke="var(--accent)" stroke-width="2"/><text x="140" y="165">b</text>
+  <line x1="40" y1="70" x2="74" y2="100" stroke="var(--teal)" stroke-width="2" marker-end="url(#pb)"/><text x="45" y="98" font-size="12" fill="var(--teal)">g</text>
+  <line x1="95" y1="120" x2="129" y2="150" stroke="var(--rose)" stroke-width="2" marker-end="url(#pa)"/><text x="100" y="148" font-size="12" fill="var(--rose)">f</text>
+  <!-- right: c -f-> c -g-> a -->
+  <circle cx="200" cy="60" r="14" fill="var(--paper)" stroke="var(--accent)" stroke-width="2"/><text x="200" y="65">c</text>
+  <circle cx="255" cy="110" r="14" fill="var(--paper)" stroke="var(--accent)" stroke-width="2"/><text x="255" y="115">c</text>
+  <circle cx="310" cy="160" r="14" fill="var(--paper)" stroke="var(--accent)" stroke-width="2"/><text x="310" y="165">a</text>
+  <line x1="210" y1="70" x2="244" y2="100" stroke="var(--rose)" stroke-width="2" marker-end="url(#pa)"/><text x="215" y="98" font-size="12" fill="var(--rose)">f</text>
+  <line x1="265" y1="120" x2="299" y2="150" stroke="var(--teal)" stroke-width="2" marker-end="url(#pb)"/><text x="270" y="148" font-size="12" fill="var(--teal)">g</text>
+  </g>
+</svg>
+<figcaption>دنبال کردن $c$: در $f\circ g$ اول $g$ اثر می‌کند ($c\to a$) بعد $f$ ($a\to b$)؛ در $g\circ f$ اول $f$ ($c\to c$) بعد $g$ ($c\to a$). نتیجه‌ها فرق دارند.</figcaption>
+</figure>
+<div class="widget"><div class="wt">🔬 ترکیب دو جایگشت از $\{a,b,c\}$</div>
+<p>دو جایگشت انتخاب کن و $f\circ g$ و $g\circ f$ را مقایسه کن (هر جایگشت به صورت «تصویر $a$، تصویر $b$، تصویر $c$» نوشته شده است).</p>
+<div class="ctl">$f=$ <select id="pf"></select> &nbsp; $g=$ <select id="pg"></select></div>
+<div class="out" id="pout"></div>
+</div>
+
+<h3>جدول جزوه: متناهی؟ آبلی؟</h3>
+<div class="tablewrap"><table>
+<tr><th>مثال</th><th>متناهی</th><th>آبلی</th></tr>
+<tr><td>$(\mathbb{Z},+)$</td><td>✗</td><td>✓</td></tr>
+<tr><td>$Q_8$ یا $S(X)$ (با $X$ متناهی و $|X|\ge3$)</td><td>✓</td><td>✗</td></tr>
+<tr><td>$SL_n(\mathbb{R})$ یا $GL_n(\mathbb{R})$ (با $n\ge2$)</td><td>✗</td><td>✗</td></tr>
+<tr><td>$U(n)$ یا $\mathbb{Z}_n$</td><td>✓</td><td>✓</td></tr>
+</table></div>
+<p>یعنی هر چهار ترکیب «متناهی/نامتناهی» و «آبلی/ناآبلی» واقعاً رخ می‌دهد. توجیه هر خانه در <a href="#p7">تمرین کلاس ۷</a>.</p>
+</section>
+
+<!-- ================= 6 ================= -->
+<section id="s6"><h2><span class="num">۶</span> محک‌هایی برای گروه بودن یک نیم‌گروه</h2>
+<p>سؤال: یک نیم‌گروه (مجموعه با عمل شرکت‌پذیر) داریم. کِی گروه است؟ تعریف می‌گوید «خنثی + وارون». ولی گاهی چک کردن شرط‌های دیگر راحت‌تر است. جزوه سه محک می‌آورد.</p>
+<div class="box thm"><div class="bt">محک ① (گزاره‌ی جلسه‌ی قبل؛ گزاره‌ی ۲.۳ کتاب با «راست»)</div>
+<p>اگر نیم‌گروه $S$ یک <b>خنثی راست</b> $e$ داشته باشد ($ae=a$ برای هر $a$) و هر عضو $a$ یک <b>وارون راست</b> نسبت به همین $e$ داشته باشد ($ab=e$ برای یک $b$)، آنگاه $S$ گروه است. (همین حکم با «چپ» به جای «راست» هم درست است، ولی نمی‌شود یکی را چپ و دیگری را راست گرفت.)</p>
+</div>
+
+<div class="box thm"><div class="bt">محک ② — قضیه</div>
+<p>نیم‌گروه $S$ یک گروه است اگر و فقط اگر به ازای هر $a,b\in S$، هر دو معادله‌ی</p>
+$$ax=b\qquad\text{and}\qquad ya=b$$
+<p>در $S$ دارای جواب باشند.</p>
+<details class="proof"><summary>اثبات</summary><div class="inner">
+<p><b>(⇐ از گروه به معادله‌ها):</b> اگر $S$ گروه باشد، $x=a^{-1}b$ جواب معادله‌ی $ax=b$ است، چون $a(a^{-1}b)=(aa^{-1})b=eb=b$؛ و $y=ba^{-1}$ جواب معادله‌ی $ya=b$ است، چون $(ba^{-1})a=b(a^{-1}a)=be=b$.</p>
+<p><b>(⇒ از معادله‌ها به گروه):</b></p>
+<p><i>گام ۱: پیدا کردن عضو خنثی.</i> فرض کنیم $a\in S$ دلخواه (ولی ثابت) باشد. می‌دانیم $ax=a$ جواب دارد؛ جواب را $e$ در نظر می‌گیریم: $ae=a$.</p>
+<p><i>ادعا:</i> $e$ همان عضو خنثی راست است، یعنی برای هر $b\in S$: $be=b$.</p>
+<p><i>اثبات ادعا:</i> $b\in S$ دلخواه را بگیر. می‌دانیم $ya=b$ دارای جوابی مثل $c$ است: $ca=b$. پس</p>
+$$be=(ca)e=c(ae)=ca=b.$$
+<p>پس $e$ عضو خنثی راست است.</p>
+<p><i>گام ۲: وارون راست.</i> برای هر $b\in S$، طبق فرض معادله‌ی $bx=e$ دارای جواب است؛ این جواب، همان عضو وارون راست $b$ است.</p>
+<p><i>گام ۳:</i> پس طبق محک ①، نیم‌گروه ذکرشده یک گروه است.<span class="qed">∎</span></p>
+</div></details>
+</div>
+<div class="box thm"><div class="bt">نکته: قوانین حذف در گروه</div>
+<p>در هر گروهی مثل $G$، قوانین حذف برقرار است:</p>
+<p>(الف) $ac=ab\ \Rightarrow\ c=b$ (حذف از چپ) &nbsp;&nbsp;&nbsp; (ب) $ca=ba\ \Rightarrow\ c=b$ (حذف از راست).</p>
+<details class="proof"><summary>اثبات</summary><div class="inner">
+<p>(الف) دو طرف را از چپ در $a^{-1}$ ضرب می‌کنیم: $a^{-1}(ac)=a^{-1}(ab)$، پس $(a^{-1}a)c=(a^{-1}a)b$، یعنی $ec=eb$ و $c=b$.</p>
+<p>(ب) دو طرف را از راست در $a^{-1}$ ضرب می‌کنیم: $(ca)a^{-1}=(ba)a^{-1}$، پس $c(aa^{-1})=b(aa^{-1})$ و $c=b$.<span class="qed">∎</span></p>
+</div></details></div>
+
+<div class="box thm"><div class="bt">محک ③ — قضیه (مسئله‌ی ۱۰ فصل ۳ کتاب)</div>
+<p>فرض کنیم $S$ یک نیم‌گروه <b>متناهی</b> است. در این صورت $S$ یک گروه است اگر و فقط اگر قوانین حذف (از چپ و از راست) در $S$ برقرار باشند.</p>
+<details class="proof"><summary>اثبات</summary><div class="inner">
+<p><b>(⇐):</b> اگر $S$ گروه باشد، طبق نکته‌ی بالا قوانین حذف برقرارند ✓.</p>
+<p><b>(⇒):</b> $S$ متناهی است؛ پس می‌نویسیم $S=\{c_1,\dots,c_n\}$ (که $c_1,\dots,c_n$ متمایزند). $a,b\in S$ را دلخواه در نظر می‌گیریم.</p>
+<p><i>ادعا:</i> اعضای $c_i,c_j\in S$ ($1\le i,j\le n$) وجود دارند که $ac_i=b$ و $c_ja=b$.</p>
+<p><i>اثبات ادعا:</i> مجموعه‌ی $T$ را این‌گونه تعریف می‌کنیم:</p>
+$$T=\{ac_1,\ ac_2,\ \dots,\ ac_n\}.$$
+<p>① چون عمل نیم‌گروه بسته است، برای هر $1\le i\le n$ داریم $ac_i\in S$؛ پس $T\subseteq S$.</p>
+<p>② همه‌ی اعضای $T$ متمایزند. اثبات (برهان خلف): فرض کنیم $1\le i\ne j\le n$ وجود دارد که $ac_i=ac_j$. طبق خاصیت حذف (از چپ) $c_i=c_j$، که با متمایز بودن $c_i$ها تناقض دارد. پس $|T|=n=|S|$.</p>
+<p>از ① و ②: زیرمجموعه‌ای از یک مجموعه‌ی متناهی که هم‌اندازه‌ی خود آن است، با آن برابر است؛ پس $S=T$.</p>
+<p>حال: $b\in S=T$، پس $1\le i\le n$ هست که $b=ac_i$. به همین صورت (با مجموعه‌ی $\{c_1a,\dots,c_na\}$ و حذف از راست) $1\le j\le n$ هست که $b=c_ja$.</p>
+<p>چون $a$ و $b$ دلخواه بودند، طبق محک ②، معادله‌ها جواب دارند و $S$ گروه است.<span class="qed">∎</span></p>
+</div></details>
+</div>
+<figure class="fig">
+<svg viewBox="0 0 340 190" width="100%" role="img" aria-label="ضرب در a یک تناظر است">
+  <defs><marker id="ta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--accent)"/></marker></defs>
+  <rect x="20" y="20" width="80" height="160" rx="16" fill="var(--sky)" opacity=".12" stroke="var(--sky)"/>
+  <rect x="240" y="20" width="80" height="160" rx="16" fill="var(--teal)" opacity=".12" stroke="var(--teal)"/>
+  <g font-size="13" text-anchor="middle" fill="var(--ink)">
+  <text x="60" y="14">S</text><text x="280" y="14">T = aS</text>
+  <text x="60" y="48">c₁</text><text x="60" y="83">c₂</text><text x="60" y="118">⋮</text><text x="60" y="158">cₙ</text>
+  <text x="280" y="48">ac₁</text><text x="280" y="83">ac₂</text><text x="280" y="118">⋮</text><text x="280" y="158">acₙ</text>
+  </g>
+  <line x1="80" y1="44" x2="255" y2="44" stroke="var(--accent)" stroke-width="2" marker-end="url(#ta)"/>
+  <line x1="80" y1="79" x2="255" y2="79" stroke="var(--accent)" stroke-width="2" marker-end="url(#ta)"/>
+  <line x1="80" y1="154" x2="255" y2="154" stroke="var(--accent)" stroke-width="2" marker-end="url(#ta)"/>
+  <text x="168" y="110" font-size="12" text-anchor="middle" fill="var(--accent)">x ↦ ax</text>
+  <text x="168" y="128" font-size="11" text-anchor="middle" fill="var(--ink)">حذف ⇐ هیچ دو تیری به یک جا نمی‌رسند</text>
+</svg>
+<figcaption>قلب اثبات محک ③: ضرب از چپ در $a$، $n$ عضو متمایز را به $n$ عضو متمایز می‌برد؛ در مجموعه‌ی $n$ عضوی این یعنی «همه پوشانده شده‌اند»، پس $b$ هم به شکل $ac_i$ است.</figcaption>
+</figure>
+<div class="widget"><div class="wt">🔬 سطر $a$ در جدول ضرب: آیا $x\mapsto ax$ همه‌جا را می‌پوشاند؟</div>
+<p>در نیم‌گروه متناهی $(\mathbb{Z}_n,\cdot)$ (ضرب به پیمانه‌ی $n$) یک $a$ انتخاب کن. اگر حذف از چپ برای $a$ برقرار باشد (هیچ تکراری در سطر نباشد) سطر همه‌ی اعضا را می‌پوشاند؛ اگر تکرار پیدا شود، بعضی اعضا هرگز ساخته نمی‌شوند.</p>
+<div class="ctl">$n=$ <input type="number" id="rn" value="8" min="2" max="16"> &nbsp; $a=$ <input type="number" id="ra" value="3" min="0" max="15"></div>
+<div id="rrow"></div>
+<div class="out" id="rout"></div>
+</div>
+
+<h3>بررسی لازم بودن شرط‌های محک ③</h3>
+<div class="box ex"><div class="bt">متناهی بودن لازم است</div>
+<p>$G=(\mathbb{N},+)$ با $\mathbb{N}=\{1,2,3,\dots\}$ را در نظر بگیرید. جمع شرکت‌پذیر است و قوانین حذف برقرارند ($a+c=a+b\Rightarrow c=b$)، ولی $G$ گروه نیست (حتی عضو خنثی ندارد). مشکل: $\mathbb{N}$ نامتناهی است. (جزئیات: <a href="#p8">تمرین کلاس ۸</a>.)</p></div>
+<div class="box ex"><div class="bt">هر دو قانون حذف (هم راست هم چپ) لازم است</div>
+<p>$S=\{1,2,3,4,5\}$ با عمل $a\cdot b=a$. این نیم‌گروه متناهی است و</p>
+<ul><li>حذف از راست برقرار است: $a\cdot b=c\cdot b\Rightarrow a=c$ ✓؛</li>
+<li>حذف از چپ برقرار نیست: $a\cdot b=a\cdot c$ نتیجه نمی‌دهد $b=c$ ✗ (مثلاً $1\cdot2=1\cdot3=1$)؛</li></ul>
+<p>و $S$ گروه نیست.</p></div>
+</section>
+
+<!-- ================= 7 ================= -->
+<section id="s7"><h2><span class="num">۷</span> زیرگروه‌ها</h2>
+<div class="box story"><div class="bt">📖 تصویر ساده</div>
+<p>یک ساختمان (گروه $G$) را تصور کن و در آن یک اتاق ($H$). اگر هر کاری که در اتاق انجام می‌دهی (ضرب دو عضو، برگشتن با وارون) تو را از اتاق بیرون نبرد، و «نقطه‌ی شروع» $e$ هم داخل اتاق باشد، آن اتاق خودش یک «گروه کوچک» است: یک زیرگروه.</p></div>
+<div class="box def"><div class="bt">تعریف (زیرگروه)</div>
+<p>فرض کنیم $G$ یک گروه باشد و $H$ زیرمجموعه‌ای از $G$. می‌گوییم $H$ یک <b>زیرگروه</b> $G$ است، هرگاه $H$ با همان عمل $G$ یک گروه باشد، و می‌نویسیم $H\le G$.</p>
+<p>زیرگروه $H$ را <b>سره</b> (proper) می‌گویند هرگاه $H\ne G$ و می‌نویسیم $H&lt;G$ (یا $H\lneq G$).</p>
+<p>زیرگروه $H$ را <b>بدیهی</b> (trivial) گویند هرگاه $H=G$ یا $H=\{e\}$.</p>
+</div>
+<div class="box warn"><div class="bt">⚠ نکته‌ی جزوه</div><p>«نابدیهی» با «سره» یکی نیست! $\{e\}$ (وقتی $G\ne\{e\}$) سره است ولی بدیهی است. نابدیهی یعنی $H\ne\{e\}$ <b>و</b> $H\ne G$.</p></div>
+<div class="box ex"><div class="bt">مثال‌های جزوه</div>
+<ul>
+<li>$(\mathbb{Z},+)\le(\mathbb{R},+)$؛</li>
+<li>$(\mathbb{Q}^+,\cdot)\le(\mathbb{R}^+,\cdot)$؛</li>
+<li>$\{e,b\}\le K_4$ (گروه چهارتایی کلاین $K_4=\{e,a,b,c\}$ با $a^2=b^2=c^2=e$ و $ab=c$)؛</li>
+<li>$(5\mathbb{Z},+)\le(\mathbb{Z},+)$ که $5\mathbb{Z}=\{x\in\mathbb{Z}\mid 5\mid x\}$. (به جای $5$ هر $n$ قابل قبول است.)</li>
+</ul>
+<p>بررسی کامل هر کدام: <a href="#p9">تمرین کلاس ۹</a>.</p></div>
+<figure class="fig">
+<svg viewBox="0 0 340 170" width="100%" role="img" aria-label="5Z روی محور اعداد صحیح">
+  <line x1="10" y1="60" x2="330" y2="60" stroke="var(--line)" stroke-width="2"/>
+  <g font-size="10" text-anchor="middle" fill="var(--ink)" id="zline"></g>
+  <text x="170" y="20" font-size="13" text-anchor="middle" fill="var(--teal)">5ℤ ≤ ℤ : مضرب‌های ۵ (رنگی)</text>
+  <rect x="70" y="100" width="200" height="60" rx="14" fill="var(--accent-soft)" stroke="var(--accent)"/>
+  <text x="170" y="94" font-size="12" text-anchor="middle" fill="var(--accent)">K₄</text>
+  <ellipse cx="130" cy="130" rx="48" ry="22" fill="var(--teal)" opacity=".18" stroke="var(--teal)"/>
+  <g font-size="14" text-anchor="middle" fill="var(--ink)"><text x="110" y="135">e</text><text x="150" y="135">b</text><text x="210" y="135">a</text><text x="245" y="135">c</text></g>
+</svg>
+<figcaption>بالا: $5\mathbb{Z}$ «هر پنج قدم یک‌بار» در $\mathbb{Z}$؛ جمع و قرینه‌ی مضرب‌های ۵ باز مضرب ۵ است. پایین: $\{e,b\}$ داخل $K_4$.</figcaption>
+</figure>
+<div class="box idea"><div class="bt">❓ سؤال پایانی جزوه</div>
+<p>آیا اشتراک دو زیرگروه، زیرگروه است؟ جواب: <b>بله</b> — اثبات کامل در <a href="#p10">تمرین کلاس ۱۰</a>. (ولی اجتماع دو زیرگروه لزوماً زیرگروه نیست؛ مسئله‌ی ۱۱.)</p></div>
+</section>
+
+<!-- ================= 8 ================= -->
+<section id="s8"><h2><span class="num">۸</span> جعبه‌ابزار اثبات</h2>
+<div class="box tech"><div class="bt">🧰 ثابت کردن قانونی درباره‌ی توان‌ها ($m,n\in\mathbb{Z}$)</div>
+<ol><li>حالت صفر را جدا کن (معمولاً بدیهی است).</li>
+<li>حالت‌ها را بر اساس علامت $m$ و $n$ بشکن.</li>
+<li>در هر حالت، تعریف را باز کن ($a\cdots a$ یا $a^{-1}\cdots a^{-1}$) و جفت‌های $aa^{-1}=e$ را حذف کن.</li>
+<li>برای توان منفی از $a^{-n}=(a^n)^{-1}$ کمک بگیر.</li></ol>
+<p><i>جمله‌ی شروع:</i> «اگر یکی از $m$ یا $n$ صفر باشد حکم بدیهی است؛ پس فرض می‌کنیم $m\ne0$ و $n\ne0$ و چهار حالت را بررسی می‌کنیم.»</p></div>
+<div class="box tech"><div class="bt">🧰 ثابت کردن اینکه یک نیم‌گروه، گروه است</div>
+<ul><li><b>راه تعریف:</b> عمل بودن، شرکت‌پذیری، خنثی، وارون.</li>
+<li><b>محک ①:</b> فقط خنثی راست + وارون راست (یا هر دو چپ).</li>
+<li><b>محک ②:</b> نشان بده $ax=b$ و $ya=b$ همیشه جواب دارند.</li>
+<li><b>محک ③:</b> اگر $S$ <b>متناهی</b> است، فقط دو قانون حذف را چک کن.</li></ul>
+<p><i>جمله‌ی شروع:</i> «چون $S$ نیم‌گروهی متناهی است، طبق محک ③ کافی است نشان دهیم قوانین حذف از چپ و راست برقرارند.»</p></div>
+<div class="box tech"><div class="bt">🧰 ثابت کردن اینکه چیزی گروه نیست / آبلی نیست</div>
+<ul><li>گروه نیست: <b>یک</b> عضو مشخص پیدا کن که وارون ندارد (یا نشان بده خنثی نیست، یا عمل بسته نیست).</li>
+<li>آبلی نیست: <b>یک</b> جفت مشخص $x,y$ با $xy\ne yx$ بده و یک ورودی پیدا کن که دو طرف روی آن فرق دارند (مثل $c$ در $S(X)$).</li>
+<li>یک شرط قضیه «لازم» است: مثالی بساز که بقیه‌ی شرط‌ها برقرارند و فقط این یکی نه، و حکم غلط است.</li></ul></div>
+<div class="box tech"><div class="bt">🧰 ثابت کردن $H\le G$ (فعلاً با خود تعریف)</div>
+<ol><li>$H$ ناتهی است و $H\subseteq G$.</li>
+<li>عمل بسته است: $x,y\in H\Rightarrow xy\in H$.</li>
+<li>شرکت‌پذیری از $G$ به ارث می‌رسد (چیزی برای ثابت کردن نیست).</li>
+<li>$e\in H$ و برای هر $x\in H$: $x^{-1}\in H$.</li></ol>
+<p><i>جمله‌ی شروع:</i> «باید نشان دهیم $H$ با عمل $G$ گروه است. شرکت‌پذیری از $G$ به ارث می‌رسد؛ پس کافی است بسته بودن، وجود $e$ و وارون‌ها را بررسی کنیم.»</p></div>
+<div class="box tech"><div class="bt">🧰 ترفند شمارشی محک ③</div>
+<p>در مجموعه‌ی متناهی، تابع یک‌به‌یک از $S$ به $S$ خودبه‌خود پوشاست. پس برای حل $ax=b$ کافی است نشان دهی $x\mapsto ax$ یک‌به‌یک است — که همان حذف از چپ است.</p></div>
+</section>
+
+<!-- ================= 9 ================= -->
+<section id="s9"><h2><span class="num">۹</span> مسئله‌های حل‌شده</h2>
+<p>اول همه‌ی تمرین‌های جزوه‌ی کلاس (به ترتیب جزوه)، بعد دو مسئله‌ی امتحانی اضافه.</p>
+
+<div class="problem" id="p1"><div class="pt">تمرین کلاس ۱ <span class="lvl mid">متوسط</span></div>
+<p>«می‌توان به سهولت نشان داد که برای هر $m,n\in\mathbb{Z}$: (الف) $a^na^m=a^{n+m}$، (ب) $(a^n)^m=a^{nm}$.» — ثابت کنید ($G$ گروه، $a\in G$).</p>
+<p class="hint">💡 ایده: حالت‌بندی بر اساس علامت، و حذف جفت‌های $aa^{-1}$. اول یک لم کوچک: $a^{-n}=(a^n)^{-1}$.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step"><b>لم:</b> برای هر $n\in\mathbb{Z}$: $a^{-n}=(a^n)^{-1}$. <br>اگر $n=0$: $a^0=e=e^{-1}$. اگر $n&gt;0$: $a^n\,a^{-n}=(a\cdots a)(a^{-1}\cdots a^{-1})$ ($n$ تا از هر کدام). جفت وسطی $aa^{-1}=e$ است و حذف می‌شود؛ این کار را $n$ بار تکرار می‌کنیم تا $e$ بماند. به همین ترتیب $a^{-n}a^n=e$. پس $a^{-n}$ وارون $a^n$ است و چون وارون یکتاست، $a^{-n}=(a^n)^{-1}$. اگر $n&lt;0$، با $k=-n&gt;0$ از حالت قبل $a^{-k}=(a^k)^{-1}$؛ وارون گرفتن از دو طرف: $a^k=(a^{-k})^{-1}$، یعنی $a^{-n}=(a^n)^{-1}$.</div>
+<div class="step"><b>(الف) حالت‌های ساده:</b> اگر $n=0$ یا $m=0$، مثلاً $n=0$: $a^0a^m=ea^m=a^m=a^{0+m}$. پس فرض کنید $m,n\ne0$.<br>
+• $n,m&gt;0$: $a^na^m=\underbrace{a\cdots a}_{n}\underbrace{a\cdots a}_{m}=\underbrace{a\cdots a}_{n+m}=a^{n+m}$.<br>
+• $n,m&lt;0$: همین شمارش با $a^{-1}$: $(a^{-1})^{-n}(a^{-1})^{-m}=(a^{-1})^{-(n+m)}=a^{n+m}$.</div>
+<div class="step"><b>(الف) حالت مختلط $n&gt;0&gt;m$:</b> بنویسید $m=-k$ با $k&gt;0$.
+$$a^na^{-k}=\underbrace{a\cdots a}_{n}\,\underbrace{a^{-1}\cdots a^{-1}}_{k}.$$ جفت‌های $aa^{-1}$ وسط را یکی‌یکی حذف می‌کنیم؛ این کار $\min(n,k)$ بار ممکن است.<br>
+اگر $n\ge k$: $n-k$ تا $a$ می‌ماند: $a^{n-k}=a^{n+m}$.<br>
+اگر $n&lt;k$: $k-n$ تا $a^{-1}$ می‌ماند: $a^{-(k-n)}=a^{n-k}=a^{n+m}$.<br>
+حالت $n&lt;0&lt;m$ کاملاً مشابه است (این بار جفت‌های $a^{-1}a=e$ حذف می‌شوند).</div>
+<div class="step"><b>(ب)</b> اگر $m=0$: $(a^n)^0=e=a^0$. اگر $m&gt;0$: با استقرا روی $m$. برای $m=1$ واضح است. اگر $(a^n)^{m}=a^{nm}$، آنگاه طبق (الف)
+$$(a^n)^{m+1}=(a^n)^m\,a^n=a^{nm}a^n=a^{nm+n}=a^{n(m+1)}.$$</div>
+<div class="step">اگر $m&lt;0$، $m=-k$ با $k&gt;0$: طبق تعریف و لم،
+$$(a^n)^{-k}=\big((a^n)^{-1}\big)^k=(a^{-n})^k=a^{-nk}=a^{nm},$$
+که تساوی سوم حالت $k&gt;0$ است که هم‌اکنون ثابت شد.<span class="qed">∎</span></div>
+</div></div></details></div>
+
+<div class="problem" id="p2"><div class="pt">تمرین کلاس ۲ <span class="lvl">ساده</span></div>
+<p>در $Q_8$ حاصل این ضرب‌ها را (مانند جزوه) حساب کنید و وارون هر عضو را بیابید: $(-1)(-k)$، $kj$، $i(-i)$، $(-k)(-k)$، $i(-k)j(-j)$، $k^2(-k)$.</p>
+<p class="hint">💡 ایده: علامت‌ها را جدا کن؛ «حرف‌ها» را با دایره‌ی $i\to j\to k\to i$ ضرب کن.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step">$(-1)(-k)=(-1)\times(-1)\times k=1\times k=k$.</div>
+<div class="step">$kj$: از $k$ به $j$ خلاف جهت فلش است، پس $kj=-i$. با روش جزوه: چون $jk=i$ و برعکس کردن ترتیب علامت را عوض می‌کند، $kj=(-1)jk=(-1)i=-i$.</div>
+<div class="step">$i(-i)=i(-1)i=(-1)\,i\,i=(-1)i^2=(-1)(-1)=1$.</div>
+<div class="step">$(-k)(-k)=(-1)k(-1)k=1\times k^2=-1$.</div>
+<div class="step">$i(-k)j(-j)=\big(i(-k)\big)\big(j(-j)\big)$ (شرکت‌پذیری). $i(-k)=-(ik)=-(-j)=j$ و $j(-j)=-j^2=1$. پس حاصل $=j\cdot1=j$.</div>
+<div class="step">$k^2(-k)=(-1)(-k)=-\big((-1)k\big)=k$ (یا مستقیم: $(-1)(-1)k=k$).</div>
+<div class="step"><b>وارون‌ها:</b> $1^{-1}=1$، $(-1)^{-1}=-1$، $i^{-1}=-i$، $(-i)^{-1}=i$، $j^{-1}=-j$، $(-j)^{-1}=j$، $k^{-1}=-k$، $(-k)^{-1}=k$. مثلاً $j(-j)=-j^2=1$ و $(-j)j=-j^2=1$. یعنی برای $x\ne\pm1$: $x^{-1}=-x$ و برای $x=\pm1$: $x^{-1}=x$.<span class="qed">∎</span></div>
+</div></div></details></div>
+
+<div class="problem" id="p3"><div class="pt">تمرین کلاس ۳ <span class="lvl mid">متوسط</span></div>
+<p>با تعریف ماتریسی $E,I,J,K$ نشان دهید $I^2=J^2=K^2=-E$، $IJ=K=-JI$، $JK=I=-KJ$، $KI=J=-IK$ و نتیجه بگیرید $Q_8=\{\pm E,\pm I,\pm J,\pm K\}$ با ضرب ماتریسی یک گروه ناآبلی ۸ عضوی است.</p>
+<p class="hint">💡 ایده: چند ضرب ماتریسی صریح؛ بعد از روی این روابط بسته بودن را ببین؛ شرکت‌پذیری از ماتریس‌ها ارث می‌رسد.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step">مربع‌ها:
+$$I^2=\begin{bmatrix}i^2&amp;0\\0&amp;(-i)^2\end{bmatrix}=-E,\quad J^2=\begin{bmatrix}0\cdot0+1\cdot(-1)&amp;0\\0&amp;(-1)\cdot1\end{bmatrix}=-E,\quad K^2=\begin{bmatrix}i^2&amp;0\\0&amp;i^2\end{bmatrix}=-E.$$</div>
+<div class="step">
+$$IJ=\begin{bmatrix}i&amp;0\\0&amp;-i\end{bmatrix}\begin{bmatrix}0&amp;1\\-1&amp;0\end{bmatrix}=\begin{bmatrix}0&amp;i\\i&amp;0\end{bmatrix}=K,\qquad JI=\begin{bmatrix}0&amp;-i\\-i&amp;0\end{bmatrix}=-K.$$</div>
+<div class="step">
+$$JK=\begin{bmatrix}0&amp;1\\-1&amp;0\end{bmatrix}\begin{bmatrix}0&amp;i\\i&amp;0\end{bmatrix}=\begin{bmatrix}i&amp;0\\0&amp;-i\end{bmatrix}=I,\qquad KJ=\begin{bmatrix}-i&amp;0\\0&amp;i\end{bmatrix}=-I.$$</div>
+<div class="step">
+$$KI=\begin{bmatrix}0&amp;i\\i&amp;0\end{bmatrix}\begin{bmatrix}i&amp;0\\0&amp;-i\end{bmatrix}=\begin{bmatrix}0&amp;1\\-1&amp;0\end{bmatrix}=J,\qquad IK=\begin{bmatrix}0&amp;-1\\1&amp;0\end{bmatrix}=-J.$$</div>
+<div class="step"><b>بسته بودن:</b> چون $(-E)X=X(-E)=-X$ و $(\varepsilon_1X)(\varepsilon_2Y)=\varepsilon_1\varepsilon_2XY$ برای اسکالرهای $\varepsilon=\pm1$، و حاصل‌ضرب هر دو تا از $E,I,J,K$ طبق روابط بالا $\pm$ یکی از آن‌هاست، حاصل هر ضرب دوباره در $Q_8$ است. <b>شرکت‌پذیری:</b> ضرب ماتریس‌ها شرکت‌پذیر است. <b>خنثی:</b> $E$. <b>وارون:</b> $X(-X)=-X^2=E$ برای $X\in\{I,J,K\}$ و $(-E)(-E)=E$. هشت ماتریس متمایزند (درایه‌هایشان فرق دارد). <b>ناآبلی:</b> $IJ=K\ne-K=JI$ (چون $K\ne0$).<span class="qed">∎</span></div>
+</div></div></details></div>
+
+<div class="problem" id="p4"><div class="pt">تمرین کلاس ۴ <span class="lvl">ساده</span></div>
+<p>«چرا $(T,\circ)$ گروه نیست؟» که $T=\{f:\mathbb{R}\to\mathbb{R}\mid f$ پیوسته$\}$.</p>
+<p class="hint">💡 ایده: تنها خنثی ممکن $I_x$ است؛ یک $f$ مشخص پیدا کن که هیچ $g$ با $g\circ f=I_x$ ندارد.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step">$T$ با ترکیب نیم‌گروه است و $I_x$ عضو خنثی آن است ($I_x\circ f=f\circ I_x=f$). عضو خنثی در هر ساختاری یکتاست، پس اگر $T$ گروه بود، خنثی‌اش $I_x$ بود.</div>
+<div class="step">تابع ثابت $f(x)=0$ را بگیرید؛ $f$ پیوسته است، پس $f\in T$. فرض خلف: $g\in T$ وجود دارد که $g\circ f=I_x$.</div>
+<div class="step">آنگاه برای $x=1$ و $x=2$: $1=g(f(1))=g(0)$ و $2=g(f(2))=g(0)$؛ پس $1=2$، تناقض.</div>
+<div class="step">پس $f$ وارون ندارد و $(T,\circ)$ گروه نیست. (به همین ترتیب $f(x)=e^x$ وارون راست ندارد: اگر $f\circ g=I_x$ آنگاه $e^{g(-1)}=-1$، که ممکن نیست.)<span class="qed">∎</span></div>
+</div></div></details></div>
+
+<div class="problem" id="p5"><div class="pt">تمرین کلاس ۵ <span class="lvl mid">متوسط</span></div>
+<p>ثابت کنید $(S(X),\circ)$ گروه است و اگر $|X|=n$ متناهی باشد، $|S(X)|=n!$.</p>
+<p class="hint">💡 ایده: ترکیب دو دوسویی، دوسویی است؛ برای شمارش، تصویر عضوها را یکی‌یکی انتخاب کن.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step"><b>بسته بودن:</b> $f,g\in S(X)$. یک‌به‌یک: اگر $f(g(x))=f(g(y))$، چون $f$ یک‌به‌یک است $g(x)=g(y)$ و چون $g$ یک‌به‌یک است $x=y$. پوشا: برای $z\in X$، چون $f$ پوشاست $y$ با $f(y)=z$ هست و چون $g$ پوشاست $x$ با $g(x)=y$ هست؛ پس $(f\circ g)(x)=z$. پس $f\circ g\in S(X)$.</div>
+<div class="step"><b>شرکت‌پذیری:</b> برای هر $x$: $((f\circ g)\circ h)(x)=f(g(h(x)))=(f\circ(g\circ h))(x)$.</div>
+<div class="step"><b>خنثی:</b> $I_X$ دوسویی است و $I_X\circ f=f\circ I_X=f$.</div>
+<div class="step"><b>وارون:</b> $f$ دوسویی است، پس برای هر $y$ دقیقاً یک $x$ با $f(x)=y$ هست؛ تعریف کنید $f^{-1}(y)=x$. آنگاه $f\circ f^{-1}=f^{-1}\circ f=I_X$، و $f^{-1}$ دوسویی است (وارونش $f$ است). پس $f^{-1}\in S(X)$ و $S(X)$ گروه است.</div>
+<div class="step"><b>مرتبه:</b> $X=\{x_1,\dots,x_n\}$. برای ساختن $f\in S(X)$: $f(x_1)$ را $n$ راه انتخاب می‌کنیم، $f(x_2)$ را (چون یک‌به‌یک است و باید با $f(x_1)$ فرق کند) $n-1$ راه، …، $f(x_n)$ را $1$ راه. هر چنین انتخابی تابعی یک‌به‌یک از مجموعه‌ی $n$ عضوی به خودش است که خودبه‌خود پوشاست. پس $|S(X)|=n(n-1)\cdots1=n!$.<span class="qed">∎</span></div>
+</div></div></details></div>
+
+<div class="problem" id="p6"><div class="pt">تمرین کلاس ۶ <span class="lvl">ساده</span></div>
+<p>نشان دهید $S(X)$ برای $|X|\le2$ آبلی است ولی برای $|X|\ge3$ آبلی نیست.</p>
+<p class="hint">💡 ایده: برای $|X|\le 2$ تعداد اعضا $\le 2$ است؛ برای $|X|\ge3$ مثال $f,g$ جزوه.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step">اگر $|X|=1$، $|S(X)|=1!=1$ و گروه تک‌عضوی بدیهتاً آبلی است. اگر $|X|=2$، $|S(X)|=2!=2$ و طبق نکته‌ی جزوه هر گروه ۲ عضوی $\{e,a\}$ آبلی است ($ea=ae=a$ و بقیه‌ی جفت‌ها یک عضو با خودش‌اند).</div>
+<div class="step">اگر $|X|\ge3$، اعضای متمایز $a,b,c$ را بردارید و $f$ (جابه‌جاکننده‌ی $a,b$، بقیه ثابت) و $g$ ($a\mapsto b\mapsto c\mapsto a$، بقیه ثابت) را تعریف کنید. هر دو دوسویی‌اند (وارون $f$ خودش است؛ وارون $g$ تابع $a\mapsto c\mapsto b\mapsto a$ است).</div>
+<div class="step">$(f\circ g)(c)=f(a)=b$ و $(g\circ f)(c)=g(c)=a$. چون $a\ne b$، $f\circ g\ne g\circ f$ و $S(X)$ آبلی نیست.<span class="qed">∎</span></div>
+</div></div></details></div>
+
+<div class="problem" id="p7"><div class="pt">تمرین کلاس ۷ <span class="lvl mid">متوسط</span></div>
+<p>جدول جزوه را توجیه کنید: $(\mathbb{Z},+)$ نامتناهی و آبلی؛ $Q_8$ و $S(X)$ ($3\le|X|&lt;\infty$) متناهی و ناآبلی؛ $SL_n(\mathbb{R})$ و $GL_n(\mathbb{R})$ ($n\ge2$) نامتناهی و ناآبلی؛ $U(n)$ و $\mathbb{Z}_n$ متناهی و آبلی.</p>
+<p class="hint">💡 ایده: برای ناآبلی بودن ماتریس‌ها دو ماتریس بالامثلثی/پایین‌مثلثی با دترمینان ۱ بس است.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step">$(\mathbb{Z},+)$: بی‌نهایت عضو دارد و $a+b=b+a$.</div>
+<div class="step">$Q_8$: ۸ عضو، و $ij=k\ne-k=ji$. $S(X)$: $|X|!$ عضو و طبق تمرین ۶ ناآبلی.</div>
+<div class="step">$SL_n(\mathbb{R})\subseteq GL_n(\mathbb{R})$. برای $n=2$ ماتریس‌های $A_t=\begin{bmatrix}1&amp;t\\0&amp;1\end{bmatrix}$ ($t\in\mathbb{R}$) همه دترمینان ۱ دارند و متمایزند؛ پس هر دو گروه نامتناهی‌اند. با $A=\begin{bmatrix}1&amp;1\\0&amp;1\end{bmatrix}$ و $B=\begin{bmatrix}1&amp;0\\1&amp;1\end{bmatrix}$:
+$$AB=\begin{bmatrix}2&amp;1\\1&amp;1\end{bmatrix}\ne\begin{bmatrix}1&amp;1\\1&amp;2\end{bmatrix}=BA.$$
+برای $n&gt;2$ همین بلوک‌ها را در گوشه‌ی بالای ماتریس همانی $n\times n$ قرار دهید. (برای $n=1$، $GL_1(\mathbb{R})=\mathbb{R}\setminus\{0\}$ آبلی است، به همین دلیل $n\ge2$.)</div>
+<div class="step">$\mathbb{Z}_n$ دقیقاً $n$ عضو دارد و $U(n)\subseteq\mathbb{Z}_n$؛ پس هر دو متناهی‌اند. جمع و ضرب کلاس‌ها از جمع و ضرب اعداد صحیح می‌آیند که جابه‌جایی‌اند: $[a]+[b]=[a+b]=[b+a]=[b]+[a]$ و $[a][b]=[ab]=[ba]=[b][a]$.<span class="qed">∎</span></div>
+</div></div></details></div>
+
+<div class="problem" id="p8"><div class="pt">تمرین کلاس ۸ <span class="lvl mid">متوسط</span></div>
+<p>«بررسی لازم بودن شروط ذکرشده در محک ③»: نشان دهید (الف) $(\mathbb{N},+)$ نیم‌گروهی با قوانین حذف است که گروه نیست؛ (ب) $S=\{1,2,3,4,5\}$ با $a\cdot b=a$ نیم‌گروهی متناهی با حذف از راست است که حذف از چپ ندارد و گروه نیست.</p>
+<p class="hint">💡 ایده: هر شرط را جدا بررسی کن؛ برای «گروه نیست» یک عضو بی‌وارون یا نبود خنثی کافی است.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step">(الف) جمع اعداد طبیعی، طبیعی است و شرکت‌پذیر؛ پس نیم‌گروه است. حذف: $a+c=a+b\Rightarrow c=b$ (با کم کردن $a$ از دو طرف در $\mathbb{Z}$)؛ و چون جابه‌جایی است، حذف از راست هم برقرار است.</div>
+<div class="step">ولی $(\mathbb{N},+)$ گروه نیست: اگر $e\in\mathbb{N}$ خنثی بود، $1+e=1$ پس $e=0\notin\mathbb{N}$. (اگر $0$ را هم در $\mathbb{N}$ بگیریم، باز $1$ وارون ندارد چون $1+x=0$ جوابی در $\{0,1,2,\dots\}$ ندارد.) پس شرط متناهی بودن در محک ③ لازم است.</div>
+<div class="step">(ب) عمل بودن: $a\cdot b=a\in S$. شرکت‌پذیری: $(a\cdot b)\cdot c=a\cdot c=a$ و $a\cdot(b\cdot c)=a$. حذف از راست: $a\cdot b=c\cdot b$ یعنی $a=c$ ✓. حذف از چپ: $1\cdot2=1=1\cdot3$ ولی $2\ne3$ ✗.</div>
+<div class="step">گروه نیست: اگر $e$ خنثی بود، $e\cdot a=a$ برای هر $a$؛ ولی $e\cdot a=e$، پس $a=e$ برای همه‌ی $a$، یعنی $S$ تک‌عضوی، تناقض. پس هر دو قانون حذف لازم‌اند. (ضمناً این مثال نشان می‌دهد «خنثی راست»ها زیادند ولی خنثی چپ نیست.)<span class="qed">∎</span></div>
+</div></div></details></div>
+
+<div class="problem" id="p9"><div class="pt">تمرین کلاس ۹ <span class="lvl">ساده</span></div>
+<p>مثال‌های جزوه را ثابت کنید: $(\mathbb{Z},+)\le(\mathbb{R},+)$، $(\mathbb{Q}^+,\cdot)\le(\mathbb{R}^+,\cdot)$، $\{e,b\}\le K_4$ و $(n\mathbb{Z},+)\le(\mathbb{Z},+)$ (مثلاً $n=5$).</p>
+<p class="hint">💡 ایده: چهار گام جعبه‌ابزار: زیرمجموعه، بسته بودن، خنثی، وارون (شرکت‌پذیری ارثی است).</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step">$\mathbb{Z}\subseteq\mathbb{R}$؛ مجموع دو صحیح صحیح است؛ $0\in\mathbb{Z}$؛ قرینه‌ی صحیح صحیح است. پس $(\mathbb{Z},+)$ با همان جمع گروه است.</div>
+<div class="step">$\mathbb{Q}^+\subseteq\mathbb{R}^+$؛ $\tfrac pq\cdot\tfrac rs=\tfrac{pr}{qs}$ گویای مثبت است؛ $1\in\mathbb{Q}^+$؛ وارون $\tfrac pq$ برابر $\tfrac qp\in\mathbb{Q}^+$.</div>
+<div class="step">$\{e,b\}\subseteq K_4$؛ ضرب‌ها: $ee=e,\ eb=be=b,\ bb=e$ همه در $\{e,b\}$؛ خنثی $e$؛ $b^{-1}=b$.</div>
+<div class="step">$n\mathbb{Z}=\{x\in\mathbb{Z}\mid n\mid x\}$: اگر $x=nk,\ y=nl$ آنگاه $x+y=n(k+l)\in n\mathbb{Z}$؛ $0=n\cdot0\in n\mathbb{Z}$؛ $-x=n(-k)\in n\mathbb{Z}$. پس $n\mathbb{Z}\le\mathbb{Z}$.<span class="qed">∎</span></div>
+</div></div></details></div>
+
+<div class="problem" id="p10"><div class="pt">تمرین کلاس ۱۰ <span class="lvl mid">متوسط</span></div>
+<p>«آیا اشتراک دو زیرگروه، زیرگروه است؟»</p>
+<p class="hint">💡 ایده: بله. ابتدا نشان بده خنثی و وارون در یک زیرگروه همان خنثی و وارون در $G$ هستند.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step"><b>لم:</b> اگر $H\le G$، خنثی $H$ همان $e$ است و وارون هر $h$ در $H$ همان $h^{-1}$ در $G$ است. <br>اثبات: اگر $e_H$ خنثی $H$ باشد، $e_He_H=e_H=e_He$ (در $G$). با حذف از چپ در گروه $G$: $e_H=e$. اگر $h'$ وارون $h$ در $H$ باشد، $hh'=e_H=e$ و $h'h=e$؛ پس $h'$ وارون $h$ در $G$ است و به خاطر یکتایی $h'=h^{-1}$.</div>
+<div class="step">فرض کنید $H,K\le G$. نشان می‌دهیم $H\cap K\le G$. اول: طبق لم $e\in H$ و $e\in K$، پس $e\in H\cap K$ (ناتهی است و خنثی دارد).</div>
+<div class="step">بسته بودن: $x,y\in H\cap K$. چون $H$ زیرگروه است $xy\in H$، و چون $K$ زیرگروه است $xy\in K$. پس $xy\in H\cap K$. شرکت‌پذیری از $G$ به ارث می‌رسد.</div>
+<div class="step">وارون: $x\in H\cap K$. طبق لم $x^{-1}\in H$ و $x^{-1}\in K$، پس $x^{-1}\in H\cap K$. بنابراین $H\cap K$ با عمل $G$ گروه است: $H\cap K\le G$. (همین استدلال برای اشتراک هر تعداد زیرگروه کار می‌کند.)<span class="qed">∎</span></div>
+</div></div></details></div>
+
+<div class="problem" id="p11"><div class="pt">مسئله ۱۱ (امتحانی؛ مسئله‌ی ۱۰ فصل ۴ کتاب) <span class="lvl hard">سخت</span></div>
+<p>فرض کنید $H,K\le G$. ثابت کنید $H\cup K$ زیرگروه $G$ است اگر و فقط اگر $H\subseteq K$ یا $K\subseteq H$. نتیجه: در $(\mathbb{Z},+)$، $2\mathbb{Z}\cup3\mathbb{Z}$ زیرگروه نیست.</p>
+<p class="hint">💡 ایده: برهان خلف؛ $h\in H\setminus K$ و $k\in K\setminus H$ بردار و ببین $hk$ کجا می‌افتد.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step">(⇐) اگر $H\subseteq K$ آنگاه $H\cup K=K\le G$؛ اگر $K\subseteq H$ آنگاه $H\cup K=H\le G$.</div>
+<div class="step">(⇒) فرض کنید $H\cup K\le G$ ولی (خلف) نه $H\subseteq K$ و نه $K\subseteq H$. پس $h\in H$ با $h\notin K$ و $k\in K$ با $k\notin H$ وجود دارند.</div>
+<div class="step">$h,k\in H\cup K$ و $H\cup K$ بسته است، پس $hk\in H\cup K$. دو حالت:<br>
+• $hk\in H$: آنگاه $k=h^{-1}(hk)\in H$ (چون $h^{-1}\in H$ طبق لم تمرین ۱۰ و $H$ بسته است)، تناقض با $k\notin H$.<br>
+• $hk\in K$: آنگاه $h=(hk)k^{-1}\in K$، تناقض با $h\notin K$.</div>
+<div class="step">پس فرض خلف باطل است. مثال: $2\in2\mathbb{Z}$ و $3\in3\mathbb{Z}$ ولی $2+3=5$ در هیچ‌کدام نیست؛ پس $2\mathbb{Z}\cup3\mathbb{Z}$ بسته نیست و زیرگروه نیست.<span class="qed">∎</span></div>
+</div></div></details></div>
+
+<div class="problem" id="p12"><div class="pt">مسئله ۱۲ (امتحانی؛ مسئله‌ی ۱۱ فصل ۳ کتاب) <span class="lvl hard">سخت</span></div>
+<p>فرض کنید $S$ نیم‌گروهی متناهی است که در آن «قانون حذف ضربدری» برقرار است: برای هر $a,b,c\in S$، $ab=bc$ ایجاب می‌کند $a=c$. ثابت کنید $S$ یک گروه آبلی است.</p>
+<p class="hint">💡 ایده: $(ab)a=a(ba)$ را به شکل $xy=yz$ ببین؛ بعد از محک ③ استفاده کن.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step"><b>جابه‌جایی:</b> $a,b\in S$ دلخواه. با شرکت‌پذیری $(ab)a=a(ba)$. با $x=ab$، $y=a$، $z=ba$ این تساوی به شکل $xy=yz$ است؛ پس طبق فرض $x=z$، یعنی $ab=ba$.</div>
+<div class="step"><b>حذف از چپ:</b> اگر $ab=ac$، چون $ab=ba$، داریم $ba=ac$. این به شکل $xy=yz$ با $x=b,y=a,z=c$ است؛ پس $b=c$.</div>
+<div class="step"><b>حذف از راست:</b> اگر $ba=ca$، با جابه‌جایی $ab=ac$ و طبق گام قبل $b=c$.</div>
+<div class="step">$S$ نیم‌گروهی متناهی با هر دو قانون حذف است؛ طبق محک ③ گروه است، و طبق گام اول آبلی است.<span class="qed">∎</span></div>
+</div></div></details></div>
+</section>
+
+<!-- ================= 10 ================= -->
+<section id="s10"><h2><span class="num">۱۰</span> دام‌های رایج</h2>
+<div class="box warn"><div class="bt">⚠ اشتباه‌هایی که نمره کم می‌کنند</div>
+<ul>
+<li>نوشتن $(ab)^n=a^nb^n$ در گروه ناآبلی. فقط وقتی $ab=ba$ مجاز است.</li>
+<li>در $Q_8$ فکر کردن که $ij=ji$ یا اینکه «$-$» تفریق است. $-x$ فقط نام عضو $(-1)x$ است.</li>
+<li>اشتباه گرفتن ترتیب ترکیب: $(f\circ g)(x)=f(g(x))$ یعنی <b>اول $g$</b> بعد $f$.</li>
+<li>برای نشان دادن «گروه نیست» گفتن «بعضی توابع وارون ندارند» بدون معرفی یک تابع مشخص و اثبات اینکه وارون ندارد.</li>
+<li>استفاده از محک ③ برای نیم‌گروه نامتناهی (مثال $(\mathbb{N},+)$ نشان می‌دهد غلط است) یا با فقط یکی از دو قانون حذف (مثال $ab=a$).</li>
+<li>در محک ② فقط حل‌پذیری $ax=b$ را چک کردن و $ya=b$ را فراموش کردن.</li>
+<li>در اثبات محک ③ فراموش کردن اینکه چرا $|T|=n$: باید متمایز بودن $ac_i$ها را با قانون حذف نشان داد.</li>
+<li>یکی گرفتن «سره» و «نابدیهی»؛ و فراموش کردن اینکه زیرگروه باید با <b>همان</b> عمل گروه باشد ($\mathbb{Z}_5$ زیرگروه $\mathbb{Z}$ نیست؛ عمل‌ها فرق دارند).</li>
+<li>ادعای اینکه اجتماع دو زیرگروه زیرگروه است (مثال $2\mathbb{Z}\cup3\mathbb{Z}$).</li>
+</ul></div>
+</section>
+
+<!-- ================= 11 ================= -->
+<section id="s11"><h2><span class="num">۱۱</span> تمرین تشریحی</h2>
+<p>تمرین‌های بیشتر از کتاب درباره‌ی همین مطالب، هر کدام با راهنما و حل کامل.</p>
+
+<div class="problem"><div class="pt">تمرین ۱ (مثال بعد از گزاره‌ی ۲.۳ کتاب) <span class="lvl mid">متوسط</span></div>
+<p>روی $G=\mathbb{R}$ تعریف کنید $a\cdot b=b$. نشان دهید $G$ نیم‌گروه است، خنثی چپ دارد و هر عضو نسبت به آن وارون راست دارد، ولی $G$ گروه نیست. (یعنی در محک ① نمی‌شود «چپ» و «راست» را قاطی کرد.)</p>
+<details><summary>راهنما</summary><div class="inner"><p>هر عددی خنثی چپ است؛ مثلاً $1$. وارون راست $a$ نسبت به $1$: عضوی $b$ با $a\cdot b=1$.</p></div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+<p>عمل بودن واضح است. شرکت‌پذیری: $a(bc)=ac=c$ و $(ab)c=bc=c$. خنثی چپ: $1\cdot b=b$ برای هر $b$. وارون راست: $a\cdot1=1$، پس $1$ وارون راست هر $a$ نسبت به خنثی چپ $1$ است. ولی $G$ گروه نیست: اگر $e$ خنثی (دوطرفه) بود، $a\cdot e=a$؛ ولی $a\cdot e=e$، پس هر $a$ برابر $e$ بود، که برای $\mathbb{R}$ غلط است (مثلاً $2\cdot1=1\ne2$).<span class="qed">∎</span></p></div></details></div>
+
+<div class="problem"><div class="pt">تمرین ۲ (مسئله‌ی ۹ فصل ۳ کتاب) <span class="lvl hard">سخت</span></div>
+<p>فرض کنید $S$ یک نیم‌گروه متناهی باشد. ثابت کنید عضوی $x\in S$ هست که $x^2=x$.</p>
+<details><summary>راهنما</summary><div class="inner"><p>توان‌های $a,a^2,a^3,\dots$ نمی‌توانند همه متمایز باشند. اگر $a^i=a^j$ با $i&lt;j$، دوره‌ی $p=j-i$ را پیدا کن و $x=a^{ip}$ را امتحان کن.</p></div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+<p>$a\in S$ را بگیرید. توان‌های $a^1,a^2,\dots$ همه در $S$ هستند (بسته بودن) و $S$ متناهی است، پس $i&lt;j$ با $a^i=a^j$ وجود دارد. قرار دهید $p=j-i\ge1$. برای هر $k\ge i$: $$a^{k+p}=a^{k-i}a^{i+p}=a^{k-i}a^j=a^{k-i}a^i=a^k$$ (برای $k=i$ مستقیماً $a^{i+p}=a^j=a^i$). با تکرار، برای هر $k\ge i$ و هر $t\ge1$: $a^{k+tp}=a^k$.</p>
+<p>حال $k=ip$ (که $k\ge i$ چون $p\ge1$). آنگاه $x=a^k$ و</p>
+$$x^2=a^{k}a^{k}=a^{k+ip}=a^k=x,$$
+<p>که از قانون $a^ma^n=a^{m+n}$ برای توان‌های مثبت (که در نیم‌گروه درست است) و $t=i$ استفاده کردیم.<span class="qed">∎</span></p></div></details></div>
+
+<div class="problem"><div class="pt">تمرین ۳ (مسئله‌ی ۲ فصل ۲ کتاب) <span class="lvl">ساده</span></div>
+<p>با استفاده از جدول ضرب (جدول کیلی) یک گروه، چگونه آبلی بودن یا نبودن آن را تشخیص می‌دهیم؟ $Q_8$ را با این روش بررسی کنید.</p>
+<details><summary>راهنما</summary><div class="inner"><p>خانه‌ی سطر $x$ ستون $y$ برابر $xy$ است و خانه‌ی سطر $y$ ستون $x$ برابر $yx$.</p></div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+<p>گروه آبلی است اگر و فقط اگر برای هر $x,y$: $xy=yx$؛ یعنی خانه‌ی $(x,y)$ با خانه‌ی $(y,x)$ برابر باشد؛ یعنی جدول (با ترتیب یکسان سطرها و ستون‌ها) نسبت به قطر اصلی <b>متقارن</b> باشد. در جدول $Q_8$ (ویجت بخش ۳) خانه‌ی $(i,j)$ برابر $k$ و خانه‌ی $(j,i)$ برابر $-k$ است؛ تقارن نقض می‌شود، پس $Q_8$ آبلی نیست.<span class="qed">∎</span></p></div></details></div>
+
+<div class="problem"><div class="pt">تمرین ۴ (تعدی زیرگروه؛ «چرا؟» کتاب در فصل ۴) <span class="lvl">ساده</span></div>
+<p>نشان دهید اگر $K\le H$ و $H\le G$، آنگاه $K\le G$.</p>
+<details><summary>راهنما</summary><div class="inner"><p>«همان عمل» در هر دو مرحله یکی است: عمل $H$ تحدید عمل $G$ است.</p></div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+<p>$K\subseteq H\subseteq G$، پس $K\subseteq G$. عمل $H$ همان عمل $G$ (محدودشده به $H$) است و عمل $K$ همان عمل $H$ (محدودشده به $K$)؛ پس عمل $K$ همان عمل $G$ محدودشده به $K$ است. و چون $K$ با این عمل گروه است ($K\le H$)، طبق تعریف $K\le G$.<span class="qed">∎</span></p></div></details></div>
+
+<div class="problem"><div class="pt">تمرین ۵ (کتاب، فصل ۲: شرکت‌پذیری $Q_8$) <span class="lvl">ساده</span></div>
+<p>بدون ماتریس، یک حالت از شرکت‌پذیری $Q_8$ را چک کنید: $(ik)j=i(kj)$. در کل چند حالت باید بررسی شود؟</p>
+<details><summary>راهنما</summary><div class="inner"><p>$ik=-j$ و $kj=-i$.</p></div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+<p>$(ik)j=(-j)j=-j^2=1$ و $i(kj)=i(-i)=-i^2=1$؛ پس برابرند. برای همه‌ی سه‌تایی‌های $(x,y,z)$ از $Q_8$ باید چک شود: $8^3=512$ حالت (با کنار گذاشتن حالت‌هایی که $1$ دارند و جدا کردن علامت‌ها، به $3^3=27$ حالت از $\{i,j,k\}$ کاهش می‌یابد). به همین دلیل تعریف ماتریسی بهتر است: شرکت‌پذیری را مجانی می‌دهد.<span class="qed">∎</span></p></div></details></div>
+</section>
+
+<!-- ================= 12 ================= -->
+<section id="s12"><h2><span class="num">۱۲</span> خلاصه</h2>
+<div class="box recap"><div class="bt">📌 خلاصه‌ی جلسه‌ی ۳</div>
+<ul>
+<li>ضرب چندتایی از چپ تعریف می‌شود و به خاطر شرکت‌پذیری پرانتز لازم ندارد. $a^n$: $n$ بار $a$؛ $a^0=e$؛ $a^{-n}$: $n$ بار $a^{-1}$. $a^na^m=a^{n+m}$، $(a^n)^m=a^{nm}$.</li>
+<li>نماد جمعی: $a^{-1}\to-a$، $e\to0$، $ab^{-1}\to a-b$، $a^n\to na$.</li>
+<li>$Q_8=\{\pm1,\pm i,\pm j,\pm k\}$: $i^2=j^2=k^2=-1$، $ij=k,\ jk=i,\ ki=j$ و برعکسشان منفی. متناهی و ناآبلی. تعریف دقیق با ماتریس‌های $E,I,J,K$.</li>
+<li>توابع پیوسته‌ی $\mathbb{R}\to\mathbb{R}$ با ترکیب گروه نیستند (تابع ثابت وارون ندارد). $S(X)$ (دوسویی‌ها) با ترکیب گروه است، $|S(X)|=|X|!$، آبلی فقط برای $|X|\le2$.</li>
+<li>محک ②: نیم‌گروه گروه است ⇔ $ax=b$ و $ya=b$ همیشه جواب دارند. محک ③: نیم‌گروه <b>متناهی</b> گروه است ⇔ هر دو قانون حذف برقرارند. هر دو شرط (متناهی، دو قانون) لازم‌اند.</li>
+<li>زیرگروه: زیرمجموعه‌ای که با همان عمل گروه است ($H\le G$). سره: $H\ne G$. بدیهی: $\{e\}$ یا $G$. اشتراک دو زیرگروه زیرگروه است؛ اجتماع، معمولاً نه.</li>
+</ul></div>
+<dl class="vocab">
+<dt>توان $n$ام — $n$-th power</dt><dd>$a^n$: تکرار $a$ (یا $a^{-1}$ برای $n$ منفی)، $a^0=e$.</dd>
+<dt>نماد جمعی — additive notation</dt><dd>نوشتن عمل با $+$؛ وارون $-a$ و توان $na$.</dd>
+<dt>گروه کواترنیون — quaternion group</dt><dd>$Q_8$، گروه ۸ عضوی ناآبلی با $i^2=j^2=k^2=-1$.</dd>
+<dt>جدول کیلی — Cayley table</dt><dd>جدول ضرب همه‌ی جفت‌های یک گروه متناهی.</dd>
+<dt>جایگشت — permutation</dt><dd>تابع دوسویی از یک مجموعه به خودش.</dd>
+<dt>گروه جایگشت‌ها — symmetric group</dt><dd>$S(X)$: همه‌ی جایگشت‌های $X$ با ترکیب.</dd>
+<dt>دوسویی — bijection</dt><dd>تابع یک‌به‌یک و پوشا.</dd>
+<dt>نیم‌گروه — semigroup</dt><dd>مجموعه با عمل دوتایی شرکت‌پذیر.</dd>
+<dt>قانون حذف — cancellation law</dt><dd>$ab=ac\Rightarrow b=c$ (چپ)، $ba=ca\Rightarrow b=c$ (راست).</dd>
+<dt>زیرگروه — subgroup</dt><dd>زیرمجموعه‌ای که با همان عمل گروه است.</dd>
+<dt>زیرگروه سره — proper subgroup</dt><dd>زیرگروه $H\ne G$.</dd>
+<dt>زیرگروه بدیهی — trivial subgroup</dt><dd>$\{e\}$ یا خود $G$.</dd>
+<dt>گروه چهارتایی کلاین — Klein four-group</dt><dd>$K_4=\{e,a,b,c\}$ که مربع هر عضو $e$ است.</dd>
+</dl>
+</section>
+</main>
+<script>
+window.PAGE_INIT=function(){
+  // ---- Q8 Cayley table ----
+  const U=['1','i','j','k'];
+  // unit product: [sign, unit]
+  const UT=[[[1,0],[1,1],[1,2],[1,3]],[[1,1],[-1,0],[1,3],[-1,2]],[[1,2],[-1,3],[-1,0],[1,1]],[[1,3],[1,2],[-1,1],[-1,0]]];
+  const els=[],lab=[];
+  for(const u of [0,1,2,3])for(const s of [1,-1]){els.push([s,u]);lab.push((s<0?'−':'')+U[u]);}
+  const idx=(s,u)=>els.findIndex(x=>x[0]===s&&x[1]===u);
+  const mul=(x,y)=>{const [s,u]=UT[x[1]][y[1]];return idx(x[0]*y[0]*s,u)};
+  const out=document.getElementById('q8out');
+  ALG.cayley(document.getElementById('q8tab'),lab,(i,j)=>mul(els[i],els[j]),{e:0,sym:'·',onHover:(i,j)=>{
+    const k=mul(els[i],els[j]),k2=mul(els[j],els[i]);
+    out.innerHTML='<bdi>('+lab[i]+')('+lab[j]+') = '+lab[k]+'</bdi> &nbsp;|&nbsp; ترتیب برعکس: <bdi>('+lab[j]+')('+lab[i]+') = '+lab[k2]+'</bdi>'+(k===k2?' — جابه‌جا می‌شوند':' — جابه‌جا نمی‌شوند!');
+  }});
+  // ---- S3 widget ----
+  const P=[[0,1,2],[1,0,2],[0,2,1],[2,1,0],[1,2,0],[2,0,1]];
+  const L=['a','b','c'];
+  const name=p=>'('+p.map(x=>L[x]).join(',')+')';
+  const pf=document.getElementById('pf'),pg=document.getElementById('pg');
+  P.forEach((p,k)=>{pf.add(new Option(name(p),k));pg.add(new Option(name(p),k));});
+  pf.value=1;pg.value=4;
+  const comp=(f,g)=>[0,1,2].map(x=>f[g[x]]);
+  const upd=()=>{const f=P[pf.value],g=P[pg.value];const fg=comp(f,g),gf=comp(g,f);
+    const same=fg.every((v,i)=>v===gf[i]);
+    let diff=[0,1,2].filter(x=>fg[x]!==gf[x]).map(x=>'روی '+L[x]+': f∘g → '+L[fg[x]]+' ولی g∘f → '+L[gf[x]]).join('؛ ');
+    document.getElementById('pout').innerHTML='<bdi>f∘g = '+name(fg)+'</bdi> &nbsp; <bdi>g∘f = '+name(gf)+'</bdi><br>'+(same?'این دو جایگشت جابه‌جا می‌شوند.':'جابه‌جا نمی‌شوند — '+diff);};
+  pf.onchange=upd;pg.onchange=upd;upd();
+  // ---- row map widget ----
+  const rn=document.getElementById('rn'),ra=document.getElementById('ra');
+  const row=()=>{let n=Math.max(2,Math.min(16,+rn.value||2));let a=ALG.mod(+ra.value||0,n);
+    const vals=[...Array(n).keys()].map(x=>ALG.mod(a*x,n));
+    const cnt={};vals.forEach(v=>cnt[v]=(cnt[v]||0)+1);
+    let h='<div class="tablewrap"><table><tr><th>x</th>'+vals.map((_,x)=>'<th>'+x+'</th>').join('')+'</tr><tr><th>'+a+'·x</th>'+vals.map(v=>'<td style="'+(cnt[v]>1?'background:var(--rose-soft)':'')+'">'+v+'</td>').join('')+'</tr></table></div>';
+    document.getElementById('rrow').innerHTML=h;
+    const missing=[...Array(n).keys()].filter(v=>!cnt[v]);
+    document.getElementById('rout').innerHTML=missing.length?('تکرار دارد (حذف از چپ برای این a برقرار نیست)، پس این اعضا ساخته نمی‌شوند: <bdi>'+missing.join(', ')+'</bdi> — یعنی معادله‌ی <bdi>'+a+'x = '+missing[0]+'</bdi> جواب ندارد.'):('هیچ تکراری نیست ⇐ سطر همه‌ی <bdi>'+n+'</bdi> عضو را می‌پوشاند؛ هر معادله‌ی <bdi>'+a+'x = b</bdi> جواب دارد. (gcd = '+ALG.gcd(a,n)+')');};
+  rn.oninput=row;ra.oninput=row;row();
+  // ---- number line for 5Z ----
+  const g=document.getElementById('zline');let s='';
+  for(let t=-10;t<=10;t++){const x=170+t*15;const m=t%5===0;
+    s+='<circle cx="'+x+'" cy="60" r="'+(m?6:3)+'" fill="'+(m?'var(--teal)':'var(--line)')+'"/>';
+    if(m)s+='<text x="'+x+'" y="82">'+t+'</text>';}
+  g.innerHTML=s;
+};
+</script>
+</body></html>

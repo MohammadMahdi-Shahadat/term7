@@ -1,0 +1,701 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>جلسه ۹ · هم‌دسته‌ها و قضیه‌ی لاگرانژ</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css"><link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/katex/katex.min.js"></script><script defer src="assets/katex/auto-render.min.js"></script><script defer src="assets/app.js"></script>
+</head>
+<body data-session="9">
+<main>
+<section class="hero">
+  <div class="kicker">جلسه‌ی ۹ کلاس · جزوه‌ی ۹</div>
+  <h1>هم‌دسته‌ها و قضیه‌ی لاگرانژ</h1>
+  <p class="lead">این جلسه دو نیمه دارد. در نیمه‌ی اول کار گروه‌های دوری را تمام می‌کنیم: می‌شماریم یک گروه چند عضو از مرتبه‌ی $d$ دارد و نشان می‌دهیم <b>هر گروه دوری در واقع همان $\mathbb{Z}$ یا $\mathbb{Z}_n$ است</b>. در نیمه‌ی دوم ابزار تازه‌ای می‌سازیم: یک زیرگروه $H$ را برمی‌داریم و آن را با ضرب در عضوهای گروه «جابه‌جا» می‌کنیم: $aH$، $bH$، … . این کپی‌ها که <b>هم‌دسته</b> نام دارند، گروه را مثل کاشی‌های هم‌اندازه، بی‌هم‌پوشانی و بی‌جای خالی، می‌پوشانند. از همین یک تصویر، <b>قضیه‌ی لاگرانژ</b> بیرون می‌آید: مرتبه‌ی هر زیرگروه، مرتبه‌ی گروه را عاد می‌کند؛ و با آن ثابت می‌کنیم هر گروه از مرتبه‌ی حداکثر ۵ آبلی است.</p>
+  <div class="meta"><span>⏱ زمان پیشنهادی: ۱۵۰ دقیقه</span><span>📒 منبع: جزوه‌ی جلسه‌ی ۹ کلاس دکتر پورنکی (+ فصل‌های ۵ و ۶ کتاب)</span></div>
+  <div class="goals"><b>بعد از این جلسه باید بتوانی:</b><ul>
+    <li>ثابت کنی تعداد عضوهای مرتبه‌ی $d$ در یک گروه متناهی مضربی از $\varphi(d)$ است و از آن $\sum_{d\mid n}\varphi(d)=n$ را بفهمی؛</li>
+    <li>با ساختن همریختی‌های $i\mapsto a^i$ ثابت کنی هر گروه دوری با $\mathbb{Z}$ یا $\mathbb{Z}_n$ یکریخت است؛</li>
+    <li>هم‌دسته‌های چپ و راست را حساب کنی و پنج ویژگی اصلی هم‌دسته‌ها را کامل اثبات کنی؛</li>
+    <li>قضیه‌ی لاگرانژ و نتیجه‌هایش ($o(a)\mid n$، $a^n=e$، دوری بودن گروه از مرتبه‌ی اول) را اثبات و به کار ببری؛</li>
+    <li>ثابت کنی هر گروه از مرتبه‌ی حداکثر ۵ آبلی است و اگر برای همه‌ی $x$ داشته باشیم $x^2=e$، گروه آبلی است؛</li>
+    <li>رابطه‌ی هم‌ارزی $a\sim b\iff a^{-1}b\in H$ را بشناسی و بدانی کلاس‌هایش همان هم‌دسته‌های چپ‌اند.</li>
+  </ul></div>
+  <nav class="toc"></nav>
+</section>
+
+<!-- ============ 1 ============ -->
+<section id="s1"><h2><span class="num">۱</span> شهود: کاشی‌کاری یک گروه</h2>
+<div class="box story"><div class="bt">🧱 داستان</div>
+<p>فرض کن کف یک سالن را با کاشی‌های <b>کاملاً هم‌اندازه</b> پوشانده‌ایم؛ هیچ دو کاشی روی هم نیفتاده‌اند و هیچ جای خالی هم نمانده است. اگر هر کاشی ۶ متر مربع باشد و کل سالن ۴۲ متر مربع، بدون شمردن کاشی‌ها می‌دانیم ۷ کاشی داریم، و مهم‌تر از آن: <b>۶ باید ۴۲ را بشمارد</b>؛ وگرنه کاشی‌کاری ممکن نبود.</p>
+<p>در گروه‌ها هم همین اتفاق می‌افتد. «سالن» خودِ گروه $G$ است و «کاشی اصلی» یک زیرگروه $H$. هر عضو $a$ از $G$ این کاشی را به جای دیگری «جابه‌جا» می‌کند: $aH=\{ah\mid h\in H\}$. این کاشی‌های جابه‌جاشده را <b>هم‌دسته</b> می‌نامیم. در این جلسه ثابت می‌کنیم:</p>
+<ul>
+<li>هر دو هم‌دسته یا کاملاً یکی‌اند یا اصلاً هم‌پوشانی ندارند (کاشی‌ها روی هم نمی‌افتند)؛</li>
+<li>هر عضو $g$ در هم‌دسته‌ی $gH$ قرار دارد (جای خالی نمی‌ماند)؛</li>
+<li>همه‌ی هم‌دسته‌ها هم‌اندازه‌اند: $|aH|=|H|$ (کاشی‌ها هم‌اندازه‌اند).</li>
+</ul>
+<p>پس اگر $t$ تعداد هم‌دسته‌ها باشد، $|G|=t\cdot|H|$ و در نتیجه $|H|$ عدد $|G|$ را عاد می‌کند. این همان <b>قضیه‌ی لاگرانژ</b> است.</p>
+</div>
+<figure class="fig">
+<svg viewBox="0 0 340 220" width="100%" role="img">
+  <ellipse cx="170" cy="112" rx="150" ry="95" fill="var(--paper)" stroke="var(--ink)" stroke-width="2.2"/>
+  <!-- partition lines -->
+  <path d="M170 17 L170 82" stroke="var(--ink)" stroke-width="1.6"/>
+  <path d="M195 112 L320 112" stroke="var(--ink)" stroke-width="1.6"/>
+  <path d="M148 125 L60 190" stroke="var(--ink)" stroke-width="1.6"/>
+  <path d="M182 138 L230 199" stroke="var(--ink)" stroke-width="1.6"/>
+  <circle cx="170" cy="112" r="30" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2.4"/>
+  <text x="170" y="110" text-anchor="middle" font-size="15" fill="var(--accent)" font-weight="700">H</text>
+  <text x="170" y="127" text-anchor="middle" font-size="11" fill="var(--accent)">= eH</text>
+  <text x="250" y="70" text-anchor="middle" font-size="16" fill="var(--teal)" font-weight="700">cH</text>
+  <text x="255" y="160" text-anchor="middle" font-size="16" fill="var(--rose)" font-weight="700">bH</text>
+  <text x="125" y="180" text-anchor="middle" font-size="16" fill="var(--amber)" font-weight="700">aH</text>
+  <text x="95" y="80" text-anchor="middle" font-size="16" fill="var(--sky)" font-weight="700">…</text>
+  <text x="30" y="30" text-anchor="middle" font-size="18" fill="var(--ink)" font-weight="700">G</text>
+</svg>
+<figcaption>همان شکلی که در جزوه کشیده شده: هم‌دسته‌های چپ $H$ گروه $G$ را <b>افراز</b> می‌کنند؛ $H=eH$ خودش یکی از این تکه‌هاست.</figcaption>
+</figure>
+<div class="box idea"><div class="bt">🧭 نقشه‌ی راه جلسه (به ترتیب جزوه)</div>
+<ol>
+<li>اثبات نتیجه‌ی جلسه‌ی قبل: تعداد عضوهای مرتبه‌ی $d$ مضرب $\varphi(d)$ است؛</li>
+<li>توضیح نتیجه‌ی اول: $\sum_{d\mid n}\varphi(d)=n$ و پر کردن یک خلأ در اثبات قضیه‌ی اساسی گروه‌های دوری؛</li>
+<li>قضیه: هر گروه دوری با $\mathbb{Z}$ یا $\mathbb{Z}_n$ یکریخت است؛</li>
+<li>تعریف هم‌دسته‌ی چپ، نکته‌ی «زیرمجموعه‌ی متناهی و بسته»، مثال در $\mathbb{Z}_6$؛</li>
+<li>قضیه‌ی خواص هم‌دسته‌ها (الف تا ه)، مجموعه‌ی $G/H$ و افراز؛</li>
+<li>قضیه‌ی لاگرانژ و کاربردها: گروه از مرتبه‌ی اول، گروه‌های از مرتبه‌ی حداکثر ۵؛</li>
+<li>هم‌دسته‌های راست، $H\backslash G$، قرارداد کلاس و رابطه‌ی هم‌ارزی.</li>
+</ol></div>
+</section>
+
+<!-- ============ 2 ============ -->
+<section id="s2"><h2><span class="num">۲</span> تکمیل جلسه‌ی قبل: عضوهای مرتبه‌ی $d$</h2>
+<p>یادآوری از جلسه‌ی قبل (گزاره‌ی ۷.۵ کتاب): در یک گروه دوری $\langle c\rangle$ از مرتبه‌ی $d$، عضو $c^k$ مولد است اگر و فقط اگر $\gcd(k,d)=1$؛ پس <b>یک گروه دوری از مرتبه‌ی $d$ دقیقاً $\varphi(d)$ مولد دارد</b>، و مولدهایش دقیقاً عضوهای مرتبه‌ی $d$ آن هستند. ($\varphi(d)$ تعداد عددهای $1\le k\le d$ است که نسبت به $d$ اول‌اند.)</p>
+
+<div class="box thm"><div class="bt">📐 قضیه ۱ (نتیجه‌ی جلسه‌ی قبل)</div>
+فرض کنید $G$ یک گروه متناهی و $d$ یک عدد طبیعی باشد. در این صورت <b>تعداد عضوهای مرتبه‌ی $d$ در $G$ مضربی از $\varphi(d)$ است</b> (ممکن است صفر باشد).
+</div>
+<p><b>یعنی چه؟</b> عضوهای مرتبه‌ی $d$ همیشه «بسته‌بسته» پیدا می‌شوند: هر بسته شامل همه‌ی مولدهای یک زیرگروه دوری از مرتبه‌ی $d$ است و هر بسته دقیقاً $\varphi(d)$ عضو دارد. بسته‌ها هم هیچ عضو مشترکی ندارند.</p>
+<figure class="fig">
+<svg viewBox="0 0 340 200" width="100%" role="img">
+  <circle cx="110" cy="100" r="70" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2" opacity=".85"/>
+  <circle cx="230" cy="100" r="70" fill="var(--teal)" fill-opacity=".12" stroke="var(--teal)" stroke-width="2"/>
+  <circle cx="170" cy="100" r="7" fill="var(--ink)"/>
+  <text x="170" y="125" text-anchor="middle" font-size="13" fill="var(--ink)">e</text>
+  <text x="80" y="40" text-anchor="middle" font-size="14" fill="var(--accent)" font-weight="700">⟨a⟩</text>
+  <text x="262" y="40" text-anchor="middle" font-size="14" fill="var(--teal)" font-weight="700">⟨b⟩</text>
+  <g fill="var(--accent)"><circle cx="78" cy="80" r="6"/><circle cx="98" cy="125" r="6"/><circle cx="70" cy="115" r="6"/><circle cx="110" cy="70" r="6"/></g>
+  <g fill="var(--teal)"><circle cx="262" cy="80" r="6"/><circle cx="242" cy="125" r="6"/><circle cx="270" cy="115" r="6"/><circle cx="230" cy="70" r="6"/></g>
+  <text x="90" y="160" text-anchor="middle" font-size="12" fill="var(--accent)">φ(d) مولد</text>
+  <text x="250" y="160" text-anchor="middle" font-size="12" fill="var(--teal)">φ(d) مولد</text>
+  <text x="170" y="190" text-anchor="middle" font-size="12" fill="var(--rose)">اشتراک فقط عضوهای مرتبه‌ی کمتر از d (مثل e)</text>
+</svg>
+<figcaption>دو زیرگروه دوری متمایز از مرتبه‌ی $d$: هر کدام $\varphi(d)$ عضو از مرتبه‌ی $d$ (نقطه‌های رنگی) دارد و این نقطه‌ها هرگز مشترک نیستند.</figcaption>
+</figure>
+<details class="proof"><summary>اثبات (همان مسیر جزوه)</summary><div class="inner">
+<p>اگر $G$ عضوی از مرتبه‌ی $d$ نداشته باشد، تعداد صفر است که مضرب $\varphi(d)$ است. پس فرض کنید $a$ عضوی از مرتبه‌ی $d$ در $G$ باشد و مجموعه‌ی $\langle a\rangle$ را در نظر بگیرید. این مجموعه از مرتبه‌ی $d$ است (زیرا $|\langle a\rangle|=o(a)=d$). از طرفی، طبق گزاره‌ی جلسه‌ی قبل،</p>
+$$o(a^i)=\frac{d}{\gcd(i,d)}\qquad(0\le i\le d-1),$$
+<p>پس $o(a^i)=d$ اگر و فقط اگر $\gcd(i,d)=1$.</p>
+<p>یعنی $\varphi(d)$ عضو در $\langle a\rangle$ با مرتبه‌ی $d$ وجود دارد (مرتبه‌ی همه‌ی عضوهای $\langle a\rangle$ که برابر $d$ است، با مولدهای $\langle a\rangle$ برابر است).</p>
+<p>حال مجموعه‌ی $G\setminus\langle a\rangle$ را در نظر بگیرید. اگر فاقد عضو مرتبه‌ی $d$ باشد، کار تمام است: تعداد دقیقاً $\varphi(d)$ است. در غیر این صورت، عضو $b$ از مرتبه‌ی $d$ را در $G\setminus\langle a\rangle$ در نظر می‌گیریم و $\langle b\rangle$ را می‌سازیم. دوباره، $\langle b\rangle$ هم $\varphi(d)$ عضو از مرتبه‌ی $d$ دارد. می‌خواهیم ثابت کنیم $\langle a\rangle$ و $\langle b\rangle$ <b>اشتراکی با مرتبه‌ی $d$ ندارند</b>. فرض خلف:</p>
+$$\exists\, c\in\langle b\rangle\cap\langle a\rangle,\qquad o(c)=d .$$
+<p>چون $c\in\langle a\rangle$، داریم $\langle c\rangle\subseteq\langle a\rangle$ و هر دو $d$ عضو دارند، پس $\langle a\rangle=\langle c\rangle$. به همین ترتیب $c\in\langle b\rangle$ و $o(c)=d$ نتیجه می‌دهد $\langle b\rangle=\langle c\rangle$. بنابراین $\langle a\rangle=\langle b\rangle$ و لذا $b\in\langle a\rangle$، که با انتخاب $b\notin\langle a\rangle$ تناقض دارد. ✗</p>
+<p>پس تا اینجا $2\varphi(d)$ عضو مرتبه‌ی $d$ داریم. ادامه‌ی روند مشخص است: اگر $y\in G\setminus(\langle a\rangle\cup\langle b\rangle)$ عضوی از مرتبه‌ی $d$ باشد، $\langle y\rangle$ هم $\varphi(d)$ عضو تازه‌ی مرتبه‌ی $d$ می‌آورد، و … . چون $G$ متناهی است این روند پس از تعداد متناهی گام، مثلاً $k$ گام، متوقف می‌شود و تعداد عضوهای مرتبه‌ی $d$ برابر $k\,\varphi(d)$ است. (نسخه‌ی دقیق و بدون «…» این استدلال در <a href="#s9">تمرین کلاس ۱</a> نوشته شده است.)<span class="qed">∎</span></p>
+</div></details>
+
+<h3>توضیح نتیجه‌ی اول: $\sum_{d\mid n}\varphi(d)=n$</h3>
+<p>فرض کنید $G$ یک <b>گروه دوری</b> از مرتبه‌ی $n$ باشد و برای هر $d$ تعریف کنید</p>
+$$A_d=\{x\in G\mid o(x)=d\}.$$
+<div class="box thm"><div class="bt">📐 گزاره ۲ (گزاره‌ی ۱۲.۵ کتاب)</div>
+برای هر عدد طبیعی $n$: $\displaystyle\sum_{d\mid n}\varphi(d)=n$.
+</div>
+<details class="proof"><summary>اثبات</summary><div class="inner">
+<p>۱) اگر $d\nmid n$ آنگاه $A_d=\varnothing$: زیرا مرتبه‌ی هر عضو گروه دوری از مرتبه‌ی $n$، عدد $n$ را عاد می‌کند.</p>
+<p>۲) هر عضو $G$ مرتبه‌ای دارد که یکی از شمارنده‌های $n$ است، پس $G=\bigcup_{d\mid n}A_d$.</p>
+<p>۳) $A_d$ ها دوبه‌دو مجزا هستند (یک عضو دو مرتبه‌ی متفاوت ندارد)، و در گروه دوری از مرتبه‌ی $n$، برای هر $d\mid n$ دقیقاً یک زیرگروه از مرتبه‌ی $d$ هست و عضوهای مرتبه‌ی $d$ دقیقاً مولدهای آن‌اند، پس $|A_d|=\varphi(d)$. در نتیجه</p>
+$$n=|G|=\sum_{d\mid n}|A_d|=\sum_{d\mid n}\varphi(d).$$<span class="qed">∎</span>
+</div></details>
+<div class="box ex"><div class="bt">🔎 مثال: $n=12$ در $\mathbb{Z}_{12}$</div>
+<div class="tablewrap"><table>
+<tr><th>$d$</th><th>$A_d$</th><th>$\varphi(d)$</th></tr>
+<tr><td>$1$</td><td>$\{0\}$</td><td>$1$</td></tr>
+<tr><td>$2$</td><td>$\{6\}$</td><td>$1$</td></tr>
+<tr><td>$3$</td><td>$\{4,8\}$</td><td>$2$</td></tr>
+<tr><td>$4$</td><td>$\{3,9\}$</td><td>$2$</td></tr>
+<tr><td>$6$</td><td>$\{2,10\}$</td><td>$2$</td></tr>
+<tr><td>$12$</td><td>$\{1,5,7,11\}$</td><td>$4$</td></tr>
+</table></div>
+<p>جمع: $1+1+2+2+2+4=12$. ✓</p>
+</div>
+<div class="widget"><div class="wt">🔬 عضوهای $\mathbb{Z}_n$ را بر اساس مرتبه دسته کن</div>
+<div class="ctl">$n=$ <input type="number" id="ad-n" value="12" min="1" max="60"></div>
+<div id="ad-out"></div>
+</div>
+
+<h3>پر کردن یک خلأ در اثبات قسمت (ج) قضیه‌ی اساسی گروه‌های دوری</h3>
+<p>در اثبات قضیه‌ی اساسی، برای $G=\langle a\rangle$ از مرتبه‌ی $n$ و زیرگروه $H\le G$، از قسمت (الف) می‌دانستیم $H=\langle a^t\rangle$ که $t$ کوچک‌ترین عدد طبیعی با $a^t\in H$ است (یا $H=\{e\}$). آنچه جا افتاده بود این است:</p>
+<div class="box thm"><div class="bt">📐 ادعا</div>$t\mid n$.</div>
+<details class="proof"><summary>اثبات</summary><div class="inner">
+<p>چون $H$ زیرگروه است، $a^n=e\in\langle a^t\rangle=H$. با الگوریتم تقسیم بنویسید $n=qt+r$ با $0\le r\lt t$. آنگاه</p>
+$$a^r=a^{n-qt}=a^n\,(a^t)^{-q}\in H .$$
+<p>اگر $r>0$ باشد، $r$ عددی طبیعی کوچک‌تر از $t$ با $a^r\in H$ است که با کمینه بودن $t$ تناقض دارد. پس $r=0$ و $t\mid n$. در نتیجه $|H|=o(a^t)=\dfrac{n}{\gcd(t,n)}=\dfrac{n}{t}$، که همان چیزی است که قسمت (ج) لازم داشت.<span class="qed">∎</span></p>
+</div></details>
+</section>
+
+<!-- ============ 3 ============ -->
+<section id="s3"><h2><span class="num">۳</span> هر گروه دوری همان $\mathbb{Z}$ یا $\mathbb{Z}_n$ است</h2>
+<div class="box story"><div class="bt">🎭 تصویر</div>
+<p>یک گروه دوری $\langle a\rangle$ چیزی جز «توان‌های $a$» نیست، و ضرب توان‌ها یعنی جمع نماها: $a^i a^j=a^{i+j}$. پس گروه دوری در واقع «جمع اعداد صحیح با لباس ضرب» است. اگر توان‌ها هرگز تکرار نشوند، جمع معمولی $\mathbb{Z}$ را داریم؛ اگر بعد از $n$ قدم به $e$ برگردیم، جمعِ ساعت‌وار $\mathbb{Z}_n$ را.</p>
+</div>
+<div class="box thm"><div class="bt">📐 قضیه ۳ (گزاره‌ی ۶.۵ کتاب)</div>
+هر گروه دوری یا با $\mathbb{Z}$ یکریخت است یا با $\mathbb{Z}_n$ (به ازای یک عدد طبیعی $n$). دقیق‌تر: اگر $G=\langle a\rangle$ نامتناهی باشد $G\cong\mathbb{Z}$ و اگر از مرتبه‌ی $n$ باشد $G\cong\mathbb{Z}_n$.
+</div>
+<figure class="fig">
+<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;align-items:center">
+<div id="clk-z6" style="max-width:170px"></div>
+<div style="font-size:1.6em;color:var(--teal)">⟵ ψ ⟶</div>
+<div id="clk-a6" style="max-width:170px"></div>
+</div>
+<figcaption>$\psi:\mathbb{Z}_6\to\langle a\rangle$، $\psi(i)=a^i$: چرخیدن روی ساعت $\mathbb{Z}_6$ دقیقاً همان ضرب در $a$ است.</figcaption>
+</figure>
+<details class="proof"><summary>اثبات (حالت نامتناهی)</summary><div class="inner">
+<p>فرض کنید $G=\langle a\rangle$ گروه دوری و نامتناهی باشد. تعریف کنیم</p>
+$$\varphi:\mathbb{Z}\to G,\qquad \varphi(i)=a^i .$$
+<p><b>همریختی است:</b> $\varphi(i+j)=a^{i+j}=a^i\cdot a^j=\varphi(i)\varphi(j)$. ✓</p>
+<p><b>پوشاست:</b> هر عضو $G=\langle a\rangle$ به شکل $a^i$ است و $a^i=\varphi(i)$. ✓</p>
+<p><b>یک‌به‌یک است:</b> هسته را حساب می‌کنیم:</p>
+$$\ker\varphi=\{i\in\mathbb{Z}\mid a^i=e\}=\{0\}.$$
+<p>زیرا اگر $i\ne0$ و $a^i=e$، آنگاه $a^{|i|}=e$ و $a$ مرتبه‌ی متناهی دارد؛ ولی در آن صورت $|G|=|\langle a\rangle|=o(a)$ متناهی می‌شد. چون گروه دوری نامتناهی است، مرتبه‌ی $a$ نمی‌تواند متناهی باشد. همریختی با هسته‌ی بدیهی یک‌به‌یک است، پس $\varphi$ یکریختی است و $G\cong\mathbb{Z}$.<span class="qed">∎</span></p>
+</div></details>
+<details class="proof"><summary>اثبات (حالت متناهی)</summary><div class="inner">
+<p>حال فرض کنید $G=\langle a\rangle$ متناهی و (مثلاً) از مرتبه‌ی $n$ باشد؛ پس $o(a)=n$ و $G=\{e,a,\dots,a^{n-1}\}$. تعریف کنیم</p>
+$$\psi:\mathbb{Z}_n\to G,\qquad \psi(i)=a^i\quad(i\in\{0,1,\dots,n-1\}).$$
+<p><b>همریختی:</b> در $\mathbb{Z}_n$، جمع $i+j$ یعنی باقی‌مانده‌ی $i+j$ بر $n$؛ چون $a^n=e$، توان $a$ فقط به باقی‌مانده‌ی نما بر $n$ بستگی دارد، پس $\psi(i+j)=a^{i+j}=a^ia^j=\psi(i)\psi(j)$. ✓ (جزئیات در <a href="#s9">تمرین کلاس ۲</a>.)</p>
+<p><b>پوشا:</b> هر عضو $G$ یکی از $a^0,\dots,a^{n-1}$ است. ✓</p>
+<p><b>یک‌به‌یک:</b></p>
+$$\ker\psi=\{i\in\mathbb{Z}_n\mid a^i=e\}=\{0\},$$
+<p>زیرا $a^i=e\Rightarrow n\mid i$ (چون $o(a)=n$)، و با $0\le i\le n-1$ نتیجه می‌شود $i=0$. پس $\psi$ یکریختی است و $G\cong\mathbb{Z}_n$.<span class="qed">∎</span></p>
+</div></details>
+<div class="box idea"><div class="bt">💡 نتیجه</div>دو گروه دوری هم‌مرتبه همیشه یکریخت‌اند (هر دو با $\mathbb{Z}$ یا با یک $\mathbb{Z}_n$ یکریخت‌اند). مثلاً $U(5)=\{1,2,3,4\}$ با ضرب پیمانه‌ی ۵ دوری است ($2$ مولد است) و لذا $U(5)\cong\mathbb{Z}_4$.</div>
+</section>
+
+<!-- ============ 4 ============ -->
+<section id="s4"><h2><span class="num">۴</span> هم‌دسته‌ی چپ</h2>
+<div class="box def"><div class="bt">📘 تعریف (هم‌دسته‌ی چپ)</div>
+فرض کنید $G$ یک گروه باشد، $H\le G$ و $a\in G$. در این صورت مجموعه‌ی
+$$aH=\{ah\mid h\in H\}$$
+را یک <b>هم‌دسته‌ی چپ</b> زیرگروه $H$ در گروه $G$ می‌نامیم که نماینده‌ی آن $a$ است. در نمادگذاری جمعی می‌نویسیم $a+H=\{a+h\mid h\in H\}$.
+</div>
+<p><b>یعنی چه؟</b> همه‌ی عضوهای $H$ را از سمت چپ در $a$ ضرب کن؛ نتیجه، «کپی جابه‌جاشده‌ی» $H$ است. دقت کن (همان‌طور که در جزوه تأکید شده): <b>هم‌دسته لزوماً زیرگروه نیست</b>. در واقع خواهیم دید $aH$ فقط وقتی زیرگروه است که $a\in H$ (و آن‌وقت $aH=H$).</p>
+
+<div class="box thm"><div class="bt">📐 نکته‌ی کلاس (زیرمجموعه‌ی متناهی)</div>
+اگر زیرمجموعه‌ی ناتهی $S$ از گروه $G$ <b>متناهی</b> باشد، بسته بودن $S$ نسبت به عمل برای زیرگروه بودن آن کافی است.
+</div>
+<p>در حاشیه‌ی جزوه سه شرط زیرگروه تیک خورده است: ✓ ناتهی بودن، ✓ بسته بودن نسبت به عمل، ✓ بسته بودن نسبت به وارون. نکته می‌گوید سومی در حالت متناهی خودبه‌خود از دومی می‌آید، چون</p>
+$$\forall a,b\in S:\ ab\in S\ \Longrightarrow\ a,a^2,a^3,\dots\in S\ \Longrightarrow\ a^{-1}=a^{n-1}\in S\quad(n=o(a)).$$
+<p>(اثبات کامل در <a href="#s9">تمرین کلاس ۳</a>.) <b>ضدمثال برای حالت نامتناهی:</b> $\mathbb{N}\subseteq\mathbb{Z}$ نسبت به جمع بسته است ولی زیرگروه نیست ($-1\notin\mathbb{N}$).</p>
+
+<div class="box ex"><div class="bt">🔎 مثال (از جزوه)</div>
+<p>در $\mathbb{Z}_6$ زیرگروه $H=\{0,3\}\le\mathbb{Z}_6$ را در نظر بگیرید (نمادگذاری جمعی).</p>
+<ul>
+<li>$a=2$: $\ 2+H=\{2,5\}$؛</li>
+<li>$b=5$: $\ 5+H=\{5,2\}$ (همان قبلی!)؛</li>
+<li>$3+H=\{3,0\}=H$؛</li>
+<li>$1+H=\{1,4\}=4+H$ و $0+H=H$.</li>
+</ul>
+<p>پس فقط سه هم‌دسته‌ی متمایز داریم: $\{0,3\}$، $\{1,4\}$، $\{2,5\}$. این سه مجموعه مجزا هستند، همه دو عضوی‌اند و اجتماعشان $\mathbb{Z}_6$ است: $6=3\times2$.</p>
+<p>توجه: $2+H=\{2,5\}$ زیرگروه نیست، چون $0\notin\{2,5\}$.</p>
+</div>
+<figure class="fig">
+<svg viewBox="0 0 240 240" width="230" role="img">
+  <circle cx="120" cy="120" r="85" fill="none" stroke="var(--line)" stroke-width="2"/>
+  <line x1="120" y1="35" x2="120" y2="205" stroke="var(--accent)" stroke-width="3" opacity=".55"/>
+  <line x1="193.6" y1="77.5" x2="46.4" y2="162.5" stroke="var(--teal)" stroke-width="3" opacity=".55"/>
+  <line x1="193.6" y1="162.5" x2="46.4" y2="77.5" stroke="var(--rose)" stroke-width="3" opacity=".55"/>
+  <g font-size="15" text-anchor="middle">
+  <circle cx="120" cy="35" r="15" fill="var(--accent)"/><text x="120" y="40" fill="#fff">0</text>
+  <circle cx="193.6" cy="77.5" r="15" fill="var(--teal)"/><text x="193.6" y="82.5" fill="#fff">1</text>
+  <circle cx="193.6" cy="162.5" r="15" fill="var(--rose)"/><text x="193.6" y="167.5" fill="#fff">2</text>
+  <circle cx="120" cy="205" r="15" fill="var(--accent)"/><text x="120" y="210" fill="#fff">3</text>
+  <circle cx="46.4" cy="162.5" r="15" fill="var(--teal)"/><text x="46.4" y="167.5" fill="#fff">4</text>
+  <circle cx="46.4" cy="77.5" r="15" fill="var(--rose)"/><text x="46.4" y="82.5" fill="#fff">5</text>
+  </g>
+</svg>
+<figcaption>ساعت $\mathbb{Z}_6$: هر رنگ یک هم‌دسته‌ی $H=\{0,3\}$ است: $H$ (بنفش)، $1+H$ (سبزآبی)، $2+H$ (صورتی). هر هم‌دسته دو نقطه‌ی روبه‌روی هم است.</figcaption>
+</figure>
+<div class="widget"><div class="wt">🔬 هم‌دسته‌های یک زیرگروه از $\mathbb{Z}_n$</div>
+<div class="ctl">$n=$ <input type="number" id="cz-n" value="12" min="2" max="30"> مولد زیرگروه $k=$ <input type="number" id="cz-k" value="4" min="0" max="30"></div>
+<div id="cz-clock" style="max-width:260px;margin:auto"></div>
+<div id="cz-out"></div>
+</div>
+</section>
+
+<!-- ============ 5 ============ -->
+<section id="s5"><h2><span class="num">۵</span> قضیه‌ی خواص هم‌دسته‌ها و افراز $G$</h2>
+<div class="box thm"><div class="bt">📐 قضیه ۴ (خواص هم‌دسته‌ها)</div>
+فرض کنید $H$ زیرگروهی از $G$ است و $a,b\in G$. در این صورت:
+<ol type="a" style="list-style:none;padding-inline-start:0">
+<li><b>(الف)</b> $a\in H\iff aH=H$؛</li>
+<li><b>(ب)</b> $aH=bH\iff a^{-1}b\in H$؛</li>
+<li><b>(ج)</b> همواره یا $aH\cap bH=\varnothing$ یا $aH=bH$؛</li>
+<li><b>(د)</b> $|aH|=|bH|$؛</li>
+<li><b>(ه)</b> $a\in H\iff aH\le G$.</li>
+</ol>
+</div>
+<p><b>یعنی چه؟</b> (الف) کاشی اصلی وقتی جابه‌جا نمی‌شود که با یکی از عضوهای خودش جابه‌جایش کنیم. (ب) یک «محک» عملی برای برابری دو هم‌دسته: فقط کافی است یک عضو $a^{-1}b$ را بررسی کنیم. (ج) کاشی‌ها روی هم نمی‌افتند. (د) کاشی‌ها هم‌اندازه‌اند. (ه) تنها هم‌دسته‌ای که زیرگروه است، خودِ $H$ است.</p>
+<details class="proof"><summary>اثبات (الف)</summary><div class="inner">
+<p>$(\Rightarrow)$ فرض کنید $a\in H$. ① چون $H$ نسبت به ضرب بسته است، $aH\subseteq H$. ② چون $a^{-1}\in H$، به همین دلیل $a^{-1}H\subseteq H$؛ دو طرف را از چپ در $a$ ضرب می‌کنیم: $aa^{-1}H\subseteq aH$، یعنی $H\subseteq aH$. از ① و ② داریم $H=aH$.</p>
+<p>$(\Leftarrow)$ فرض کنید $aH=H$. آنگاه $a=ae\in aH=H$، پس $a\in H$.<span class="qed">∎</span></p>
+</div></details>
+<details class="proof"><summary>اثبات (ب)</summary><div class="inner">
+<p>با استفاده از (الف) برای عضو $a^{-1}b$:</p>
+$$a^{-1}b\in H\iff a^{-1}bH=H\iffbH=aH .$$
+<p>گام آخر: اگر $a^{-1}bH=H$ دو طرف را از چپ در $a$ ضرب کنیم $bH=aH$ به دست می‌آید؛ برعکس، اگر $bH=aH$ دو طرف را از چپ در $a^{-1}$ ضرب کنیم $a^{-1}bH=H$. (ضرب از چپ در یک عضو، زیرمجموعه‌های برابر را به زیرمجموعه‌های برابر می‌برد، و $x(yH)=(xy)H$ به خاطر شرکت‌پذیری.)<span class="qed">∎</span></p>
+</div></details>
+<details class="proof"><summary>اثبات (ج)</summary><div class="inner">
+<p>فرض کنید $aH\cap bH\ne\varnothing$؛ نشان می‌دهیم $aH=bH$. عضوی مثل $y$ در اشتراک هست:</p>
+$$y\in aH\cap bH\ \Rightarrow\ y=ah=bh'\ (h,h'\in H)\ \Rightarrow\ a^{-1}b=h(h')^{-1}\in H\ \Rightarrow\ aH=bH .$$
+<p>(گام آخر طبق قسمت (ب).)</p>
+<p>از طرف دیگر، اگر $aH=bH$ آنگاه $aH\cap bH=aH\ne\varnothing$ (چون $a\in aH$). پس دقیقاً یکی از دو حالت رخ می‌دهد.<span class="qed">∎</span></p>
+</div></details>
+<details class="proof"><summary>اثبات (د)</summary><div class="inner">
+<p>تعریف کنیم</p>
+$$f:aH\to bH,\qquad f(ah)=bh .$$
+<p><b>خوش‌تعریف و یک‌به‌یک:</b> در واقع اگر $h,h'\in H$،</p>
+$$ah=ah'\iff h=h'\iff bh=bh'\iff f(ah)=f(ah').$$
+<p>جهت $\Rightarrow$ این زنجیره خوش‌تعریفی را می‌دهد (یک عضو $aH$ اگر به دو شکل نوشته شود، تصویرش یکی است) و جهت $\Leftarrow$ یک‌به‌یک بودن $f$ را (هر دو با قانون حذف).</p>
+<p><b>پوشایی روشن است:</b> هر عضو $bH$ به شکل $bh$ است و $bh=f(ah)$. ✓</p>
+<p>پس $f$ دوسویی است و $|aH|=|bH|$.<span class="qed">∎</span></p>
+</div></details>
+<details class="proof"><summary>اثبات (ه)</summary><div class="inner">
+<p>$(\Rightarrow)$ اگر $a\in H$، طبق (الف) $aH=H\le G$.</p>
+<p>$(\Leftarrow)$ <b>روش ۱:</b> فرض کنید $aH\le G$. پس $e\in aH$. از طرفی $e=ee\in eH$، پس $aH\cap eH\ne\varnothing$ و طبق (ج) $aH=eH=H$؛ حال (الف) می‌دهد $a\in H$.</p>
+<p><b>روش ۲ (جزوه):</b> $e\in aH\Rightarrow\exists h\in H:\ ah=e\Rightarrow a=h^{-1}\in H$.<span class="qed">∎</span></p>
+</div></details>
+
+<div class="box def"><div class="bt">📘 تعریف ($G/H$)</div>
+مجموعه‌ی تمام هم‌دسته‌های چپ $H$ در $G$ را با نماد $G/H$ نمایش می‌دهیم:
+$$G/H=\{aH\mid a\in G\}.$$
+</div>
+<div class="box thm"><div class="bt">📐 نکته: هم‌دسته‌های چپ $H$، گروه $G$ را افراز می‌کنند</div>
+<p>در واقع اگر $g\in G$ آنگاه $g=ge\in gH$؛ پس اجتماع همه‌ی هم‌دسته‌ها کل $G$ است، هیچ هم‌دسته‌ای تهی نیست، و طبق (ج) هم‌دسته‌های متمایز مجزا هستند. این یعنی $G/H$ یک افراز $G$ است.</p>
+</div>
+<div class="box warn"><div class="bt">⚠️ دقت</div>در $G/H$ هر هم‌دسته یک بار شمرده می‌شود، هرچند با نماینده‌های زیادی نوشته شود. در مثال $\mathbb{Z}_6$: $2+H$ و $5+H$ <b>یک عضو</b> از $\mathbb{Z}_6/H$ هستند و $|\mathbb{Z}_6/H|=3$.</div>
+</section>
+
+<!-- ============ 6 ============ -->
+<section id="s6"><h2><span class="num">۶</span> قضیه‌ی لاگرانژ و کاربردهایش</h2>
+<div class="box thm"><div class="bt">📐 قضیه ۵ (لاگرانژ)</div>
+فرض کنید $G$ گروهی متناهی باشد و $H\le G$. در این صورت
+$$|H|\ \Big|\ |G| .$$
+</div>
+<figure class="fig">
+<svg viewBox="0 0 340 120" width="100%" role="img">
+  <rect x="10" y="20" width="320" height="60" rx="10" fill="var(--paper)" stroke="var(--ink)" stroke-width="2"/>
+  <rect x="14" y="24" width="74" height="52" rx="7" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+  <rect x="94" y="24" width="74" height="52" rx="7" fill="var(--teal)" fill-opacity=".18" stroke="var(--teal)" stroke-width="2"/>
+  <rect x="174" y="24" width="74" height="52" rx="7" fill="var(--rose)" fill-opacity=".18" stroke="var(--rose)" stroke-width="2"/>
+  <rect x="254" y="24" width="72" height="52" rx="7" fill="var(--amber)" fill-opacity=".18" stroke="var(--amber)" stroke-width="2"/>
+  <g font-size="14" text-anchor="middle" font-weight="700">
+  <text x="51" y="55" fill="var(--accent)">a₁H</text><text x="131" y="55" fill="var(--teal)">a₂H</text>
+  <text x="211" y="55" fill="var(--rose)">…</text><text x="290" y="55" fill="var(--amber)">aₜH</text></g>
+  <text x="170" y="105" text-anchor="middle" font-size="13" fill="var(--ink)">|G| = |H| + |H| + … + |H| = t·|H|</text>
+  <text x="170" y="14" text-anchor="middle" font-size="12" fill="var(--ink)">G</text>
+</svg>
+<figcaption>$G$ به $t$ هم‌دسته‌ی مجزا و هم‌اندازه بریده می‌شود؛ هر کدام $|H|$ عضو دارد.</figcaption>
+</figure>
+<details class="proof"><summary>اثبات</summary><div class="inner">
+<p>چون $G$ متناهی است، تعداد هم‌دسته‌های چپ متمایز متناهی است؛ فرض کنید</p>
+$$G/H=\{a_1H,\dots,a_tH\}$$
+<p>که $a_iH$ ها دوبه‌دو متمایزند. در این صورت، چون هم‌دسته‌ها $G$ را افراز می‌کنند، $G=\bigcup_{i=1}^{t}a_iH$ و این اجتماع مجزاست (قسمت ج). پس</p>
+$$|G|=\Big|\bigcup_{i=1}^{t}a_iH\Big|=\sum_{i=1}^{t}|a_iH|=\sum_{i=1}^{t}|H|=t\,|H| .$$
+<p>(تساوی اول به خاطر مجزا بودن هم‌دسته‌هاست و تساوی دوم طبق قسمت (د) با $b=e$: $|a_iH|=|eH|=|H|$.) بنابراین $|H|\mid|G|$.<span class="qed">∎</span></p>
+</div></details>
+<div class="box idea"><div class="bt">💡 محصول جانبی</div>تعداد هم‌دسته‌ها برابر $t=\dfrac{|G|}{|H|}$ است. این عدد بعداً «شاخص» $H$ در $G$ نامیده می‌شود.</div>
+<div class="box warn"><div class="bt">⚠️ عکس لاگرانژ درست نیست</div>لاگرانژ فقط می‌گوید مرتبه‌ی زیرگروه «کدام عددها می‌تواند باشد»؛ نمی‌گوید برای هر شمارنده‌ی $|G|$ زیرگروهی وجود دارد. (برای گروه‌های دوری عکسش درست است — قضیه‌ی اساسی گروه‌های دوری.)</div>
+
+<h3>کاربردهای قضیه‌ی لاگرانژ</h3>
+<p>در همه‌ی موارد زیر فرض کنید $G$ گروهی از مرتبه‌ی $n$ باشد.</p>
+<div class="box thm"><div class="bt">📐 نتیجه ۱</div>برای هر $a\in G$: $\ o(a)\mid n$.</div>
+<details class="proof"><summary>اثبات</summary><div class="inner">
+$$o(a)=|\langle a\rangle|\ \Big|\ |G|=n,$$
+<p>زیرا $\langle a\rangle$ زیرگروه $G$ است و لاگرانژ را برایش به کار می‌بریم.<span class="qed">∎</span></p>
+</div></details>
+<div class="box thm"><div class="bt">📐 نتیجه ۲</div>اگر $G$ از مرتبه‌ی $n$ باشد و $a\in G$، آنگاه $a^n=e$.</div>
+<details class="proof"><summary>اثبات</summary><div class="inner">
+<p>طبق نتیجه ۱، $o(a)\mid n$؛ پس $n=k\,o(a)$ برای یک $k\in\mathbb{N}$ و $a^n=\big(a^{o(a)}\big)^k=e^k=e$.<span class="qed">∎</span></p>
+</div></details>
+<div class="box thm"><div class="bt">📐 نتیجه ۳</div>فرض کنید $p$ عددی اول باشد و $G$ گروهی از مرتبه‌ی $p$. در این صورت $G$ گروهی دوری و لذا آبلی است. (و طبق قضیه ۳، $G\cong\mathbb{Z}_p$.)</div>
+<details class="proof"><summary>اثبات</summary><div class="inner">
+<p>چون $p\ge2$، عضوی مثل $e\ne a\in G$ وجود دارد. در این صورت $o(a)\mid|G|=p$ و $o(a)\ne1$ (چون $a\ne e$)، پس $o(a)=p$. بنابراین</p>
+$$|\langle a\rangle|=p,\quad \langle a\rangle\le G,\quad |G|=p\ \Longrightarrow\ \langle a\rangle=G .$$
+<p>پس $G$ دوری است و هر گروه دوری آبلی است ($a^ia^j=a^{i+j}=a^ja^i$).<span class="qed">∎</span></p>
+</div></details>
+
+<div class="box thm"><div class="bt">📐 نکته (جزوه)</div>اگر همه‌ی عضوهای $G$ در رابطه‌ی $x^2=e$ صدق کنند، آنگاه $G$ آبلی است.</div>
+<details class="proof"><summary>اثبات</summary><div class="inner">
+<p>از $x^2=e$ نتیجه می‌شود $x=x^{-1}$ برای هر $x\in G$. حال برای $y,z\in G$ (با استفاده از این واقعیت برای $yz$، $y$ و $z$):</p>
+$$yz=(yz)^{-1}=z^{-1}y^{-1}=zy.$$<span class="qed">∎</span>
+</div></details>
+
+<div class="box thm"><div class="bt">📐 قضیه ۶</div>هر گروه از مرتبه‌ی حداکثر ۵ آبلی است.</div>
+<figure class="fig">
+<svg viewBox="0 0 340 170" width="100%" role="img">
+  <g font-size="13" text-anchor="middle">
+  <rect x="10" y="12" width="90" height="146" rx="10" fill="var(--paper)" stroke="var(--line)" stroke-width="2"/>
+  <text x="55" y="34" fill="var(--ink)" font-weight="700">|G|</text>
+  <text x="55" y="58" fill="var(--teal)">۱ ✓ بدیهی</text>
+  <text x="55" y="80" fill="var(--teal)">۲ ✓ اول</text>
+  <text x="55" y="102" fill="var(--teal)">۳ ✓ اول</text>
+  <text x="55" y="124" fill="var(--rose)" font-weight="700">۴ ؟</text>
+  <text x="55" y="146" fill="var(--teal)">۵ ✓ اول</text>
+  <path d="M100 120 C130 120 135 70 165 62" fill="none" stroke="var(--rose)" stroke-width="2"/>
+  <path d="M100 120 C130 120 135 125 165 125" fill="none" stroke="var(--rose)" stroke-width="2"/>
+  <rect x="165" y="42" width="168" height="40" rx="8" fill="var(--accent-soft)" stroke="var(--accent)"/>
+  <text x="249" y="60" fill="var(--accent)">عضو مرتبه‌ی ۴ دارد</text>
+  <text x="249" y="76" fill="var(--accent)">⇐ دوری ⇐ آبلی</text>
+  <rect x="165" y="104" width="168" height="40" rx="8" fill="var(--amber-soft)" stroke="var(--amber)"/>
+  <text x="249" y="122" fill="var(--amber)">عضو مرتبه‌ی ۴ ندارد</text>
+  <text x="249" y="138" fill="var(--amber)">⇐ x²=e ⇐ آبلی</text>
+  </g>
+</svg>
+<figcaption>نقشه‌ی اثبات: فقط مرتبه‌ی ۴ اول نیست و دو حالت دارد.</figcaption>
+</figure>
+<details class="proof"><summary>اثبات</summary><div class="inner">
+<p>اگر $|G|=1$ گروه بدیهی است و آبلی. اگر $|G|\in\{2,3,5\}$ مرتبه اول است و طبق نتیجه ۳، $G$ دوری و آبلی است. می‌ماند $|G|=4$.</p>
+<p><b>حالت ۱:</b> $a\in G$ موجود است از مرتبه‌ی ۴. پس $|\langle a\rangle|=4=|G|$، لذا $G=\langle a\rangle$ و $G$ دوری و آبلی است.</p>
+<p><b>حالت ۲:</b> $G$ عضو مرتبه‌ی ۴ ندارد. در این صورت اگر $x$ عضو دلخواهی از $G$ باشد، آنگاه</p>
+$$o(x)\mid4\ \Longrightarrow\ o(x)\in\{1,2\}\ \Longrightarrow\ x^2=e,$$
+<p>و طبق نکته‌ی قبلی، گروه آبلی است.<span class="qed">∎</span></p>
+</div></details>
+<div class="box ex"><div class="bt">🔎 مثال برای دو حالت مرتبه‌ی ۴</div>
+<p>حالت ۱: $\mathbb{Z}_4$ (مولد: $1$). حالت ۲: $U(8)=\{1,3,5,7\}$ با ضرب پیمانه‌ی ۸: $3^2=9\equiv1$، $5^2=25\equiv1$، $7^2=49\equiv1$؛ هر عضو مربعش همانی است و گروه آبلی است ولی دوری نیست.</p>
+</div>
+<div class="box warn"><div class="bt">⚠️ مرتبه‌ی ۶ دیگر کار نمی‌کند</div>$S_3$ از مرتبه‌ی ۶ است و آبلی نیست: $(1\,2)(1\,3)\ne(1\,3)(1\,2)$. پس عدد ۵ در قضیه ۶ بهترین عدد ممکن است.</div>
+</section>
+
+<!-- ============ 7 ============ -->
+<section id="s7"><h2><span class="num">۷</span> هم‌دسته‌ی راست، قرارداد کلاس و رابطه‌ی هم‌ارزی</h2>
+<div class="box def"><div class="bt">📘 تعریف (هم‌دسته‌ی راست)</div>
+برای $H\le G$ و $a\in G$ مجموعه‌ی
+$$Ha=\{ha\mid h\in H\}$$
+یک <b>هم‌دسته‌ی راست</b> $H$ در $G$ است. مجموعه‌ی تمام هم‌دسته‌های راست $H$ در $G$ را با $H\backslash G$ نشان می‌دهیم.
+</div>
+<div class="box thm"><div class="bt">📐 خواص (قرینه‌ی قضیه ۴)</div>
+$$Ha=Hb\iff ab^{-1}\in H,$$
+و به همین ترتیب: $a\in H\iff Ha=H$، $\ Ha\cap Hb=\varnothing$ یا $Ha=Hb$، $\ |Ha|=|Hb|$، و $a\in H\iff Ha\le G$. (اثبات در <a href="#s9">تمرین کلاس ۴</a>.)
+</div>
+<div class="box warn"><div class="bt">⚠️ جای وارون عوض می‌شود</div>محک چپ: $aH=bH\iff a^{-1}b\in H$. محک راست: $Ha=Hb\iff ab^{-1}\in H$. اشتباه گرفتن این دو یکی از رایج‌ترین خطاهای امتحانی است. راه به خاطر سپردن: در محک چپ، وارون <b>سمت چپ</b> می‌آید؛ در محک راست، وارون <b>سمت راست</b>.</div>
+<div class="box ex"><div class="bt">🔎 مثال: هم‌دسته‌ی چپ و راست ممکن است فرق کنند</div>
+<p>در $S_3$ (ترکیب از راست به چپ: اول جایگشت سمت راست اعمال می‌شود) فرض کنید $H=\{e,(1\,2)\}$. داریم $(1\,3)(1\,2)=(1\,2\,3)$ و $(1\,2)(1\,3)=(1\,3\,2)$. پس</p>
+$$(1\,3)H=\{(1\,3),(1\,2\,3)\},\qquad H(1\,3)=\{(1\,3),(1\,3\,2)\},$$
+<p>یعنی $(1\,3)H\ne H(1\,3)$. ولی در گروه آبلی (مثلاً $\mathbb{Z}_6$) همیشه $a+H=H+a$.</p>
+</div>
+<div class="widget"><div class="wt">🔬 هم‌دسته‌های چپ و راست در $S_3$</div>
+<div class="ctl">زیرگروه $H$: <select id="s3-sel" style="direction:ltr"></select></div>
+<div id="s3-out"></div>
+</div>
+
+<div class="box def"><div class="bt">📘 قرارداد کلاس</div>
+از این به بعد، منظور از «هم‌دسته»، <b>هم‌دسته‌ی چپ</b> است.
+</div>
+<p>برای هم‌دسته‌های چپ، رابطه‌ی زیر را روی $G$ تعریف می‌کنیم:</p>
+$$a\sim b\iff a^{-1}b\in H .$$
+<div class="box thm"><div class="bt">📐 گزاره</div>
+$\sim$ یک رابطه‌ی هم‌ارزی روی $G$ است، پس $G$ را افراز می‌کند، و کلاس هم‌ارزی $[a]$ همان $aH$ است.
+</div>
+<p>(اثبات کامل در <a href="#s9">تمرین کلاس ۵</a>.) این دیدگاه دوم همان افرازی را می‌دهد که در بخش ۵ دیدیم: «افراز» و «رابطه‌ی هم‌ارزی» دو روی یک سکه‌اند. کتاب (فصل ۶) کار را با هم‌دسته‌های راست و رابطه‌ی $a\sim b\iff ab^{-1}\in H$ شروع می‌کند؛ کلاس ما با هم‌دسته‌های چپ؛ همه‌ی نتیجه‌ها (از جمله لاگرانژ) با هر دو انتخاب درست‌اند.</p>
+</section>
+
+<!-- ============ 8 ============ -->
+<section id="s8"><h2><span class="num">۸</span> جعبه‌ابزار اثبات</h2>
+<div class="box tech"><div class="bt">🧰 برای نشان دادن $aH=bH$</div>
+<ol><li>محک را بنویس: «طبق خواص هم‌دسته‌ها، کافی است نشان دهیم $a^{-1}b\in H$.»</li>
+<li>$a^{-1}b$ را حساب کن و نشان بده عضو $H$ است.</li>
+<li>در نمادگذاری جمعی: «کافی است نشان دهیم $-a+b\in H$.»</li></ol>
+<p>جمله‌ی شروع: «ادعا می‌کنیم $aH=bH$. بنابر قسمت (ب) قضیه‌ی خواص هم‌دسته‌ها، این معادل است با $a^{-1}b\in H$. …»</p>
+</div>
+<div class="box tech"><div class="bt">🧰 برای نشان دادن اینکه دو مجموعه هم‌اندازه‌اند</div>
+<ol><li>تابع صریح بساز (مثل $f(ah)=bh$).</li>
+<li><b>خوش‌تعریفی:</b> اگر یک عضو دو نمایش دارد، تصویرها یکی باشد.</li>
+<li><b>یک‌به‌یک:</b> از $f(x)=f(y)$ به $x=y$ برس (معمولاً با قانون حذف).</li>
+<li><b>پوشا:</b> برای عضو دلخواه مقصد، پیش‌تصویر بنویس.</li></ol>
+</div>
+<div class="box tech"><div class="bt">🧰 برای استفاده از لاگرانژ</div>
+<ol><li>یک زیرگروه مناسب پیدا کن: معمولاً $\langle a\rangle$، $H\cap K$ یا $\{e,a,b,ab\}$.</li>
+<li>بنویس: «بنابر قضیه‌ی لاگرانژ، $|\cdot|$ عدد $|G|$ را عاد می‌کند.»</li>
+<li>از حساب بخش‌پذیری نتیجه بگیر (عدد اول فقط دو شمارنده دارد؛ $\gcd=1$ یعنی تنها شمارنده‌ی مشترک ۱ است).</li></ol>
+</div>
+<div class="box tech"><div class="bt">🧰 برای یکریخت کردن یک گروه دوری با $\mathbb{Z}$ یا $\mathbb{Z}_n$</div>
+<ol><li>تابع $i\mapsto a^i$ را تعریف کن.</li><li>در حالت $\mathbb{Z}_n$ خوش‌تعریفی را بررسی کن ($i\equiv j\Rightarrow a^i=a^j$).</li>
+<li>همریختی: $a^{i+j}=a^ia^j$. پوشا: چون $G=\langle a\rangle$. یک‌به‌یک: هسته $\{0\}$ است.</li></ol>
+</div>
+<div class="box tech"><div class="bt">🧰 برای اثبات آبلی بودن</div>
+<ul><li>اگر $G$ دوری است (مثلاً مرتبه‌ی اول)، تمام.</li>
+<li>اگر هر عضو مربعش همانی است: $yz=(yz)^{-1}=z^{-1}y^{-1}=zy$.</li>
+<li>برای گروه‌های کوچک: روی مرتبه‌ی عضوها حالت‌بندی کن (لاگرانژ مرتبه‌های ممکن را محدود می‌کند).</li></ul>
+</div>
+<div class="box tech"><div class="bt">🧰 برای زیرگروه بودن یک زیرمجموعه‌ی متناهی</div>
+<p>«$S$ ناتهی و متناهی است و نسبت به عمل بسته است؛ بنابر نکته‌ی کلاس، $S\le G$.» (فقط برای متناهی!)</p>
+</div>
+</section>
+
+<!-- ============ 9 ============ -->
+<section id="s9"><h2><span class="num">۹</span> مسئله‌های حل‌شده</h2>
+<p>جزوه‌ی این جلسه تمرینی با برچسب صریح «تمرین» ندارد؛ ولی چند جا اثبات به عهده‌ی دانشجو گذاشته شده («ادامه‌ی روند مشخص است»، تیک‌های «✓» بدون اثبات، خواص هم‌دسته‌ی راست بدون اثبات، «$\sim$ هم‌ارزی است»). این‌ها را به‌عنوان «تمرین کلاس» کامل حل می‌کنیم و بعد چند مسئله‌ی امتحانی دیگر روی همین مطالب می‌آوریم.</p>
+
+<div class="problem"><div class="pt">تمرین کلاس ۱ <span class="lvl mid">متوسط</span></div>
+<p>«… پس تا الان $2\varphi(d)$ عضو مرتبه‌ی $d$ داریم. ادامه‌ی روند مشخص است: $y\in G\setminus(\langle a\rangle\cup\langle b\rangle)$ …» — اثبات را بدون «…» کامل کنید: در گروه متناهی $G$، تعداد عضوهای مرتبه‌ی $d$ مضرب $\varphi(d)$ است.</p>
+<p class="hint">💡 ایده: عضوهای مرتبه‌ی $d$ را بر اساس «زیرگروهی که تولید می‌کنند» دسته‌بندی کن.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step">فرض کنید $A_d=\{x\in G\mid o(x)=d\}$. اگر $A_d=\varnothing$ تعداد صفر است و $0=0\cdot\varphi(d)$. پس فرض کنید $A_d\ne\varnothing$.</div>
+<div class="step">فرض کنید $\mathcal{C}$ مجموعه‌ی همه‌ی زیرگروه‌های دوری از مرتبه‌ی $d$ در $G$ باشد. چون $G$ متناهی است، $\mathcal{C}$ متناهی است؛ مثلاً $\mathcal{C}=\{C_1,\dots,C_k\}$ (دوبه‌دو متمایز).</div>
+<div class="step"><b>ادعا ۱:</b> $A_d=\bigcup_{i=1}^{k}\operatorname{Gen}(C_i)$ که $\operatorname{Gen}(C)$ مجموعه‌ی مولدهای $C$ است. اگر $x\in A_d$، آنگاه $\langle x\rangle$ دوری از مرتبه‌ی $o(x)=d$ است، پس $\langle x\rangle=C_i$ برای یک $i$ و $x$ مولد آن است. برعکس، هر مولد $C_i$ مرتبه‌ای برابر $|C_i|=d$ دارد.</div>
+<div class="step"><b>ادعا ۲:</b> برای $i\ne j$، $\operatorname{Gen}(C_i)\cap\operatorname{Gen}(C_j)=\varnothing$. اگر $c$ مولد هر دو باشد، $C_i=\langle c\rangle=C_j$، تناقض. (این همان استدلال خلف جزوه است.)</div>
+<div class="step"><b>ادعا ۳:</b> $|\operatorname{Gen}(C_i)|=\varphi(d)$. اگر $C_i=\langle c\rangle$ با $o(c)=d$، آنگاه $C_i=\{c^0,\dots,c^{d-1}\}$ و $o(c^m)=\dfrac{d}{\gcd(m,d)}$؛ پس $c^m$ مولد است $\iff o(c^m)=d\iff\gcd(m,d)=1$. تعداد این $m$ ها در $\{0,\dots,d-1\}$ دقیقاً $\varphi(d)$ است.</div>
+<div class="step">از سه ادعا: $|A_d|=\sum_{i=1}^{k}|\operatorname{Gen}(C_i)|=k\,\varphi(d)$، که مضرب $\varphi(d)$ است. (عدد $k$ همان تعداد گام‌های «روند» جزوه است.) ∎</div>
+</div></div></details>
+</div>
+
+<div class="problem"><div class="pt">تمرین کلاس ۲ <span class="lvl">ساده</span></div>
+<p>در اثبات قضیه ۳، برای $G=\langle a\rangle$ از مرتبه‌ی $n$ تعریف شد $\psi:\mathbb{Z}_n\to G$، $\psi(i)=a^i$ و در جزوه فقط تیک خورده است: «$\psi$ همریختی ✓، پوشا ✓، یک‌به‌یک ✓». هر سه را (به‌علاوه‌ی خوش‌تعریفی) با جزئیات ثابت کنید.</p>
+<p class="hint">💡 ایده: کلید همه‌چیز این است که $a^i=a^j\iff i\equiv j\pmod n$ (چون $o(a)=n$).</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step"><b>لم:</b> $a^i=a^j\iff n\mid i-j$. زیرا $a^i=a^j\iff a^{i-j}=e\iff o(a)\mid i-j$ و $o(a)=|\langle a\rangle|=n$.</div>
+<div class="step"><b>خوش‌تعریفی:</b> اگر عضو $[i]\in\mathbb{Z}_n$ با دو نماینده‌ی $i\equiv j\pmod n$ نوشته شود، طبق لم $a^i=a^j$؛ پس $\psi([i])=a^i$ به نماینده بستگی ندارد.</div>
+<div class="step"><b>همریختی:</b> $\psi([i]+[j])=\psi([i+j])=a^{i+j}=a^ia^j=\psi([i])\psi([j])$.</div>
+<div class="step"><b>پوشا:</b> هر عضو $G=\langle a\rangle$ به شکل $a^m$ با $m\in\mathbb{Z}$ است و $a^m=\psi([m])$.</div>
+<div class="step"><b>یک‌به‌یک:</b> $\psi([i])=\psi([j])\Rightarrow a^i=a^j\Rightarrow n\mid i-j\Rightarrow[i]=[j]$ (همان $\ker\psi=\{[0]\}$ جزوه). پس $\psi$ یکریختی است. ∎</div>
+</div></div></details>
+</div>
+
+<div class="problem"><div class="pt">تمرین کلاس ۳ <span class="lvl">ساده</span></div>
+<p>«اگر زیرمجموعه متناهی باشد، بسته بودن عمل برای زیرگروه بودن کافی است.» یعنی: اگر $\varnothing\ne S\subseteq G$ متناهی باشد و برای هر $a,b\in S$ داشته باشیم $ab\in S$، آنگاه $S\le G$. ثابت کنید.</p>
+<p class="hint">💡 ایده: توان‌های $a$ همه در $S$ اند و $S$ متناهی است، پس توان‌ها تکرار می‌شوند.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step">شرط‌های زیرگروه: ناتهی (✓ فرض)، بسته نسبت به عمل (✓ فرض)، بسته نسبت به وارون (باید ثابت شود).</div>
+<div class="step">فرض کنید $a\in S$. با استقرا و بسته بودن، $a,a^2,a^3,\dots$ همه در $S$ اند.</div>
+<div class="step">چون $S$ متناهی است، این توان‌ها نمی‌توانند همه متمایز باشند: $i\lt j$ وجود دارند که $a^i=a^j$. با ضرب در $a^{-i}$ (در گروه $G$): $a^{j-i}=e$. پس $m=j-i\ge1$ با $a^m=e$ وجود دارد و در نتیجه $e=a^m\in S$.</div>
+<div class="step">اگر $m=1$، $a=e$ و $a^{-1}=e=a\in S$. اگر $m\ge2$، آنگاه $a\cdot a^{m-1}=a^m=e$، پس $a^{-1}=a^{m-1}\in S$ (توان مثبت $a$). (جزوه با $m=o(a)$ می‌نویسد $a^{-1}=a^{n-1}$.)</div>
+<div class="step">پس $S$ نسبت به وارون هم بسته است و $S\le G$. <b>تذکر:</b> متناهی بودن لازم است: $\mathbb{N}\subseteq(\mathbb{Z},+)$ بسته است ولی زیرگروه نیست. ∎</div>
+</div></div></details>
+</div>
+
+<div class="problem"><div class="pt">تمرین کلاس ۴ <span class="lvl mid">متوسط</span></div>
+<p>«هم‌دسته‌های راست: $Ha=\{ha\mid h\in H\}$. خواص: $Ha=Hb\iff ab^{-1}\in H$.» این خاصیت را، و نیز قرینه‌ی بقیه‌ی خواص (الف)، (ج)، (د) و (ه) را برای هم‌دسته‌های راست ثابت کنید.</p>
+<p class="hint">💡 ایده: همان اثبات‌های چپ، با ضرب از راست.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step"><b>(الف)</b> $a\in H\iff Ha=H$. اگر $a\in H$: بسته بودن $H$ می‌دهد $Ha\subseteq H$ و $Ha^{-1}\subseteq H$؛ از راست در $a$ ضرب کنید: $H\subseteq Ha$. پس $Ha=H$. برعکس، $a=ea\in Ha=H$.</div>
+<div class="step"><b>(ب)</b> $ab^{-1}\in H\iffHab^{-1}=H\iff Ha=Hb$ (از راست در $b$ یا $b^{-1}$ ضرب کنید).</div>
+<div class="step"><b>(ج)</b> اگر $y\in Ha\cap Hb$، آنگاه $y=ha=h'b$، پس $ab^{-1}=h^{-1}h'\in H$ و طبق (ب) $Ha=Hb$. پس یا اشتراک تهی است یا دو هم‌دسته برابرند.</div>
+<div class="step"><b>(د)</b> $f:Ha\to Hb$، $f(ha)=hb$. داریم $ha=h'a\iff h=h'\iff hb=h'b$ (حذف از راست)؛ پس $f$ خوش‌تعریف و یک‌به‌یک است، و پوشایی روشن است. پس $|Ha|=|Hb|$.</div>
+<div class="step"><b>(ه)</b> اگر $a\in H$، $Ha=H\le G$. برعکس، اگر $Ha\le G$ آنگاه $e\in Ha$، پس $ha=e$ برای یک $h\in H$ و $a=h^{-1}\in H$. ∎</div>
+</div></div></details>
+</div>
+
+<div class="problem"><div class="pt">تمرین کلاس ۵ <span class="lvl">ساده</span></div>
+<p>«برای چپ‌ها: $a\sim b\iff a^{-1}b\in H$؛ $\sim$ هم‌ارزی است، $G$ را افراز می‌کند و کلاس هم‌ارزی $[a]$ همان $aH$ است.» ثابت کنید.</p>
+<p class="hint">💡 ایده: سه خاصیت بازتابی، تقارنی، تعدی هر کدام دقیقاً از یکی از سه شرط زیرگروه می‌آید.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step"><b>بازتابی:</b> $a^{-1}a=e\in H$ (چون $H$ زیرگروه است)، پس $a\sim a$.</div>
+<div class="step"><b>تقارنی:</b> اگر $a\sim b$، آنگاه $a^{-1}b\in H$ و چون $H$ نسبت به وارون بسته است، $(a^{-1}b)^{-1}=b^{-1}a\in H$؛ یعنی $b\sim a$.</div>
+<div class="step"><b>تعدی:</b> اگر $a\sim b$ و $b\sim c$، آنگاه $a^{-1}b\in H$ و $b^{-1}c\in H$، و چون $H$ نسبت به ضرب بسته است، $(a^{-1}b)(b^{-1}c)=a^{-1}c\in H$؛ یعنی $a\sim c$.</div>
+<div class="step">پس $\sim$ هم‌ارزی است و کلاس‌های هم‌ارزی‌اش $G$ را افراز می‌کنند.</div>
+<div class="step"><b>کلاس:</b> $[a]=\{x\in G\mid a\sim x\}=\{x\mid a^{-1}x\in H\}=\{x\mid a^{-1}x=h,\ h\in H\}=\{x\mid x=ah,\ h\in H\}=aH$. ∎</div>
+</div></div></details>
+</div>
+
+<div class="problem"><div class="pt">تمرین کلاس ۶ <span class="lvl">ساده</span></div>
+<p>«هر گروه از مرتبه‌ی حداکثر ۵ آبلی است» — در جزوه برای مرتبه‌ی ۴ فقط نوشته شده «$o(x)\mid4\to o(x)=1$ یا $2$». دلیل این گام را بنویسید و اثبات کامل قضیه را ارائه دهید.</p>
+<p class="hint">💡 ایده: لاگرانژ مرتبه‌ی $x$ را به $\{1,2,4\}$ محدود می‌کند و فرض حالت، $4$ را حذف می‌کند.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step">$|G|=1$: $G=\{e\}$ آبلی است. $|G|\in\{2,3,5\}$: اول است، پس طبق نتیجه ۳ قضیه‌ی لاگرانژ، $G$ دوری و لذا آبلی است.</div>
+<div class="step">$|G|=4$. اگر عضو $a$ با $o(a)=4$ باشد، $\langle a\rangle\le G$ چهار عضو دارد، پس $\langle a\rangle=G$ و $G$ دوری و آبلی است.</div>
+<div class="step">در غیر این صورت، برای $x\in G$ دلخواه، طبق نتیجه ۱ لاگرانژ $o(x)\mid4$، پس $o(x)\in\{1,2,4\}$؛ و چون عضو مرتبه‌ی ۴ نداریم، $o(x)\in\{1,2\}$. در هر دو حالت $x^2=e$ (اگر $o(x)=1$ آنگاه $x=e$).</div>
+<div class="step">پس هر عضو $G$ در $x^2=e$ صدق می‌کند؛ برای $y,z\in G$: $yz=(yz)^{-1}=z^{-1}y^{-1}=zy$. لذا $G$ آبلی است. ∎</div>
+</div></div></details>
+</div>
+
+<div class="problem"><div class="pt">مسئله ۷ <span class="lvl mid">متوسط</span></div>
+<p>ثابت کنید در هر گروه متناهی، تعداد عضوهایی که مرتبه‌شان بزرگ‌تر از ۲ است، عددی زوج است.</p>
+<p class="hint">💡 ایده: قضیه ۱ + زوج بودن $\varphi(d)$ برای $d\ge3$.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step"><b>لم:</b> برای $d\ge3$، $\varphi(d)$ زوج است. اعداد $1\le k\le d-1$ با $\gcd(k,d)=1$ را در نظر بگیرید. اگر $\gcd(k,d)=1$ آنگاه $\gcd(d-k,d)=1$. پس $k\mapsto d-k$ این مجموعه را به خودش می‌برد و جفت‌هایی $\{k,d-k\}$ می‌سازد.</div>
+<div class="step">جفت تک‌عضوی فقط وقتی است که $k=d-k$، یعنی $d=2k$؛ آنگاه $\gcd(k,d)=k=1$ و $d=2$. چون $d\ge3$، همه‌ی جفت‌ها دوعضوی‌اند و $\varphi(d)$ زوج است.</div>
+<div class="step">فرض کنید $N$ تعداد عضوهای با مرتبه‌ی بیشتر از ۲ باشد. داریم $N=\sum_{d\ge3}|A_d|$ (جمع متناهی، چون $G$ متناهی است).</div>
+<div class="step">طبق قضیه ۱، $|A_d|=k_d\,\varphi(d)$ و طبق لم $\varphi(d)$ زوج است؛ پس هر جمله زوج است و $N$ زوج است. ∎<br><small>(راه دوم: $x\mapsto x^{-1}$ عضوهای با $x\ne x^{-1}$ را جفت می‌کند و $x=x^{-1}\iff o(x)\le2$.)</small></div>
+</div></div></details>
+</div>
+
+<div class="problem"><div class="pt">مسئله ۸ <span class="lvl">ساده</span></div>
+<p>فرض کنید $G$ یک گروه باشد و $H,K$ دو زیرگروه متناهی آن با $\gcd(|H|,|K|)=1$. ثابت کنید $H\cap K=\{e\}$.</p>
+<p class="hint">💡 ایده: $H\cap K$ زیرگروه هر دوست؛ لاگرانژ را دوبار به کار ببر.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step">اشتراک دو زیرگروه، زیرگروه است؛ پس $H\cap K\le H$ و $H\cap K\le K$.</div>
+<div class="step">بنابر لاگرانژ (برای گروه‌های متناهی $H$ و $K$): $|H\cap K|\mid|H|$ و $|H\cap K|\mid|K|$.</div>
+<div class="step">پس $|H\cap K|$ شمارنده‌ی مشترک $|H|$ و $|K|$ است و $|H\cap K|\mid\gcd(|H|,|K|)=1$؛ یعنی $|H\cap K|=1$ و چون $e\in H\cap K$، $H\cap K=\{e\}$. ∎</div>
+</div></div></details>
+</div>
+
+<div class="problem"><div class="pt">مسئله ۹ <span class="lvl hard">سخت</span></div>
+<p>فرض کنید $G$ گروهی از مرتبه‌ی ۳۵ باشد. ثابت کنید $G$ عضوی از مرتبه‌ی ۵ یا عضوی از مرتبه‌ی ۷ دارد، و اگر $G$ عضو مرتبه‌ی ۳۵ نداشته باشد، تعداد عضوهای مرتبه‌ی ۵ مضرب ۴ و تعداد عضوهای مرتبه‌ی ۷ مضرب ۶ است و جمع آن‌ها ۳۴ است.</p>
+<p class="hint">💡 ایده: مرتبه‌های ممکن طبق لاگرانژ $1,5,7,35$ است؛ قضیه ۱ را برای $d=5,7$ بزن.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step">طبق نتیجه ۱ لاگرانژ، مرتبه‌ی هر عضو ۳۵ را عاد می‌کند: $o(x)\in\{1,5,7,35\}$.</div>
+<div class="step">اگر $x$ از مرتبه‌ی ۳۵ باشد، $x^7$ از مرتبه‌ی $\frac{35}{\gcd(7,35)}=5$ است؛ پس در این حالت عضو مرتبه‌ی ۵ داریم.</div>
+<div class="step">اگر عضو مرتبه‌ی ۳۵ نباشد، ۳۴ عضو غیرهمانی مرتبه‌ی ۵ یا ۷ دارند، پس حتماً یکی از این مرتبه‌ها رخ می‌دهد؛ و $|A_5|+|A_7|=34$.</div>
+<div class="step">طبق قضیه ۱: $|A_5|=4k$ (چون $\varphi(5)=4$) و $|A_7|=6l$ (چون $\varphi(7)=6$). ∎<br><small>(مثلاً $4k+6l=34$ جواب‌های $(k,l)=(1,5),(4,3),(7,1)$ دارد؛ بررسی دقیق‌تر بعداً نشان می‌دهد هیچ‌کدام رخ نمی‌دهد و هر گروه مرتبه‌ی ۳۵ دوری است، ولی آن ابزار در این جلسه نیست.)</small></div>
+</div></div></details>
+</div>
+</section>
+
+<!-- ============ 10 ============ -->
+<section id="s10"><h2><span class="num">۱۰</span> دام‌های رایج</h2>
+<div class="box warn"><div class="bt">⚠️ اشتباه‌هایی که نمره کم می‌کنند</div>
+<ul>
+<li><b>هم‌دسته را زیرگروه فرض کردن.</b> $aH$ فقط وقتی زیرگروه است که $a\in H$ (قسمت ه). مثلاً $2+\{0,3\}=\{2,5\}$ صفر ندارد.</li>
+<li><b>جابه‌جا کردن محک چپ و راست:</b> $aH=bH\iff a^{-1}b\in H$ ولی $Ha=Hb\iff ab^{-1}\in H$. در گروه غیرآبلی این دو فرق دارند.</li>
+<li><b>شمردن نماینده‌ها به‌جای هم‌دسته‌ها:</b> $2+H$ و $5+H$ یک هم‌دسته‌اند؛ تعداد اعضای $G/H$ برابر $|G|/|H|$ است، نه $|G|$.</li>
+<li><b>فراموش کردن خوش‌تعریفی</b> وقتی تابع روی $\mathbb{Z}_n$ یا روی هم‌دسته‌ها تعریف می‌شود (مثل $\psi(i)=a^i$ یا $f(ah)=bh$).</li>
+<li><b>استفاده از عکس لاگرانژ:</b> «۶ مرتبه‌ی گروه را عاد می‌کند پس زیرگروه مرتبه‌ی ۶ هست» در حالت کلی غلط است (فقط برای گروه‌های دوری درست است).</li>
+<li><b>نکته‌ی «بسته بودن کافی است» برای مجموعه‌ی نامتناهی:</b> غلط است؛ $\mathbb{N}$ در $\mathbb{Z}$.</li>
+<li><b>«عضوهای مرتبه‌ی $d$ دقیقاً $\varphi(d)$ تاست»</b> فقط در گروه دوری (با $d\mid n$) درست است؛ در گروه دلخواه فقط «مضرب $\varphi(d)$». مثال: $U(8)$ سه عضو مرتبه‌ی ۲ دارد ولی $\varphi(2)=1$.</li>
+<li>در اثبات قسمت (ج) فراموش نکن که حالت $aH\cap bH\ne\varnothing$ را با یک عضو مشترک صریح $y=ah=bh'$ شروع کنی.</li>
+</ul>
+</div>
+</section>
+
+<!-- ============ 11 ============ -->
+<section id="s11"><h2><span class="num">۱۱</span> تمرین تشریحی</h2>
+<p>تمرین‌های زیر از مسائل فصل ۶ کتاب دکتر پورنکی‌اند که به مطالب همین جلسه مربوط‌اند (با هم‌دسته‌ی راست، همان‌طور که در کتاب آمده).</p>
+
+<div class="problem"><div class="pt">تمرین ۱ (مسئله‌ی ۱ فصل ۶) <span class="lvl">ساده</span></div>
+<p>فرض کنید $G=S_3$ و $H=\{\sigma\in S_3\mid\sigma(1)=1\}$. تمام هم‌دسته‌های راست $H$ در $G$ را بنویسید. همین کار را برای گروه دوری $G=\langle a\rangle$ از مرتبه‌ی ۱۰ و زیرگروه $H=\langle a^5\rangle$ انجام دهید.</p>
+<details><summary>راهنما</summary><div class="inner">$H=\{e,(2\,3)\}$. برای $S_3$ کافی است $H(1\,2)$ و $H(1\,3)$ را حساب کنی (لاگرانژ: $6/2=3$ هم‌دسته). برای $\langle a\rangle$: $H=\{e,a^5\}$ و $Ha^i=\{a^i,a^{i+5}\}$.</div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+<p><b>(الف)</b> جایگشت‌هایی که ۱ را ثابت نگه می‌دارند: $H=\{e,(2\,3)\}$. با ترکیب از راست به چپ:</p>
+<p>$(2\,3)(1\,2)$: $1\to2\to3$، $2\to1\to1$، $3\to3\to2$، یعنی $(1\,3\,2)$. پس $H(1\,2)=\{(1\,2),(1\,3\,2)\}$.</p>
+<p>$(2\,3)(1\,3)$: $1\to3\to2$، $2\to2\to3$، $3\to1\to1$، یعنی $(1\,2\,3)$. پس $H(1\,3)=\{(1\,3),(1\,2\,3)\}$.</p>
+<p>هم‌دسته‌های راست: $H=\{e,(2\,3)\}$، $\{(1\,2),(1\,3\,2)\}$، $\{(1\,3),(1\,2\,3)\}$ — سه مجموعه‌ی مجزا که اجتماعشان $S_3$ است. (معنی: $H\sigma$ همه‌ی جایگشت‌هایی است که همان عضوی را به ۱ می‌برند که $\sigma$ می‌برد، چون $(h\sigma)^{-1}(1)=\sigma^{-1}(1)$.)</p>
+<p><b>(ب)</b> $o(a)=10$ و $H=\langle a^5\rangle=\{e,a^5\}$. برای هر $i$: $Ha^i=\{a^i,a^{i+5}\}$. هم‌دسته‌های متمایز:</p>
+$$H=\{e,a^5\},\ Ha=\{a,a^6\},\ Ha^2=\{a^2,a^7\},\ Ha^3=\{a^3,a^8\},\ Ha^4=\{a^4,a^9\},$$
+<p>و $Ha^{i+5}=Ha^i$ (زیرا $a^{i+5}(a^i)^{-1}=a^5\in H$). پس ۵ هم‌دسته داریم: $10=5\times2$.</p>
+</div></details>
+</div>
+
+<div class="problem"><div class="pt">تمرین ۲ (مسئله‌ی ۲ فصل ۶) <span class="lvl mid">متوسط</span></div>
+<p>فرض کنید $G=S_3$ و $H=\langle(1\,2)\rangle$، $K=\langle(1\,2\,3)\rangle$. نشان دهید هیچ‌کدام از هم‌دسته‌های راست $H$ در $G$ (به‌جز $H$) هم‌دسته‌ای چپ از $H$ در $G$ نیست. همچنین نشان دهید هر هم‌دسته‌ی راست $K$ در $G$ یک هم‌دسته‌ی چپ $K$ در $G$ نیز است.</p>
+<details><summary>راهنما</summary><div class="inner">برای $H$ هر شش هم‌دسته را صریح حساب کن. برای $K$ از هم‌اندازه بودن و افراز استفاده کن: فقط دو هم‌دسته هست.</div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+<p><b>$H=\{e,(1\,2)\}$.</b> محاسبه‌ها (ترکیب از راست به چپ): $(1\,3)(1\,2)=(1\,2\,3)$، $(2\,3)(1\,2)=(1\,3\,2)$، $(1\,2)(1\,3)=(1\,3\,2)$، $(1\,2)(2\,3)=(1\,2\,3)$.</p>
+<p>هم‌دسته‌های چپ: $H$، $(1\,3)H=\{(1\,3),(1\,2\,3)\}$، $(2\,3)H=\{(2\,3),(1\,3\,2)\}$.</p>
+<p>هم‌دسته‌های راست: $H$، $H(1\,3)=\{(1\,3),(1\,3\,2)\}$، $H(2\,3)=\{(2\,3),(1\,2\,3)\}$.</p>
+<p>$H(1\,3)$ شامل $(1\,3)$ است؛ تنها هم‌دسته‌ی چپی که $(1\,3)$ را دارد $(1\,3)H$ است (افراز) و $(1\,3)H\ne H(1\,3)$. به همین ترتیب تنها هم‌دسته‌ی چپ شامل $(2\,3)$، $(2\,3)H\ne H(2\,3)$ است. پس هیچ‌کدام از $H(1\,3)$ و $H(2\,3)$ هم‌دسته‌ی چپ نیستند.</p>
+<p><b>$K=\{e,(1\,2\,3),(1\,3\,2)\}$.</b> $|K|=3$، پس طبق لاگرانژ دقیقاً $6/3=2$ هم‌دسته‌ی راست و ۲ هم‌دسته‌ی چپ داریم. یکی از هم‌دسته‌های راست $K$ است؛ چون هم‌دسته‌ها $G$ را افراز می‌کنند، دیگری $G\setminus K$ است. همین استدلال برای چپ‌ها: $K$ و $G\setminus K$. پس هر هم‌دسته‌ی راست ($K$ یا $G\setminus K$) یک هم‌دسته‌ی چپ هم هست؛ مثلاً $K(1\,2)=(1\,2)K=\{(1\,2),(1\,3),(2\,3)\}$.</p>
+</div></details>
+</div>
+
+<div class="problem"><div class="pt">تمرین ۳ (مسئله‌ی ۳ فصل ۶) <span class="lvl mid">متوسط</span></div>
+<p>فرض کنید $G$ یک گروه و $H$ زیرگروهی سره از $G$ باشد. ثابت کنید اگر $G\setminus H$ متناهی باشد، آنگاه $G$ نیز متناهی است.</p>
+<details><summary>راهنما</summary><div class="inner">یک $a\notin H$ بگیر. هم‌دسته‌ی $Ha$ (یا $aH$) کجا قرار دارد و چند عضو دارد؟</div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+<p>چون $H$ سره است، $a\in G\setminus H$ وجود دارد. پس $aH\ne H$ (قسمت الف) و طبق قسمت (ج)، $aH\cap H=aH\cap eH=\varnothing$. بنابراین $aH\subseteq G\setminus H$ و $aH$ متناهی است.</p>
+<p>طبق قسمت (د)، $|H|=|eH|=|aH|\le|G\setminus H|\lt\infty$. پس $H$ متناهی است و $G=H\cup(G\setminus H)$ اجتماع دو مجموعه‌ی متناهی و لذا متناهی است. ∎</p>
+</div></details>
+</div>
+
+<div class="problem"><div class="pt">تمرین ۴ (مسئله‌ی ۵ فصل ۶) <span class="lvl">ساده</span></div>
+<p>فرض کنید $p$ عددی اول و $G$ گروهی متناهی باشد. ثابت کنید اگر $H$ و $K$ دو زیرگروه متمایز $G$ و از مرتبه‌ی $p$ باشند، آنگاه $H\cap K=\{e\}$.</p>
+<details><summary>راهنما</summary><div class="inner">$H\cap K\le H$؛ لاگرانژ فقط مرتبه‌های $1$ و $p$ را اجازه می‌دهد.</div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+<p>$H\cap K\le H$ و طبق لاگرانژ $|H\cap K|\mid p$، پس $|H\cap K|\in\{1,p\}$. اگر $|H\cap K|=p$، آنگاه $H\cap K\subseteq H$ با تعداد اعضای برابر، پس $H\cap K=H$؛ به همین ترتیب $H\cap K=K$؛ پس $H=K$ که با متمایز بودن تناقض دارد. بنابراین $|H\cap K|=1$ و $H\cap K=\{e\}$. ∎</p>
+</div></details>
+</div>
+
+<div class="problem"><div class="pt">تمرین ۵ (مسئله‌ی ۶ فصل ۶) <span class="lvl hard">سخت</span></div>
+<p>فرض کنید $G$ گروهی متناهی از مرتبه‌ی $2n$ باشد. ثابت کنید $G$ عضوی از مرتبه‌ی ۲ دارد. همچنین ثابت کنید اگر $n$ فرد و $G$ آبلی باشد، آنگاه $G$ دقیقاً یک عضو از مرتبه‌ی ۲ دارد.</p>
+<details><summary>راهنما</summary><div class="inner">بخش اول: عضوها را با وارونشان جفت کن (یا مسئله ۷). بخش دوم: اگر $a\ne b$ هر دو از مرتبه‌ی ۲ باشند، $\{e,a,b,ab\}$ زیرگروهی از مرتبه‌ی ۴ است (از نکته‌ی «زیرمجموعه‌ی متناهی بسته» استفاده کن)؛ لاگرانژ چه می‌گوید؟</div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+<p><b>بخش اول.</b> طبق مسئله ۷، تعداد عضوهای با مرتبه‌ی بیشتر از ۲ زوج است. پس تعداد عضوهای با مرتبه‌ی ۱ یا ۲ برابر $2n$ منهای یک عدد زوج، یعنی زوج است. فقط یک عضو از مرتبه‌ی ۱ هست ($e$)، پس تعداد عضوهای مرتبه‌ی ۲ فرد و لذا حداقل ۱ است.</p>
+<p><b>بخش دوم.</b> فرض کنید $n$ فرد، $G$ آبلی و (برهان خلف) $a\ne b$ دو عضو مرتبه‌ی ۲ باشند. $S=\{e,a,b,ab\}$ را در نظر بگیرید. این چهار عضو متمایزند: $ab=e\Rightarrow b=a^{-1}=a$، $ab=a\Rightarrow b=e$، $ab=b\Rightarrow a=e$، همه ناممکن. $S$ نسبت به ضرب بسته است: $a^2=b^2=e$، $(ab)^2=a^2b^2=e$ (آبلی)، $a(ab)=b$، $b(ab)=ab\,b=a$، $ab\cdot a=b$ و … . طبق نکته‌ی کلاس (زیرمجموعه‌ی متناهی و بسته)، $S\le G$. پس طبق لاگرانژ $4\mid2n$، یعنی $2\mid n$، که با فرد بودن $n$ تناقض دارد. پس دقیقاً یک عضو مرتبه‌ی ۲ هست. ∎</p>
+</div></details>
+</div>
+
+<div class="problem"><div class="pt">تمرین ۶ (بر اساس مسئله‌ی ۱۰ فصل ۶) <span class="lvl mid">متوسط</span></div>
+<p>فرض کنید $G$ یک گروه و $H\le G$ طوری که $H$ دقیقاً دو هم‌دسته‌ی چپ در $G$ دارد. ثابت کنید برای هر $a\in G$: $a^2\in H$.</p>
+<details><summary>راهنما</summary><div class="inner">دو هم‌دسته یعنی $H$ و $G\setminus H$. اگر $a\notin H$ و $a^2\notin H$، آن‌وقت $aH$ و $a^2H$ هر دو برابر $G\setminus H$ اند؛ محک (ب) را بزن.</div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+<p>اگر $a\in H$، آنگاه $a^2\in H$ (بسته بودن). فرض کنید $a\notin H$. چون هم‌دسته‌ها $G$ را افراز می‌کنند و فقط دو هم‌دسته داریم، این دو $H$ و $G\setminus H$ اند؛ و $aH\ne H$ (قسمت الف)، پس $aH=G\setminus H$.</p>
+<p>برهان خلف: اگر $a^2\notin H$، به همین دلیل $a^2H=G\setminus H=aH$. طبق قسمت (ب): $a^{-1}a^2=a\in H$، تناقض. پس $a^2\in H$. ∎</p>
+</div></details>
+</div>
+</section>
+
+<!-- ============ 12 ============ -->
+<section id="s12"><h2><span class="num">۱۲</span> خلاصه</h2>
+<div class="box recap"><div class="bt">📌 آنچه باید در ذهن بماند</div>
+<ul>
+<li>در گروه متناهی، تعداد عضوهای مرتبه‌ی $d$ مضرب $\varphi(d)$ است؛ در گروه دوری مرتبه‌ی $n$ دقیقاً $\varphi(d)$ (برای $d\mid n$) و لذا $\sum_{d\mid n}\varphi(d)=n$.</li>
+<li>هر گروه دوری نامتناهی $\cong\mathbb{Z}$ و هر گروه دوری مرتبه‌ی $n$ $\cong\mathbb{Z}_n$، با نگاشت $i\mapsto a^i$.</li>
+<li>زیرمجموعه‌ی ناتهی <b>متناهی</b> و بسته نسبت به عمل، زیرگروه است.</li>
+<li>هم‌دسته‌ی چپ $aH=\{ah\}$: (الف) $a\in H\iff aH=H$، (ب) $aH=bH\iff a^{-1}b\in H$، (ج) مجزا یا برابر، (د) هم‌اندازه، (ه) فقط $H$ زیرگروه است.</li>
+<li>$G/H$ افرازی از $G$ است؛ لاگرانژ: $|G|=t\,|H|$ و $|H|\mid|G|$.</li>
+<li>$o(a)\mid|G|$، $a^{|G|}=e$، گروه مرتبه‌ی اول دوری و آبلی است، گروه‌های مرتبه‌ی $\le5$ آبلی‌اند.</li>
+<li>هم‌دسته‌ی راست: $Ha=Hb\iff ab^{-1}\in H$؛ $H\backslash G$. قرارداد: «هم‌دسته» یعنی چپ؛ $a\sim b\iff a^{-1}b\in H$ و $[a]=aH$.</li>
+</ul></div>
+<dl class="vocab">
+<dt>هم‌دسته‌ی چپ — left coset</dt><dd>$aH=\{ah\mid h\in H\}$، کپی جابه‌جاشده‌ی $H$ با ضرب از چپ.</dd>
+<dt>هم‌دسته‌ی راست — right coset</dt><dd>$Ha=\{ha\mid h\in H\}$.</dd>
+<dt>نماینده — representative</dt><dd>عضو $a$ در نماد $aH$؛ هر عضو هم‌دسته می‌تواند نماینده باشد.</dd>
+<dt>افراز — partition</dt><dd>تقسیم یک مجموعه به زیرمجموعه‌های ناتهی، دوبه‌دو مجزا، با اجتماع کل.</dd>
+<dt>قضیه‌ی لاگرانژ — Lagrange's theorem</dt><dd>در گروه متناهی مرتبه‌ی هر زیرگروه مرتبه‌ی گروه را عاد می‌کند.</dd>
+<dt>تابع فی اویلر — Euler's phi function</dt><dd>$\varphi(d)$: تعداد $1\le k\le d$ با $\gcd(k,d)=1$؛ تعداد مولدهای گروه دوری مرتبه‌ی $d$.</dd>
+<dt>یکریختی — isomorphism</dt><dd>همریختی یک‌به‌یک و پوشا؛ دو گروه یکریخت «یک گروه با دو اسم»اند.</dd>
+<dt>هسته — kernel</dt><dd>$\ker\varphi=\{x\mid\varphi(x)=e\}$؛ بدیهی بودنش یعنی یک‌به‌یکی.</dd>
+<dt>رابطه‌ی هم‌ارزی — equivalence relation</dt><dd>رابطه‌ی بازتابی، تقارنی و متعدی؛ کلاس‌هایش افراز می‌سازند.</dd>
+<dt>خوش‌تعریف — well-defined</dt><dd>مقدار تابع به نمایش (نماینده‌ی) ورودی بستگی ندارد.</dd>
+</dl>
+</section>
+</main>
+<script>
+window.PAGE_INIT=function(){
+  const g=ALG.gcd;
+  /* clocks for isomorphism figure */
+  ALG.clock(document.getElementById('clk-z6'),6,{size:170});
+  ALG.clock(document.getElementById('clk-a6'),6,{size:170,labels:['e','a','a²','a³','a⁴','a⁵']});
+  /* A_d widget */
+  const phi=n=>{let c=0;for(let k=1;k<=n;k++)if(g(k,n)===1)c++;return c};
+  const adN=document.getElementById('ad-n'),adO=document.getElementById('ad-out');
+  function ad(){let n=Math.max(1,Math.min(60,+adN.value||1));let rows='',sum=0;
+    for(let d=1;d<=n;d++){if(n%d)continue;const A=[];for(let x=0;x<n;x++){if(n/g(x,n)===d)A.push(x)}sum+=A.length;
+      rows+=`<tr><td>$${d}$</td><td>$\\{${A.join(',')}\\}$</td><td>$${A.length}$</td><td>$${phi(d)}$</td></tr>`}
+    adO.innerHTML=`<div class="tablewrap"><table><tr><th>$d$</th><th>$A_d$</th><th>$|A_d|$</th><th>$\\varphi(d)$</th></tr>${rows}</table></div><p>جمع $|A_d|$ ها: $${sum}=n$ ✓</p>`;ALG.render(adO)}
+  adN.oninput=ad;ad();
+  /* Z_n coset widget */
+  const cols=['var(--accent)','var(--teal)','var(--rose)','var(--amber)','var(--sky)','var(--green)'];
+  const czN=document.getElementById('cz-n'),czK=document.getElementById('cz-k'),czC=document.getElementById('cz-clock'),czO=document.getElementById('cz-out');
+  function cz(){const n=Math.max(2,Math.min(30,+czN.value||2));const k=ALG.mod(+czK.value||0,n);
+    const H=[];for(let x=0;;x=(x+k)%n){H.push(x);if((x+k)%n===0)break}H.sort((a,b)=>a-b);
+    const seen=new Array(n).fill(-1),cos=[];for(let a=0;a<n;a++){if(seen[a]>=0)continue;const C=H.map(h=>(a+h)%n).sort((x,y)=>x-y);C.forEach(c=>seen[c]=cos.length);cos.push([a,C])}
+    const R=95,c=120;let s=`<svg viewBox="0 0 240 240" width="100%">`;s+=`<circle cx="${c}" cy="${c}" r="${R}" fill="none" stroke="var(--line)" stroke-width="2"/>`;
+    for(let x=0;x<n;x++){const an=-Math.PI/2+2*Math.PI*x/n,X=c+R*Math.cos(an),Y=c+R*Math.sin(an);const col=cols[seen[x]%cols.length];const shade=Math.floor(seen[x]/cols.length);
+      s+=`<circle cx="${X}" cy="${Y}" r="${n>20?10:13}" fill="${col}" ${shade?'fill-opacity=".45"':''} stroke="var(--ink)" stroke-width=".6"/><text x="${X}" y="${Y+4.5}" text-anchor="middle" font-size="${n>20?10:12}" fill="#fff">${x}</text>`}
+    czC.innerHTML=s+'</svg>';
+    czO.innerHTML=`<p>$H=\\langle ${k}\\rangle=\\{${H.join(',')}\\}$، $|H|=${H.length}$.</p><div class="out">${cos.map(([a,C])=>`${a} + H = {${C.join(', ')}}`).join('\n')}</div><p>تعداد هم‌دسته‌ها $=${cos.length}$ و $${cos.length}\\times${H.length}=${n}=|\\mathbb{Z}_{${n}}|$ ✓ (لاگرانژ)</p>`;ALG.render(czO)}
+  czN.oninput=cz;czK.oninput=cz;cz();
+  /* S3 widget: permutations as arrays p[i]=image of i (0-based); compose (s∘t)(i)=s(t(i)) */
+  const P=[[0,1,2],[1,0,2],[2,1,0],[0,2,1],[1,2,0],[2,0,1]];
+  const name=['e','(1 2)','(1 3)','(2 3)','(1 2 3)','(1 3 2)'];
+  const idx=p=>P.findIndex(q=>q.every((v,i)=>v===p[i]));
+  const comp=(a,b)=>idx(P[a].map((_,i)=>P[a][P[b][i]]));
+  const subs=[['{e, (1 2)}',[0,1]],['{e, (1 3)}',[0,2]],['{e, (2 3)}',[0,3]],['A₃ = {e, (1 2 3), (1 3 2)}',[0,4,5]],['{e}',[0]],['S₃',[0,1,2,3,4,5]]];
+  const sel=document.getElementById('s3-sel'),so=document.getElementById('s3-out');
+  subs.forEach((s,i)=>{const o=document.createElement('option');o.value=i;o.textContent='H = '+s[0];sel.appendChild(o)});
+  function s3(){const H=subs[+sel.value][1];const L=[],R=[];const fmt=S=>'{'+[...S].sort((x,y)=>x-y).map(i=>name[i]).join(', ')+'}';
+    let lines=[],same=0;
+    for(let a=0;a<6;a++){const l=fmt(new Set(H.map(h=>comp(a,h)))),r=fmt(new Set(H.map(h=>comp(h,a))));if(l===r)same++;
+      lines.push(`${name[a].padEnd(8)} aH = ${l.padEnd(28)} Ha = ${r}${l===r?'   =':'   ≠'}`)}
+    so.innerHTML=`<div class="out">${lines.join('\n')}</div><p>${same===6?'برای این زیرگروه همه‌ی هم‌دسته‌های چپ و راست برابرند.':'برای بعضی $a$ ها $aH\\ne Ha$؛ هم‌دسته‌ی چپ و راست لزوماً یکی نیستند.'} (ترکیب از راست به چپ.)</p>`;ALG.render(so)}
+  sel.onchange=s3;s3();
+};
+</script>
+</body></html>

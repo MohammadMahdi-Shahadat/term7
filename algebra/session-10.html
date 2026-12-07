@@ -1,0 +1,628 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>جلسه 10 · شاخص، قضیه‌ی پوانکاره و زیرگروه‌های نرمال</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css"><link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/katex/katex.min.js"></script><script defer src="assets/katex/auto-render.min.js"></script><script defer src="assets/app.js"></script>
+</head>
+<body data-session="10">
+<main>
+<section class="hero">
+  <div class="kicker">جلسه‌ی ۱۰ کلاس · جزوه‌ی ۱۰</div>
+  <h1>شاخص، قضیه‌ی پوانکاره و زیرگروه‌های نرمال</h1>
+  <p class="lead">یک زیرگروه $H$ گروه را به تکه‌هایی هم‌اندازه می‌بُرد: هم‌دسته‌ها. این جلسه اول نشان می‌دهیم که «برش از چپ» و «برش از راست» همیشه <b>به یک تعداد</b> تکه می‌دهند؛ این عدد را <b>شاخص</b> $[G:H]$ می‌نامیم. بعد می‌بینیم شاخص مثل یک «خط‌کش» رفتار می‌کند: در زنجیره‌ها ضرب می‌شود (قضیه‌ی برج)، با اشتراک‌گرفتن زیاد بزرگ نمی‌شود (پوانکاره) و از دلِ لاگرانژ قضیه‌های اویلر و فرما را در نظریه‌ی اعداد بیرون می‌کشد. در پایان به زیرگروه‌هایی می‌رسیم که «از هر زاویه‌ای نگاهشان کنی همان‌اند»: <b>زیرگروه‌های نرمال</b>.</p>
+  <div class="meta"><span>⏱ زمان پیشنهادی: ۱۵۰ دقیقه</span><span>📒 منبع: جزوه‌ی جلسه‌ی ۱۰ کلاس دکتر پورنکی (+ فصل ۶ و ۷ کتاب)</span></div>
+  <div class="goals"><b>بعد از این جلسه باید بتوانی:</b><ul>
+    <li>ثابت کنی تعداد هم‌دسته‌های چپ و راست برابر است و بدانی چرا نگاشت $aH\mapsto Ha^{-1}$ (و نه $aH\mapsto Ha$) درست است.</li>
+    <li>شاخص را حساب کنی و قضیه‌ی برج $[G:K]=[G:H][H:K]$ را کامل اثبات کنی.</li>
+    <li>قضیه‌های اویلر و فرما را از لاگرانژ نتیجه بگیری و در محاسبه‌ی باقی‌مانده به کار ببری.</li>
+    <li>نامساوی $[H:H\cap K]\le[G:K]$، شرط تساوی آن و نامساوی پوانکاره را اثبات و استفاده کنی.</li>
+    <li>نرمال بودن یک زیرگروه را ثابت یا رد کنی (مزدوج‌گیری، شاخص ۲، مرکز، $SL_n$، $Q_8$).</li>
+  </ul></div>
+  <nav class="toc"></nav>
+</section>
+
+<!-- ============ s1 ============ -->
+<section id="s1"><h2><span class="num">۱</span> شهود: برش از چپ، برش از راست</h2>
+<div class="box story"><div class="bt">🍰 داستان</div>
+<p>یک کیک مستطیلی داری و یک «قالب» به اسم $H$. یک بار کیک را با کپی‌های قالب از <b>چپ</b> تکه می‌کنی: $aH$، $bH$، … ؛ یک بار دیگر از <b>راست</b>: $Ha$، $Hb$، … . تکه‌های دو روش ممکن است شکلشان فرق کند (در گروه‌های غیرآبلی واقعاً فرق می‌کند)، ولی یک چیز عوض نمی‌شود: <b>تعداد تکه‌ها</b>. این تعداد مشترک را «شاخص» می‌گوییم.</p>
+<p>حالا تصور کن قالبی پیدا شود که هر دو روش، دقیقاً <b>همان تکه‌ها</b> را بدهند؛ یعنی برای هر $x$، تکه‌ی چپ $xH$ با تکه‌ی راست $Hx$ یکی باشد. چنین قالبی «متقارن» یا به زبان جبر <b>نرمال</b> است. این قالب‌ها بعداً اجازه می‌دهند خود تکه‌ها را با هم ضرب کنیم و گروه تازه بسازیم (گروه خارج‌قسمتی).</p>
+</div>
+<figure class="fig"><svg viewBox="0 0 340 175" width="100%" style="max-width:340px" role="img">
+<rect x="18" y="22" width="132" height="110" rx="12" fill="none" stroke="var(--ink-3)" stroke-width="2"/>
+<rect x="24" y="28" width="38" height="98" rx="8" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+<rect x="66" y="28" width="38" height="98" rx="8" fill="var(--teal-soft)" stroke="var(--teal)" stroke-width="2"/>
+<rect x="108" y="28" width="38" height="98" rx="8" fill="var(--amber-soft)" stroke="var(--amber)" stroke-width="2"/>
+<text direction="ltr" x="43" y="82" text-anchor="middle" font-size="14" font-weight="700" fill="var(--accent)">H</text>
+<text direction="ltr" x="85" y="82" text-anchor="middle" font-size="14" font-weight="700" fill="var(--teal)">aH</text>
+<text direction="ltr" x="127" y="82" text-anchor="middle" font-size="14" font-weight="700" fill="var(--amber)">bH</text>
+<rect x="190" y="22" width="132" height="110" rx="12" fill="none" stroke="var(--ink-3)" stroke-width="2"/>
+<rect x="196" y="28" width="120" height="30" rx="8" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+<rect x="196" y="62" width="120" height="30" rx="8" fill="var(--sky-soft)" stroke="var(--sky)" stroke-width="2"/>
+<rect x="196" y="96" width="120" height="30" rx="8" fill="var(--rose-soft)" stroke="var(--rose)" stroke-width="2"/>
+<text direction="ltr" x="256" y="48" text-anchor="middle" font-size="14" font-weight="700" fill="var(--accent)">H</text>
+<text direction="ltr" x="256" y="82" text-anchor="middle" font-size="14" font-weight="700" fill="var(--sky)">Ha⁻¹</text>
+<text direction="ltr" x="256" y="116" text-anchor="middle" font-size="14" font-weight="700" fill="var(--rose)">Hb⁻¹</text>
+<path d="M152 77 L186 77" stroke="var(--ink-2)" stroke-width="2" marker-end="url(#f1a)"/>
+<defs><marker id="f1a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--ink-2)"/></marker></defs>
+<text direction="ltr" x="84" y="155" text-anchor="middle" font-size="13" fill="var(--ink)">G/H (left)</text>
+<text direction="ltr" x="256" y="155" text-anchor="middle" font-size="13" fill="var(--ink)">H\G (right)</text>
+<text direction="ltr" x="169" y="70" text-anchor="middle" font-size="13" fill="var(--ink-2)">φ</text>
+</svg><figcaption>دو روش برش یک گروه: از چپ (ستون‌ها) و از راست (سطرها). شکل تکه‌ها می‌تواند فرق کند، ولی تعدادشان همیشه برابر است و نگاشت $\varphi$ آن‌ها را یک‌به‌یک جفت می‌کند.</figcaption></figure>
+<div class="box idea"><div class="bt">💡 نمادگذاری کلاس</div>
+<p>در این جزوه: $G/H=\{aH\mid a\in G\}$ مجموعه‌ی <b>هم‌دسته‌های چپ</b> و $H\backslash G=\{Ha\mid a\in G\}$ مجموعه‌ی <b>هم‌دسته‌های راست</b> است. محک‌های اصلی را از جلسه‌ی قبل به یاد بیاور:</p>
+$$aH=bH\iff a^{-1}b\in H,\qquad Ha=Hb\iff ab^{-1}\in H.$$
+<p>(کتاب بیشتر با هم‌دسته‌های راست کار می‌کند؛ کلاس با چپ. هر دو یک حرف را می‌زنند.)</p></div>
+</section>
+
+<!-- ============ s2 ============ -->
+<section id="s2"><h2><span class="num">۲</span> تعداد هم‌دسته‌های چپ = تعداد هم‌دسته‌های راست</h2>
+<div class="box thm"><div class="bt">📐 گزاره ۱ (کتاب: گزاره‌ی ۶.۸)</div>
+<p>فرض کنید $G$ گروه و $H\le G$. تعداد هم‌دسته‌های چپ و تعداد هم‌دسته‌های راست $H$ در $G$ با هم برابر است؛ یعنی $|G/H|=|H\backslash G|$.</p></div>
+<p><b>یعنی چه؟</b> لازم نیست تکه‌ها یکی باشند؛ کافی است بین دو مجموعه‌ی تکه‌ها یک <b>تابع دوسویی</b> (یک‌به‌یک و پوشا) بسازیم. ایده‌ی کلاس:</p>
+$$\varphi:G/H\longrightarrow H\backslash G,\qquad \varphi(aH)=Ha^{-1}.$$
+<p>اولین سؤالی که باید بپرسیم (جزوه: «$\varphi$ تابع است؟ دلیل:»): چون یک هم‌دسته را می‌شود با نماینده‌های مختلف نوشت، باید مطمئن شویم جواب به انتخاب نماینده بستگی ندارد. به این می‌گوییم <b>خوش‌تعریفی</b>.</p>
+<details class="proof"><summary>اثبات</summary><div class="inner">
+<p><b>گام ۱: خوش‌تعریفی و یک‌به‌یکی با هم.</b> برای $a_1,a_2\in G$ زنجیره‌ی «اگر و تنها اگر» زیر را داریم:</p>
+$$\begin{aligned}
+a_1H=a_2H&\iff a_1^{-1}a_2\in H\iff (a_1^{-1}a_2)^{-1}\in H\iff a_2^{-1}a_1\in H\\
+&\iff a_2^{-1}\big(a_1^{-1}\big)^{-1}\in H\iff Ha_2^{-1}=Ha_1^{-1}\iff \varphi(a_2H)=\varphi(a_1H).
+\end{aligned}$$
+<p>(در قدم دوم از بسته بودن $H$ نسبت به وارون استفاده کردیم؛ در قدم چهارم از محک هم‌دسته‌ی راست $Hx=Hy\iff xy^{-1}\in H$ با $x=a_2^{-1}$ و $y=a_1^{-1}$.)</p>
+<p>جهت «$\Rightarrow$» می‌گوید اگر دو نماینده یک هم‌دسته را بدهند، تصویرشان یکی است: $\varphi$ <b>خوش‌تعریف</b> است. جهت «$\Leftarrow$» می‌گوید اگر تصویرها برابر باشند، خود هم‌دسته‌ها برابرند: $\varphi$ <b>یک‌به‌یک</b> است.</p>
+<p><b>گام ۲: پوشایی.</b> فرض کنید $M\in H\backslash G$ دلخواه باشد. پس $a\in G$ هست که $M=Ha$. آن‌گاه $a^{-1}H\in G/H$ و</p>
+$$\varphi(a^{-1}H)=H\big(a^{-1}\big)^{-1}=Ha=M.$$
+<p>پس $\varphi$ پوشاست. یک تابع یک‌به‌یک و پوشا دوسویی است، پس $|G/H|=|H\backslash G|$. <span class="qed">∎</span></p>
+</div></details>
+<figure class="fig"><svg viewBox="0 0 340 170" width="100%" style="max-width:340px" role="img">
+<defs><marker id="f2a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--teal)"/></marker></defs>
+<ellipse cx="70" cy="85" rx="55" ry="75" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+<ellipse cx="270" cy="85" rx="55" ry="75" fill="var(--teal-soft)" stroke="var(--teal)" stroke-width="2"/>
+<text direction="ltr" x="70" y="45" text-anchor="middle" font-size="14" fill="var(--ink)">H</text>
+<text direction="ltr" x="70" y="90" text-anchor="middle" font-size="14" fill="var(--ink)">aH</text>
+<text direction="ltr" x="70" y="135" text-anchor="middle" font-size="14" fill="var(--ink)">bH</text>
+<text direction="ltr" x="270" y="45" text-anchor="middle" font-size="14" fill="var(--ink)">H</text>
+<text direction="ltr" x="270" y="90" text-anchor="middle" font-size="14" fill="var(--ink)">Ha⁻¹</text>
+<text direction="ltr" x="270" y="135" text-anchor="middle" font-size="14" fill="var(--ink)">Hb⁻¹</text>
+<line x1="95" y1="41" x2="240" y2="41" stroke="var(--teal)" stroke-width="2" marker-end="url(#f2a)"/>
+<line x1="98" y1="86" x2="232" y2="86" stroke="var(--teal)" stroke-width="2" marker-end="url(#f2a)"/>
+<line x1="98" y1="131" x2="232" y2="131" stroke="var(--teal)" stroke-width="2" marker-end="url(#f2a)"/>
+<text direction="ltr" x="70" y="10" text-anchor="middle" font-size="12" fill="var(--accent)">G/H</text>
+<text direction="ltr" x="270" y="10" text-anchor="middle" font-size="12" fill="var(--teal)">H\G</text>
+<text direction="ltr" x="168" y="80" text-anchor="middle" font-size="13" fill="var(--ink-2)">φ</text>
+</svg><figcaption>نگاشت $\varphi(aH)=Ha^{-1}$ هر هم‌دسته‌ی چپ را به یک هم‌دسته‌ی راست می‌فرستد؛ نه دو به یک، نه هیچ‌کدام جا مانده.</figcaption></figure>
+
+<div class="box warn"><div class="bt">🚫 چرا $aH\mapsto Ha$ کار نمی‌کند؟</div>
+<p>خوش‌تعریف نیست! در $S_3$ (ترکیب از راست به چپ: در $\sigma\tau$ اول $\tau$ اثر می‌کند) با $H=\{e,(1\,2)\}$ داریم $(1\,3)(1\,2)=(1\,2\,3)$، پس</p>
+$$(1\,3)H=\{(1\,3),(1\,2\,3)\}=(1\,2\,3)H .$$
+<p>اما $H(1\,3)=\{(1\,3),(1\,3\,2)\}$ و $H(1\,2\,3)=\{(1\,2\,3),(2\,3)\}$ با هم فرق دارند. یعنی یک هم‌دسته‌ی چپ دو «تصویر» متفاوت پیدا می‌کرد. وارون‌گرفتن دقیقاً این مشکل را حل می‌کند: $H(1\,3)^{-1}=H(1\,3)$ و $H(1\,2\,3)^{-1}=H(1\,3\,2)=\{(1\,3\,2),(1\,3)\}$ که برابرند.</p></div>
+</section>
+
+<!-- ============ s3 ============ -->
+<section id="s3"><h2><span class="num">۳</span> شاخص و قضیه‌ی لاگرانژ</h2>
+<div class="box def"><div class="bt">📘 تعریف (شاخص)</div>
+<p>فرض کنید $H\le G$. تعداد (عدد اصلیِ) هم‌دسته‌های چپ $H$ در $G$ (که طبق گزاره ۱ با تعداد هم‌دسته‌های راست برابر است) را <b>شاخص</b> $H$ در $G$ می‌نامیم و با $[G:H]$ نشان می‌دهیم:</p>
+$$[G:H]=|G/H|=|H\backslash G|.$$</div>
+<p><b>یعنی چه؟</b> شاخص یعنی «کیک $G$ با قالب $H$ به چند تکه بریده می‌شود». هم‌دسته‌ها افراز $G$ هستند، پس اگر از هر تکه یک نماینده $a_i$ برداریم ($i\in I$):</p>
+$$G=\bigcup_{i\in I}a_iH\quad(\text{disjoint}),\qquad |I|=[G:H].$$
+<div class="box thm"><div class="bt">📐 قضیه‌ی لاگرانژ (به زبان شاخص)</div>
+<p>برای هر $H\le G$ داریم $|G|=|H|\,[G:H]$. به‌خصوص اگر $G$ متناهی باشد:</p>
+$$[G:H]=\frac{|G|}{|H|}\qquad\text{and}\qquad |H|\ \big|\ |G|.$$</div>
+<p>جزوه این‌جا نوشته «دلیل؟» — اثبات کامل در <a href="#s10">تمرین کلاس ۱</a> آمده است. ایده: هر تکه‌ی $a_iH$ دقیقاً $|H|$ عضو دارد (چون $h\mapsto a_ih$ دوسویی است) و تکه‌ها مجزا هستند.</p>
+
+<div class="box ex"><div class="bt">✏️ مثال ۱ (جزوه)</div>
+<p>در $\mathbb{Z}_6$ زیرگروه $\{0,3\}$ دو عضو دارد، پس $[\mathbb{Z}_6:\{0,3\}]=\dfrac{6}{2}=3$. هم‌دسته‌ها (در نمادگذاری جمعی):</p>
+$$\{0,3\},\qquad 1+\{0,3\}=\{1,4\},\qquad 2+\{0,3\}=\{2,5\}.$$</div>
+<div class="box ex"><div class="bt">✏️ مثال ۲ (جزوه)</div>
+<p>$[\mathbb{Z}:2\mathbb{Z}]=2$؛ هم‌دسته‌ها زوج‌ها و فردها هستند:</p>
+$$\mathbb{Z}/2\mathbb{Z}=\{\,2\mathbb{Z},\ 1+2\mathbb{Z}\,\}.$$
+<p>این‌جا $\mathbb{Z}$ نامتناهی است ولی شاخص متناهی است؛ پس فرمول $|G|/|H|$ معنا ندارد اما شاخص دارد. به طور کلی $[\mathbb{Z}:n\mathbb{Z}]=n$ برای $n\ge1$ (کتاب، مثال ۳ فصل ۶).</p></div>
+<div class="box ex"><div class="bt">✏️ نکته (جزوه)</div>
+<p>$[G:G]=1$ (فقط یک تکه: خود $G$) و $[G:\{e\}]=|G|$ (هر هم‌دسته‌ی $a\{e\}=\{a\}$ تک‌عضوی است).</p></div>
+
+<div class="widget" id="w-zn"><div class="wt">🔬 هم‌دسته‌های $\langle d\rangle$ در $\mathbb{Z}_n$ روی ساعت</div>
+<p>$n$ و یک مقسوم‌علیه $d$ از آن را انتخاب کن. زیرگروه $\langle d\rangle=\{0,d,2d,\dots\}$ و هم‌دسته‌هایش با رنگ‌های جدا نشان داده می‌شوند. تعداد رنگ‌ها همان شاخص است.</p>
+<div class="ctl">$n=$ <input type="number" id="zn-n" value="6" min="2" max="24"> $d=$ <select id="zn-d"></select></div>
+<div id="zn-clock" style="text-align:center"></div>
+<div class="out" id="zn-out"></div>
+</div>
+</section>
+
+<!-- ============ s4 ============ -->
+<section id="s4"><h2><span class="num">۴</span> قضیه‌ی برج: شاخص‌ها در هم ضرب می‌شوند</h2>
+<div class="box thm"><div class="bt">📐 قضیه ۱ (کتاب: گزاره‌ی ۶.۹)</div>
+<p>فرض کنید $K\le H\le G$. در این صورت</p>
+$$[G:K]=[G:H]\,[H:K].$$</div>
+<p><b>یعنی چه؟</b> اول کیک را با قالب بزرگ $H$ به $[G:H]$ تکه ببُر؛ بعد هر تکه را با قالب کوچک $K$ به $[H:K]$ تکه‌ی ریزتر. تعداد کل تکه‌های ریز $=$ حاصل‌ضرب. مثل «۲ طبقه، هر طبقه ۳ اتاق ⇐ ۶ اتاق».</p>
+<figure class="fig"><svg viewBox="0 0 340 150" width="100%" style="max-width:340px" role="img">
+<rect x="10" y="20" width="155" height="100" rx="12" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2.5"/>
+<rect x="175" y="20" width="155" height="100" rx="12" fill="var(--teal-soft)" stroke="var(--teal)" stroke-width="2.5"/>
+<rect x="18" y="45" width="44" height="66" rx="7" fill="var(--paper)" stroke="var(--accent)" stroke-width="1.5"/>
+<rect x="66" y="45" width="44" height="66" rx="7" fill="var(--paper)" stroke="var(--accent)" stroke-width="1.5"/>
+<rect x="114" y="45" width="44" height="66" rx="7" fill="var(--paper)" stroke="var(--accent)" stroke-width="1.5"/>
+<rect x="183" y="45" width="44" height="66" rx="7" fill="var(--paper)" stroke="var(--teal)" stroke-width="1.5"/>
+<rect x="231" y="45" width="44" height="66" rx="7" fill="var(--paper)" stroke="var(--teal)" stroke-width="1.5"/>
+<rect x="279" y="45" width="44" height="66" rx="7" fill="var(--paper)" stroke="var(--teal)" stroke-width="1.5"/>
+<text direction="ltr" x="87" y="38" text-anchor="middle" font-size="13" font-weight="700" fill="var(--accent)">2ℤ</text>
+<text direction="ltr" x="252" y="38" text-anchor="middle" font-size="13" font-weight="700" fill="var(--teal)">1+2ℤ</text>
+<text direction="ltr" x="40" y="82" text-anchor="middle" font-size="11" fill="var(--ink)">6ℤ</text>
+<text direction="ltr" x="88" y="82" text-anchor="middle" font-size="11" fill="var(--ink)">2+6ℤ</text>
+<text direction="ltr" x="136" y="82" text-anchor="middle" font-size="11" fill="var(--ink)">4+6ℤ</text>
+<text direction="ltr" x="205" y="82" text-anchor="middle" font-size="11" fill="var(--ink)">1+6ℤ</text>
+<text direction="ltr" x="253" y="82" text-anchor="middle" font-size="11" fill="var(--ink)">3+6ℤ</text>
+<text direction="ltr" x="301" y="82" text-anchor="middle" font-size="11" fill="var(--ink)">5+6ℤ</text>
+<text direction="ltr" x="170" y="142" text-anchor="middle" font-size="13" fill="var(--ink-2)">[ℤ:6ℤ] = [ℤ:2ℤ]·[2ℤ:6ℤ] = 2·3 = 6</text>
+</svg><figcaption>زنجیره‌ی $6\mathbb{Z}\le2\mathbb{Z}\le\mathbb{Z}$: دو تکه‌ی بزرگ (زوج و فرد)، هر کدام سه تکه‌ی ریز. جمعاً شش هم‌دسته‌ی $6\mathbb{Z}$.</figcaption></figure>
+<details class="proof"><summary>اثبات (به روش جزوه، با هم‌دسته‌های چپ)</summary><div class="inner">
+<p><b>گام ۱: نماینده‌ها.</b> مجموعه‌های اندیس $I$ و $J$ و عضوهای $a_i\in G$ و $b_j\in H$ را طوری انتخاب می‌کنیم که</p>
+$$G=\bigcup_{i\in I}a_iH,\qquad H=\bigcup_{j\in J}b_jK,$$
+<p>که در آن‌ها هر هم‌دسته دقیقاً یک بار آمده است؛ یعنی برای $i,i'\in I$ اگر $a_iH=a_{i'}H$ آن‌گاه $i=i'$، و برای هر $Z\in G/H$ یک $i\in I$ هست که $a_iH=Z$. پس $|I|=[G:H]$ و به همین ترتیب $|J|=[H:K]$. (در جزوه برای هر دو از حرف $a$ استفاده شده؛ این‌جا برای وضوح نماینده‌های دوم را $b_j$ نامیدیم.)</p>
+<p><b>گام ۲: پوشش.</b> با جایگذاری دومی در اولی:</p>
+$$G=\bigcup_{i\in I}a_i\Big(\bigcup_{j\in J}b_jK\Big)=\bigcup_{i\in I}\bigcup_{j\in J}a_ib_jK.$$
+<p>پس هر $g\in G$ در یکی از $a_ib_jK$ها هست و در نتیجه هر هم‌دسته‌ی چپ $gK$ برابر یکی از $a_ib_jK$هاست.</p>
+<p><b>گام ۳: متمایز بودن.</b> فرض کنید $a_ib_jK=a_{i'}b_{j'}K$. آن‌گاه $(a_ib_j)^{-1}a_{i'}b_{j'}\in K$، یعنی $b_j^{-1}a_i^{-1}a_{i'}b_{j'}=t$ برای یک $t\in K$؛ پس $a_{i'}b_{j'}=a_ib_jt$. حالا چون $b_{j'}\in H$ و $b_jt\in H$ (زیرا $t\in K\subseteq H$):</p>
+$$a_{i'}H=a_{i'}b_{j'}H=a_ib_jtH=a_iH\ \Longrightarrow\ i=i'.$$
+<p>با $i=i'$ از تساوی اولیه $a_ib_jK=a_ib_{j'}K$ و با ضرب از چپ در $a_i^{-1}$ نتیجه می‌شود $b_jK=b_{j'}K$ و لذا $j=j'$.</p>
+<p><b>گام ۴: شمارش.</b> پس نگاشت $(i,j)\mapsto a_ib_jK$ از $I\times J$ به $G/K$ یک‌به‌یک (گام ۳) و پوشا (گام ۲) است. بنابراین</p>
+$$[G:K]=|I\times J|=|I|\,|J|=[G:H]\,[H:K].$$
+<p>(اگر شاخص‌ها نامتناهی باشند، همین تساوی به معنای ضرب عددهای اصلی برقرار است.) <span class="qed">∎</span></p>
+</div></details>
+<div class="box ex"><div class="bt">✏️ مثال</div>
+<p>$[\mathbb{Z}:12\mathbb{Z}]=[\mathbb{Z}:4\mathbb{Z}][4\mathbb{Z}:12\mathbb{Z}]=4\cdot3=12$. و در گروه دوری $G=\langle a\rangle$ از مرتبه‌ی ۸: $[G:\langle a^4\rangle]=[G:\langle a^2\rangle][\langle a^2\rangle:\langle a^4\rangle]=2\cdot2=4=8/2$.</p></div>
+</section>
+
+<!-- ============ s5 ============ -->
+<section id="s5"><h2><span class="num">۵</span> کاربردی از لاگرانژ: قضیه‌های اویلر و فرما</h2>
+<p>یادآوری: $U(m)=\{\bar a\in\mathbb{Z}_m\mid (a,m)=1\}$ با ضرب به پیمانه‌ی $m$ یک گروه است و $|U(m)|=\varphi(m)$ (تابع فی اویلر). نتیجه‌ی مهم لاگرانژ: در گروه متناهی، مرتبه‌ی هر عضو مرتبه‌ی گروه را عاد می‌کند (چون $o(x)=|\langle x\rangle|$)، و لذا $x^{|G|}=e$.</p>
+<div class="box thm"><div class="bt">📐 قضیه‌ی اویلر</div>
+<p>فرض کنید $m,a\in\mathbb{N}$ و $(a,m)=1$. در این صورت</p>
+$$a^{\varphi(m)}\equiv1\pmod m.$$</div>
+<details class="proof"><summary>اثبات</summary><div class="inner">
+<p>گروه $U(m)$ را در نظر می‌گیریم. چون $(a,m)=1$، داریم $\bar a\in U(m)$. طبق لاگرانژ $o(\bar a)\mid |U(m)|=\varphi(m)$؛ پس $\varphi(m)=k\,o(\bar a)$ برای یک $k\in\mathbb{N}$ و</p>
+$$\bar a^{\,\varphi(m)}=\big(\bar a^{\,o(\bar a)}\big)^k=\bar1^{\,k}=\bar1 .$$
+<p>عضو خنثی در $U(m)$ همان $\bar1$ یعنی کلاس باقی‌مانده‌ی ۱ است؛ پس $a^{\varphi(m)}\equiv1\pmod m$. <span class="qed">∎</span></p>
+</div></details>
+<div class="box thm"><div class="bt">📐 قضیه‌ی کوچک فرما</div>
+<p>اگر $p$ اول باشد و $p\nmid a$، آن‌گاه $a^{p-1}\equiv1\pmod p$. (و در نتیجه برای هر $a$: $a^p\equiv a\pmod p$.)</p></div>
+<details class="proof"><summary>اثبات</summary><div class="inner">
+<p>چون $p$ اول است و $p\nmid a$، داریم $(a,p)=1$. همچنین عددهای $1,2,\dots,p-1$ همه نسبت به $p$ اول‌اند، پس $\varphi(p)=p-1$. اکنون قضیه‌ی اویلر می‌دهد $a^{p-1}\equiv1\pmod p$.</p>
+<p>برای بخش دوم: اگر $p\nmid a$، دو طرف را در $a$ ضرب می‌کنیم: $a^p\equiv a$. اگر $p\mid a$، هر دو طرف $\equiv0$ هستند. <span class="qed">∎</span></p>
+</div></details>
+<div class="box ex"><div class="bt">✏️ مثال</div>
+<p>باقی‌مانده‌ی $3^{100}$ بر ۷: چون $3^6\equiv1\pmod 7$ (فرما) و $100=6\cdot16+4$،
+$$3^{100}=(3^6)^{16}\cdot3^4\equiv81\equiv4\pmod7.$$</p></div>
+<div class="widget" id="w-eu"><div class="wt">🔬 آزمایشگاه اویلر</div>
+<p>$m$ و $a$ را انتخاب کن. توان‌های $a$ به پیمانه‌ی $m$ را می‌بینی تا به ۱ برسد؛ تعداد گام‌ها مرتبه‌ی $\bar a$ در $U(m)$ است و همیشه $\varphi(m)$ را عاد می‌کند.</p>
+<div class="ctl">$m=$ <input type="number" id="eu-m" value="15" min="2" max="300"> $a=$ <input type="number" id="eu-a" value="2" min="1" max="9999"></div>
+<div class="out" id="eu-out"></div>
+</div>
+</section>
+
+<!-- ============ s6 ============ -->
+<section id="s6"><h2><span class="num">۶</span> نامساوی $[H:H\cap K]\le[G:K]$</h2>
+<div class="box thm"><div class="bt">📐 قضیه ۲ (کتاب: گزاره‌ی ۶.۱۲)</div>
+<p>فرض کنید $G$ یک گروه است و $H,K\le G$. در این صورت</p>
+$$[H:H\cap K]\le[G:K].$$
+<p>به‌علاوه اگر $[G:K]<\infty$، تساوی رخ می‌دهد اگر و فقط اگر $G=HK$.</p></div>
+<p><b>یعنی چه؟</b> قالب $K$ کل $G$ را به $[G:K]$ تکه می‌بُرد. اگر فقط به قسمتِ $H$ نگاه کنیم، این تکه‌ها $H$ را به تکه‌های $H\cap K$ می‌بُرند؛ یعنی هر هم‌دسته‌ی $H\cap K$ در $H$، «ردِ» یک هم‌دسته‌ی $K$ روی $H$ است. پس تعدادشان نمی‌تواند بیشتر باشد. تساوی یعنی $H$ از <b>همه‌ی</b> تکه‌های $K$ رد شود؛ یعنی $HK$ کل $G$ را بپوشاند.</p>
+<figure class="fig"><svg viewBox="0 0 340 170" width="100%" style="max-width:340px" role="img">
+<defs><marker id="f6a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--teal)"/></marker></defs>
+<ellipse cx="70" cy="90" rx="58" ry="62" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+<rect x="212" y="18" width="116" height="140" rx="12" fill="var(--teal-soft)" stroke="var(--teal)" stroke-width="2"/>
+<text direction="ltr" x="70" y="62" text-anchor="middle" font-size="12" fill="var(--ink)">h₁(H∩K)</text>
+<text direction="ltr" x="70" y="118" text-anchor="middle" font-size="12" fill="var(--ink)">h₂(H∩K)</text>
+<text direction="ltr" x="270" y="48" text-anchor="middle" font-size="12" fill="var(--ink)">h₁K</text>
+<text direction="ltr" x="270" y="92" text-anchor="middle" font-size="12" fill="var(--ink)">h₂K</text>
+<text direction="ltr" x="270" y="136" text-anchor="middle" font-size="12" fill="var(--rose)">gK  (g∉HK)</text>
+<line x1="118" y1="58" x2="240" y2="45" stroke="var(--teal)" stroke-width="2" marker-end="url(#f6a)"/>
+<line x1="118" y1="114" x2="240" y2="89" stroke="var(--teal)" stroke-width="2" marker-end="url(#f6a)"/>
+<text direction="ltr" x="70" y="166" text-anchor="middle" font-size="12" fill="var(--accent)">H/(H∩K)</text>
+<text direction="ltr" x="270" y="12" text-anchor="middle" font-size="12" fill="var(--teal)">G/K</text>
+<text direction="ltr" x="170" y="40" text-anchor="middle" font-size="13" fill="var(--ink-2)">φ</text>
+</svg><figcaption>$\varphi\big(h(H\cap K)\big)=hK$ یک‌به‌یک است؛ تکه‌ای از $G/K$ که نماینده‌ای در $H$ ندارد (مثل $gK$ با $g\notin HK$) بی‌جواب می‌ماند. پوشا بودن دقیقاً یعنی $G=HK$.</figcaption></figure>
+<details class="proof"><summary>اثبات (جزوه)</summary><div class="inner">
+<p><b>تعریف تابع.</b> قرار می‌دهیم</p>
+$$\varphi:\ H/(H\cap K)\longrightarrow G/K,\qquad \varphi\big(h(H\cap K)\big)=hK\quad(h\in H).$$
+<p>هر $x\in H/(H\cap K)$ به شکل $x=h(H\cap K)$ با $h\in H$ است. باید نشان دهیم $\varphi$ خوش‌تعریف و یک‌به‌یک است.</p>
+<p><b>خوش‌تعریفی و یک‌به‌یکی.</b> برای $h_1,h_2\in H$ (توجه: $h_1^{-1}h_2\in H$ خودبه‌خود برقرار است، چون $H$ زیرگروه است):</p>
+$$h_1(H\cap K)=h_2(H\cap K)\iff h_1^{-1}h_2\in H\cap K\iff h_1^{-1}h_2\in K\iff h_1K=h_2K.$$
+<p>جهت «$\Rightarrow$» خوش‌تعریفی و جهت «$\Leftarrow$» یک‌به‌یکی را می‌دهد. یک تابع یک‌به‌یک از $H/(H\cap K)$ به $G/K$ یعنی $[H:H\cap K]\le[G:K]$.</p>
+<p><b>تساوی، جهت ($\Leftarrow$).</b> فرض کنید $G=HK$. نشان می‌دهیم $\varphi$ پوشاست. فرض کنید $gK\in G/K$. چون $g\in HK$، $g=hk$ با $h\in H,\ k\in K$. پس $gK=hkK=hK=\varphi\big(h(H\cap K)\big)$. لذا $\varphi$ دوسویی است و $[H:H\cap K]=[G:K]$.</p>
+<p><b>تساوی، جهت ($\Rightarrow$).</b> فرض کنید $[H:H\cap K]=[G:K]<\infty$. $\varphi$ تابعی یک‌به‌یک بین دو مجموعه‌ی <b>متناهی هم‌اندازه</b> است، پس پوشاست. اکنون $g\in G$ دلخواه را بگیرید. $y=gK\in G/K$، پس $h\in H$ هست که $\varphi\big(h(H\cap K)\big)=hK=gK$. لذا $g\in gK=hK\subseteq HK$. پس $G\subseteq HK$ و چون همیشه $HK\subseteq G$، داریم $G=HK$. <span class="qed">∎</span></p>
+</div></details>
+<div class="box warn"><div class="bt">⚠️ چرا شرط $[G:K]<\infty$ لازم است؟</div>
+<p>یک تابع یک‌به‌یک بین دو مجموعه‌ی نامتناهیِ هم‌اندازه لزوماً پوشا نیست (مثل $n\mapsto 2n$ روی $\mathbb{N}$). جزوه این بخش را برای $G$ متناهی نوشته؛ اثبات بالا فقط به متناهی بودن $[G:K]$ نیاز دارد.</p></div>
+<div class="box ex"><div class="bt">✏️ دو مثال</div>
+<p><b>(الف)</b> در $\mathbb{Z}$ با $H=2\mathbb{Z},\ K=3\mathbb{Z}$: $H\cap K=6\mathbb{Z}$ و $[2\mathbb{Z}:6\mathbb{Z}]=3=[\mathbb{Z}:3\mathbb{Z}]$؛ پس طبق قضیه $\mathbb{Z}=2\mathbb{Z}+3\mathbb{Z}$ (در نمادگذاری جمعی $HK$ می‌شود $H+K$). مستقیم هم درست است: $1=3-2$.</p>
+<p><b>(ب)</b> در $S_3$ با $H=\langle(1\,2)\rangle,\ K=\langle(1\,3)\rangle$: $H\cap K=\{e\}$، $[H:H\cap K]=2<3=[S_3:K]$. پس $HK\ne S_3$؛ واقعاً $HK=\{e,(1\,3),(1\,2),(1\,2)(1\,3)\}$ فقط ۴ عضو دارد.</p></div>
+</section>
+
+<!-- ============ s7 ============ -->
+<section id="s7"><h2><span class="num">۷</span> قضیه‌ی پوانکاره</h2>
+<div class="box thm"><div class="bt">📐 قضیه ۳ (پوانکاره)</div>
+<p>فرض کنید $G$ گروه است و $H,K\le G$ با شاخص متناهی. آن‌گاه $[G:H\cap K]$ نیز متناهی است و</p>
+$$[G:H\cap K]\le[G:H]\,[G:K].$$
+<p>تساوی رخ می‌دهد اگر و فقط اگر $G=HK$.</p></div>
+<p><b>یعنی چه؟</b> اگر کیک را با دو قالب هم‌زمان ببریم (تکه‌های اشتراکی)، حداکثر «تعداد برش‌های اول × تعداد برش‌های دوم» تکه به دست می‌آید؛ مثل یک جدول با $[G:H]$ سطر و $[G:K]$ ستون که بعضی خانه‌هایش ممکن است خالی باشد.</p>
+<details class="proof"><summary>اثبات</summary><div class="inner">
+<p>چون $H\cap K\le H\le G$، طبق قضیه‌ی برج و سپس قضیه ۲:</p>
+$$[G:H\cap K]=[G:H]\,[H:H\cap K]\le[G:H]\,[G:K]<\infty.$$
+<p>چون $[G:H]$ عددی طبیعی (مثبت و متناهی) است، تساوی در این نامساوی رخ می‌دهد اگر و فقط اگر $[H:H\cap K]=[G:K]$، و طبق قضیه ۲ (با $[G:K]<\infty$) این یعنی $G=HK$. <span class="qed">∎</span></p>
+</div></details>
+<div class="box ex"><div class="bt">✏️ مثال</div>
+<p>در $\mathbb{Z}$: $[\mathbb{Z}:4\mathbb{Z}\cap6\mathbb{Z}]=[\mathbb{Z}:12\mathbb{Z}]=12<24=4\cdot6$. تساوی رخ نمی‌دهد؛ چرا؟ چون $4\mathbb{Z}+6\mathbb{Z}=2\mathbb{Z}\ne\mathbb{Z}$.</p></div>
+<div class="box thm"><div class="bt">📐 نتیجه (کلاس: قضیه‌ی پوانکاره به صورت جزوه)</div>
+<p>جزوه همین را این‌طور خلاصه کرده است:</p>
+$$[G:H\cap K]=[G:H]\,[H:H\cap K]\ \ \&\ \ [H:H\cap K]\le[G:K]\ \Longrightarrow\ [G:H\cap K]\le[G:H]\,[G:K].$$</div>
+</section>
+
+<!-- ============ s8 ============ -->
+<section id="s8"><h2><span class="num">۸</span> زیرگروه‌های نرمال</h2>
+<div class="box story"><div class="bt">🔭 داستان کوچک: عوض کردن زاویه‌ی دید</div>
+<p>$xhx^{-1}$ را این‌طور بخوان: «با $x^{-1}$ به دید یک ناظر دیگر برو، کار $h$ را انجام بده، با $x$ برگرد». مثلاً در یک نقشه، چرخاندن حول یک نقطه‌ی دیگر = (برو به آن نقطه) ∘ (بچرخ) ∘ (برگرد). مجموعه‌ی $xHx^{-1}$ یعنی «همان $H$، از زاویه‌ی دید $x$». زیرگروه نرمال آن است که از هر زاویه‌ای که نگاهش کنی، همان خودش باشد.</p></div>
+<div class="box thm"><div class="bt">📐 نکته (مزدوج یک زیرگروه)</div>
+<p>اگر $H\le G$ و $x\in G$، آن‌گاه $xHx^{-1}=\{xhx^{-1}\mid h\in H\}$ زیرگروهی از $G$ است. آن را <b>مزدوج</b> $H$ (توسط $x$) می‌نامیم.</p></div>
+<details class="proof"><summary>اثبات (جزوه)</summary><div class="inner">
+<p>ناتهی است: $e=xex^{-1}\in xHx^{-1}$.</p>
+<p>محک فشرده: فرض کنید $a,b\in xHx^{-1}$؛ پس $a=xhx^{-1}$ و $b=xh'x^{-1}$ با $h,h'\in H$. آن‌گاه $b^{-1}=\big(x^{-1}\big)^{-1}h'^{-1}x^{-1}=xh'^{-1}x^{-1}$ و</p>
+$$ab^{-1}=xhx^{-1}\,x\,h'^{-1}x^{-1}=x\underbrace{(hh'^{-1})}_{\in H}x^{-1}\in xHx^{-1}.$$
+<p>پس $xHx^{-1}\le G$. (در جزوه سطر آخر «$ab^{-1}\in H$» نوشته شده که منظور $ab^{-1}\in xHx^{-1}$ است.) <span class="qed">∎</span></p>
+</div></details>
+<div class="box def"><div class="bt">📘 تعریف (زیرگروه نرمال)</div>
+<p>زیرگروه $N$ از $G$ را <b>نرمال</b> می‌نامیم هرگاه</p>
+$$\forall x\in G:\quad xNx^{-1}\subseteq N,$$
+<p>یعنی برای هر $x\in G$ و هر $n\in N$: $xnx^{-1}\in N$. در این صورت می‌نویسیم $N\trianglelefteq G$. (کتاب این نماد را به شکل $N\trianglelefteq G$ با «$\mathrm{E}$» چاپ‌شده نشان می‌دهد.)</p></div>
+<p><b>یعنی چه؟</b> مزدوج‌گیری هیچ عضوی از $N$ را به بیرون $N$ پرتاب نمی‌کند. از تعریف نتیجه می‌شود $xNx^{-1}=N$ و $xN=Nx$ برای هر $x$ (کتاب، گزاره‌ی ۷.۱): یعنی دقیقاً همان «قالب متقارن» داستان اول جلسه؛ هم‌دسته‌های چپ و راست یکی‌اند.</p>
+<figure class="fig"><svg viewBox="0 0 340 160" width="100%" style="max-width:340px" role="img">
+<rect x="8" y="14" width="154" height="130" rx="14" fill="none" stroke="var(--ink-3)" stroke-width="2"/>
+<rect x="178" y="14" width="154" height="130" rx="14" fill="none" stroke="var(--ink-3)" stroke-width="2"/>
+<ellipse cx="85" cy="80" rx="50" ry="38" fill="var(--teal-soft)" stroke="var(--teal)" stroke-width="2.5"/>
+<ellipse cx="85" cy="80" rx="42" ry="30" fill="none" stroke="var(--accent)" stroke-width="2" stroke-dasharray="6 4"/>
+<ellipse cx="240" cy="80" rx="45" ry="34" fill="var(--teal-soft)" stroke="var(--teal)" stroke-width="2.5"/>
+<ellipse cx="282" cy="80" rx="42" ry="30" fill="none" stroke="var(--rose)" stroke-width="2" stroke-dasharray="6 4"/>
+<text direction="ltr" x="85" y="85" text-anchor="middle" font-size="13" fill="var(--ink)">xNx⁻¹ ⊆ N</text>
+<text direction="ltr" x="222" y="85" text-anchor="middle" font-size="13" fill="var(--teal)">H</text>
+<text direction="ltr" x="300" y="85" text-anchor="middle" font-size="12" fill="var(--rose)">xHx⁻¹</text>
+<text direction="ltr" x="22" y="32" font-size="12" fill="var(--ink-2)">G</text>
+<text direction="ltr" x="192" y="32" font-size="12" fill="var(--ink-2)">G</text>
+<text direction="ltr" x="85" y="156" text-anchor="middle" font-size="12" fill="var(--teal)">normal</text>
+<text direction="ltr" x="255" y="156" text-anchor="middle" font-size="12" fill="var(--rose)">not normal</text>
+</svg><figcaption>چپ: مزدوج $N$ از هر زاویه‌ای درون $N$ می‌ماند (نرمال). راست: برای یک $x$، مزدوج $H$ از $H$ بیرون می‌زند (نرمال نیست).</figcaption></figure>
+
+<h3>مثال‌ها (جزوه)</h3>
+<div class="box ex"><div class="bt">✏️ مثال ۱: زیرگروه‌های بدیهی</div>
+<p>$\{e\}\trianglelefteq G$ زیرا $x\{e\}x^{-1}=\{e\}$؛ و $G\trianglelefteq G$ زیرا $xGx^{-1}\subseteq G$ (بسته بودن ضرب).</p></div>
+<div class="box ex"><div class="bt">✏️ مثال ۲: مرکز همواره نرمال است</div>
+<p>$Z(G)=\{z\in G\mid zg=gz\ \ \forall g\in G\}$. فرض کنید $x\in G$ و $y\in xZ(G)x^{-1}$؛ پس $y=xzx^{-1}$ با $z\in Z(G)$. چون $z$ با $x$ جابه‌جا می‌شود:</p>
+$$y=xzx^{-1}=zxx^{-1}=ze=z\in Z(G).$$
+<p>پس $xZ(G)x^{-1}\subseteq Z(G)$ و $Z(G)\trianglelefteq G$.</p></div>
+<div class="box ex"><div class="bt">✏️ مثال ۳: $SL_n(\mathbb{R})\trianglelefteq GL_n(\mathbb{R})$</div>
+<p>$SL_n(\mathbb{R})=\{C\in GL_n(\mathbb{R})\mid \det C=1\}$. فرض کنید $A\in GL_n(\mathbb{R})$ و $B\in A\,SL_n(\mathbb{R})\,A^{-1}$؛ پس $C\in SL_n(\mathbb{R})$ هست که $B=ACA^{-1}$. با ضربی بودن دترمینان:</p>
+$$\det B=\det A\cdot\det C\cdot\det(A^{-1})=\det A\cdot1\cdot\frac{1}{\det A}=1,$$
+<p>پس $B\in SL_n(\mathbb{R})$. یعنی $A\,SL_n(\mathbb{R})\,A^{-1}\subseteq SL_n(\mathbb{R})$ و $SL_n(\mathbb{R})\trianglelefteq GL_n(\mathbb{R})$.</p></div>
+
+<div class="box thm"><div class="bt">📐 گزاره ۲ (شاخص ۲ ⇐ نرمال)</div>
+<p>اگر $H\le G$ و $[G:H]=2$، آن‌گاه $H\trianglelefteq G$.</p></div>
+<details class="proof"><summary>اثبات (جزوه)</summary><div class="inner">
+<p>$x\in G$ دلخواه. نشان می‌دهیم $xHx^{-1}\subseteq H$.</p>
+<p><b>حالت $x\in H$:</b> حکم بدیهی است، چون $xhx^{-1}$ حاصل‌ضرب سه عضو $H$ است.</p>
+<p><b>حالت $x\notin H$:</b> آن‌گاه $xH\ne H$ (چون $xH=H\iff x\in H$). چون فقط دو هم‌دسته‌ی چپ داریم و هم‌دسته‌ها افرازند: $G/H=\{H,xH\}$ و $xH=G\setminus H$. به همین صورت، $Hx\ne H$ و $H\backslash G=\{H,Hx\}$، پس $Hx=G\setminus H$. در نتیجه $xH=Hx$ و</p>
+$$xHx^{-1}=(xH)x^{-1}=(Hx)x^{-1}=H(xx^{-1})=He=H.$$
+<p>پس در هر حالت $xHx^{-1}\subseteq H$ و $H\trianglelefteq G$. <span class="qed">∎</span></p>
+</div></details>
+<figure class="fig"><svg viewBox="0 0 340 130" width="100%" style="max-width:340px" role="img">
+<rect x="20" y="14" width="300" height="46" rx="10" fill="none" stroke="var(--ink-3)" stroke-width="2"/>
+<rect x="24" y="18" width="140" height="38" rx="8" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+<rect x="176" y="18" width="140" height="38" rx="8" fill="var(--amber-soft)" stroke="var(--amber)" stroke-width="2"/>
+<rect x="20" y="72" width="300" height="46" rx="10" fill="none" stroke="var(--ink-3)" stroke-width="2"/>
+<rect x="24" y="76" width="140" height="38" rx="8" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+<rect x="176" y="76" width="140" height="38" rx="8" fill="var(--amber-soft)" stroke="var(--amber)" stroke-width="2"/>
+<text direction="ltr" x="94" y="42" text-anchor="middle" font-size="14" fill="var(--accent)">H</text>
+<text direction="ltr" x="246" y="42" text-anchor="middle" font-size="14" fill="var(--amber)">xH = G∖H</text>
+<text direction="ltr" x="94" y="100" text-anchor="middle" font-size="14" fill="var(--accent)">H</text>
+<text direction="ltr" x="246" y="100" text-anchor="middle" font-size="14" fill="var(--amber)">Hx = G∖H</text>
+</svg><figcaption>وقتی فقط دو تکه داریم، تکه‌ی دوم چه از چپ چه از راست «همه‌ی چیزهای بیرون $H$» است؛ پس $xH=Hx$.</figcaption></figure>
+
+<div class="box warn"><div class="bt">🚫 نامثال (جزوه): زیرگروهی از $GL_2(\mathbb{R})$ که نرمال نیست</div>
+<p>$A=\left\{\begin{bmatrix}1&a\\0&1\end{bmatrix}\ \middle|\ a\in\mathbb{R}\right\}$. این زیرگروه $GL_2(\mathbb{R})$ است (چون $\begin{bmatrix}1&a\\0&1\end{bmatrix}\begin{bmatrix}1&b\\0&1\end{bmatrix}^{-1}=\begin{bmatrix}1&a-b\\0&1\end{bmatrix}$). اما نرمال نیست:</p>
+$$\begin{bmatrix}1&0\\1&1\end{bmatrix}\begin{bmatrix}1&1\\0&1\end{bmatrix}\begin{bmatrix}1&0\\-1&1\end{bmatrix}=\begin{bmatrix}1&1\\1&2\end{bmatrix}\begin{bmatrix}1&0\\-1&1\end{bmatrix}=\begin{bmatrix}0&1\\-1&2\end{bmatrix}\notin A,$$
+<p>که در آن $x=\begin{bmatrix}1&0\\1&1\end{bmatrix}$ و $x^{-1}=\begin{bmatrix}1&0\\-1&1\end{bmatrix}$. یک عضو $A$ با مزدوج‌گیری از $A$ بیرون پرید.</p></div>
+
+<div class="box thm"><div class="bt">📐 آبلی ⇐ همه‌ی زیرگروه‌ها نرمال</div>
+<p>اگر $G$ آبلی و $H\le G$، آن‌گاه برای هر $x\in G$: $xHx^{-1}=Hxx^{-1}=H$؛ پس $H\trianglelefteq G$. <b>عکس این حکم برقرار نیست.</b></p></div>
+<div class="box ex"><div class="bt">✏️ مثال نقض (جزوه): $Q_8$</div>
+<p>$Q_8=\{\pm1,\pm i,\pm j,\pm k\}$ با $i^2=j^2=k^2=-1$ و $ij=k=-ji$. چون $ij=k\ne-k=ji$، $Q_8$ آبلی نیست. با این حال <b>همه‌ی زیرگروه‌هایش نرمال‌اند</b>:</p>
+<ul>
+<li>اگر $H\le Q_8$، طبق لاگرانژ $|H|\mid8$، پس $|H|\in\{1,2,4,8\}$.</li>
+<li>$|H|=1$ یا $8$: زیرگروه بدیهی، نرمال است.</li>
+<li>$|H|=4$: $[Q_8:H]=8/4=2$؛ طبق گزاره ۲ نرمال است.</li>
+<li>$|H|=2$: $H=\{1,q\}$ و $o(q)\mid|H|=2$، $q\ne1$، پس $o(q)=2$. تنها عضو مرتبه‌ی ۲ در $Q_8$ عدد $-1$ است (چون $o(\pm i)=o(\pm j)=o(\pm k)=4$). پس $H=\{1,-1\}=Z(Q_8)$ که طبق مثال ۲ نرمال است.</li>
+</ul></div>
+<figure class="fig"><svg viewBox="0 0 340 200" width="100%" style="max-width:340px" role="img">
+<g stroke="var(--line)" stroke-width="2.5">
+<line x1="170" y1="30" x2="80" y2="85"/><line x1="170" y1="30" x2="170" y2="85"/><line x1="170" y1="30" x2="260" y2="85"/>
+<line x1="80" y1="85" x2="170" y2="135"/><line x1="170" y1="85" x2="170" y2="135"/><line x1="260" y1="85" x2="170" y2="135"/>
+<line x1="170" y1="135" x2="170" y2="180"/></g>
+<g font-size="13" text-anchor="middle" direction="ltr">
+<rect x="140" y="14" width="60" height="30" rx="9" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/><text x="170" y="34" fill="var(--ink)">Q₈</text>
+<rect x="50" y="70" width="60" height="30" rx="9" fill="var(--teal-soft)" stroke="var(--teal)" stroke-width="2"/><text x="80" y="90" fill="var(--ink)">⟨i⟩</text>
+<rect x="140" y="70" width="60" height="30" rx="9" fill="var(--teal-soft)" stroke="var(--teal)" stroke-width="2"/><text x="170" y="90" fill="var(--ink)">⟨j⟩</text>
+<rect x="230" y="70" width="60" height="30" rx="9" fill="var(--teal-soft)" stroke="var(--teal)" stroke-width="2"/><text x="260" y="90" fill="var(--ink)">⟨k⟩</text>
+<rect x="135" y="120" width="70" height="30" rx="9" fill="var(--amber-soft)" stroke="var(--amber)" stroke-width="2"/><text x="170" y="140" fill="var(--ink)">{1,−1}</text>
+<rect x="145" y="168" width="50" height="26" rx="9" fill="var(--paper)" stroke="var(--ink-3)" stroke-width="2"/><text x="170" y="186" fill="var(--ink)">{1}</text>
+</g>
+<text direction="ltr" x="300" y="34" text-anchor="middle" font-size="11" fill="var(--ink-2)">order 8</text>
+<text direction="ltr" x="315" y="122" text-anchor="middle" font-size="11" fill="var(--teal)">index 2</text>
+<text direction="ltr" x="262" y="140" text-anchor="middle" font-size="11" fill="var(--amber)">= Z(Q₈)</text>
+</svg><figcaption>نمودار هاسِ زیرگروه‌های $Q_8$: سه زیرگروه از شاخص ۲، مرکز $\{1,-1\}$ و دو زیرگروه بدیهی. همه نرمال‌اند، در حالی که $Q_8$ آبلی نیست.</figcaption></figure>
+
+<div class="widget" id="w-s3"><div class="wt">🔬 هم‌دسته‌های چپ و راست در $S_3$</div>
+<p>یک زیرگروه از $S_3$ انتخاب کن. هم‌دسته‌های چپ و راست کنار هم نشان داده می‌شوند (ترکیب از راست به چپ). اگر برای هر $x$ داشته باشیم $xH=Hx$، زیرگروه نرمال است.</p>
+<div class="ctl"><select id="s3-h">
+<option value="0">{e}</option><option value="1" selected>⟨(1 2)⟩</option><option value="2">⟨(1 3)⟩</option><option value="3">⟨(2 3)⟩</option><option value="4">⟨(1 2 3)⟩</option><option value="5">S₃</option></select></div>
+<div class="out" id="s3-out"></div>
+</div>
+</section>
+
+<!-- ============ s9 ============ -->
+<section id="s9"><h2><span class="num">۹</span> جعبه‌ابزار اثبات</h2>
+<div class="box tech"><div class="bt">🛠 ابزار ۱: تابع روی هم‌دسته‌ها ⇐ اول خوش‌تعریفی</div>
+<p>هر وقت تابعی با فرمولی بر حسب «نماینده» تعریف کردی ($aH\mapsto\dots a\dots$): ۱) فرض کن $a_1H=a_2H$؛ ۲) با محک بنویس $a_1^{-1}a_2\in H$؛ ۳) نشان بده تصویرها برابرند. اگر زنجیره را با «$\iff$» بنویسی، یک‌به‌یکی هم مجانی به دست می‌آید.</p>
+<p><i>جمله‌ی آغاز:</i> «تابع $\varphi(aH)=\dots$ را در نظر می‌گیریم. ابتدا نشان می‌دهیم خوش‌تعریف است: فرض کنید $a_1H=a_2H$. آن‌گاه $a_1^{-1}a_2\in H$ و …»</p></div>
+<div class="box tech"><div class="bt">🛠 ابزار ۲: مقایسه‌ی شاخص‌ها با تابع</div>
+<p>برای $[\,\cdot\,]\le[\,\cdot\,]$ یک تابع <b>یک‌به‌یک</b> بین مجموعه‌های هم‌دسته‌ها بساز؛ برای تساوی، تابع <b>دوسویی</b>. اگر مجموعه‌ها متناهی و هم‌اندازه‌اند، یک‌به‌یک ⇔ پوشا.</p>
+<p><i>جمله‌ی آغاز:</i> «تابع $\varphi:H/(H\cap K)\to G/K$ با ضابطه‌ی $\varphi(h(H\cap K))=hK$ را در نظر می‌گیریم …»</p></div>
+<div class="box tech"><div class="bt">🛠 ابزار ۳: محاسبه‌ی شاخص با برج و لاگرانژ</div>
+<p>۱) اگر $G$ متناهی است: $[G:H]=|G|/|H|$. ۲) در زنجیره‌ی $K\le H\le G$ شاخص‌ها ضرب می‌شوند؛ پس $[G:H]$ و $[H:K]$ هر دو $[G:K]$ را عاد می‌کنند. ۳) برای $H\cap K$: هم $[G:H]$ و هم $[G:K]$ عدد $[G:H\cap K]$ را عاد می‌کنند و $[G:H\cap K]\le[G:H][G:K]$ (پوانکاره). این دو با هم معمولاً جواب را دقیق می‌دهند.</p></div>
+<div class="box tech"><div class="bt">🛠 ابزار ۴: اثبات نرمال بودن</div>
+<p>۱) $x\in G$ و $h\in H$ دلخواه بگیر. ۲) نشان بده $xhx^{-1}\in H$ (معمولاً $xhx^{-1}$ را به حاصل‌ضرب چند عضو معلوم از $H$ بازنویسی کن). <b>میان‌برها:</b> $G$ آبلی؛ $[G:H]=2$؛ $H=Z(G)$؛ $H$ با یک ویژگی «مستقل از زاویه‌ی دید» تعریف شده باشد (مثل $\det=1$).</p>
+<p><i>جمله‌ی آغاز:</i> «فرض کنید $x\in G$ و $h\in H$ دلخواه باشند. نشان می‌دهیم $xhx^{-1}\in H$. …»</p></div>
+<div class="box tech"><div class="bt">🛠 ابزار ۵: رد کردن نرمال بودن</div>
+<p>فقط <b>یک</b> جفت $x\in G$، $h\in H$ پیدا کن که $xhx^{-1}\notin H$؛ یا یک $x$ که $xH\ne Hx$. محاسبه را صریح بنویس (مثل مثال ماتریسی).</p></div>
+<div class="box tech"><div class="bt">🛠 ابزار ۶: تحلیل همه‌ی زیرگروه‌ها با لاگرانژ</div>
+<p>برای گزاره‌ای درباره‌ی «همه‌ی زیرگروه‌ها»ی یک گروه متناهی: مرتبه‌های ممکن را از مقسوم‌علیه‌های $|G|$ فهرست کن و هر حالت را جدا بررسی کن (روش $Q_8$).</p></div>
+<div class="box tech"><div class="bt">🛠 ابزار ۷: تساوی مجموعه‌ها (مثل $HK\cap L=(H\cap L)K$)</div>
+<p>دو جزئیت جدا: «فرض کنید $x$ در طرف چپ است، پس $x=\dots$؛ نشان می‌دهیم در طرف راست است» و برعکس. همیشه بنویس هر عضو از کجا آمده ($h\in H$، $k\in K$، …).</p></div>
+<div class="box tech"><div class="bt">🛠 ابزار ۸: محاسبه‌ی باقی‌مانده‌ی توان‌های بزرگ</div>
+<p>۱) بررسی کن $(a,m)=1$. ۲) $\varphi(m)$ را حساب کن. ۳) توان را بنویس $N=q\varphi(m)+r$. ۴) $a^N\equiv a^r\pmod m$.</p></div>
+</section>
+
+<!-- ============ s10 ============ -->
+<section id="s10"><h2><span class="num">۱۰</span> مسئله‌های حل‌شده</h2>
+<p>اول همه‌ی تمرین‌های جزوه (با همان صورت جزوه)، بعد چند مسئله‌ی امتحانی دیگر روی همین مطالب.</p>
+
+<div class="problem"><div class="pt">تمرین کلاس ۱ <span class="lvl">ساده</span> <span class="tag">جزوه: «دلیل؟»</span></div>
+<p><b>صورت (جزوه):</b> «فرض کنیم $H\le G$. منظور از شاخص $H$ در $G$، تعداد هم‌دسته‌های چپ (راست) $H$ در $G$ است که آن را با نماد $[G:H]$ نمایش می‌دهیم. همواره $|G|=|H|\,[G:H]$. دلیل؟ اگر $G$ متناهی باشد، آن‌گاه $[G:H]=\dfrac{|G|}{|H|}$.»</p>
+<p class="hint">💡 ایده: $G$ اجتماع مجزای $[G:H]$ هم‌دسته است و هر هم‌دسته با $H$ هم‌اندازه است. (راه دیگر: قضیه‌ی برج با $\{e\}\le H\le G$.)</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step"><b>هر هم‌دسته هم‌اندازه‌ی $H$ است.</b> برای $a\in G$ تابع $f:H\to aH$، $f(h)=ah$ را در نظر بگیرید. پوشاست (هر عضو $aH$ به شکل $ah$ است) و یک‌به‌یک است: $ah_1=ah_2\Rightarrow h_1=h_2$ (ضرب از چپ در $a^{-1}$). پس $|aH|=|H|$.</div>
+<div class="step"><b>افراز.</b> هم‌دسته‌های چپ کلاس‌های هم‌ارزی رابطه‌ی $a\sim b\iff a^{-1}b\in H$ هستند؛ پس با انتخاب یک نماینده از هر کدام: $G=\bigcup_{i\in I}a_iH$، اجتماعی دوبه‌دو مجزا با $|I|=[G:H]$.</div>
+<div class="step"><b>شمارش.</b> اندازه‌ی اجتماع مجزا = جمع اندازه‌ها:
+$$|G|=\sum_{i\in I}|a_iH|=\sum_{i\in I}|H|=|I|\,|H|=[G:H]\,|H|.$$
+(برای حالت نامتناهی همین استدلال با عددهای اصلی برقرار است: $|G|=|I\times H|$ از طریق دوسویی $(i,h)\mapsto a_ih$.)</div>
+<div class="step"><b>راه دوم (قضیه‌ی برج).</b> با $\{e\}\le H\le G$: $[G:\{e\}]=[G:H][H:\{e\}]$ و چون $[X:\{e\}]=|X|$، داریم $|G|=[G:H]\,|H|$.</div>
+<div class="step"><b>حالت متناهی.</b> اگر $|G|<\infty$ آن‌گاه $|H|\ge1$ متناهی است و با تقسیم: $[G:H]=\dfrac{|G|}{|H|}$؛ به‌خصوص $|H|\mid|G|$. <span class="qed">∎</span></div>
+</div></div></details>
+</div>
+
+<div class="problem"><div class="pt">تمرین کلاس ۲ <span class="lvl mid">متوسط</span> <span class="tag">جزوه: تمرین ۱</span></div>
+<p><b>صورت (جزوه):</b> «فرض کنیم $G$ یک گروه است و $S\subseteq G$. ثابت کنید $S$ نمی‌تواند هم‌دسته‌ی چپ ۲ تا زیرگروه متمایز باشد. به‌علاوه نشان دهید اگر $S$ هم‌دسته‌ی چپ زیرگروهی از $G$ باشد، آن‌گاه حتماً هم‌دسته‌ی راست زیرگروهی از $G$ خواهد بود.» (در جزوه $S\le G$ نوشته شده؛ منظور یک زیرمجموعه است.)</p>
+<p class="hint">💡 ایده: هر عضو یک هم‌دسته می‌تواند نماینده‌اش باشد؛ پس هر دو هم‌دسته را با <b>یک</b> نماینده بنویس. برای بخش دوم: $aH=(aHa^{-1})a$.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step"><b>بخش اول.</b> فرض کنید $H,K\le G$ و $S=aH=bK$ با $a,b\in G$. نشان می‌دهیم $H=K$.</div>
+<div class="step">$a=ae\in aH=S=bK$. اما اگر $a\in bK$ آن‌گاه $aK=bK$ (زیرا $a=bk$ برای یک $k\in K$، پس $b^{-1}a=k\in K$ و طبق محک $aK=bK$). بنابراین $aH=S=aK$.</div>
+<div class="step">از $aH=aK$ با ضرب از چپ در $a^{-1}$ (یعنی اعمال تابع دوسویی $x\mapsto a^{-1}x$ روی هر دو مجموعه) داریم $H=a^{-1}(aH)=a^{-1}(aK)=K$. پس $S$ نمی‌تواند هم‌دسته‌ی چپ دو زیرگروه <b>متمایز</b> باشد.</div>
+<div class="step"><b>بخش دوم.</b> فرض کنید $S=aH$ با $H\le G$. قرار می‌دهیم $H'=aHa^{-1}$. طبق نکته‌ی بخش ۸، $H'\le G$.</div>
+<div class="step">ادعا: $S=H'a$. داریم
+$$H'a=\{(aha^{-1})a\mid h\in H\}=\{ah\mid h\in H\}=aH=S.$$
+پس $S$ هم‌دسته‌ی راست زیرگروه $aHa^{-1}$ است. (و طبق «نسخه‌ی راست» بخش اول، این زیرگروه هم یکتاست.) <span class="qed">∎</span></div>
+</div></div></details>
+</div>
+
+<div class="problem"><div class="pt">تمرین کلاس ۳ <span class="lvl mid">متوسط</span> <span class="tag">جزوه: تمرین ۲</span></div>
+<p><b>صورت (جزوه):</b> «نشان دهید گروه ۱۸ عضوی، حداکثر ۱ زیرگروه از مرتبه‌ی ۹ دارد.»</p>
+<p class="hint">💡 ایده: دو زیرگروه $H,K$ از مرتبه‌ی ۹ بگیر و قضیه ۲ را به کار ببر: $[H:H\cap K]\le[G:K]=2$.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step">فرض کنید $|G|=18$ و $H,K\le G$ با $|H|=|K|=9$. نشان می‌دهیم $H=K$.</div>
+<div class="step">طبق لاگرانژ $[G:K]=18/9=2$. طبق قضیه ۲: $[H:H\cap K]\le[G:K]=2$.</div>
+<div class="step">چون $H\cap K\le H$ و $H$ متناهی است، $[H:H\cap K]=\dfrac{|H|}{|H\cap K|}=\dfrac{9}{|H\cap K|}$. پس $\dfrac{9}{|H\cap K|}\le2$، یعنی $|H\cap K|\ge4{.}5$.</div>
+<div class="step">از طرفی طبق لاگرانژ $|H\cap K|\mid|H|=9$، پس $|H\cap K|\in\{1,3,9\}$. تنها مقدار $\ge4{.}5$ عدد ۹ است: $|H\cap K|=9$.</div>
+<div class="step">پس $H\cap K\subseteq H$ و هم‌اندازه‌اند؛ لذا $H\cap K=H$، یعنی $H\subseteq K$. چون $|H|=|K|$ متناهی است، $H=K$. یعنی حداکثر یک زیرگروه از مرتبه‌ی ۹ وجود دارد. <span class="qed">∎</span></div>
+<div class="step"><b>راه دیگر (کتاب، گزاره‌ی ۶.۱۱).</b> اگر $H\ne K$، آن‌گاه $H\cap K$ زیرگروه سره‌ی $H$ است و $|H\cap K|\le3$. پس $|HK|=\dfrac{|H||K|}{|H\cap K|}\ge\dfrac{81}{3}=27>18=|G|$، که با $HK\subseteq G$ تناقض دارد.</div>
+</div></div></details>
+</div>
+
+<div class="problem"><div class="pt">تمرین کلاس ۴ <span class="lvl mid">متوسط</span> <span class="tag">جزوه: تمرین ۳</span></div>
+<p><b>صورت (جزوه):</b> «نشان دهید اگر $H\le G$ و $\forall x\in G:\ x^2\in H$، آن‌گاه $H\trianglelefteq G$.»</p>
+<p class="hint">💡 ایده: $xhx^{-1}$ را به صورت حاصل‌ضرب «مربع‌ها» و عضوهای $H$ بنویس: $xhx^{-1}=(xh)^2\,h^{-1}\,(x^{-1})^2$.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step">فرض کنید $x\in G$ و $h\in H$ دلخواه باشند. باید نشان دهیم $xhx^{-1}\in H$.</div>
+<div class="step">اتحاد: $(xh)^2\,h^{-1}\,(x^{-1})^2=xhxh\,h^{-1}\,x^{-1}x^{-1}=xhx\,x^{-1}x^{-1}=xhx^{-1}$.</div>
+<div class="step">طبق فرض (برای عضوهای $xh\in G$ و $x^{-1}\in G$): $(xh)^2\in H$ و $(x^{-1})^2\in H$. همچنین $h^{-1}\in H$.</div>
+<div class="step">چون $H$ نسبت به ضرب بسته است، $xhx^{-1}=(xh)^2\cdot h^{-1}\cdot(x^{-1})^2\in H$. پس $xHx^{-1}\subseteq H$ برای هر $x$، یعنی $H\trianglelefteq G$. <span class="qed">∎</span></div>
+<div class="step"><b>ارتباط:</b> اگر $[G:H]=2$ آن‌گاه برای هر $x$، $x^2\in H$ (تمرین ۱۰ کتاب، بخش ۱۲ همین صفحه)؛ پس این تمرین گزاره ۲ را هم دوباره نتیجه می‌دهد.</div>
+</div></div></details>
+</div>
+
+<div class="problem"><div class="pt">تمرین کلاس ۵ <span class="lvl">ساده</span> <span class="tag">جزوه: تمرین ۴ (کتاب: تمرین ۱۵ فصل ۶)</span></div>
+<p><b>صورت (جزوه):</b> «فرض کنید $H,K,L\le G$ به طوری که $K\le L$. ثابت کنید $HK\cap L=(H\cap L)K$.»</p>
+<p class="hint">💡 ایده: دو جزئیت. نکته‌ی کلیدی: چون $K\subseteq L$، هر وقت $hk\in L$ باشد، $h=(hk)k^{-1}\in L$.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step">یادآوری: $HK=\{hk\mid h\in H,\ k\in K\}$ (لزوماً زیرگروه نیست؛ این‌جا فقط تساوی مجموعه‌ها مطرح است).</div>
+<div class="step"><b>($\supseteq$)</b> فرض کنید $x\in(H\cap L)K$؛ پس $x=yk$ با $y\in H\cap L$، $k\in K$. چون $y\in H$، $x\in HK$. چون $y\in L$ و $k\in K\subseteq L$ و $L$ زیرگروه است، $x=yk\in L$. پس $x\in HK\cap L$.</div>
+<div class="step"><b>($\subseteq$)</b> فرض کنید $x\in HK\cap L$؛ پس $x=hk$ با $h\in H$، $k\in K$ و $x\in L$. آن‌گاه $h=xk^{-1}$. چون $x\in L$ و $k^{-1}\in K\subseteq L$، داریم $h\in L$. پس $h\in H\cap L$ و $x=hk\in(H\cap L)K$.</div>
+<div class="step">دو جزئیت با هم تساوی $HK\cap L=(H\cap L)K$ را می‌دهند (قانون مدولار ددکیند). <span class="qed">∎</span></div>
+</div></div></details>
+</div>
+
+<div class="problem"><div class="pt">مسئله ۶ <span class="lvl">ساده</span></div>
+<p>(الف) باقی‌مانده‌ی $7^{222}$ بر ۱۰ را بیابید. (ب) باقی‌مانده‌ی $2^{2026}$ بر ۱۳ را بیابید. (ج) نشان دهید برای هر عدد صحیح $a$، $a^7-a$ بر ۷ بخش‌پذیر است.</p>
+<p class="hint">💡 ایده: اویلر/فرما و نوشتن توان به شکل $q\varphi(m)+r$.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step">(الف) $(7,10)=1$ و $\varphi(10)=|\{1,3,7,9\}|=4$. طبق اویلر $7^4\equiv1\pmod{10}$. $222=4\cdot55+2$، پس $7^{222}=(7^4)^{55}\cdot7^2\equiv49\equiv9\pmod{10}$. باقی‌مانده ۹ است.</div>
+<div class="step">(ب) ۱۳ اول است و $13\nmid2$؛ طبق فرما $2^{12}\equiv1\pmod{13}$. $2026=12\cdot168+10$، پس $2^{2026}\equiv2^{10}=1024\pmod{13}$. چون $1024=13\cdot78+10$، باقی‌مانده ۱۰ است.</div>
+<div class="step">(ج) طبق نتیجه‌ی فرما $a^p\equiv a\pmod p$ برای هر $a$ و $p=7$: $a^7\equiv a$، یعنی $7\mid a^7-a$. (اگر $7\nmid a$ از $a^6\equiv1$ با ضرب در $a$؛ اگر $7\mid a$ هر دو طرف $\equiv0$.)</div>
+</div></div></details>
+</div>
+
+<div class="problem"><div class="pt">مسئله ۷ <span class="lvl mid">متوسط</span></div>
+<p>در $S_3$: (الف) نشان دهید $H=\langle(1\,2)\rangle$ نرمال نیست. (ب) نشان دهید $K=\langle(1\,2\,3)\rangle$ نرمال است. (ج) $[S_3:H]$ و $[S_3:K]$ چندند؟</p>
+<p class="hint">💡 ایده: برای (الف) یک مزدوج بیرون‌زده پیدا کن؛ برای (ب) شاخص ۲.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step">(ج) $|S_3|=6$، $|H|=2$، $|K|=3$ (چون $o((1\,2\,3))=3$). پس $[S_3:H]=3$ و $[S_3:K]=2$.</div>
+<div class="step">(الف) با $x=(1\,3)$ (که $x^{-1}=x$): $x(1\,2)x^{-1}=(1\,3)(1\,2)(1\,3)$. اثر روی ۱: $1\to3\to3\to1$؛ روی ۲: $2\to2\to1\to3$؛ روی ۳: $3\to1\to2\to2$. پس حاصل $(2\,3)\notin H$. لذا $H$ نرمال نیست. (معادلاً $(1\,3)H=\{(1\,3),(1\,2\,3)\}\ne\{(1\,3),(1\,3\,2)\}=H(1\,3)$.)</div>
+<div class="step">(ب) چون $[S_3:K]=2$، طبق گزاره ۲، $K\trianglelefteq S_3$. <span class="qed">∎</span></div>
+</div></div></details>
+</div>
+
+<div class="problem"><div class="pt">مسئله ۸ <span class="lvl hard">سخت</span></div>
+<p>فرض کنید $H,K\le G$، $[G:H]=2$ و $[G:K]=3$. ثابت کنید $[G:H\cap K]=6$ و $G=HK$.</p>
+<p class="hint">💡 ایده: با قضیه‌ی برج، ۲ و ۳ هر دو $[G:H\cap K]$ را عاد می‌کنند؛ با پوانکاره، $[G:H\cap K]\le6$.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step">طبق پوانکاره $[G:H\cap K]\le[G:H][G:K]=6$؛ به‌خصوص متناهی است.</div>
+<div class="step">طبق قضیه‌ی برج با $H\cap K\le H\le G$: $[G:H\cap K]=2\,[H:H\cap K]$؛ پس $2\mid[G:H\cap K]$. با $H\cap K\le K\le G$: $[G:H\cap K]=3\,[K:H\cap K]$؛ پس $3\mid[G:H\cap K]$.</div>
+<div class="step">چون $(2,3)=1$، $6\mid[G:H\cap K]$؛ پس $[G:H\cap K]\ge6$. همراه با گام ۱: $[G:H\cap K]=6=[G:H][G:K]$.</div>
+<div class="step">در پوانکاره تساوی رخ داده، پس طبق قضیه ۳: $G=HK$. <span class="qed">∎</span></div>
+</div></div></details>
+</div>
+</section>
+
+<!-- ============ s11 ============ -->
+<section id="s11"><h2><span class="num">۱۱</span> دام‌های رایج</h2>
+<div class="box warn"><div class="bt">⚠️ اشتباه‌هایی که در امتحان نمره می‌برند</div><ul>
+<li>تعریف تابع روی هم‌دسته‌ها <b>بدون</b> اثبات خوش‌تعریفی. همیشه اول خوش‌تعریفی!</li>
+<li>استفاده از $aH\mapsto Ha$ برای اثبات $|G/H|=|H\backslash G|$؛ خوش‌تعریف نیست (مثال $S_3$). درستش $aH\mapsto Ha^{-1}$ است.</li>
+<li>نوشتن $[G:H]=|G|/|H|$ وقتی $G$ نامتناهی است. فرمول درست $|G|=|H|[G:H]$ است و مثلاً $[\mathbb{Z}:2\mathbb{Z}]=2$ با «$\infty/\infty$» به دست نمی‌آید.</li>
+<li>فرض اینکه $HK$ همیشه زیرگروه است. در قضیه ۲ و تمرین کلاس ۵ فقط به‌عنوان <b>مجموعه</b> از $HK$ استفاده می‌شود.</li>
+<li>در جهت «تساوی ⇐ $G=HK$» فراموش کردن شرط $[G:K]<\infty$: تابع یک‌به‌یک بین مجموعه‌های نامتناهی هم‌اندازه لزوماً پوشا نیست.</li>
+<li>اشتباه گرفتن «$xHx^{-1}=H$ برای هر $x$» با «$xh=hx$ برای هر $x,h$». نرمال بودن <b>نه</b> یعنی هر عضو $H$ با همه جابه‌جا شود؛ فقط یعنی $xhx^{-1}$ دوباره در $H$ باشد (شاید عضو دیگری). مثال: در $S_3$، $(1\,2\,3)$ با $(1\,2)$ جابه‌جا نمی‌شود ولی $\langle(1\,2\,3)\rangle$ نرمال است.</li>
+<li>برای رد نرمال بودن، کافی است <b>یک</b> مثال؛ برای اثباتش باید $x$ و $h$ <b>دلخواه</b> باشند.</li>
+<li>«همه‌ی زیرگروه‌ها نرمال ⇐ آبلی» غلط است ($Q_8$).</li>
+<li>در اویلر، فراموش کردن شرط $(a,m)=1$: مثلاً $2^{\varphi(4)}=4\not\equiv1\pmod4$.</li>
+</ul></div>
+</section>
+
+<!-- ============ s12 ============ -->
+<section id="s12"><h2><span class="num">۱۲</span> تمرین تشریحی</h2>
+<p>تمرین‌های کتاب (فصل ۶) که مستقیماً با مطالب این جلسه حل می‌شوند.</p>
+
+<div class="problem"><div class="pt">تمرین ۱ <span class="lvl">ساده</span> <span class="tag">کتاب: تمرین ۱۰ فصل ۶</span></div>
+<p>فرض کنید $H\le G$ و $[G:H]=2$. ثابت کنید برای هر $a\in G$، $a^2\in H$.</p>
+<details><summary>راهنما</summary><div class="inner"><p>اگر $a\notin H$ آن‌گاه $G=H\cup aH$ (مجزا). $a^2$ در کدام است؟ اگر $a^2\in aH$ چه می‌شود؟</p></div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+<p>اگر $a\in H$، چون $H$ بسته است $a^2\in H$. فرض کنید $a\notin H$. پس $aH\ne H$ و چون شاخص ۲ است، $G=H\cup aH$ و این دو مجزا هستند. اگر $a^2\in aH$، آن‌گاه $a^2=ah$ برای یک $h\in H$ و با ضرب از چپ در $a^{-1}$: $a=h\in H$؛ تناقض. پس $a^2\notin aH$ و لذا $a^2\in H$. <span class="qed">∎</span></p></div></details>
+</div>
+
+<div class="problem"><div class="pt">تمرین ۲ <span class="lvl">ساده</span> <span class="tag">کتاب: تمرین ۵ فصل ۶</span></div>
+<p>فرض کنید $p$ اول و $G$ گروهی متناهی باشد. ثابت کنید اگر $H$ و $K$ دو زیرگروه متمایز $G$ از مرتبه‌ی $p$ باشند، آن‌گاه $H\cap K=\{e\}$.</p>
+<details><summary>راهنما</summary><div class="inner"><p>$|H\cap K|$ عدد $p$ را عاد می‌کند. اگر برابر $p$ باشد چه می‌شود؟</p></div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+<p>$H\cap K\le H$، پس طبق لاگرانژ $|H\cap K|\in\{1,p\}$. اگر $|H\cap K|=p=|H|$، آن‌گاه $H\cap K=H$ و $H\subseteq K$؛ با $|H|=|K|$ نتیجه می‌شود $H=K$ که با متمایز بودن تناقض دارد. پس $|H\cap K|=1$ و $H\cap K=\{e\}$. <span class="qed">∎</span></p></div></details>
+</div>
+
+<div class="problem"><div class="pt">تمرین ۳ <span class="lvl mid">متوسط</span> <span class="tag">کتاب: تمرین ۱۲ فصل ۶</span></div>
+<p>فرض کنید $p&gt;q$ دو عدد اول باشند و $|G|=pq$. ثابت کنید $G$ حداکثر یک زیرگروه از مرتبه‌ی $p$ دارد.</p>
+<details><summary>راهنما</summary><div class="inner"><p>دقیقاً مثل تمرین کلاس ۳: $[H:H\cap K]\le[G:K]=q&lt;p$.</p></div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+<p>فرض کنید $H,K\le G$ و $|H|=|K|=p$. طبق قضیه ۲ و لاگرانژ: $\dfrac{p}{|H\cap K|}=[H:H\cap K]\le[G:K]=\dfrac{pq}{p}=q&lt;p$. پس $|H\cap K|&gt;1$. از طرفی $|H\cap K|\mid p$، پس $|H\cap K|=p$، یعنی $H\cap K=H$ و $H\subseteq K$؛ با تساوی مرتبه‌ها $H=K$. <span class="qed">∎</span></p></div></details>
+</div>
+
+<div class="problem"><div class="pt">تمرین ۴ <span class="lvl mid">متوسط</span> <span class="tag">کتاب: تمرین ۱۶ فصل ۶</span></div>
+<p>فرض کنید $H,K\le G$ با شاخص متناهی و $\big([G:H],[G:K]\big)=1$. ثابت کنید $G=HK$.</p>
+<details><summary>راهنما</summary><div class="inner"><p>تعمیم مسئله ۸: برج + پوانکاره + شرط تساوی.</p></div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+<p>قرار دهید $m=[G:H]$، $n=[G:K]$ و $t=[G:H\cap K]$. طبق پوانکاره $t\le mn<\infty$. طبق قضیه‌ی برج $t=m[H:H\cap K]$ و $t=n[K:H\cap K]$، پس $m\mid t$ و $n\mid t$. چون $(m,n)=1$، $mn\mid t$ و لذا $t\ge mn$. پس $t=mn$؛ یعنی در پوانکاره تساوی رخ داده و طبق قضیه ۳، $G=HK$. <span class="qed">∎</span></p></div></details>
+</div>
+
+<div class="problem"><div class="pt">تمرین ۵ <span class="lvl mid">متوسط</span> <span class="tag">کتاب: تمرین ۱۱ فصل ۶</span></div>
+<p>فرض کنید $H,K\le G$. ثابت کنید $[K:H\cap K]\le[\langle H\cup K\rangle:H]$.</p>
+<details><summary>راهنما</summary><div class="inner"><p>قضیه ۲ را در گروه $L=\langle H\cup K\rangle$ (به‌جای $G$) و با جابه‌جا کردن نقش $H$ و $K$ به کار ببر.</p></div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+<p>قرار دهید $L=\langle H\cup K\rangle$. چون $H,K\subseteq L$، هر دو زیرگروه $L$ هستند. قضیه ۲ را برای گروه $L$ و زیرگروه‌های $K$ (در نقش $H$ قضیه) و $H$ (در نقش $K$ قضیه) به کار می‌بریم:</p>
+$$[K:K\cap H]\le[L:H].$$
+<p>چون $K\cap H=H\cap K$، حکم ثابت است. <span class="qed">∎</span></p></div></details>
+</div>
+
+<div class="problem"><div class="pt">تمرین ۶ <span class="lvl hard">سخت</span> <span class="tag">کتاب: تمرین ۹ فصل ۶</span></div>
+<p>فرض کنید $n$ و $a&gt;1$ دو عدد طبیعی باشند. ثابت کنید $n\mid\varphi(a^n-1)$.</p>
+<details><summary>راهنما</summary><div class="inner"><p>در گروه $U(a^n-1)$ مرتبه‌ی $\bar a$ را حساب کن و لاگرانژ را به کار ببر.</p></div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+<p>قرار دهید $m=a^n-1\ge1$. اگر $m=1$ (یعنی $a=2,\ n=1$)، $\varphi(1)=1$ و $n=1\mid1$. فرض کنید $m\ge2$.</p>
+<p><b>$\bar a\in U(m)$:</b> هر مقسوم‌علیه مشترک $a$ و $m$، عدد $a^n-m=1$ را عاد می‌کند؛ پس $(a,m)=1$.</p>
+<p><b>$o(\bar a)=n$:</b> $a^n=m+1\equiv1\pmod m$، پس $\bar a^{\,n}=\bar1$. برای $1\le k&lt;n$: $1\le a-1\le a^k-1&lt;a^n-1=m$، پس $a^k-1$ عددی مثبت و کوچک‌تر از $m$ است و بر $m$ بخش‌پذیر نیست؛ یعنی $\bar a^{\,k}\ne\bar1$. پس کوچک‌ترین توان مثبتی که $\bar1$ می‌دهد $n$ است.</p>
+<p><b>لاگرانژ:</b> $n=o(\bar a)\mid|U(m)|=\varphi(m)=\varphi(a^n-1)$. <span class="qed">∎</span></p></div></details>
+</div>
+</section>
+
+<!-- ============ s13 ============ -->
+<section id="s13"><h2><span class="num">۱۳</span> خلاصه</h2>
+<div class="box recap"><div class="bt">📌 آنچه باید در ذهن بماند</div><ul>
+<li>$\varphi(aH)=Ha^{-1}$ دوسویی است ⇐ $|G/H|=|H\backslash G|$ =: $[G:H]$.</li>
+<li>$|G|=|H|[G:H]$؛ برای $G$ متناهی $[G:H]=|G|/|H|$. مثال‌ها: $[\mathbb{Z}_6:\{0,3\}]=3$، $[\mathbb{Z}:2\mathbb{Z}]=2$، $[G:G]=1$، $[G:\{e\}]=|G|$.</li>
+<li>برج: $K\le H\le G\Rightarrow[G:K]=[G:H][H:K]$.</li>
+<li>اویلر: $(a,m)=1\Rightarrow a^{\varphi(m)}\equiv1\pmod m$؛ فرما: $p\nmid a\Rightarrow a^{p-1}\equiv1\pmod p$.</li>
+<li>$[H:H\cap K]\le[G:K]$، با تساوی ⇔ $G=HK$ (وقتی $[G:K]<\infty$).</li>
+<li>پوانکاره: $[G:H\cap K]\le[G:H][G:K]$، با تساوی ⇔ $G=HK$.</li>
+<li>$xHx^{-1}\le G$؛ $N\trianglelefteq G\iff xNx^{-1}\subseteq N\ \forall x$. نرمال‌ها: $\{e\}$، $G$، $Z(G)$، $SL_n(\mathbb{R})$، هر زیرگروه شاخص ۲، هر زیرگروه گروه آبلی، همه‌ی زیرگروه‌های $Q_8$.</li>
+</ul></div>
+<dl class="vocab">
+<dt>شاخص</dt><dd>index — تعداد هم‌دسته‌های چپ (یا راست)، $[G:H]$.</dd>
+<dt>هم‌دسته‌ی چپ / راست</dt><dd>left / right coset — $aH$ و $Ha$.</dd>
+<dt>خوش‌تعریف</dt><dd>well-defined — تابعی که مقدارش به انتخاب نماینده بستگی ندارد.</dd>
+<dt>قضیه‌ی برج</dt><dd>tower law — $[G:K]=[G:H][H:K]$.</dd>
+<dt>قضیه‌ی اویلر</dt><dd>Euler's theorem — $a^{\varphi(m)}\equiv1\pmod m$ برای $(a,m)=1$.</dd>
+<dt>قضیه‌ی کوچک فرما</dt><dd>Fermat's little theorem — $a^{p-1}\equiv1\pmod p$ برای $p\nmid a$.</dd>
+<dt>نامساوی پوانکاره</dt><dd>Poincaré's inequality — $[G:H\cap K]\le[G:H][G:K]$.</dd>
+<dt>مزدوج</dt><dd>conjugate — $xHx^{-1}$، همان $H$ از زاویه‌ی دید $x$.</dd>
+<dt>زیرگروه نرمال</dt><dd>normal subgroup — $N$ با $xNx^{-1}\subseteq N$ برای هر $x$؛ نماد $N\trianglelefteq G$.</dd>
+<dt>مرکز</dt><dd>center — $Z(G)$، عضوهایی که با همه جابه‌جا می‌شوند؛ همیشه نرمال.</dd>
+<dt>گروه خطی خاص</dt><dd>special linear group — $SL_n(\mathbb{R})$، ماتریس‌های با دترمینان ۱.</dd>
+<dt>گروه کواترنیون‌ها</dt><dd>quaternion group — $Q_8$، غیرآبلی ولی همه‌ی زیرگروه‌هایش نرمال.</dd>
+</dl>
+</section>
+</main>
+<script>
+window.PAGE_INIT=function(){
+ const COL=['var(--accent)','var(--teal)','var(--amber)','var(--rose)','var(--sky)','var(--green)'];
+ // ---- Z_n cosets clock
+ const zn=document.getElementById('zn-n'),zd=document.getElementById('zn-d'),zc=document.getElementById('zn-clock'),zo=document.getElementById('zn-out');
+ function fillD(keep){let n=Math.max(2,Math.min(24,parseInt(zn.value)||6));const ds=[];for(let d=1;d<=n;d++)if(n%d===0)ds.push(d);
+  zd.innerHTML=ds.map(d=>`<option value="${d}">${fa(d)}</option>`).join('');zd.value=ds.includes(keep)?keep:(ds.includes(3)?3:ds[1]||1);}
+ function drawZ(){let n=Math.max(2,Math.min(24,parseInt(zn.value)||6));const d=parseInt(zd.value)||1;
+  const R=95,c=120;let s=`<svg viewBox="0 0 240 240" width="240" role="img"><circle cx="${c}" cy="${c}" r="${R}" fill="none" stroke="var(--line)" stroke-width="2"/>`;
+  for(let k=0;k<n;k++){const a=-Math.PI/2+2*Math.PI*k/n,x=c+R*Math.cos(a),y=c+R*Math.sin(a),col=COL[(k%d)%COL.length];
+   s+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="13" fill="${col}" stroke="var(--paper)" stroke-width="2"/><text x="${x.toFixed(1)}" y="${(y+5).toFixed(1)}" text-anchor="middle" font-size="12" fill="#fff" direction="ltr">${k}</text>`;}
+  zc.innerHTML=s+'</svg>';
+  const cos=[];for(let r=0;r<d;r++){const m=[];for(let k=r;k<n;k+=d)m.push(k);cos.push(`<span style="color:${COL[r%COL.length]}">$${r}+\\langle ${d}\\rangle=\\{${m.join(',')}\\}$</span>`);}
+  zo.innerHTML=`زیرگروه $\\langle ${d}\\rangle$ در $\\mathbb{Z}_{${n}}$ دارای ${fa(n/d)} عضو است و ${fa(d)} هم‌دسته دارد: $[\\mathbb{Z}_{${n}}:\\langle ${d}\\rangle]=${n}/${n/d}=${d}$.<br>`+cos.join('<br>');
+  ALG.render(zo);}
+ zn.addEventListener('input',()=>{fillD(parseInt(zd.value));drawZ()});zd.addEventListener('change',drawZ);fillD(3);drawZ();
+ // ---- Euler lab
+ const em=document.getElementById('eu-m'),ea=document.getElementById('eu-a'),eo=document.getElementById('eu-out');
+ function eu(){const m=Math.max(2,Math.min(300,parseInt(em.value)||2));let a=Math.max(1,parseInt(ea.value)||1);
+  let phi=0;for(let k=1;k<=m;k++)if(ALG.gcd(k,m)===1)phi++;
+  if(ALG.gcd(a,m)!==1){eo.innerHTML=`$(${a},${m})=${ALG.gcd(a,m)}\\ne1$؛ پس $\\bar a\\notin U(${m})$ و قضیه‌ی اویلر به کار نمی‌آید. ($\\varphi(${m})=${phi}$)`;ALG.render(eo);return;}
+  const r=ALG.mod(a,m);let p=r,k=1,seq=[p];while(p!==1&&k<400){p=(p*r)%m;k++;seq.push(p);}
+  eo.innerHTML=`$\\varphi(${m})=${phi}$. توان‌های $${a}$ به پیمانه‌ی $${m}$: <bdi dir="ltr">${seq.join(', ')}</bdi><br>`+
+   `مرتبه‌ی $\\bar{${a}}$ در $U(${m})$ برابر $${k}$ است و $${k}\\mid ${phi}$ (چون $${phi}=${k}\\cdot ${phi/k}$). پس $${a}^{${phi}}\\equiv1\\pmod{${m}}$ ✓`;
+  ALG.render(eo);}
+ em.addEventListener('input',eu);ea.addEventListener('input',eu);eu();
+ // ---- S3 cosets
+ const P=[[0,1,2],[1,0,2],[2,1,0],[0,2,1],[1,2,0],[2,0,1]];
+ const NM=['e','(1 2)','(1 3)','(2 3)','(1 2 3)','(1 3 2)'];
+ const idx=p=>P.findIndex(q=>q[0]===p[0]&&q[1]===p[1]&&q[2]===p[2]);
+ const comp=(i,j)=>idx([0,1,2].map(x=>P[i][P[j][x]])); // i∘j : j first
+ const SUB=[[0],[0,1],[0,2],[0,3],[0,4,5],[0,1,2,3,4,5]];
+ const sel=document.getElementById('s3-h'),so=document.getElementById('s3-out');
+ const show=s=>'<bdi dir="ltr">{'+s.map(i=>NM[i]).join(', ')+'}</bdi>';
+ function s3(){const H=SUB[+sel.value];const L=[],R=[];let normal=true;
+  for(let g=0;g<6;g++){const l=H.map(h=>comp(g,h)).sort(),r=H.map(h=>comp(h,g)).sort();
+   if(!L.some(x=>x.join()===l.join()))L.push(l);if(!R.some(x=>x.join()===r.join()))R.push(r);if(l.join()!==r.join())normal=false;}
+  let bad='';if(!normal){for(let g=0;g<6&&!bad;g++)for(const h of H){const c=comp(comp(g,h),g===0?0:idx([0,1,2].map(x=>P[g].indexOf(x))));if(!H.includes(c)){bad=`مثلاً با x = <bdi dir="ltr">${NM[g]}</bdi> و h = <bdi dir="ltr">${NM[h]}</bdi>: مزدوج <bdi dir="ltr">xhx⁻¹ = ${NM[c]}</bdi> بیرون H است.`;break;}}}
+  so.innerHTML=`<b>H</b> = ${show(H)} ، شاخص = ${fa(L.length)}<br><b>هم‌دسته‌های چپ:</b> ${L.map(show).join(' ، ')}<br><b>هم‌دسته‌های راست:</b> ${R.map(show).join(' ، ')}<br>`+
+   (normal?'<b style="color:var(--teal)">✓ برای هر x داریم xH = Hx؛ این زیرگروه نرمال است.</b>':'<b style="color:var(--rose)">✗ نرمال نیست.</b> '+bad);}
+ sel.addEventListener('change',s3);s3();
+};
+</script>
+</body></html>
