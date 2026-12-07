@@ -81,8 +81,8 @@
   <circle cx="230" cy="100" r="70" fill="var(--teal)" fill-opacity=".12" stroke="var(--teal)" stroke-width="2"/>
   <circle cx="170" cy="100" r="7" fill="var(--ink)"/>
   <text x="170" y="125" text-anchor="middle" font-size="13" fill="var(--ink)">e</text>
-  <text x="80" y="40" text-anchor="middle" font-size="14" fill="var(--accent)" font-weight="700">⟨a⟩</text>
-  <text x="262" y="40" text-anchor="middle" font-size="14" fill="var(--teal)" font-weight="700">⟨b⟩</text>
+  <text x="80" y="40" text-anchor="middle" font-size="14" fill="var(--accent)" font-weight="700">&lt;a&gt;</text>
+  <text x="262" y="40" text-anchor="middle" font-size="14" fill="var(--teal)" font-weight="700">&lt;b&gt;</text>
   <g fill="var(--accent)"><circle cx="78" cy="80" r="6"/><circle cx="98" cy="125" r="6"/><circle cx="70" cy="115" r="6"/><circle cx="110" cy="70" r="6"/></g>
   <g fill="var(--teal)"><circle cx="262" cy="80" r="6"/><circle cx="242" cy="125" r="6"/><circle cx="270" cy="115" r="6"/><circle cx="230" cy="70" r="6"/></g>
   <text x="90" y="160" text-anchor="middle" font-size="12" fill="var(--accent)">φ(d) مولد</text>
@@ -151,9 +151,9 @@ $$a^r=a^{n-qt}=a^n\,(a^t)^{-q}\in H .$$
 </div>
 <figure class="fig">
 <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;align-items:center">
-<div id="clk-z6" style="max-width:170px"></div>
+<div id="clk-z6" style="max-width:150px"></div>
 <div style="font-size:1.6em;color:var(--teal)">⟵ ψ ⟶</div>
-<div id="clk-a6" style="max-width:170px"></div>
+<div id="clk-a6" style="max-width:150px"></div>
 </div>
 <figcaption>$\psi:\mathbb{Z}_6\to\langle a\rangle$، $\psi(i)=a^i$: چرخیدن روی ساعت $\mathbb{Z}_6$ دقیقاً همان ضرب در $a$ است.</figcaption>
 </figure>
@@ -660,8 +660,8 @@ $$H=\{e,a^5\},\ Ha=\{a,a^6\},\ Ha^2=\{a^2,a^7\},\ Ha^3=\{a^3,a^8\},\ Ha^4=\{a^4,
 window.PAGE_INIT=function(){
   const g=ALG.gcd;
   /* clocks for isomorphism figure */
-  ALG.clock(document.getElementById('clk-z6'),6,{size:170});
-  ALG.clock(document.getElementById('clk-a6'),6,{size:170,labels:['e','a','a²','a³','a⁴','a⁵']});
+  ALG.clock(document.getElementById('clk-z6'),6,{size:150});
+  ALG.clock(document.getElementById('clk-a6'),6,{size:150,labels:['e','a','a²','a³','a⁴','a⁵']});
   /* A_d widget */
   const phi=n=>{let c=0;for(let k=1;k<=n;k++)if(g(k,n)===1)c++;return c};
   const adN=document.getElementById('ad-n'),adO=document.getElementById('ad-out');
@@ -693,8 +693,8 @@ window.PAGE_INIT=function(){
   function s3(){const H=subs[+sel.value][1];const L=[],R=[];const fmt=S=>'{'+[...S].sort((x,y)=>x-y).map(i=>name[i]).join(', ')+'}';
     let lines=[],same=0;
     for(let a=0;a<6;a++){const l=fmt(new Set(H.map(h=>comp(a,h)))),r=fmt(new Set(H.map(h=>comp(h,a))));if(l===r)same++;
-      lines.push(`${name[a].padEnd(8)} aH = ${l.padEnd(28)} Ha = ${r}${l===r?'   =':'   ≠'}`)}
-    so.innerHTML=`<div class="out">${lines.join('\n')}</div><p>${same===6?'برای این زیرگروه همه‌ی هم‌دسته‌های چپ و راست برابرند.':'برای بعضی $a$ ها $aH\\ne Ha$؛ هم‌دسته‌ی چپ و راست لزوماً یکی نیستند.'} (ترکیب از راست به چپ.)</p>`;ALG.render(so)}
+      lines.push(`<tr><td dir="ltr" style="white-space:nowrap">${name[a]}</td><td dir="ltr" style="white-space:nowrap">${l}</td><td dir="ltr" style="white-space:nowrap">${r}</td><td>${l===r?'=':'≠'}</td></tr>`)}
+    so.innerHTML=`<div class="tablewrap"><table><tr><th>$a$</th><th>$aH$</th><th>$Ha$</th><th></th></tr>${lines.join('')}</table></div><p>${same===6?'برای این زیرگروه همه‌ی هم‌دسته‌های چپ و راست برابرند.':'برای بعضی $a$ ها $aH\\ne Ha$؛ هم‌دسته‌ی چپ و راست لزوماً یکی نیستند.'} (ترکیب از راست به چپ.)</p>`;ALG.render(so)}
   sel.onchange=s3;s3();
 };
 </script>

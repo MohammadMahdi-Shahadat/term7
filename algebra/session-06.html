@@ -1,0 +1,612 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>جلسه 6 · حاصل‌ضرب مستقیم خارجی و مرتبه‌ی عضو</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css"><link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/katex/katex.min.js"></script><script defer src="assets/katex/auto-render.min.js"></script><script defer src="assets/app.js"></script>
+</head>
+<body data-session="6">
+<main>
+<section class="hero">
+  <div class="kicker">جلسه‌ی ۶ کلاس · جزوه‌ی ۶</div>
+  <h1>حاصل‌ضرب مستقیم خارجی و مرتبه‌ی عضو</h1>
+  <p class="lead">این جلسه دو ایده‌ی ساده دارد. اول: از چند گروه می‌شود یک گروه بزرگ‌تر ساخت؛ کافی است عضوها را «کنار هم» بگذاریم و هر خانه را جدا ضرب کنیم (مثل چند ساعت که کنار هم کار می‌کنند). دوم: اگر یک عضو را مدام در خودش ضرب کنیم، بالاخره به همانی برمی‌گردیم یا هیچ‌وقت برنمی‌گردیم. به «چند قدم تا برگشتن» می‌گوییم <b>مرتبه‌ی عضو</b>. بعد ثابت می‌کنیم مرتبه دقیقاً تعداد عضوهای $\langle a\rangle$ است و مرتبه‌ی $a^k$ با یک فرمول ساده با ب.م.م به دست می‌آید.</p>
+  <div class="meta"><span>⏱ زمان پیشنهادی: ۱۲۰ دقیقه</span><span>📒 منبع: جزوه‌ی جلسه‌ی ۶ کلاس دکتر پورنکی (+ فصل ۵ و ۹ کتاب)</span><span>📅 تاریخ جلسه: ۲۰ / ۷ / ۱۴۰۵</span></div>
+  <div class="goals"><b>بعد از این جلسه باید بتوانی:</b><ul>
+    <li>حاصل‌ضرب مستقیم خارجی $\prod_{i\in I}G_i$ را تعریف کنی و نشان دهی گروه است.</li>
+    <li>مرتبه‌ی یک عضو را تعریف کنی و در $\mathbb{Z}_n$، $\mathbb{Z}$ و $Q_8$ حساب کنی.</li>
+    <li>ثابت کنی $O(a^{-1})=O(a)$، $O(aba^{-1})=O(b)$ و $O(xy)=O(yx)$.</li>
+    <li>قضیه‌ی «$O(a)\mid n \iff a^n=e$» و «$|\langle a\rangle|=O(a)$» را کامل اثبات کنی.</li>
+    <li>با فرمول $O(a^k)=\dfrac{n}{(n,k)}$ و $\langle a^k\rangle=\langle a^{(n,k)}\rangle$ کار کنی.</li>
+    <li>هر سه تمرین جزوه را (با مثال نقض‌ها) کامل بنویسی.</li>
+  </ul></div>
+  <nav class="toc"></nav>
+</section>
+
+<!-- ============ 1 ============ -->
+<section id="s1"><h2><span class="num">۱</span> شهود</h2>
+<div class="box story"><div class="bt">🕰 داستان: چند ساعت که کنار هم کار می‌کنند</div>
+<p>فرض کن روی میزت دو ساعت عجیب داری: یکی فقط ۴ خانه دارد (۰ تا ۳) و دیگری ۵ خانه (۰ تا ۴). «وضعیت» میز یعنی یک <b>زوج</b>: عقربه‌ی ساعت اول کجاست و عقربه‌ی ساعت دوم کجا. اگر بگویی «ساعت اول ۳ خانه جلو برود و ساعت دوم ۲ خانه»، هر ساعت <b>جدا از دیگری</b> حرکتش را انجام می‌دهد. این همان حاصل‌ضرب مستقیم است: عضوها زوج (یا چندتایی) هستند و عمل «خانه‌به‌خانه» انجام می‌شود.</p>
+<p>حالا یک ساعت را در نظر بگیر و هر بار یک حرکت ثابت را تکرار کن (مثلاً هر بار ۲ خانه جلو). بعد از چند بار تکرار، عقربه دوباره روی صفر می‌نشیند؟ این عدد، <b>مرتبه</b>ی آن حرکت است. روی ساعت ۸ خانه‌ای، «۲ خانه جلو» بعد از ۴ بار برمی‌گردد؛ روی ساعت ۷ خانه‌ای بعد از ۷ بار. و روی «خط اعداد صحیح» (که دور نمی‌زند) هیچ‌وقت برنمی‌گردد: مرتبه بی‌نهایت است.</p>
+</div>
+<figure class="fig">
+<svg viewBox="0 0 340 170" width="100%" style="max-width:340px" role="img" aria-label="دو ساعت کنار هم">
+  <defs><marker id="m1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--teal)"/></marker></defs>
+  <circle cx="85" cy="80" r="52" fill="var(--paper)" stroke="var(--accent)" stroke-width="2.5"/>
+  <circle cx="255" cy="80" r="52" fill="var(--paper)" stroke="var(--amber)" stroke-width="2.5"/>
+  <g font-size="13" fill="var(--ink)" text-anchor="middle">
+    <text x="85" y="44">0</text><text x="123" y="85">1</text><text x="85" y="126">2</text><text x="47" y="85">3</text>
+    <text x="255" y="44">0</text><text x="290" y="70">1</text><text x="277" y="118">2</text><text x="233" y="118">3</text><text x="220" y="70">4</text>
+  </g>
+  <line x1="85" y1="80" x2="54" y2="80" stroke="var(--accent)" stroke-width="4" stroke-linecap="round"/>
+  <line x1="255" y1="80" x2="269" y2="107" stroke="var(--amber)" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="85" cy="80" r="4" fill="var(--accent)"/><circle cx="255" cy="80" r="4" fill="var(--amber)"/>
+  <text x="170" y="86" text-anchor="middle" font-size="22" fill="var(--ink-3)">×</text>
+  <text x="85" y="155" text-anchor="middle" font-size="13" fill="var(--accent)">Z₄ : عقربه روی 3</text>
+  <text x="255" y="155" text-anchor="middle" font-size="13" fill="var(--amber)">Z₅ : عقربه روی 2</text>
+</svg>
+<figcaption>وضعیت میز = زوج $(3,2)\in\mathbb{Z}_4\times\mathbb{Z}_5$. هر حرکت، روی هر ساعت جداگانه اثر می‌کند.</figcaption>
+</figure>
+<figure class="fig">
+<svg viewBox="0 0 340 190" width="100%" style="max-width:340px" role="img" aria-label="حلقه و خط">
+  <defs><marker id="m2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--teal)"/></marker>
+  <marker id="m3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--rose)"/></marker></defs>
+  <g font-size="12" text-anchor="middle" fill="var(--ink)">
+    <circle cx="90" cy="30" r="15" fill="var(--accent)"/><text x="90" y="34" fill="#fff">e</text>
+    <circle cx="140" cy="62" r="15" fill="var(--paper)" stroke="var(--accent)" stroke-width="2"/><text x="140" y="66">a</text>
+    <circle cx="125" cy="118" r="15" fill="var(--paper)" stroke="var(--accent)" stroke-width="2"/><text x="125" y="122">a²</text>
+    <circle cx="55" cy="118" r="15" fill="var(--paper)" stroke="var(--accent)" stroke-width="2"/><text x="55" y="122">⋯</text>
+    <circle cx="40" cy="62" r="15" fill="var(--paper)" stroke="var(--accent)" stroke-width="2"/><text x="40" y="66">aⁿ⁻¹</text>
+  </g>
+  <g stroke="var(--teal)" stroke-width="2" fill="none" marker-end="url(#m2)">
+    <path d="M104,36 Q125,40 130,50"/><path d="M140,78 Q138,95 132,104"/><path d="M110,122 Q90,130 70,122"/><path d="M48,104 Q40,90 40,78"/><path d="M50,50 Q60,34 75,30"/>
+  </g>
+  <text x="90" y="165" text-anchor="middle" font-size="12" fill="var(--ink-2)">O(a)=n : یک حلقه‌ی n تایی</text>
+  <g font-size="12" text-anchor="middle" fill="var(--ink)">
+    <line x1="190" y1="80" x2="335" y2="80" stroke="var(--line)" stroke-width="2"/>
+    <circle cx="205" cy="80" r="14" fill="var(--paper)" stroke="var(--rose)" stroke-width="2"/><text x="205" y="84">a⁻¹</text>
+    <circle cx="245" cy="80" r="14" fill="var(--rose)"/><text x="245" y="84" fill="#fff">e</text>
+    <circle cx="285" cy="80" r="14" fill="var(--paper)" stroke="var(--rose)" stroke-width="2"/><text x="285" y="84">a</text>
+    <circle cx="322" cy="80" r="14" fill="var(--paper)" stroke="var(--rose)" stroke-width="2"/><text x="322" y="84">a²</text>
+  </g>
+  <g stroke="var(--rose)" stroke-width="2" fill="none" marker-end="url(#m3)"><path d="M215,62 Q225,52 237,62"/><path d="M255,62 Q265,52 277,62"/><path d="M295,62 Q303,52 312,62"/></g>
+  <text x="262" y="125" text-anchor="middle" font-size="12" fill="var(--ink-2)">O(a)=∞ : یک خط بی‌پایان</text>
+  <text x="262" y="145" text-anchor="middle" font-size="12" fill="var(--ink-2)">هیچ دو توانی برابر نیستند</text>
+</svg>
+<figcaption>دو حالت ممکن برای توان‌های یک عضو: یا روی یک حلقه‌ی $n$ تایی می‌چرخند ($O(a)=n$)، یا روی یک خط بی‌پایان پخش می‌شوند ($O(a)=\infty$). کل این جلسه همین تصویر است.</figcaption>
+</figure>
+</section>
+
+<!-- ============ 2 ============ -->
+<section id="s2"><h2><span class="num">۲</span> حاصل‌ضرب مستقیم خارجی</h2>
+<div class="box def"><div class="bt">📘 تعریف (حاصل‌ضرب مستقیم خارجی)</div>
+<p>فرض کنیم $\{G_i\}_{i\in I}$ خانواده‌ای ناتهی از گروه‌ها باشد. می‌خواهیم با تعریف عمل مناسب، گروهی معرفی کنیم که اعضایش همه‌ی «دنباله‌ها»ی $\{g_i\}_{i\in I}$ باشند که در آن‌ها به‌ازای هر $i\in I$، $g_i\in G_i$. عمل را <b>مؤلفه‌به‌مؤلفه</b> تعریف می‌کنیم:</p>
+$$\{g_i\}_{i\in I}\cdot\{h_i\}_{i\in I}:=\{g_i\cdot_{G_i} h_i\}_{i\in I}.$$
+<p>عضو خنثی $\{e_i\}_{i\in I}$ است که $e_i$ عضو خنثای $G_i$ است. این گروه را <b>حاصل‌ضرب مستقیم خارجی</b> (External direct product) این خانواده می‌نامیم و با $\prod_{i\in I}G_i$ نشان می‌دهیم.</p>
+<p>مرسوم است که اگر $I$ متناهی باشد، مثلاً $I=\{1,\dots,n\}$، این گروه را با $G_1\times\cdots\times G_n$ نشان دهیم.</p>
+</div>
+<p><b>یعنی چه؟</b> یک عضو این گروه یک «ردیف کشو» است: در کشوی شماره‌ی $i$ یک عضو از $G_i$ گذاشته‌ایم. دو ردیف را که ضرب می‌کنیم، محتوای کشوهای هم‌شماره را (هر کدام با عمل گروه خودش) ضرب می‌کنیم. هیچ کشویی به کشوی دیگر کاری ندارد.</p>
+<div class="box ex"><div class="bt">🧩 حالت‌های خاص (از جزوه)</div>
+<ul>
+<li><b>$n=2$:</b> اعضای $G_1\times G_2$ زوج‌مرتب‌های $(a,b)$ هستند که $a\in G_1$ و $b\in G_2$، و $(a,b)(a',b')=(aa',bb')$.</li>
+<li><b>$n$ بزرگ‌تر:</b> اعضای $G_1\times\cdots\times G_n$ $n$تایی‌های مرتب $(g_1,\dots,g_n)$ هستند که $g_1\in G_1,\dots,g_n\in G_n$.</li>
+<li><b>$I=\mathbb{N}$:</b> اگر $G_1,G_2,\dots$ گروه‌های دلخواه باشند، اعضای $\prod_{i\in\mathbb{N}}G_i$ دنباله‌های $\{g_1,g_2,\dots\}=\{g_i\}_{i\in\mathbb{N}}$ هستند و در عمل:
+$$\{g_1,g_2,\dots\}\cdot\{h_1,h_2,\dots\}=\{\underbrace{g_1h_1}_{G_1},\underbrace{g_2h_2}_{G_2},\dots\}.$$</li>
+</ul></div>
+
+<div class="box thm"><div class="bt">🏛 گزاره ۱ — $\prod_{i\in I}G_i$ یک گروه است</div>
+<p>با عمل مؤلفه‌به‌مؤلفه، $\prod_{i\in I}G_i$ گروه است؛ عضو خنثی $\{e_i\}_{i\in I}$ است و $\{g_i\}_{i\in I}^{-1}=\{g_i^{-1}\}_{i\in I}$. (کتاب: گزاره‌ی ۱.۹ برای حالت متناهی.)</p>
+<details class="proof"><summary>اثبات</summary><div class="inner">
+<p>در جزوه سه تیک خورده: «عمل ✓، شرکت‌پذیری ✓، عضو خنثی و وارون ✓». هر سه را می‌نویسیم.</p>
+<p><b>۱) عمل دوتایی است.</b> اگر $\{g_i\},\{h_i\}\in\prod G_i$، آنگاه به‌ازای هر $i$، $g_i,h_i\in G_i$ و چون $G_i$ گروه است $g_ih_i\in G_i$. پس $\{g_ih_i\}_{i\in I}\in\prod G_i$؛ و حاصل به‌طور یکتا تعیین می‌شود.</p>
+<p><b>۲) شرکت‌پذیری.</b> مؤلفه‌ی $i$ام دو طرف را مقایسه می‌کنیم:
+$$\big(\{g_i\}\{h_i\}\big)\{k_i\}=\{(g_ih_i)k_i\}=\{g_i(h_ik_i)\}=\{g_i\}\big(\{h_i\}\{k_i\}\big),$$
+که تساوی وسط از شرکت‌پذیری در $G_i$ می‌آید. دو دنباله برابرند چون همه‌ی مؤلفه‌هایشان برابرند.</p>
+<p><b>۳) خنثی.</b> $\{g_i\}\{e_i\}=\{g_ie_i\}=\{g_i\}$ و $\{e_i\}\{g_i\}=\{e_ig_i\}=\{g_i\}$.</p>
+<p><b>۴) وارون.</b> $\{g_i^{-1}\}\in\prod G_i$ و $\{g_i\}\{g_i^{-1}\}=\{g_ig_i^{-1}\}=\{e_i\}=\{g_i^{-1}\}\{g_i\}$.</p>
+<p>پس $\prod_{i\in I}G_i$ گروه است. <span class="qed">∎</span></p>
+</div></details>
+</div>
+
+<div class="box ex"><div class="bt">🧩 مثال (جزوه): $K_4\times\mathbb{Z}_5$</div>
+<p>$K_4$ گروه چهارتایی کلاین است (در کتاب با $V$ نشان داده می‌شود). $K_4\times\mathbb{Z}_5$ یک گروه از مرتبه‌ی $|K_4|\,|\mathbb{Z}_5|=4\cdot 5=20$ است. به‌طور کلی وقتی $G_1,\dots,G_n$ متناهی‌اند، $|G_1\times\cdots\times G_n|=|G_1|\cdots|G_n|$ (اصل ضرب شمارش: برای هر مؤلفه مستقل انتخاب می‌کنیم).</p>
+</div>
+<figure class="fig">
+<svg viewBox="0 0 340 200" width="100%" style="max-width:340px" role="img" aria-label="شبکه‌ی Z2 در Z3">
+  <g font-size="12" text-anchor="middle" fill="var(--ink)">
+    <text x="40" y="38" fill="var(--accent)">Z₂ ↓</text><text x="190" y="22" fill="var(--amber)">Z₃ →</text>
+    <text x="100" y="45">0</text><text x="190" y="45">1</text><text x="280" y="45">2</text>
+    <text x="40" y="88">0</text><text x="40" y="153">1</text>
+  </g>
+  <g font-size="13" text-anchor="middle">
+    <rect x="65" y="60" width="70" height="46" rx="10" fill="var(--rose-soft)" stroke="var(--rose)"/><text x="100" y="82" fill="var(--ink)">(0,0)</text><text x="100" y="99" font-size="11" fill="var(--rose)">O=1</text>
+    <rect x="155" y="60" width="70" height="46" rx="10" fill="var(--amber-soft)" stroke="var(--amber)"/><text x="190" y="82" fill="var(--ink)">(0,1)</text><text x="190" y="99" font-size="11" fill="var(--amber)">O=3</text>
+    <rect x="245" y="60" width="70" height="46" rx="10" fill="var(--amber-soft)" stroke="var(--amber)"/><text x="280" y="82" fill="var(--ink)">(0,2)</text><text x="280" y="99" font-size="11" fill="var(--amber)">O=3</text>
+    <rect x="65" y="125" width="70" height="46" rx="10" fill="var(--sky-soft)" stroke="var(--sky)"/><text x="100" y="147" fill="var(--ink)">(1,0)</text><text x="100" y="164" font-size="11" fill="var(--sky)">O=2</text>
+    <rect x="155" y="125" width="70" height="46" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/><text x="190" y="147" fill="var(--ink)">(1,1)</text><text x="190" y="164" font-size="11" fill="var(--accent)">O=6</text>
+    <rect x="245" y="125" width="70" height="46" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/><text x="280" y="147" fill="var(--ink)">(1,2)</text><text x="280" y="164" font-size="11" fill="var(--accent)">O=6</text>
+  </g>
+  <text x="190" y="193" text-anchor="middle" font-size="11" fill="var(--ink-2)">مرتبه‌ی هر خانه = ک.م.م مرتبه‌ی دو مؤلفه</text>
+</svg>
+<figcaption>$\mathbb{Z}_2\times\mathbb{Z}_3$ مثل یک جدول ۲×۳ است: ۶ عضو. رنگ هر خانه مرتبه‌ی آن عضو را نشان می‌دهد (این را بعد از بخش ۳ و در مسئله‌ی ۴ ثابت می‌کنیم).</figcaption>
+</figure>
+<div class="box idea"><div class="bt">💡 نکته‌ی نمادگذاری</div>
+<p>اگر گروه‌ها جمعی باشند (مثل $\mathbb{Z}_n$)، عمل مؤلفه‌به‌مؤلفه جمع است: $(a,b)+(a',b')=(a+a',\,b+b')$ و خنثی $(0,0)$ است. کتاب در این حالت گاهی می‌نویسد $G_1\oplus\cdots\oplus G_n$ (حاصل‌جمع مستقیم خارجی).</p>
+</div>
+</section>
+
+<!-- ============ 3 ============ -->
+<section id="s3"><h2><span class="num">۳</span> مرتبه‌ی یک عضو</h2>
+<div class="box def"><div class="bt">📘 تعریف (مرتبه‌ی عضو)</div>
+<p>فرض کنیم $G$ یک گروه باشد و $a\in G$. منظور از <b>مرتبه‌ی $a$</b>، که آن را با $O(a)$ (یا گاهی $|a|$) نشان می‌دهیم، کوچک‌ترین عدد طبیعی $n\in\mathbb{N}$ است که $a^n=e$؛ در این حالت می‌نویسیم $O(a)=n$.</p>
+<p>اگر چنین $n$ای موجود نباشد، $a$ را <b>از مرتبه‌ی نامتناهی</b> می‌نامیم و می‌نویسیم $O(a)=+\infty$.</p>
+</div>
+<p><b>یعنی چه؟</b> از $a$ شروع کن و پشت سر هم ضرب کن: $a,\ a^2,\ a^3,\dots$. اولین باری که به $e$ رسیدی، شماره‌ی آن قدم مرتبه است. اگر هیچ‌وقت نرسیدی، مرتبه بی‌نهایت است. دقت کن «کوچک‌ترین» مهم است: $a^{12}=e$ لزوماً یعنی $O(a)=12$ نیست؛ شاید زودتر برگشته باشد.</p>
+<p>در گروه جمعی، $a^n$ همان $na=a+\cdots+a$ است و $e$ همان $0$؛ پس $O(a)$ کوچک‌ترین $n\in\mathbb{N}$ است که $na=0$.</p>
+
+<div class="box ex"><div class="bt">🧩 مثال‌ها و نکته‌ها (جزوه)</div>
+<p><b>۱) گروه $\mathbb{Z}_n$:</b> $O(0)=1$ و $O(1)=n$. همچنین
+$$O(2)=\begin{cases}\dfrac n2 & n\ \text{even}\\[4pt] n & n\ \text{odd}\end{cases}$$
+یعنی اگر $n$ زوج باشد $O(2)=n/2$ و اگر $n$ فرد باشد $O(2)=n$.</p>
+<p><i>دلیل:</i> مضرب‌های ۲ را روی ساعت $\mathbb{Z}_n$ دنبال کن: $2,4,6,\dots$. اگر $n$ زوج باشد، این دنباله فقط روی عددهای زوج می‌نشیند و بعد از $n/2$ قدم به $n\equiv 0$ می‌رسد (و قبلش $2k$ با $0\lt 2k\lt n$ صفر نیست). اگر $n$ فرد باشد، $2k\equiv 0\pmod n$ یعنی $n\mid 2k$ و چون $(n,2)=1$ پس $n\mid k$؛ پس کوچک‌ترین $k$ برابر $n$ است و دنباله یک دور کامل می‌زند و از همه‌ی خانه‌ها رد می‌شود.</p>
+<p><b>۲) گروه $(\mathbb{Z},+)$:</b> $O(0)=1$ و به‌ازای هر $k\in\mathbb{Z}$ با $k\neq 0$، $O(k)=+\infty$ (چون $mk\neq 0$ برای هر $m\in\mathbb{N}$).</p>
+<p><b>۳) گروه $Q_8$:</b> $O(-1)=2$ چون $(-1)^2=1$؛ و $O(j)=4$ چون $j^2=-1\neq 1$، $j^3=-j\neq1$ و $j^4=(-1)^2=1$. به همین ترتیب $O(\pm i)=O(\pm j)=O(\pm k)=4$.</p>
+</div>
+<figure class="fig">
+<div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center">
+<div style="text-align:center"><div id="clk8"></div><div style="font-size:.85em">$n=8$ (زوج): $O(2)=4$</div></div>
+<div style="text-align:center"><div id="clk7"></div><div style="font-size:.85em">$n=7$ (فرد): $O(2)=7$</div></div>
+</div>
+<figcaption>همان تصویر جزوه: در $\mathbb{Z}_8$ مضرب‌های ۲ فقط خانه‌های زوج را روشن می‌کنند (۴ خانه)، ولی در $\mathbb{Z}_7$ همه‌ی ۷ خانه روشن می‌شوند.</figcaption>
+</figure>
+
+<div class="widget"><div class="wt">🔬 آزمایشگاه مرتبه: توان‌های $a$ روی ساعت $\mathbb{Z}_n$</div>
+<div class="ctl">$n=$ <input type="number" id="w1n" value="12" min="2" max="30"> &nbsp; عضو $a=$ <input type="number" id="w1a" value="1" min="0" max="29"> &nbsp; توان $k=$ <input type="number" id="w1k" value="8" min="0" max="40"></div>
+<div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:center"><div id="w1clock"></div><div id="w1out" style="flex:1;min-width:220px"></div></div>
+<p class="hint">خانه‌های روشن، $\langle a^k\rangle$ هستند. ببین که همیشه همان $\langle a^{d}\rangle$ است که $d=(O(a),k)$، و تعدادشان $O(a)/d$ است (قضیه‌ی ۳ پایین‌تر).</p>
+</div>
+</section>
+
+<!-- ============ 4 ============ -->
+<section id="s4"><h2><span class="num">۴</span> سه ویژگی ساده‌ی مرتبه</h2>
+<p>این سه ویژگی در جزوه پشت سر هم آمده‌اند؛ هر سه را بارها بدون ارجاع استفاده خواهیم کرد. ایده‌ی مشترک: <b>اگر دو عضو دقیقاً برای همان توان‌ها $e$ شوند، مرتبه‌شان برابر است</b>.</p>
+<div class="box thm"><div class="bt">🏛 گزاره ۲ — مرتبه‌ی وارون</div>
+<p>به‌ازای هر $a\in G$: $\;O(a^{-1})=O(a)$.</p>
+<details class="proof"><summary>اثبات</summary><div class="inner">
+<p>به‌ازای هر $n\in\mathbb{N}$: $\;a^n=e\iff (a^{-1})^n=e$. زیرا $(a^{-1})^n=(a^n)^{-1}$ و یک عضو برابر $e$ است اگر و فقط اگر وارونش برابر $e$ باشد.</p>
+<p>پس مجموعه‌ی $\{n\in\mathbb{N}: a^n=e\}$ با مجموعه‌ی $\{n\in\mathbb{N}:(a^{-1})^n=e\}$ برابر است. اگر ناتهی باشند کوچک‌ترین عضوشان یکی است، یعنی $O(a)=O(a^{-1})$؛ و اگر تهی باشند هر دو مرتبه $+\infty$ است. <span class="qed">∎</span></p>
+</div></details>
+</div>
+<div class="box thm"><div class="bt">🏛 گزاره ۳ — مرتبه زیر تزویج عوض نمی‌شود</div>
+<p>به‌ازای هر $a,b\in G$: $\;O(aba^{-1})=O(b)$.</p>
+<details class="proof"><summary>اثبات</summary><div class="inner">
+<p>ابتدا به‌ازای هر $n\in\mathbb{N}$ حساب می‌کنیم (همان کار جزوه: $a^{-1}a$ های وسط حذف می‌شوند):
+$$(aba^{-1})^n=(aba^{-1})(aba^{-1})\cdots(aba^{-1})=ab\underbrace{(a^{-1}a)}_{e}b\underbrace{(a^{-1}a)}_{e}\cdots ba^{-1}=ab^na^{-1}.$$
+حال
+$$(aba^{-1})^n=e\iff ab^na^{-1}=e\iff ab^n=a\iff b^n=e,$$
+که گام دوم با ضرب از راست در $a$ و گام سوم با حذف $a$ از چپ (ضرب از چپ در $a^{-1}$) است.</p>
+<p>پس $aba^{-1}$ و $b$ دقیقاً برای همان $n$ها برابر $e$ می‌شوند و مانند گزاره‌ی ۲، $O(aba^{-1})=O(b)$ (در هر دو حالت متناهی و نامتناهی). <span class="qed">∎</span></p>
+</div></details>
+</div>
+<div class="box thm"><div class="bt">🏛 گزاره ۴ — $O(xy)=O(yx)$</div>
+<p>به‌ازای هر $x,y\in G$: $\;O(yx)=O(xy)$.</p>
+<details class="proof"><summary>اثبات</summary><div class="inner">
+<p>نکته‌ی زیبای جزوه: $yx$ را به شکل یک مزدوج از $xy$ بنویس:
+$$yx=yx\underbrace{yy^{-1}}_{e}=y\,(xy)\,y^{-1}.$$
+حال طبق گزاره‌ی ۳ (با $a=y$ و $b=xy$):
+$$O(yx)=O\big(y(xy)y^{-1}\big)=O(xy).$$ <span class="qed">∎</span></p>
+</div></details>
+</div>
+</section>
+
+<!-- ============ 5 ============ -->
+<section id="s5"><h2><span class="num">۵</span> قضیه‌ی اصلی مرتبه</h2>
+<div class="box thm"><div class="bt">🏛 قضیه ۱ (جزوه؛ کتاب: گزاره‌ی ۱.۵)</div>
+<p>فرض کنیم $G$ یک گروه باشد و $a\in G$. در این صورت:</p>
+<ol>
+<li><b>(الف)</b> اگر $O(a)$ متناهی باشد، به‌ازای هر $n\in\mathbb{Z}$: $\quad O(a)\mid n\iff a^n=e$.</li>
+<li><b>(ب)</b> اگر $O(a)=n$، آنگاه $\;a^i=a^j\iff n\mid i-j$. به‌علاوه $\langle a\rangle=\{e,a,\dots,a^{n-1}\}$ و این $n$ عضو متمایزند.</li>
+<li><b>(ج)</b> اگر $O(a)=\infty$، آنگاه $\;a^i=a^j\iff i=j$. به‌علاوه $\langle a\rangle=\{a^k\mid k\in\mathbb{Z}\}=\{\dots,a^{-1},e,a,\dots\}$ و این توان‌ها دوبه‌دو متمایزند.</li>
+<li><b>(د)</b> $\;|\langle a\rangle|=O(a)$.</li>
+</ol>
+<details class="proof"><summary>اثبات (الف)</summary><div class="inner">
+<p><b>(⇐ یعنی «$O(a)\mid n\Rightarrow a^n=e$»).</b> اگر $O(a)\mid n$، عدد صحیح $q$ هست که $n=O(a)q$. پس
+$$a^n=a^{O(a)q}=\big(a^{O(a)}\big)^q=e^q=e.$$</p>
+<p><b>(⇒ یعنی «$a^n=e\Rightarrow O(a)\mid n$»)، با برهان خلف.</b> فرض کنیم $a^n=e$ ولی $O(a)\nmid n$. طبق الگوریتم تقسیم، $n=O(a)q+r$ با $0\le r\le O(a)-1$؛ و چون $O(a)\nmid n$، باقی‌مانده صفر نیست: $1\le r\le O(a)-1$. حال
+$$e=a^n=a^{O(a)q+r}=\big(\underbrace{a^{O(a)}}_{e}\big)^q\cdot a^r=a^r.$$
+پس $a^r=e$ با $1\le r\lt O(a)$؛ این با «کوچک‌ترین» بودن $O(a)$ تناقض دارد. ✗ <span class="qed">∎</span></p>
+</div></details>
+<details class="proof"><summary>اثبات (ب)</summary><div class="inner">
+<p><b>قسمت ۱.</b> (⇒) اگر $a^i=a^j$، دو طرف را از راست در $a^{-j}$ ضرب می‌کنیم: $a^{i-j}=e$؛ و طبق (الف)، $n\mid i-j$.</p>
+<p>(⇐) اگر $n\mid i-j$، آنگاه $i-j=nq$ برای یک $q\in\mathbb{Z}$ و
+$$a^i=a^{j+nq}=a^j\,\big(\underbrace{a^{n}}_{e}\big)^{q}=a^j.$$</p>
+<p><b>قسمت ۲.</b> طبق قسمت قبل، اعضای $e,a,\dots,a^{n-1}$ همه متمایزند. <i>دلیل:</i> اگر $0\le i,j\le n-1$ و $a^i=a^j$، آنگاه $a^{i-j}=e$ و پس $n\mid i-j$؛ اما $|i-j|\lt n$، پس $|i-j|=0$ و $i=j$.</p>
+<p>از طرفی، هر توان دیگری از $a$ نیز که خارج از این توان‌هاست، با یکی از همین $a^i$ها برابر است: به‌ازای هر $k\in\mathbb{Z}$، با تقسیم $k=nq+r$ و $0\le r\le n-1$،
+$$a^k=a^{nq+r}=\big(\underbrace{a^n}_{e}\big)^q a^r=a^r\in\{e,a,\dots,a^{n-1}\}.$$
+چون $\langle a\rangle=\{a^k\mid k\in\mathbb{Z}\}$، نتیجه می‌گیریم $\langle a\rangle=\{e,a,\dots,a^{n-1}\}$ با $n$ عضو متمایز. <span class="qed">∎</span></p>
+</div></details>
+<details class="proof"><summary>اثبات (ج)</summary><div class="inner">
+<p><b>قسمت ۱.</b> (⇐) بدیهی است: اگر $i=j$ آنگاه $a^i=a^j$.</p>
+<p>(⇒) با برهان خلف: فرض کنیم $O(a)=\infty$ ولی $i\neq j$ و $a^i=a^j$. آنگاه $a^{i-j}=e$ و $i-j\neq 0$. چون $a^{-(i-j)}=(a^{i-j})^{-1}=e$ هم برقرار است، پس $a^{|i-j|}=e$ با $|i-j|\in\mathbb{N}$. یعنی عدد طبیعی‌ای هست که توان $a$ به آن $e$ است، پس $O(a)\le|i-j|\lt +\infty$. ✗ تناقض.</p>
+<p><b>قسمت ۲.</b> $\langle a\rangle=\{a^k\mid k\in\mathbb{Z}\}=\{\dots,a^{-1},e,a,\dots\}$ و چون طبق قسمت قبل تمام $a^i$ها ($i\in\mathbb{Z}$) متمایزند، این مجموعه نامتناهی است. <span class="qed">∎</span></p>
+</div></details>
+<details class="proof"><summary>اثبات (د)</summary><div class="inner">
+<p>دو حالت:</p>
+<ul><li>اگر $O(a)=n\lt \infty$: طبق (ب)، $\langle a\rangle$ دقیقاً $n$ عضو متمایز دارد، پس $|\langle a\rangle|=n=O(a)$.</li>
+<li>اگر $O(a)=+\infty$: طبق (ج)، $\langle a\rangle$ نامتناهی است، پس $|\langle a\rangle|=\infty=O(a)$. <span class="qed">∎</span></li></ul>
+</div></details>
+</div>
+<div class="box idea"><div class="bt">💡 قلب ماجرا: تقسیم با باقی‌مانده</div>
+<p>در هر سه اثبات (الف)، (ب) و بعداً قضیه‌ی ۲، حرکت اصلی یکی است: توان را به شکل $nq+r$ بنویس؛ قسمت $nq$ به $e$ تبدیل می‌شود و فقط باقی‌مانده‌ی $r$ می‌ماند. این همان «دور زدن روی ساعت» است.</p>
+</div>
+</section>
+
+<!-- ============ 6 ============ -->
+<section id="s6"><h2><span class="num">۶</span> مرتبه‌ی $a^k$ و زیرگروه $\langle a^k\rangle$</h2>
+<div class="box thm"><div class="bt">🏛 قضیه ۲ (جزوه؛ کتاب: گزاره‌ی ۱.۵ ب-۴)</div>
+<p>فرض کنیم $a$ عضوی از مرتبه‌ی $n$ در گروه $G$ باشد، $k\in\mathbb{Z}$ و $d=(n,k)$. در این صورت:</p>
+<p><b>اولاً</b> $\;\langle a^k\rangle=\langle a^d\rangle$. &nbsp;&nbsp; <b>ثانیاً</b> $\;O(a^k)=\dfrac{n}{d}$.</p>
+<details class="proof"><summary>اثبات</summary><div class="inner">
+<p><b>اولاً، شمول $\subseteq$.</b> چون $(n,k)=d$، $d\mid k$ و $d\mid n$؛ پس $k'$ و $n'$ صحیح هستند که $k=k'd$ و $n=n'd$. حال
+$$a^k=a^{k'd}=(a^d)^{k'}\in\langle a^d\rangle.$$
+پس $a^k$ عضو زیرگروه $\langle a^d\rangle$ است و چون $\langle a^k\rangle$ کوچک‌ترین زیرگروه شامل $a^k$ است، $\langle a^k\rangle\subseteq\langle a^d\rangle$.</p>
+<p><b>شمول $\supseteq$.</b> چون $(n,k)=d$، طبق اتحاد بزو، اعداد صحیح $x,y$ هستند که $xn+yk=d$. (در جزوه نوشته شده $x,y\in\mathbb{N}$؛ درستش $x,y\in\mathbb{Z}$ است و یکی‌شان ممکن است منفی باشد.) پس
+$$a^d=a^{xn+yk}=\underbrace{a^{xn}}_{(a^n)^x=e}\cdot a^{yk}=(a^k)^y\in\langle a^k\rangle,$$
+و در نتیجه $\langle a^d\rangle\subseteq\langle a^k\rangle$. از دو شمول: $\langle a^d\rangle=\langle a^k\rangle$.</p>
+<p><b>ثانیاً.</b> ابتدا ادعا می‌کنیم $O(a^d)=\dfrac nd$.
+چون $d\mid n$، عدد $\frac nd$ طبیعی است و
+$$(a^d)^{n/d}=a^n=e.$$
+از طرفی $\frac nd$ کوچک‌ترین عدد طبیعی با این خاصیت است: اگر $1\le i\lt \frac nd$، آنگاه $1\le id\lt n$ و چون $O(a)=n$، $a^{id}\neq e$، یعنی $(a^d)^i\neq e$. پس $O(a^d)=\frac nd$.</p>
+<p>حال با قضیه‌ی ۱ (د) و قسمت اول:
+$$O(a^k)=|\langle a^k\rangle|=|\langle a^d\rangle|=O(a^d)=\frac nd.$$ <span class="qed">∎</span></p>
+</div></details>
+</div>
+<figure class="fig">
+<div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center">
+<div style="text-align:center"><div id="clk12"></div><div style="font-size:.85em">$\langle 8\rangle$ در $\mathbb{Z}_{12}$</div></div>
+<div style="text-align:center"><div id="clk12b"></div><div style="font-size:.85em">$\langle 4\rangle$ در $\mathbb{Z}_{12}$</div></div>
+</div>
+<figcaption>در $\mathbb{Z}_{12}$ با $a=1$ و $k=8$: $d=(12,8)=4$. مضرب‌های ۸ ($8\to4\to0$) و مضرب‌های ۴ ($4\to8\to0$) همان سه خانه را روشن می‌کنند: $\langle 8\rangle=\langle 4\rangle=\{0,4,8\}$ و $O(8)=12/4=3$. فقط جهت پیمایش فرق دارد.</figcaption>
+</figure>
+<div class="box thm"><div class="bt">🏛 نتیجه</div>
+<p>برای هر $a\in G$ و هر $k\in\mathbb{Z}$ با $k\neq 0$:</p>
+$$O(a)\lt \infty\iff O(a^k)\lt \infty,\qquad\text{and if } O(a)=n:\quad O(a^k)=\frac{O(a)}{(k,O(a))}=\frac{n}{(k,n)}.$$
+<details class="proof"><summary>اثبات</summary><div class="inner">
+<p>(⇐) اگر $O(a^k)=m\lt \infty$ آنگاه $a^{km}=(a^k)^m=e$ و چون $k\neq0$، $km\neq0$؛ پس $a^{|km|}=e$ با $|km|\in\mathbb{N}$ و $O(a)\lt \infty$.</p>
+<p>(⇒) اگر $O(a)=n$، طبق قضیه‌ی ۲، $O(a^k)=\frac{n}{(k,n)}\lt \infty$. <span class="qed">∎</span></p>
+<p><i>چرا $k\neq0$؟</i> چون $a^0=e$ همیشه مرتبه‌ی ۱ دارد، حتی اگر $O(a)=\infty$ (مثلاً $a=1\in\mathbb{Z}$). جزوه این را «برای هر $k$» نوشته؛ در اثبات قسمت ⇐ عملاً از $k\neq0$ استفاده شده است.</p>
+</div></details>
+</div>
+</section>
+
+<!-- ============ 7 ============ -->
+<section id="s7"><h2><span class="num">۷</span> گروه متناهی ⇒ مرتبه‌ها متناهی (ولی نه برعکس)</h2>
+<div class="box thm"><div class="bt">🏛 نکته (جزوه)</div>
+<p>اگر گروه $G$ متناهی باشد، مرتبه‌ی تمام عناصر $G$ متناهی است.</p>
+<details class="proof"><summary>اثبات</summary><div class="inner">
+<p>فرض کنیم $a\in G$ و $O(a)=\infty$. طبق قضیه‌ی ۱ (د)، $|\langle a\rangle|=\infty$. اما $\langle a\rangle\le G$ و $G$ متناهی است، پس $|\langle a\rangle|\le|G|\lt \infty$. ✗ تناقض. پس $O(a)\lt \infty$ (و در واقع $O(a)\le|G|$). <span class="qed">∎</span></p>
+</div></details>
+</div>
+<div class="box warn"><div class="bt">⚠ عکس آن درست نیست — مثال نقض (جزوه)</div>
+<p>گروه $G=\mathbb{Z}_2\times\mathbb{Z}_2\times\cdots=\prod_{i\in\mathbb{N}}\mathbb{Z}_2$ را در نظر بگیر: اعضایش دنباله‌های صفر و یکی $\{a_i\}_{i\in\mathbb{N}}$ هستند.</p>
+<ul>
+<li><b>نامتناهی است:</b> مثلاً دنباله‌هایی که فقط در جای $m$ام یک دارند ($m=1,2,3,\dots$) بی‌نهایت عضو متمایزند.</li>
+<li><b>هر عضو مرتبه‌ی متناهی دارد:</b> در $\mathbb{Z}_2$، $a_i+a_i=0$؛ پس
+$$\{a_i\}_{i\in\mathbb{N}}+\{a_i\}_{i\in\mathbb{N}}=\{a_i+a_i\}_{i\in\mathbb{N}}=\{0\}_{i\in\mathbb{N}}.$$
+پس هر عضو مرتبه‌ی ۱ (فقط خنثی) یا ۲ دارد.</li>
+</ul>
+<p>پس «همه‌ی مرتبه‌ها متناهی‌اند» ⇏ «گروه متناهی است».</p>
+</div>
+</section>
+
+<!-- ============ 8 ============ -->
+<section id="s8"><h2><span class="num">۸</span> جعبه‌ابزار اثبات</h2>
+<div class="box tech"><div class="bt">🧰 دستور ۱: برای نشان دادن $O(a)=n$</div>
+<ol><li>نشان بده $a^n=e$.</li><li>نشان بده به‌ازای هر $1\le m\lt n$، $a^m\neq e$ (یا: اگر $a^m=e$ آنگاه $n\mid m$، که همان کار را می‌کند).</li></ol>
+<p><i>جمله‌ی شروع:</i> «ابتدا نشان می‌دهیم $a^n=e$. سپس فرض کنیم $m\in\mathbb{N}$ و $a^m=e$؛ ثابت می‌کنیم $m\ge n$.»</p>
+</div>
+<div class="box tech"><div class="bt">🧰 دستور ۲: برای نشان دادن «$O(x)=O(y)$»</div>
+<p>نشان بده به‌ازای هر $n\in\mathbb{N}$: $x^n=e\iff y^n=e$. آنگاه مجموعه‌ی توان‌هایی که $e$ می‌دهند یکی است و هر دو حالت متناهی/نامتناهی با هم پوشش داده می‌شوند. ابزار پرکاربرد: $(aba^{-1})^n=ab^na^{-1}$.</p>
+</div>
+<div class="box tech"><div class="bt">🧰 دستور ۳: «$a^m=e$ ⇒ $O(a)\mid m$»</div>
+<p>هر وقت یک توانِ $e$ پیدا کردی، فوراً بنویس «پس طبق قضیه‌ی ۱ (الف)، $O(a)\mid m$». این اطلاعات زیادی می‌دهد: مثلاً اگر $a^{31}=e$ و $a\neq e$ آنگاه $O(a)=31$ (چون ۳۱ اول است).</p>
+</div>
+<div class="box tech"><div class="bt">🧰 دستور ۴: محاسبه‌ی مرتبه‌ی $a^k$</div>
+<p>$O(a^k)=\dfrac{O(a)}{(O(a),k)}$. مثال: در $\mathbb{Z}_{12}$، $O(9)=\frac{12}{(12,9)}=\frac{12}{3}=4$.</p>
+</div>
+<div class="box tech"><div class="bt">🧰 دستور ۵: برای رد یک ادعای «همیشه درست»</div>
+<p>یک مثال نقض مشخص بساز و همه‌ی عددها را حساب کن. جعبه‌ی مثال‌های این جلسه: $(\mathbb{Z},+)$ (عضو ناصفر مرتبه‌ی $\infty$)، ماتریس‌های $2\times2$ مثل $\begin{pmatrix}0&-1\\1&0\end{pmatrix}$ (مرتبه ۴) و $\begin{pmatrix}1&1\\0&1\end{pmatrix}$ (مرتبه $\infty$)، و $\prod_{i\in\mathbb{N}}\mathbb{Z}_2$.</p>
+</div>
+<div class="box tech"><div class="bt">🧰 دستور ۶: برای کار با حاصل‌ضرب مستقیم</div>
+<p>همیشه «مؤلفه‌به‌مؤلفه» فکر کن: $(g_1,\dots,g_n)^m=(g_1^m,\dots,g_n^m)$ و این برابر خنثی است اگر و فقط اگر هر مؤلفه خنثی باشد.</p>
+</div>
+</section>
+
+<!-- ============ 9 ============ -->
+<section id="s9"><h2><span class="num">۹</span> مسئله‌های حل‌شده</h2>
+<p>سه مسئله‌ی اول دقیقاً تمرین‌های آخر جزوه‌اند. بعد چند مسئله‌ی امتحانی دیگر روی همین مطالب آمده است.</p>
+
+<div class="problem"><div class="pt">تمرین کلاس ۱ <span class="lvl mid">متوسط</span> <span class="tag exam">جزوه</span></div>
+<p>«فرض کنیم $G$ گروهی است متناهی. $S$ و $T$ دو زیرمجموعه از $G$ هستند به‌طوری که $|S|+|T|\gt |G|$. ثابت کنید $G=ST$.»</p>
+<p>(منظور از $ST$ مجموعه‌ی $\{st\mid s\in S,\ t\in T\}$ است.)</p>
+<p class="hint">💡 ایده: برای یک $g$ دلخواه، مجموعه‌ی $gT^{-1}=\{gt^{-1}\mid t\in T\}$ را بساز. هم‌اندازه‌ی $T$ است؛ پس با $S$ نمی‌تواند جدا باشد (اصل لانه‌ی کبوتری).</p>
+<figure class="fig">
+<svg viewBox="0 0 340 170" width="100%" style="max-width:340px" role="img" aria-label="دو مجموعه که باید هم‌پوشانی داشته باشند">
+  <rect x="15" y="15" width="310" height="130" rx="16" fill="var(--paper)" stroke="var(--ink-3)" stroke-width="2"/>
+  <text x="30" y="38" font-size="14" fill="var(--ink-2)">G</text>
+  <ellipse cx="135" cy="82" rx="95" ry="50" fill="var(--sky)" opacity=".22" stroke="var(--sky)" stroke-width="2"/>
+  <ellipse cx="215" cy="82" rx="90" ry="48" fill="var(--rose)" opacity=".22" stroke="var(--rose)" stroke-width="2"/>
+  <text x="85" y="86" font-size="14" text-anchor="middle" fill="var(--sky)">S</text>
+  <text x="268" y="86" font-size="14" text-anchor="middle" fill="var(--rose)">gT⁻¹</text>
+  <circle cx="175" cy="82" r="6" fill="var(--accent)"/><text x="175" y="70" font-size="12" text-anchor="middle" fill="var(--accent)">s = g t⁻¹</text>
+  <text x="170" y="162" font-size="12" text-anchor="middle" fill="var(--ink-2)">|S|+|gT⁻¹| &gt; |G| ⇒ حتماً هم‌پوشانی دارند</text>
+</svg>
+<figcaption>دو مجموعه با مجموع اندازه‌ی بیشتر از $|G|$ داخل $G$ جا نمی‌شوند مگر اینکه اشتراک داشته باشند.</figcaption>
+</figure>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step"><b>شمول ساده.</b> چون $S,T\subseteq G$ و $G$ تحت ضرب بسته است، $ST\subseteq G$. پس کافی است نشان دهیم $G\subseteq ST$.</div>
+<div class="step">فرض کنیم $g\in G$ دلخواه باشد. تعریف می‌کنیم $gT^{-1}=\{gt^{-1}\mid t\in T\}\subseteq G$.</div>
+<div class="step"><b>$|gT^{-1}|=|T|$.</b> تابع $T\to gT^{-1}$ با ضابطه‌ی $t\mapsto gt^{-1}$ پوشاست (طبق تعریف) و یک‌به‌یک است: اگر $gt_1^{-1}=gt_2^{-1}$ آنگاه با حذف $g$ از چپ $t_1^{-1}=t_2^{-1}$ و با وارون گرفتن $t_1=t_2$.</div>
+<div class="step"><b>اشتراک ناتهی است.</b> اگر $S\cap gT^{-1}=\varnothing$، چون هر دو زیرمجموعه‌ی $G$ هستند:
+$$|G|\ \ge\ |S\cup gT^{-1}|=|S|+|gT^{-1}|=|S|+|T|\gt |G|,$$
+که تناقض است. پس عضوی مثل $s\in S\cap gT^{-1}$ وجود دارد.</div>
+<div class="step">چون $s\in gT^{-1}$، عضو $t\in T$ هست که $s=gt^{-1}$. با ضرب از راست در $t$: $g=st$ که $s\in S$ و $t\in T$. پس $g\in ST$.</div>
+<div class="step">چون $g$ دلخواه بود، $G\subseteq ST$ و همراه با گام ۱، $G=ST$. $\blacksquare$</div>
+</div></div></details>
+</div>
+
+<div class="problem"><div class="pt">تمرین کلاس ۲ <span class="lvl hard">سخت</span> <span class="tag exam">جزوه</span></div>
+<p>«مرکز $SL_n(\mathbb{R})$ و $GL_n(\mathbb{R})$ را بیابید.» ($n\ge2$؛ $GL_n(\mathbb{R})$ ماتریس‌های وارون‌پذیر و $SL_n(\mathbb{R})=\{A\in GL_n(\mathbb{R})\mid\det A=1\}$.)</p>
+<p class="hint">💡 ایده: اگر $A$ با همه جابه‌جا شود، با چند ماتریس ساده‌ی خاص هم جابه‌جا می‌شود. ماتریس‌های $I+E_{ij}$ ($i\neq j$) هم در $SL_n$ هستند و هم $A$ را مجبور می‌کنند اسکالر باشد. جواب: $Z(GL_n(\mathbb{R}))=\{\lambda I\mid\lambda\neq0\}$ و $Z(SL_n(\mathbb{R}))=\{I\}$ اگر $n$ فرد، $\{I,-I\}$ اگر $n$ زوج.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step"><b>نماد.</b> $E_{ij}$ ماتریسی است که درایه‌ی $(i,j)$ آن ۱ و بقیه صفرند. برای $i\neq j$ قرار می‌دهیم $U_{ij}=I+E_{ij}$. این ماتریس بالا/پایین‌مثلثی با قطر ۱ است، پس $\det U_{ij}=1$ و $U_{ij}\in SL_n(\mathbb{R})\subseteq GL_n(\mathbb{R})$.</div>
+<div class="step"><b>محاسبه‌ی کلیدی.</b> برای $A=(a_{rs})$:
+$$(AE_{ij})_{rs}=a_{ri}\,\delta_{js},\qquad (E_{ij}A)_{rs}=\delta_{ri}\,a_{js}.$$
+یعنی $AE_{ij}$ فقط ستون $j$ام غیرصفر دارد که برابر ستون $i$ام $A$ است، و $E_{ij}A$ فقط سطر $i$ام غیرصفر دارد که برابر سطر $j$ام $A$ است.</div>
+<div class="step"><b>اگر $A$ با همه‌ی $U_{ij}$ جابه‌جا شود، اسکالر است.</b> $AU_{ij}=U_{ij}A\iff A+AE_{ij}=A+E_{ij}A\iff AE_{ij}=E_{ij}A$. درایه‌ی $(r,j)$ با $r\neq i$ را مقایسه کن: $a_{ri}=0$. پس در ستون $i$ام همه‌ی درایه‌ها جز $a_{ii}$ صفرند. درایه‌ی $(i,j)$ را مقایسه کن: $a_{ii}=a_{jj}$. چون این برای هر $i\neq j$ برقرار است، $A$ قطری است و همه‌ی درایه‌های قطری‌اش برابرند: $A=\lambda I$.</div>
+<div class="step"><b>مرکز $GL_n(\mathbb{R})$.</b> اگر $A\in Z(GL_n(\mathbb{R}))$، با همه‌ی $U_{ij}\in GL_n(\mathbb{R})$ جابه‌جا می‌شود، پس $A=\lambda I$ و چون وارون‌پذیر است $\lambda\neq0$. برعکس، $\lambda I$ با هر ماتریس جابه‌جا می‌شود: $(\lambda I)B=\lambda B=B(\lambda I)$. پس
+$$Z(GL_n(\mathbb{R}))=\{\lambda I\mid \lambda\in\mathbb{R},\ \lambda\neq0\}.$$</div>
+<div class="step"><b>مرکز $SL_n(\mathbb{R})$.</b> اگر $A\in Z(SL_n(\mathbb{R}))$، با همه‌ی $U_{ij}$ جابه‌جاست (چون $U_{ij}\in SL_n$)، پس $A=\lambda I$؛ و $\det A=\lambda^n=1$. برعکس هر $\lambda I$ با $\lambda^n=1$ در $SL_n$ است و با همه جابه‌جا می‌شود. پس $Z(SL_n(\mathbb{R}))=\{\lambda I\mid\lambda\in\mathbb{R},\ \lambda^n=1\}$.</div>
+<div class="step"><b>حل $\lambda^n=1$ در اعداد حقیقی.</b> $|\lambda|^n=1$ پس $|\lambda|=1$ یعنی $\lambda=\pm1$. $\lambda=1$ همیشه جواب است؛ $\lambda=-1$ فقط وقتی $(-1)^n=1$ یعنی $n$ زوج. نتیجه:
+$$Z(SL_n(\mathbb{R}))=\begin{cases}\{I\} & n\ \text{odd}\\ \{I,-I\} & n\ \text{even}\end{cases}$$
+یعنی برای $n$ فرد فقط $I$ و برای $n$ زوج $\{I,-I\}$. نکته: $Z(SL_n(\mathbb{R}))=Z(GL_n(\mathbb{R}))\cap SL_n(\mathbb{R})$. $\blacksquare$</div>
+</div></div></details>
+</div>
+
+<div class="problem"><div class="pt">تمرین کلاس ۳ <span class="lvl hard">سخت</span> <span class="tag exam">جزوه</span></div>
+<p>«فرض کنید $a$ و $b$ اعضای گروه $G$ هستند.<br>
+الف) اگر $O(a)\lt \infty$ و $O(b)\lt \infty$، آیا $O(ab)\lt \infty$؟<br>
+ب) اگر $O(ab)\lt \infty$ و $O(ba)\lt \infty$، آیا $O(a),O(b)\lt \infty$؟<br>
+ج) اگر $O(a)$ و $O(ab)\lt \infty$، آیا $O(b)\lt \infty$؟»</p>
+<p class="hint">💡 ایده: جواب هر سه «نه، در حالت کلی» است و باید مثال نقض داد. ابزار: دو ماتریس $A=\begin{pmatrix}0&-1\\1&0\end{pmatrix}$ (مرتبه ۴) و $B=\begin{pmatrix}0&1\\-1&-1\end{pmatrix}$ (مرتبه ۳) در $GL_2(\mathbb{R})$ که حاصل‌ضربشان $\begin{pmatrix}1&1\\0&1\end{pmatrix}$ مرتبه‌ی نامتناهی دارد. اما در گروه‌های آبلی (الف) و (ج) درست‌اند.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step"><b>محاسبه‌ی مرتبه‌ی $A$.</b> $A^2=\begin{pmatrix}0&-1\\1&0\end{pmatrix}^2=\begin{pmatrix}-1&0\\0&-1\end{pmatrix}=-I$، پس $A^3=-A\neq I$، $A^2\neq I$، $A\neq I$ و $A^4=(-I)^2=I$. پس $O(A)=4$.</div>
+<div class="step"><b>محاسبه‌ی مرتبه‌ی $B$.</b>
+$$B^2=\begin{pmatrix}0&1\\-1&-1\end{pmatrix}\begin{pmatrix}0&1\\-1&-1\end{pmatrix}=\begin{pmatrix}-1&-1\\1&0\end{pmatrix},\quad B^3=B^2B=\begin{pmatrix}-1&-1\\1&0\end{pmatrix}\begin{pmatrix}0&1\\-1&-1\end{pmatrix}=\begin{pmatrix}1&0\\0&1\end{pmatrix}.$$
+و $B,B^2\neq I$. پس $O(B)=3$.</div>
+<div class="step"><b>حاصل‌ضرب.</b>
+$$AB=\begin{pmatrix}0&-1\\1&0\end{pmatrix}\begin{pmatrix}0&1\\-1&-1\end{pmatrix}=\begin{pmatrix}1&1\\0&1\end{pmatrix}=:C.$$
+با استقرا $C^m=\begin{pmatrix}1&m\\0&1\end{pmatrix}$ (چون $C^{m}C=\begin{pmatrix}1&m\\0&1\end{pmatrix}\begin{pmatrix}1&1\\0&1\end{pmatrix}=\begin{pmatrix}1&m+1\\0&1\end{pmatrix}$). برای $m\in\mathbb{N}$ درایه‌ی بالا-راست $m\neq0$ است، پس $C^m\neq I$ و $O(C)=\infty$.</div>
+<div class="step"><b>جواب (الف): خیر.</b> با $a=A$ و $b=B$ در $G=GL_2(\mathbb{R})$: $O(a)=4$ و $O(b)=3$ متناهی‌اند، اما $O(ab)=\infty$.<br><i>تذکر:</i> اگر $ab=ba$ جواب مثبت است: با $m=O(a)$ و $n=O(b)$، $(ab)^{mn}=a^{mn}b^{mn}=(a^m)^n(b^n)^m=e$، پس $O(ab)\le mn\lt \infty$.</div>
+<div class="step"><b>جواب (ب): خیر.</b> در $G=(\mathbb{Z},+)$ بگیر $a=1$ و $b=-1$. آنگاه $a+b=b+a=0$ و $O(0)=1\lt \infty$؛ اما $O(1)=O(-1)=\infty$.<br><i>توجه:</i> طبق گزاره‌ی ۴ همیشه $O(ab)=O(ba)$، پس شرط «$O(ba)\lt \infty$» اطلاعات تازه‌ای نمی‌دهد.</div>
+<div class="step"><b>جواب (ج): خیر.</b> قرار بده $a=A^{-1}=\begin{pmatrix}0&1\\-1&0\end{pmatrix}$ و $b=AB=C=\begin{pmatrix}1&1\\0&1\end{pmatrix}$. آنگاه $O(a)=O(A)=4$ (گزاره‌ی ۲) و $ab=A^{-1}AB=B$ با $O(ab)=3$، ولی $O(b)=O(C)=\infty$.<br>(مستقیم هم بررسی کن: $\begin{pmatrix}0&1\\-1&0\end{pmatrix}\begin{pmatrix}1&1\\0&1\end{pmatrix}=\begin{pmatrix}0&1\\-1&-1\end{pmatrix}=B$.)</div>
+<div class="step"><b>اگر $G$ آبلی باشد (ج) درست است:</b> $b=a^{-1}(ab)$ و $a^{-1}$ و $ab$ جابه‌جا می‌شوند و هر دو مرتبه‌ی متناهی دارند ($O(a^{-1})=O(a)$)، پس طبق تذکر گام ۴، $O(b)\lt \infty$. ولی (ب) حتی در گروه آبلی $\mathbb{Z}$ غلط است. $\blacksquare$</div>
+</div></div></details>
+</div>
+
+<div class="problem"><div class="pt">مسئله ۴ <span class="lvl mid">متوسط</span> <span class="tag">کتاب: گزاره‌ی ۴.۹</span></div>
+<p>فرض کنید $G_1,G_2$ گروه باشند و $(a,b)\in G_1\times G_2$. ثابت کنید اگر $O(a)$ یا $O(b)$ نامتناهی باشد، $O(a,b)=\infty$؛ و اگر $O(a)=m$ و $O(b)=n$ متناهی باشند، $O(a,b)=[m,n]$ (ک.م.م). سپس مرتبه‌ی اعضای $\mathbb{Z}_2\times\mathbb{Z}_3$ و $\mathbb{Z}_2\times\mathbb{Z}_2$ را بیابید.</p>
+<p class="hint">💡 ایده: $(a,b)^t=(a^t,b^t)=(e_1,e_2)$ یعنی $a^t=e_1$ و $b^t=e_2$ هر دو؛ یعنی $m\mid t$ و $n\mid t$.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step">به‌ازای هر $t\in\mathbb{N}$: $(a,b)^t=(a^t,b^t)$، پس $(a,b)^t=(e_1,e_2)\iff a^t=e_1$ و $b^t=e_2$.</div>
+<div class="step"><b>حالت نامتناهی.</b> اگر $O(a,b)=t\lt \infty$ آنگاه $a^t=e_1$ و $b^t=e_2$، پس هر دو مرتبه متناهی‌اند. با عکس نقیض: اگر یکی نامتناهی باشد، $O(a,b)=\infty$.</div>
+<div class="step"><b>حالت متناهی.</b> طبق قضیه‌ی ۱ (الف): $a^t=e_1\iff m\mid t$ و $b^t=e_2\iff n\mid t$. پس $(a,b)^t=e\iff m\mid t,\ n\mid t\iff [m,n]\mid t$.</div>
+<div class="step">کوچک‌ترین عدد طبیعی که بر $[m,n]$ بخش‌پذیر است خود $[m,n]$ است؛ پس $O(a,b)=[m,n]$.</div>
+<div class="step"><b>$\mathbb{Z}_2\times\mathbb{Z}_3$:</b> $O(0,0)=1$، $O(1,0)=2$، $O(0,1)=O(0,2)=3$، $O(1,1)=O(1,2)=[2,3]=6$. چون عضوی از مرتبه‌ی ۶ $=|\mathbb{Z}_2\times\mathbb{Z}_3|$ دارد، این گروه دوری است: $\langle(1,1)\rangle=\mathbb{Z}_2\times\mathbb{Z}_3$.</div>
+<div class="step"><b>$\mathbb{Z}_2\times\mathbb{Z}_2$:</b> $O(0,0)=1$ و سه عضو دیگر مرتبه‌ی $[1,2]$ یا $[2,2]$ یعنی ۲ دارند. هیچ عضوی از مرتبه‌ی ۴ ندارد، پس دوری نیست (این همان $K_4$ است). $\blacksquare$</div>
+</div></div></details>
+</div>
+
+<div class="problem"><div class="pt">مسئله ۵ <span class="lvl">ساده</span></div>
+<p>در $\mathbb{Z}_{12}$ مرتبه‌ی همه‌ی اعضا را با فرمول قضیه‌ی ۲ پیدا کنید و نشان دهید $\langle 8\rangle=\langle 4\rangle$ و $\langle 9\rangle=\langle 3\rangle$. کدام اعضا مولد $\mathbb{Z}_{12}$ هستند؟</p>
+<p class="hint">💡 ایده: $a=1$ مرتبه‌ی ۱۲ دارد و $k=k\cdot1=a^k$ (به زبان جمعی). پس $O(k)=12/(12,k)$ و $\langle k\rangle=\langle(12,k)\rangle$.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step">در $\mathbb{Z}_{12}$، $O(1)=12$ و هر $k$ همان $k\cdot 1$ است. طبق قضیه‌ی ۲: $O(k)=\dfrac{12}{(12,k)}$.</div>
+<div class="step">جدول:
+<div class="tablewrap"><table><tr><th>$k$</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th><th>11</th></tr>
+<tr><th>$(12,k)$</th><td>12</td><td>1</td><td>2</td><td>3</td><td>4</td><td>1</td><td>6</td><td>1</td><td>4</td><td>3</td><td>2</td><td>1</td></tr>
+<tr><th>$O(k)$</th><td>1</td><td>12</td><td>6</td><td>4</td><td>3</td><td>12</td><td>2</td><td>12</td><td>3</td><td>4</td><td>6</td><td>12</td></tr></table></div></div>
+<div class="step">$(12,8)=4$ پس طبق قضیه‌ی ۲، $\langle 8\rangle=\langle4\rangle=\{0,4,8\}$. همچنین $(12,9)=3$ پس $\langle9\rangle=\langle3\rangle=\{0,3,6,9\}$.</div>
+<div class="step">$k$ مولد است اگر و فقط اگر $|\langle k\rangle|=O(k)=12$ یعنی $(12,k)=1$: مولدها $1,5,7,11$ هستند. $\blacksquare$</div>
+</div></div></details>
+</div>
+
+<div class="problem"><div class="pt">مسئله ۶ <span class="lvl mid">متوسط</span> <span class="tag">کتاب: گزاره‌ی ۲.۵</span></div>
+<p>فرض کنید $a,b\in G$، $ab=ba$، $O(a)=m$، $O(b)=n$ و $(m,n)=1$. ثابت کنید $O(ab)=mn$.</p>
+<p class="hint">💡 ایده: $(ab)^{mn}=e$ ساده است. برای کوچک‌ترین بودن: اگر $(ab)^t=e$ آنگاه $a^t=b^{-t}$ عضوی است که در هر دو $\langle a\rangle$ و $\langle b\rangle$ قرار دارد؛ مرتبه‌اش هم $m$ را می‌شمارد هم $n$ را.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step">چون $ab=ba$، $(ab)^t=a^tb^t$ برای هر $t$. پس $(ab)^{mn}=(a^m)^n(b^n)^m=e$.</div>
+<div class="step">فرض کنیم $t\in\mathbb{N}$ و $(ab)^t=e$. آنگاه $a^tb^t=e$ و $a^t=(b^t)^{-1}$. قرار بده $c=a^t$. طبق گزاره‌ی ۲، $O(c)=O(b^t)$.</div>
+<div class="step">$c^m=(a^m)^t=e$ پس $O(c)\mid m$؛ و $(b^t)^n=(b^n)^t=e$ پس $O(b^t)\mid n$. پس $O(c)$ هم $m$ و هم $n$ را می‌شمارد و چون $(m,n)=1$، $O(c)=1$ یعنی $a^t=e$ و $b^t=e$.</div>
+<div class="step">طبق قضیه‌ی ۱ (الف): $m\mid t$ و $n\mid t$؛ چون $(m,n)=1$، $mn\mid t$، پس $t\ge mn$.</div>
+<div class="step">بنابراین $mn$ کوچک‌ترین عدد طبیعی با $(ab)^{mn}=e$ است: $O(ab)=mn$. $\blacksquare$</div>
+</div></div></details>
+</div>
+
+<div class="problem"><div class="pt">مسئله ۷ <span class="lvl mid">متوسط</span></div>
+<p>فرض کنید $O(a)=n$ و $k\in\mathbb{Z}$. ثابت کنید $\langle a^k\rangle=\langle a\rangle$ (یعنی $a^k$ هم مولد $\langle a\rangle$ است) اگر و فقط اگر $(n,k)=1$. سپس نشان دهید اگر $a^{20}=e$ و $a^{12}=e$ آنگاه $a^4=e$.</p>
+<p class="hint">💡 ایده: هر دو قسمت مستقیماً از قضیه‌ی ۱ و ۲ درمی‌آیند: اندازه‌ها را مقایسه کن، و «$O(a)$ هر توانِ $e$ را می‌شمارد».</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step">$\langle a^k\rangle\subseteq\langle a\rangle$ همیشه. چون هر دو متناهی‌اند، تساوی برقرار است اگر و فقط اگر اندازه‌ها برابر باشند: $|\langle a^k\rangle|=n$.</div>
+<div class="step">طبق قضیه‌ی ۱ (د) و قضیه‌ی ۲: $|\langle a^k\rangle|=O(a^k)=\frac{n}{(n,k)}$. این برابر $n$ است اگر و فقط اگر $(n,k)=1$.</div>
+<div class="step"><b>قسمت دوم.</b> فرض کنیم $O(a)=m$ (متناهی است چون $a^{12}=e$). طبق قضیه‌ی ۱ (الف)، $m\mid 20$ و $m\mid 12$؛ پس $m\mid(20,12)=4$.</div>
+<div class="step">پس $4=mq$ برای یک $q\in\mathbb{N}$ و $a^4=(a^m)^q=e$. $\blacksquare$ (به‌طور کلی: $a^r=e$ و $a^s=e$ ⇒ $a^{(r,s)}=e$.)</div>
+</div></div></details>
+</div>
+</section>
+
+<!-- ============ 10 ============ -->
+<section id="s10"><h2><span class="num">۱۰</span> دام‌های رایج</h2>
+<div class="box warn"><div class="bt">⚠ این اشتباه‌ها را نکن</div>
+<ul>
+<li><b>«$a^{12}=e$ پس $O(a)=12$».</b> غلط! فقط می‌توان گفت $O(a)\mid 12$. باید «کوچک‌ترین» بودن را جدا ثابت کنی.</li>
+<li><b>«$O(ab)=O(a)O(b)$» یا حتی «$O(ab)$ متناهی است».</b> بدون جابه‌جایی و شرط $(m,n)=1$ غلط است؛ تمرین کلاس ۳ (الف) را ببین ($4$ و $3$ ولی $\infty$).</li>
+<li><b>در اتحاد بزو $x,y$ طبیعی نیستند.</b> $xn+yk=d$ با $x,y\in\mathbb{Z}$ (معمولاً یکی منفی).</li>
+<li><b>فراموش کردن $k\neq0$</b> در «$O(a)\lt \infty\iff O(a^k)\lt \infty$»: $a^0=e$ همیشه مرتبه‌ی ۱ دارد.</li>
+<li><b>«همه‌ی مرتبه‌ها متناهی ⇒ گروه متناهی».</b> غلط؛ $\prod_{i\in\mathbb{N}}\mathbb{Z}_2$.</li>
+<li><b>قاطی کردن $O(a)$ و $|G|$.</b> $O(a)=|\langle a\rangle|$، نه $|G|$. فقط وقتی $G$ دوری و $a$ مولد باشد برابرند.</li>
+<li><b>در حاصل‌ضرب مستقیم، مرتبه حاصل‌ضرب مرتبه‌هاست.</b> غلط؛ ک.م.م است: در $\mathbb{Z}_2\times\mathbb{Z}_2$، $O(1,1)=2$ نه ۴.</li>
+<li><b>نماد جمعی:</b> در $\mathbb{Z}_n$، «$a^k$» یعنی $ka$ و «$e$» یعنی $0$. $O(0)=1$، نه صفر.</li>
+</ul></div>
+</section>
+
+<!-- ============ 11 ============ -->
+<section id="s11"><h2><span class="num">۱۱</span> تمرین تشریحی</h2>
+<p>این تمرین‌ها از مسائل فصل ۵ (و دو مسئله از فصل ۹) کتاب دکتر پورنکی‌اند که مستقیماً به مطالب این جلسه مربوط‌اند. اول خودت تلاش کن، بعد راهنما و سپس راه‌حل را باز کن. (مسئله‌های ۱ و ۲ فصل ۵ همان گزاره‌های ۳ و ۴ این صفحه‌اند.)</p>
+
+<div class="problem"><div class="pt">تمرین ۱ <span class="lvl mid">متوسط</span> <span class="tag">کتاب فصل ۵، مسئله‌ی ۳</span></div>
+<p>فرض کنید $a\in G$ تنها عضو مرتبه‌ی $n$ در $G$ باشد. ثابت کنید $a\in Z(G)$. همچنین نشان دهید اگر $a\neq e$ آنگاه $n=2$.</p>
+<details><summary>راهنما</summary><div class="inner"><p>مزدوج‌های $a$ و وارون $a$ هم مرتبه‌ی $n$ دارند (گزاره‌های ۲ و ۳). یکتایی را به کار ببر.</p></div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+<p>فرض کنیم $b\in G$ دلخواه. طبق گزاره‌ی ۳، $O(bab^{-1})=O(a)=n$. چون $a$ تنها عضو مرتبه‌ی $n$ است، $bab^{-1}=a$، یعنی $ba=ab$. چون $b$ دلخواه بود، $a\in Z(G)$.</p>
+<p>طبق گزاره‌ی ۲، $O(a^{-1})=n$؛ پس باز به خاطر یکتایی $a^{-1}=a$ یعنی $a^2=e$. پس $n=O(a)\mid 2$، یعنی $n\in\{1,2\}$. اگر $a\neq e$ آنگاه $n\neq1$ (فقط $e$ مرتبه‌ی ۱ دارد)، پس $n=2$. <span class="qed">∎</span></p>
+</div></details>
+</div>
+
+<div class="problem"><div class="pt">تمرین ۲ <span class="lvl hard">سخت</span> <span class="tag">کتاب فصل ۵، مسئله‌ی ۴</span></div>
+<p>فرض کنید $a,b\in G$، $a^5=e$ و $aba^{-1}=b^2$. مرتبه‌ی $b$ را محاسبه کنید.</p>
+<details><summary>راهنما</summary><div class="inner"><p>با استقرا نشان بده $a^kba^{-k}=b^{2^k}$. با $k=5$ به $b=b^{32}$ می‌رسی. از $(xyx^{-1})^m=xy^mx^{-1}$ استفاده کن.</p></div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+<p><b>ادعا:</b> برای هر $k\ge1$، $a^kba^{-k}=b^{2^k}$. برای $k=1$ فرض مسئله است. اگر برای $k$ درست باشد:
+$$a^{k+1}ba^{-(k+1)}=a\big(a^kba^{-k}\big)a^{-1}=ab^{2^k}a^{-1}=(aba^{-1})^{2^k}=(b^2)^{2^k}=b^{2^{k+1}},$$
+که گام سوم همان اتحاد $(aba^{-1})^m=ab^ma^{-1}$ (اثبات گزاره‌ی ۳) است.</p>
+<p>با $k=5$ و $a^5=e$: $b=ebe=a^5ba^{-5}=b^{32}$. پس $b^{31}=e$ و طبق قضیه‌ی ۱ (الف)، $O(b)\mid 31$. چون ۳۱ اول است، $O(b)=1$ یا $O(b)=31$.</p>
+<p>هر دو ممکن‌اند: $b=e$ (با هر $a$) حالت اول را می‌دهد. برای حالت دوم، در گروه جایگشت‌های $\mathbb{Z}_{31}$ بگیر $a(x)=2x$ و $b(x)=x+1$؛ آنگاه $a^5(x)=32x=x$ و $aba^{-1}(x)=2(2^{-1}x+1)=x+2=b^2(x)$، و $O(b)=31$. پس جواب: $O(b)\in\{1,31\}$. <span class="qed">∎</span></p>
+</div></details>
+</div>
+
+<div class="problem"><div class="pt">تمرین ۳ <span class="lvl">ساده</span> <span class="tag">کتاب فصل ۵، مسئله‌ی ۵</span></div>
+<p>مرتبه‌ی اعضای $\begin{pmatrix}1&1\\0&1\end{pmatrix}$ و $\begin{pmatrix}0&-1\\1&0\end{pmatrix}$ از گروه $GL_2(\mathbb{R})$ را محاسبه کنید.</p>
+<details><summary>راهنما</summary><div class="inner"><p>چند توان اول را حساب کن و الگو را با استقرا ثابت کن.</p></div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+<p>$C=\begin{pmatrix}1&1\\0&1\end{pmatrix}$: با استقرا $C^m=\begin{pmatrix}1&m\\0&1\end{pmatrix}$ (گام استقرا در تمرین کلاس ۳ آمده). برای هر $m\in\mathbb{N}$، $C^m\neq I$؛ پس $O(C)=\infty$.</p>
+<p>$A=\begin{pmatrix}0&-1\\1&0\end{pmatrix}$: $A^2=-I$، $A^3=-A$، $A^4=I$ و $A,A^2,A^3\neq I$؛ پس $O(A)=4$. (از نظر هندسی، $A$ دوران ۹۰ درجه است.) <span class="qed">∎</span></p>
+</div></details>
+</div>
+
+<div class="problem"><div class="pt">تمرین ۴ <span class="lvl">ساده</span> <span class="tag">کتاب فصل ۵، مسئله‌ی ۶</span></div>
+<p>گروهی نامتناهی مثال بزنید که دقیقاً دو عضو مرتبه‌ی ۴ داشته باشد.</p>
+<details><summary>راهنما</summary><div class="inner"><p>$\mathbb{C}\setminus\{0\}$ با ضرب، یا $\mathbb{Z}\times\mathbb{Z}_4$ با مسئله‌ی ۴.</p></div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+<p><b>مثال ۱:</b> $G=\mathbb{C}\setminus\{0\}$ با ضرب (نامتناهی). اگر $O(z)=4$ آنگاه $z^4=1$ و $z^2\neq1$. ریشه‌های $z^4-1=(z^2-1)(z^2+1)$ عبارت‌اند از $\pm1,\pm i$؛ $\pm1$ در $z^2=1$ صدق می‌کنند. پس اعضای مرتبه‌ی ۴ دقیقاً $i$ و $-i$ هستند ($i^2=-1$، $i^3=-i$، $i^4=1$).</p>
+<p><b>مثال ۲:</b> $G=\mathbb{Z}\times\mathbb{Z}_4$. طبق مسئله‌ی ۴، اگر $x\neq0$، $O(x,y)=\infty$؛ و $O(0,y)=O(y)$. در $\mathbb{Z}_4$ اعضای مرتبه‌ی ۴ فقط $1,3$ هستند. پس دقیقاً $(0,1)$ و $(0,3)$. <span class="qed">∎</span></p>
+</div></details>
+</div>
+
+<div class="problem"><div class="pt">تمرین ۵ <span class="lvl mid">متوسط</span> <span class="tag">کتاب فصل ۵، مسئله‌ی ۷</span></div>
+<p>فرض کنید $G$ گروهی از مرتبه‌ی زوج باشد. ثابت کنید تعداد اعضای مرتبه‌ی ۲ در $G$ فرد است.</p>
+<details><summary>راهنما</summary><div class="inner"><p>هر عضو را با وارونش جفت کن. چه اعضایی با وارون خودشان برابرند؟</p></div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+<p>$x=x^{-1}\iff x^2=e\iff O(x)\in\{1,2\}$. پس اعضایی که با وارونشان برابرند دقیقاً $e$ و اعضای مرتبه‌ی ۲ هستند؛ تعداد اعضای مرتبه‌ی ۲ را $t$ بگیر.</p>
+<p>بقیه‌ی اعضا ($x\neq x^{-1}$) به جفت‌های دوعضوی $\{x,x^{-1}\}$ افراز می‌شوند (این جفت‌ها یا برابرند یا جدا، چون $(x^{-1})^{-1}=x$). اگر $s$ جفت باشد:
+$$|G|=1+t+2s.$$
+$|G|$ زوج است، پس $1+t$ زوج و $t$ فرد است. <span class="qed">∎</span> (بالاخص $G$ حداقل یک عضو مرتبه‌ی ۲ دارد.)</p>
+</div></details>
+</div>
+
+<div class="problem"><div class="pt">تمرین ۶ <span class="lvl mid">متوسط</span> <span class="tag">کتاب فصل ۵، مسئله‌ی ۸</span></div>
+<p>فرض کنید $G$ آبلی باشد. آیا مجموعه‌ی همه‌ی اعضای $G$ که مرتبه‌ی متناهی دارند زیرگروه است؟ اگر $G$ آبلی نباشد چطور؟</p>
+<details><summary>راهنما</summary><div class="inner"><p>آبلی: محک زیرگروه با $(ab^{-1})^{mn}$. ناآبلی: تمرین کلاس ۳ (الف).</p></div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+<p>قرار بده $T=\{a\in G\mid O(a)\lt \infty\}$.</p>
+<p><b>$G$ آبلی: بله.</b> $e\in T$. اگر $a,b\in T$ با $O(a)=m$ و $O(b)=n$، آنگاه $O(b^{-1})=n$ و چون $G$ آبلی است:
+$$(ab^{-1})^{mn}=a^{mn}(b^{-1})^{mn}=(a^m)^n\big((b^{-1})^n\big)^m=e,$$
+پس $ab^{-1}\in T$ و طبق محک زیرگروه، $T\le G$.</p>
+<p><b>$G$ ناآبلی: نه لزوماً.</b> در $GL_2(\mathbb{R})$، $A,B\in T$ (مرتبه‌های ۴ و ۳) ولی $AB=\begin{pmatrix}1&1\\0&1\end{pmatrix}\notin T$؛ پس $T$ تحت ضرب بسته نیست. <span class="qed">∎</span></p>
+</div></details>
+</div>
+
+<div class="problem"><div class="pt">تمرین ۷ <span class="lvl mid">متوسط</span> <span class="tag">کتاب فصل ۵، مسئله‌ی ۹</span></div>
+<p>فرض کنید $G$ گروه آبلی متناهی از مرتبه‌ی $mn$ با $(m,n)=1$ باشد. ثابت کنید اگر $G$ عضوی از مرتبه‌ی $m$ و عضوی از مرتبه‌ی $n$ داشته باشد، آنگاه $G$ دوری است و $G\cong\mathbb{Z}_{mn}$.</p>
+<details><summary>راهنما</summary><div class="inner"><p>مسئله‌ی ۶ را روی آن دو عضو به کار ببر.</p></div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+<p>فرض کنیم $O(a)=m$ و $O(b)=n$. چون $G$ آبلی است $ab=ba$ و چون $(m,n)=1$، طبق مسئله‌ی ۶، $O(ab)=mn$. پس طبق قضیه‌ی ۱ (د)، $|\langle ab\rangle|=mn=|G|$ و چون $\langle ab\rangle\subseteq G$ و هر دو متناهی هم‌اندازه‌اند، $G=\langle ab\rangle$ دوری است. هر گروه دوری از مرتبه‌ی $mn$ با $\mathbb{Z}_{mn}$ یکریخت است (با نگاشت $(ab)^k\mapsto[k]$ که طبق قضیه‌ی ۱ (ب) خوش‌تعریف و یک‌به‌یک است)؛ پس $G\cong\mathbb{Z}_{mn}$. <span class="qed">∎</span></p>
+</div></details>
+</div>
+
+<div class="problem"><div class="pt">تمرین ۸ <span class="lvl">ساده</span> <span class="tag">کتاب فصل ۹، مسئله‌ی ۳</span></div>
+<p>آیا $\mathbb{Z}\oplus\mathbb{Z}=\mathbb{Z}\times\mathbb{Z}$ دوری است؟ چرا؟</p>
+<details><summary>راهنما</summary><div class="inner"><p>فرض کن $(a,b)$ مولد باشد و $(1,0)$ و $(0,1)$ را از آن بساز.</p></div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+<p>خیر. فرض کنیم $\mathbb{Z}\times\mathbb{Z}=\langle(a,b)\rangle=\{(ka,kb)\mid k\in\mathbb{Z}\}$. پس $k,l\in\mathbb{Z}$ هستند که $(1,0)=(ka,kb)$ و $(0,1)=(la,lb)$. از $ka=1$ نتیجه می‌شود $k\neq0$ و از $kb=0$ نتیجه می‌شود $b=0$. اما آنگاه $lb=0\neq1$. ✗ تناقض. <span class="qed">∎</span></p>
+</div></details>
+</div>
+
+<div class="problem"><div class="pt">تمرین ۹ <span class="lvl mid">متوسط</span> <span class="tag">کتاب فصل ۹، مسئله‌ی ۱</span></div>
+<p>ثابت کنید $Z(G_1\times\cdots\times G_k)=Z(G_1)\times\cdots\times Z(G_k)$.</p>
+<details><summary>راهنما</summary><div class="inner"><p>مؤلفه‌به‌مؤلفه فکر کن. برای $\subseteq$، با عضوی جابه‌جا کن که فقط در جای $i$ام غیرخنثی است.</p></div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+<p>($\supseteq$) اگر $z_i\in Z(G_i)$ برای هر $i$، آنگاه برای هر $(g_1,\dots,g_k)$:
+$(z_1,\dots,z_k)(g_1,\dots,g_k)=(z_1g_1,\dots,z_kg_k)=(g_1z_1,\dots,g_kz_k)=(g_1,\dots,g_k)(z_1,\dots,z_k)$.</p>
+<p>($\subseteq$) اگر $(z_1,\dots,z_k)$ در مرکز باشد، $i$ را ثابت بگیر و $g\in G_i$ دلخواه. عضو $\hat g$ را بساز که در جای $i$ام $g$ و در بقیه‌ی جاها خنثی است. از $(z_1,\dots,z_k)\hat g=\hat g(z_1,\dots,z_k)$ و مقایسه‌ی مؤلفه‌ی $i$ام: $z_ig=gz_i$. پس $z_i\in Z(G_i)$ برای هر $i$. <span class="qed">∎</span></p>
+</div></details>
+</div>
+</section>
+
+<!-- ============ 12 ============ -->
+<section id="s12"><h2><span class="num">۱۲</span> خلاصه</h2>
+<div class="box recap"><div class="bt">📌 آنچه باید بماند</div>
+<ul>
+<li>$\prod_{i\in I}G_i$: دنباله‌های $\{g_i\}$ با $g_i\in G_i$ و ضرب مؤلفه‌به‌مؤلفه؛ خنثی $\{e_i\}$، وارون $\{g_i^{-1}\}$. برای $I$ متناهی: $G_1\times\cdots\times G_n$ و $|G_1\times\cdots\times G_n|=\prod|G_i|$.</li>
+<li>$O(a)$ = کوچک‌ترین $n\in\mathbb{N}$ با $a^n=e$ (وگرنه $\infty$).</li>
+<li>$O(a^{-1})=O(a)$، $\;O(aba^{-1})=O(b)$، $\;O(xy)=O(yx)$.</li>
+<li>$a^n=e\iff O(a)\mid n$؛ اگر $O(a)=n$: $a^i=a^j\iff n\mid i-j$ و $\langle a\rangle=\{e,\dots,a^{n-1}\}$؛ اگر $O(a)=\infty$: توان‌ها همه متمایزند. همیشه $|\langle a\rangle|=O(a)$.</li>
+<li>$O(a)=n$ ⇒ $\langle a^k\rangle=\langle a^{(n,k)}\rangle$ و $O(a^k)=\dfrac{n}{(n,k)}$.</li>
+<li>گروه متناهی ⇒ همه‌ی مرتبه‌ها متناهی؛ عکسش غلط ($\prod_{\mathbb{N}}\mathbb{Z}_2$).</li>
+<li>تمرین‌ها: $|S|+|T|\gt |G|\Rightarrow G=ST$؛ $Z(GL_n)$ = اسکالرهای ناصفر، $Z(SL_n)=\{\pm I\}\cap SL_n$؛ مرتبه‌ی حاصل‌ضرب دو عضو متناهی‌مرتبه می‌تواند نامتناهی باشد.</li>
+</ul></div>
+<dl class="vocab">
+<dt>حاصل‌ضرب مستقیم خارجی</dt><dd>External direct product — گروه دنباله‌ها با ضرب مؤلفه‌به‌مؤلفه.</dd>
+<dt>مؤلفه</dt><dd>Component / coordinate — درایه‌ی $i$ام یک دنباله یا $n$تایی.</dd>
+<dt>مرتبه‌ی عضو</dt><dd>Order of an element — کوچک‌ترین توان مثبتی که $e$ می‌دهد.</dd>
+<dt>مرتبه‌ی نامتناهی</dt><dd>Infinite order — هیچ توان مثبتی $e$ نمی‌شود.</dd>
+<dt>زیرگروه دوری</dt><dd>Cyclic subgroup $\langle a\rangle$ — همه‌ی توان‌های صحیح $a$.</dd>
+<dt>مزدوج</dt><dd>Conjugate — عضوی به شکل $aba^{-1}$؛ مرتبه‌اش با $b$ برابر است.</dd>
+<dt>مرکز</dt><dd>Center $Z(G)$ — اعضایی که با همه جابه‌جا می‌شوند.</dd>
+<dt>گروه خطی عام / خاص</dt><dd>General / Special linear group $GL_n(\mathbb{R})$ / $SL_n(\mathbb{R})$.</dd>
+<dt>اتحاد بزو</dt><dd>Bézout's identity — $(n,k)=xn+yk$ با $x,y\in\mathbb{Z}$.</dd>
+<dt>برهان خلف</dt><dd>Proof by contradiction — فرض خلاف و رسیدن به تناقض.</dd>
+</dl>
+</section>
+</main>
+<script>
+window.PAGE_INIT=function(){
+ const g=ALG.gcd, md=ALG.mod;
+ const mult=(n,k)=>{const o=[];let x=0;do{o.push(x);x=md(x+k,n)}while(x!==0&&o.length<=n);return o};
+ const arr=(n,k,o)=>k%n===0?[]:o.map(v=>[v,md(v+k,n)]);
+ const o8=mult(8,2),o7=mult(7,2),o12=mult(12,8),o12b=mult(12,4);
+ ALG.clock(document.getElementById('clk8'),8,{highlight:o8,arrows:arr(8,2,o8),size:200});
+ ALG.clock(document.getElementById('clk7'),7,{highlight:o7,arrows:arr(7,2,o7),size:200});
+ ALG.clock(document.getElementById('clk12'),12,{highlight:o12,arrows:arr(12,8,o12),size:200});
+ const el12b=document.getElementById('clk12b');
+ ALG.clock(el12b,12,{highlight:o12b,size:200});
+ const w1=()=>{
+  const n=Math.max(2,Math.min(30,Math.floor(+document.getElementById('w1n').value)||12));
+  const a=md(Math.floor(+document.getElementById('w1a').value)||0,n);
+  const k=Math.max(0,Math.min(40,Math.floor(+document.getElementById('w1k').value)||0));
+  const ak=md(a*k,n);
+  const orbA=mult(n,a), N=orbA.length;
+  const orb=mult(n,ak);
+  ALG.clock(document.getElementById('w1clock'),n,{highlight:orb,arrows:arr(n,ak,orb),size:220});
+  const d=g(N,k)||N;
+  const out=document.getElementById('w1out');
+  out.innerHTML=`<p>در $\\mathbb{Z}_{${n}}$: $O(a)=O(${a})=${N}$ و $a^{k}=${k}\\cdot ${a}=${ak}$.</p>
+  <p>$d=(O(a),k)=(${N},${k})=${d}$ و $O(a^{k})=\\dfrac{${N}}{${d}}=${N/d}$.</p>
+  <p>خانه‌های روشن ($\\langle ${ak}\\rangle$): <bdi class="ltr">${orb.map(fa).join(' → ')} → ${fa(0)}</bdi> — ${fa(orb.length)} عضو.</p>
+  <p>$\\langle a^{k}\\rangle=\\langle a^{d}\\rangle=\\langle ${md(a*d,n)}\\rangle$.</p>`;
+  ALG.render(out)};
+ ['w1n','w1a','w1k'].forEach(id=>document.getElementById(id).addEventListener('input',w1));w1();
+};
+</script>
+</body></html>

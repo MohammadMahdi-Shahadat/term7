@@ -125,7 +125,7 @@ $$\mathbb{Z}/2\mathbb{Z}=\{\,2\mathbb{Z},\ 1+2\mathbb{Z}\,\}.$$
 <p>$n$ و یک مقسوم‌علیه $d$ از آن را انتخاب کن. زیرگروه $\langle d\rangle=\{0,d,2d,\dots\}$ و هم‌دسته‌هایش با رنگ‌های جدا نشان داده می‌شوند. تعداد رنگ‌ها همان شاخص است.</p>
 <div class="ctl">$n=$ <input type="number" id="zn-n" value="6" min="2" max="24"> $d=$ <select id="zn-d"></select></div>
 <div id="zn-clock" style="text-align:center"></div>
-<div class="out" id="zn-out"></div>
+<div class="out" id="zn-out" style="direction:rtl;text-align:right;font-family:inherit;line-height:2"></div>
 </div>
 </section>
 
@@ -195,7 +195,7 @@ $$3^{100}=(3^6)^{16}\cdot3^4\equiv81\equiv4\pmod7.$$</p></div>
 <div class="widget" id="w-eu"><div class="wt">🔬 آزمایشگاه اویلر</div>
 <p>$m$ و $a$ را انتخاب کن. توان‌های $a$ به پیمانه‌ی $m$ را می‌بینی تا به ۱ برسد؛ تعداد گام‌ها مرتبه‌ی $\bar a$ در $U(m)$ است و همیشه $\varphi(m)$ را عاد می‌کند.</p>
 <div class="ctl">$m=$ <input type="number" id="eu-m" value="15" min="2" max="300"> $a=$ <input type="number" id="eu-a" value="2" min="1" max="9999"></div>
-<div class="out" id="eu-out"></div>
+<div class="out" id="eu-out" style="direction:rtl;text-align:right;font-family:inherit;line-height:2"></div>
 </div>
 </section>
 
@@ -353,15 +353,15 @@ $$\begin{bmatrix}1&0\\1&1\end{bmatrix}\begin{bmatrix}1&1\\0&1\end{bmatrix}\begin
 <rect x="145" y="168" width="50" height="26" rx="9" fill="var(--paper)" stroke="var(--ink-3)" stroke-width="2"/><text x="170" y="186" fill="var(--ink)">{1}</text>
 </g>
 <text direction="ltr" x="300" y="34" text-anchor="middle" font-size="11" fill="var(--ink-2)">order 8</text>
-<text direction="ltr" x="315" y="122" text-anchor="middle" font-size="11" fill="var(--teal)">index 2</text>
+<text direction="ltr" x="318" y="90" text-anchor="middle" font-size="11" fill="var(--teal)">index 2</text>
 <text direction="ltr" x="262" y="140" text-anchor="middle" font-size="11" fill="var(--amber)">= Z(Q₈)</text>
 </svg><figcaption>نمودار هاسِ زیرگروه‌های $Q_8$: سه زیرگروه از شاخص ۲، مرکز $\{1,-1\}$ و دو زیرگروه بدیهی. همه نرمال‌اند، در حالی که $Q_8$ آبلی نیست.</figcaption></figure>
 
 <div class="widget" id="w-s3"><div class="wt">🔬 هم‌دسته‌های چپ و راست در $S_3$</div>
 <p>یک زیرگروه از $S_3$ انتخاب کن. هم‌دسته‌های چپ و راست کنار هم نشان داده می‌شوند (ترکیب از راست به چپ). اگر برای هر $x$ داشته باشیم $xH=Hx$، زیرگروه نرمال است.</p>
-<div class="ctl"><select id="s3-h">
+<div class="ctl"><select id="s3-h" dir="ltr">
 <option value="0">{e}</option><option value="1" selected>⟨(1 2)⟩</option><option value="2">⟨(1 3)⟩</option><option value="3">⟨(2 3)⟩</option><option value="4">⟨(1 2 3)⟩</option><option value="5">S₃</option></select></div>
-<div class="out" id="s3-out"></div>
+<div class="out" id="s3-out" style="direction:rtl;text-align:right;font-family:inherit;line-height:2"></div>
 </div>
 </section>
 

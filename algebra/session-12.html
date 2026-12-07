@@ -1,0 +1,734 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>جلسه 12 · معادله‌ی رده‌ای، p-گروه‌ها، زیرگروه جابه‌جاگر و قضیه‌ی اول یک‌ریختی</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css"><link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/katex/katex.min.js"></script><script defer src="assets/katex/auto-render.min.js"></script><script defer src="assets/app.js"></script>
+</head>
+<body data-session="12">
+<main>
+<section class="hero">
+  <div class="kicker">جلسه‌ی ۱۲ کلاس · جزوه‌ی ۱۲</div>
+  <h1>معادله‌ی رده‌ای، p-گروه‌ها، زیرگروه جابه‌جاگر و قضیه‌ی اول یک‌ریختی</h1>
+  <p class="lead">این جلسه سه قدم بزرگ دارد. اول با «شمردن» اعضای گروه، دسته‌به‌دسته (کلاس‌های تزویج)، ثابت می‌کنیم گروهی که مرتبه‌اش توانی از یک عدد اول است، هیچ‌وقت مرکز بدیهی ندارد؛ و نتیجه می‌گیریم هر گروه از مرتبه‌ی $p^2$ آبلی است. بعد «جابه‌جاگر» $[x,y]$ را معرفی می‌کنیم: عددی که می‌گوید $xy$ چقدر با $yx$ فرق دارد. همه‌ی جابه‌جاگرها با هم زیرگروه $G'$ را می‌سازند که دقیقاً «مقدار ناآبلی بودن» گروه را اندازه می‌گیرد. در آخر قضیه‌ی اول یک‌ریختی را می‌بینیم: هر همریختی، بعد از اینکه هسته‌اش را «یکی» کنیم، یک یک‌ریختی است.</p>
+  <div class="meta"><span>⏱ زمان پیشنهادی: ۱۵۰ دقیقه</span><span>📒 منبع: جزوه‌ی جلسه‌ی ۱۲ کلاس دکتر پورنکی (+ فصل ۷ و ۸ کتاب)</span></div>
+  <div class="goals"><b>بعد از این جلسه باید بتوانی:</b><ul>
+    <li>معادله‌ی رده‌ای را بنویسی و با آن ثابت کنی مرکز هر $p$-گروه متناهی نابدیهی است.</li>
+    <li>ثابت کنی هر زیرگروه نرمال نابدیهی یک $p$-گروه، مرکز را در جایی غیر از $e$ قطع می‌کند.</li>
+    <li>ثابت کنی هر گروه از مرتبه‌ی $p^2$ آبلی است.</li>
+    <li>جابه‌جاگر و زیرگروه جابه‌جاگر را تعریف کنی، $G'$ گروه‌هایی مثل $Q_8$ را حساب کنی و از قضیه‌ی «$G/H$ آبلی $\iff G'\le H$» استفاده کنی.</li>
+    <li>قضیه‌ی اول یک‌ریختی را ثابت کنی و با ساختن یک همریختی مناسب، یک گروه خارج‌قسمتی را شناسایی کنی.</li>
+  </ul></div>
+  <nav class="toc"></nav>
+</section>
+
+<!-- ============ 1 ============ -->
+<section id="s1"><h2><span class="num">۱</span> شهود: شمردن مهمان‌ها، خانواده‌به‌خانواده</h2>
+<div class="box story"><div class="bt">🎉 یک مهمانی</div>
+فرض کن در یک مهمانی می‌خواهی تعداد مهمان‌ها را بشماری. به‌جای اینکه تک‌تک بشماری، آن‌ها را <b>خانواده‌به‌خانواده</b> می‌شماری: بعضی‌ها تنها آمده‌اند (خانواده‌ی یک‌نفره)، بقیه در خانواده‌های بزرگ‌تر. پس
+<br>«تعداد کل = تعداد تک‌نفره‌ها + جمع اندازه‌ی خانواده‌های بزرگ».
+<br>حالا اگر بدانی تعداد کل مضرب ۲ است و هر خانواده‌ی بزرگ هم تعداد اعضایش زوج است، آن‌وقت بدون دیدن حتی یک نفر می‌فهمی که تعداد تک‌نفره‌ها هم زوج است؛ و چون دست‌کم میزبان تنهاست، <b>حداقل دو نفر</b> تنها آمده‌اند!
+<br><br>در گروه‌ها «خانواده» همان <b>کلاس تزویج</b> است و «تک‌نفره‌ها» دقیقاً اعضای <b>مرکز</b> $Z(G)$ هستند. «میزبان» هم عضو همانی $e$ است. همین استدلال ساده، قضیه‌ی اصلی اول این جلسه است.
+</div>
+<figure class="fig">
+<svg viewBox="0 0 340 200" width="100%" style="max-width:360px" role="img" aria-label="افراز D8 به کلاس‌های تزویج">
+  <rect x="6" y="6" width="328" height="188" rx="16" fill="var(--paper)" stroke="var(--line)" stroke-width="2"/>
+  <text x="318" y="28" text-anchor="end" font-size="13" fill="var(--ink)" font-weight="700">G = D₈</text>
+  <!-- center -->
+  <rect x="20" y="40" width="70" height="140" rx="12" fill="none" stroke="var(--accent)" stroke-width="2" stroke-dasharray="5 4"/>
+  <text x="55" y="58" text-anchor="middle" font-size="12" fill="var(--accent)">Z(G)</text>
+  <circle cx="55" cy="90" r="17" fill="var(--accent)"/><text x="55" y="95" text-anchor="middle" font-size="13" fill="#fff">e</text>
+  <circle cx="55" cy="140" r="17" fill="var(--accent)"/><text x="55" y="145" text-anchor="middle" font-size="13" fill="#fff">r²</text>
+  <!-- classes -->
+  <rect x="105" y="40" width="68" height="140" rx="30" fill="var(--teal)" opacity=".18" stroke="var(--teal)"/>
+  <circle cx="139" cy="85" r="16" fill="var(--paper)" stroke="var(--teal)" stroke-width="2"/><text x="139" y="90" text-anchor="middle" font-size="13" fill="var(--ink)">r</text>
+  <circle cx="139" cy="140" r="16" fill="var(--paper)" stroke="var(--teal)" stroke-width="2"/><text x="139" y="145" text-anchor="middle" font-size="13" fill="var(--ink)">r³</text>
+  <rect x="183" y="40" width="68" height="140" rx="30" fill="var(--amber)" opacity=".18" stroke="var(--amber)"/>
+  <circle cx="217" cy="85" r="16" fill="var(--paper)" stroke="var(--amber)" stroke-width="2"/><text x="217" y="90" text-anchor="middle" font-size="13" fill="var(--ink)">s</text>
+  <circle cx="217" cy="140" r="16" fill="var(--paper)" stroke="var(--amber)" stroke-width="2"/><text x="217" y="145" text-anchor="middle" font-size="12" fill="var(--ink)">r²s</text>
+  <rect x="261" y="40" width="68" height="140" rx="30" fill="var(--rose)" opacity=".18" stroke="var(--rose)"/>
+  <circle cx="295" cy="85" r="16" fill="var(--paper)" stroke="var(--rose)" stroke-width="2"/><text x="295" y="90" text-anchor="middle" font-size="12" fill="var(--ink)">rs</text>
+  <circle cx="295" cy="140" r="16" fill="var(--paper)" stroke="var(--rose)" stroke-width="2"/><text x="295" y="145" text-anchor="middle" font-size="12" fill="var(--ink)">r³s</text>
+  <text x="170" y="196" text-anchor="middle" font-size="12" fill="var(--ink)">8 = 2 + 2 + 2 + 2</text>
+</svg>
+<figcaption>شکل ۱ — هشت عضو $D_8$ (گروه تقارن‌های مربع، با نماد کتاب) دسته‌بندی‌شده به کلاس‌های تزویج. اعضای مرکز «تک‌نفره»‌اند؛ هر کلاس دیگر ۲ عضو دارد. معادله‌ی رده‌ای: $8=2+2+2+2$.</figcaption>
+</figure>
+<div class="box idea"><div class="bt">🧭 نقشه‌ی جلسه (به ترتیب جزوه)</div>
+<ol>
+<li>یادآوری تزویج و <b>معادله‌ی رده‌ای</b>.</li>
+<li>قضیه: اگر $|G|=p^n$ آنگاه (الف) $Z(G)\ne\{e\}$؛ (ب) هر $\{e\}\ne N\trianglelefteq G$ داریم $N\cap Z(G)\ne\{e\}$.</li>
+<li>نتیجه: هر گروه از مرتبه‌ی $p^2$ آبلی است.</li>
+<li><b>جابه‌جاگر</b> و <b>زیرگروه مشتق</b> $G'$؛ لم آبلی بودن؛ $(G\times H)'=G'\times H'$؛ $(GL_n(\mathbb R))'\subseteq SL_n(\mathbb R)$.</li>
+<li>قضیه‌ی چهارقسمتی درباره‌ی $G'$ و تمرین $Q_8'$.</li>
+<li><b>قضیه‌ی اول یک‌ریختی</b> و مثال $\mathbb Z/n\mathbb Z\cong\mathbb Z_n$.</li>
+<li>تمرین‌های آخر جزوه (همه حل شده در بخش ۸).</li>
+</ol></div>
+</section>
+
+<!-- ============ 2 ============ -->
+<section id="s2"><h2><span class="num">۲</span> یادآوری: تزویج و معادله‌ی رده‌ای</h2>
+<p>جزوه با یک یادآوری از جلسه‌ی قبل شروع می‌شود.</p>
+<div class="box def"><div class="bt">📘 تعریف (تزویج)</div>
+در گروه $G$ می‌گوییم $a$ با $b$ <b>مزدوج</b> است و می‌نویسیم $a\sim b$، هرگاه
+$$\exists\, x\in G:\quad xax^{-1}=b.$$
+$\sim$ یک رابطه‌ی هم‌ارزی است. کلاس هم‌ارزی $a$ را <b>کلاس تزویج</b> $a$ می‌نامیم و با $\operatorname{cl}(a)$ نشان می‌دهیم:
+$\operatorname{cl}(a)=\{xax^{-1}\mid x\in G\}$.
+</div>
+<p><b>یعنی چه؟</b> $xax^{-1}$ یعنی «همان $a$، ولی از چشم $x$ دیده شده». مثلاً در تقارن‌های مربع، بازتاب حول یک قطر و بازتاب حول قطر دیگر «یک کار» را انجام می‌دهند، فقط از زاویه‌ی دیگر؛ پس مزدوج‌اند.</p>
+<p>یک واقعیت کلیدی از جلسه‌ی قبل (و یادآوری جزوه):</p>
+$$a\in Z(G)\iff |\operatorname{cl}(a)|=1\iff \operatorname{cl}(a)=\{a\}.$$
+<p>چون $a\in Z(G)$ یعنی برای هر $x$، $xa=ax$، یعنی $xax^{-1}=a$؛ پس تنها مزدوج $a$ خودش است. همچنین از جلسه‌ی قبل می‌دانیم اندازه‌ی هر کلاس برابر شاخص مرکزساز است:
+$$|\operatorname{cl}(a)|=[G:C(a)],\qquad C(a)=\{x\in G\mid xa=ax\}.$$</p>
+<div class="box thm"><div class="bt">📐 معادله‌ی رده‌ای (معادله‌ی کلاس)</div>
+چون رابطه‌ی تزویج یک رابطه‌ی هم‌ارزی است، $G$ را افراز می‌کند. پس
+$$G=Z(G)\ \cup\ \bigcup_{a\in T_0}\operatorname{cl}(a),$$
+که در آن $T_0$ مجموعه‌ای است که <b>از هر کلاس تزویجِ حداقل دو عضوی، دقیقاً یک نماینده</b> دارد. چون این اجتماع مجزاست، اگر $G$ متناهی باشد:
+$$|G|=|Z(G)|+\sum_{a\in T_0}|\operatorname{cl}(a)|=|Z(G)|+\sum_{a\in T_0}[G:C(a)].$$
+</div>
+<div class="box ex"><div class="bt">🔎 مثال</div>
+در $S_3$: مرکز $\{e\}$ است؛ کلاس‌ها: $\{(1\,2),(1\,3),(2\,3)\}$ و $\{(1\,2\,3),(1\,3\,2)\}$. معادله‌ی رده‌ای: $6=1+3+2$.
+<br>در $Q_8$: $Z(Q_8)=\{1,-1\}$ و کلاس‌ها $\{\pm i\},\{\pm j\},\{\pm k\}$؛ پس $8=2+2+2+2$.
+<br>در یک گروه آبلی، $Z(G)=G$ و $T_0=\varnothing$؛ معادله‌ی رده‌ای چیزی جز $|G|=|G|$ نمی‌گوید.
+</div>
+<div class="widget"><div class="wt">🔬 آزمایشگاه: معادله‌ی رده‌ای و زیرگروه جابه‌جاگر</div>
+<div class="ctl">گروه:
+<select id="wg">
+<option value="S3">S₃ (مرتبه‌ی ۶)</option>
+<option value="D8" selected>D₈ (مرتبه‌ی ۸ = ۲³)</option>
+<option value="Q8">Q₈ (مرتبه‌ی ۸ = ۲³)</option>
+<option value="Z2Z4">Z₂ × Z₄ (آبلی، مرتبه‌ی ۸)</option>
+<option value="A4">A₄ (مرتبه‌ی ۱۲)</option>
+<option value="S4">S₄ (مرتبه‌ی ۲۴)</option>
+</select></div>
+<div class="out" id="wgout"></div>
+<p style="font-size:.9em">برای گروه‌های از مرتبه‌ی $2^3$ ببین که مرکز همیشه بیش از یک عضو دارد و اندازه‌ی هر کلاسِ غیرتک‌عضوی زوج است. خط آخر، زیرگروه جابه‌جاگر $G'$ (بخش ۵) را هم نشان می‌دهد.</p>
+</div>
+</section>
+
+<!-- ============ 3 ============ -->
+<section id="s3"><h2><span class="num">۳</span> مرکز یک p-گروه نابدیهی است</h2>
+<p>گروهی که مرتبه‌اش $p^n$ است ($p$ عدد اول، $n\ge1$) را <b>$p$-گروه</b> می‌نامیم. مثلاً $D_8$ و $Q_8$ (مرتبه‌ی $2^3$) یا $\mathbb Z_9$ (مرتبه‌ی $3^2$).</p>
+<div class="box thm"><div class="bt">📐 قضیه ۱ (جزوه)</div>
+فرض کنیم $G$ گروهی از مرتبه‌ی $p^n$ باشد که $p$ عددی اول است و $n\ge 1$. در این صورت:
+<br>(الف) $Z(G)\ne\{e\}$؛
+<br>(ب) اگر $\{e\}\ne N\trianglelefteq G$، آنگاه $N\cap Z(G)\ne\{e\}$.
+</div>
+<p><b>یعنی چه؟</b> (الف): در هر $p$-گروه دست‌کم یک عضو غیر از $e$ هست که با همه جابه‌جا می‌شود. (ب) قوی‌تر است: هر زیرگروه نرمالِ نابدیهی، حتماً یک عضو غیربدیهی از مرکز را «می‌بلعد».</p>
+<details class="proof"><summary>اثبات (الف)</summary><div class="inner">
+معادله‌ی رده‌ای را می‌نویسیم:
+$$|G|=|Z(G)|+\sum_{a\in T_0}[G:C(a)].$$
+<b>گام ۱.</b> برای هر $a\in T_0$ داریم $C(a)\le G$؛ پس طبق قضیه‌ی لاگرانژ $|C(a)|\,\big|\,|G|=p^n$، یعنی $|C(a)|=p^i$ برای یک $0\le i\le n$.
+<br><b>گام ۲.</b> چون $a\in T_0$، کلاس $a$ حداقل دو عضو دارد، پس $a\notin Z(G)$ و لذا $C(a)\ne G$. بنابراین $i\le n-1$.
+<br><b>گام ۳.</b> پس $[G:C(a)]=\dfrac{|G|}{|C(a)|}=p^{\,n-i}$ با $n-i\ge1$؛ یعنی $p\mid [G:C(a)]$ برای هر $a\in T_0$، و در نتیجه $p\mid \sum_{a\in T_0}[G:C(a)]$.
+<br><b>گام ۴.</b> از معادله‌ی رده‌ای: $|Z(G)|=|G|-\sum_{a\in T_0}[G:C(a)]$، و هر دو جمله مضرب $p$ است؛ پس $p\mid |Z(G)|$.
+<br><b>گام ۵.</b> چون $e\in Z(G)$، $|Z(G)|\ge 1$؛ و چون مضرب $p$ است، $|Z(G)|\ge p\ge 2$. پس $Z(G)\ne\{e\}$. <span class="qed">∎</span>
+</div></details>
+<p>برای (ب) جزوه اول یک ادعا ثابت می‌کند: <b>زیرگروه نرمال، اجتماعی از کلاس‌های تزویج کامل است</b>؛ یعنی هیچ کلاسی را «نصفه» قطع نمی‌کند.</p>
+<div class="box thm"><div class="bt">📐 ادعا (درون اثبات ب)</div>
+اگر $N\trianglelefteq G$، آنگاه برای هر $a\in G$ یا $N\cap\operatorname{cl}(a)=\varnothing$ یا $N\cap\operatorname{cl}(a)=\operatorname{cl}(a)$ (یعنی $\operatorname{cl}(a)\subseteq N$).
+</div>
+<details class="proof"><summary>اثبات ادعا</summary><div class="inner">
+فرض کنیم $N\cap\operatorname{cl}(a)\ne\varnothing$؛ پس $y\in\operatorname{cl}(a)\cap N$ وجود دارد. چون $y\in\operatorname{cl}(a)$، عضوی $x\in G$ هست که $xax^{-1}=y$؛ در نتیجه $a=x^{-1}yx=x^{-1}y(x^{-1})^{-1}$. چون $y\in N$ و $N$ نرمال است (یعنی برای هر $s\in G$، $sys^{-1}\in N$)، با $s=x^{-1}$ نتیجه می‌گیریم $a\in N$.
+<br>حالا هر $z\in\operatorname{cl}(a)$ را بگیریم: $t\in G$ هست که $z=tat^{-1}$. چون $a\in N$ و $N$ نرمال است، $tat^{-1}\in N$؛ یعنی $z\in N$. پس $\operatorname{cl}(a)\subseteq N$ و $\operatorname{cl}(a)\cap N=\operatorname{cl}(a)$. <span class="qed">∎</span>
+</div></details>
+<figure class="fig">
+<svg viewBox="0 0 340 190" width="100%" style="max-width:360px" role="img" aria-label="زیرگروه نرمال اجتماع کلاس‌های کامل است">
+  <rect x="6" y="6" width="328" height="178" rx="16" fill="var(--paper)" stroke="var(--line)" stroke-width="2"/>
+  <rect x="20" y="36" width="70" height="132" rx="12" fill="none" stroke="var(--accent)" stroke-width="2" stroke-dasharray="5 4"/>
+  <text x="55" y="30" text-anchor="middle" font-size="12" fill="var(--accent)">Z(G)</text>
+  <circle cx="55" cy="75" r="16" fill="var(--accent)"/><text x="55" y="80" text-anchor="middle" font-size="13" fill="#fff">e</text>
+  <circle cx="55" cy="130" r="16" fill="var(--accent)"/><text x="55" y="135" text-anchor="middle" font-size="13" fill="#fff">r²</text>
+  <rect x="105" y="40" width="68" height="124" rx="30" fill="var(--teal)" opacity=".18" stroke="var(--teal)"/>
+  <circle cx="139" cy="75" r="15" fill="var(--paper)" stroke="var(--teal)" stroke-width="2"/><text x="139" y="80" text-anchor="middle" font-size="13" fill="var(--ink)">r</text>
+  <circle cx="139" cy="130" r="15" fill="var(--paper)" stroke="var(--teal)" stroke-width="2"/><text x="139" y="135" text-anchor="middle" font-size="13" fill="var(--ink)">r³</text>
+  <rect x="183" y="40" width="68" height="124" rx="30" fill="var(--amber)" opacity=".15" stroke="var(--amber)"/>
+  <text x="217" y="107" text-anchor="middle" font-size="12" fill="var(--ink)">s , r²s</text>
+  <rect x="261" y="40" width="68" height="124" rx="30" fill="var(--sky)" opacity=".15" stroke="var(--sky)"/>
+  <text x="295" y="107" text-anchor="middle" font-size="12" fill="var(--ink)">rs , r³s</text>
+  <path d="M14 52 Q14 22 60 22 L150 22 Q182 22 182 52 L182 160 Q182 178 150 178 L40 178 Q14 178 14 150 Z" fill="none" stroke="var(--rose)" stroke-width="3"/>
+  <text x="168" y="16" text-anchor="middle" font-size="12" fill="var(--rose)" font-weight="700">N = ⟨r⟩</text>
+</svg>
+<figcaption>شکل ۲ — در $D_8$ زیرگروه نرمال $N=\langle r\rangle=\{e,r,r^2,r^3\}$ دقیقاً از دو «خانواده‌ی کامل» ساخته شده: بخشی از مرکز $\{e,r^2\}$ و کلاس $\{r,r^3\}$. هیچ کلاسی نصفه بریده نشده؛ و $N\cap Z(G)=\{e,r^2\}\ne\{e\}$.</figcaption>
+</figure>
+<details class="proof"><summary>اثبات (ب)</summary><div class="inner">
+<b>گام ۱ (افراز $N$).</b> چون $G=Z(G)\cup\bigcup_{a\in T_0}\operatorname{cl}(a)$،
+$$N=N\cap G=\big(N\cap Z(G)\big)\ \cup\ \bigcup_{a\in T_0}\big(N\cap\operatorname{cl}(a)\big).$$
+<b>گام ۲.</b> طبق ادعا، هر $N\cap\operatorname{cl}(a)$ یا تهی است یا تمام $\operatorname{cl}(a)$. فرض کنیم $T_0'\subseteq T_0$ مجموعه‌ی آن $a$هایی از $T_0$ باشد که $\operatorname{cl}(a)\cap N\ne\varnothing$. چون اجتماع مجزاست:
+$$|N|=|N\cap Z(G)|+\sum_{a\in T_0'}|\operatorname{cl}(a)|.\qquad(\ast)$$
+<b>گام ۳.</b> در اثبات (الف) دیدیم برای هر $a\in T_0$، $p\mid|\operatorname{cl}(a)|=[G:C(a)]$؛ پس $p\mid\sum_{a\in T_0'}|\operatorname{cl}(a)|$.
+<br><b>گام ۴.</b> طبق لاگرانژ $|N|\,\big|\,p^n$ و چون $N\ne\{e\}$، $|N|=p^k$ با $k\ge1$؛ پس $p\mid |N|$.
+<br><b>گام ۵.</b> از $(\ast)$: $p\mid |N\cap Z(G)|$. چون $e\in N\cap Z(G)$، این عدد دست‌کم ۱ است، پس دست‌کم $p\ge2$ است؛ یعنی $N\cap Z(G)\ne\{e\}$. <span class="qed">∎</span>
+</div></details>
+
+<div class="box thm"><div class="bt">📐 قضیه ۲ (جزوه): هر گروه از مرتبه‌ی $p^2$ آبلی است</div>
+اگر $p$ اول باشد و $|G|=p^2$، آنگاه $G$ آبلی است.
+</div>
+<details class="proof"><summary>اثبات (برهان خلف، همان‌طور که در جزوه آمده)</summary><div class="inner">
+فرض کنیم $G$ آبلی نباشد؛ پس $Z(G)\ne G$.
+<br><b>گام ۱.</b> طبق قضیه‌ی قبل (الف)، $Z(G)\ne\{e\}$، پس $p\mid |Z(G)|$ (در اثبات قبل دیدیم)؛ از طرفی $|Z(G)|\,\big|\,p^2$ (لاگرانژ) و $Z(G)\ne G$. پس $|Z(G)|=p$.
+<br><b>گام ۲.</b> چون $Z(G)\trianglelefteq G$، گروه خارج‌قسمتی $G/Z(G)$ تعریف شده و $\left|\dfrac{G}{Z(G)}\right|=\dfrac{p^2}{p}=p$.
+<br><b>گام ۳.</b> هر گروه از مرتبه‌ی اول دوری است؛ پس $G/Z(G)$ دوری است.
+<br><b>گام ۴.</b> طبق قضیه‌ای که قبلاً دیده‌ایم (کتاب، گزاره‌ی ۵.۷): اگر $G/Z(G)$ دوری باشد، $G$ آبلی است. این با فرض خلف تناقض دارد. پس $G$ آبلی است. <span class="qed">∎</span>
+</div></details>
+<div class="box warn"><div class="bt">⚠️ توجه</div>
+این نتیجه برای $p^3$ درست نیست: $D_8$ و $Q_8$ از مرتبه‌ی $8=2^3$ و ناآبلی‌اند. پس «هر $p$-گروه آبلی است» غلط است؛ فقط «مرکزش نابدیهی است».
+</div>
+</section>
+
+<!-- ============ 4 ============ -->
+<section id="s4"><h2><span class="num">۴</span> جابه‌جاگر: «خطای» جابه‌جایی</h2>
+<div class="box story"><div class="bt">👕 جوراب و کفش</div>
+اول جوراب بپوشی بعد کفش، با اول کفش بپوشی بعد جوراب، فرق دارد! اگر $x$ و $y$ دو «کار» باشند، $xy$ و $yx$ ممکن است متفاوت باشند. سؤال: «چه چیزی باید به $yx$ اضافه کنیم تا $xy$ شود؟» جواب همان جابه‌جاگر است: $xy=[x,y]\,(yx)$. اگر $x$ و $y$ جابه‌جا شوند، این «تصحیح» هیچ است: $[x,y]=e$.
+</div>
+<div class="box def"><div class="bt">📘 تعریف (جابه‌جاگر، commutator)</div>
+فرض کنیم $G$ یک گروه باشد و $x,y\in G$. عضو $xyx^{-1}y^{-1}$ را یک <b>جابه‌جاگر</b> می‌نامیم و با نماد زیر نمایش می‌دهیم:
+$$[x,y]:=xyx^{-1}y^{-1}.$$
+</div>
+<figure class="fig">
+<svg viewBox="0 0 340 150" width="100%" style="max-width:360px" role="img" aria-label="جابه‌جاگر به عنوان تصحیح">
+  <defs><marker id="m1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--teal)"/></marker>
+  <marker id="m2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--rose)"/></marker></defs>
+  <rect x="20" y="50" width="80" height="44" rx="12" fill="var(--sky)" opacity=".2" stroke="var(--sky)" stroke-width="2"/>
+  <text x="60" y="78" text-anchor="middle" font-size="16" fill="var(--ink)">yx</text>
+  <rect x="240" y="50" width="80" height="44" rx="12" fill="var(--accent)" opacity=".2" stroke="var(--accent)" stroke-width="2"/>
+  <text x="280" y="78" text-anchor="middle" font-size="16" fill="var(--ink)">xy</text>
+  <path d="M100 66 Q170 20 238 66" fill="none" stroke="var(--teal)" stroke-width="2.5" marker-end="url(#m1)"/>
+  <text x="170" y="30" text-anchor="middle" font-size="14" fill="var(--teal)">× [x,y]</text>
+  <path d="M238 82 Q170 128 102 82" fill="none" stroke="var(--rose)" stroke-width="2.5" marker-end="url(#m2)"/>
+  <text x="170" y="132" text-anchor="middle" font-size="14" fill="var(--rose)">× [y,x] = [x,y]⁻¹</text>
+</svg>
+<figcaption>شکل ۳ — جابه‌جاگر «فاصله‌ی» $yx$ تا $xy$ است: $xy=[x,y]\,yx$. برگشتن با $[x,y]^{-1}=[y,x]$ انجام می‌شود. و $[x,y]=e\iff xy=yx$.</figcaption>
+</figure>
+<p>دو ویژگی ساده که جزوه یادداشت کرده:</p>
+<ul>
+<li><b>وارون هر جابه‌جاگر، جابه‌جاگر است:</b> $[x,y]^{-1}=(xyx^{-1}y^{-1})^{-1}=yxy^{-1}x^{-1}=[y,x]$.</li>
+<li><b>مزدوج هر جابه‌جاگر، جابه‌جاگر است:</b>
+$$g[x,y]g^{-1}=[gxg^{-1},\,gyg^{-1}].$$
+دلیل: $[gxg^{-1},gyg^{-1}]=(gxg^{-1})(gyg^{-1})(gx^{-1}g^{-1})(gy^{-1}g^{-1})=g\,xyx^{-1}y^{-1}\,g^{-1}$، چون هر $g^{-1}g$ وسط حذف می‌شود.</li>
+</ul>
+<div class="box def"><div class="bt">📘 تعریف (زیرگروه مشتق / زیرگروه جابه‌جاگر)</div>
+فرض کنیم $G$ یک گروه باشد. <b>زیرگروه مشتق</b> $G$ را که با $G'$ نمایش می‌دهیم، زیرگروه تولیدشده توسط تمام جابه‌جاگرهاست:
+$$G'=\big\langle [x,y]\ \big|\ x,y\in G\big\rangle.$$
+در واقع هر عضو $G'$ ضرب تعداد متناهی جابه‌جاگر است.
+</div>
+<p><b>چرا «در واقع هر عضو، ضرب متناهی جابه‌جاگر است»؟</b> هر عضو زیرگروه تولیدشده توسط مجموعه‌ی $S$، ضربی متناهی از اعضای $S$ و وارون‌هایشان است؛ اما وارون یک جابه‌جاگر خودش جابه‌جاگر است. پس وارون‌ها لازم نیستند: $G'=\{[x_1,y_1]\cdots[x_n,y_n]\mid n\ge1,\ x_i,y_i\in G\}$.</p>
+<div class="box ex"><div class="bt">🔎 مثال</div>
+در $S_3$: $[(1\,2),(1\,3)]=(1\,2)(1\,3)(1\,2)(1\,3)$. با ترکیب از راست به چپ: $(1\,2)(1\,3)=(1\,3\,2)$، پس حاصل $(1\,3\,2)^2=(1\,2\,3)$. پس $S_3'\supseteq\langle(1\,2\,3)\rangle=A_3$. از طرف دیگر $S_3/A_3$ از مرتبه‌ی ۲ و آبلی است و (بخش ۵) نتیجه می‌دهد $S_3'\le A_3$. پس $S_3'=A_3$.
+</div>
+<div class="box thm"><div class="bt">📐 گزاره (جزوه): محک آبلی بودن</div>
+برای گروه $G$ شرایط زیر معادل‌اند: (الف) $G$ آبلی است؛ (ب) $\forall x,y\in G:\ [x,y]=e$؛ (ج) $G'=\{e\}$.
+</div>
+<p>جزوه اثبات را «ساده» نوشته و به عهده‌ی دانشجو گذاشته؛ اثبات کامل در <a href="#p1">تمرین کلاس ۱</a> آمده است.</p>
+
+<h3>دو نکته از جزوه</h3>
+<div class="box thm"><div class="bt">📐 نکته ۱</div>
+$(GL_n(\mathbb R))'\subseteq SL_n(\mathbb R)$. جزوه دلیل را این نوشته: $\det[A,B]=1$. (اثبات کامل: <a href="#p2">تمرین کلاس ۲</a>.)
+</div>
+<div class="box thm"><div class="bt">📐 نکته ۲</div>
+برای هر دو گروه $G$ و $H$:
+$$(G\times H)'=G'\times H'.$$
+</div>
+<details class="proof"><summary>اثبات</summary><div class="inner">
+محاسبه‌ی اصلی این است که جابه‌جاگر در حاصل‌ضرب مستقیم، مؤلفه‌به‌مؤلفه حساب می‌شود:
+$$\big[(g,h),(g',h')\big]=(g,h)(g',h')(g^{-1},h^{-1})(g'^{-1},h'^{-1})=\big(gg'g^{-1}g'^{-1},\ hh'h^{-1}h'^{-1}\big)=\big([g,g'],[h,h']\big).$$
+<b>($\subseteq$)</b> اگر $x\in(G\times H)'$، آنگاه $x=[(g_1,h_1),(g_1',h_1')]\cdots[(g_n,h_n),(g_n',h_n')]$. طبق محاسبه‌ی بالا
+$$x=\big([g_1,g_1'],[h_1,h_1']\big)\cdots\big([g_n,g_n'],[h_n,h_n']\big)=\big([g_1,g_1']\cdots[g_n,g_n'],\ [h_1,h_1']\cdots[h_n,h_n']\big)\in G'\times H'.$$
+<b>($\supseteq$)</b> اگر $(u,v)\in G'\times H'$، بنویسیم $u=[g_1,g_1']\cdots[g_m,g_m']$ و $v=[h_1,h_1']\cdots[h_k,h_k']$. اگر $m\ne k$، به ضرب کوتاه‌تر چند بار $[e,e]=e$ اضافه می‌کنیم تا طول‌ها برابر ($=n$) شوند. آنگاه همان تساوی بالا از راست به چپ نشان می‌دهد $(u,v)=\prod_{i=1}^n[(g_i,h_i),(g_i',h_i')]\in(G\times H)'$. <span class="qed">∎</span>
+</div></details>
+<div class="box ex"><div class="bt">🔎 مثلاً</div>
+اگر $G$ آبلی باشد، $G'=\{e_G\}$ و لذا $(G\times H)'=\{e_G\}\times H'\cong H'$. مثلاً $(\mathbb Z_5\times S_3)'=\{0\}\times A_3$.
+</div>
+</section>
+
+<!-- ============ 5 ============ -->
+<section id="s5"><h2><span class="num">۵</span> قضیه‌ی اصلی درباره‌ی $G'$</h2>
+<div class="box thm"><div class="bt">📐 قضیه ۳ (جزوه؛ کتاب: گزاره‌های ۶.۷ و ۷.۷)</div>
+فرض کنیم $G$ یک گروه باشد.
+<br>(الف) $G'\trianglelefteq G$.
+<br>(ب) $G/G'$ آبلی است.
+<br>(ج) اگر $H\trianglelefteq G$ و $G/H$ آبلی باشد، آنگاه $G'\le H$.
+<br>(د) اگر $G'\le H\le G$، آنگاه $H\trianglelefteq G$ و $G/H$ آبلی است.
+</div>
+<p><b>یعنی چه؟</b> $G'$ را مثل «زباله‌دان ناجابه‌جایی» تصور کن. اگر آن را صفر (همانی) فرض کنیم، یعنی به $G/G'$ برویم، همه‌چیز جابه‌جا می‌شود. و هر زیرگروه نرمالی که خارج‌قسمتش آبلی باشد، باید دست‌کم این زباله‌دان را شامل شود. <b>نتیجه (جزوه): $G'$ کوچک‌ترین زیرگروه (نرمالی) است که $G/G'$ آبلی است.</b></p>
+<details class="proof"><summary>اثبات (الف)</summary><div class="inner">
+فرض کنیم $t\in G$ و $y\in G'$ دلخواه باشند. می‌نویسیم $y=[x_1,y_1]\cdots[x_n,y_n]$. آنگاه با گذاشتن $t^{-1}t=e$ بین عامل‌ها:
+$$tyt^{-1}=t[x_1,y_1]t^{-1}\ t[x_2,y_2]t^{-1}\cdots t[x_n,y_n]t^{-1}=[tx_1t^{-1},ty_1t^{-1}]\cdots[tx_nt^{-1},ty_nt^{-1}],$$
+که ضربی از جابه‌جاگرهاست؛ پس $tyt^{-1}\in G'$. یعنی $G'\trianglelefteq G$. <span class="qed">∎</span>
+</div></details>
+<details class="proof"><summary>اثبات (ب)</summary><div class="inner">
+طبق (الف) گروه $G/G'$ معنی دارد. برای $x,y\in G$:
+$$(xG')(yG')=(yG')(xG')\iff xyG'=yxG'\iff (yx)^{-1}(xy)\in G'.$$
+(از قاعده‌ی $aH=bH\iff a^{-1}b\in H$ با $a=yx$ و $b=xy$.) اما $(yx)^{-1}xy=x^{-1}y^{-1}xy=[x^{-1},y^{-1}]$ که یک جابه‌جاگر است و در $G'$ قرار دارد ✓. پس $G/G'$ آبلی است. <span class="qed">∎</span>
+</div></details>
+<details class="proof"><summary>اثبات (ج)</summary><div class="inner">
+$G/H$ آبلی است، پس برای هر $x,y\in G$: $xyH=yxH$، یعنی $(yx)^{-1}xy=x^{-1}y^{-1}xy\in H$. یعنی برای هر $x,y\in G$: $[x^{-1},y^{-1}]\in H$.
+<br>حالا هر جابه‌جاگر $[a,b]$ را بگیریم. با $x=a^{-1}$، $y=b^{-1}$ داریم $[a,b]=[x^{-1},y^{-1}]\in H$. پس <b>همه‌ی جابه‌جاگرها در $H$</b> هستند.
+<br>هر $x\in G'$ به شکل $x=[x_1,y_1]\cdots[x_n,y_n]$ است که هر عامل در $H$ است؛ و $H$ نسبت به ضرب بسته است؛ پس $x\in H$. لذا $G'\subseteq H$، و چون $G'$ زیرگروه است، $G'\le H$. <span class="qed">∎</span>
+</div></details>
+<details class="proof"><summary>اثبات (د)</summary><div class="inner">
+<b>نرمال بودن.</b> فرض کنیم $x\in G$ و $y\in H$. داریم $xyx^{-1}y^{-1}=[x,y]\in G'\subseteq H$. پس $xyx^{-1}=[x,y]\,y\in H$ (ضرب دو عضو $H$). یعنی $H\trianglelefteq G$.
+<br><b>آبلی بودن $G/H$.</b> برای $x,y\in G$: $x^{-1}y^{-1}xy=[x^{-1},y^{-1}]\in G'\subseteq H$، یعنی $(yx)^{-1}(xy)\in H$، یعنی $yxH=xyH$. پس $(xH)(yH)=(yH)(xH)$ و $G/H$ وجود دارد و آبلی است. <span class="qed">∎</span>
+</div></details>
+<figure class="fig">
+<svg viewBox="0 0 340 230" width="100%" style="max-width:360px" role="img" aria-label="نمودار زیرگروه‌ها: بالای G' خارج‌قسمت آبلی">
+  <rect x="40" y="20" width="260" height="140" rx="20" fill="var(--teal)" opacity=".12"/>
+  <text x="290" y="40" text-anchor="end" font-size="11" fill="var(--teal)">هر H در این ناحیه:</text>
+  <text x="290" y="56" text-anchor="end" font-size="11" fill="var(--teal)">H ⊴ G و G/H آبلی</text>
+  <line x1="170" y1="40" x2="110" y2="100" stroke="var(--line)" stroke-width="2"/>
+  <line x1="170" y1="40" x2="230" y2="100" stroke="var(--line)" stroke-width="2"/>
+  <line x1="110" y1="100" x2="170" y2="150" stroke="var(--line)" stroke-width="2"/>
+  <line x1="230" y1="100" x2="170" y2="150" stroke="var(--line)" stroke-width="2"/>
+  <line x1="170" y1="150" x2="170" y2="205" stroke="var(--line)" stroke-width="2"/>
+  <line x1="170" y1="205" x2="90" y2="180" stroke="var(--line)" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <circle cx="170" cy="40" r="17" fill="var(--accent)"/><text x="170" y="45" text-anchor="middle" font-size="14" fill="#fff">G</text>
+  <circle cx="110" cy="100" r="17" fill="var(--paper)" stroke="var(--teal)" stroke-width="2"/><text x="110" y="105" text-anchor="middle" font-size="13" fill="var(--ink)">H₁</text>
+  <circle cx="230" cy="100" r="17" fill="var(--paper)" stroke="var(--teal)" stroke-width="2"/><text x="230" y="105" text-anchor="middle" font-size="13" fill="var(--ink)">H₂</text>
+  <circle cx="170" cy="150" r="18" fill="var(--teal)"/><text x="170" y="155" text-anchor="middle" font-size="14" fill="#fff">G′</text>
+  <circle cx="90" cy="180" r="15" fill="var(--paper)" stroke="var(--rose)" stroke-width="2"/><text x="90" y="185" text-anchor="middle" font-size="12" fill="var(--ink)">K</text>
+  <circle cx="170" cy="205" r="15" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.5"/><text x="170" y="210" text-anchor="middle" font-size="12" fill="var(--ink)">{e}</text>
+  <text x="60" y="215" text-anchor="middle" font-size="11" fill="var(--rose)">K ⊉ G′ ⇒ G/K آبلی نیست</text>
+</svg>
+<figcaption>شکل ۴ — قسمت‌های (ج) و (د) با هم: یک زیرگروه $H$ نرمال است و $G/H$ آبلی است <b>اگر و فقط اگر</b> $H\supseteq G'$. پس $G'$ «کف» ناحیه‌ی سبز است.</figcaption>
+</figure>
+
+<div class="box ex"><div class="bt">🔎 تمرین حل‌شده‌ی جزوه: $Q_8'$ کدام است؟</div>
+<b>کران بالا.</b> می‌دانیم $Z(Q_8)=\{1,-1\}\trianglelefteq Q_8$ و $\left|\dfrac{Q_8}{Z(Q_8)}\right|=\dfrac82=4=2^2$. طبق قضیه ۲، گروه از مرتبه‌ی $p^2$ آبلی است؛ پس طبق (ج): $Q_8'\le Z(Q_8)=\{1,-1\}$.
+<br><b>کران پایین.</b> $iji^{-1}j^{-1}=ij(-i)(-j)=ijij=k\cdot k=-1$؛ پس $-1\in Q_8'$. همچنین $1=[1,1]\in Q_8'$.
+<br><b>نتیجه.</b> $Q_8'=\{1,-1\}$. (راه‌حل کامل با جزئیات در <a href="#p3">تمرین کلاس ۳</a>.)
+</div>
+</section>
+
+<!-- ============ 6 ============ -->
+<section id="s6"><h2><span class="num">۶</span> قضیه‌ی اول یک‌ریختی</h2>
+<div class="box story"><div class="bt">📮 کدپستی</div>
+فرض کن به هر خانه‌ی شهر کدپستیِ محله‌اش را نسبت دهی. این نگاشت خیلی چیزها را «یکی» می‌کند: همه‌ی خانه‌های یک محله یک کد می‌گیرند. اگر هر محله را یک «نقطه» حساب کنیم (یعنی خانه‌های هم‌کد را یکی کنیم)، آنگاه محله‌ها با کدهای استفاده‌شده دقیقاً یک‌به‌یک متناظر می‌شوند. قضیه‌ی اول یک‌ریختی همین را برای همریختی‌ها می‌گوید: «محله»ها هم‌مجموعه‌های هسته‌اند.
+</div>
+<div class="box thm"><div class="bt">📐 قضیه ۴ (قضیه‌ی اول یک‌ریختی؛ کتاب: قضیه‌ی ۶.۸)</div>
+فرض کنیم $\varphi:G\to H$ یک همریختی باشد. در این صورت
+$$\frac{G}{\ker\varphi}\cong\operatorname{Im}\varphi.$$
+بالاخص، اگر $\varphi$ پوشا باشد، آنگاه $\dfrac{G}{\ker\varphi}\cong H$.
+</div>
+<div class="box idea"><div class="bt">⭐ نکته‌ی جزوه ($\ast$)</div>
+<b>$\ker\varphi$ همیشه نرمال است</b> (پس $G/\ker\varphi$ معنی دارد). چرا؟ اگر $x\in G$ و $y\in\ker\varphi$:
+$$\varphi(xyx^{-1})=\varphi(x)\,\underbrace{\varphi(y)}_{e_H}\,\varphi(x^{-1})=\varphi(x)\varphi(x^{-1})=\varphi(xx^{-1})=\varphi(e)=e_H,$$
+پس $xyx^{-1}\in\ker\varphi$.
+<br><b>اما</b> $\operatorname{Im}\varphi\le H$ لزوماً نرمال نیست: کافی است یک زیرگروه غیرنرمال $K$ از یک گروه $H$ را در نظر بگیریم و یک تک‌ریختی (همریختی یک‌به‌یک) به آن تعریف کنیم، مثلاً نشاندن $K\hookrightarrow H$. (جزئیات: <a href="#p4">تمرین کلاس ۴</a>.)
+</div>
+<figure class="fig">
+<svg viewBox="0 0 340 200" width="100%" style="max-width:360px" role="img" aria-label="هم‌مجموعه‌های هسته به نقاط تصویر می‌روند">
+  <defs><marker id="m3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--ink)"/></marker></defs>
+  <ellipse cx="80" cy="100" rx="70" ry="88" fill="var(--paper)" stroke="var(--line)" stroke-width="2"/>
+  <text x="80" y="22" text-anchor="middle" font-size="13" fill="var(--ink)" font-weight="700">G</text>
+  <rect x="30" y="38" width="100" height="30" rx="10" fill="var(--accent)" opacity=".75"/><text x="80" y="58" text-anchor="middle" font-size="12" fill="#fff">ker φ</text>
+  <rect x="22" y="76" width="116" height="30" rx="10" fill="var(--teal)" opacity=".55"/><text x="80" y="96" text-anchor="middle" font-size="12" fill="var(--ink)">x ker φ</text>
+  <rect x="22" y="114" width="116" height="30" rx="10" fill="var(--amber)" opacity=".55"/><text x="80" y="134" text-anchor="middle" font-size="12" fill="var(--ink)">y ker φ</text>
+  <rect x="30" y="152" width="100" height="26" rx="10" fill="var(--rose)" opacity=".5"/><text x="80" y="170" text-anchor="middle" font-size="12" fill="var(--ink)">⋯</text>
+  <ellipse cx="265" cy="100" rx="68" ry="88" fill="var(--paper)" stroke="var(--line)" stroke-width="2"/>
+  <text x="265" y="22" text-anchor="middle" font-size="13" fill="var(--ink)" font-weight="700">H</text>
+  <ellipse cx="258" cy="108" rx="40" ry="62" fill="var(--sky)" opacity=".18" stroke="var(--sky)" stroke-dasharray="4 3"/>
+  <text x="300" y="185" text-anchor="middle" font-size="11" fill="var(--sky)">Im φ</text>
+  <circle cx="258" cy="56" r="7" fill="var(--accent)"/><text x="276" y="60" font-size="11" fill="var(--ink)">e_H</text>
+  <circle cx="258" cy="94" r="7" fill="var(--teal)"/><text x="276" y="98" font-size="11" fill="var(--ink)">φ(x)</text>
+  <circle cx="258" cy="132" r="7" fill="var(--amber)"/><text x="276" y="136" font-size="11" fill="var(--ink)">φ(y)</text>
+  <line x1="132" y1="53" x2="248" y2="56" stroke="var(--ink)" stroke-width="1.5" marker-end="url(#m3)"/>
+  <line x1="140" y1="91" x2="248" y2="94" stroke="var(--ink)" stroke-width="1.5" marker-end="url(#m3)"/>
+  <line x1="140" y1="129" x2="248" y2="132" stroke="var(--ink)" stroke-width="1.5" marker-end="url(#m3)"/>
+</svg>
+<figcaption>شکل ۵ — $\varphi$ هر هم‌مجموعه‌ی $x\ker\varphi$ را کامل به یک نقطه‌ی $\varphi(x)$ می‌برد؛ هم‌مجموعه‌های متفاوت به نقطه‌های متفاوت. پس «هم‌مجموعه‌ها» و «نقاط $\operatorname{Im}\varphi$» یک‌به‌یک متناظرند.</figcaption>
+</figure>
+<details class="proof"><summary>اثبات قضیه (به روش جزوه)</summary><div class="inner">
+برای راحتی $K=\ker\varphi$. تابع زیر را تعریف می‌کنیم:
+$$g:\frac{G}{K}\longrightarrow\operatorname{Im}\varphi,\qquad g(xK)=\varphi(x)\quad(\forall x\in G).$$
+<b>۱) خوش‌تعریفی و ۲) یک‌به‌یک بودن</b> (هر دو با یک زنجیره‌ی «اگر و فقط اگر»): برای $x,y\in G$،
+$$xK=yK\iff x^{-1}y\in K\iff\varphi(x^{-1}y)=e_H\iff\varphi(x)^{-1}\varphi(y)=e_H\iff\varphi(x)=\varphi(y).$$
+جهت «$\Rightarrow$» می‌گوید اگر یک هم‌مجموعه را با دو نماینده‌ی مختلف بنویسیم، $g$ یک جواب می‌دهد (خوش‌تعریفی). جهت «$\Leftarrow$» می‌گوید اگر $g(xK)=g(yK)$ آنگاه $xK=yK$ (یک‌به‌یک).
+<br><b>۳) پوشا بودن.</b> هر عضو $\operatorname{Im}\varphi$ به شکل $\varphi(x)$ با $x\in G$ است، و $\varphi(x)=g(xK)$ ✓.
+<br><b>۴) همریختی بودن.</b>
+$$g\big((xK)(yK)\big)=g(xyK)=\varphi(xy)=\varphi(x)\varphi(y)=g(xK)\,g(yK).$$
+پس $g$ یک یک‌ریختی است و $G/\ker\varphi\cong\operatorname{Im}\varphi$. اگر $\varphi$ پوشا باشد، $\operatorname{Im}\varphi=H$. <span class="qed">∎</span>
+</div></details>
+<p style="font-size:.92em">(کتاب هم‌مجموعه‌ی راست $Kx$ می‌نویسد و شرط را $xy^{-1}\in K$؛ جزوه هم‌مجموعه‌ی چپ $xK$ را به کار برده است. چون $K$ نرمال است، $xK=Kx$ و فرقی نمی‌کند.)</p>
+<div class="box ex"><div class="bt">🔎 مثال جزوه: $\mathbb Z/n\mathbb Z\cong\mathbb Z_n$</div>
+$\varphi:\mathbb Z\to\mathbb Z_n$ با $\varphi(x)=\bar x$ (کلاس $x$ به پیمانه‌ی $n$). همریختی است: $\varphi(x+y)=\overline{x+y}=\bar x+\bar y$. پوشاست: $\bar k=\varphi(k)$. هسته: $\varphi(x)=\bar 0\iff n\mid x$، پس $\ker\varphi=n\mathbb Z$. طبق قضیه:
+$$\frac{\mathbb Z}{n\mathbb Z}\cong\mathbb Z_n,\qquad 0+n\mathbb Z\mapsto\bar0,\ \ 1+n\mathbb Z\mapsto\bar1,\ \ \dots,\ \ k+n\mathbb Z\mapsto\bar k.$$
+</div>
+<figure class="fig">
+<svg viewBox="0 0 340 210" width="100%" style="max-width:360px" role="img" aria-label="Z به Z4 با رنگ باقی‌مانده">
+  <line x1="10" y1="40" x2="330" y2="40" stroke="var(--line)" stroke-width="2"/>
+  <g font-size="11" text-anchor="middle" fill="var(--ink)">
+    <circle cx="25" cy="40" r="10" fill="var(--rose)"/><text x="25" y="62">-1</text>
+    <circle cx="55" cy="40" r="10" fill="var(--accent)"/><text x="55" y="62">0</text>
+    <circle cx="85" cy="40" r="10" fill="var(--teal)"/><text x="85" y="62">1</text>
+    <circle cx="115" cy="40" r="10" fill="var(--amber)"/><text x="115" y="62">2</text>
+    <circle cx="145" cy="40" r="10" fill="var(--rose)"/><text x="145" y="62">3</text>
+    <circle cx="175" cy="40" r="10" fill="var(--accent)"/><text x="175" y="62">4</text>
+    <circle cx="205" cy="40" r="10" fill="var(--teal)"/><text x="205" y="62">5</text>
+    <circle cx="235" cy="40" r="10" fill="var(--amber)"/><text x="235" y="62">6</text>
+    <circle cx="265" cy="40" r="10" fill="var(--rose)"/><text x="265" y="62">7</text>
+    <circle cx="295" cy="40" r="10" fill="var(--accent)"/><text x="295" y="62">8</text>
+    <text x="322" y="44">⋯</text>
+  </g>
+  <text x="170" y="20" text-anchor="middle" font-size="12" fill="var(--ink)">ℤ (n = 4)</text>
+  <circle cx="170" cy="140" r="50" fill="none" stroke="var(--line)" stroke-width="2"/>
+  <g font-size="12" text-anchor="middle">
+    <circle cx="170" cy="90" r="14" fill="var(--accent)"/><text x="170" y="95" fill="#fff">0̄</text>
+    <circle cx="220" cy="140" r="14" fill="var(--teal)"/><text x="220" y="145" fill="#fff">1̄</text>
+    <circle cx="170" cy="190" r="14" fill="var(--amber)"/><text x="170" y="195" fill="#fff">2̄</text>
+    <circle cx="120" cy="140" r="14" fill="var(--rose)"/><text x="120" y="145" fill="#fff">3̄</text>
+  </g>
+  <text x="300" y="140" text-anchor="middle" font-size="12" fill="var(--ink)">ℤ₄</text>
+  <text x="40" y="140" text-anchor="middle" font-size="11" fill="var(--ink)">ker φ = 4ℤ</text>
+</svg>
+<figcaption>شکل ۶ — همه‌ی اعداد هم‌رنگ (یک هم‌مجموعه‌ی $4\mathbb Z$) به یک نقطه از ساعت $\mathbb Z_4$ می‌روند. «یکی کردن هم‌رنگ‌ها» همان $\mathbb Z/4\mathbb Z$ است.</figcaption>
+</figure>
+</section>
+
+<!-- ============ 7 ============ -->
+<section id="s7"><h2><span class="num">۷</span> جعبه‌ابزار اثبات</h2>
+<div class="box tech"><div class="bt">🧰 ابزار ۱: استدلال «بخش‌پذیری با معادله‌ی رده‌ای»</div>
+برای اینکه درباره‌ی مرکز (یا اشتراک یک زیرگروه نرمال با مرکز) در یک $p$-گروه چیزی ثابت کنی:
+<ol><li>معادله‌ی رده‌ای را بنویس: $|G|=|Z(G)|+\sum_{a\in T_0}[G:C(a)]$.</li>
+<li>بگو: «برای $a\in T_0$، $C(a)\ne G$ و طبق لاگرانژ $|C(a)|=p^i$ با $i\le n-1$؛ پس $p\mid [G:C(a)]$».</li>
+<li>نتیجه بگیر $p$ عبارت باقی‌مانده را می‌شمارد؛ و چون $e$ در آن است، اندازه‌اش $\ge p$.</li></ol>
+<i>جمله‌ی شروع:</i> «طبق معادله‌ی رده‌ای داریم … . برای هر $a\in T_0$، چون $a\notin Z(G)$، …»
+</div>
+<div class="box tech"><div class="bt">🧰 ابزار ۲: محاسبه‌ی $G'$ با «کران بالا + کران پایین»</div>
+<ol><li><b>کران بالا:</b> یک زیرگروه نرمال $H$ پیدا کن که $G/H$ آبلی باشد (مثلاً چون مرتبه‌اش اول یا $p^2$ است، یا با یک همریختی به یک گروه آبلی). آنگاه $G'\le H$.</li>
+<li><b>کران پایین:</b> چند جابه‌جاگر صریح حساب کن؛ همه در $G'$ هستند.</li>
+<li>اگر کران‌ها به هم رسیدند، تمام است.</li></ol>
+</div>
+<div class="box tech"><div class="bt">🧰 ابزار ۳: نرمال بودن چیزی که با جابه‌جاگرها ساخته شده</div>
+از اتحاد $g[x,y]g^{-1}=[gxg^{-1},gyg^{-1}]$ استفاده کن، و اگر عضو، ضربی از جابه‌جاگرهاست، بین عامل‌ها $g^{-1}g$ بگذار. <i>جمله‌ی شروع:</i> «فرض کنیم $t\in G$ و $y=[x_1,y_1]\cdots[x_n,y_n]$؛ آنگاه $tyt^{-1}=\prod t[x_i,y_i]t^{-1}=\dots$»
+</div>
+<div class="box tech"><div class="bt">🧰 ابزار ۴: شناسایی یک گروه خارج‌قسمتی با قضیه‌ی اول یک‌ریختی</div>
+برای اثبات $G/N\cong Q$:
+<ol><li>یک تابع $\varphi:G\to Q$ پیشنهاد کن (معمولاً «فراموش کردن» آن چیزی که $N$ نمایندگی می‌کند).</li>
+<li>اگر $G$ خودش خارج‌قسمتی است (مثل $\mathbb Z_{12}$)، خوش‌تعریفی $\varphi$ را چک کن.</li>
+<li>همریختی بودن را چک کن.</li>
+<li>پوشا بودن را ثابت کن.</li>
+<li>$\ker\varphi=N$ را ثابت کن (هر دو جهت!).</li>
+<li>بنویس: «بنابر قضیه‌ی اول یک‌ریختی، $G/N\cong Q$». پاداش: $N$ خودبه‌خود نرمال است (هسته است).</li></ol>
+</div>
+<div class="box tech"><div class="bt">🧰 ابزار ۵: استدلال مرتبه‌ی عضو در خارج‌قسمت</div>
+در $G/N$: $(xN)^k=N\iff x^k\in N$. پس مرتبه‌ی $xN$ هم $o(x)$ را می‌شمارد و هم $|G/N|$ را (لاگرانژ). اگر این دو عدد نسبت به هم اول باشند، $xN=N$ یعنی $x\in N$.
+</div>
+<div class="box tech"><div class="bt">🧰 ابزار ۶: تشخیص گروه‌های آبلی از مرتبه‌ی ۸</div>
+بین $\mathbb Z_8$، $\mathbb Z_4\times\mathbb Z_2$ و $\mathbb Z_2\times\mathbb Z_2\times\mathbb Z_2$ با <b>بیشترین مرتبه‌ی اعضا</b> فرق بگذار: به ترتیب ۸، ۴ و ۲. اگر عضوی از مرتبه‌ی ۸ پیدا کردی، گروه دوری است. برای نتیجه‌ی قطعی $\mathbb Z_4\times\mathbb Z_2$ بهتر است یک همریختی پوشا با هسته‌ی مناسب بسازی (ابزار ۴).
+</div>
+</section>
+
+<!-- ============ 8 ============ -->
+<section id="s8"><h2><span class="num">۸</span> مسئله‌های حل‌شده</h2>
+<p>اول همه‌ی تمرین‌های خود جزوه (به همان ترتیب)، بعد هیچ مسئله‌ی اضافه‌ای لازم نیست چون جزوه ۹ مورد دارد.</p>
+
+<div class="problem" id="p1"><div class="pt">تمرین کلاس ۱ <span class="lvl">ساده</span></div>
+<b>از جزوه:</b> «گزاره: شرایط زیر معادل‌اند: الف) $G$ آبلی است؛ ب) $\forall x,y\in G;\ [x,y]=e$؛ ج) $G'=e$. اثبات: ساده.» — اثبات را کامل بنویسید.
+<p class="hint">💡 ایده: $[x,y]=e\iff xy=yx$؛ و زیرگروه تولیدشده توسط $\{e\}$ خودش $\{e\}$ است.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step"><b>کلید:</b> برای هر $x,y$: $[x,y]=e\iff xyx^{-1}y^{-1}=e\iff xy=yx$ (دو طرف را از راست در $yx$ ضرب کن: $xyx^{-1}y^{-1}\cdot yx=xy$).</div>
+<div class="step"><b>(الف ⇒ ب):</b> اگر $G$ آبلی باشد، برای هر $x,y$ داریم $xy=yx$ و طبق کلید $[x,y]=e$.</div>
+<div class="step"><b>(ب ⇒ ج):</b> اگر همه‌ی جابه‌جاگرها $e$ باشند، مجموعه‌ی مولدِ $G'$ برابر $\{e\}$ است و $G'=\langle e\rangle=\{e\}$.</div>
+<div class="step"><b>(ج ⇒ الف):</b> اگر $G'=\{e\}$، چون هر جابه‌جاگر عضو $G'$ است، $[x,y]=e$ برای هر $x,y$؛ طبق کلید $xy=yx$. پس $G$ آبلی است. <span class="qed">∎</span></div>
+</div></div></details>
+</div>
+
+<div class="problem" id="p2"><div class="pt">تمرین کلاس ۲ <span class="lvl">ساده</span></div>
+<b>از جزوه:</b> «نکته: $(GL_n(\mathbb R))'\subseteq SL_n(\mathbb R)$. دلیل؟» (جزوه: $|[A,B]|=1$، یعنی دترمینان.)
+<p class="hint">💡 ایده: دترمینان ضرب‌پذیر است؛ پس دترمینان هر جابه‌جاگر ۱ است؛ و $SL_n(\mathbb R)$ زیرگروه است.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step"><b>یادآوری:</b> $SL_n(\mathbb R)=\{A\in GL_n(\mathbb R)\mid \det A=1\}$ زیرگروهی از $GL_n(\mathbb R)$ است.</div>
+<div class="step"><b>دترمینان یک جابه‌جاگر:</b> برای $A,B\in GL_n(\mathbb R)$، با $\det(XY)=\det X\det Y$ و $\det(X^{-1})=(\det X)^{-1}$:
+$$\det[A,B]=\det(ABA^{-1}B^{-1})=\det A\,\det B\,(\det A)^{-1}(\det B)^{-1}=1,$$
+(ضرب اعداد حقیقی جابه‌جایی است). پس هر جابه‌جاگر در $SL_n(\mathbb R)$ است.</div>
+<div class="step"><b>ضرب جابه‌جاگرها:</b> هر عضو $(GL_n(\mathbb R))'$ به شکل $[A_1,B_1]\cdots[A_k,B_k]$ است؛ هر عامل در $SL_n(\mathbb R)$ است و $SL_n(\mathbb R)$ نسبت به ضرب بسته است (یا: $\det$ حاصل‌ضرب $=1\cdots1=1$).</div>
+<div class="step"><b>نتیجه:</b> $(GL_n(\mathbb R))'\subseteq SL_n(\mathbb R)$. <br><i>راه دوم (با ابزار این جلسه):</i> $\det:GL_n(\mathbb R)\to\mathbb R\setminus\{0\}$ همریختی پوشا با هسته‌ی $SL_n(\mathbb R)$ است؛ طبق قضیه‌ی اول یک‌ریختی $GL_n(\mathbb R)/SL_n(\mathbb R)\cong\mathbb R\setminus\{0\}$ که آبلی است؛ پس طبق قضیه ۳(ج)، $(GL_n(\mathbb R))'\le SL_n(\mathbb R)$. <span class="qed">∎</span></div>
+</div></div></details>
+</div>
+
+<div class="problem" id="p3"><div class="pt">تمرین کلاس ۳ <span class="lvl mid">متوسط</span></div>
+<b>از جزوه:</b> «تمرین: مشتق $Q_8$ کدام است؟»
+<p class="hint">💡 ایده: کران بالا از $Q_8/Z(Q_8)$ (مرتبه‌ی ۴) و کران پایین از محاسبه‌ی $[i,j]$.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step"><b>مرکز:</b> $Z(Q_8)=\{1,-1\}$ (چون $\pm1$ با همه جابه‌جا می‌شوند ولی مثلاً $ij=k\ne -k=ji$، $jk=i\ne -i=kj$، $ki=j\ne-j=ik$؛ پس هیچ‌یک از $\pm i,\pm j,\pm k$ در مرکز نیست). مرکز همیشه نرمال است: $Z(Q_8)\trianglelefteq Q_8$.</div>
+<div class="step"><b>خارج‌قسمت آبلی است:</b> $\left|\dfrac{Q_8}{Z(Q_8)}\right|=\dfrac{8}{2}=4=2^2$؛ طبق قضیه ۲ (هر گروه از مرتبه‌ی $p^2$ آبلی است)، $Q_8/Z(Q_8)$ آبلی است.</div>
+<div class="step"><b>کران بالا:</b> طبق قضیه ۳(ج): $Q_8'\le Z(Q_8)=\{1,-1\}$.</div>
+<div class="step"><b>کران پایین:</b> $i^{-1}=-i$ و $j^{-1}=-j$، پس
+$$[i,j]=iji^{-1}j^{-1}=ij(-i)(-j)=ijij=(ij)(ij)=k\cdot k=-1.$$
+پس $-1\in Q_8'$. همچنین $1=1\cdot1\cdot1^{-1}\cdot1^{-1}=[1,1]\in Q_8'$.</div>
+<div class="step"><b>نتیجه:</b> $\{1,-1\}\subseteq Q_8'\subseteq\{1,-1\}$، پس $Q_8'=\{1,-1\}=Z(Q_8)$. <span class="qed">∎</span></div>
+</div></div></details>
+</div>
+
+<div class="problem" id="p4"><div class="pt">تمرین کلاس ۴ <span class="lvl">ساده</span></div>
+<b>از جزوه:</b> «اما $\operatorname{Im}\varphi\trianglelefteq H$ لزوماً این‌طور نیست. کافی است یک زیرگروه $H$ غیرنرمال از یک گروه $G$ را در نظر بگیریم و یک تک‌ریختی تعریف کنیم.» — مثالی صریح بسازید (کتاب، فصل ۸، مسئله‌ی ۱).
+<p class="hint">💡 ایده: نشاندن $K\hookrightarrow S_3$ با $K=\{e,(1\,2)\}$.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step"><b>زیرگروه غیرنرمال:</b> $K=\{e,(1\,2)\}\le S_3$. با $g=(1\,3)$: $g(1\,2)g^{-1}=(1\,3)(1\,2)(1\,3)=(2\,3)\notin K$ (چون $g$ عدد ۱ را به ۳ و ۳ را به ۱ می‌برد، جابه‌جایی ۱ و ۲ تبدیل به جابه‌جایی ۳ و ۲ می‌شود). پس $K$ در $S_3$ نرمال نیست.</div>
+<div class="step"><b>همریختی:</b> $\varphi:K\to S_3$ با $\varphi(x)=x$. چون عمل در $K$ همان عمل $S_3$ است، $\varphi(xy)=xy=\varphi(x)\varphi(y)$. یک‌به‌یک هم هست (تک‌ریختی).</div>
+<div class="step"><b>تصویر:</b> $\operatorname{Im}\varphi=K$، که در $S_3$ نرمال نیست. پس تصویر یک همریختی لزوماً نرمال نیست (در حالی که هسته همیشه نرمال است). <span class="qed">∎</span></div>
+</div></div></details>
+</div>
+
+<div class="problem" id="p5"><div class="pt">تمرین کلاس ۵ (تمرین ۱-الف جزوه) <span class="lvl mid">متوسط</span></div>
+<b>از جزوه:</b> «$\dfrac{U(32)}{\{1,15\}}$ یک‌ریخت با کدام گروه است؟ $\mathbb Z_8$، $\mathbb Z_4\times\mathbb Z_2$، $\mathbb Z_2\times\mathbb Z_2\times\mathbb Z_2$.»
+<p class="hint">💡 ایده: مرتبه‌ی خارج‌قسمت ۸ است. اگر یک هم‌مجموعه از مرتبه‌ی ۸ پیدا کنیم، خارج‌قسمت دوری است. نامزد: $3H$.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step"><b>گروه:</b> $U(32)=\{1,3,5,\dots,31\}$ (اعداد فرد کمتر از ۳۲) با ضرب به پیمانه‌ی ۳۲؛ $|U(32)|=16$. چون $U(32)$ آبلی است، هر زیرگروهش نرمال است.</div>
+<div class="step"><b>$H=\{1,15\}$ زیرگروه است:</b> $15^2=225=7\cdot32+1\equiv1$؛ پس $H$ نسبت به ضرب و وارون بسته است. $\left|U(32)/H\right|=16/2=8$.</div>
+<div class="step"><b>توان‌های ۳ به پیمانه‌ی ۳۲:</b>
+$$3,\ 9,\ 27,\ 81\equiv17,\ 51\equiv19,\ 57\equiv25,\ 75\equiv11,\ 33\equiv1.$$
+پس $3^k$ برای $k=1,\dots,7$ هیچ‌کدام ۱ یا ۱۵ نیست و $3^8\equiv1$.</div>
+<div class="step"><b>مرتبه‌ی $3H$:</b> $(3H)^k=3^kH=H\iff 3^k\in H=\{1,15\}$. طبق گام قبل کوچک‌ترین چنین $k\ge1$ برابر ۸ است. پس $o(3H)=8=|U(32)/H|$.</div>
+<div class="step"><b>نتیجه:</b> $U(32)/H=\langle 3H\rangle$ دوری از مرتبه‌ی ۸ است، پس $\cong\mathbb Z_8$. (دو گزینه‌ی دیگر عضو مرتبه‌ی ۸ ندارند: در $\mathbb Z_4\times\mathbb Z_2$ برای هر $(a,b)$، $4(a,b)=(0,0)$ و در $\mathbb Z_2^3$ هر عضو $2x=0$ دارد. پس یک‌ریخت با آن‌ها نیست.)
+<br><b>جواب:</b> $\dfrac{U(32)}{\{1,15\}}\cong\mathbb Z_8$. <span class="qed">∎</span></div>
+</div></div></details>
+</div>
+
+<div class="problem" id="p6"><div class="pt">تمرین کلاس ۶ (تمرین ۱-ب جزوه) <span class="lvl mid">متوسط</span></div>
+<b>از جزوه:</b> «همین سؤال برای $\dfrac{\mathbb Z_4\times\mathbb Z_{12}}{\langle(2,2)\rangle}$.»
+<p class="hint">💡 ایده: همریختی پوشای $\varphi(a,b)=(a-b \bmod 4,\ b\bmod 2)$ به $\mathbb Z_4\times\mathbb Z_2$ با هسته‌ی دقیقاً $\langle(2,2)\rangle$.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step"><b>زیرگروه:</b> $N=\langle(2,2)\rangle=\{(0,0),(2,2),(0,4),(2,6),(0,8),(2,10)\}$، پس $|N|=6$ و $\left|\dfrac{\mathbb Z_4\times\mathbb Z_{12}}{N}\right|=\dfrac{48}{6}=8$. (گروه آبلی است پس $N$ نرمال است.)</div>
+<div class="step"><b>دوری نیست:</b> برای هر $(a,b)$: $4(a,b)=(0,4b)$ و $4b\bmod12\in\{0,4,8\}$؛ و $(0,0),(0,4),(0,8)\in N$. پس هر هم‌مجموعه مرتبه‌ای حداکثر ۴ دارد و هیچ عضوی از مرتبه‌ی ۸ نیست؛ پس $\not\cong\mathbb Z_8$.</div>
+<div class="step"><b>تعریف $\varphi$:</b> $\varphi:\mathbb Z_4\times\mathbb Z_{12}\to\mathbb Z_4\times\mathbb Z_2$، $\varphi(a,b)=(\overline{a-b},\ \overline{b})$ ($a-b$ به پیمانه‌ی ۴ و $b$ به پیمانه‌ی ۲).
+<br><b>خوش‌تعریف:</b> $b$ به پیمانه‌ی ۱۲ معلوم است؛ چون $4\mid12$ و $2\mid12$، $b\bmod4$ و $b\bmod2$ معلوم‌اند.</div>
+<div class="step"><b>همریختی:</b> $\varphi\big((a,b)+(a',b')\big)=\big(\overline{(a+a')-(b+b')},\ \overline{b+b'}\big)=(\overline{a-b},\bar b)+(\overline{a'-b'},\overline{b'})$.</div>
+<div class="step"><b>پوشا:</b> برای $(x,y)\in\mathbb Z_4\times\mathbb Z_2$ ($y\in\{0,1\}$) بگیر $b=y$ و $a=x+y$: $\varphi(a,b)=(\overline{x},\overline{y})$.</div>
+<div class="step"><b>هسته:</b> $\varphi(a,b)=(0,0)\iff b$ زوج و $a\equiv b\pmod 4$. برای $b=0,2,4,6,8,10$ باید $a=0,2,0,2,0,2$؛ یعنی دقیقاً اعضای $N$. پس $\ker\varphi=N$.</div>
+<div class="step"><b>نتیجه (قضیه‌ی اول یک‌ریختی):</b> $\dfrac{\mathbb Z_4\times\mathbb Z_{12}}{\langle(2,2)\rangle}\cong\mathbb Z_4\times\mathbb Z_2$. (بررسی: $(1,0)+N$ از مرتبه‌ی ۴ است، پس با $\mathbb Z_2^3$ هم یک‌ریخت نیست؛ سازگار است.) <span class="qed">∎</span></div>
+</div></div></details>
+</div>
+
+<div class="widget"><div class="wt">🔬 آزمایشگاه: هم‌مجموعه‌ها و مرتبه‌شان در خارج‌قسمت</div>
+<div class="ctl">خارج‌قسمت:
+<select id="wq">
+<option value="a">U(32) / {1, 15} (تمرین ۱-الف)</option>
+<option value="b">(Z₄ × Z₁₂) / ⟨(2,2)⟩ (تمرین ۱-ب)</option>
+<option value="c">U(32) / {1, 17} (برای مقایسه)</option>
+<option value="d">(Z₄ × Z₁₂) / ⟨(1,1)⟩ (برای مقایسه)</option>
+</select></div>
+<div class="out" id="wqout"></div>
+<p style="font-size:.9em">ببین چطور فقط با عوض کردن زیرگروه $H$ (از $\{1,15\}$ به $\{1,17\}$) خارج‌قسمت از دوری به غیردوری تغییر می‌کند: $3^4\equiv17$.</p>
+</div>
+
+<div class="problem" id="p7"><div class="pt">تمرین کلاس ۷ (تمرین ۲ جزوه) <span class="lvl mid">متوسط</span></div>
+<b>از جزوه:</b> «$G$ گروه است. $H\le G$ مرتبه‌ی متناهی دارد. $N\trianglelefteq G$ شاخص متناهی دارد. ضمناً $(|H|,[G:N])=1$. نشان دهید: $H\le N$.» (کتاب، فصل ۷، مسئله‌ی ۲۰.)
+<p class="hint">💡 ایده: برای $h\in H$ مرتبه‌ی $hN$ در $G/N$ هم $|H|$ را می‌شمارد هم $[G:N]$ را.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step"><b>آماده‌سازی:</b> چون $N\trianglelefteq G$، گروه $G/N$ وجود دارد و $|G/N|=[G:N]=:m$ متناهی است. فرض کنیم $|H|=k$ و $(k,m)=1$. یک $h\in H$ دلخواه بگیریم.</div>
+<div class="step"><b>مرتبه‌ی $hN$ عدد $k$ را می‌شمارد:</b> طبق لاگرانژ $o(h)\mid k$، پس $h^k=e$ و $(hN)^k=h^kN=N$؛ پس $o(hN)\mid k$.</div>
+<div class="step"><b>مرتبه‌ی $hN$ عدد $m$ را می‌شمارد:</b> طبق لاگرانژ در گروه متناهی $G/N$، $o(hN)\mid|G/N|=m$.</div>
+<div class="step"><b>نتیجه:</b> $o(hN)\mid(k,m)=1$، پس $hN=N$، یعنی $h\in N$. چون $h$ دلخواه بود، $H\subseteq N$ و (چون $H$ زیرگروه است) $H\le N$. <span class="qed">∎</span></div>
+<div class="step"><b>راه دوم با قضیه‌ی اول یک‌ریختی:</b> $\pi:H\to G/N$، $\pi(h)=hN$ همریختی با هسته‌ی $H\cap N$ است. پس $H/(H\cap N)\cong\operatorname{Im}\pi\le G/N$. لذا $|\operatorname{Im}\pi|$ هم $|H|$ را می‌شمارد (چون $|H|=|H\cap N|\cdot|\operatorname{Im}\pi|$) و هم $m$ را (لاگرانژ). پس $|\operatorname{Im}\pi|=1$، یعنی $H=\ker\pi=H\cap N\subseteq N$.</div>
+</div></div></details>
+</div>
+
+<div class="problem" id="p8"><div class="pt">تمرین کلاس ۸ (تمرین ۳ جزوه) <span class="lvl hard">سخت</span></div>
+<b>از جزوه:</b> «فرض کنید $G$ گروهی است متناهی و $p$ کوچک‌ترین مقسوم‌علیه اول $|G|$ است. اگر $H\le G$ و $[G:H]=p$، نشان دهید: $H\trianglelefteq G$.»
+<p class="hint">💡 ایده: $G$ با ضرب از چپ روی $p$ هم‌مجموعه‌ی $H$ عمل می‌کند؛ این یک همریختی $\lambda:G\to S_{G/H}$ (گروه جایگشت‌های مجموعه‌ای $p$ عضوی، مرتبه‌ی $p!$) می‌دهد. هسته $K\subseteq H$ نرمال است و قضیه‌ی اول یک‌ریختی + اینکه $p$ کوچک‌ترین اول است نشان می‌دهد $K=H$.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step"><b>مجموعه‌ی هم‌مجموعه‌ها:</b> $X=\{xH\mid x\in G\}$ که $|X|=[G:H]=p$. فرض کنیم $S_X$ گروه همه‌ی دوسویی‌های $X\to X$ با ترکیب باشد؛ $|S_X|=p!$ (همان $S_p$).</div>
+<div class="step"><b>ساختن $\lambda$:</b> برای $g\in G$ تعریف کن $\lambda_g:X\to X$، $\lambda_g(xH)=gxH$. خوش‌تعریف است: اگر $xH=yH$ آنگاه $x^{-1}y\in H$ و $(gx)^{-1}(gy)=x^{-1}y\in H$، پس $gxH=gyH$. دوسویی است چون $\lambda_{g^{-1}}$ وارون آن است: $\lambda_{g^{-1}}\lambda_g(xH)=g^{-1}gxH=xH$ (و برعکس).</div>
+<div class="step"><b>$\lambda:G\to S_X$، $g\mapsto\lambda_g$ همریختی است:</b> $\lambda_{gh}(xH)=ghxH=\lambda_g(\lambda_h(xH))$، یعنی $\lambda_{gh}=\lambda_g\circ\lambda_h$.</div>
+<div class="step"><b>هسته:</b> $K=\ker\lambda=\{g\mid gxH=xH\ \forall x\}$. هسته همیشه نرمال است: $K\trianglelefteq G$. و اگر $g\in K$، با $x=e$: $gH=H$، یعنی $g\in H$. پس $K\subseteq H$.</div>
+<div class="step"><b>قضیه‌ی اول یک‌ریختی:</b> $G/K\cong\operatorname{Im}\lambda\le S_X$، پس طبق لاگرانژ $[G:K]\mid p!$. از طرفی $[G:K]=\dfrac{|G|}{|K|}$ عدد $|G|$ را می‌شمارد.</div>
+<div class="step"><b>شمارش:</b> چون $K\le H\le G$: $[G:K]=[G:H]\,[H:K]=p\,[H:K]$. از $p[H:K]\mid p!$ نتیجه می‌گیریم $[H:K]\mid(p-1)!$. و $[H:K]\mid[G:K]\mid|G|$.</div>
+<div class="step"><b>استفاده از کوچک‌ترین بودن $p$:</b> فرض کنیم $[H:K]>1$ و $q$ یک مقسوم‌علیه اول آن باشد. آنگاه $q\mid|G|$، پس $q\ge p$ ($p$ کوچک‌ترین اول تقسیم‌کننده‌ی $|G|$ است). از طرفی $q\mid(p-1)!$، و عدد اولی که $(p-1)!=1\cdot2\cdots(p-1)$ را بشمارد، یکی از عامل‌ها را می‌شمارد، پس $q\le p-1$. تناقض.</div>
+<div class="step"><b>نتیجه:</b> $[H:K]=1$، یعنی $H=K=\ker\lambda$؛ و هسته‌ی هر همریختی نرمال است. پس $H\trianglelefteq G$. <span class="qed">∎</span>
+<br><i>حالت خاص معروف:</i> $p=2$ نتیجه می‌دهد هر زیرگروه با شاخص ۲ نرمال است.</div>
+</div></div></details>
+</div>
+
+<div class="problem" id="p9"><div class="pt">تمرین کلاس ۹ (تمرین ۴ جزوه) <span class="lvl mid">متوسط</span></div>
+<b>از جزوه:</b> «برای هر $n$ نشان دهید $G^{(n)}\trianglelefteq G$»، که $G^{(1)}=G'$، $G^{(2)}=(G^{(1)})'$، …، $G^{(n)}=(G^{(n-1)})'$.
+<p class="hint">💡 ایده: استقرا روی $n$ با اتحاد $g[x,y]g^{-1}=[gxg^{-1},gyg^{-1}]$. توجه: «$G^{(n-1)}\trianglelefteq G$» یعنی مزدوج اعضای $G^{(n-1)}$ با هر $g\in G$، باز در $G^{(n-1)}$ است.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step"><b>پایه ($n=1$):</b> $G^{(1)}=G'\trianglelefteq G$ طبق قضیه ۳(الف).</div>
+<div class="step"><b>فرض استقرا:</b> فرض کنیم $G^{(n-1)}\trianglelefteq G$ ($n\ge2$). باید نشان دهیم $G^{(n)}=(G^{(n-1)})'\trianglelefteq G$. (توجه: قضیه ۳(الف) برای گروه $G^{(n-1)}$ فقط می‌گوید $G^{(n)}\trianglelefteq G^{(n-1)}$؛ این کافی نیست، چون نرمال بودن متعدی نیست. باید با $g$های کل $G$ کار کنیم.)</div>
+<div class="step"><b>مزدوج یک مولد:</b> $g\in G$ و $x,y\in G^{(n-1)}$ دلخواه. داریم $g[x,y]g^{-1}=[gxg^{-1},gyg^{-1}]$. طبق فرض استقرا $gxg^{-1},gyg^{-1}\in G^{(n-1)}$؛ پس این عضو جابه‌جاگرِ دو عضو از $G^{(n-1)}$ است و در $G^{(n)}$ قرار دارد.</div>
+<div class="step"><b>مزدوج یک عضو دلخواه:</b> هر $z\in G^{(n)}$ به شکل $z=[x_1,y_1]\cdots[x_k,y_k]$ با $x_i,y_i\in G^{(n-1)}$ است. پس
+$$gzg^{-1}=\prod_{i=1}^k g[x_i,y_i]g^{-1}=\prod_{i=1}^k[gx_ig^{-1},gy_ig^{-1}]\in G^{(n)}.$$</div>
+<div class="step"><b>نتیجه:</b> $G^{(n)}\trianglelefteq G$؛ طبق استقرا برای هر $n\ge1$ برقرار است. <span class="qed">∎</span></div>
+</div></div></details>
+</div>
+</section>
+
+<!-- ============ 9 ============ -->
+<section id="s9"><h2><span class="num">۹</span> دام‌های رایج</h2>
+<div class="box warn"><div class="bt">⚠️ این اشتباه‌ها را نکن</div>
+<ul>
+<li><b>$G'$ مجموعه‌ی جابه‌جاگرها نیست</b>، زیرگروهِ <i>تولیدشده</i> توسط آن‌هاست. ضرب دو جابه‌جاگر لزوماً یک جابه‌جاگر نیست؛ همیشه بنویس «$y=[x_1,y_1]\cdots[x_n,y_n]$».</li>
+<li>$[x,y]^{-1}=[y,x]$، نه $[x^{-1},y^{-1}]$.</li>
+<li>در معادله‌ی رده‌ای، اعضای مرکز را <b>دو بار</b> نشمار: $T_0$ فقط از کلاس‌های حداقل دو عضوی نماینده دارد.</li>
+<li>$|\operatorname{cl}(a)|=[G:C(a)]$ است، نه $|C(a)|$.</li>
+<li>در اثبات $Z(G)\ne\{e\}$، اینکه $p\mid|Z(G)|$ به‌تنهایی کافی نیست؛ باید بگویی «و $e\in Z(G)$ پس $|Z(G)|\ge1$، لذا $\ge p$». (عدد ۰ هم مضرب $p$ است!)</li>
+<li>«هر $p$-گروه آبلی است» غلط است؛ فقط مرتبه‌ی $p$ و $p^2$ تضمین آبلی بودن دارند ($D_8$ و $Q_8$ ناآبلی‌اند).</li>
+<li>هسته‌ی همریختی همیشه نرمال است؛ تصویر لزوماً نه.</li>
+<li>وقتی تابعی روی $G/N$ (یا روی $\mathbb Z_{12}$ و …) تعریف می‌کنی، <b>خوش‌تعریفی</b> را جا نینداز.</li>
+<li>$\langle(2,2)\rangle$ در $\mathbb Z_4\times\mathbb Z_{12}$ برابر $\langle2\rangle\times\langle2\rangle$ نیست (آن یکی ۱۲ عضو دارد). پس $\dfrac{\mathbb Z_4\times\mathbb Z_{12}}{\langle(2,2)\rangle}$ را با $\mathbb Z_2\times\mathbb Z_6$ اشتباه نگیر.</li>
+<li>برای $G^{(n)}\trianglelefteq G$ استقرای «$G^{(n)}\trianglelefteq G^{(n-1)}\trianglelefteq G$» کافی نیست؛ نرمال بودن متعدی نیست.</li>
+</ul></div>
+</section>
+
+<!-- ============ 10 ============ -->
+<section id="s10"><h2><span class="num">۱۰</span> تمرین تشریحی (از مسایل فصل ۷ و ۸ کتاب)</h2>
+
+<div class="problem"><div class="pt">تمرین ۱ <span class="lvl mid">متوسط</span></div>
+(کتاب ۷، مسئله‌ی ۱۱) فرض کنید $N\trianglelefteq G$ و $N\cap G'=\{e\}$. ثابت کنید $N\subseteq Z(G)$.
+<details><summary>راهنما</summary><div class="inner">جابه‌جاگر $[n,g]$ را از دو طرف نگاه کن: هم در $N$ است هم در $G'$.</div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+فرض کنیم $n\in N$ و $g\in G$. از یک طرف $[n,g]=n\,(gn^{-1}g^{-1})$؛ چون $N$ نرمال است، $gn^{-1}g^{-1}\in N$ و لذا $[n,g]\in N$. از طرف دیگر $[n,g]\in G'$. پس $[n,g]\in N\cap G'=\{e\}$، یعنی $ng=gn$. چون $g$ دلخواه بود، $n\in Z(G)$. پس $N\subseteq Z(G)$. <span class="qed">∎</span>
+</div></details>
+</div>
+
+<div class="problem"><div class="pt">تمرین ۲ <span class="lvl">ساده</span></div>
+(کتاب ۷، مسئله‌ی ۱۲) آیا گروهی مثل $G$ وجود دارد که مرتبه‌ی $G/Z(G)$ عددی اول باشد؟ چرا؟
+<details><summary>راهنما</summary><div class="inner">گروه از مرتبه‌ی اول دوری است؛ از همان قضیه‌ای استفاده کن که در اثبات «مرتبه‌ی $p^2$ آبلی است» به کار رفت.</div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+خیر. فرض کنیم $|G/Z(G)|=p$ اول باشد. هر گروه از مرتبه‌ی اول دوری است، پس $G/Z(G)$ دوری است و طبق گزاره‌ی ۵.۷ کتاب، $G$ آبلی است. اما آنگاه $Z(G)=G$ و $|G/Z(G)|=1$ که اول نیست. تناقض. <span class="qed">∎</span>
+</div></details>
+</div>
+
+<div class="problem"><div class="pt">تمرین ۳ <span class="lvl mid">متوسط</span></div>
+(کتاب ۷، مسئله‌ی ۶) فرض کنید $H\le G$ و برای هر $a\in G$، $a^2\in H$. ثابت کنید $H\trianglelefteq G$ و $G/H$ آبلی است.
+<details><summary>راهنما</summary><div class="inner">$ghg^{-1}=(gh)^2\,h^{-1}\,(g^{-1})^2$. برای آبلی بودن: در $G/H$ مربع هر عضو همانی است.</div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+<b>نرمال:</b> برای $g\in G$، $h\in H$: $(gh)^2h^{-1}(g^{-1})^2=ghgh\,h^{-1}g^{-1}g^{-1}=ghg\,g^{-1}g^{-1}=ghg^{-1}$. هر سه عامل در $H$ هستند ($(gh)^2\in H$ و $(g^{-1})^2\in H$ طبق فرض، $h^{-1}\in H$). پس $ghg^{-1}\in H$ و $H\trianglelefteq G$.
+<br><b>آبلی:</b> در $G/H$ برای هر $x$: $(xH)^2=x^2H=H$. پس هر عضو وارون خودش است. برای $u,v\in G/H$: $uv=(uv)^{-1}=v^{-1}u^{-1}=vu$. پس $G/H$ آبلی است. (معادلاً طبق قضیه ۳: $G'\le H$.) <span class="qed">∎</span>
+</div></details>
+</div>
+
+<div class="problem"><div class="pt">تمرین ۴ <span class="lvl mid">متوسط</span></div>
+(کتاب ۷، مسئله‌ی ۲۴) فرض کنید $a_1,\dots,a_n\in G$ و $\sigma\in S_n$. ثابت کنید
+$a_1\cdots a_n\,a_{\sigma(1)}^{-1}\cdots a_{\sigma(n)}^{-1}\in G'$.
+<details><summary>راهنما</summary><div class="inner">به $G/G'$ برو که آبلی است؛ آنجا ترتیب مهم نیست.</div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+فرض کنیم $\bar x=xG'$. طبق قضیه ۳(ب) $G/G'$ آبلی است، پس در آن می‌توانیم عامل‌ها را جابه‌جا کنیم:
+$$\overline{a_1\cdots a_n\,a_{\sigma(1)}^{-1}\cdots a_{\sigma(n)}^{-1}}=\bar a_1\cdots\bar a_n\cdot\bar a_{\sigma(1)}^{-1}\cdots\bar a_{\sigma(n)}^{-1}=\prod_{i=1}^n\bar a_i\cdot\prod_{i=1}^n\bar a_i^{-1}=\bar e,$$
+چون $\sigma$ فقط ترتیب $\bar a_i^{-1}$ها را عوض می‌کند و هر $\bar a_i$ با $\bar a_i^{-1}$ خود حذف می‌شود. یعنی آن عضو در هم‌مجموعه‌ی $G'$ است، یعنی در $G'$. <span class="qed">∎</span>
+</div></details>
+</div>
+
+<div class="problem"><div class="pt">تمرین ۵ <span class="lvl mid">متوسط</span></div>
+(کتاب ۷، مسئله‌ی ۲۲) فرض کنید $G=\left\{\begin{pmatrix}a&b\\0&d\end{pmatrix}\ \middle|\ a,b,d\in\mathbb R,\ ad\ne0\right\}$ و $H=\left\{\begin{pmatrix}1&b\\0&1\end{pmatrix}\ \middle|\ b\in\mathbb R\right\}$. ثابت کنید $H\trianglelefteq G$ و $G/H$ آبلی است.
+<details><summary>راهنما</summary><div class="inner">همریختی $\varphi\begin{pmatrix}a&b\\0&d\end{pmatrix}=(a,d)\in\mathbb R^{*}\times\mathbb R^{*}$ را با قضیه‌ی اول یک‌ریختی به کار ببر.</div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+(فرض می‌کنیم $G$ زیرگروه $GL_2(\mathbb R)$ است: ضرب دو ماتریس بالامثلثی، بالامثلثی است و وارون $\begin{pmatrix}a&b\\0&d\end{pmatrix}$ برابر $\begin{pmatrix}a^{-1}&-b/(ad)\\0&d^{-1}\end{pmatrix}$ است.)
+<br>$\varphi:G\to\mathbb R^*\times\mathbb R^*$ با $\varphi\begin{pmatrix}a&b\\0&d\end{pmatrix}=(a,d)$، که $\mathbb R^*=\mathbb R\setminus\{0\}$ با ضرب.
+<br><b>همریختی:</b> $\begin{pmatrix}a&b\\0&d\end{pmatrix}\begin{pmatrix}a'&b'\\0&d'\end{pmatrix}=\begin{pmatrix}aa'&ab'+bd'\\0&dd'\end{pmatrix}$، پس $\varphi$(حاصل‌ضرب)$=(aa',dd')=(a,d)(a',d')$.
+<br><b>پوشا:</b> $\varphi\begin{pmatrix}a&0\\0&d\end{pmatrix}=(a,d)$.
+<br><b>هسته:</b> $(a,d)=(1,1)\iff$ ماتریس در $H$ است. پس $\ker\varphi=H$ و لذا $H\trianglelefteq G$ (هسته نرمال است).
+<br><b>قضیه‌ی اول یک‌ریختی:</b> $G/H\cong\mathbb R^*\times\mathbb R^*$ که آبلی است. <span class="qed">∎</span>
+</div></details>
+</div>
+
+<div class="problem"><div class="pt">تمرین ۶ <span class="lvl mid">متوسط</span></div>
+(کتاب ۸، مسئله‌ی ۷) $f_{ab}:\mathbb R\to\mathbb R$، $f_{ab}(x)=ax+b$ ($a\ne0$). فرض کنید $G=\{f_{ab}\mid a\ne0\}$ با ترکیب توابع گروه باشد و $H=\{f_{1b}\mid b\in\mathbb R\}$. ثابت کنید $H\trianglelefteq G$ و $G/H\cong\mathbb R\setminus\{0\}$.
+<details><summary>راهنما</summary><div class="inner">$\varphi(f_{ab})=a$. ابتدا $f_{ab}\circ f_{cd}$ را حساب کن.</div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+$f_{ab}\circ f_{cd}(x)=a(cx+d)+b=(ac)x+(ad+b)$، پس $f_{ab}\circ f_{cd}=f_{ac,\,ad+b}$ (و $ac\ne0$). همچنین $f_{10}$ همانی است و وارون $f_{ab}$ برابر $f_{a^{-1},-b/a}$ است؛ پس $G$ گروه است.
+<br>$\varphi:G\to\mathbb R\setminus\{0\}$، $\varphi(f_{ab})=a$ (خوش‌تعریف است، چون $f_{ab}=f_{a'b'}$ با مقایسه‌ی ضریب $x$ نتیجه می‌دهد $a=a'$).
+<br><b>همریختی:</b> $\varphi(f_{ab}\circ f_{cd})=ac=\varphi(f_{ab})\varphi(f_{cd})$. <b>پوشا:</b> $\varphi(f_{a0})=a$. <b>هسته:</b> $\varphi(f_{ab})=1\iff a=1\iff f_{ab}\in H$.
+<br>پس $H=\ker\varphi\trianglelefteq G$ و طبق قضیه‌ی اول یک‌ریختی $G/H\cong\mathbb R\setminus\{0\}$. <span class="qed">∎</span>
+</div></details>
+</div>
+
+<div class="problem"><div class="pt">تمرین ۷ <span class="lvl">ساده</span></div>
+(کتاب ۸، مسئله‌ی ۱۸-ب) ثابت کنید برای هر خودریختی $f$ روی $G$: $f(G')\subseteq G'$ (یعنی $G'$ زیرگروه مشخصه است).
+<details><summary>راهنما</summary><div class="inner">$f([x,y])=[f(x),f(y)]$.</div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+$f$ همریختی است، پس $f([x,y])=f(x)f(y)f(x)^{-1}f(y)^{-1}=[f(x),f(y)]\in G'$. برای $z=[x_1,y_1]\cdots[x_n,y_n]\in G'$: $f(z)=[f(x_1),f(y_1)]\cdots[f(x_n),f(y_n)]\in G'$. پس $f(G')\subseteq G'$. (با $f(x)=gxg^{-1}$ دوباره نرمال بودن $G'$ به دست می‌آید.) <span class="qed">∎</span>
+</div></details>
+</div>
+</section>
+
+<!-- ============ 11 ============ -->
+<section id="s11"><h2><span class="num">۱۱</span> خلاصه</h2>
+<div class="box recap"><div class="bt">📌 آنچه باید در ذهن بماند</div>
+<ul>
+<li><b>معادله‌ی رده‌ای:</b> $|G|=|Z(G)|+\sum_{a\in T_0}[G:C(a)]$ ($T_0$: یک نماینده از هر کلاس تزویج غیرتک‌عضوی).</li>
+<li><b>$p$-گروه:</b> اگر $|G|=p^n$ ($n\ge1$): $Z(G)\ne\{e\}$؛ و هر $\{e\}\ne N\trianglelefteq G$ مرکز را نابدیهی قطع می‌کند. زیرگروه نرمال اجتماعی از کلاس‌های تزویج کامل است.</li>
+<li><b>$|G|=p^2\Rightarrow G$ آبلی</b> (از راه $G/Z(G)$ دوری).</li>
+<li><b>جابه‌جاگر:</b> $[x,y]=xyx^{-1}y^{-1}$؛ $[x,y]^{-1}=[y,x]$؛ $g[x,y]g^{-1}=[gxg^{-1},gyg^{-1}]$.</li>
+<li><b>$G'$:</b> زیرگروه تولیدشده توسط جابه‌جاگرها = ضرب‌های متناهی جابه‌جاگرها. $G$ آبلی $\iff G'=\{e\}$. $(G\times H)'=G'\times H'$.</li>
+<li><b>قضیه ۳:</b> $G'\trianglelefteq G$، $G/G'$ آبلی؛ و برای $H\trianglelefteq G$: $G/H$ آبلی $\iff G'\le H$. $G'$ کوچک‌ترین زیرگروه با خارج‌قسمت آبلی است. مثال: $Q_8'=\{\pm1\}$، $S_3'=A_3$.</li>
+<li><b>قضیه‌ی اول یک‌ریختی:</b> $G/\ker\varphi\cong\operatorname{Im}\varphi$ با $g(x\ker\varphi)=\varphi(x)$. هسته نرمال است؛ تصویر لزوماً نه. $\mathbb Z/n\mathbb Z\cong\mathbb Z_n$.</li>
+</ul></div>
+<dl class="vocab">
+<dt>کلاس تزویج</dt><dd>conjugacy class — همه‌ی $xax^{-1}$ها؛ «همان $a$ از نگاه دیگران».</dd>
+<dt>معادله‌ی رده‌ای</dt><dd>class equation — شمارش اعضای $G$ کلاس‌به‌کلاس.</dd>
+<dt>مرکزساز</dt><dd>centralizer $C(a)$ — اعضایی که با $a$ جابه‌جا می‌شوند.</dd>
+<dt>مرکز</dt><dd>center $Z(G)$ — اعضایی که با همه جابه‌جا می‌شوند.</dd>
+<dt>$p$-گروه</dt><dd>$p$-group — گروهی با مرتبه‌ی $p^n$.</dd>
+<dt>جابه‌جاگر</dt><dd>commutator $[x,y]$ — «خطای» جابه‌جایی $x$ و $y$.</dd>
+<dt>زیرگروه مشتق</dt><dd>derived / commutator subgroup $G'$ — زیرگروه تولیدشده توسط جابه‌جاگرها.</dd>
+<dt>سری مشتق</dt><dd>derived series $G^{(n)}$ — $G^{(n)}=(G^{(n-1)})'$.</dd>
+<dt>هسته</dt><dd>kernel $\ker\varphi$ — اعضایی که به $e_H$ می‌روند؛ همیشه نرمال.</dd>
+<dt>تصویر</dt><dd>image $\operatorname{Im}\varphi$ — زیرگروه، ولی نه لزوماً نرمال.</dd>
+<dt>تک‌ریختی</dt><dd>monomorphism — همریختی یک‌به‌یک.</dd>
+<dt>قضیه‌ی اول یک‌ریختی</dt><dd>first isomorphism theorem — $G/\ker\varphi\cong\operatorname{Im}\varphi$.</dd>
+<dt>خوش‌تعریفی</dt><dd>well-definedness — مستقل بودن جواب از انتخاب نماینده.</dd>
+</dl>
+</section>
+</main>
+<script>
+window.PAGE_INIT=function(){
+ /* ---------- generic finite groups ---------- */
+ function cyc(p){const n=p.length,seen=new Array(n).fill(false);let s='';for(let i=0;i<n;i++){if(seen[i]||p[i]===i){seen[i]=true;continue}let c=[],j=i;while(!seen[j]){seen[j]=true;c.push(j+1);j=p[j]}s+='('+c.join(' ')+')'}return s||'e'}
+ function permGroup(gens,n){const key=p=>p.join(',');const id=[...Array(n).keys()];const els=[id];const seen=new Set([key(id)]);
+  for(let i=0;i<els.length;i++){for(const g of gens){const c=els[i].map(x=>g[x]);const k=key(c);if(!seen.has(k)){seen.add(k);els.push(c)}}}
+  const idx=new Map(els.map((p,i)=>[key(p),i]));
+  return {n:els.length,mul:(a,b)=>idx.get(key(els[b].map(x=>els[a][x]))),label:i=>cyc(els[i])};}
+ function D8(){const els=[];for(let f=0;f<2;f++)for(let k=0;k<4;k++)els.push([k,f]);
+  const id=(k,f)=>f*4+((k%4)+4)%4;
+  const lab=([k,f])=>{let s=k===0?'':(k===1?'r':'r'+['','','²','³'][k]);if(f)s+='s';return s||'e'};
+  return {n:8,mul:(a,b)=>{const[k1,f1]=els[a],[k2,f2]=els[b];return id(k1+(f1?-k2:k2),(f1+f2)%2)},label:i=>lab(els[i])};}
+ function Q8(){const T=[[[1,0],[1,1],[1,2],[1,3]],[[1,1],[-1,0],[1,3],[-1,2]],[[1,2],[-1,3],[-1,0],[1,1]],[[1,3],[1,2],[-1,1],[-1,0]]];
+  const els=[];for(const s of [1,-1])for(let u=0;u<4;u++)els.push([s,u]);
+  const id=(s,u)=>(s===1?0:4)+u;const nm=['1','i','j','k'];
+  return {n:8,mul:(a,b)=>{const[s1,u1]=els[a],[s2,u2]=els[b];const[s,u]=T[u1][u2];return id(s*s1*s2,u)},label:i=>(els[i][0]<0?'-':'')+nm[els[i][1]]};}
+ function Z2Z4(){const els=[];for(let a=0;a<2;a++)for(let b=0;b<4;b++)els.push([a,b]);
+  return {n:8,mul:(x,y)=>{const[a,b]=els[x],[c,d]=els[y];return ((a+c)%2)*4+(b+d)%4},label:i=>'('+els[i][0]+','+els[i][1]+')'};}
+ const GROUPS={S3:()=>permGroup([[1,2,0],[1,0,2]],3),D8,Q8,Z2Z4,A4:()=>permGroup([[1,2,0,3],[1,0,3,2]],4),S4:()=>permGroup([[1,2,3,0],[1,0,2,3]],4)};
+ function analyse(G){const n=G.n;let e=0;for(let i=0;i<n;i++){let ok=true;for(let j=0;j<n;j++)if(G.mul(i,j)!==j){ok=false;break}if(ok){e=i;break}}
+  const inv=[];for(let i=0;i<n;i++)for(let j=0;j<n;j++)if(G.mul(i,j)===e){inv[i]=j;break}
+  const done=new Set(),classes=[];
+  for(let a=0;a<n;a++){if(done.has(a))continue;const c=new Set();for(let g=0;g<n;g++)c.add(G.mul(G.mul(g,a),inv[g]));c.forEach(x=>done.add(x));classes.push([...c])}
+  const Z=classes.filter(c=>c.length===1).map(c=>c[0]);const big=classes.filter(c=>c.length>1);
+  const D=new Set([e]);for(let x=0;x<n;x++)for(let y=0;y<n;y++)D.add(G.mul(G.mul(x,y),G.mul(inv[x],inv[y])));
+  const comm=D.size;let grew=true;while(grew){grew=false;for(const a of [...D])for(const b of [...D]){const c=G.mul(a,b);if(!D.has(c)){D.add(c);grew=true}}}
+  return {n,Z,big,D:[...D],comm};}
+ const sel=document.getElementById('wg'),out=document.getElementById('wgout');
+ function show(){const G=GROUPS[sel.value]();const r=analyse(G);const L=i=>G.label(i);
+  let s='|G| = '+r.n+'\nZ(G) = {'+r.Z.map(L).join(', ')+'}   (|Z(G)| = '+r.Z.length+')\n';
+  s+='conjugacy classes with ≥ 2 elements:\n';
+  r.big.forEach(c=>{s+='  cl('+L(c[0])+') = {'+c.map(L).join(', ')+'}   size '+c.length+'\n'});
+  if(!r.big.length)s+='  (none: the group is abelian)\n';
+  s+='class equation:  '+r.n+' = '+[r.Z.length].concat(r.big.map(c=>c.length)).join(' + ')+'\n\n';
+  s+="G' = {"+r.D.map(L).join(', ')+"}   |G'| = "+r.D.length+",  |G/G'| = "+(r.n/r.D.length);
+  out.textContent=s;}
+ sel.addEventListener('change',show);show();
+
+ /* ---------- quotient explorer ---------- */
+ const qs=document.getElementById('wq'),qo=document.getElementById('wqout');
+ const Q={
+  a:()=>{const els=[];for(let x=1;x<32;x+=2)els.push(x);return {els,op:(x,y)=>x*y%32,e:1,H:[1,15],show:x=>String(x)}},
+  c:()=>{const els=[];for(let x=1;x<32;x+=2)els.push(x);return {els,op:(x,y)=>x*y%32,e:1,H:[1,17],show:x=>String(x)}},
+  b:()=>{const els=[];for(let a=0;a<4;a++)for(let b=0;b<12;b++)els.push(a*100+b);const H=[];for(let k=0;k<6;k++)H.push(((2*k)%4)*100+(2*k)%12);
+    return {els,op:(x,y)=>((Math.floor(x/100)+Math.floor(y/100))%4)*100+((x%100)+(y%100))%12,e:0,H,show:x=>'('+Math.floor(x/100)+','+(x%100)+')'}},
+  d:()=>{const els=[];for(let a=0;a<4;a++)for(let b=0;b<12;b++)els.push(a*100+b);const H=[];for(let k=0;k<12;k++)H.push((k%4)*100+k%12);
+    return {els,op:(x,y)=>((Math.floor(x/100)+Math.floor(y/100))%4)*100+((x%100)+(y%100))%12,e:0,H,show:x=>'('+Math.floor(x/100)+','+(x%100)+')'}}
+ };
+ function qshow(){const g=Q[qs.value]();const Hs=new Set(g.H);const seen=new Set();const rows=[];let maxo=1;
+  for(const x of g.els){if(seen.has(x))continue;const cos=g.H.map(h=>g.op(x,h)).sort((u,v)=>u-v);cos.forEach(c=>seen.add(c));
+   let k=1,p=x;while(!Hs.has(p)){p=g.op(p,x);k++}maxo=Math.max(maxo,k);rows.push([x,cos,k])}
+  let s='|G| = '+g.els.length+',  |H| = '+g.H.length+',  |G/H| = '+rows.length+'\n';
+  rows.forEach(([x,cos,k])=>{s+=g.show(x).padEnd(8)+'H = {'+cos.map(g.show).join(', ')+'}   order '+k+'\n'});
+  s+='\nlargest coset order = '+maxo+(maxo===rows.length?'  ⇒  G/H is cyclic ≅ Z_'+rows.length:'  ⇒  G/H is NOT cyclic');
+  if(rows.length===8&&maxo===4)s+='  (≅ Z_4 × Z_2)';if(rows.length===8&&maxo===2)s+='  (≅ Z_2 × Z_2 × Z_2)';
+  qo.textContent=s;}
+ qs.addEventListener('change',qshow);qshow();
+};
+</script>
+</body></html>
