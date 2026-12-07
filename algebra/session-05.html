@@ -105,7 +105,7 @@
 <p>برعکس، فرض کنید $a^k=1$. چون $n&gt;0$، با تقسیم با باقی‌مانده می‌نویسیم $k=nq+r$ که $q,r\in\mathbb{Z}$ و $0\le r&lt;n$. پس
 $$1=a^k=a^{nq+r}=(a^n)^q a^r=a^r.$$
 اگر $0&lt;r&lt;n$ بود، $r$ عددی طبیعی کوچک‌تر از $n$ با $a^r=1$ می‌شد که با $o(a)=n$ (کوچک‌ترین بودن $n$) تناقض دارد. پس $r=0$، یعنی $k=nq$ و $n\mid k$.</p>
-<p><b>قسمت ۲.</b> $a^k=a^\ell\iff a^{k-\ell}=1\iff n\mid k-\ell\iff k\equiv\ell\pmod n$.</p>
+<p><b>قسمت ۲.</b> $$a^k=a^\ell\iff a^{k-\ell}=1\iff n\mid k-\ell\iff k\equiv\ell\pmod n$$.</p>
 <p><b>قسمت ۳.</b> هر $a^t$ را در نظر بگیرید؛ با تقسیم $t=nq+r$ و $0\le r&lt;n$، طبق قسمت ۲ داریم $a^t=a^r$. پس $\langle a\rangle\subseteq\{1,a,\dots,a^{n-1}\}$ (و عکسش واضح است). اگر $0\le s&lt;t\le n-1$ و $a^s=a^t$، طبق قسمت ۲ باید $n\mid t-s$ که با $0&lt;t-s&lt;n$ ممکن نیست. پس این $n$ عضو متمایزند.</p>
 <p><b>قسمت ۴.</b> قرار دهید $d=(n,k)$. اعداد $\frac nd$ و $\frac kd$ صحیح‌اند، پس
 $$(a^k)^{n/d}=a^{kn/d}=(a^n)^{k/d}=1.$$
@@ -184,7 +184,7 @@ $$a^ka^\ell=a^{k+\ell}=a^{\ell+k}=a^\ell a^k.$$
 <p>چون $f(a)\in H$ و $H$ گروه است، $\langle f(a)\rangle\subseteq H$. برای جهت دیگر، $y\in H$ دلخواه را بگیرید. چون $f$ پوشاست، $x\in G$ با $y=f(x)$ هست؛ و چون $G=\langle a\rangle$، $x=a^n$ برای یک $n\in\mathbb{Z}$.</p>
 <p>حالا $f(1)=f(1\cdot1)=f(1)f(1)$، پس با حذف، $f(1)=1$. در نتیجه
 $$f(a)f(a^{-1})=f(aa^{-1})=f(1)=1,\qquad f(a^{-1})f(a)=f(a^{-1}a)=1,$$
-یعنی $f(a^{-1})=f(a)^{-1}$. با استقرا روی $n\ge0$: $f(a^{n+1})=f(a^n a)=f(a^n)f(a)=f(a)^{n}f(a)=f(a)^{n+1}$؛ و برای $n&lt;0$: $f(a^n)=f((a^{-1})^{-n})=(f(a)^{-1})^{-n}=f(a)^n$. پس $y=f(a^n)=f(a)^n\in\langle f(a)\rangle$. بنابراین $H=\langle f(a)\rangle$ و $H$ دوری است.<span class="qed">∎</span></p>
+یعنی $f(a^{-1})=f(a)^{-1}$. با استقرا روی $n\ge0$: $$f(a^{n+1})=f(a^n a)=f(a^n)f(a)=f(a)^{n}f(a)=f(a)^{n+1}$$؛ و برای $n&lt;0$: $f(a^n)=f((a^{-1})^{-n})=(f(a)^{-1})^{-n}=f(a)^n$. پس $y=f(a^n)=f(a)^n\in\langle f(a)\rangle$. بنابراین $H=\langle f(a)\rangle$ و $H$ دوری است.<span class="qed">∎</span></p>
 </div></details>
 <div class="box ex"><div class="bt">✏️ کاربرد: تشخیص گروه‌های غیر یکریخت</div>
 <p>در فصل‌های قبل دیدیم آبلی بودن زیر یکریختی حفظ می‌شود؛ پس $\mathbb{Z}_8\not\cong Q_8$ (یکی آبلی است و دیگری نه). اما $\mathbb{Z}_4$ و $V$ هر دو آبلی‌اند و آن ابزار جواب نمی‌دهد. حالا گزاره‌ی ۵.۵ کار را تمام می‌کند: $\mathbb{Z}_4$ دوری است ولی $V$ نیست، پس $\mathbb{Z}_4\not\cong V$. تا اینجا دو گروه غیریکریخت از مرتبه‌ی ۴ می‌شناسیم: $\mathbb{Z}_4$ و $V$.</p>
@@ -209,9 +209,9 @@ $$f(a)f(a^{-1})=f(aa^{-1})=f(1)=1,\qquad f(a^{-1})f(a)=f(a^{-1}a)=1,$$
 <p><b>حالت متناهی، $|G|=n$.</b> پس $o(a)=n$ و $G=\{1,a,\dots,a^{n-1}\}$ با عضوهای متمایز. تابع $f:\mathbb{Z}_n\to G$ با $f([k])=a^k$ را بگیرید.</p>
 <ul>
 <li><b>خوش‌تعریفی</b> (مهم! چون $[k]$ نماینده‌های مختلف دارد): اگر $[k]=[\ell]$ آن‌گاه $k\equiv\ell\pmod n$ و طبق ۱.۵(ب۲) $a^k=a^\ell$.</li>
-<li>یک‌به‌یک: $a^k=a^\ell\Rightarrow k\equiv \ell\pmod n\Rightarrow [k]=[\ell]$ (باز هم ۱.۵ ب۲، جهت دیگر).</li>
+<li>یک‌به‌یک: $$a^k=a^\ell\Rightarrow k\equiv \ell\pmod n\Rightarrow [k]=[\ell]$$ (باز هم ۱.۵ ب۲، جهت دیگر).</li>
 <li>پوشا: $a^k=f([k])$.</li>
-<li>همریختی: $f([k]+[\ell])=f([k+\ell])=a^{k+\ell}=a^ka^\ell=f([k])f([\ell])$.</li>
+<li>همریختی: $$f([k]+[\ell])=f([k+\ell])=a^{k+\ell}=a^ka^\ell=f([k])f([\ell])$$.</li>
 </ul>
 <p>پس $\mathbb{Z}_n\cong G$. در نهایت، دو گروه دوری هم‌مرتبه هر دو با $\mathbb{Z}$ یا هر دو با یک $\mathbb{Z}_n$ یکریخت‌اند، پس با هم یکریخت‌اند.<span class="qed">∎</span></p>
 </div></details>
@@ -236,7 +236,8 @@ $$f(a)f(a^{-1})=f(aa^{-1})=f(1)=1,\qquad f(a^{-1})f(a)=f(a^{-1}a)=1,$$
 <details class="proof"><summary>اثبات</summary><div class="inner">
 <p><b>۱.</b> فرض کنید $a^k$ مولد باشد: $G=\langle a^k\rangle$. چون $a\in G$، پس $a=(a^k)^\ell=a^{k\ell}$ برای یک $\ell\in\mathbb{Z}$. چون $o(a)=\infty$، طبق ۱.۵(الف۲) $1=k\ell$، و تنها جواب‌های صحیح $k=\ell=1$ یا $k=\ell=-1$ است. برعکس، واضح است $\langle a\rangle=\langle a^{-1}\rangle=G$. چون $a\neq a^{-1}$ (وگرنه $a^2=1$ و مرتبه متناهی می‌شد)، $G$ دقیقاً دو مولد دارد.</p>
 <p><b>۲.</b> چون $\langle a^k\rangle\subseteq\langle a\rangle$ و هر دو متناهی‌اند، برابری آن‌ها معادل برابری تعداد عضوهاست. پس برای $k$ دلخواه:</p>
-<p style="text-align:center">$a^k$ مولد $G$ است $\iff \langle a^k\rangle=\langle a\rangle\iff |\langle a^k\rangle|=|\langle a\rangle|\iff o(a^k)=o(a)\iff \dfrac{n}{(n,k)}=n\iff (n,k)=1.$</p>
+<p>$a^k$ مولد $G$ است اگر و فقط اگر $\langle a^k\rangle=\langle a\rangle$، و
+$$\langle a^k\rangle=\langle a\rangle\iff |\langle a^k\rangle|=|\langle a\rangle|\iff o(a^k)=o(a)\iff \frac{n}{(n,k)}=n\iff (n,k)=1.$$</p>
 <p>چون $G=\{1,a,\dots,a^{n-1}\}$ با عضوهای متمایز، مولدهای $G$ دقیقاً $a^k$ها با $0\le k\le n-1$ و $(n,k)=1$ هستند که تعدادشان $\varphi(n)$ است.<span class="qed">∎</span></p>
 </div></details>
 <figure class="fig"><svg viewBox="0 0 260 260" width="300" role="img"><circle cx="130" cy="130" r="100" fill="none" stroke="var(--line)" stroke-width="2"/><g opacity="1"><circle cx="130.0" cy="30.0" r="15" fill="var(--paper)" stroke="var(--line)" stroke-width="2"/><text x="130.0" y="35.0" text-anchor="middle" font-size="14" fill="var(--ink-2)">۰</text></g><g opacity="1"><circle cx="180.0" cy="43.4" r="15" fill="var(--rose)" stroke="var(--rose)" stroke-width="2"/><text x="180.0" y="48.4" text-anchor="middle" font-size="14" fill="#fff">۱</text></g><g opacity="1"><circle cx="216.6" cy="80.0" r="15" fill="var(--paper)" stroke="var(--line)" stroke-width="2"/><text x="216.6" y="85.0" text-anchor="middle" font-size="14" fill="var(--ink-2)">۲</text></g><g opacity="1"><circle cx="230.0" cy="130.0" r="15" fill="var(--paper)" stroke="var(--line)" stroke-width="2"/><text x="230.0" y="135.0" text-anchor="middle" font-size="14" fill="var(--ink-2)">۳</text></g><g opacity="1"><circle cx="216.6" cy="180.0" r="15" fill="var(--paper)" stroke="var(--line)" stroke-width="2"/><text x="216.6" y="185.0" text-anchor="middle" font-size="14" fill="var(--ink-2)">۴</text></g><g opacity="1"><circle cx="180.0" cy="216.6" r="15" fill="var(--rose)" stroke="var(--rose)" stroke-width="2"/><text x="180.0" y="221.6" text-anchor="middle" font-size="14" fill="#fff">۵</text></g><g opacity="1"><circle cx="130.0" cy="230.0" r="15" fill="var(--paper)" stroke="var(--line)" stroke-width="2"/><text x="130.0" y="235.0" text-anchor="middle" font-size="14" fill="var(--ink-2)">۶</text></g><g opacity="1"><circle cx="80.0" cy="216.6" r="15" fill="var(--rose)" stroke="var(--rose)" stroke-width="2"/><text x="80.0" y="221.6" text-anchor="middle" font-size="14" fill="#fff">۷</text></g><g opacity="1"><circle cx="43.4" cy="180.0" r="15" fill="var(--paper)" stroke="var(--line)" stroke-width="2"/><text x="43.4" y="185.0" text-anchor="middle" font-size="14" fill="var(--ink-2)">۸</text></g><g opacity="1"><circle cx="30.0" cy="130.0" r="15" fill="var(--paper)" stroke="var(--line)" stroke-width="2"/><text x="30.0" y="135.0" text-anchor="middle" font-size="14" fill="var(--ink-2)">۹</text></g><g opacity="1"><circle cx="43.4" cy="80.0" r="15" fill="var(--paper)" stroke="var(--line)" stroke-width="2"/><text x="43.4" y="85.0" text-anchor="middle" font-size="14" fill="var(--ink-2)">۱۰</text></g><g opacity="1"><circle cx="80.0" cy="43.4" r="15" fill="var(--rose)" stroke="var(--rose)" stroke-width="2"/><text x="80.0" y="48.4" text-anchor="middle" font-size="14" fill="#fff">۱۱</text></g><text x="130" y="125" text-anchor="middle" font-size="14" fill="var(--rose)">مولدها:</text><text x="130" y="147" text-anchor="middle" font-size="14" fill="var(--rose)">۱، ۵، ۷، ۱۱</text></svg><figcaption>شکل ۵. مولدهای $\mathbb{Z}_{12}$: دقیقاً $[k]$هایی که $(12,k)=1$؛ یعنی $\varphi(12)=4$ مولد.</figcaption></figure>
@@ -338,7 +339,7 @@ $$G_1=\langle a^{12}\rangle=\langle1\rangle,\quad G_2=\langle a^6\rangle,\quad G
 $$n=|G|=\Big|\bigcup_{d\mid n}A_d\Big|=\sum_{d\mid n}|A_d|=\sum_{d\mid n}\varphi(d).$$<span class="qed">∎</span></p>
 </div></details>
 <div class="box ex"><div class="bt">✏️ بررسی با عدد</div>
-<p>$n=12$: $\varphi(1)+\varphi(2)+\varphi(3)+\varphi(4)+\varphi(6)+\varphi(12)=1+1+2+2+2+4=12$. &nbsp; $n=10$: $1+1+4+4=10$.</p>
+<p>$n=12$: $$\varphi(1)+\varphi(2)+\varphi(3)+\varphi(4)+\varphi(6)+\varphi(12)=1+1+2+2+2+4=12$$. &nbsp; $n=10$: $1+1+4+4=10$.</p>
 </div>
 </section>
 
@@ -391,7 +392,7 @@ $$n=|G|=\Big|\bigcup_{d\mid n}A_d\Big|=\sum_{d\mid n}|A_d|=\sum_{d\mid n}\varphi
 <p>فرض کنید $G$ گروه باشد و $a\in G$. ثابت کنید به‌ازای هر $b\in G$: $o(bab^{-1})=o(a)$.</p>
 <p class="hint">💡 ایده: $(bab^{-1})^k=ba^kb^{-1}$؛ «مزدوج کردن» با توان گرفتن جابه‌جا می‌شود.</p>
 <details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
-<div class="step">ادعا: برای هر $k\ge1$، $(bab^{-1})^k=ba^kb^{-1}$. استقرا: برای $k=1$ بدیهی است؛ اگر برای $k$ درست باشد، $(bab^{-1})^{k+1}=(ba^kb^{-1})(bab^{-1})=ba^k(b^{-1}b)ab^{-1}=ba^{k+1}b^{-1}$.</div>
+<div class="step">ادعا: برای هر $k\ge1$، $(bab^{-1})^k=ba^kb^{-1}$. استقرا: برای $k=1$ بدیهی است؛ اگر برای $k$ درست باشد، $$(bab^{-1})^{k+1}=(ba^kb^{-1})(bab^{-1})=ba^k(b^{-1}b)ab^{-1}=ba^{k+1}b^{-1}$$.</div>
 <div class="step">حالا برای هر $k\ge1$: $(bab^{-1})^k=1\iff ba^kb^{-1}=1\iff a^k=b^{-1}1b=1$.</div>
 <div class="step">پس مجموعه‌ی عددهای طبیعی $k$ با $(bab^{-1})^k=1$ با همان مجموعه برای $a$ یکی است. اگر این مجموعه تهی باشد هر دو مرتبه نامتناهی‌اند و اگر ناتهی باشد کوچک‌ترین عضوهایشان برابر است. پس $o(bab^{-1})=o(a)$.<span class="qed">∎</span></div>
 </div></div></details>
