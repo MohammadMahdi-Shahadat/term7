@@ -1,0 +1,779 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>جلسه ۷ · گروه‌های خارج‌قسمتی</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css"><link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/katex/katex.min.js"></script><script defer src="assets/katex/auto-render.min.js"></script><script defer src="assets/app.js"></script>
+<style>
+.blk td{padding:2px 6px;font-size:.82em;min-width:2.2em}
+.blk th{padding:2px 6px;font-size:.82em}
+.verdict{font-weight:800;margin:.4em 0}
+.verdict.ok{color:var(--green)} .verdict.bad{color:var(--rose)}
+.lab td.bad{background:var(--rose-soft);color:var(--rose);font-weight:700}
+.lab td{font-size:.85em;padding:3px 7px}
+.fig svg{display:block;margin:0 auto;max-width:360px}
+</style>
+</head>
+<body data-session="7">
+<main>
+<section class="hero">
+  <div class="kicker">جلسه‌ی ۷ · فصل ۷ کتاب</div>
+  <h1>گروه‌های خارج‌قسمتی</h1>
+  <p class="lead">تا حالا یاد گرفتیم یک زیرگروه $H$، گروه $G$ را به «تکه‌های هم‌اندازه» (هم‌مجموعه‌ها) می‌بُرد. حالا می‌خواهیم با خودِ این تکه‌ها حساب کنیم: تکه ضرب‌در تکه! این کار فقط وقتی جواب می‌دهد که نتیجه به «نماینده‌ای که از هر تکه برداشته‌ایم» بستگی نداشته باشد. زیرگروه‌هایی که این معجزه را ممکن می‌کنند «زیرگروه نرمال» نام دارند و گروهی که از تکه‌ها ساخته می‌شود، «گروه خارج‌قسمتی» $G/N$ است؛ همان کاری که با ساعت و باقی‌مانده‌ها از کودکی انجام داده‌ایم: $\mathbb{Z}/n\mathbb{Z}=\mathbb{Z}_n$.</p>
+  <div class="meta"><span>⏱ زمان پیشنهادی: ۲۰۰ دقیقه (در دو یا سه نشست)</span><span>📚 منبع: فصل ۷ «نخستین درس در مبانی جبر»</span></div>
+  <div class="goals"><b>بعد از این جلسه باید بتوانی:</b><ul>
+    <li>توضیح دهی چرا ضرب $(Ha)(Hb)=Hab$ همیشه خوش‌تعریف نیست و با یک مثال در $S_3$ نشانش دهی؛</li>
+    <li>هشت شرط معادلِ گزاره‌ی ۱.۷ را بشناسی و برای اثبات نرمال بودن، راحت‌ترینش را انتخاب کنی؛</li>
+    <li>ثابت کنی $G/N$ گروه است، مرتبه‌اش $[G:N]$ است و آبلی/دوری بودن از $G$ به آن به ارث می‌رسد؛</li>
+    <li>با مرکز $Z(G)$، نرمال‌ساز $N_G(H)$، جابه‌جاگر $[x,y]$ و زیرگروه مشتق $G'$ کار کنی و قضیه‌های «$G/Z(G)$ دوری ⇒ $G$ آبلی» و «$G/H$ آبلی ⇔ $G'\subseteq H$» را اثبات کنی؛</li>
+    <li>هر ۳۵ تمرین فصل را با استدلال کامل و تشریحی بنویسی (از جمله تمرین‌های گروه $\mathbb{Z}_{p^\infty}$ و هم‌مجموعه‌های مضاعف).</li>
+  </ul></div>
+  <nav class="toc"></nav>
+</section>
+
+<!-- ===================== 1 ===================== -->
+<section id="s1"><h2><span class="num">۱</span> شهود: حساب کردن با «رنگ‌ها» به‌جای عددها</h2>
+<div class="box story"><div class="bt">📖 داستان: ساعتِ سه‌رنگ</div>
+<p>یک ساعت ۱۲ساعته داریم ($\mathbb{Z}_{12}$ با جمع). عددها را با سه رنگ رنگ می‌کنیم: هر عدد را بر ۳ تقسیم کن؛ باقی‌مانده‌ی ۰ سبز، باقی‌مانده‌ی ۱ آبی، باقی‌مانده‌ی ۲ نارنجی. پس رنگ سبز همان مجموعه‌ی $\{0,3,6,9\}$ است که یک زیرگروه است، و دو رنگ دیگر «جابه‌جا شده‌ی» همین زیرگروه‌اند.</p>
+<p>حالا بازی: «یک عدد آبی و یک عدد نارنجی را جمع کن؛ حاصل چه رنگی است؟» مثلاً $1+2=3$ سبز است. $4+5=9$ هم سبز است. $7+11=18\equiv 6$ هم سبز! هر آبی و هر نارنجی را برداری، جواب همیشه سبز است. یعنی می‌توانیم بدون دانستنِ خودِ عددها، فقط با رنگ‌ها حساب کنیم: «آبی + نارنجی = سبز». این یعنی رنگ‌ها خودشان یک گروه سه‌عضوی می‌سازند. این گروه، <b>گروه خارج‌قسمتی</b> $\mathbb{Z}_{12}/\{0,3,6,9\}$ است.</p>
+<p>اما همیشه این‌قدر خوش‌شانس نیستیم. اگر تقسیم‌بندی را بد انتخاب کنیم ممکن است «قرمز × آبی» گاهی سبز شود و گاهی زرد؛ آن وقت رنگ‌ها گروه نمی‌سازند. کل این جلسه درباره‌ی این است که <b>کِی</b> حساب با تکه‌ها مجاز است. جواب کوتاه: وقتی زیرگروه نرمال باشد. به همین دلیل کتاب می‌گوید: «گروه را فقط می‌توان به زیرگروه‌های نرمالش تقسیم کرد!»</p>
+</div>
+<figure class="fig"><div id="fig-clock"></div><figcaption>شکل ۱. $\mathbb{Z}_{12}$ رنگ‌شده با هم‌مجموعه‌های $H=\{0,3,6,9\}$. هر عددی از یک رنگ را با هر عددی از رنگ دیگر جمع کنی، رنگ حاصل همیشه یکی است. پس می‌توان با «رنگ‌ها» حساب کرد؛ این همان $\mathbb{Z}_{12}/H\cong\mathbb{Z}_3$ است.</figcaption></figure>
+<div class="box idea"><div class="bt">💡 تصویر ذهنی کل جلسه</div>
+<p>$G/H$ یعنی «گروه را از دور نگاه کن»: هر هم‌مجموعه را یک نقطه ببین و جزئیات داخلش را فراموش کن. خوش‌تعریفی یعنی «فراموش کردن جزئیات، محاسبه را خراب نمی‌کند». زیرگروه نرمال یعنی زیرگروهی که از هر زاویه‌ای ($aHa^{-1}$) نگاهش کنی همان خودش است.</p></div>
+</section>
+
+<!-- ===================== 2 ===================== -->
+<section id="s2"><h2><span class="num">۲</span> مجموعه‌ی $G/H$ و مسئله‌ی خوش‌تعریفی</h2>
+<p>از فصل ۶ یادت هست: برای زیرگروه $H$ از $G$، هم‌مجموعه‌ی راست $Ha=\{ha\mid h\in H\}$ است و</p>
+<p>$$Ha=Hb\iff ab^{-1}\in H,\qquad aH=bH\iff a^{-1}b\in H .$$</p>
+<p>هم‌مجموعه‌های راست، $G$ را افراز می‌کنند و هر کدام دقیقاً «به تعداد» اعضای $H$ عضو دارند. پس نماد «تقسیم» طبیعی است:</p>
+<div class="box def"><div class="bt">📘 تعریف (مجموعه‌ی خارج‌قسمت)</div>
+$$G/H=\{Ha\mid a\in G\}$$
+<p>مجموعه‌ی همه‌ی هم‌مجموعه‌های راستِ $H$ در $G$. تعداد اعضایش $[G:H]$ است.</p></div>
+<p>طبیعی‌ترین ضرب روی این مجموعه این است: «از هر تکه یک نماینده بردار، نماینده‌ها را ضرب کن، تکه‌ی حاصل را گزارش کن»:</p>
+$$(Ha)(Hb)=Hab .$$
+<h3>خوش‌تعریف یعنی چه؟</h3>
+<p>یک تکه را می‌توان با نماینده‌های مختلف نوشت: اگر $Ha=Ha'$ و $Hb=Hb'$، باید جواب‌ها یکی شوند، یعنی $Hab=Ha'b'$. اگر نشوند، «ضرب» در واقع تابع نیست، چون یک ورودی دو خروجی پیدا کرده است.</p>
+<div class="box ex"><div class="bt">🧪 مثال: ضرب خوش‌تعریف نیست ($S_3$ و $H=\langle(1\,2)\rangle$)</div>
+<p>(ترکیب جایگشت‌ها را از راست به چپ حساب می‌کنیم.) $H=\{e,(1\,2)\}$. داریم $He=H=H(1\,2)$، یعنی $e$ و $(1\,2)$ دو نماینده‌ی <b>یک</b> تکه‌اند. حالا تکه‌ی $H(1\,3)$ را در این تکه ضرب کن، یک بار با هر نماینده:</p>
+<ul>
+<li>با نماینده‌ی $e$: $\;H\big((1\,3)e\big)=H(1\,3)=\{(1\,3),(1\,3\,2)\}$.</li>
+<li>با نماینده‌ی $(1\,2)$: $\;H\big((1\,3)(1\,2)\big)=H(1\,2\,3)=\{(1\,2\,3),(2\,3)\}$.</li>
+</ul>
+<p>دو جواب متفاوت! پس روی $S_3/\langle(1\,2)\rangle$ این ضرب خوش‌تعریف نیست. (همان «مثال بزنید!»ِ کتاب.)</p></div>
+<div class="box def"><div class="bt">📘 تعریف (مزدوج یک زیرگروه)</div>
+<p>برای $a\in G$،
+$$aHa^{-1}=\{aha^{-1}\mid h\in H\}$$
+را یک <b>مزدوج</b> $H$ در $G$ می‌نامند. به همین شکل $a^{-1}Ha=\{a^{-1}ha\mid h\in H\}$ هم یک مزدوج است (مزدوجِ با $a^{-1}$).</p></div>
+<p><b>یعنی چه؟</b> عبارت $aha^{-1}$ را «$h$ از دید $a$» بخوان: اول با $a^{-1}$ به «دستگاه مختصات» $h$ برو، $h$ را انجام بده، با $a$ برگرد. مثلاً در تقارن‌های مربع، «بازتاب نسبت به محور افقی، دیده‌شده از یک ربع‌دوران» همان بازتاب نسبت به محور عمودی است.</p>
+<figure class="fig"><svg viewBox="0 0 360 150" width="100%" role="img">
+<defs><marker id="cj" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--accent)"/></marker>
+<marker id="cj2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--rose)"/></marker></defs>
+<circle cx="40" cy="60" r="18" fill="var(--sky-soft)" stroke="var(--sky)" stroke-width="2"/><text x="40" y="65" text-anchor="middle" font-size="14" fill="var(--ink)">x</text>
+<circle cx="140" cy="60" r="18" fill="var(--paper)" stroke="var(--line)" stroke-width="2"/>
+<circle cx="230" cy="60" r="18" fill="var(--paper)" stroke="var(--line)" stroke-width="2"/>
+<circle cx="320" cy="60" r="18" fill="var(--teal-soft)" stroke="var(--teal)" stroke-width="2"/><text x="320" y="65" text-anchor="middle" font-size="12" fill="var(--ink)">aha⁻¹x</text>
+<path d="M60,60 L118,60" stroke="var(--accent)" stroke-width="2.5" marker-end="url(#cj)"/>
+<path d="M160,60 L208,60" stroke="var(--accent)" stroke-width="2.5" marker-end="url(#cj)"/>
+<path d="M250,60 L298,60" stroke="var(--accent)" stroke-width="2.5" marker-end="url(#cj)"/>
+<text x="89" y="48" text-anchor="middle" font-size="14" fill="var(--accent)">a⁻¹</text>
+<text x="184" y="48" text-anchor="middle" font-size="14" fill="var(--accent)">h</text>
+<text x="274" y="48" text-anchor="middle" font-size="14" fill="var(--accent)">a</text>
+<text x="89" y="100" text-anchor="middle" font-size="12" fill="var(--ink-2)">۱) برو</text>
+<text x="184" y="100" text-anchor="middle" font-size="12" fill="var(--ink-2)">۲) کار h</text>
+<text x="274" y="100" text-anchor="middle" font-size="12" fill="var(--ink-2)">۳) برگرد</text>
+<path d="M40,84 C 120,150 240,150 320,84" fill="none" stroke="var(--rose)" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#cj2)"/>
+<text x="180" y="140" text-anchor="middle" font-size="13" fill="var(--rose)">یک‌جا: aha⁻¹</text>
+</svg><figcaption>شکل ۲. مزدوج کردن یعنی «همان کارِ $h$، ولی از دید $a$». نرمال بودن $H$ یعنی: هر کاری از $H$ از هر دیدی، باز هم کاری از $H$ است.</figcaption></figure>
+</section>
+
+<!-- ===================== 3 ===================== -->
+<section id="s3"><h2><span class="num">۳</span> گزاره‌ی ۱.۷: هشت چهره‌ی یک مفهوم</h2>
+<div class="box thm"><div class="bt">🔷 گزاره‌ی ۱.۷</div>
+<p>فرض کنید $G$ گروه و $H\le G$. شرایط زیر معادل‌اند:</p>
+<ol>
+<li>ضربِ $(Ha)(Hb)=Hab$ روی $G/H$ خوش‌تعریف است.</li>
+<li>به‌ازای هر $a\in G$ و هر $h\in H$: $\;aha^{-1}\in H$.</li>
+<li>به‌ازای هر $a\in G$ و هر $h\in H$: $\;a^{-1}ha\in H$.</li>
+<li>به‌ازای هر $a\in G$: $\;a^{-1}Ha=H$.</li>
+<li>به‌ازای هر $a\in G$: $\;a^{-1}Ha\subseteq H$.</li>
+<li>به‌ازای هر $a\in G$: $\;aHa^{-1}\subseteq H$.</li>
+<li>به‌ازای هر $a\in G$: $\;aHa^{-1}=H$.</li>
+<li>به‌ازای هر $a\in G$: $\;Ha=aH$.</li>
+</ol></div>
+<p><b>یعنی چه؟</b> شرط‌های ۲ تا ۷ همه می‌گویند «مزدوج کردن، آدم را از $H$ بیرون نمی‌برد». شرط ۸ می‌گوید «هم‌مجموعه‌ی چپ و راست یکی‌اند» (در شکل ۳ ببین). و شرط ۱ همان چیزی است که برای ساختن $G/H$ لازم داریم. ترفند مهم: «$\subseteq$» برای همه‌ی $a$ خودبه‌خود «$=$» را نتیجه می‌دهد، چون $a$ را می‌توان با $a^{-1}$ عوض کرد.</p>
+<details class="proof"><summary>اثبات (زنجیره‌ی ۱⇒۲⇒…⇒۸⇒۱)</summary><div class="inner">
+<p><b>(۱⇒۲)</b> فرض کنید $a\in G$ و $h\in H$ دلخواه‌اند. چون $h\in H$، داریم $Hh=H=He$؛ و البته $Ha=Ha$. خوش‌تعریفی ضرب می‌گوید حاصل‌ضرب‌ها برابرند: $(Ha)(Hh)=(Ha)(He)$، یعنی $Hah=Ha$. بنا بر محک برابری هم‌مجموعه‌ها $(ah)a^{-1}\in H$، یعنی $aha^{-1}\in H$.</p>
+<p><b>(۲⇒۳)</b> با به‌کار بردن (۲) برای عضو $a^{-1}$ به‌جای $a$: $\;a^{-1}ha=a^{-1}h(a^{-1})^{-1}\in H$.</p>
+<p><b>(۳⇒۴)</b> بنا بر (۳)، $a^{-1}Ha\subseteq H$. برای عکس، $h\in H$ دلخواه را بگیر. با به‌کار بردن (۳) برای $a^{-1}$، داریم $aha^{-1}=(a^{-1})^{-1}ha^{-1}\in H$، پس
+$$h=a^{-1}(aha^{-1})a\in a^{-1}Ha .$$
+پس $H\subseteq a^{-1}Ha$ و در نتیجه $a^{-1}Ha=H$.</p>
+<p><b>(۴⇒۵)</b> بدیهی است.</p>
+<p><b>(۵⇒۶)</b> (۵) را برای $a^{-1}$ به‌کار ببر: $aHa^{-1}=(a^{-1})^{-1}H(a^{-1})\subseteq H$.</p>
+<p><b>(۶⇒۷)</b> بنا بر (۶)، $aHa^{-1}\subseteq H$. اگر $h\in H$، با (۶) برای $a^{-1}$ داریم $a^{-1}ha\in H$ و
+$$h=a(a^{-1}ha)a^{-1}\in aHa^{-1},$$
+پس $H\subseteq aHa^{-1}$ و تساوی برقرار است.</p>
+<p><b>(۷⇒۸)</b> اگر $ha\in Ha$، چون (۷) برای $a^{-1}$ می‌دهد $a^{-1}ha\in H$، داریم $ha=a(a^{-1}ha)\in aH$؛ پس $Ha\subseteq aH$. اگر $ah\in aH$، بنا بر (۷) $aha^{-1}\in H$ و $ah=(aha^{-1})a\in Ha$؛ پس $aH\subseteq Ha$. لذا $Ha=aH$.</p>
+<p><b>(۸⇒۱)</b> باید نشان دهیم: اگر $Ha=Ha'$ و $Hb=Hb'$ آن‌گاه $Hab=Ha'b'$؛ یعنی اگر $aa'^{-1}\in H$ و $bb'^{-1}\in H$ آن‌گاه $ab(a'b')^{-1}\in H$. فرض کنید $aa'^{-1}=h_1$ و $bb'^{-1}=h_2$ با $h_1,h_2\in H$. پس $a'^{-1}=a^{-1}h_1$ و $b'^{-1}=b^{-1}h_2$ و
+$$ab(a'b')^{-1}=ab\,b'^{-1}a'^{-1}=ab\,b^{-1}h_2\,a^{-1}h_1=a h_2 a^{-1}h_1 .$$
+اما $ah_2\in aH=Ha$ (بنا بر (۸))، پس $ah_2=h_3a$ برای یک $h_3\in H$. بنابراین
+$$ab(a'b')^{-1}=h_3aa^{-1}h_1=h_3h_1\in H .$$
+پس ضرب خوش‌تعریف است.<span class="qed">∎</span></p>
+</div></details>
+<figure class="fig"><div id="fig-cosets"></div><figcaption>شکل ۳. شش عضو $S_3$؛ نوار بالا رنگِ هم‌مجموعه‌ی راست ($Ha$) و نوار پایین رنگِ هم‌مجموعه‌ی چپ ($aH$) را نشان می‌دهد. برای $A_3=\langle(1\,2\,3)\rangle$ دو نوار کاملاً یکی‌اند (شرط ۸ برقرار ⇒ نرمال). برای $\langle(1\,2)\rangle$ در دو ستون فرق دارند (علامت ✗) ⇒ نرمال نیست.</figcaption></figure>
+</section>
+
+<!-- ===================== 4 ===================== -->
+<section id="s4"><h2><span class="num">۴</span> زیرگروه نرمال: تعریف، نکته‌ها و مثال‌ها</h2>
+<div class="box def"><div class="bt">📘 تعریف (زیرگروه نرمال)</div>
+<p>زیرگروه $H$ از $G$ را <b>نرمال</b> می‌گوییم و می‌نویسیم $H\trianglelefteq G$، هرگاه یکی (و در نتیجه همه‌ی) شرایط معادل (۲) تا (۸) در گزاره‌ی ۱.۷ برقرار باشد؛ مثلاً
+$$\forall a\in G,\ \forall h\in H:\quad aha^{-1}\in H .$$</p></div>
+<p><b>یعنی چه؟</b> $H$ «تحت مزدوج‌گیری بسته» است. توجه کن: لازم نیست $aha^{-1}=h$ باشد (این یعنی $a$ و $h$ جابه‌جا شوند)؛ فقط لازم است جواب <b>جایی در $H$</b> بیفتد. همین‌طور $Ha=aH$ تساوی دو <b>مجموعه</b> است، نه اینکه $ha=ah$ برای تک‌تک $h$ها.</p>
+<h3>نکته‌های پایه</h3>
+<div class="box ex"><div class="bt">🧪 نکته‌ی ۱: نرمال‌های بدیهی و نماد سره</div>
+<p>همیشه $1\trianglelefteq G$ و $G\trianglelefteq G$ (زیرگروه‌های نرمال بدیهی). $H$ نرمال غیربدیهی است اگر $H\ne 1$ و $H\ne G$؛ نرمال سره اگر $H\ne G$، و می‌نویسیم $H\triangleleft G$. به‌سادگی $G/1\cong G$ (چون $1a=\{a\}$ و $\{a\}\{b\}=\{ab\}$؛ تابع $a\mapsto\{a\}$ یکریختی است) و $G/G\cong 1$ (فقط یک هم‌مجموعه: $Ga=G$).</p></div>
+<div class="box thm"><div class="bt">🔷 نکته‌ی ۲: در گروه آبلی همه‌ی زیرگروه‌ها نرمال‌اند</div>
+<p>اگر $G$ آبلی و $H\le G$، آن‌گاه $H\trianglelefteq G$.</p>
+<details class="proof"><summary>اثبات</summary><div class="inner"><p>برای $a\in G$ و $h\in H$: $aha^{-1}=aa^{-1}h=h\in H$.<span class="qed">∎</span></p></div></details>
+<p>پس گروه‌های آبلی را می‌توان به <b>هر</b> زیرگروهی تقسیم کرد. عکسش درست نیست: $Q_8$ ناآبلی است ولی همه‌ی زیرگروه‌هایش نرمال‌اند (تمرین ۳).</p></div>
+<div class="box ex"><div class="bt">🧪 مثال ۱: $\mathbb{Q}/\mathbb{Z}$ و $\mathbb{Z}_{p^\infty}$</div>
+<p>$\mathbb{Q}$ آبلی است، پس $\mathbb{Z}\trianglelefteq\mathbb{Q}$ و (در نماد جمعی)
+$$\mathbb{Q}/\mathbb{Z}=\Big\{\tfrac ab+\mathbb{Z}\ \Big|\ \tfrac ab\in\mathbb{Q}\Big\}.$$
+این گروه نامتناهی است (مثلاً $\tfrac1n+\mathbb{Z}$ها برای $n\ge2$ متمایزند، چون تفاضل دوتایشان عددی ناصفر با قدرمطلق کمتر از ۱ است) ولی <b>هر عضوش مرتبه‌ی متناهی دارد</b>: اگر $b\ge1$، آن‌گاه $b\big(\tfrac ab+\mathbb{Z}\big)=a+\mathbb{Z}=\mathbb{Z}$ یعنی صفرِ گروه؛ پس مرتبه $b$ را عاد می‌کند. برای عدد اول $p$،
+$$\mathbb{Z}_{p^\infty}=\Big\{\tfrac{a}{p^n}+\mathbb{Z}\ \Big|\ a\in\mathbb{Z},\ n\ge 0\Big\}$$
+زیرگروهی از $\mathbb{Q}/\mathbb{Z}$ است (ناتهی است و $\tfrac a{p^n}-\tfrac b{p^m}=\tfrac{ap^m-bp^n}{p^{n+m}}$ دوباره همین شکل را دارد). این گروه را «گروه پروفر» می‌نامند و در بخش ۸ و تمرین‌های ۳۱ تا ۳۵ با آن کار می‌کنیم.</p></div>
+<div class="box ex"><div class="bt">🧪 مثال ۲: $\mathbb{Z}/n\mathbb{Z}=\mathbb{Z}_n$</div>
+<p>برای $n\ge1$، $n\mathbb{Z}\trianglelefteq\mathbb{Z}$ (چون $\mathbb{Z}$ آبلی است) و
+$$\mathbb{Z}/n\mathbb{Z}=\{0+n\mathbb{Z},\,1+n\mathbb{Z},\dots,(n-1)+n\mathbb{Z}\}=\{[0],[1],\dots,[n-1]\}=\mathbb{Z}_n .$$
+پس حساب پیمانه‌ای که از فصل ۲ می‌شناختیم، اولین و مهم‌ترین گروه خارج‌قسمتی است. داستان ساعت سه‌رنگ هم $\mathbb{Z}_{12}/\langle 3\rangle\cong\mathbb{Z}_3$ بود.</p></div>
+<div class="box ex"><div class="bt">🧪 مثال ۳: $A_3=\langle\tau\rangle\trianglelefteq S_3$ و قضیه‌ی «شاخص ۲»</div>
+<p>$\tau=\begin{pmatrix}1&2&3\\2&3&1\end{pmatrix}$ مرتبه‌ی ۳ دارد و $H=\langle\tau\rangle=\{1,\tau,\tau^2\}$. برای هر $\sigma\in S_3$: $\sigma1\sigma^{-1}=1\in H$؛ و $\sigma\tau\sigma^{-1}$ یک ۳-دور است (دوباره سه عدد را دوری می‌چرخاند) پس در $H$ است؛ در نتیجه $\sigma\tau^2\sigma^{-1}=(\sigma\tau\sigma^{-1})^2\in H$. پس $H\trianglelefteq S_3$ و $|G/H|=6/3=2$، لذا $G/H\cong\mathbb{Z}_2$.</p></div>
+<div class="box thm"><div class="bt">🔷 تعمیم مثال ۳: هر زیرگروه با شاخص ۲ نرمال است</div>
+<p>اگر $H\le G$ و $[G:H]=2$، آن‌گاه $H\trianglelefteq G$ و $G/H\cong\mathbb{Z}_2$.</p>
+<details class="proof"><summary>اثبات</summary><div class="inner">
+<p>$a\in G$ دلخواه. اگر $a\in H$ آن‌گاه $Ha=H=aH$. اگر $a\notin H$، آن‌گاه $Ha\ne H$ (چون $a\in Ha$)، پس $H$ و $Ha$ دو هم‌مجموعه‌ی راستِ مجزا هستند و چون فقط دو هم‌مجموعه‌ی راست هست، $G=H\cup Ha$ و $Ha=G\setminus H$. به همین ترتیب (تعداد هم‌مجموعه‌های چپ هم $[G:H]=2$ است) $G=H\cup aH$ با اجتماع مجزا و $aH=G\setminus H$. پس $Ha=aH$. یعنی شرط (۸) برای هر $a$ برقرار است و $H\trianglelefteq G$. گروه $G/H$ دو عضو دارد و هر گروه دوعضوی با $\mathbb{Z}_2$ یکریخت است.<span class="qed">∎</span></p></div></details></div>
+<div class="box ex"><div class="bt">🧪 مثال ۴: $SL_n(\mathbb{R})\trianglelefteq GL_n(\mathbb{R})$</div>
+<p>برای $A\in GL_n(\mathbb{R})$ و $B\in SL_n(\mathbb{R})$ (یعنی $\det B=1$):
+$$\det(ABA^{-1})=\det A\,\det B\,(\det A)^{-1}=1,$$
+پس $ABA^{-1}\in SL_n(\mathbb{R})$. لذا $GL_n(\mathbb{R})/SL_n(\mathbb{R})$ معنا دارد؛ در فصل ۸ می‌بینیم که با $\mathbb{R}\setminus\{0\}$ (با ضرب) یکریخت است.</p></div>
+<div class="box warn"><div class="bt">⚠️ نامثال‌ها</div>
+<ul>
+<li>$\langle(1\,2)\rangle$ در $S_3$ نرمال نیست: $(1\,3)(1\,2)(1\,3)^{-1}=(2\,3)\notin\langle(1\,2)\rangle$ (مسئله‌ی ۱).</li>
+<li>در $D_8$ (کتاب گروه تقارن‌های مربع را $D_8$ می‌نامد، با اعضای $R_0,R_{\pi/2},R_\pi,R_{3\pi/2},\rho_x,\rho_y,\rho_{\backslash},\rho_{/}$)، زیرگروه $\langle\rho_x\rangle=\{R_0,\rho_x\}$ نرمال نیست: $R_{\pi/2}\rho_xR_{\pi/2}^{-1}=\rho_y$.</li>
+<li><b>نرمال بودن ترایا (متعدی) نیست:</b> ممکن است $K\trianglelefteq H\trianglelefteq G$ ولی $K\ntrianglelefteq G$ (مسئله‌ی ۳ و شکل ۴).</li>
+</ul></div>
+<figure class="fig"><svg viewBox="0 0 360 265" width="100%" role="img">
+<g stroke="var(--line)" stroke-width="1.6">
+<line x1="180" y1="30" x2="180" y2="95"/><line x1="180" y1="30" x2="290" y2="95"/>
+<line x1="70" y1="95" x2="105" y2="170"/><line x1="70" y1="95" x2="180" y2="170"/>
+<line x1="180" y1="95" x2="180" y2="170"/>
+<line x1="290" y1="95" x2="180" y2="170"/><line x1="290" y1="95" x2="255" y2="170"/><line x1="290" y1="95" x2="330" y2="170"/>
+<line x1="30" y1="170" x2="180" y2="235"/><line x1="105" y1="170" x2="180" y2="235"/><line x1="180" y1="170" x2="180" y2="235"/><line x1="255" y1="170" x2="180" y2="235"/><line x1="330" y1="170" x2="180" y2="235"/>
+</g>
+<line x1="180" y1="30" x2="70" y2="95" stroke="var(--accent)" stroke-width="4"/>
+<line x1="70" y1="95" x2="30" y2="170" stroke="var(--accent)" stroke-width="4"/>
+<path d="M30,170 C 0,90 60,30 160,26" fill="none" stroke="var(--rose)" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="62" y="52" font-size="12" fill="var(--rose)" text-anchor="middle">⋬ ✗</text>
+<g font-size="12" text-anchor="middle" fill="var(--ink)">
+<rect x="150" y="16" width="60" height="26" rx="13" fill="var(--teal-soft)" stroke="var(--teal)"/><text x="180" y="34">D8</text>
+<rect x="45" y="82" width="50" height="26" rx="13" fill="var(--teal-soft)" stroke="var(--teal)"/><text x="70" y="100">H</text>
+<rect x="145" y="82" width="70" height="26" rx="13" fill="var(--teal-soft)" stroke="var(--teal)"/><text x="180" y="100">⟨Rπ/2⟩</text>
+<rect x="265" y="82" width="50" height="26" rx="13" fill="var(--teal-soft)" stroke="var(--teal)"/><text x="290" y="100">H′</text>
+<rect x="4" y="157" width="52" height="26" rx="13" fill="var(--rose-soft)" stroke="var(--rose)"/><text x="30" y="175">K=⟨ρx⟩</text>
+<rect x="80" y="157" width="50" height="26" rx="13" fill="var(--rose-soft)" stroke="var(--rose)"/><text x="105" y="175">⟨ρy⟩</text>
+<rect x="155" y="157" width="50" height="26" rx="13" fill="var(--teal-soft)" stroke="var(--teal)"/><text x="180" y="175">⟨Rπ⟩</text>
+<rect x="230" y="157" width="50" height="26" rx="13" fill="var(--rose-soft)" stroke="var(--rose)"/><text x="255" y="175">⟨ρ\⟩</text>
+<rect x="305" y="157" width="50" height="26" rx="13" fill="var(--rose-soft)" stroke="var(--rose)"/><text x="330" y="175">⟨ρ/⟩</text>
+<rect x="160" y="222" width="40" height="26" rx="13" fill="var(--teal-soft)" stroke="var(--teal)"/><text x="180" y="240">1</text>
+</g>
+</svg><figcaption>شکل ۴. نمودار هاسِ زیرگروه‌های $D_8$؛ سبز = نرمال در $D_8$، قرمز = نانرمال. $H=\{R_0,R_\pi,\rho_x,\rho_y\}$ و $H'=\{R_0,R_\pi,\rho_\backslash,\rho_/\}$. زنجیره‌ی بنفش: $K\trianglelefteq H\trianglelefteq D_8$ (هر دو شاخص ۲)، ولی $K\ntrianglelefteq D_8$: نرمال بودن ترایا نیست.</figcaption></figure>
+
+<div class="widget"><div class="wt">🔬 آزمایشگاه نرمال بودن</div>
+<p>یک گروه و یک زیرگروه انتخاب کن. برای هر $a$ سه چیز می‌بینی: $Ha$، $aH$ و $aHa^{-1}$. ردیف‌هایی که $Ha\ne aH$ (یا $aHa^{-1}\ne H$) قرمز می‌شوند.</p>
+<div class="ctl"><label>گروه: <select id="labG"><option value="S3">S3</option><option value="D8">D8</option><option value="Q8">Q8</option></select></label>
+<label>زیرگروه: <select id="labH"></select></label></div>
+<div class="verdict" id="labV"></div>
+<div id="labT"></div>
+</div>
+</section>
+
+<!-- ===================== 5 ===================== -->
+<section id="s5"><h2><span class="num">۵</span> ساختن $G/N$: گزاره‌ی ۲.۷</h2>
+<div class="box thm"><div class="bt">🔷 گزاره‌ی ۲.۷ (گروه خارج‌قسمتی)</div>
+<p>اگر $H\trianglelefteq G$، آن‌گاه $G/H$ با ضرب $(Ha)(Hb)=Hab$ یک گروه است (گروه خارج‌قسمتی). عضو خنثی $H1=H$ و وارونِ $Ha$ برابر $Ha^{-1}$ است. اگر $G$ آبلی باشد $G/H$ آبلی است و اگر $G$ دوری باشد $G/H$ دوری است. همچنین $|G/H|=[G:H]$؛ به‌ویژه اگر $G$ متناهی باشد، $|G/H|=|G|/|H|$.</p>
+<details class="proof"><summary>اثبات (کتاب آن را تمرین گذاشته است)</summary><div class="inner">
+<p><b>عمل:</b> چون $H\trianglelefteq G$، بنا بر (۸⇒۱) در گزاره‌ی ۱.۷ ضرب خوش‌تعریف است، پس تابعی از $G/H\times G/H$ به $G/H$ است.</p>
+<p><b>شرکت‌پذیری:</b> $\big((Ha)(Hb)\big)(Hc)=H(ab)c=Ha(bc)=(Ha)\big((Hb)(Hc)\big)$، چون ضرب در $G$ شرکت‌پذیر است.</p>
+<p><b>خنثی:</b> $(H1)(Ha)=Ha=(Ha)(H1)$.</p>
+<p><b>وارون:</b> $(Ha)(Ha^{-1})=Haa^{-1}=H=(Ha^{-1})(Ha)$.</p>
+<p><b>آبلی:</b> اگر $G$ آبلی باشد $(Ha)(Hb)=Hab=Hba=(Hb)(Ha)$.</p>
+<p><b>دوری:</b> فرض کنید $G=\langle g\rangle$. ابتدا با استقرا برای $n\ge0$: $(Hg)^n=Hg^n$ (گام: $(Hg)^{n+1}=(Hg^n)(Hg)=Hg^{n+1}$)؛ و $(Hg)^{-n}=\big((Hg)^{-1}\big)^n=(Hg^{-1})^n=Hg^{-n}$. حالا هر عضو $G/H$ به شکل $Ha$ است با $a=g^n$، پس $Ha=(Hg)^n$؛ یعنی $G/H=\langle Hg\rangle$.</p>
+<p><b>مرتبه:</b> اعضای $G/H$ دقیقاً هم‌مجموعه‌های راستِ متمایزند، پس $|G/H|=[G:H]$. اگر $G$ متناهی باشد، بنا بر لاگرانژ $|G|=[G:H]|H|$.<span class="qed">∎</span></p>
+</div></details></div>
+<div class="box idea"><div class="bt">💡 چند نکته‌ی مهم</div>
+<ul>
+<li>چون برای $H$ نرمال $Ha=aH$، فرقی نمی‌کند با هم‌مجموعه‌های راست کار کنیم یا چپ. در نماد جمعی معمولاً می‌نویسند
+$$G/H=\{a+H\mid a\in G\},\qquad (a+H)+(b+H)=a+b+H .$$</li>
+<li>$(Ha)^n=Ha^n$ برای همه‌ی $n\in\mathbb{Z}$. پس $(Ha)^n=H\iff a^n\in H$. این ابزار اصلیِ حساب مرتبه در $G/H$ است.</li>
+<li>عکسِ «$G$ آبلی ⇒ $G/H$ آبلی» درست نیست: $S_3/A_3\cong\mathbb{Z}_2$ آبلی است ولی $S_3$ نه.</li>
+</ul></div>
+<div class="widget"><div class="wt">🔬 جدول ضربِ رنگی: کِی تکه‌ها گروه می‌سازند؟</div>
+<p>جدول ضرب $G$ را طوری مرتب کرده‌ایم که اعضای هر هم‌مجموعه‌ی راست کنار هم باشند و هر خانه را به رنگِ هم‌مجموعه‌ی حاصل‌ضرب رنگ کرده‌ایم. اگر هر «بلوک» یک‌رنگ باشد، ضرب تکه‌ها خوش‌تعریف است و جدولِ کوچکِ $G/H$ ظاهر می‌شود.</p>
+<div class="ctl"><label>حالت: <select id="blkSel">
+<option value="z:6:3">Z6 و H=⟨3⟩={0,3}</option>
+<option value="z:6:2">Z6 و H=⟨2⟩={0,2,4}</option>
+<option value="z:12:3" selected>Z12 و H=⟨3⟩ (ساعت سه‌رنگ)</option>
+<option value="z:12:4">Z12 و H=⟨4⟩</option>
+<option value="z:8:2">Z8 و H=⟨2⟩</option>
+<option value="p:S3:A3">S3 و H=A3</option>
+<option value="p:S3:12">S3 و H=⟨(12)⟩</option>
+<option value="p:D8:Z">D8 و H=Z(D8)={R0,Rπ}</option>
+<option value="p:D8:x">D8 و H=⟨ρx⟩</option>
+</select></label></div>
+<div id="blkT"></div><div class="verdict" id="blkV"></div><div id="blkQ"></div>
+</div>
+</section>
+
+<!-- ===================== 6 ===================== -->
+<section id="s6"><h2><span class="num">۶</span> اشتراک، مرکز و نرمال‌ساز</h2>
+<div class="box thm"><div class="bt">🔷 گزاره‌ی ۳.۷</div>
+<p>اگر $\{H_i\}_{i\in\Lambda}$ خانواده‌ای ناتهی از زیرگروه‌های نرمال $G$ باشد، $\bigcap_{i\in\Lambda}H_i\trianglelefteq G$.</p>
+<details class="proof"><summary>اثبات</summary><div class="inner">
+<p>بنا بر گزاره‌ی ۳.۴، $\bigcap_i H_i\le G$. فرض کنید $a\in G$ و $h\in\bigcap_i H_i$. برای هر $i$، $h\in H_i$ و چون $H_i\trianglelefteq G$، $aha^{-1}\in H_i$. پس $aha^{-1}\in\bigcap_iH_i$.<span class="qed">∎</span></p></div></details></div>
+<div class="box thm"><div class="bt">🔷 گزاره‌ی ۴.۷</div>
+<p>مرکز $Z(G)=\{z\in G\mid zx=xz\ \ \forall x\in G\}$ زیرگروه نرمال $G$ است.</p>
+<details class="proof"><summary>اثبات</summary><div class="inner"><p>از فصل ۴ می‌دانیم $Z(G)\le G$. برای $a\in G$ و $z\in Z(G)$: $aza^{-1}=aa^{-1}z=z\in Z(G)$.<span class="qed">∎</span></p></div></details>
+<p>در واقع هر زیرگروهِ داخل $Z(G)$ هم نرمال است (همین استدلال).</p></div>
+<div class="box thm"><div class="bt">🔷 گزاره‌ی ۵.۷ (محک مرکز)</div>
+<p>اگر $G/Z(G)$ دوری باشد، آن‌گاه $G$ آبلی است.</p>
+<details class="proof"><summary>اثبات</summary><div class="inner">
+<p>بنویس $Z=Z(G)$. چون $G/Z$ دوری است، $g\in G$ هست که $G/Z=\langle Zg\rangle$. فرض کنید $a,b\in G$ دلخواه‌اند. $Za\in G/Z$، پس برای یک $n\in\mathbb{Z}$: $Za=(Zg)^n=Zg^n$. پس $ag^{-n}\in Z$، یعنی $ag^{-n}=z_1$ با $z_1\in Z$ و $a=z_1g^n$. به همین ترتیب $b=z_2g^m$ با $z_2\in Z$ و $m\in\mathbb{Z}$. چون $z_1,z_2$ با همه جابه‌جا می‌شوند و توان‌های $g$ با هم جابه‌جا می‌شوند:
+$$ab=z_1g^nz_2g^m=z_1z_2g^ng^m=z_2z_1g^mg^n=z_2g^mz_1g^n=ba .$$
+پس $G$ آبلی است.<span class="qed">∎</span></p></div></details></div>
+<div class="box idea"><div class="bt">💡 فرم مفید (و کمی تکان‌دهنده)</div>
+<p>اگر $G$ آبلی باشد، $Z(G)=G$ و $G/Z(G)$ بدیهی است. پس گزاره‌ی ۵.۷ در واقع می‌گوید: <b>$G/Z(G)$ هرگز دوریِ غیربدیهی نیست.</b> مثلاً مرتبه‌ی $G/Z(G)$ هرگز عدد اول نیست (مسئله‌ی ۶).</p></div>
+<div class="box def"><div class="bt">📘 تعریف (نرمال‌ساز)</div>
+<p>برای $H\le G$، <b>نرمال‌سازِ</b> $H$ در $G$:
+$$N_G(H)=\{a\in G\mid aHa^{-1}=H\}.$$</p></div>
+<p><b>یعنی چه؟</b> اعضایی از $G$ که $H$ را «از دید خودشان» عوض نمی‌کنند. $N_G(H)$ زیرگروهی شاملِ $H$ است، $H\trianglelefteq N_G(H)$ و در واقع بزرگ‌ترین زیرگروهی است که $H$ در آن نرمال است (تمرین ۱۹؛ کتاب در متن آن را «تمرین ۱۸» ارجاع داده است). واضح است: $H\trianglelefteq G\iff N_G(H)=G$.</p>
+<div class="box ex"><div class="bt">🧪 مثال</div>
+<p>در $S_3$ برای $H=\langle(1\,2)\rangle$: $N_{S_3}(H)=H$. (زیرگروهی شامل $H$ است، مرتبه‌اش ۲ یا ۶ است؛ ۶ نیست چون $H$ نرمال نیست.)</p></div>
+</section>
+
+<!-- ===================== 7 ===================== -->
+<section id="s7"><h2><span class="num">۷</span> جابه‌جاگر و زیرگروه مشتق</h2>
+<p>سؤال: $G/H$ کِی آبلی است؟ $G$ آبلی کافی است ولی لازم نیست. برای جواب دقیق، باید «اندازه‌ی ناجابه‌جایی» را بسنجیم.</p>
+<div class="box def"><div class="bt">📘 تعریف (جابه‌جاگر)</div>
+<p>برای $x,y\in G$، <b>جابه‌جاگرِ</b> $x$ و $y$:
+$$[x,y]=xyx^{-1}y^{-1}.$$</p></div>
+<p><b>یعنی چه؟</b> $[x,y](yx)=xy$: جابه‌جاگر همان «وصله»ای است که باید جلوی $yx$ بگذاری تا $xy$ شود. پس
+$$[x,y]=1\iff xy=yx,$$
+و $G$ آبلی است اگر و فقط اگر همه‌ی جابه‌جاگرها ۱ باشند.</p>
+<div class="box def"><div class="bt">📘 تعریف (زیرگروه جابه‌جاگر / مشتق)</div>
+$$G'=\langle [x,y]\mid x,y\in G\rangle .$$
+<p>چون $[x,y]^{-1}=yxy^{-1}x^{-1}=[y,x]$، هر عضو $G'$ حاصل‌ضربی متناهی از جابه‌جاگرهاست.</p></div>
+<div class="box thm"><div class="bt">🔷 لم (مزدوجِ جابه‌جاگر)</div>
+$$a[x,y]a^{-1}=[axa^{-1},\,aya^{-1}] .$$
+<details class="proof"><summary>اثبات</summary><div class="inner">
+<p>$[axa^{-1},aya^{-1}]=(axa^{-1})(aya^{-1})(ax^{-1}a^{-1})(ay^{-1}a^{-1})=a\,xyx^{-1}y^{-1}\,a^{-1}$، چون هر $a^{-1}a$ وسط حذف می‌شود.<span class="qed">∎</span></p></div></details></div>
+<div class="box thm"><div class="bt">🔷 گزاره‌ی ۶.۷</div>
+<p>$G'\trianglelefteq G$ و $G/G'$ آبلی است.</p>
+<details class="proof"><summary>اثبات</summary><div class="inner">
+<p>$G'\le G$ (زیرگروه تولیدشده). فرض کنید $a\in G$ و $c=c_1c_2\cdots c_k\in G'$ که هر $c_i=[x_i,y_i]$ یک جابه‌جاگر است. با درج $a^{-1}a$ بین عامل‌ها:
+$$aca^{-1}=(ac_1a^{-1})(ac_2a^{-1})\cdots(ac_ka^{-1})=[ax_1a^{-1},ay_1a^{-1}]\cdots[ax_ka^{-1},ay_ka^{-1}]\in G'.$$
+پس $G'\trianglelefteq G$. حالا برای $G'x,G'y\in G/G'$:
+$$[G'x,G'y]=(G'x)(G'y)(G'x)^{-1}(G'y)^{-1}=(G'x)(G'y)(G'x^{-1})(G'y^{-1})=G'[x,y]=G',$$
+چون $[x,y]\in G'$. پس هر جابه‌جاگر در $G/G'$ خنثی است و $G/G'$ آبلی است.<span class="qed">∎</span></p></div></details></div>
+<div class="box thm"><div class="bt">🔷 گزاره‌ی ۷.۷</div>
+<p>اگر $H\trianglelefteq G$، آن‌گاه $G/H$ آبلی است اگر و فقط اگر $G'\subseteq H$.</p>
+<details class="proof"><summary>اثبات</summary><div class="inner">
+<p>$G/H$ آبلی است اگر و فقط اگر برای همه‌ی $Hx,Hy$: $[Hx,Hy]=1_{G/H}=H$. اما
+$$[Hx,Hy]=H\iff (Hx)(Hy)(Hx^{-1})(Hy^{-1})=H\iff H[x,y]=H\iff [x,y]\in H .$$
+پس $G/H$ آبلی ⇔ همه‌ی جابه‌جاگرها در $H$اند ⇔ (چون $H$ زیرگروه است و $G'$ کوچک‌ترین زیرگروه شامل جابه‌جاگرهاست) $G'\subseteq H$.<span class="qed">∎</span></p></div></details>
+<p><b>تعبیر:</b> $G'$ کوچک‌ترین زیرگروه نرمالی است که خارج‌قسمت بر آن آبلی است. $G/G'$ «بزرگ‌ترین تصویر آبلیِ» $G$ است.</p></div>
+<div class="box ex"><div class="bt">🧪 مثال: $S_3'=A_3$</div>
+<p>$S_3/A_3\cong\mathbb{Z}_2$ آبلی است، پس $S_3'\subseteq A_3$. از طرفی $[(1\,2),(1\,3)]=(1\,2)(1\,3)(1\,2)(1\,3)$ یک ۳-دور است (حساب کن: $=(1\,2\,3)^{\pm1}$، به هر حال عضوی غیربدیهی از $A_3$)، پس $S_3'\neq1$ و چون $|A_3|=3$ اول است، $S_3'=A_3$.</p></div>
+</section>
+
+<!-- ===================== 8 ===================== -->
+<section id="s8"><h2><span class="num">۸</span> گروه $\mathbb{Z}_{p^\infty}$: پیاز بی‌پایان</h2>
+<p>$\mathbb{Q}/\mathbb{Z}$ را می‌توان «دایره‌ای به محیط ۱» دید: $x+\mathbb{Z}$ همان نقطه‌ای از دایره است که بعد از پیمودن طول $x$ (و دور ریختن دورهای کامل) به آن می‌رسیم. در این تصویر $\mathbb{Z}_{p^\infty}$ همه‌ی نقطه‌هایی است که با تقسیم‌های پی‌درپی بر $p$ به دست می‌آیند.</p>
+<div class="box def"><div class="bt">📘 لایه‌ها</div>
+$$H_n=\big\langle \tfrac1{p^n}+\mathbb{Z}\big\rangle=\Big\{\tfrac{a}{p^n}+\mathbb{Z}\ \Big|\ 0\le a\lt p^n\Big\},\qquad H_0\subseteq H_1\subseteq H_2\subseteq\cdots,\qquad \mathbb{Z}_{p^\infty}=\bigcup_{n\ge0}H_n .$$
+<p>$H_n$ دوری از مرتبه‌ی $p^n$ است (۱ بر $p^n$ مرتبه‌ی $p^n$ دارد). نکته‌ی کلیدیِ تمرین‌ها: <b>اگر $p\nmid a$، آن‌گاه $\tfrac a{p^n}+\mathbb{Z}$ مرتبه‌ی $p^n$ دارد و به‌تنهایی کل $H_n$ را تولید می‌کند.</b></p></div>
+<figure class="fig"><div class="ctl" style="justify-content:center"><label>p: <select id="prufP"><option>2</option><option>3</option><option>5</option></select></label> <label>تعداد لایه‌ها: <input type="range" id="prufN" min="1" max="4" value="3"></label></div>
+<div id="fig-pruf"></div><figcaption>شکل ۵. $\mathbb{Z}_{p^\infty}$ روی دایره‌ی $\mathbb{R}/\mathbb{Z}$. نقطه‌های هر رنگ، اعضای «تازه»ی لایه‌ی $H_n$ اند (مرتبه‌ی دقیقاً $p^n$). هر لایه زیرگروه است، لایه‌ها تودرتو هستند و هیچ لایه‌ای کل گروه نیست؛ تنها زیرگروه‌های سره همین لایه‌ها هستند (تمرین ۳۳).</figcaption></figure>
+</section>
+
+<!-- ===================== 9 ===================== -->
+<section id="s9"><h2><span class="num">۹</span> جعبه‌ابزار اثبات</h2>
+<div class="box tech"><div class="bt">🛠 دستور ۱: اثبات $H\trianglelefteq G$</div>
+<ol><li>اول مطمئن شو $H$ <b>زیرگروه</b> است (اگر داده نشده، با محک زیرگروه).</li>
+<li>عضوهای دلخواه بگیر: «فرض کنید $a\in G$ و $h\in H$ دلخواه باشند.»</li>
+<li>نشان بده $aha^{-1}\in H$ (شرط ۲). معمولاً با یک ویژگیِ تعریف‌کننده‌ی $H$: دترمینان، مرتبه، جابه‌جایی، «تنها زیرگروه از مرتبه‌ی $n$» و …</li>
+<li>جمع‌بندی: «پس بنا بر گزاره‌ی ۱.۷، $H\trianglelefteq G$.»</li></ol>
+<p><b>میان‌برها:</b> $G$ آبلی ⇒ همه نرمال. $[G:H]=2$ ⇒ نرمال. $H\subseteq Z(G)$ ⇒ نرمال. $H$ تنها زیرگروه از مرتبه‌ی خودش ⇒ نرمال. $G'\subseteq H$ ⇒ نرمال (چون $aha^{-1}=[a,h]h\in H$).</p></div>
+<div class="box tech"><div class="bt">🛠 دستور ۲: اثبات نانرمال بودن</div>
+<p>فقط <b>یک</b> $a\in G$ و <b>یک</b> $h\in H$ پیدا کن که $aha^{-1}\notin H$؛ و صریحاً حساب کن. جمله‌ی آغازین: «ادعا می‌کنیم $H$ نرمال نیست. قرار دهید $a=\dots$ و $h=\dots$. در این صورت $aha^{-1}=\dots\notin H$.»</p>
+<p>ترفند برای جایگشت‌ها: $\sigma(a_1\,a_2\,\dots\,a_k)\sigma^{-1}=(\sigma(a_1)\,\sigma(a_2)\,\dots\,\sigma(a_k))$.</p></div>
+<div class="box tech"><div class="bt">🛠 دستور ۳: کار در $G/H$</div>
+<ul><li>برابری: $Ha=Hb\iff ab^{-1}\in H$؛ به‌خصوص $Ha=H\iff a\in H$.</li>
+<li>توان: $(Ha)^n=Ha^n$؛ پس $(Ha)^n=H\iff a^n\in H$ و $o(Ha)\mid o(a)$.</li>
+<li>لاگرانژ در $G/H$: $o(Ha)\mid [G:H]$ وقتی شاخص متناهی است.</li>
+<li>برای آبلی بودن $G/H$: یا مستقیم $(Ha)(Hb)=(Hb)(Ha)$، یا نشان بده همه‌ی جابه‌جاگرها در $H$اند (گزاره‌ی ۷.۷)، یا نشان بده هر عضو $G/H$ مرتبه‌ی ≤۲ دارد.</li></ul></div>
+<div class="box tech"><div class="bt">🛠 دستور ۴: «$x=1$» با ترفند اشتراک</div>
+<p>برای نشان دادن اینکه یک عضو (معمولاً جابه‌جاگر $[h,k]$) برابر ۱ است: نشان بده هم در $H$ است و هم در $K$، و از $H\cap K=1$ استفاده کن. با نرمال بودن، $[h,k]=h\,(kh^{-1}k^{-1})=(hkh^{-1})\,k^{-1}$ را دو جور گروه‌بندی کن.</p></div>
+<div class="box tech"><div class="bt">🛠 دستور ۵: کار با مزدوج‌ها</div>
+<ul><li>$x\mapsto axa^{-1}$ یک دوسوییِ ضرب‌نگه‌دار از $G$ به $G$ است؛ پس زیرگروه را به زیرگروهِ هم‌اندازه می‌برد و اشتراک را به اشتراک: $a\big(\bigcap X_i\big)a^{-1}=\bigcap aX_ia^{-1}$.</li>
+<li>«$\subseteq$ برای همه‌ی $a$» ⇒ «$=$ برای همه‌ی $a$» (با جایگزینی $a\to a^{-1}$).</li>
+<li>در گروه متناهی: $aHa^{-1}\subseteq H$ و $|aHa^{-1}|=|H|$ ⇒ تساوی.</li></ul></div>
+<div class="box tech"><div class="bt">🛠 دستور ۶: اثبات خوش‌تعریفی</div>
+<p>جمله‌ی استاندارد: «فرض کنید $Ha=Ha'$ و $Hb=Hb'$. باید نشان دهیم $Hab=Ha'b'$، یعنی $ab(a'b')^{-1}\in H$.» سپس $a'^{-1}=a^{-1}h_1$ و $b'^{-1}=b^{-1}h_2$ بنویس و از نرمال بودن برای عبور دادن $h$ از روی $a$ استفاده کن.</p></div>
+</section>
+
+<!-- ===================== 10 ===================== -->
+<section id="s10"><h2><span class="num">۱۰</span> مسئله‌های حل‌شده</h2>
+
+<div class="problem"><div class="pt">مسئله ۱ <span class="lvl">ساده</span> <span class="tag">تمرین ۱ کتاب</span></div>
+<p>در $G=S_3$، زیرگروه $H=\Big\langle\begin{pmatrix}1&2&3\\2&1&3\end{pmatrix}\Big\rangle$ را در نظر بگیرید. آیا $H\trianglelefteq G$؟</p>
+<p class="hint">💡 ایده: برای «نه» فقط یک مزدوجِ بیرون‌افتاده کافی است.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step">جایگشت داده‌شده همان $(1\,2)$ است و $H=\{e,(1\,2)\}$. ادعا: $H$ نرمال نیست.</div>
+<div class="step">قرار دهید $a=(1\,3)$ (پس $a^{-1}=a$) و $h=(1\,2)$. حساب $a h a^{-1}$ روی هر عدد (از راست به چپ): $1\to3\to3\to1$، $2\to2\to1\to3$، $3\to1\to2\to2$. پس $aha^{-1}=(2\,3)$.</div>
+<div class="step">$(2\,3)\notin H$، پس شرط (۲) گزاره‌ی ۱.۷ نقض می‌شود و $H\ntrianglelefteq S_3$. (معادلاً در شکل ۳ دیدیم $H(1\,3)=\{(1\,3),(1\,3\,2)\}\ne\{(1\,3),(1\,2\,3)\}=(1\,3)H$.)</div>
+</div></div></details></div>
+
+<div class="problem"><div class="pt">مسئله ۲ <span class="lvl">ساده</span> <span class="tag">تمرین ۲ کتاب</span></div>
+<p>در $G=S_4$ زیرگروه $H=\{\sigma\in S_4\mid\sigma(4)=4\}$ را در نظر بگیرید. آیا $H\trianglelefteq G$؟</p>
+<p class="hint">💡 ایده: مزدوج کردن با جایگشتی که ۴ را جابه‌جا می‌کند، «نقطه‌ی ثابت» را جابه‌جا می‌کند.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step">ادعا: نرمال نیست. قرار دهید $h=(1\,3)\in H$ (چون ۴ را ثابت نگه می‌دارد) و $a=(3\,4)$، $a^{-1}=a$.</div>
+<div class="step">$aha^{-1}$ را روی ۴ حساب کن: $(3\,4)$ عدد ۴ را به ۳ می‌برد، $(1\,3)$ آن را به ۱، و $(3\,4)$ عدد ۱ را ثابت نگه می‌دارد. پس $(aha^{-1})(4)=1\ne4$.</div>
+<div class="step">بنابراین $aha^{-1}\notin H$ و $H\ntrianglelefteq S_4$. (در واقع $aha^{-1}=(1\,4)$.) <b>تعبیر:</b> $aHa^{-1}=\{\sigma\mid\sigma(3)=3\}$، پایدارساز نقطه‌ی $a(4)=3$.</div>
+</div></div></details></div>
+
+<div class="problem"><div class="pt">مسئله ۳ <span class="lvl mid">متوسط</span> <span class="tag">تمرین ۴ کتاب</span></div>
+<p>با مثالی نشان دهید نرمال بودن ترایا نیست: گروه $G$ و زیرگروه‌های $K\trianglelefteq H\trianglelefteq G$ با $K\ntrianglelefteq G$.</p>
+<p class="hint">💡 ایده: دو بار «شاخص ۲» (شکل ۴).</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step">$G=D_8$ (تقارن‌های مربع، ۸ عضو). $H=\{R_0,R_\pi,\rho_x,\rho_y\}$. این زیرگروه است: $R_\pi^2=\rho_x^2=\rho_y^2=R_0$، $\rho_x\rho_y=\rho_y\rho_x=R_\pi$ (بازتاب‌های متوالی نسبت به دو محور عمود، دوران ۱۸۰ درجه است)، $R_\pi\rho_x=\rho_y$ و $R_\pi\rho_y=\rho_x$؛ پس بسته است و چون متناهی است زیرگروه است.</div>
+<div class="step">$[G:H]=8/4=2$، پس $H\trianglelefteq G$. $K=\{R_0,\rho_x\}$ زیرگروه $H$ است و $[H:K]=4/2=2$، پس $K\trianglelefteq H$.</div>
+<div class="step">با ماتریس‌ها: $R_{\pi/2}=\begin{pmatrix}0&-1\\1&0\end{pmatrix}$ و $\rho_x=\begin{pmatrix}1&0\\0&-1\end{pmatrix}$. داریم
+$$R_{\pi/2}\rho_xR_{\pi/2}^{-1}=\begin{pmatrix}0&1\\1&0\end{pmatrix}\begin{pmatrix}0&1\\-1&0\end{pmatrix}=\begin{pmatrix}-1&0\\0&1\end{pmatrix}=\rho_y\notin K .$$</div>
+<div class="step">پس $K\ntrianglelefteq G$ در حالی که $K\trianglelefteq H\trianglelefteq G$. ∎</div>
+</div></div></details></div>
+
+<div class="problem"><div class="pt">مسئله ۴ <span class="lvl mid">متوسط</span> <span class="tag">تمرین ۶ کتاب</span></div>
+<p>$H\le G$ و به‌ازای هر $a\in G$، $a^2\in H$. ثابت کنید $H\trianglelefteq G$ و $G/H$ آبلی است.</p>
+<p class="hint">💡 ایده: $aha^{-1}$ را به‌صورت حاصل‌ضربِ «مربع‌ها» بنویس.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step">فرض کنید $a\in G$ و $h\in H$ دلخواه‌اند. اتحاد زیر را بررسی کن:
+$$(ah)^2\,h^{-1}\,(a^{-1})^2=ahah\,h^{-1}a^{-1}a^{-1}=aha\,a^{-1}a^{-1}=aha^{-1}.$$</div>
+<div class="step">بنا بر فرض $(ah)^2\in H$ و $(a^{-1})^2\in H$؛ و $h^{-1}\in H$. چون $H$ زیرگروه است، حاصل‌ضرب در $H$ است: $aha^{-1}\in H$. پس $H\trianglelefteq G$.</div>
+<div class="step">برای هر $Ha\in G/H$: $(Ha)^2=Ha^2=H$ چون $a^2\in H$. پس هر عضو $G/H$ وارونِ خودش است.</div>
+<div class="step">گروهی که در آن $x^2=1$ برای همه‌ی $x$، آبلی است: $xy=(xy)^{-1}=y^{-1}x^{-1}=yx$. پس $G/H$ آبلی است. ∎</div>
+</div></div></details></div>
+
+<div class="problem"><div class="pt">مسئله ۵ <span class="lvl">ساده</span> <span class="tag">تمرین ۱۰ کتاب</span></div>
+<p>$H,K\trianglelefteq G$ و $H\cap K=1$. ثابت کنید به‌ازای هر $h\in H$ و $k\in K$: $hk=kh$.</p>
+<p class="hint">💡 ایده: دستور ۴ — جابه‌جاگر را دو جور گروه‌بندی کن.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step">$c=[h,k]=hkh^{-1}k^{-1}$ را در نظر بگیر.</div>
+<div class="step">$c=h\,(kh^{-1}k^{-1})$. چون $H\trianglelefteq G$، $kh^{-1}k^{-1}\in H$، پس $c\in H$.</div>
+<div class="step">$c=(hkh^{-1})\,k^{-1}$. چون $K\trianglelefteq G$، $hkh^{-1}\in K$، پس $c\in K$.</div>
+<div class="step">پس $c\in H\cap K=1$، یعنی $hkh^{-1}k^{-1}=1$ و $hk=kh$. ∎</div>
+</div></div></details></div>
+
+<div class="problem"><div class="pt">مسئله ۶ <span class="lvl">ساده</span> <span class="tag">تمرین ۱۲ کتاب</span></div>
+<p>آیا گروهی مثل $G$ هست که مرتبه‌ی $G/Z(G)$ عددی اول باشد؟</p>
+<p class="hint">💡 ایده: گروه از مرتبه‌ی اول دوری است؛ گزاره‌ی ۵.۷.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step">جواب: خیر. فرض خلف: $|G/Z(G)|=p$ اول باشد.</div>
+<div class="step">هر گروه از مرتبه‌ی اول دوری است (نتیجه‌ی لاگرانژ، فصل ۶). پس $G/Z(G)$ دوری است.</div>
+<div class="step">بنا بر گزاره‌ی ۵.۷، $G$ آبلی است، پس $Z(G)=G$ و $|G/Z(G)|=[G:G]=1$، که اول نیست. تناقض. ∎</div>
+</div></div></details></div>
+
+<div class="problem"><div class="pt">مسئله ۷ <span class="lvl mid">متوسط</span> <span class="tag">تمرین ۷ کتاب</span></div>
+<p>$H,K\le G$. ثابت کنید اگر یکی از $H$ یا $K$ نرمال باشد، $HK\le G$؛ و اگر هر دو نرمال باشند، $HK\trianglelefteq G$.</p>
+<p class="hint">💡 ایده: محک یک‌مرحله‌ای زیرگروه؛ عضو $H$ را با مزدوج کردن از روی عضو $K$ رد کن.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step">$1=1\cdot1\in HK$، پس ناتهی است. فرض کنید $x=h_1k_1$ و $y=h_2k_2$ در $HK$ باشند. باید $xy^{-1}\in HK$ را نشان دهیم: $xy^{-1}=h_1k_1k_2^{-1}h_2^{-1}$. قرار دهید $k=k_1k_2^{-1}\in K$.</div>
+<div class="step"><b>حالت $K\trianglelefteq G$:</b> $xy^{-1}=h_1kh_2^{-1}=(h_1h_2^{-1})\,(h_2kh_2^{-1})$. عامل اول در $H$ و عامل دوم (بنا بر نرمال بودن $K$) در $K$ است؛ پس $xy^{-1}\in HK$.</div>
+<div class="step"><b>حالت $H\trianglelefteq G$:</b> $xy^{-1}=h_1kh_2^{-1}=\big(h_1\,(kh_2^{-1}k^{-1})\big)\,k$. عامل داخل پرانتز در $H$ است (چون $kh_2^{-1}k^{-1}\in H$) و $k\in K$؛ پس $xy^{-1}\in HK$. در هر دو حالت $HK\le G$.</div>
+<div class="step"><b>هر دو نرمال:</b> برای $a\in G$ و $hk\in HK$: $a(hk)a^{-1}=(aha^{-1})(aka^{-1})\in HK$. پس $HK\trianglelefteq G$. ∎</div>
+</div></div></details></div>
+
+<div class="problem"><div class="pt">مسئله ۸ <span class="lvl hard">سخت</span> <span class="tag">تمرین ۱۷ کتاب</span></div>
+<p>$|G|=2n$؛ نیمی از اعضای $G$ مرتبه‌ی ۲ دارند و نیم دیگر زیرگروه $H$ را تشکیل می‌دهند. ثابت کنید $H$ آبلی و نرمال است و مرتبه‌اش فرد است.</p>
+<p class="hint">💡 ایده: هر $a\notin H$ با $H$ مثل «وارون‌کننده» رفتار می‌کند: $aha^{-1}=h^{-1}$.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step"><b>نرمال:</b> $|H|=n$ و $[G:H]=2n/n=2$؛ زیرگروه با شاخص ۲ نرمال است.</div>
+<div class="step">یک $a\notin H$ بگیر (وجود دارد چون $n\ge1$ عضو بیرون $H$ هست). $a$ مرتبه‌ی ۲ دارد، پس $a^{-1}=a$. برای $h\in H$: اگر $ah\in H$ بود، $a=(ah)h^{-1}\in H$؛ تناقض. پس $ah\notin H$ و در نتیجه $o(ah)=2$.</div>
+<div class="step">$(ah)^2=1$ یعنی $ahah=1$، پس $aha=h^{-1}$، یعنی $aha^{-1}=h^{-1}$ برای هر $h\in H$.</div>
+<div class="step"><b>آبلی:</b> برای $x,y\in H$:
+$$(xy)^{-1}=a(xy)a^{-1}=(axa^{-1})(aya^{-1})=x^{-1}y^{-1}.$$ اما $(xy)^{-1}=y^{-1}x^{-1}$. پس $y^{-1}x^{-1}=x^{-1}y^{-1}$ و با وارون گرفتن از دو طرف $xy=yx$.</div>
+<div class="step"><b>فرد بودن $|H|$:</b> اعضای $H$ با $x\ne x^{-1}$ دوبه‌دو جفت $\{x,x^{-1}\}$ می‌شوند، پس تعدادشان زوج است. عضوهای $H$ با $x=x^{-1}$ یعنی $x=1$ یا $o(x)=2$؛ ولی همه‌ی اعضای مرتبه‌ی ۲ بیرون $H$اند. پس فقط $x=1$ و $n=|H|=(\text{عددی زوج})+1$ فرد است. ∎</div>
+</div></div></details></div>
+
+<div class="problem"><div class="pt">مسئله ۹ <span class="lvl hard">سخت</span> <span class="tag">تمرین ۲۰ کتاب</span></div>
+<p>$H,K\le G$، $[G:H]=m$ و $|K|$ متناهی‌اند و $\gcd(m,|K|)=1$. ثابت کنید اگر $H$ یا $K$ در $G$ نرمال باشد، $K\subseteq H$.</p>
+<p class="hint">💡 ایده: عددی پیدا کن که هم $m$ را عاد کند هم $|K|$ را؛ آن عدد ۱ است.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step"><b>حالت $H\trianglelefteq G$:</b> $G/H$ گروهی از مرتبه‌ی $m$ است. $k\in K$ دلخواه. $(Hk)^{|K|}=Hk^{|K|}=H1=H$ (لاگرانژ در $K$: $k^{|K|}=1$)، پس $o(Hk)\mid|K|$. همچنین بنا بر لاگرانژ در $G/H$، $o(Hk)\mid m$.</div>
+<div class="step">پس $o(Hk)\mid\gcd(m,|K|)=1$، یعنی $Hk=H$ و $k\in H$. لذا $K\subseteq H$.</div>
+<div class="step"><b>حالت $K\trianglelefteq G$:</b> بنا بر مسئله‌ی ۷، $HK\le G$ و $H\le HK\le G$. بنا بر گزاره‌ی ۹.۶ (برج شاخص‌ها) $m=[G:H]=[G:HK]\,[HK:H]$، پس $[HK:H]\mid m$.</div>
+<div class="step">چون $HK$ زیرگروه است، $HK=KH$ (گزاره‌ی ۱۰.۶). گزاره‌ی ۱۲.۶ را در گروهِ $HK=KH$ با زیرگروه‌های $K$ و $H$ به کار ببر: $[K:K\cap H]=[HK:H]$. اما بنا بر لاگرانژ در $K$، $[K:K\cap H]$ عدد $|K|$ را عاد می‌کند.</div>
+<div class="step">پس $[HK:H]$ هم $m$ و هم $|K|$ را عاد می‌کند، لذا برابر ۱ است: $HK=H$، و چون $K\subseteq HK$، داریم $K\subseteq H$. ∎</div>
+</div></div></details></div>
+
+<div class="problem"><div class="pt">مسئله ۱۰ <span class="lvl mid">متوسط</span> <span class="tag">تمرین ۲۲ کتاب</span></div>
+<p>نشان دهید $G=\Big\{\begin{pmatrix}a&b\\0&d\end{pmatrix}\ \Big|\ a,b,d\in\mathbb{R},\ ad\ne0\Big\}$ زیرگروه $GL_2(\mathbb{R})$ است و اگر $H=\Big\{\begin{pmatrix}1&b\\0&1\end{pmatrix}\ \Big|\ b\in\mathbb{R}\Big\}$، آن‌گاه $H\trianglelefteq G$ و $G/H$ آبلی است.</p>
+<p class="hint">💡 ایده: در ضرب ماتریس‌های بالامثلثی، درایه‌های قطری فقط در هم ضرب می‌شوند.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step"><b>$G\le GL_2(\mathbb{R})$:</b> $\det=ad\ne0$ پس $G\subseteq GL_2(\mathbb{R})$ و $I\in G$.
+$$\begin{pmatrix}a&b\\0&d\end{pmatrix}\begin{pmatrix}a'&b'\\0&d'\end{pmatrix}=\begin{pmatrix}aa'&ab'+bd'\\0&dd'\end{pmatrix}\in G,\qquad \begin{pmatrix}a&b\\0&d\end{pmatrix}^{-1}=\begin{pmatrix}1/a&-b/(ad)\\0&1/d\end{pmatrix}\in G .$$</div>
+<div class="step"><b>مشاهده‌ی کلیدی:</b> از فرمول بالا، قطرِ حاصل‌ضرب = حاصل‌ضربِ قطرها، و قطرِ وارون = وارونِ قطرها. $H$ دقیقاً اعضای $G$ با قطر $(1,1)$ است. $H$ زیرگروه است: $\begin{pmatrix}1&b\\0&1\end{pmatrix}\begin{pmatrix}1&b'\\0&1\end{pmatrix}^{-1}=\begin{pmatrix}1&b-b'\\0&1\end{pmatrix}$.</div>
+<div class="step"><b>نرمال:</b> برای $A\in G$ با قطر $(a,d)$ و $B\in H$: قطر $ABA^{-1}$ برابر $(a\cdot1\cdot a^{-1},\ d\cdot1\cdot d^{-1})=(1,1)$ است، پس $ABA^{-1}\in H$.</div>
+<div class="step"><b>آبلی:</b> برای $X,Y\in G$ با قطرهای $(a,d),(a',d')$، قطر $[X,Y]=XYX^{-1}Y^{-1}$ برابر $(aa'a^{-1}a'^{-1},\,dd'd^{-1}d'^{-1})=(1,1)$ است (اعداد حقیقی جابه‌جا می‌شوند). پس همه‌ی جابه‌جاگرها در $H$اند، $G'\subseteq H$ و بنا بر گزاره‌ی ۷.۷، $G/H$ آبلی است. ∎</div>
+</div></div></details></div>
+</section>
+
+<!-- ===================== 11 ===================== -->
+<section id="s11"><h2><span class="num">۱۱</span> دام‌های رایج</h2>
+<div class="box warn"><div class="bt">⚠️ اشتباه‌هایی که نمره می‌برند</div>
+<ul>
+<li><b>«$Ha=aH$ پس $ha=ah$».</b> غلط. تساوی دو مجموعه است: $ha=ah'$ برای یک $h'\in H$ احتمالاً متفاوت.</li>
+<li><b>نوشتن $G/H$ بدون بررسی نرمال بودن.</b> قبل از هر استفاده از ضرب $(Ha)(Hb)=Hab$ باید $H\trianglelefteq G$ ثابت یا داده شده باشد.</li>
+<li><b>بررسی $aha^{-1}\in H$ فقط برای چند $a$ خاص یا فقط برای مولدهای $H$ بدون توجیه.</b> باید برای همه‌ی $a\in G$ و همه‌ی $h\in H$ باشد (یا با استدلال کامل به مولدها تقلیل یابد).</li>
+<li><b>ترایا فرض کردن نرمال بودن:</b> $K\trianglelefteq H\trianglelefteq G$ نتیجه نمی‌دهد $K\trianglelefteq G$.</li>
+<li><b>نتیجه گرفتن $aHa^{-1}=H$ از $aHa^{-1}\subseteq H$ برای یک $a$ ثابت در گروه نامتناهی.</b> ممکن است شمول سره باشد (تمرین ۱۵)؛ فقط «برای همه‌ی $a$» یا «متناهی بودن» تساوی را تضمین می‌کند.</li>
+<li><b>عکسِ «$G$ آبلی ⇒ $G/H$ آبلی»</b> را درست فرض کردن ($S_3/A_3$).</li>
+<li><b>$o(Ha)=o(a)$ نوشتن.</b> درستش $o(Ha)\mid o(a)$ است؛ مثلاً اگر $a\in H$، $o(Ha)=1$.</li>
+<li><b>فراموش کردن اینکه $G'$ «زیرگروه تولیدشده» است،</b> نه مجموعه‌ی جابه‌جاگرها؛ حاصل‌ضرب دو جابه‌جاگر لزوماً جابه‌جاگر نیست.</li>
+<li><b>گیج شدن بین $Ha=Hb\iff ab^{-1}\in H$ و $aH=bH\iff a^{-1}b\in H$.</b> جای وارون را درست بگذار.</li>
+</ul></div>
+</section>
+
+<!-- ===================== 12 ===================== -->
+<section id="s12"><h2><span class="num">۱۲</span> تمرین تشریحی (بقیه‌ی مسائل فصل)</h2>
+<p>تمرین‌های ۱، ۲، ۴، ۶، ۷، ۱۰، ۱۲، ۱۷، ۲۰ و ۲۲ در بخش مسئله‌های حل‌شده آمدند. اول خودت امتحان کن، بعد راهنما و در آخر راه‌حل کامل را باز کن.</p>
+
+<div class="problem"><div class="pt">تمرین ۳ <span class="lvl mid">متوسط</span></div>
+<p>مثالی از یک گروه ناآبلی بزنید که همه‌ی زیرگروه‌هایش نرمال باشند.</p>
+<details><summary>راهنما</summary><div class="inner"><p>$Q_8=\{\pm1,\pm i,\pm j,\pm k\}$. همه‌ی زیرگروه‌هایش را فهرست کن؛ مرتبه‌ی ۴ها شاخص ۲ دارند.</p></div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+<p>$Q_8$ ناآبلی است: $ij=k\ne -k=ji$. زیرگروه‌ها: اعضای $\pm i,\pm j,\pm k$ مرتبه‌ی ۴ و $-1$ مرتبه‌ی ۲ دارد. اگر زیرگروه $S$ هیچ‌کدام از $\pm i,\pm j,\pm k$ را نداشته باشد، $S\subseteq\{\pm1\}$ پس $S=1$ یا $\{\pm1\}$. اگر مثلاً $i$ یا $-i$ در $S$ باشد، $\langle i\rangle=\{\pm1,\pm i\}\subseteq S$؛ اگر علاوه بر آن عضوی از $\pm j$ یا $\pm k$ هم داشته باشد، $|S|>4$ و $|S|\mid 8$ پس $S=Q_8$. لذا زیرگروه‌ها: $1,\ \{\pm1\},\ \langle i\rangle,\ \langle j\rangle,\ \langle k\rangle,\ Q_8$.</p>
+<p>$1$ و $Q_8$ بدیهی‌اند. $\{\pm1\}=Z(Q_8)$ (از جدول، $-1$ با همه جابه‌جا می‌شود) و زیرمجموعه‌ی مرکز است، پس نرمال است. $\langle i\rangle,\langle j\rangle,\langle k\rangle$ شاخص $8/4=2$ دارند، پس نرمال‌اند. بنابراین همه‌ی زیرگروه‌های $Q_8$ نرمال‌اند. (با آزمایشگاه بخش ۴ هم بررسی کن.)</p></div></details></div>
+
+<div class="problem"><div class="pt">تمرین ۵ <span class="lvl">ساده</span></div>
+<p>$H,K\le G$ و $K\trianglelefteq G$. ثابت کنید $H\cap K\trianglelefteq H$. آیا لزوماً $H\cap K\trianglelefteq G$؟</p>
+<details><summary>راهنما</summary><div class="inner"><p>مزدوج‌گیری با عضو $H$ هم در $H$ می‌ماند (بستاری) هم در $K$ (نرمال بودن). برای بخش دوم $K=G$ بگیر.</p></div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+<p>$H\cap K\le H$ (اشتراک دو زیرگروه). فرض کنید $h\in H$ و $x\in H\cap K$. $hxh^{-1}\in H$ چون $h,x\in H$ و $H$ زیرگروه است؛ $hxh^{-1}\in K$ چون $x\in K$ و $K\trianglelefteq G$. پس $hxh^{-1}\in H\cap K$ و $H\cap K\trianglelefteq H$.</p>
+<p>لزومی ندارد: $G=S_3$، $K=G$ (نرمال) و $H=\langle(1\,2)\rangle$. آن‌گاه $H\cap K=H$ که در $S_3$ نرمال نیست (مسئله‌ی ۱).</p></div></details></div>
+
+<div class="problem"><div class="pt">تمرین ۸ <span class="lvl">ساده</span></div>
+<p>$H,K\trianglelefteq G$. ثابت کنید $\langle H\cup K\rangle\trianglelefteq G$.</p>
+<details><summary>راهنما</summary><div class="inner"><p>نشان بده $\langle H\cup K\rangle=HK$ و از مسئله‌ی ۷ استفاده کن.</p></div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+<p>بنا بر مسئله‌ی ۷، $HK\le G$. $HK$ شامل $H$ (با $k=1$) و $K$ (با $h=1$) است، پس شامل $H\cup K$ است و چون $\langle H\cup K\rangle$ کوچک‌ترین زیرگروه شامل $H\cup K$ است، $\langle H\cup K\rangle\subseteq HK$. برعکس، هر $hk$ حاصل‌ضرب دو عضو از $H\cup K$ است، پس در $\langle H\cup K\rangle$ است: $HK\subseteq\langle H\cup K\rangle$. لذا $\langle H\cup K\rangle=HK$ که بنا بر مسئله‌ی ۷ (هر دو نرمال) در $G$ نرمال است.</p></div></details></div>
+
+<div class="problem"><div class="pt">تمرین ۹ <span class="lvl mid">متوسط</span></div>
+<p>$H\le G$ و به‌ازای هر $a,b\in G$، $Ha\ne Hb$ ایجاب کند $aH\ne bH$. ثابت کنید $H\trianglelefteq G$.</p>
+<details><summary>راهنما</summary><div class="inner"><p>عکس نقیض: $aH=bH\Rightarrow Ha=Hb$. با $b=ah$ امتحان کن.</p></div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+<p>فرض معادل است با: اگر $aH=bH$ آن‌گاه $Ha=Hb$. فرض کنید $a\in G$ و $h\in H$. چون $a^{-1}(ah)=h\in H$، داریم $aH=(ah)H$. پس بنا بر فرض $Ha=H(ah)$، یعنی $a(ah)^{-1}=ah^{-1}a^{-1}\in H$. وقتی $h$ روی $H$ می‌گردد، $h^{-1}$ هم کل $H$ را می‌پیماید، پس $aHa^{-1}\subseteq H$ برای هر $a\in G$. بنا بر شرط (۶) گزاره‌ی ۱.۷، $H\trianglelefteq G$.</p></div></details></div>
+
+<div class="problem"><div class="pt">تمرین ۱۱ <span class="lvl">ساده</span></div>
+<p>$H\trianglelefteq G$ و $H\cap G'=1$. ثابت کنید $H\subseteq Z(G)$.</p>
+<details><summary>راهنما</summary><div class="inner"><p>$[h,g]$ هم در $H$ است، هم در $G'$.</p></div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+<p>فرض کنید $h\in H$ و $g\in G$. $[h,g]=h\,(gh^{-1}g^{-1})$؛ چون $H\trianglelefteq G$، $gh^{-1}g^{-1}\in H$ و لذا $[h,g]\in H$. از طرفی $[h,g]$ یک جابه‌جاگر است و $[h,g]\in G'$. پس $[h,g]\in H\cap G'=1$، یعنی $hg=gh$. چون $g$ دلخواه بود، $h\in Z(G)$. پس $H\subseteq Z(G)$.</p></div></details></div>
+
+<div class="problem"><div class="pt">تمرین ۱۳ <span class="lvl mid">متوسط</span></div>
+<p>$H$ زیرگروهی دوری و نرمال از $G$ است. ثابت کنید هر زیرگروه $H$ در $G$ نرمال است.</p>
+<details><summary>راهنما</summary><div class="inner"><p>$H=\langle h\rangle$؛ زیرگروه‌های گروه دوری دوری‌اند: $K=\langle h^m\rangle$. $aha^{-1}=h^t$ برای یک $t$.</p></div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+<p>فرض کنید $H=\langle h\rangle$ و $K\le H$. بنا بر فصل ۵، $K$ دوری است: $K=\langle h^m\rangle$ برای یک $m\in\mathbb{Z}$. فرض کنید $a\in G$. چون $H\trianglelefteq G$، $aha^{-1}\in H$ پس $aha^{-1}=h^t$ برای یک $t\in\mathbb{Z}$. اکنون (چون $x\mapsto axa^{-1}$ ضرب را حفظ می‌کند)
+$$a h^m a^{-1}=(aha^{-1})^m=h^{tm}=(h^m)^t\in K,$$
+و برای هر عضو $h^{mj}$ از $K$: $ah^{mj}a^{-1}=(ah^ma^{-1})^j\in K$. پس $aKa^{-1}\subseteq K$ برای هر $a$ و $K\trianglelefteq G$.</p></div></details></div>
+
+<div class="problem"><div class="pt">تمرین ۱۴ <span class="lvl">ساده</span></div>
+<p>$a\in G$ و $H\le G$. ثابت کنید $aHa^{-1}\le G$ و $aHa^{-1}\cong H$؛ به‌ویژه اگر $H$ متناهی باشد، $|aHa^{-1}|=|H|$.</p>
+<details><summary>راهنما</summary><div class="inner"><p>محک زیرگروه؛ تابع $\varphi(h)=aha^{-1}$.</p></div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+<p>$1=a1a^{-1}\in aHa^{-1}$. برای $aha^{-1},ak a^{-1}$: $(aha^{-1})(aka^{-1})^{-1}=aha^{-1}ak^{-1}a^{-1}=a(hk^{-1})a^{-1}\in aHa^{-1}$. پس زیرگروه است.</p>
+<p>$\varphi:H\to aHa^{-1}$، $\varphi(h)=aha^{-1}$. ضرب‌نگه‌دار: $\varphi(hk)=ahka^{-1}=(aha^{-1})(aka^{-1})=\varphi(h)\varphi(k)$. یک‌به‌یک: $aha^{-1}=aka^{-1}\Rightarrow h=k$ (حذف). پوشا: بنا بر تعریف. پس $\varphi$ یکریختی است و $aHa^{-1}\cong H$؛ به‌خصوص اگر $H$ متناهی باشد، $\varphi$ دوسویی است و $|aHa^{-1}|=|H|$.</p></div></details></div>
+
+<div class="problem"><div class="pt">تمرین ۱۵ <span class="lvl mid">متوسط</span></div>
+<p>مثالی از گروه $G$، عضو $a$ و زیرگروه $H$ بزنید که $aHa^{-1}\subsetneq H$.</p>
+<details><summary>راهنما</summary><div class="inner"><p>چنین چیزی فقط در گروه نامتناهی ممکن است (چرا؟ تمرین ۱۴). ماتریس‌های $\begin{pmatrix}1&n\\0&1\end{pmatrix}$ و $a=\mathrm{diag}(2,1)$.</p></div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+<p>$G=GL_2(\mathbb{R})$، $H=\Big\{\begin{pmatrix}1&n\\0&1\end{pmatrix}\Big| n\in\mathbb{Z}\Big\}$ (زیرگروه است چون $\begin{pmatrix}1&n\\0&1\end{pmatrix}\begin{pmatrix}1&m\\0&1\end{pmatrix}^{-1}=\begin{pmatrix}1&n-m\\0&1\end{pmatrix}$) و $a=\begin{pmatrix}2&0\\0&1\end{pmatrix}$. داریم
+$$a\begin{pmatrix}1&n\\0&1\end{pmatrix}a^{-1}=\begin{pmatrix}2&2n\\0&1\end{pmatrix}\begin{pmatrix}1/2&0\\0&1\end{pmatrix}=\begin{pmatrix}1&2n\\0&1\end{pmatrix}.$$
+پس $aHa^{-1}=\Big\{\begin{pmatrix}1&2n\\0&1\end{pmatrix}\Big\}\subseteq H$ ولی $\begin{pmatrix}1&1\\0&1\end{pmatrix}\in H\setminus aHa^{-1}$. لذا $aHa^{-1}\subsetneq H$. (درس: برای یک $a$ ثابت، «$\subseteq$» تساوی نمی‌دهد.)</p></div></details></div>
+
+<div class="problem"><div class="pt">تمرین ۱۶ <span class="lvl">ساده</span></div>
+<p>$H$ تنها زیرگروهِ از مرتبه‌ی $n$ در $G$ است. ثابت کنید $H\trianglelefteq G$.</p>
+<details><summary>راهنما</summary><div class="inner"><p>$aHa^{-1}$ هم زیرگروهی از مرتبه‌ی $n$ است.</p></div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+<p>برای $a\in G$، بنا بر تمرین ۱۴، $aHa^{-1}\le G$ و $|aHa^{-1}|=|H|=n$. چون $H$ تنها زیرگروه از مرتبه‌ی $n$ است، $aHa^{-1}=H$. این برای هر $a$ برقرار است، پس بنا بر شرط (۷)، $H\trianglelefteq G$.</p></div></details></div>
+
+<div class="problem"><div class="pt">تمرین ۱۸ <span class="lvl mid">متوسط</span></div>
+<p>$H\trianglelefteq G$ و $H$ و $G/H$ هر دو متناهی‌مولد باشند. ثابت کنید $G$ متناهی‌مولد است.</p>
+<details><summary>راهنما</summary><div class="inner"><p>مولدهای $H$ و نماینده‌های مولدهای $G/H$ را کنار هم بگذار.</p></div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+<p>فرض کنید $H=\langle h_1,\dots,h_r\rangle$ و $G/H=\langle Hg_1,\dots,Hg_s\rangle$. ادعا: $G=\langle h_1,\dots,h_r,g_1,\dots,g_s\rangle=:L$. واضح است $L\subseteq G$. فرض کنید $x\in G$. $Hx$ حاصل‌ضربی متناهی از توان‌های مولدهای $G/H$ است: $Hx=(Hg_{i_1})^{e_1}\cdots(Hg_{i_t})^{e_t}=H\,w$ که $w=g_{i_1}^{e_1}\cdots g_{i_t}^{e_t}\in L$. پس $xw^{-1}\in H$، لذا $xw^{-1}$ حاصل‌ضربی از توان‌های $h_j$هاست و در $L$ است. بنابراین $x=(xw^{-1})w\in L$. پس $G=L$ با تعداد متناهی مولد.</p></div></details></div>
+
+<div class="problem"><div class="pt">تمرین ۱۹ <span class="lvl mid">متوسط</span></div>
+<p>$H\le G$. ثابت کنید $N_G(H)$ زیرگروهی از $G$ شامل $H$ است، $H\trianglelefteq N_G(H)$ و $N_G(H)$ بزرگ‌ترین زیرگروهی است که $H$ در آن نرمال است: اگر $K\le G$ و $H\trianglelefteq K$ آن‌گاه $K\subseteq N_G(H)$.</p>
+<details><summary>راهنما</summary><div class="inner"><p>$(ab)H(ab)^{-1}=a(bHb^{-1})a^{-1}$. برای وارون، از دو طرف $aHa^{-1}=H$ مزدوج با $a^{-1}$ بگیر.</p></div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+<p><b>زیرگروه:</b> $1H1^{-1}=H$، پس $1\in N$. اگر $a,b\in N$: $(ab)H(ab)^{-1}=a(bHb^{-1})a^{-1}=aHa^{-1}=H$، پس $ab\in N$. اگر $aHa^{-1}=H$، با ضرب $a^{-1}$ از چپ و $a$ از راست: $H=a^{-1}Ha=a^{-1}H(a^{-1})^{-1}$، پس $a^{-1}\in N$.</p>
+<p><b>$H\subseteq N$:</b> برای $h\in H$، $hHh^{-1}\subseteq H$ (بستاری) و هر $x\in H$ برابر $h(h^{-1}xh)h^{-1}\in hHh^{-1}$ است؛ پس $hHh^{-1}=H$.</p>
+<p><b>$H\trianglelefteq N$:</b> برای هر $a\in N$، $aHa^{-1}=H$ (شرط ۷ در گروه $N$).</p>
+<p><b>بزرگ‌ترین:</b> اگر $H\trianglelefteq K\le G$، برای هر $k\in K$ داریم $kHk^{-1}=H$ (شرط ۷ در $K$)، پس $k\in N_G(H)$. یعنی $K\subseteq N_G(H)$.</p></div></details></div>
+
+<div class="problem"><div class="pt">تمرین ۲۱ <span class="lvl">ساده</span></div>
+<p>$a\in G$ و $H\trianglelefteq G$. ثابت کنید اگر $o(a)$ متناهی باشد، $o(Ha)\mid o(a)$. همچنین اگر $o(Ha)$ متناهی باشد، $o(Ha)\mid n$ اگر و فقط اگر $a^n\in H$.</p>
+<details><summary>راهنما</summary><div class="inner"><p>$(Ha)^n=Ha^n$ و $Hx=H\iff x\in H$؛ و از فصل ۳: $x^n=1\iff o(x)\mid n$.</p></div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+<p>برای هر $n\in\mathbb{Z}$: $(Ha)^n=Ha^n$، پس $(Ha)^n=1_{G/H}=H\iff a^n\in H$. اگر $o(Ha)$ متناهی باشد، بنا بر ویژگی مرتبه، $o(Ha)\mid n\iff (Ha)^n=H\iff a^n\in H$. اگر $o(a)=m$ متناهی باشد، $a^m=1\in H$ پس $(Ha)^m=H$؛ لذا $o(Ha)$ متناهی است و (با بخش قبل) $o(Ha)\mid m$.</p></div></details></div>
+
+<div class="problem"><div class="pt">تمرین ۲۳ <span class="lvl mid">متوسط</span></div>
+<p>$G$ لااقل یک زیرگروه از مرتبه‌ی $d$ دارد. ثابت کنید اشتراک همه‌ی زیرگروه‌های مرتبه‌ی $d$ در $G$ نرمال است.</p>
+<details><summary>راهنما</summary><div class="inner"><p>مزدوج‌گیری خانواده‌ی زیرگروه‌های مرتبه‌ی $d$ را به خودش می‌برد (جایگشت می‌دهد).</p></div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+<p>فرض کنید $\mathcal{S}$ مجموعه‌ی زیرگروه‌های مرتبه‌ی $d$ باشد (ناتهی) و $N=\bigcap_{K\in\mathcal{S}}K$؛ $N\le G$. فرض کنید $a\in G$. بنا بر تمرین ۱۴، $K\in\mathcal{S}\Rightarrow aKa^{-1}\in\mathcal{S}$. تابع $K\mapsto aKa^{-1}$ روی $\mathcal{S}$ دوسویی است (وارونش $K\mapsto a^{-1}Ka$). چون $x\mapsto axa^{-1}$ دوسویی روی $G$ است، اشتراک را حفظ می‌کند:
+$$aNa^{-1}=\bigcap_{K\in\mathcal{S}}aKa^{-1}=\bigcap_{K'\in\mathcal{S}}K'=N .$$
+پس $N\trianglelefteq G$.</p></div></details></div>
+
+<div class="problem"><div class="pt">تمرین ۲۴ <span class="lvl mid">متوسط</span></div>
+<p>$a_1,\dots,a_n\in G$ و $\sigma\in S_n$. ثابت کنید $a_1\cdots a_n\,a_{\sigma(1)}^{-1}\cdots a_{\sigma(n)}^{-1}\in G'$.</p>
+<details><summary>راهنما</summary><div class="inner"><p>در $G/G'$ (آبلی) حساب کن.</p></div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+<p>$x=a_1\cdots a_n\,a_{\sigma(1)}^{-1}\cdots a_{\sigma(n)}^{-1}$. در گروه آبلی $G/G'$ (گزاره‌ی ۶.۷):
+$$G'x=(G'a_1)\cdots(G'a_n)\,(G'a_{\sigma(1)})^{-1}\cdots(G'a_{\sigma(n)})^{-1}.$$
+چون $\sigma$ دوسویی است، عامل‌های $(G'a_{\sigma(i)})^{-1}$ همان $(G'a_j)^{-1}$ها برای $j=1,\dots,n$ هستند به ترتیبی دیگر؛ در گروه آبلی ترتیب مهم نیست، پس هر $G'a_j$ با وارونش حذف می‌شود و $G'x=G'$. یعنی $x\in G'$.</p></div></details></div>
+
+<div class="problem"><div class="pt">تمرین ۲۵ <span class="lvl">ساده</span></div>
+<p>$H\le G$. ثابت کنید $N=\bigcap_{a\in G}aHa^{-1}$ در $G$ نرمال است.</p>
+<details><summary>راهنما</summary><div class="inner"><p>$g(aHa^{-1})g^{-1}=(ga)H(ga)^{-1}$ و $a\mapsto ga$ دوسویی است.</p></div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+<p>$N$ اشتراکِ زیرگروه‌هاست (تمرین ۱۴) پس زیرگروه است. برای $g\in G$:
+$$gNg^{-1}=\bigcap_{a\in G}g\,aHa^{-1}g^{-1}=\bigcap_{a\in G}(ga)H(ga)^{-1}=\bigcap_{b\in G}bHb^{-1}=N,$$
+که در تساوی اول از دوسویی بودن $x\mapsto gxg^{-1}$ و در تساوی سوم از دوسویی بودن $a\mapsto ga=b$ روی $G$ استفاده کردیم. پس $N\trianglelefteq G$. ($N$ را «هسته‌ی نرمال» $H$ می‌نامند؛ بزرگ‌ترین زیرگروه نرمالِ داخل $H$ است.)</p></div></details></div>
+
+<div class="problem"><div class="pt">تمرین ۲۶ <span class="lvl mid">متوسط</span></div>
+<p>$[G:H]$ متناهی است. ثابت کنید $\{aHa^{-1}\mid a\in G\}$ متناهی است.</p>
+<details><summary>راهنما</summary><div class="inner"><p>$aHa^{-1}$ فقط به هم‌مجموعه‌ی چپ $aH$ بستگی دارد.</p></div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+<p>اگر $aH=bH$، آن‌گاه $b\in aH$، پس $b=ah$ با $h\in H$ و $bHb^{-1}=a(hHh^{-1})a^{-1}=aHa^{-1}$. پس تابع $aH\mapsto aHa^{-1}$ از مجموعه‌ی هم‌مجموعه‌های چپ به مجموعه‌ی مزدوج‌ها خوش‌تعریف و پوشاست. تعداد هم‌مجموعه‌های چپ با تعداد راست برابر است (فصل ۶)، یعنی $[G:H]$. پس تعداد مزدوج‌ها حداکثر $[G:H]$ و متناهی است.</p></div></details></div>
+
+<div class="problem"><div class="pt">تمرین ۲۷ <span class="lvl hard">سخت</span></div>
+<p>$[G:H]=m$ متناهی است. ثابت کنید زیرگروه نرمالی مثل $N\subseteq H$ با $[G:N]\lt\infty$ وجود دارد و کرانی بالا برای $[G:N]$ بدهید.</p>
+<details><summary>راهنما</summary><div class="inner"><p>$N=\bigcap_a aHa^{-1}$ (تمرین ۲۵)، که بنا بر تمرین ۲۶ اشتراکِ حداکثر $m$ زیرگروه است؛ پوانکاره.</p></div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+<p>$N=\bigcap_{a\in G}aHa^{-1}$ بنا بر تمرین ۲۵ نرمال است و (با $a=1$) $N\subseteq H$. بنا بر تمرین ۲۶، مزدوج‌های متمایز $H$ حداکثر $m$ تا هستند: $H_1,\dots,H_r$ با $r\le m$، و $N=H_1\cap\dots\cap H_r$.</p>
+<p>هر مزدوج شاخص $m$ دارد: دوسوییِ $x\mapsto axa^{-1}$ هم‌مجموعه‌ی راست $Hx$ را به $aHxa^{-1}=(aHa^{-1})(axa^{-1})$، یک هم‌مجموعه‌ی راست $aHa^{-1}$، می‌برد و افراز را به افراز؛ پس $[G:aHa^{-1}]=[G:H]=m$.</p>
+<p>بنا بر نتیجه‌ی پوانکاره (فصل ۶) و استقرا:
+$$[G:N]=[G:H_1\cap\dots\cap H_r]\le[G:H_1]\cdots[G:H_r]=m^r\le m^m\lt\infty .$$
+پس کران بالا $m^m$ است. (در فصل ۸ با همریختی به $S_m$ کران بهتر $[G:N]\le m!$ به دست می‌آید.)</p></div></details></div>
+
+<div class="problem"><div class="pt">تمرین ۲۸ <span class="lvl">ساده</span></div>
+<p>$H,K\le G$؛ تعریف می‌کنیم $a\sim b$ اگر و فقط اگر $b=hak$ برای یک $h\in H$ و $k\in K$. ثابت کنید $\sim$ همارزی است و کلاس $a$ برابر هم‌مجموعه‌ی مضاعف $HaK=\{hak\mid h\in H,k\in K\}$ است.</p>
+<details><summary>راهنما</summary><div class="inner"><p>بازتابی با $h=k=1$؛ تقارنی با وارون؛ ترایایی با ضرب.</p></div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+<p><b>بازتابی:</b> $a=1a1$. <b>تقارنی:</b> اگر $b=hak$ آن‌گاه $a=h^{-1}bk^{-1}$ با $h^{-1}\in H,k^{-1}\in K$، پس $b\sim a$. <b>ترایایی:</b> اگر $b=hak$ و $c=h'bk'$ آن‌گاه $c=(h'h)a(kk')$ پس $a\sim c$. کلاس $a$: $\{b\mid a\sim b\}=\{hak\mid h\in H,k\in K\}=HaK$.</p></div></details></div>
+
+<div class="problem"><div class="pt">تمرین ۲۹ <span class="lvl mid">متوسط</span></div>
+<p>$G$ متناهی، $H,K\le G$. ثابت کنید $|HaK|=\dfrac{|H||K|}{|H\cap aKa^{-1}|}$.</p>
+<details><summary>راهنما</summary><div class="inner"><p>$HaK=H(aKa^{-1})a$ و فرمول $|HL|=|H||L|/|H\cap L|$ از فصل ۶.</p></div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+<p>بنویس $L=aKa^{-1}\le G$ (تمرین ۱۴). چون $hak=h(aka^{-1})a$، داریم $HaK=(HL)a$. ضرب از راست در $a$ دوسویی است، پس $|HaK|=|HL|$. بنا بر فرمول فصل ۶، $|HL|=|H||L|/|H\cap L|$. (یادآوری اثبات: در تابع $(h,l)\mapsto hl$ از $H\times L$ به $HL$، پیش‌تصویر هر $hl$ دقیقاً $\{(ht,t^{-1}l)\mid t\in H\cap L\}$ است و $|H\cap L|$ عضو دارد.) چون $|L|=|K|$:
+$$|HaK|=\frac{|H||K|}{|H\cap aKa^{-1}|}.$$</p></div></details></div>
+
+<div class="problem"><div class="pt">تمرین ۳۰ <span class="lvl mid">متوسط</span></div>
+<p>$G$ متناهی و $H\le G$ طوری که همه‌ی $HaH$ها ($a\in G$) هم‌اندازه‌اند. ثابت کنید $H\trianglelefteq G$.</p>
+<details><summary>راهنما</summary><div class="inner"><p>$a=1$ اندازه‌ی مشترک را $|H|$ می‌دهد؛ تمرین ۲۹ با $K=H$.</p></div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+<p>با $a=1$: $H1H=H$، پس اندازه‌ی مشترک $|H|$ است. برای $a$ دلخواه، بنا بر تمرین ۲۹ با $K=H$:
+$$|H|=|HaH|=\frac{|H|^2}{|H\cap aHa^{-1}|}\ \Rightarrow\ |H\cap aHa^{-1}|=|H| .$$
+چون $H\cap aHa^{-1}\subseteq H$ و هم‌اندازه‌اند، $H\cap aHa^{-1}=H$، یعنی $H\subseteq aHa^{-1}$. اما $|aHa^{-1}|=|H|$، پس $aHa^{-1}=H$ برای هر $a$؛ یعنی $H\trianglelefteq G$.</p></div></details></div>
+
+<div class="problem"><div class="pt">تمرین ۳۱ <span class="lvl mid">متوسط</span></div>
+<p>$p$ اول. ثابت کنید $\mathbb{Z}_{p^\infty}$ نامتناهی است، مرتبه‌ی هر عضوش متناهی و به شکل $p^n$ ($n\ge0$) است و $\mathbb{Z}_{p^\infty}=\langle \tfrac1{p^n}+\mathbb{Z}\mid n\in\mathbb{Z}\rangle$.</p>
+<details><summary>راهنما</summary><div class="inner"><p>کسر را ساده کن تا $p\nmid a$. آن‌گاه $k\cdot\tfrac a{p^n}\in\mathbb{Z}\iff p^n\mid k$.</p></div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+<p><b>نامتناهی:</b> برای $1\le n\lt m$، $\tfrac1{p^n}-\tfrac1{p^m}$ عددی بین ۰ و ۱ (اکیداً) است، پس صحیح نیست و $\tfrac1{p^n}+\mathbb{Z}\ne\tfrac1{p^m}+\mathbb{Z}$. پس بی‌نهایت عضو متمایز داریم.</p>
+<p><b>مرتبه:</b> عضو صفر مرتبه‌ی $1=p^0$ دارد. عضو غیرصفر را پس از ساده کردن به شکل $x=\tfrac a{p^n}+\mathbb{Z}$ با $n\ge1$ و $p\nmid a$ بنویس. برای $k\in\mathbb{Z}$: $kx=0\iff \tfrac{ka}{p^n}\in\mathbb{Z}\iff p^n\mid ka\iff p^n\mid k$ (چون $\gcd(a,p^n)=1$). پس $o(x)=p^n$.</p>
+<p><b>مولدها:</b> هر $\tfrac1{p^n}+\mathbb{Z}$ در $\mathbb{Z}_{p^\infty}$ است (برای $n\lt0$ برابر صفر است). برعکس $\tfrac a{p^n}+\mathbb{Z}=a\big(\tfrac1{p^n}+\mathbb{Z}\big)$ در زیرگروه تولیدشده است. پس تساوی برقرار است.</p></div></details></div>
+
+<div class="problem"><div class="pt">تمرین ۳۲ <span class="lvl hard">سخت</span></div>
+<p>$H\le\mathbb{Z}_{p^\infty}$. ثابت کنید اگر $H$ عضوی از مرتبه‌ی $p^k$ داشته باشد و مرتبه‌ی بقیه‌ی اعضا $\le p^k$ باشد، آن‌گاه $H\cong\mathbb{Z}_{p^k}$؛ و اگر مرتبه‌ی اعضای $H$ کران‌دار نباشد، $H=\mathbb{Z}_{p^\infty}$.</p>
+<details><summary>راهنما</summary><div class="inner"><p>لم: عضوی از مرتبه‌ی $p^n$ کل $H_n=\langle\tfrac1{p^n}+\mathbb{Z}\rangle$ را تولید می‌کند؛ و $H_j\subseteq H_k$ برای $j\le k$.</p></div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+<p><b>لم.</b> $H_n=\langle\tfrac1{p^n}+\mathbb{Z}\rangle$ دوری از مرتبه‌ی $p^n$ است و $H_j\subseteq H_n$ برای $j\le n$ (چون $\tfrac1{p^j}=p^{n-j}\cdot\tfrac1{p^n}$). اگر $o(x)=p^n$، آن‌گاه (تمرین ۳۱) $x=\tfrac a{p^n}+\mathbb{Z}$ با $p\nmid a$ (یا $x=0$ وقتی $n=0$)، پس $x=a(\tfrac1{p^n}+\mathbb{Z})\in H_n$؛ و $|\langle x\rangle|=p^n=|H_n|$، لذا $\langle x\rangle=H_n$.</p>
+<p><b>حالت کران‌دار:</b> $x\in H$ با $o(x)=p^k$؛ پس $H_k=\langle x\rangle\subseteq H$. برای $y\in H$، $o(y)=p^j$ با $j\le k$، پس $y\in H_j\subseteq H_k$. لذا $H=H_k$ که دوری از مرتبه‌ی $p^k$ است، یعنی $H\cong\mathbb{Z}_{p^k}$.</p>
+<p><b>حالت بی‌کران:</b> برای هر $n$ عضوی $y\in H$ با $o(y)=p^m$ و $m\ge n$ هست؛ پس $H_n\subseteq H_m=\langle y\rangle\subseteq H$. پس $\mathbb{Z}_{p^\infty}=\bigcup_nH_n\subseteq H$ و $H=\mathbb{Z}_{p^\infty}$.</p></div></details></div>
+
+<div class="problem"><div class="pt">تمرین ۳۳ <span class="lvl mid">متوسط</span></div>
+<p>ثابت کنید تنها زیرگروه‌های سره‌ی $\mathbb{Z}_{p^\infty}$ عبارتند از $H_n=\langle\tfrac1{p^n}+\mathbb{Z}\rangle$ ($n\ge 0$).</p>
+<details><summary>راهنما</summary><div class="inner"><p>زیرگروه سره نمی‌تواند مرتبه‌های بی‌کران داشته باشد؛ بعد تمرین ۳۲.</p></div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+<p>هر $H_n$ متناهی (مرتبه‌ی $p^n$) است در حالی که $\mathbb{Z}_{p^\infty}$ نامتناهی است؛ پس $H_n$ سره است. برعکس، اگر $H$ زیرگروه سره باشد، بنا بر تمرین ۳۲ مرتبه‌ی اعضایش کران‌دار است (وگرنه $H=\mathbb{Z}_{p^\infty}$). مرتبه‌ها توان‌های $p$ و کران‌دارند، پس بیشینه‌ای مثل $p^k$ دارند که توسط عضوی از $H$ اختیار می‌شود؛ بنا بر اثبات تمرین ۳۲، $H=H_k$. ($H_0$ همان زیرگروه بدیهی است.)</p></div></details></div>
+
+<div class="problem"><div class="pt">تمرین ۳۴ <span class="lvl hard">سخت</span></div>
+<p>(نماد جمعی) $x_1,x_2,\dots$ اعضای یک گروه آبلی نامتناهی‌اند با $o(x_1)=p$ و $px_{n+1}=x_n$ برای هر $n$. ثابت کنید $\langle x_1,x_2,\dots\rangle\cong\mathbb{Z}_{p^\infty}$.</p>
+<details><summary>راهنما</summary><div class="inner"><p>$x_n$ نقش $\tfrac1{p^n}+\mathbb{Z}$ را دارد. $\varphi(\tfrac a{p^n}+\mathbb{Z})=ax_n$ را تعریف کن و خوش‌تعریفی، ضرب‌نگه‌داری و یک‌به‌یکی را بررسی کن.</p></div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+<p><b>گام ۱: $o(x_n)=p^n$ و $x_n=p^{m-n}x_m$ برای $m\ge n$.</b> از $px_{n+1}=x_n$ با استقرا $p^{m-n}x_m=x_n$. پس $p^{n-1}x_n=x_1\ne0$ و $p^nx_n=px_1=0$. چون $o(x_n)\mid p^n$ ولی $o(x_n)\nmid p^{n-1}$، داریم $o(x_n)=p^n$.</p>
+<p><b>گام ۲: تعریف.</b> $\varphi:\mathbb{Z}_{p^\infty}\to\langle x_1,x_2,\dots\rangle$ با $\varphi(\tfrac a{p^n}+\mathbb{Z})=ax_n$ ($n\ge1$؛ هر عضو را می‌توان با $n\ge1$ نوشت). <b>خوش‌تعریف:</b> اگر $\tfrac a{p^n}+\mathbb{Z}=\tfrac b{p^m}+\mathbb{Z}$ و (بی‌کاستن از کلیت) $m\ge n$، آن‌گاه $\tfrac{ap^{m-n}-b}{p^m}\in\mathbb{Z}$، یعنی $p^m\mid ap^{m-n}-b$؛ چون $o(x_m)=p^m$، $(ap^{m-n}-b)x_m=0$، پس $ax_n=ap^{m-n}x_m=bx_m$.</p>
+<p><b>جمع‌نگه‌دار:</b> دو عضو را با مخرج مشترک $p^m$ بنویس: $\varphi\big(\tfrac{a+b}{p^m}+\mathbb{Z}\big)=(a+b)x_m=ax_m+bx_m$.</p>
+<p><b>یک‌به‌یک:</b> $\varphi(\tfrac a{p^m}+\mathbb{Z})=0\Rightarrow ax_m=0\Rightarrow p^m\mid a\Rightarrow \tfrac a{p^m}\in\mathbb{Z}$، یعنی عضو صفر است. (با ضرب‌نگه‌داری، یک‌به‌یکی نتیجه می‌شود: $\varphi(u)=\varphi(v)\Rightarrow\varphi(u-v)=0$.)</p>
+<p><b>پوشا:</b> هر $x_n=\varphi(\tfrac1{p^n}+\mathbb{Z})$ در تصویر است و تصویر یک زیرگروه است (چون $\varphi$ جمع‌نگه‌دار است)، پس شامل $\langle x_1,x_2,\dots\rangle$ است؛ و هر $ax_n$ در $\langle x_1,\dots\rangle$ است. پس $\varphi$ یکریختی است.</p></div></details></div>
+
+<div class="problem"><div class="pt">تمرین ۳۵ <span class="lvl hard">سخت</span></div>
+<p>اگر $H$ زیرگروه سره‌ی $\mathbb{Z}_{p^\infty}$ باشد، ثابت کنید $\mathbb{Z}_{p^\infty}/H\cong\mathbb{Z}_{p^\infty}$.</p>
+<details><summary>راهنما</summary><div class="inner"><p>$H=H_k$ (تمرین ۳۳). در خارج‌قسمت $y_n=\tfrac1{p^{n+k}}+\mathbb{Z}+H$ را بگیر و تمرین ۳۴ را به کار ببر.</p></div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+<p>بنا بر تمرین ۳۳، $H=H_k$ برای یک $k\ge0$. گروه $Q=\mathbb{Z}_{p^\infty}/H_k$ آبلی است (خارج‌قسمتِ گروه آبلی). قرار دهید $y_n=\big(\tfrac1{p^{n+k}}+\mathbb{Z}\big)+H_k$ برای $n\ge1$.</p>
+<ul><li>$py_{n+1}=\big(\tfrac{p}{p^{n+1+k}}+\mathbb{Z}\big)+H_k=y_n$.</li>
+<li>$py_1=\big(\tfrac1{p^k}+\mathbb{Z}\big)+H_k=H_k$ (صفرِ $Q$)، چون $\tfrac1{p^k}+\mathbb{Z}\in H_k$. و $y_1\ne H_k$ چون $\tfrac1{p^{k+1}}+\mathbb{Z}$ مرتبه‌ی $p^{k+1}$ دارد و در $H_k$ (که مرتبه‌ی اعضایش $\le p^k$ است) نیست. پس $o(y_1)=p$.</li>
+<li>$\langle y_1,y_2,\dots\rangle=Q$: هر عضو $Q$ به شکل $\big(\tfrac a{p^m}+\mathbb{Z}\big)+H_k$ است؛ $n\ge1$ را با $n+k\ge m$ بگیر؛ آن‌گاه $\tfrac a{p^m}=ap^{n+k-m}\cdot\tfrac1{p^{n+k}}$ و عضو برابر $ap^{n+k-m}y_n$ است.</li>
+<li>$Q$ نامتناهی است (مثلاً به همان استدلال گام ۱ تمرین ۳۴، $o(y_n)=p^n$ بی‌کران است).</li></ul>
+<p>پس بنا بر تمرین ۳۴، $Q=\langle y_1,y_2,\dots\rangle\cong\mathbb{Z}_{p^\infty}$.</p></div></details></div>
+</section>
+
+<!-- ===================== 13 ===================== -->
+<section id="s13"><h2><span class="num">۱۳</span> خلاصه</h2>
+<div class="box recap"><div class="bt">📌 آنچه باید در ذهنت بماند</div>
+<ul>
+<li>$G/H=\{Ha\}$ با ضرب $(Ha)(Hb)=Hab$ فقط وقتی خوش‌تعریف است که $H\trianglelefteq G$ (گزاره‌ی ۱.۷).</li>
+<li>$H\trianglelefteq G\iff aha^{-1}\in H\ \forall a,h\iff aHa^{-1}=H\ \forall a\iff Ha=aH\ \forall a$.</li>
+<li>میان‌برها: آبلی؛ شاخص ۲؛ داخل مرکز؛ تنها زیرگروه از مرتبه‌اش؛ اشتراک نرمال‌ها؛ $HK$ با $H,K$ نرمال.</li>
+<li>$G/H$ گروه است با خنثی $H$، وارون $Ha^{-1}$، مرتبه $[G:H]$؛ آبلی و دوری بودن به ارث می‌رسد؛ $(Ha)^n=Ha^n$.</li>
+<li>$Z(G)\trianglelefteq G$ و $G/Z(G)$ دوری ⇒ $G$ آبلی.</li>
+<li>$[x,y]=xyx^{-1}y^{-1}$؛ $G'\trianglelefteq G$، $G/G'$ آبلی، و $G/H$ آبلی $\iff G'\subseteq H$.</li>
+<li>نرمال بودن ترایا نیست؛ $aHa^{-1}\subsetneq H$ در گروه نامتناهی ممکن است.</li>
+<li>$\mathbb{Z}/n\mathbb{Z}=\mathbb{Z}_n$؛ $\mathbb{Z}_{p^\infty}$ با لایه‌های $H_n$ و $\mathbb{Z}_{p^\infty}/H_n\cong\mathbb{Z}_{p^\infty}$.</li>
+</ul></div>
+<dl class="vocab">
+<dt>زیرگروه نرمال</dt><dd>Normal subgroup — زیرگروهی که با مزدوج‌گیری بسته است: $aHa^{-1}=H$.</dd>
+<dt>گروه خارج‌قسمتی</dt><dd>Quotient (factor) group — گروه هم‌مجموعه‌ها $G/N$ با ضرب $(Na)(Nb)=Nab$.</dd>
+<dt>خوش‌تعریف</dt><dd>Well-defined — نتیجه به انتخاب نماینده بستگی ندارد.</dd>
+<dt>مزدوج</dt><dd>Conjugate — $aha^{-1}$ یا $aHa^{-1}$؛ «همان چیز از دید $a$».</dd>
+<dt>نرمال‌ساز</dt><dd>Normalizer — $N_G(H)$، بزرگ‌ترین زیرگروهی که $H$ در آن نرمال است.</dd>
+<dt>مرکز</dt><dd>Center — $Z(G)$، اعضایی که با همه جابه‌جا می‌شوند.</dd>
+<dt>جابه‌جاگر</dt><dd>Commutator — $[x,y]=xyx^{-1}y^{-1}$؛ ۱ است اگر و فقط اگر $xy=yx$.</dd>
+<dt>زیرگروه مشتق</dt><dd>Derived / commutator subgroup — $G'$، تولیدشده با همه‌ی جابه‌جاگرها.</dd>
+<dt>هم‌مجموعه‌ی مضاعف</dt><dd>Double coset — $HaK=\{hak\}$، کلاس‌های همارزی $b=hak$.</dd>
+<dt>هسته‌ی نرمال</dt><dd>Normal core — $\bigcap_a aHa^{-1}$، بزرگ‌ترین نرمالِ داخل $H$.</dd>
+<dt>گروه پروفر</dt><dd>Prüfer $p$-group — $\mathbb{Z}_{p^\infty}$، زیرگروهی از $\mathbb{Q}/\mathbb{Z}$ با مرتبه‌های $p^n$.</dd>
+<dt>زیرگروه نرمال سره</dt><dd>Proper normal subgroup — $N\triangleleft G$ با $N\ne G$.</dd>
+</dl>
+</section>
+</main>
+<script>
+window.PAGE_INIT=function(){
+ const NS='http://www.w3.org/2000/svg';
+ const COLS=['var(--teal)','var(--sky)','var(--amber)','var(--rose)','var(--accent)','var(--green)'];
+ const hue=(k,m)=>`hsla(${Math.round(360*k/m)},70%,55%,.30)`;
+ /* ---------- fig 1: three-colour clock ---------- */
+ (function(){const el=document.getElementById('fig-clock');if(!el)return;const n=12,R=92,c=120;const cols=['var(--green)','var(--sky)','var(--amber)'];
+  let s=`<svg viewBox="0 0 360 240" width="100%" role="img"><circle cx="${c}" cy="${c}" r="${R}" fill="none" stroke="var(--line)" stroke-width="2"/>`;
+  const P=k=>{const a=-Math.PI/2+2*Math.PI*k/n;return[c+R*Math.cos(a),c+R*Math.sin(a)]};
+  for(let k=0;k<n;k++){const[x,y]=P(k);s+=`<circle cx="${x}" cy="${y}" r="14" fill="${cols[k%3]}" opacity=".9"/><text x="${x}" y="${y+5}" text-anchor="middle" font-size="13" fill="#fff" font-weight="700">${k}</text>`}
+  s+=`<text x="${c}" y="${c+5}" text-anchor="middle" font-size="13" fill="var(--ink-2)">Z12</text>`;
+  const rows=[['۱ + ۲ = ۳',1,2],['۴ + ۵ = ۹',1,2],['۷ + ۱۱ ≡ ۶',1,2],['۲ + ۲ = ۴',2,1]];
+  s+=`<text x="300" y="40" text-anchor="middle" font-size="13" fill="var(--ink)" font-weight="700">حساب با رنگ‌ها</text>`;
+  rows.forEach((r,i)=>{const y=72+i*40;const res=i<3?0:1;
+   s+=`<circle cx="250" cy="${y}" r="8" fill="${cols[r[1]]}"/><text x="265" y="${y+4}" font-size="12" fill="var(--ink)">+</text><circle cx="282" cy="${y}" r="8" fill="${cols[r[2]]}"/><text x="297" y="${y+4}" font-size="12" fill="var(--ink)">=</text><circle cx="316" cy="${y}" r="8" fill="${cols[res]}"/>`;
+   s+=`<text x="290" y="${y+22}" text-anchor="middle" font-size="11" fill="var(--ink-2)">${r[0]}</text>`});
+  el.innerHTML=s+'</svg>';})();
+
+ /* ---------- generic finite groups ---------- */
+ function permGroup(perms,names){const key=p=>p.join(',');const idx={};perms.forEach((p,i)=>idx[key(p)]=i);
+  const mul=(i,j)=>idx[key(perms[i].map((_,x)=>perms[i][perms[j][x]]))];return mk(names,mul);}
+ function mk(names,mul){const n=names.length;const T=[];for(let i=0;i<n;i++){T[i]=[];for(let j=0;j<n;j++)T[i][j]=mul(i,j)}
+  let e=0;for(let i=0;i<n;i++)if(T[i].every((k,j)=>k===j))e=i;const inv=[];for(let i=0;i<n;i++)for(let j=0;j<n;j++)if(T[i][j]===e)inv[i]=j;
+  return{names,n,T,e,inv,m:(i,j)=>T[i][j]};}
+ function gen(G,gs){let S=new Set([G.e,...gs]);let ch=true;while(ch){ch=false;for(const a of [...S])for(const b of [...S]){const c=G.m(a,b);if(!S.has(c)){S.add(c);ch=true}}}return [...S].sort((a,b)=>a-b);}
+ const S3=permGroup([[0,1,2],[1,2,0],[2,0,1],[1,0,2],[2,1,0],[0,2,1]],['e','(123)','(132)','(12)','(13)','(23)']);
+ // square vertices 0..3 = 1..4 counter-clockwise
+ const D8=permGroup([[0,1,2,3],[1,2,3,0],[2,3,0,1],[3,0,1,2],[3,2,1,0],[1,0,3,2],[2,1,0,3],[0,3,2,1]],['R0','Rπ/2','Rπ','R3π/2','ρx','ρy','ρ\\','ρ/']);
+ const Q8=(function(){const U=['1','i','j','k'];const t={'11':[1,'1'],'1i':[1,'i'],'1j':[1,'j'],'1k':[1,'k'],'i1':[1,'i'],'ii':[-1,'1'],'ij':[1,'k'],'ik':[-1,'j'],'j1':[1,'j'],'ji':[-1,'k'],'jj':[-1,'1'],'jk':[1,'i'],'k1':[1,'k'],'ki':[1,'j'],'kj':[-1,'i'],'kk':[-1,'1']};
+  const els=[];U.forEach(u=>{els.push([1,u]);els.push([-1,u])});const names=els.map(([s,u])=>(s<0?'-':'')+u);
+  return mk(names,(a,b)=>{const[s1,u1]=els[a],[s2,u2]=els[b];const[s,u]=t[u1+u2];const sg=s1*s2*s;return els.findIndex(x=>x[0]===sg&&x[1]===u)});})();
+ const groups={S3:{G:S3,subs:[['1',[]],['⟨(12)⟩',[3]],['⟨(13)⟩',[4]],['⟨(23)⟩',[5]],['A3=⟨(123)⟩',[1]],['S3',[1,3]]]},
+  D8:{G:D8,subs:[['1',[]],['⟨Rπ⟩ = Z(D8)',[2]],['⟨ρx⟩',[4]],['⟨ρy⟩',[5]],['⟨ρ\\⟩',[6]],['⟨ρ/⟩',[7]],['⟨Rπ/2⟩',[1]],['H={R0,Rπ,ρx,ρy}',[4,5]],['H′={R0,Rπ,ρ\\,ρ/}',[6,7]],['D8',[1,4]]]},
+  Q8:{G:Q8,subs:[['1',[]],['{±1}',[1]],['⟨i⟩',[2]],['⟨j⟩',[4]],['⟨k⟩',[6]],['Q8',[2,4]]]}};
+ const setStr=(G,arr)=>'{'+arr.map(i=>G.names[i]).join(', ')+'}';
+ const sameSet=(a,b)=>a.length===b.length&&a.every(x=>b.includes(x));
+
+ /* ---------- fig 3: coset colour strips in S3 ---------- */
+ (function(){const el=document.getElementById('fig-cosets');if(!el)return;const G=S3;
+  function panel(y0,title,H,order){let s=`<text x="345" y="${y0}" text-anchor="end" font-size="13" font-weight="700" fill="var(--ink)">${title}</text>`;
+   const right=[],left=[];order.forEach(a=>{const r=H.map(h=>G.m(h,a)).sort((x,y)=>x-y).join();const l=H.map(h=>G.m(a,h)).sort((x,y)=>x-y).join();if(!right.includes(r))right.push(r);if(!left.includes(l))left.push(l)});
+   // colour left cosets to match right coset colour of their first element ordering
+   order.forEach((a,i)=>{const x=70+i*48;const r=H.map(h=>G.m(h,a)).sort((x,y)=>x-y).join();const l=H.map(h=>G.m(a,h)).sort((x,y)=>x-y).join();
+    const ri=right.indexOf(r);const firstL=order.find(b=>H.map(h=>G.m(b,h)).sort((x,y)=>x-y).join()===l);const li=right.indexOf(H.map(h=>G.m(h,firstL)).sort((x,y)=>x-y).join());
+    s+=`<text x="${x}" y="${y0+22}" text-anchor="middle" font-size="12" fill="var(--ink)">${G.names[a]}</text>`;
+    s+=`<rect x="${x-21}" y="${y0+30}" width="42" height="14" rx="4" fill="${COLS[ri]}" opacity=".85"/>`;
+    s+=`<rect x="${x-21}" y="${y0+48}" width="42" height="14" rx="4" fill="${COLS[li]}" opacity=".85"/>`;
+    if(ri!==li)s+=`<text x="${x}" y="${y0+78}" text-anchor="middle" font-size="13" fill="var(--rose)" font-weight="700">✗</text>`;});
+   s+=`<text x="38" y="${y0+41}" text-anchor="end" font-size="11" fill="var(--ink-2)">Ha</text><text x="38" y="${y0+59}" text-anchor="end" font-size="11" fill="var(--ink-2)">aH</text>`;return s;}
+  let s='<svg viewBox="0 0 360 200" width="100%" role="img">';
+  s+=panel(16,'H = A3 (نرمال)',[0,1,2],[0,1,2,3,4,5]);
+  s+=panel(112,'H = ⟨(12)⟩ (نانرمال)',[0,3],[0,3,4,2,5,1]);
+  el.innerHTML=s+'</svg>';})();
+
+ /* ---------- widget: normality lab ---------- */
+ (function(){const gS=document.getElementById('labG'),hS=document.getElementById('labH');if(!gS)return;
+  function fill(){const g=groups[gS.value];hS.innerHTML=g.subs.map((s,i)=>`<option value="${i}">${s[0]}</option>`).join('');hS.value=gS.value==='D8'?2:1;run()}
+  function run(){const g=groups[gS.value],G=g.G;const H=gen(G,g.subs[+hS.value][1]);let bad=0;
+   let h='<div class="tablewrap"><table class="lab"><tr><th>a</th><th>Ha</th><th>aH</th><th>aHa⁻¹</th></tr>';
+   for(let a=0;a<G.n;a++){const R=H.map(x=>G.m(x,a)).sort((x,y)=>x-y),L=H.map(x=>G.m(a,x)).sort((x,y)=>x-y),C=H.map(x=>G.m(G.m(a,x),G.inv[a])).sort((x,y)=>x-y);
+    const ok=sameSet(R,L);if(!ok)bad++;h+=`<tr><th>${G.names[a]}</th><td class="${ok?'':'bad'}">${setStr(G,R)}</td><td class="${ok?'':'bad'}">${setStr(G,L)}</td><td class="${sameSet(C,H)?'':'bad'}">${setStr(G,C)}</td></tr>`}
+   h+='</table></div>';document.getElementById('labT').innerHTML=h;const v=document.getElementById('labV');
+   v.className='verdict '+(bad?'bad':'ok');v.textContent=bad?`نرمال نیست: برای ${fa(bad)} عضو از ${fa(G.n)} عضو، Ha ≠ aH.`:`نرمال است: برای همه‌ی ${fa(G.n)} عضو، Ha = aH و aHa⁻¹ = H. (|H| = ${fa(H.length)}، شاخص = ${fa(G.n/H.length)})`;}
+  gS.onchange=fill;hS.onchange=run;fill();})();
+
+ /* ---------- widget: block-coloured Cayley table ---------- */
+ (function(){const sel=document.getElementById('blkSel');if(!sel)return;
+  function zn(n){const names=[...Array(n).keys()].map(String);return mk(names,(i,j)=>(i+j)%n)}
+  function run(){const p=sel.value.split(':');let G,H,sym='∗';
+   if(p[0]==='z'){const n=+p[1],d=+p[2];G=zn(n);H=[];for(let k=0;k<n;k+=d)H.push(k);sym='+';}
+   else if(p[1]==='S3'){G=S3;H=p[2]==='A3'?[0,1,2]:[0,3];}
+   else{G=D8;H=p[2]==='Z'?[0,2]:[0,4];}
+   // right cosets
+   const cos=[],cid=[];for(let a=0;a<G.n;a++){if(cid[a]!=null)continue;const c=H.map(h=>G.m(h,a));const k=cos.length;cos.push(c);c.forEach(x=>cid[x]=k)}
+   const order=cos.flat();const m=cos.length;
+   let h=`<div class="tablewrap"><table class="blk"><tr><th>${sym}</th>`+order.map(a=>`<th style="background:${hue(cid[a],m)}">${G.names[a]}</th>`).join('')+'</tr>';
+   order.forEach((a,ii)=>{h+=`<tr><th style="background:${hue(cid[a],m)}">${G.names[a]}</th>`;order.forEach((b,jj)=>{const c=G.m(a,b);const bt=(jj%H.length===0&&jj)?'border-left:2px solid var(--ink-3);':'';const bb=(ii%H.length===0&&ii)?'border-top:2px solid var(--ink-3);':'';h+=`<td style="background:${hue(cid[c],m)};${bt}${bb}">${G.names[c]}</td>`});h+='</tr>'});
+   h+='</table></div>';document.getElementById('blkT').innerHTML=h;
+   // well-defined?
+   let ok=true;const Q=[];for(let i=0;i<m;i++){Q[i]=[];for(let j=0;j<m;j++){const s=new Set();cos[i].forEach(a=>cos[j].forEach(b=>s.add(cid[G.m(a,b)])));if(s.size>1)ok=false;Q[i][j]=[...s][0]}}
+   const v=document.getElementById('blkV');v.className='verdict '+(ok?'ok':'bad');
+   v.textContent=ok?`هر بلوک یک‌رنگ است ⇒ ضرب تکه‌ها خوش‌تعریف است. G/H گروهی ${fa(m)}عضوی است:`:'بعضی بلوک‌ها چندرنگ‌اند ⇒ حاصل‌ضرب دو تکه به نماینده بستگی دارد؛ H نرمال نیست و G/H گروه نمی‌شود.';
+   const qd=document.getElementById('blkQ');if(ok){const labs=cos.map(c=>(sym==='+'?'H+':'H')+G.names[c[0]].replace(/^0$/,'0'));const labs2=cos.map((c,i)=>i===0?'H':(sym==='+'?G.names[c[0]]+'+H':'H'+G.names[c[0]]));ALG.cayley(qd,labs2,(i,j)=>Q[i][j],{e:0,sym:sym==='+'?'+':'·'})}else qd.innerHTML='';}
+  sel.onchange=run;run();})();
+
+ /* ---------- fig 5: Prüfer group ---------- */
+ (function(){const el=document.getElementById('fig-pruf');if(!el)return;const pS=document.getElementById('prufP'),nS=document.getElementById('prufN');
+  const lc=['var(--ink)','var(--accent)','var(--teal)','var(--amber)','var(--rose)'];
+  function draw(){const p=+pS.value;let N=+nS.value;if(p===5&&N>3)N=3;if(p===3&&N>4)N=4;const R=95,c=120;
+   let s=`<svg viewBox="0 0 360 240" width="100%" role="img"><circle cx="${c}" cy="${c}" r="${R}" fill="none" stroke="var(--line)" stroke-width="3"/>`;
+   const P=t=>{const a=-Math.PI/2+2*Math.PI*t;return[c+R*Math.cos(a),c+R*Math.sin(a)]};
+   const pts=[];for(let n=N;n>=0;n--){const q=Math.pow(p,n);for(let a=0;a<q;a++){if(n>0&&a%p===0)continue;if(n===0&&a>0)continue;pts.push([a/q,n])}}
+   pts.sort((x,y)=>x[1]-y[1]);pts.forEach(([t,n])=>{const[x,y]=P(t);const r=Math.max(3,10-2.2*n);s+=`<circle cx="${x}" cy="${y}" r="${r}" fill="${lc[n]}"/>`;});
+   const[x0,y0]=P(0);s+=`<text x="${x0}" y="${y0-14}" text-anchor="middle" font-size="12" fill="var(--ink)">0</text>`;
+   for(let n=0;n<=N;n++){const y=40+n*34;s+=`<circle cx="262" cy="${y}" r="${Math.max(3,10-2.2*n)}" fill="${lc[n]}"/><text x="350" y="${y+4}" text-anchor="end" font-size="12" fill="var(--ink)">مرتبه ${fa(Math.pow(p,n))}${n?'  (H'+n+')':''}</text>`}
+   s+=`<text x="300" y="${50+(N+1)*34}" text-anchor="middle" font-size="11" fill="var(--ink-2)">|H${N}| = ${Math.pow(p,N)}</text>`;
+   el.innerHTML=s+'</svg>';}
+  pS.onchange=draw;nS.oninput=draw;draw();})();
+};
+</script>
+</body></html>

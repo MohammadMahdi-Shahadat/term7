@@ -99,13 +99,13 @@ $$(a_1,\dots,a_k)^{-1}=(a_1^{-1},\dots,a_k^{-1}).$$
 <p><b>شرکت‌پذیری:</b> چون در هر $G_i$ شرکت‌پذیری برقرار است،</p>
 $$\big((a_i)(b_i)\big)(c_i)=\big((a_ib_i)c_i\big)=\big(a_i(b_ic_i)\big)=(a_i)\big((b_i)(c_i)\big),$$
 <p>که در آن $(a_i)$ کوتاه‌نوشت $(a_1,\dots,a_k)$ است.</p>
-<p><b>همانی:</b> $(a_1,\dots,a_k)(1,\dots,1)=(a_1 1,\dots,a_k1)=(a_1,\dots,a_k)$ و به‌همین ترتیب از چپ. پس $(1,\dots,1)$ همانی است.</p>
+<p><b>همانی:</b></p>$$(a_1,\dots,a_k)(1,\dots,1)=(a_1 1,\dots,a_k1)=(a_1,\dots,a_k)$$<p>و به‌همین ترتیب از چپ. پس $(1,\dots,1)$ همانی است.</p>
 <p><b>وارون:</b> $(a_1,\dots,a_k)(a_1^{-1},\dots,a_k^{-1})=(1,\dots,1)$ و به‌همین ترتیب از چپ. پس هر عضو وارون دارد و وارونش همان است که گفتیم.</p>
 <p><b>آبلی بودن:</b> اگر هر $G_i$ آبلی باشد، $(a_i)(b_i)=(a_ib_i)=(b_ia_i)=(b_i)(a_i)$. برعکس، فرض کنیم حاصل‌ضرب آبلی باشد و $x,y\in G_j$. زوج‌های $X=(1,\dots,x,\dots,1)$ و $Y=(1,\dots,y,\dots,1)$ (با $x$ و $y$ در جای $j$ام) را در نظر بگیر. از $XY=YX$ و مقایسه‌ی مؤلفه‌ی $j$ام نتیجه می‌شود $xy=yx$. پس $G_j$ آبلی است. <span class="qed">∎</span></p>
 </div></details>
 
 <div class="box idea"><div class="bt">✏️ تذکر: نماد جمعی</div>
-<p>اگر گروه‌ها با نماد جمعی نوشته شوند (مثل $\mathbb{Z}$ و $\mathbb{Z}_n$)، به‌جای «حاصل‌ضرب مستقیم» می‌گوییم <b>حاصل‌جمع مستقیم خارجی</b> و به‌جای $G_1\times\cdots\times G_k$ می‌نویسیم $G_1\oplus\cdots\oplus G_k$. آن‌وقت عمل این‌طور نوشته می‌شود: $(a_1,\dots,a_k)+(b_1,\dots,b_k)=(a_1+b_1,\dots,a_k+b_k)$.</p>
+<p>اگر گروه‌ها با نماد جمعی نوشته شوند (مثل $\mathbb{Z}$ و $\mathbb{Z}_n$)، به‌جای «حاصل‌ضرب مستقیم» می‌گوییم <b>حاصل‌جمع مستقیم خارجی</b> و به‌جای $G_1\times\cdots\times G_k$ می‌نویسیم $G_1\oplus\cdots\oplus G_k$. آن‌وقت عمل این‌طور نوشته می‌شود:</p>$$(a_1,\dots,a_k)+(b_1,\dots,b_k)=(a_1+b_1,\dots,a_k+b_k).$$
 </div>
 
 <div class="box ex"><div class="bt">🧪 مثال‌ها</div>
@@ -457,7 +457,7 @@ $$o(a)=o\big(a_i^{n_i/p}\big)=\frac{n_i}{(n_i,\,n_i/p)}=\frac{n_i}{n_i/p}=p .$$
 <p>ثابت کنید $Z(G_1\times\cdots\times G_k)=Z(G_1)\times\cdots\times Z(G_k)$.</p>
 <p class="hint">💡 ایده: ابزار ۱. عضو مرکز یعنی با همه جابه‌جا شود؛ این را مؤلفه‌به‌مؤلفه بنویس و برای جهت سخت‌تر، با عضوهای تک‌مؤلفه‌ای امتحان کن.</p>
 <details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
-<div class="step"><b>(⊇)</b> فرض کن $a_i\in Z(G_i)$ برای هر $i$. برای هر $(g_1,\dots,g_k)$ داریم $(a_1,\dots,a_k)(g_1,\dots,g_k)=(a_1g_1,\dots,a_kg_k)=(g_1a_1,\dots,g_ka_k)=(g_1,\dots,g_k)(a_1,\dots,a_k)$. پس $(a_1,\dots,a_k)\in Z(G_1\times\cdots\times G_k)$.</div>
+<div class="step"><b>(⊇)</b> فرض کن $a_i\in Z(G_i)$ برای هر $i$. برای هر $(g_1,\dots,g_k)$ داریم $$\begin{aligned}(a_1,\dots,a_k)(g_1,\dots,g_k)&=(a_1g_1,\dots,a_kg_k)\\&=(g_1a_1,\dots,g_ka_k)\\&=(g_1,\dots,g_k)(a_1,\dots,a_k).\end{aligned}$$ پس $(a_1,\dots,a_k)\in Z(G_1\times\cdots\times G_k)$.</div>
 <div class="step"><b>(⊆)</b> فرض کن $(a_1,\dots,a_k)\in Z(G_1\times\cdots\times G_k)$. یک $j$ و یک $x\in G_j$ دلخواه بگیر و قرار بده $X=(1,\dots,1,x,1,\dots,1)$ ($x$ در جای $j$ام).</div>
 <div class="step">از $(a_1,\dots,a_k)X=X(a_1,\dots,a_k)$ و مقایسه‌ی مؤلفه‌ی $j$ام: $a_jx=xa_j$. چون $x\in G_j$ دلخواه بود، $a_j\in Z(G_j)$. این برای هر $j$ درست است، پس $(a_1,\dots,a_k)\in Z(G_1)\times\cdots\times Z(G_k)$.</div>
 <div class="step">دو شمول ثابت شد، پس دو مجموعه برابرند. <span class="qed">∎</span></div>
@@ -556,7 +556,7 @@ $$(a,1)(x,x)(a,1)^{-1}=(axa^{-1},\,x)\in\Delta .$$</div>
 </div>
 
 <div class="problem"><div class="pt">مسئله ۱۰ <span class="lvl hard">سخت</span> <span class="tag">تمرین ۲ کتاب</span></div>
-<p>فرض کنید $G_1,\dots,G_k$ گروه‌های متناهی با مرتبه‌های دوبه‌دو نسبت به هم اول باشند. ثابت کنید $\operatorname{Aut}(G_1\times\cdots\times G_k)\cong\operatorname{Aut}(G_1)\times\cdots\times\operatorname{Aut}(G_k)$.</p>
+<p>فرض کنید $G_1,\dots,G_k$ گروه‌های متناهی با مرتبه‌های دوبه‌دو نسبت به هم اول باشند. ثابت کنید</p>$$\operatorname{Aut}(G_1\times\cdots\times G_k)\cong\operatorname{Aut}(G_1)\times\cdots\times\operatorname{Aut}(G_k).$$
 <p class="hint">💡 ایده: کافی است برای دو گروه $G,H$ با $(|G|,|H|)=1$ ثابت کنیم (بعد استقرا). نکته‌ی کلیدی: هر خودریختی $\sigma$ عضو $(g,1)$ را به عضوی هم‌مرتبه می‌برد؛ مؤلفه‌ی دوم آن مرتبه‌ای دارد که هم $|G|$ و هم $|H|$ را عاد می‌کند، پس ۱ است.</p>
 <details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
 <div class="step"><b>نگاشت:</b> برای $\alpha\in\operatorname{Aut}(G)$ و $\beta\in\operatorname{Aut}(H)$، $\alpha\times\beta:(g,h)\mapsto(\alpha(g),\beta(h))$ یک خودریختی $G\times H$ است (مؤلفه‌به‌مؤلفه همریختی و دوسویی). تعریف کن $\Phi(\alpha,\beta)=\alpha\times\beta$.</div>
@@ -659,7 +659,7 @@ $$bc\cdot\frac ab=ac\in H,\qquad ad\cdot\frac cd=ac\in K .$$
 <p>ثابت کنید $(\mathbb{Z}\oplus\mathbb{Z})/\Delta\cong\mathbb{Z}$ که $\Delta=\{(x,x)\mid x\in\mathbb{Z}\}$.</p>
 <details><summary>راهنما</summary><div class="inner"><p>ابزار ۶ با $f(x,y)=x-y$.</p></div></details>
 <details><summary>راه‌حل کامل</summary><div class="inner">
-<p>$f:\mathbb{Z}\oplus\mathbb{Z}\to\mathbb{Z}$، $f(x,y)=x-y$. همریختی است: $f((x,y)+(x',y'))=(x+x')-(y+y')=f(x,y)+f(x',y')$. پوشاست: $f(n,0)=n$. هسته: $x-y=0\iff x=y$، پس $\operatorname{Ker}f=\Delta$. بنابر قضیه‌ی اول یکریختی $(\mathbb{Z}\oplus\mathbb{Z})/\Delta\cong\mathbb{Z}$. <span class="qed">∎</span></p>
+<p>$f:\mathbb{Z}\oplus\mathbb{Z}\to\mathbb{Z}$، $f(x,y)=x-y$. همریختی است: $$f((x,y)+(x',y'))=(x+x')-(y+y')=f(x,y)+f(x',y').$$ پوشاست: $f(n,0)=n$. هسته: $x-y=0\iff x=y$، پس $\operatorname{Ker}f=\Delta$. بنابر قضیه‌ی اول یکریختی $(\mathbb{Z}\oplus\mathbb{Z})/\Delta\cong\mathbb{Z}$. <span class="qed">∎</span></p>
 </div></details>
 </div>
 
@@ -815,7 +815,7 @@ window.PAGE_INIT=function(){
   let cnt=0;for(let a=1;a<=n;a++)if(gcd(a,n)===1)cnt++;
   const zsum=f.map(q=>`\\mathbb{Z}_{${Math.pow(q[0],q[1])}}`).join('\\oplus ');
   const form=f.map(([p])=>`\\left(1-\\tfrac{1}{${p}}\\right)`).join('');
-  $id('phiOut').innerHTML=`<p>$${n}=${fac}$</p><p>$\\mathbb{Z}_{${n}}\\cong ${zsum}$</p><p>$\\varphi(${n})=${n}${form}=${f.map(([p,e])=>`\\varphi(${pw([p,e])})`).join('')}=${parts.join('\\cdot ')}=${ph}$</p><p class="hint">شمارش مستقیم عددهای $1\\le a\\le ${n}$ با $(a,${n})=1$: ${fa(cnt)} ${cnt===ph?'✓ (با فرمول یکی است)':''}</p>`;
+  $id('phiOut').innerHTML=`<p>$${n}=${fac}$</p><p>$\\mathbb{Z}_{${n}}\\cong ${zsum}$</p>$$\\begin{aligned}\\varphi(${n})&=${n}${form}\\\\&=${f.map(([p,e])=>`\\varphi(${pw([p,e])})`).join('')}\\\\&=${parts.join('\\cdot ')}=${ph}\\end{aligned}$$<p class="hint">شمارش مستقیم عددهای $1\\le a\\le ${n}$ با $(a,${n})=1$: ${fa(cnt)} ${cnt===ph?'✓ (با فرمول یکی است)':''}</p>`;
   ALG.render($id('phiOut'));}
  $id('phiN').addEventListener('input',phiUpd);phiUpd();
 };

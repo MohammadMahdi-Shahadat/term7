@@ -880,20 +880,21 @@ window.PAGE_INIT=function(){
     let comm=null;for(let a=0;a<n&&!comm;a++)for(let b=0;b<n;b++)if(op(a,b)!==op(b,a)){comm=[a,b];break}
     let asc=null;outer:for(let a=0;a<n;a++)for(let b=0;b<n;b++)for(let c=0;c<n;c++)if(op(op(a,b),c)!==op(a,op(b,c))){asc=[a,b,c];break outer}
     const lines=[];
-    lines.push('جابه‌جایی؟ '+(comm?`خیر: ${fa(comm[0])}∗${fa(comm[1])}=${fa(op(comm[0],comm[1]))} ولی ${fa(comm[1])}∗${fa(comm[0])}=${fa(op(comm[1],comm[0]))}`:'بله (جدول نسبت به قطر قرینه است)'));
-    lines.push('شرکت‌پذیر؟ '+(asc?`خیر: (${fa(asc[0])}∗${fa(asc[1])})∗${fa(asc[2])}=${fa(op(op(asc[0],asc[1]),asc[2]))} ولی ${fa(asc[0])}∗(${fa(asc[1])}∗${fa(asc[2])})=${fa(op(asc[0],op(asc[1],asc[2])))}`:'بله (همه‌ی '+fa(n*n*n)+' سه‌تایی بررسی شد)'));
-    lines.push('خنثی‌های چپ: '+(left.length?'{'+left.map(fa).join('، ')+'}':'ندارد')+' | خنثی‌های راست: '+(right.length?'{'+right.map(fa).join('، ')+'}':'ندارد'));
+    const B=s=>'<bdi class="ltr">'+s+'</bdi>';
+    lines.push('جابه‌جایی؟ '+(comm?`خیر: ${B(`${String(comm[0])}∗${String(comm[1])} = ${String(op(comm[0],comm[1]))}`)} ولی ${B(`${String(comm[1])}∗${String(comm[0])} = ${String(op(comm[1],comm[0]))}`)}`:'بله (جدول نسبت به قطر قرینه است)'));
+    lines.push('شرکت‌پذیر؟ '+(asc?`خیر: ${B(`(${String(asc[0])}∗${String(asc[1])})∗${String(asc[2])} = ${String(op(op(asc[0],asc[1]),asc[2]))}`)} ولی ${B(`${String(asc[0])}∗(${String(asc[1])}∗${String(asc[2])}) = ${String(op(asc[0],op(asc[1],asc[2])))}`)}`:'بله (همه‌ی '+fa(n*n*n)+' سه‌تایی بررسی شد)'));
+    lines.push('خنثی‌های چپ: '+(left.length?B('{'+left.map(String).join(', ')+'}'):'ندارد')+' | خنثی‌های راست: '+(right.length?B('{'+right.map(String).join(', ')+'}'):'ندارد'));
     let kind;
     if(id===undefined){lines.push('عضو خنثی (دوطرفه): ندارد');}
     else{
-      lines.push('عضو خنثی: '+fa(id)+' (خانه‌های رنگی جدول)');
+      lines.push('عضو خنثی: '+B(String(id))+' (خانه‌های رنگی جدول)');
       const non=[];for(let a=0;a<n;a++){let ok=false;for(let b=0;b<n;b++)if(op(a,b)===id&&op(b,a)===id)ok=true;if(!ok)non.push(a)}
-      lines.push('عضوهای بی‌وارون: '+(non.length?'{'+non.map(fa).join('، ')+'}':'هیچ؛ همه وارون دارند'));
+      lines.push('عضوهای بی‌وارون: '+(non.length?B('{'+non.map(String).join(', ')+'}'):'هیچ؛ همه وارون دارند'));
       if(!asc&&!non.length)kind=comm?'گروه (ناآبلی)':'گروه آبلی';
     }
     if(!kind){kind=asc?'فقط ساختار جبری (شرکت‌پذیر نیست)':(id===undefined?'نیم‌گروه (بدون عضو خنثی)':'تکوار، ولی گروه نیست')}
     lines.push('⟸ نتیجه: '+kind);
-    const out=document.getElementById('wo-out');out.style.direction='rtl';out.style.fontFamily='inherit';out.textContent=lines.join('\n');
+    const out=document.getElementById('wo-out');out.style.direction='rtl';out.style.fontFamily='inherit';out.innerHTML=lines.join('\n');
   }
   sel.onchange=analyze;nIn.oninput=analyze;analyze();
 
@@ -902,7 +903,7 @@ window.PAGE_INIT=function(){
   function trees(i,j){ if(i===j)return[{s:null,i}]; const r=[]; for(let m=i;m<j;m++)for(const L of trees(i,m))for(const R of trees(m+1,j))r.push({L,R}); return r;}
   function show(t,x,sym,top){ if(t.L===undefined)return fmt(x[t.i]); const s=show(t.L,x,sym,false)+' '+sym+' '+show(t.R,x,sym,false); return top?s:'('+s+')';}
   function val(t,x,f){ if(t.L===undefined)return x[t.i]; return f(val(t.L,x,f),val(t.R,x,f));}
-  function fmt(v){ if(Math.abs(v-Math.round(v))<1e-9)return fa(Math.round(v)); return fa(+v.toFixed(4)); }
+  function fmt(v){ if(Math.abs(v-Math.round(v))<1e-9)return String(Math.round(v)); return String(+v.toFixed(4)); }
   function br(){
     let x=document.getElementById('wb-nums').value.replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).split(/[,،\s]+/).filter(s=>s!=='').map(Number).filter(v=>!isNaN(v)).slice(0,6);
     const out=document.getElementById('wb-out');
@@ -919,7 +920,7 @@ window.PAGE_INIT=function(){
   const ctl=document.getElementById('sd-ctl');const st={A:new Set([1,2]),B:new Set([2,3]),C:new Set([3,4])};
   ['A','B','C'].forEach(k=>{const span=document.createElement('span');span.innerHTML=`<b>${k}:</b> `;[1,2,3,4].forEach(v=>{const lb=document.createElement('label');lb.style.marginInlineEnd='6px';const cb=document.createElement('input');cb.type='checkbox';cb.checked=st[k].has(v);cb.onchange=()=>{cb.checked?st[k].add(v):st[k].delete(v);sd()};lb.append(cb,' '+fa(v));span.appendChild(lb)});ctl.appendChild(span)});
   const D=(X,Y)=>new Set([...X].filter(v=>!Y.has(v)).concat([...Y].filter(v=>!X.has(v))));
-  const S=X=>X.size?'{'+[...X].sort().map(fa).join(', ')+'}':'∅';
+  const S=X=>X.size?'{'+[...X].sort().join(', ')+'}':'∅';
   function sd(){const{A,B,C}=st;document.getElementById('sd-out').textContent=
    `A △ B = ${S(D(A,B))}\nB △ A = ${S(D(B,A))}\n(A △ B) △ C = ${S(D(D(A,B),C))}\nA △ (B △ C) = ${S(D(A,D(B,C)))}\nA △ ∅ = ${S(D(A,new Set()))}    A △ A = ${S(D(A,A))}`;}
   sd();
