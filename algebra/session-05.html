@@ -605,11 +605,11 @@ $$\varphi(n)=\prod_{i=1}^k\varphi(p_i^{e_i})=\prod_{i=1}^k p_i^{e_i}\Big(1-\frac
 <p>روش کلی: اگر $o(g)=\varphi(n)=|U(\mathbb{Z}_n)|$، طبق ۳.۵ گروه دوری است و $g$ مولد است؛ طبق ۷.۵ مولدها دقیقاً $g^k$ با $1\le k\le\varphi(n)$ و $(k,\varphi(n))=1$ هستند (تعدادشان $\varphi(\varphi(n))$). همه‌ی محاسبه‌ها به پیمانه‌ی $n$ است.</p>
 <div class="tablewrap"><table>
 <tr><th>گروه</th><th>اندازه</th><th>توان‌های متوالی مولد</th><th>همه‌ی مولدها</th></tr>
-<tr><td>$U(\mathbb{Z}_9)$</td><td>۶</td><td>$2,4,8,7,5,1$</td><td>$2,5$</td></tr>
-<tr><td>$U(\mathbb{Z}_{17})$</td><td>۱۶</td><td>$3,9,10,13,5,15,11,16,14,8,7,4,12,2,6,1$</td><td>$3,5,6,7,10,11,12,14$</td></tr>
-<tr><td>$U(\mathbb{Z}_{18})$</td><td>۶</td><td>$5,7,17,13,11,1$</td><td>$5,11$</td></tr>
-<tr><td>$U(\mathbb{Z}_{25})$</td><td>۲۰</td><td>$2,4,8,16,7,14,3,6,12,24,23,21,17,9,18,11,22,19,13,1$</td><td>$2,3,8,12,13,17,22,23$</td></tr>
-<tr><td>$U(\mathbb{Z}_{27})$</td><td>۱۸</td><td>$2,4,8,16,5,10,20,13,26,25,23,19,11,22,17,7,14,1$</td><td>$2,5,11,14,20,23$</td></tr>
+<tr><td>$U(\mathbb{Z}_9)$</td><td>۶</td><td>۲، ۴، ۸، ۷، ۵، ۱</td><td>۲، ۵</td></tr>
+<tr><td>$U(\mathbb{Z}_{17})$</td><td>۱۶</td><td>۳، ۹، ۱۰، ۱۳، ۵، ۱۵، ۱۱، ۱۶، ۱۴، ۸، ۷، ۴، ۱۲، ۲، ۶، ۱</td><td>۳، ۵، ۶، ۷، ۱۰، ۱۱، ۱۲، ۱۴</td></tr>
+<tr><td>$U(\mathbb{Z}_{18})$</td><td>۶</td><td>۵، ۷، ۱۷، ۱۳، ۱۱، ۱</td><td>۵، ۱۱</td></tr>
+<tr><td>$U(\mathbb{Z}_{25})$</td><td>۲۰</td><td>۲، ۴، ۸، ۱۶، ۷، ۱۴، ۳، ۶، ۱۲، ۲۴، ۲۳، ۲۱، ۱۷، ۹، ۱۸، ۱۱، ۲۲، ۱۹، ۱۳، ۱</td><td>۲، ۳، ۸، ۱۲، ۱۳، ۱۷، ۲۲، ۲۳</td></tr>
+<tr><td>$U(\mathbb{Z}_{27})$</td><td>۱۸</td><td>۲، ۴، ۸، ۱۶، ۵، ۱۰، ۲۰، ۱۳، ۲۶، ۲۵، ۲۳، ۱۹، ۱۱، ۲۲، ۱۷، ۷، ۱۴، ۱</td><td>۲، ۵، ۱۱، ۱۴، ۲۰، ۲۳</td></tr>
 </table></div>
 <p>در هر سطر، توان‌ها قبل از ۱ همه متمایزند و تعدادشان برابر اندازه‌ی گروه است؛ پس مرتبه‌ی مولد انتخابی برابر $|U(\mathbb{Z}_n)|$ است. مولدها از روی ستون سوم خوانده می‌شوند: مثلاً برای $U(\mathbb{Z}_{17})$ توان‌های فرد $k=1,3,5,\dots,15$ از ۳ ($(k,16)=1$) یعنی $3,10,5,11,14,7,12,6$. برای $U(\mathbb{Z}_{25})$ توان‌های $k\in\{1,3,7,9,11,13,17,19\}$ از ۲ و برای $U(\mathbb{Z}_{27})$ توان‌های $k\in\{1,5,7,11,13,17\}$ از ۲.</p>
 <p>نمونه‌ی بررسی سریع: در $\mathbb{Z}_{17}$، $3^4=81\equiv13$ و $3^8\equiv13^2=169\equiv-1$، پس $3^{16}\equiv1$ ولی $3^8\neq1$؛ بنابراین $o(3)\mid16$ و $o(3)\nmid 8$، پس $o(3)=16$.</p>
@@ -686,7 +686,7 @@ $$\varphi(n)=\prod_{i=1}^k\varphi(p_i^{e_i})=\prod_{i=1}^k p_i^{e_i}\Big(1-\frac
 <p><b>حالت ۱: $\alpha&gt;0$.</b> اول نشان می‌دهیم $\alpha\in H$. اگر نه، طبق تعریف اینفیمم $h_1\in P$ با $\alpha&lt;h_1&lt;2\alpha$ هست، و باز $h_2\in P$ با $\alpha&lt;h_2&lt;h_1$. پس $0&lt;h_1-h_2&lt;\alpha$ و $h_1-h_2\in P$، تناقض با تعریف $\alpha$. پس $\alpha\in H$ (و $\alpha$ کوچک‌ترین عضو $P$ است).<br>
 حالا $x\in H$ دلخواه. قرار دهید $q=\lfloor x/\alpha\rfloor\in\mathbb{Z}$ و $r=x-q\alpha$؛ پس $0\le r&lt;\alpha$ و $r=x-q\alpha\in H$. اگر $r&gt;0$، $r\in P$ و $r&lt;\alpha$، تناقض؛ پس $r=0$ و $x=q\alpha$. بنابراین $H=\alpha\mathbb{Z}=\langle\alpha\rangle$ دوری است.</p>
 <p><b>حالت ۲: $\alpha=0$.</b> بازه‌ی $(a,b)$ با $a&lt;b$ را بگیرید. چون $\inf P=0&lt;b-a$، $h\in P$ با $0&lt;h&lt;b-a$ هست. قرار دهید $k=\lfloor a/h\rfloor+1\in\mathbb{Z}$؛ آن‌گاه $k-1\le a/h&lt;k$، یعنی $a&lt;kh\le a+h&lt;b$. و $kh\in H$. پس $H\cap(a,b)\neq\varnothing$ و $H$ چگال است.<span class="qed">∎</span></p>
-<p>مثال: $\mathbb{Z}$ و $\frac12\mathbb{Z}$ دوری‌اند؛ $\mathbb{Q}$ و $\mathbb{Z}+\sqrt2\,\mathbb{Z}$ چگال‌اند.</p>
+<p>مثال: $\mathbb{Z}$ و $\frac12\mathbb{Z}$ دوری‌اند؛ $\mathbb{Q}$ و $\mathbb{Z}+\pi\mathbb{Z}$ چگال‌اند.</p>
 </div></details>
 </div>
 

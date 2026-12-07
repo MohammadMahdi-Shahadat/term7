@@ -122,7 +122,7 @@ $$ab(a'b')^{-1}=ab\,b'^{-1}a'^{-1}=ab\,b^{-1}h_2\,a^{-1}h_1=a h_2 a^{-1}h_1 .$$
 $$ab(a'b')^{-1}=h_3aa^{-1}h_1=h_3h_1\in H .$$
 پس ضرب خوش‌تعریف است.<span class="qed">∎</span></p>
 </div></details>
-<figure class="fig"><div id="fig-cosets"></div><figcaption>شکل ۳. شش عضو $S_3$؛ نوار بالا رنگِ هم‌مجموعه‌ی راست ($Ha$) و نوار پایین رنگِ هم‌مجموعه‌ی چپ ($aH$) را نشان می‌دهد. برای $A_3=\langle(1\,2\,3)\rangle$ دو نوار کاملاً یکی‌اند (شرط ۸ برقرار ⇒ نرمال). برای $\langle(1\,2)\rangle$ در دو ستون فرق دارند (علامت ✗) ⇒ نرمال نیست.</figcaption></figure>
+<figure class="fig"><div id="fig-cosets"></div><figcaption>شکل ۳. شش عضو $S_3$؛ نوار بالا رنگِ هم‌مجموعه‌ی راست ($Ha$) و نوار پایین رنگِ هم‌مجموعه‌ی چپ ($aH$) را نشان می‌دهد. برای $A_3=\langle(1\,2\,3)\rangle$ دو نوار کاملاً یکی‌اند (شرط ۸ برقرار ⇒ نرمال). برای $\langle(1\,2)\rangle$ در چهار ستون $Ha\ne aH$ (علامت ✗) ⇒ نرمال نیست.</figcaption></figure>
 </section>
 
 <!-- ===================== 4 ===================== -->
@@ -205,7 +205,8 @@ $$\det(ABA^{-1})=\det A\,\det B\,(\det A)^{-1}=1,$$
 <p>اگر $H\trianglelefteq G$، آن‌گاه $G/H$ با ضرب $(Ha)(Hb)=Hab$ یک گروه است (گروه خارج‌قسمتی). عضو خنثی $H1=H$ و وارونِ $Ha$ برابر $Ha^{-1}$ است. اگر $G$ آبلی باشد $G/H$ آبلی است و اگر $G$ دوری باشد $G/H$ دوری است. همچنین $|G/H|=[G:H]$؛ به‌ویژه اگر $G$ متناهی باشد، $|G/H|=|G|/|H|$.</p>
 <details class="proof"><summary>اثبات (کتاب آن را تمرین گذاشته است)</summary><div class="inner">
 <p><b>عمل:</b> چون $H\trianglelefteq G$، بنا بر (۸⇒۱) در گزاره‌ی ۱.۷ ضرب خوش‌تعریف است، پس تابعی از $G/H\times G/H$ به $G/H$ است.</p>
-<p><b>شرکت‌پذیری:</b> $\big((Ha)(Hb)\big)(Hc)=H(ab)c=Ha(bc)=(Ha)\big((Hb)(Hc)\big)$، چون ضرب در $G$ شرکت‌پذیر است.</p>
+<p><b>شرکت‌پذیری:</b> چون ضرب در $G$ شرکت‌پذیر است:
+$$\big((Ha)(Hb)\big)(Hc)=H(ab)c=Ha(bc)=(Ha)\big((Hb)(Hc)\big).$$</p>
 <p><b>خنثی:</b> $(H1)(Ha)=Ha=(Ha)(H1)$.</p>
 <p><b>وارون:</b> $(Ha)(Ha^{-1})=Haa^{-1}=H=(Ha^{-1})(Ha)$.</p>
 <p><b>آبلی:</b> اگر $G$ آبلی باشد $(Ha)(Hb)=Hab=Hba=(Hb)(Ha)$.</p>
@@ -294,7 +295,7 @@ $$[Hx,Hy]=H\iff (Hx)(Hy)(Hx^{-1})(Hy^{-1})=H\iff H[x,y]=H\iff [x,y]\in H .$$
 پس $G/H$ آبلی ⇔ همه‌ی جابه‌جاگرها در $H$اند ⇔ (چون $H$ زیرگروه است و $G'$ کوچک‌ترین زیرگروه شامل جابه‌جاگرهاست) $G'\subseteq H$.<span class="qed">∎</span></p></div></details>
 <p><b>تعبیر:</b> $G'$ کوچک‌ترین زیرگروه نرمالی است که خارج‌قسمت بر آن آبلی است. $G/G'$ «بزرگ‌ترین تصویر آبلیِ» $G$ است.</p></div>
 <div class="box ex"><div class="bt">🧪 مثال: $S_3'=A_3$</div>
-<p>$S_3/A_3\cong\mathbb{Z}_2$ آبلی است، پس $S_3'\subseteq A_3$. از طرفی $[(1\,2),(1\,3)]=(1\,2)(1\,3)(1\,2)(1\,3)$ یک ۳-دور است (حساب کن: $=(1\,2\,3)^{\pm1}$، به هر حال عضوی غیربدیهی از $A_3$)، پس $S_3'\neq1$ و چون $|A_3|=3$ اول است، $S_3'=A_3$.</p></div>
+<p>$S_3/A_3\cong\mathbb{Z}_2$ آبلی است، پس $S_3'\subseteq A_3$. از طرفی $[(1\,2),(1\,3)]=(1\,2)(1\,3)(1\,2)(1\,3)$ برابر $(1\,3\,2)^2=(1\,2\,3)$ است (چون $(1\,2)(1\,3)=(1\,3\,2)$)، پس $S_3'\neq1$ و چون $|A_3|=3$ اول است، $S_3'=A_3$.</p></div>
 </section>
 
 <!-- ===================== 8 ===================== -->
@@ -687,9 +688,9 @@ window.PAGE_INIT=function(){
   const P=k=>{const a=-Math.PI/2+2*Math.PI*k/n;return[c+R*Math.cos(a),c+R*Math.sin(a)]};
   for(let k=0;k<n;k++){const[x,y]=P(k);s+=`<circle cx="${x}" cy="${y}" r="14" fill="${cols[k%3]}" opacity=".9"/><text x="${x}" y="${y+5}" text-anchor="middle" font-size="13" fill="#fff" font-weight="700">${k}</text>`}
   s+=`<text x="${c}" y="${c+5}" text-anchor="middle" font-size="13" fill="var(--ink-2)">Z12</text>`;
-  const rows=[['۱ + ۲ = ۳',1,2],['۴ + ۵ = ۹',1,2],['۷ + ۱۱ ≡ ۶',1,2],['۲ + ۲ = ۴',2,1]];
+  const rows=[['۱ + ۲ = ۳',1,2,0],['۴ + ۵ = ۹',1,2,0],['۷ + ۱۱ ≡ ۶',1,2,0],['۲ + ۲ = ۴',2,2,1]];
   s+=`<text x="300" y="40" text-anchor="middle" font-size="13" fill="var(--ink)" font-weight="700">حساب با رنگ‌ها</text>`;
-  rows.forEach((r,i)=>{const y=72+i*40;const res=i<3?0:1;
+  rows.forEach((r,i)=>{const y=72+i*40;const res=r[3];
    s+=`<circle cx="250" cy="${y}" r="8" fill="${cols[r[1]]}"/><text x="265" y="${y+4}" font-size="12" fill="var(--ink)">+</text><circle cx="282" cy="${y}" r="8" fill="${cols[r[2]]}"/><text x="297" y="${y+4}" font-size="12" fill="var(--ink)">=</text><circle cx="316" cy="${y}" r="8" fill="${cols[res]}"/>`;
    s+=`<text x="290" y="${y+22}" text-anchor="middle" font-size="11" fill="var(--ink-2)">${r[0]}</text>`});
   el.innerHTML=s+'</svg>';})();
@@ -715,15 +716,15 @@ window.PAGE_INIT=function(){
 
  /* ---------- fig 3: coset colour strips in S3 ---------- */
  (function(){const el=document.getElementById('fig-cosets');if(!el)return;const G=S3;
-  function panel(y0,title,H,order){let s=`<text x="345" y="${y0}" text-anchor="end" font-size="13" font-weight="700" fill="var(--ink)">${title}</text>`;
+  function panel(y0,title,H,order){let s=`<text x="190" y="${y0}" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">${title}</text>`;
    const right=[],left=[];order.forEach(a=>{const r=H.map(h=>G.m(h,a)).sort((x,y)=>x-y).join();const l=H.map(h=>G.m(a,h)).sort((x,y)=>x-y).join();if(!right.includes(r))right.push(r);if(!left.includes(l))left.push(l)});
    // colour left cosets to match right coset colour of their first element ordering
    order.forEach((a,i)=>{const x=70+i*48;const r=H.map(h=>G.m(h,a)).sort((x,y)=>x-y).join();const l=H.map(h=>G.m(a,h)).sort((x,y)=>x-y).join();
-    const ri=right.indexOf(r);const firstL=order.find(b=>H.map(h=>G.m(b,h)).sort((x,y)=>x-y).join()===l);const li=right.indexOf(H.map(h=>G.m(h,firstL)).sort((x,y)=>x-y).join());
+    const ri=right.indexOf(r);const li=left.indexOf(l);
     s+=`<text x="${x}" y="${y0+22}" text-anchor="middle" font-size="12" fill="var(--ink)">${G.names[a]}</text>`;
     s+=`<rect x="${x-21}" y="${y0+30}" width="42" height="14" rx="4" fill="${COLS[ri]}" opacity=".85"/>`;
     s+=`<rect x="${x-21}" y="${y0+48}" width="42" height="14" rx="4" fill="${COLS[li]}" opacity=".85"/>`;
-    if(ri!==li)s+=`<text x="${x}" y="${y0+78}" text-anchor="middle" font-size="13" fill="var(--rose)" font-weight="700">✗</text>`;});
+    if(r!==l)s+=`<text x="${x}" y="${y0+78}" text-anchor="middle" font-size="13" fill="var(--rose)" font-weight="700">✗</text>`;});
    s+=`<text x="38" y="${y0+41}" text-anchor="end" font-size="11" fill="var(--ink-2)">Ha</text><text x="38" y="${y0+59}" text-anchor="end" font-size="11" fill="var(--ink-2)">aH</text>`;return s;}
   let s='<svg viewBox="0 0 360 200" width="100%" role="img">';
   s+=panel(16,'H = A3 (نرمال)',[0,1,2],[0,1,2,3,4,5]);
@@ -758,7 +759,7 @@ window.PAGE_INIT=function(){
    let ok=true;const Q=[];for(let i=0;i<m;i++){Q[i]=[];for(let j=0;j<m;j++){const s=new Set();cos[i].forEach(a=>cos[j].forEach(b=>s.add(cid[G.m(a,b)])));if(s.size>1)ok=false;Q[i][j]=[...s][0]}}
    const v=document.getElementById('blkV');v.className='verdict '+(ok?'ok':'bad');
    v.textContent=ok?`هر بلوک یک‌رنگ است ⇒ ضرب تکه‌ها خوش‌تعریف است. G/H گروهی ${fa(m)}عضوی است:`:'بعضی بلوک‌ها چندرنگ‌اند ⇒ حاصل‌ضرب دو تکه به نماینده بستگی دارد؛ H نرمال نیست و G/H گروه نمی‌شود.';
-   const qd=document.getElementById('blkQ');if(ok){const labs=cos.map(c=>(sym==='+'?'H+':'H')+G.names[c[0]].replace(/^0$/,'0'));const labs2=cos.map((c,i)=>i===0?'H':(sym==='+'?G.names[c[0]]+'+H':'H'+G.names[c[0]]));ALG.cayley(qd,labs2,(i,j)=>Q[i][j],{e:0,sym:sym==='+'?'+':'·'})}else qd.innerHTML='';}
+   const qd=document.getElementById('blkQ');if(ok){const labs2=cos.map((c,i)=>i===0?'H':(sym==='+'?G.names[c[0]]+'+H':'H'+G.names[c[0]]));ALG.cayley(qd,labs2,(i,j)=>Q[i][j],{e:0,sym:sym==='+'?'+':'·'})}else qd.innerHTML='';}
   sel.onchange=run;run();})();
 
  /* ---------- fig 5: Prüfer group ---------- */

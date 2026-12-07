@@ -1,0 +1,944 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>جلسه ۳ · خاصیت‌های مقدماتی گروه</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css"><link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/katex/katex.min.js"></script><script defer src="assets/katex/auto-render.min.js"></script><script defer src="assets/app.js"></script>
+</head>
+<body data-session="3">
+<main>
+<section class="hero">
+  <div class="kicker">جلسه‌ی ۳ · فصل ۳ کتاب</div>
+  <h1>خاصیت‌های مقدماتی گروه</h1>
+  <p class="lead">در دو جلسه‌ی قبل دیدیم گروه چیست و چند نمونه‌ی مهم آن را شناختیم. حالا وقت آن است که با «قانون‌های بازی» کار کنیم: در یک گروه می‌شود از دو طرف تساوی «خط زد»، هر معادله‌ی $ax=b$ دقیقاً یک جواب دارد، وارونِ یک حاصل‌ضرب مثل درآوردنِ جوراب و کفش برعکس انجام می‌شود، و توان‌ها (حتی توان‌های منفی) تقریباً مثل اعداد رفتار می‌کنند. در پایان یاد می‌گیریم کِی دو گروهِ ظاهراً متفاوت «در واقع یک گروه‌اند»: <b>یکریختی</b>. این جلسه جعبه‌ابزارِ اصلیِ تقریباً همه‌ی اثبات‌های تشریحی بعدی است.</p>
+  <div class="meta"><span>⏱ زمان پیشنهادی: ۱۵۰ تا ۱۸۰ دقیقه</span><span>📚 منبع: فصل ۳ «نخستین درس در مبانی جبر»</span></div>
+  <div class="goals"><b>بعد از این جلسه باید بتوانی:</b><ul>
+    <li>یکتایی همانی و وارون، قانون‌های حذف و فرمول $(ab)^{-1}=b^{-1}a^{-1}$ را با اثبات کامل بنویسی؛</li>
+    <li>معادله‌های $ax=b$ و $ya=b$ را در هر گروه حل کنی و بدانی چرا جواب یکتاست؛</li>
+    <li>با دو محک «همانی چپ + وارون چپ» و «حل‌پذیری معادله‌ها» ثابت کنی یک نیم‌گروه، گروه است؛</li>
+    <li>توان‌های صحیح را تعریف کنی، قانون‌های $a^ma^n=a^{m+n}$ و $(a^m)^n=a^{mn}$ را به‌کار ببری و بدانی کجا نباید از عادت‌های اعداد استفاده کرد؛</li>
+    <li>یکریختی را تعریف کنی، یکریخت بودن دو گروه را ثابت کنی و با «ویژگی‌های نظریه‌ی گروهی» یکریخت نبودن را نشان دهی؛</li>
+    <li>سؤال‌های کلاسیکِ «ثابت کنید $G$ آبلی است» را با ترفندِ ضرب و حذف حل کنی.</li>
+  </ul></div>
+  <nav class="toc"></nav>
+</section>
+
+<!-- ================= 1 ================= -->
+<section id="s1"><h2><span class="num">۱</span> شهود: قانون‌های بازی</h2>
+<div class="box story"><div class="bt">📖 داستان جوراب و کفش</div>
+<p>صبح اول جوراب می‌پوشی، بعد کفش. شب برای برگرداندن همه‌چیز، کدام را اول درمی‌آوری؟ معلوم است: <b>اول کفش، بعد جوراب</b>. اگر «پوشیدن جوراب» را $a$ و «پوشیدن کفش» را $b$ بنامیم و «اول $a$ بعد $b$» را با یک حاصل‌ضرب نشان دهیم، آن‌وقت «خنثی کردنِ کل کار» یعنی خنثی کردن تک‌تک کارها <b>به ترتیب برعکس</b>. این دقیقاً فرمول معروف $(ab)^{-1}=b^{-1}a^{-1}$ است که در این جلسه ثابتش می‌کنیم.</p>
+<p>یک تصویر دیگر: فرض کن یک قفل رمزی داری که هر حرکتِ آن را می‌شود برگرداند (یعنی هر عضو وارون دارد). اگر دو دنباله‌ی حرکت از یک نقطه‌ی شروع یکسان به یک نتیجه برسند و حرکت اول هر دو یکی باشد، حرکت‌های بعدی هم باید یکی بوده باشند؛ چون می‌توانی حرکت اول را «پس بگیری». این همان <b>قانون حذف</b> است. در دنیایی که «پس‌گرفتن» ممکن نیست (مثلاً ضرب در صفر)، حذف هم ممکن نیست: $0\cdot 2=0\cdot 5$ ولی $2\neq 5$.</p>
+</div>
+<figure class="fig">
+<svg viewBox="0 0 360 200" width="100%" role="img" aria-label="جوراب و کفش">
+  <defs>
+    <marker id="m1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--teal)"/></marker>
+    <marker id="m2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--rose)"/></marker>
+  </defs>
+  <text x="180" y="18" text-anchor="middle" font-size="13" fill="var(--ink)">صبح: اول a (جوراب) بعد b (کفش)</text>
+  <circle cx="40" cy="60" r="24" fill="var(--paper)" stroke="var(--line)" stroke-width="2"/><text x="40" y="65" text-anchor="middle" font-size="12" fill="var(--ink)">پابرهنه</text>
+  <circle cx="180" cy="60" r="24" fill="var(--teal-soft)" stroke="var(--teal)" stroke-width="2"/><text x="180" y="65" text-anchor="middle" font-size="12" fill="var(--ink)">جوراب</text>
+  <circle cx="320" cy="60" r="24" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/><text x="320" y="65" text-anchor="middle" font-size="12" fill="var(--ink)">کفش</text>
+  <line x1="66" y1="55" x2="152" y2="55" stroke="var(--teal)" stroke-width="2.5" marker-end="url(#m1)"/><text x="110" y="47" text-anchor="middle" font-size="14" fill="var(--teal)">a</text>
+  <line x1="206" y1="55" x2="292" y2="55" stroke="var(--teal)" stroke-width="2.5" marker-end="url(#m1)"/><text x="250" y="47" text-anchor="middle" font-size="14" fill="var(--teal)">b</text>
+  <path d="M292,75 L206,75" stroke="var(--rose)" stroke-width="2.5" marker-end="url(#m2)"/><text x="250" y="95" text-anchor="middle" font-size="14" fill="var(--rose)">b⁻¹</text>
+  <path d="M152,75 L66,75" stroke="var(--rose)" stroke-width="2.5" marker-end="url(#m2)"/><text x="110" y="95" text-anchor="middle" font-size="14" fill="var(--rose)">a⁻¹</text>
+  <text x="180" y="130" text-anchor="middle" font-size="13" fill="var(--ink)">شب: اول b⁻¹ (کفش) بعد a⁻¹ (جوراب)</text>
+  <rect x="70" y="148" width="220" height="38" rx="10" fill="var(--amber-soft)" stroke="var(--amber)"/>
+  <text x="180" y="173" text-anchor="middle" font-size="15" fill="var(--ink)" direction="ltr">(ab)⁻¹ = b⁻¹a⁻¹</text>
+</svg>
+<figcaption>شکل ۱. وارونِ «اول $a$ بعد $b$»، «اول وارونِ $b$ بعد وارونِ $a$» است؛ ترتیب برعکس می‌شود.</figcaption>
+</figure>
+<div class="box idea"><div class="bt">💡 نقشه‌ی این جلسه</div>
+<p>همه‌ی این جلسه از یک ایده‌ی ساده بیرون می‌آید: <b>در گروه می‌توانی هر عضو را «پس بگیری»</b> (وارون دارد) و <b>پرانتزها مهم نیستند</b> (شرکت‌پذیری). با این دو ابزار:</p>
+<ul>
+<li>حذف از چپ و راست ← از $ab=ac$ نتیجه می‌گیریم $b=c$؛</li>
+<li>حل معادله ← $ax=b$ جواب یکتای $x=a^{-1}b$ دارد؛</li>
+<li>توان‌های منفی ← $a^{-3}$ یعنی سه بار «پس گرفتنِ» $a$؛</li>
+<li>یکریختی ← دو گروه که فقط «اسم اعضایشان» فرق دارد، از دید جبر یکی‌اند.</li>
+</ul>
+</div>
+</section>
+
+<!-- ================= 2 ================= -->
+<section id="s2"><h2><span class="num">۲</span> یکتایی همانی و وارون (یادآوری)</h2>
+<p>در فصل ۱ دیدیم که در هر تکوار (و بنابراین در هر گروه) عضو خنثی یکی است و وارون هر عضو هم یکی است. چون همه‌ی این جلسه روی این دو واقعیت بنا می‌شود، اثباتشان را دوباره و کامل می‌نویسیم. در این کتاب عضو خنثی (همانی) را معمولاً با $1$ نشان می‌دهند (گاهی $e$)، و در گروه‌های جمعی با $0$.</p>
+<div class="box thm"><div class="bt">قضیه (یادآوری از فصل ۱)</div>
+<p>فرض کنید $G$ یک گروه باشد. (الف) $G$ فقط یک عضو خنثی دارد. (ب) هر $a\in G$ فقط یک وارون دارد.</p>
+<details class="proof"><summary>اثبات</summary><div class="inner">
+<p>(الف) فرض کنید $e$ و $e'$ هر دو خنثی باشند. چون $e$ خنثی است، $ee'=e'$؛ و چون $e'$ خنثی است، $ee'=e$. پس $e=ee'=e'$.</p>
+<p>(ب) فرض کنید $b$ و $c$ هر دو وارون $a$ باشند، یعنی $ab=ba=1$ و $ac=ca=1$. آن‌گاه
+$$b=b1=b(ac)=(ba)c=1c=c.$$
+<span class="qed">∎</span></p>
+</div></details>
+</div>
+<p><b>یعنی چه؟</b> وقتی می‌گوییم «$a^{-1}$» منظورمان یک عضو مشخص است، نه «یکی از وارون‌ها». پس هر وقت عضوی مثل $x$ پیدا کنیم که $ax=xa=1$، بلافاصله می‌توانیم بگوییم $x=a^{-1}$. این همان ترفندی است که در اثبات $(a^{-1})^{-1}=a$ و $(ab)^{-1}=b^{-1}a^{-1}$ به‌کار می‌بریم: <b>یک نامزد پیشنهاد کن، نشان بده در تعریف وارون صدق می‌کند، از یکتایی نتیجه بگیر.</b></p>
+</section>
+
+<!-- ================= 3 ================= -->
+<section id="s3"><h2><span class="num">۳</span> گزاره‌ی ۱.۳: حذف، وارون‌ها و حل معادله</h2>
+<div class="box thm"><div class="bt">گزاره‌ی ۱.۳</div>
+<p>فرض کنید $G$ یک گروه باشد. در این صورت احکام زیر برقرارند:</p>
+<ol>
+<li>به‌ازای هر $a\in G$، از $a^2=a$ نتیجه می‌شود $a=1$.</li>
+<li>به‌ازای هر $a,b,c\in G$، از $ab=ac$ نتیجه می‌شود $b=c$ (<b>قانون حذف از چپ</b>).</li>
+<li>به‌ازای هر $a,b,c\in G$، از $ba=ca$ نتیجه می‌شود $b=c$ (<b>قانون حذف از راست</b>).</li>
+<li>به‌ازای هر $a\in G$، $(a^{-1})^{-1}=a$.</li>
+<li>به‌ازای هر $a,b\in G$، $(ab)^{-1}=b^{-1}a^{-1}$.</li>
+<li>به‌ازای هر $a,b\in G$، معادله‌های $ax=b$ و $ya=b$ جواب‌های منحصربه‌فرد دارند که به‌ترتیب عبارت‌اند از $x=a^{-1}b$ و $y=ba^{-1}$.</li>
+</ol>
+<details class="proof"><summary>اثبات</summary><div class="inner">
+<p><b>(۱)</b> فقط کافی است دو طرف را از چپ در $a^{-1}$ ضرب کنیم:
+$$a^2=a\ \Rightarrow\ aa=a\ \Rightarrow\ a^{-1}(aa)=a^{-1}a\ \Rightarrow\ (a^{-1}a)a=1\ \Rightarrow\ 1a=1\ \Rightarrow\ a=1.$$</p>
+<p><b>(۲)</b>
+$$ab=ac\ \Rightarrow\ a^{-1}(ab)=a^{-1}(ac)\ \Rightarrow\ (a^{-1}a)b=(a^{-1}a)c\ \Rightarrow\ 1b=1c\ \Rightarrow\ b=c.$$</p>
+<p><b>(۳)</b> این بار از راست در $a^{-1}$ ضرب می‌کنیم:
+$$ba=ca\ \Rightarrow\ (ba)a^{-1}=(ca)a^{-1}\ \Rightarrow\ b(aa^{-1})=c(aa^{-1})\ \Rightarrow\ b1=c1\ \Rightarrow\ b=c.$$</p>
+<p><b>(۴)</b> می‌دانیم $aa^{-1}=a^{-1}a=1$. این دو تساوی را از دید عضو $a^{-1}$ بخوانید: «$a$ عضوی است که از دو طرف در $a^{-1}$ ضرب شود $1$ می‌دهد»؛ یعنی $a$ یک وارونِ $a^{-1}$ است. چون وارون $a^{-1}$ یکتاست، $(a^{-1})^{-1}=a$.</p>
+<p><b>(۵)</b> نامزدِ ما $b^{-1}a^{-1}$ است. با شرکت‌پذیری:
+$$(ab)(b^{-1}a^{-1})=\big((ab)b^{-1}\big)a^{-1}=\big(a(bb^{-1})\big)a^{-1}=(a1)a^{-1}=aa^{-1}=1.$$
+به همین صورت $(b^{-1}a^{-1})(ab)=b^{-1}\big((a^{-1}a)b\big)=b^{-1}(1b)=b^{-1}b=1$. پس $b^{-1}a^{-1}$ وارون $ab$ است و چون وارون $ab$ یکتاست، $(ab)^{-1}=b^{-1}a^{-1}$.</p>
+<p><b>(۶)</b> <i>یکتایی:</i> فرض کنید $x_1$ و $x_2$ هر دو جواب $ax=b$ باشند. پس $ax_1=b=ax_2$ و قانون حذف از چپ نتیجه می‌دهد $x_1=x_2$.<br>
+<i>وجود و پیدا کردن جواب:</i>
+$$ax=b\iff a^{-1}(ax)=a^{-1}b\iff (a^{-1}a)x=a^{-1}b\iff 1x=a^{-1}b\iff x=a^{-1}b.$$
+(جهت «$\Leftarrow$» هم درست است، چون برای برگشتن کافی است از چپ در $a$ ضرب کنیم.) پس $x=a^{-1}b$ جواب است. برای $ya=b$ به همین شکل با ضرب از راست در $a^{-1}$ به دست می‌آید $y=ba^{-1}$.
+<span class="qed">∎</span></p>
+</div></details>
+</div>
+
+<h3>یعنی چه؟</h3>
+<ul>
+<li><b>(۱)</b> می‌گوید در گروه تنها عضوی که «با ضرب در خودش عوض نمی‌شود» (یعنی <b>خودتوان</b> است) خودِ همانی است.</li>
+<li><b>(۲) و (۳)</b> می‌گویند می‌توانی یک عامل مشترک را خط بزنی، <b>به شرط آنکه در یک سمت باشد</b>. از $ab=ca$ هیچ‌چیز نمی‌شود نتیجه گرفت (مگر گروه آبلی باشد).</li>
+<li><b>(۵)</b> همان جوراب و کفش است: ترتیب برعکس می‌شود.</li>
+<li><b>(۶)</b> می‌گوید در <b>جدول کیلی</b> یک گروه، در هر سطر و هر ستون، هر عضو دقیقاً یک بار ظاهر می‌شود (جدول یک «مربع لاتین» است). سطرِ $a$ یعنی همه‌ی حاصل‌های $ax$؛ این‌که $b$ دقیقاً یک بار در آن سطر هست یعنی $ax=b$ دقیقاً یک جواب دارد.</li>
+</ul>
+
+<figure class="fig">
+<svg viewBox="0 0 360 230" width="100%" role="img" aria-label="ضرب از چپ یک دوسویی است">
+  <defs><marker id="m3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--accent)"/></marker></defs>
+  <text x="70" y="20" text-anchor="middle" font-size="13" fill="var(--ink)">x</text>
+  <text x="290" y="20" text-anchor="middle" font-size="13" fill="var(--ink)">ax</text>
+  <rect x="30" y="30" width="80" height="180" rx="30" fill="var(--sky-soft)" stroke="var(--sky)" stroke-width="2"/>
+  <rect x="250" y="30" width="80" height="180" rx="30" fill="var(--teal-soft)" stroke="var(--teal)" stroke-width="2"/>
+  <g font-size="13" fill="var(--ink)" text-anchor="middle">
+    <text x="70" y="62">e</text><text x="70" y="96">r</text><text x="70" y="130">r²</text><text x="70" y="164">s</text><text x="70" y="198">rs</text>
+    <text x="290" y="62">r</text><text x="290" y="96">r²</text><text x="290" y="130">e</text><text x="290" y="164">rs</text><text x="290" y="198">r²s</text>
+  </g>
+  <g stroke="var(--accent)" stroke-width="1.8" marker-end="url(#m3)">
+    <line x1="84" y1="58" x2="272" y2="58"/><line x1="84" y1="92" x2="272" y2="92"/><line x1="84" y1="126" x2="272" y2="126"/><line x1="84" y1="160" x2="272" y2="160"/><line x1="84" y1="194" x2="272" y2="194"/>
+  </g>
+  <text x="180" y="225" text-anchor="middle" font-size="12" fill="var(--ink-2)">ضرب از چپ در a = r : هیچ دو پیکانی به یک نقطه نمی‌رسند (حذف از چپ)</text>
+</svg>
+<figcaption>شکل ۲. تابعِ «ضرب از چپ در $a$»، یعنی $x\mapsto ax$، یک‌به‌یک است (قانون حذف) و پوشاست (حل‌پذیری $ax=b$). بخشی از گروه $S_3$ با چرخش $r$ و بازتاب $s$ نشان داده شده است.</figcaption>
+</figure>
+
+<div class="box ex"><div class="bt">مثال‌های کوچک</div>
+<ul>
+<li>در $(\mathbb{Z},+)$ معادله‌ی $3+x=1$ (نسخه‌ی جمعیِ $ax=b$) جواب یکتای $x=(-3)+1=-2$ دارد.</li>
+<li>در $U(10)=\{1,3,7,9\}$ با ضرب به پیمانه‌ی ۱۰: وارون $3$ برابر $7$ است، چون $3\cdot 7=21\equiv 1$. پس جواب $3x=7$ برابر است با $x=3^{-1}\cdot 7=7\cdot 7=49\equiv 9$. امتحان: $3\cdot 9=27\equiv 7$ ✓.</li>
+<li>در $GL_2(\mathbb{R})$ (ماتریس‌های وارون‌پذیر) جواب $AX=B$ برابر $X=A^{-1}B$ و جواب $YA=B$ برابر $Y=BA^{-1}$ است؛ و این دو معمولاً با هم فرق دارند. یعنی در گروه ناآبلی «تقسیم» از چپ و از راست دو چیز متفاوت است و نمی‌شود نوشت $\frac{B}{A}$.</li>
+</ul>
+</div>
+
+<div class="box warn"><div class="bt">⚠️ نامثال‌ها: جایی که گروه نیست</div>
+<ul>
+<li>در تکوارِ $(\mathbb{Z}_6,\cdot)$ (ضرب به پیمانه‌ی ۶) که گروه نیست: $[2][1]=[2]=[2][4]$ ولی $[1]\neq[4]$. حذف از چپ برقرار نیست، چون $[2]$ وارون ندارد.</li>
+<li>در همان تکوار $[3]^2=[9]=[3]$ و $[4]^2=[16]=[4]$، ولی هیچ‌کدام برابر $[1]$ نیستند. حکم (۱) هم بدون وارون فرو می‌ریزد.</li>
+<li>در $S_3$ برای دو ترانهش $a=(1\,2)$ و $b=(1\,3)$ داریم $a^{-1}b^{-1}=ab$، ولی $(ab)^{-1}=b^{-1}a^{-1}=ba\neq ab$. پس در حالت کلی $(ab)^{-1}\neq a^{-1}b^{-1}$.</li>
+</ul>
+</div>
+
+<div class="box tech"><div class="bt">🛠 نکته‌ی طلایی: در گروه، یک طرفِ وارون کافی است</div>
+<p>اگر در گروه $G$ داشته باشیم $xy=1$، آن‌گاه بنابر (۶) جواب یکتای معادله‌ی $xy=1$ برحسب $y$ برابر $x^{-1}\cdot 1=x^{-1}$ است. پس $y=x^{-1}$ و خودبه‌خود $yx=1$ هم برقرار است. بنابراین در اثبات (۵) کافی بود فقط $(ab)(b^{-1}a^{-1})=1$ را بررسی کنیم. (این نکته فقط وقتی مجاز است که از قبل بدانیم با یک <b>گروه</b> سروکار داریم.)</p>
+</div>
+
+<div class="widget" id="w-eq"><div class="wt">🔬 حل $ax=b$ و $ya=b$ در جدول کیلی $S_3$</div>
+<p>دو عضو $a$ و $b$ را انتخاب کن. خانه‌ی رنگی در سطرِ $a$، جوابِ $ax=b$ را نشان می‌دهد. ببین که در هر سطر هر عضو دقیقاً یک بار آمده است. (قرارداد: $\sigma\tau$ یعنی اول $\tau$ بعد $\sigma$.)</p>
+<div class="ctl">$a=$ <select id="eq-a"></select> &nbsp; $b=$ <select id="eq-b"></select></div>
+<div id="eq-table"></div>
+<div class="out" id="eq-out"></div>
+</div>
+</section>
+
+<!-- ================= 4 ================= -->
+<section id="s4"><h2><span class="num">۴</span> گزاره‌ی ۲.۳: کافی است همانی چپ و وارون چپ داشته باشیم</h2>
+<p>برای ثابت کردن گروه بودن، طبق تعریف باید چهار چیز را بررسی کنیم: بسته بودن (عمل دوتایی)، شرکت‌پذیری، وجود خنثی‌ای که <b>از دو طرف</b> کار کند، و وجود وارونی که <b>از دو طرف</b> کار کند. گزاره‌ی بعد می‌گوید نیمی از این کار اضافه است!</p>
+<div class="box thm"><div class="bt">گزاره‌ی ۲.۳</div>
+<p>فرض کنید $G$ یک نیم‌گروه باشد طوری که</p>
+<ol>
+<li>عضوی مانند $1\in G$ موجود باشد که به‌ازای هر $a\in G$، $1a=a$ (وجود عضو خنثی چپ)؛</li>
+<li>به‌ازای هر $a\in G$، عضوی مانند $b\in G$ موجود باشد که $ba=1$ (وجود وارون چپ برای هر عضو).</li>
+</ol>
+<p>در این صورت $G$ یک گروه است.</p>
+<details class="proof"><summary>اثبات</summary><div class="inner">
+<p><b>گام ۱: وارونِ چپ، وارونِ راست هم هست.</b> فرض کنید $a\in G$ دلخواه باشد. بنابر (۲)، عضوی مانند $b\in G$ هست که $ba=1$. دوباره بنابر (۲) (این بار برای خودِ $b$)، عضوی مانند $c\in G$ هست که $cb=1$. اکنون با استفاده از (۱)، (۲) و شرکت‌پذیری:
+$$ab=1(ab)=(cb)(ab)=\big((cb)a\big)b=\big(c(ba)\big)b=(c1)b=c(1b)=cb=1.$$
+پس $ab=ba=1$؛ یعنی $b$ وارون (دوطرفه‌ی) $a$ است. چون $a$ دلخواه بود، هر عضو $G$ وارون دارد.</p>
+<p><b>گام ۲: خنثیِ چپ، خنثیِ راست هم هست.</b> فرض کنید $a\in G$ دلخواه و $b$ همان وارونِ گام ۱ باشد. آن‌گاه
+$$a1=a(ba)=(ab)a=1a=a.$$
+پس به‌ازای هر $a$، $a1=1a=a$؛ یعنی $1$ عضو خنثی است. بنابراین $G$ گروه است.
+<span class="qed">∎</span></p>
+</div></details>
+</div>
+<p><b>یعنی چه؟</b> برای اینکه ثابت کنیم یک عمل دوتایی روی $G$ آن را گروه می‌کند، کافی است «شرکت‌پذیری»، «وجود خنثی چپ» و «وجود وارون چپ برای هر عضو» را بررسی کنیم. همین حکم با عوض کردن همه‌ی «چپ»ها با «راست» هم درست است (اثبات، آینه‌ی همین اثبات است).</p>
+<p><b>نکته‌ی ظریف در گام ۱:</b> در زنجیره‌ی بالا هیچ‌جا از $x1=x$ استفاده نکردیم، چون هنوز آن را نمی‌دانستیم! عبارت $(c1)b$ را با شرکت‌پذیری به $c(1b)$ تبدیل کردیم و بعد از «خنثی چپ» ($1b=b$) استفاده کردیم. این همان دقتی است که در امتحان از تو می‌خواهند: هر تساوی باید از یک فرضِ مشخص بیاید.</p>
+
+<div class="box warn"><div class="bt">⚠️ چپ و راست را قاطی نکن! (مثال نقض کتاب)</div>
+<p>اگر در (۱) «چپ» و در (۲) «راست» بگذاریم، حکم فرو می‌ریزد. روی $G=\mathbb{R}$ تعریف کنید
+$$a\cdot b=b\qquad(a,b\in\mathbb{R}).$$</p>
+<ul>
+<li>عمل دوتایی است (حاصل همیشه عددی حقیقی است).</li>
+<li>شرکت‌پذیر است: $a(bc)=ac=c$ و $(ab)c=bc=c$.</li>
+<li>$1$ خنثی چپ است: $1\cdot b=b$.</li>
+<li>هر عضو وارون <b>راست</b> دارد: $a\cdot 1=1$ (در واقع وارون راست هر عضو، $1$ است).</li>
+<li>اما گروه نیست، چون مثلاً $2\cdot 1=1\neq 2$؛ یعنی $1$ خنثی راست نیست. (در واقع اصلاً خنثی دوطرفه‌ای ندارد: اگر $e$ خنثی باشد، $2\cdot e=e$ باید برابر $2$ و $3\cdot e=e$ باید برابر $3$ باشد.)</li>
+</ul>
+<p>کتاب می‌پرسد: چرا این مثال نشان می‌دهد که نمی‌توان اثباتی برای گزاره‌ی ۲.۳ نوشت که <b>اول</b> خنثی بودن $1$ را ثابت کند؟ پاسخ: در این مثال شرکت‌پذیری و «خنثی چپ» برقرارند و حتی هر عضو وارونی یک‌طرفه نسبت به $1$ دارد، اما $1$ خنثی راست نیست. پس هر استدلالی که «$a1=a$» را نتیجه می‌گیرد باید به‌طور اساسی از اینکه وارون‌ها <b>چپ</b> هستند استفاده کند؛ و طبیعی‌ترین راه همان است که کتاب رفت: اول با وارون چپ، وارونِ دوطرفه را می‌سازیم (گام ۱) و تازه بعد از آن $a1=a(ba)=(ab)a=a$ را می‌گیریم.</p>
+</div>
+<figure class="fig">
+<svg viewBox="0 0 360 170" width="100%" role="img" aria-label="ترتیب اثبات گزاره ۲.۳">
+  <defs><marker id="m4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--ink-2)"/></marker></defs>
+  <rect x="8" y="20" width="104" height="58" rx="12" fill="var(--sky-soft)" stroke="var(--sky)"/>
+  <text x="60" y="44" text-anchor="middle" font-size="12" fill="var(--ink)">خنثی چپ</text><text x="60" y="64" text-anchor="middle" font-size="13" fill="var(--ink)" direction="ltr">1a = a</text>
+  <rect x="8" y="96" width="104" height="58" rx="12" fill="var(--sky-soft)" stroke="var(--sky)"/>
+  <text x="60" y="120" text-anchor="middle" font-size="12" fill="var(--ink)">وارون چپ</text><text x="60" y="140" text-anchor="middle" font-size="13" fill="var(--ink)" direction="ltr">ba = 1</text>
+  <rect x="134" y="58" width="100" height="58" rx="12" fill="var(--amber-soft)" stroke="var(--amber)"/>
+  <text x="184" y="82" text-anchor="middle" font-size="12" fill="var(--ink)">گام ۱: وارون راست</text><text x="184" y="102" text-anchor="middle" font-size="13" fill="var(--ink)" direction="ltr">ab = 1</text>
+  <rect x="256" y="58" width="98" height="58" rx="12" fill="var(--green-soft)" stroke="var(--green)"/>
+  <text x="305" y="82" text-anchor="middle" font-size="12" fill="var(--ink)">گام ۲: خنثی راست</text><text x="305" y="102" text-anchor="middle" font-size="13" fill="var(--ink)" direction="ltr">a1 = a</text>
+  <g stroke="var(--ink-2)" stroke-width="1.8" fill="none" marker-end="url(#m4)">
+    <path d="M112,50 L134,78"/><path d="M112,125 L134,98"/><path d="M234,87 L256,87"/>
+  </g>
+</svg>
+<figcaption>شکل ۳. ترتیب درستِ اثبات گزاره‌ی ۲.۳: اول وارونِ دوطرفه، بعد خنثیِ دوطرفه.</figcaption>
+</figure>
+</section>
+
+<!-- ================= 5 ================= -->
+<section id="s5"><h2><span class="num">۵</span> گزاره‌ی ۳.۳: گروه = نیم‌گروهی که معادله‌هایش حل می‌شوند</h2>
+<p>در گزاره‌ی ۱.۳ دیدیم که در هر گروه، $ax=b$ و $ya=b$ جواب دارند. گزاره‌ی بعد به‌نوعی عکس این است: اگر در یک نیم‌گروه همه‌ی این معادله‌ها جواب داشته باشند (حتی بدون یکتایی)، آن نیم‌گروه گروه است.</p>
+<div class="box thm"><div class="bt">گزاره‌ی ۳.۳</div>
+<p>فرض کنید $G$ یک نیم‌گروه باشد طوری که به‌ازای هر $a,b\in G$، معادله‌های $ax=b$ و $ya=b$ در $G$ جواب داشته باشند. در این صورت $G$ یک گروه است.</p>
+<details class="proof"><summary>اثبات</summary><div class="inner">
+<p>بنابر گزاره‌ی ۲.۳ کافی است ثابت کنیم $G$ خنثی چپ دارد و هر عضو $G$ وارون چپ دارد.</p>
+<p><b>ساختن نامزدِ خنثی.</b> چون $G$ ناتهی است، عضوی مانند $r\in G$ برمی‌داریم. بنابر فرض، معادله‌ی $yr=r$ جوابی در $G$ دارد؛ آن را $1$ می‌نامیم. پس $1\in G$ و $1r=r$.</p>
+<p><b>$1$ خنثی چپ است.</b> فرض کنید $s\in G$ دلخواه باشد. بنابر فرض، معادله‌ی $rx=s$ جوابی دارد؛ مثلاً $t\in G$ با $rt=s$. آن‌گاه
+$$1s=1(rt)=(1r)t=rt=s.$$
+پس به‌ازای هر $s\in G$، $1s=s$.</p>
+<p><b>وارون چپ.</b> فرض کنید $u\in G$ دلخواه باشد. بنابر فرض، معادله‌ی $yu=1$ جوابی در $G$ دارد و این جواب، وارون چپی برای $u$ است.</p>
+<p>بنابراین بنابر گزاره‌ی ۲.۳، $G$ گروه است.
+<span class="qed">∎</span></p>
+</div></details>
+</div>
+<p><b>یعنی چه؟</b> ترفند اثبات این است: «خنثی» را از یک عضو خاص $r$ می‌سازیم ($1r=r$)، و بعد با «نوشتن هر عضو دیگر به‌صورت $rt$» نشان می‌دهیم این $1$ با همه کار می‌کند. این ترفندِ «هر عضو را برحسب یک عضو ثابت بنویس» را در مسئله‌ها زیاد می‌بینیم.</p>
+<div class="box ex"><div class="bt">مثال: چرا شرط هر دو معادله لازم است؟</div>
+<p>در نیم‌گروهِ $a\cdot b=b$ روی $\mathbb{R}$ (مثال نقض بخش قبل)، معادله‌ی $ax=b$ همیشه جواب دارد ($x=b$)، ولی معادله‌ی $ya=b$ برای $a\neq b$ جواب ندارد (چون $ya=a$). و همان‌طور که دیدیم این نیم‌گروه گروه نیست. پس شرطِ «هر دو» معادله ضروری است.</p>
+</div>
+</section>
+
+<!-- ================= 6 ================= -->
+<section id="s6"><h2><span class="num">۶</span> توان‌های صحیح در گروه</h2>
+<p>در فصل ۱ توان‌های طبیعی را در نیم‌گروه‌ها تعریف کردیم: $a^n=a\cdots a$ ($n$ بار). در گروه، چون خنثی و وارون داریم، می‌توانیم توان صفر و توان‌های منفی را هم تعریف کنیم.</p>
+<div class="box def"><div class="bt">تعریف (توان صحیح)</div>
+<p>فرض کنید $G$ گروه باشد و $a\in G$. به‌ازای عدد صحیح $n$ تعریف می‌کنیم:</p>
+$$a^n=\begin{cases}\underbrace{a\cdots a}_{n} & n>0\\[4pt] 1 & n=0\\[4pt] \underbrace{a^{-1}\cdots a^{-1}}_{-n} & n<0\end{cases}$$
+<p>در گروه‌هایی که با نماد جمعی نوشته می‌شوند، به‌جای $a^n$ می‌نویسیم $na$:</p>
+$$na=\begin{cases}\underbrace{a+\cdots+a}_{n} & n>0\\[4pt] 0 & n=0\\[4pt] \underbrace{(-a)+\cdots+(-a)}_{-n} & n<0\end{cases}$$
+</div>
+<p><b>یعنی چه؟</b> $a$ را یک «قدم به جلو» تصور کن. $a^n$ یعنی $n$ قدم به جلو، $a^0$ یعنی سرِ جایت بمان، و $a^{-n}$ یعنی $n$ قدم به عقب (هر قدمِ عقب یک $a^{-1}$ است).</p>
+<figure class="fig">
+<svg viewBox="0 0 360 120" width="100%" role="img" aria-label="توان‌ها روی یک خط">
+  <defs>
+    <marker id="m5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--teal)"/></marker>
+    <marker id="m6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--rose)"/></marker>
+  </defs>
+  <g direction="ltr">
+  <line x1="10" y1="60" x2="350" y2="60" stroke="var(--line)" stroke-width="2"/>
+  <g font-size="13" fill="var(--ink)" text-anchor="middle">
+    <circle cx="40" cy="60" r="16" fill="var(--rose-soft)" stroke="var(--rose)"/><text x="40" y="65">a⁻³</text>
+    <circle cx="96" cy="60" r="16" fill="var(--rose-soft)" stroke="var(--rose)"/><text x="96" y="65">a⁻²</text>
+    <circle cx="152" cy="60" r="16" fill="var(--rose-soft)" stroke="var(--rose)"/><text x="152" y="65">a⁻¹</text>
+    <circle cx="208" cy="60" r="16" fill="var(--amber-soft)" stroke="var(--amber)"/><text x="208" y="65">1</text>
+    <circle cx="264" cy="60" r="16" fill="var(--teal-soft)" stroke="var(--teal)"/><text x="264" y="65">a</text>
+    <circle cx="320" cy="60" r="16" fill="var(--teal-soft)" stroke="var(--teal)"/><text x="320" y="65">a²</text>
+  </g>
+  <path d="M212,38 Q236,18 260,38" fill="none" stroke="var(--teal)" stroke-width="2" marker-end="url(#m5)"/>
+  <path d="M268,38 Q292,18 316,38" fill="none" stroke="var(--teal)" stroke-width="2" marker-end="url(#m5)"/>
+  <path d="M204,82 Q180,102 156,82" fill="none" stroke="var(--rose)" stroke-width="2" marker-end="url(#m6)"/>
+  <path d="M148,82 Q124,102 100,82" fill="none" stroke="var(--rose)" stroke-width="2" marker-end="url(#m6)"/>
+  <path d="M92,82 Q68,102 44,82" fill="none" stroke="var(--rose)" stroke-width="2" marker-end="url(#m6)"/>
+  <text x="290" y="14" text-anchor="middle" font-size="12" fill="var(--teal)">× a</text>
+  <text x="100" y="114" text-anchor="middle" font-size="12" fill="var(--rose)">× a⁻¹</text>
+  </g>
+</svg>
+<figcaption>شکل ۴. توان‌های $a$ مثل قدم‌هایی روی یک خط‌اند: ضرب در $a$ یک قدم جلو، ضرب در $a^{-1}$ یک قدم عقب. (ممکن است خط «دور بزند» و به خودش برسد؛ بخش ۷ را ببینید.)</figcaption>
+</figure>
+<div class="box ex"><div class="bt">مثال</div>
+<ul>
+<li>در $U(10)$: $3^{-2}=(3^{-1})^2=7^2=49\equiv 9$. امتحان: $3^2\cdot 3^{-2}=9\cdot 9=81\equiv 1$ ✓.</li>
+<li>در $\mathbb{Z}_6$ (جمعی): $4[5]=[20]=[2]$ و $(-2)[5]=[-5]+[-5]=[1]+[1]=[2]$.</li>
+<li>در $(\mathbb{Z},+)$: «توان» $n$ اُمِ $a$ همان حاصل‌ضرب معمولی $na$ است.</li>
+</ul>
+</div>
+<div class="box thm"><div class="bt">گزاره‌ی ۴.۳ (قانون‌های توان)</div>
+<p>فرض کنید $G$ گروه باشد، $a\in G$ و $m,n\in\mathbb{Z}$. در این صورت</p>
+<ol>
+<li>$a^ma^n=a^{m+n}$ (با نماد جمعی: $ma+na=(m+n)a$)؛</li>
+<li>$(a^m)^n=a^{mn}$ (با نماد جمعی: $n(ma)=(nm)a$).</li>
+</ol>
+<details class="proof"><summary>اثبات (۱)؛ اثبات (۲) در مسئله‌ی ۳ از بخش مسئله‌های حل‌شده</summary><div class="inner">
+<p>اگر $m=0$ یا $n=0$ حکم بدیهی است (مثلاً $a^0a^n=1a^n=a^n$). پس فرض کنید $m\neq 0$ و $n\neq 0$. چهار حالت داریم.</p>
+<p><b>حالت اول: $m>0$ و $n>0$.</b>
+$$a^ma^n=(\underbrace{a\cdots a}_{m})(\underbrace{a\cdots a}_{n})=\underbrace{a\cdots a}_{m+n}=a^{m+n}.$$</p>
+<p><b>حالت دوم: $m<0$ و $n<0$.</b>
+$$a^ma^n=(\underbrace{a^{-1}\cdots a^{-1}}_{-m})(\underbrace{a^{-1}\cdots a^{-1}}_{-n})=\underbrace{a^{-1}\cdots a^{-1}}_{-(m+n)}=a^{m+n}.$$</p>
+<p><b>حالت سوم: $m>0$ و $n<0$.</b> با استقرا روی $m$.<br>
+<i>پایه $m=1$:</i> اگر $n=-1$ آن‌گاه $a^1a^{-1}=aa^{-1}=1=a^0$. اگر $n<-1$ آن‌گاه
+$$a^1a^n=a(\underbrace{a^{-1}\cdots a^{-1}}_{-n})=(aa^{-1})\underbrace{a^{-1}\cdots a^{-1}}_{-n-1}=\underbrace{a^{-1}\cdots a^{-1}}_{-(1+n)}=a^{1+n}.$$
+پس به‌ازای هر عدد صحیح $k$ داریم $a\,a^k=a^{k+1}$ (برای $k\ge 0$ از تعریف، و برای $k<0$ همین پایه).<br>
+<i>گام استقرا:</i> فرض کنید حکم برای $m$ (و هر $n<0$) درست باشد. آن‌گاه
+$$a^{m+1}a^n=(a\,a^m)a^n=a(a^ma^n)=a\,a^{m+n}=a^{m+1+n}.$$
+بنابر استقرای ریاضی، این حالت ثابت شد.</p>
+<p><b>حالت چهارم: $m<0$ و $n>0$.</b> با تقارن (یعنی با همان استدلال، این بار با استقرا روی $n$ و با ضرب از راست، یا با جابه‌جا کردن نقش $a$ و $a^{-1}$) مانند حالت سوم برقرار است.</p>
+<p>پس در هر صورت، به‌ازای هر $m,n\in\mathbb{Z}$، $a^ma^n=a^{m+n}$.
+<span class="qed">∎</span></p>
+</div></details>
+</div>
+<div class="box idea"><div class="bt">💡 دو نتیجه‌ی فوری که زیاد به کار می‌آیند</div>
+<ul>
+<li>$a^{-n}=(a^n)^{-1}$، چون $a^na^{-n}=a^0=1$ و در گروه یک طرف کافی است.</li>
+<li>توان‌های یک عضو با هم جابه‌جا می‌شوند: $a^ma^n=a^{m+n}=a^{n+m}=a^na^m$؛ حتی وقتی $G$ آبلی نباشد.</li>
+</ul>
+</div>
+<div class="box warn"><div class="bt">⚠️ همه‌ی عادت‌های توان در اعداد در گروه درست نیست</div>
+<ul>
+<li><b>از $a^m=a^n$ نتیجه نمی‌شود $m=n$.</b> در گروه $\mathbb{C}\setminus\{0\}$ با ضرب: $i^2=-1=i^6$ ولی $2\neq 6$.</li>
+<li><b>$(ab)^n=a^nb^n$ در حالت کلی غلط است</b> (فقط در گروه‌های آبلی تضمین شده است). مثلاً $(ab)^2=abab$ در حالی که $a^2b^2=aabb$؛ تساوی این دو، بعد از حذف، یعنی $ba=ab$ (مسئله‌ی ۱).</li>
+<li><b>$(ab)^{-1}=a^{-1}b^{-1}$ هم در حالت کلی غلط است</b>؛ درستش $b^{-1}a^{-1}$ است.</li>
+</ul>
+</div>
+</section>
+
+<!-- ================= 7 ================= -->
+<section id="s7"><h2><span class="num">۷</span> پیش‌نمایش: مرتبه‌ی یک عضو</h2>
+<p>چرا در $\mathbb{C}\setminus\{0\}$ داریم $i^2=i^6$؟ چون توان‌های $i$ «دور می‌زنند»: $i,\ i^2=-1,\ i^3=-i,\ i^4=1$ و دوباره $i^5=i$. به زبان قانون توان: اگر $a^m=a^n$ و $m>n$، آن‌گاه با ضرب در $a^{-n}$ داریم $a^{m-n}=1$. پس <b>«تکرار شدن توان‌ها» یعنی یک توان مثبت برابر همانی است.</b> این ما را به مفهومی می‌رساند که کتاب در فصل ۵ به‌طور کامل بررسی می‌کند:</p>
+<div class="box def"><div class="bt">تعریف (مرتبه‌ی عضو، از فصل ۵)</div>
+<p>فرض کنید $a\in G$. اگر عدد طبیعی $k$ با $a^k=1$ موجود باشد، کوچک‌ترین چنین $k$ را <b>مرتبه‌ی</b> $a$ می‌نامیم و با $o(a)$ نشان می‌دهیم. اگر هیچ توان مثبتی از $a$ برابر $1$ نباشد، می‌نویسیم $o(a)=\infty$.</p>
+</div>
+<figure class="fig">
+<svg viewBox="0 0 360 210" width="100%" role="img" aria-label="توان‌های i روی دایره">
+  <defs><marker id="m7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--accent)"/></marker></defs>
+  <g direction="ltr">
+  <circle cx="110" cy="105" r="72" fill="none" stroke="var(--line)" stroke-width="2"/>
+  <line x1="20" y1="105" x2="200" y2="105" stroke="var(--line)"/><line x1="110" y1="20" x2="110" y2="190" stroke="var(--line)"/>
+  <path d="M168,62 Q168,40 150,40" fill="none" stroke="var(--accent)" stroke-width="2" marker-end="url(#m7)" transform="rotate(-10 110 105)"/>
+  <path d="M70,40 Q52,40 52,62" fill="none" stroke="var(--accent)" stroke-width="2" marker-end="url(#m7)" transform="rotate(-10 110 105)"/>
+  <path d="M52,148 Q52,170 70,170" fill="none" stroke="var(--accent)" stroke-width="2" marker-end="url(#m7)" transform="rotate(-10 110 105)"/>
+  <path d="M150,170 Q168,170 168,148" fill="none" stroke="var(--accent)" stroke-width="2" marker-end="url(#m7)" transform="rotate(-10 110 105)"/>
+  <g font-size="13" text-anchor="middle" fill="var(--ink)">
+    <circle cx="182" cy="105" r="15" fill="var(--amber-soft)" stroke="var(--amber)"/><text x="182" y="110">1</text>
+    <circle cx="110" cy="33" r="15" fill="var(--teal-soft)" stroke="var(--teal)"/><text x="110" y="38">i</text>
+    <circle cx="38" cy="105" r="15" fill="var(--teal-soft)" stroke="var(--teal)"/><text x="38" y="110">−1</text>
+    <circle cx="110" cy="177" r="15" fill="var(--teal-soft)" stroke="var(--teal)"/><text x="110" y="182">−i</text>
+  </g>
+  <g font-size="12.5" fill="var(--ink)">
+    <text x="230" y="50">i¹ = i</text><text x="230" y="74">i² = −1</text><text x="230" y="98">i³ = −i</text><text x="230" y="122" fill="var(--amber)">i⁴ = 1</text>
+    <text x="230" y="146">i⁵ = i, i⁶ = −1 …</text><text x="230" y="176" fill="var(--accent)">o(i) = 4</text>
+  </g>
+  </g>
+</svg>
+<figcaption>شکل ۵. توان‌های $i$ در $\mathbb{C}\setminus\{0\}$ روی یک دایره می‌چرخند؛ به همین دلیل $i^2=i^6$ (چون $i^4=1$). مرتبه‌ی $i$ برابر $4$ است.</figcaption>
+</figure>
+<div class="box ex"><div class="bt">مثال‌ها</div>
+<ul>
+<li>در هر گروه $o(1)=1$ و $1$ تنها عضو از مرتبه‌ی ۱ است.</li>
+<li>در $\mathbb{Z}_6$: $o([2])=3$ چون $[2],[4],[6]=[0]$؛ و $o([1])=6$.</li>
+<li>در $(\mathbb{Z},+)$ هر عضو ناصفر مرتبه‌ی بی‌نهایت دارد: $n\cdot a\neq 0$ برای $a\neq 0$ و $n\ge 1$.</li>
+<li>عضو $a$ با $a^2=1$ و $a\neq 1$ دقیقاً یعنی $o(a)=2$؛ این عضوها در مسئله‌های این جلسه زیاد ظاهر می‌شوند.</li>
+</ul>
+</div>
+<div class="widget" id="w-pow"><div class="wt">🔬 کاوشگر توان‌ها و مرتبه</div>
+<div class="ctl">گروه: <select id="pw-g"><option value="Z">ℤn (جمعی)</option><option value="U">U(n) (ضربی)</option></select>
+&nbsp; $n=$ <input type="number" id="pw-n" value="12" min="2" max="24"> &nbsp; $a=$ <input type="number" id="pw-a" value="8" min="0" max="23"></div>
+<div id="pw-clock" style="text-align:center"></div>
+<div class="out" id="pw-out"></div>
+</div>
+</section>
+
+<!-- ================= 8 ================= -->
+<section id="s8"><h2><span class="num">۸</span> یکریختی: دو گروهی که فقط اسمشان فرق دارد</h2>
+<p>مجموعه‌ی $G=\{1,-1\}$ را با ضرب معمولی در نظر بگیرید. این یک گروه است: ضرب در آن بسته و شرکت‌پذیر است، $1$ خنثی است، وارون $1$ خودش و وارون $-1$ هم خودش است. حالا جدول کیلی آن را کنار جدول $\mathbb{Z}_2$ بگذارید:</p>
+<div class="cards">
+<div class="card"><b>جدول کیلی $G=\{1,-1\}$</b>
+<div class="tablewrap"><table class="cayley"><tr><th>$\cdot$</th><th>$1$</th><th>$-1$</th></tr><tr><th>$1$</th><td class="e">$1$</td><td>$-1$</td></tr><tr><th>$-1$</th><td>$-1$</td><td class="e">$1$</td></tr></table></div></div>
+<div class="card"><b>جدول کیلی $\mathbb{Z}_2$</b>
+<div class="tablewrap"><table class="cayley"><tr><th>$+$</th><th>$[0]$</th><th>$[1]$</th></tr><tr><th>$[0]$</th><td class="e">$[0]$</td><td>$[1]$</td></tr><tr><th>$[1]$</th><td>$[1]$</td><td class="e">$[0]$</td></tr></table></div></div>
+</div>
+<p>اگر در جدول $G$ اسم $1$ را به $[0]$، اسم $-1$ را به $[1]$ و علامت $\cdot$ را به $+$ تغییر دهیم، دقیقاً جدول $\mathbb{Z}_2$ به دست می‌آید. پس این دو گروه از دید نظریه‌ی گروه‌ها «یکی» هستند. «تغییر نام» را با یک تابع $f:G\to\mathbb{Z}_2$ با $f(1)=[0]$ و $f(-1)=[1]$ نشان می‌دهیم. یکی شدن جدول‌ها دقیقاً یعنی:
+$$f(1\cdot 1)=f(1)+f(1),\quad f((-1)(-1))=f(-1)+f(-1),\quad f((-1)\cdot 1)=f(-1)+f(1),\quad f(1\cdot(-1))=f(1)+f(-1).$$
+یعنی «اسمِ حاصل‌ضرب = حاصل‌جمعِ اسم‌ها».</p>
+<figure class="fig">
+<svg viewBox="0 0 360 190" width="100%" role="img" aria-label="یکریختی به‌صورت دو جزیره و پیکان">
+  <defs><marker id="m8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--accent)"/></marker></defs>
+  <g direction="ltr">
+  <ellipse cx="80" cy="95" rx="62" ry="70" fill="var(--sky-soft)" stroke="var(--sky)" stroke-width="2"/>
+  <ellipse cx="280" cy="95" rx="62" ry="70" fill="var(--teal-soft)" stroke="var(--teal)" stroke-width="2"/>
+  <text x="80" y="18" text-anchor="middle" font-size="13" fill="var(--sky)">G = {1, −1} , ·</text>
+  <text x="280" y="18" text-anchor="middle" font-size="13" fill="var(--teal)">ℤ₂ , +</text>
+  <g font-size="15" text-anchor="middle" fill="var(--ink)">
+    <text x="80" y="72">1</text><text x="80" y="130">−1</text>
+    <text x="280" y="72">[0]</text><text x="280" y="130">[1]</text>
+  </g>
+  <g stroke="var(--accent)" stroke-width="2" marker-end="url(#m8)">
+    <line x1="98" y1="67" x2="258" y2="67"/><line x1="102" y1="125" x2="258" y2="125"/>
+  </g>
+  <text x="180" y="58" text-anchor="middle" font-size="13" fill="var(--accent)">f</text>
+  <text x="180" y="116" text-anchor="middle" font-size="13" fill="var(--accent)">f</text>
+  <text x="180" y="182" text-anchor="middle" font-size="12.5" fill="var(--ink)">f(ab) = f(a) + f(b)</text>
+  </g>
+</svg>
+<figcaption>شکل ۶. یکریختی یعنی یک «فرهنگ لغت» یک‌به‌یک و پوشا بین اعضای دو گروه که ضرب را به ضرب ترجمه می‌کند.</figcaption>
+</figure>
+<div class="box def"><div class="bt">تعریف (یکریختی)</div>
+<p>گروه $G$ را با گروه $H$ <b>یکریخت</b> می‌نامند و می‌نویسند $G\cong H$، هرگاه تابع یک‌به‌یک و پوشای $f:G\to H$ موجود باشد که به‌ازای هر $a,b\in G$،
+$$f(ab)=f(a)f(b).$$
+تابع $f$ را یک <b>یکریختی</b> از $G$ به $H$ می‌نامند. (در سمت چپ، $ab$ با عمل $G$ حساب می‌شود و در سمت راست، $f(a)f(b)$ با عمل $H$.)</p>
+</div>
+<p><b>یعنی چه؟</b> اگر $f:G\to H$ یکریختی باشد، آن‌گاه با تغییر نام هر $a$ به $f(a)$ و تغییر عمل $G$ به عمل $H$، جدول کیلی $G$ دقیقاً به جدول کیلی $H$ تبدیل می‌شود. یکریخت‌ها در نظریه‌ی گروه‌ها «یک گروه» حساب می‌شوند؛ گروه‌هایی که یکریخت نیستند «متفاوت»اند.</p>
+
+<div class="box ex"><div class="bt">مثال: $(\mathbb{R},+)\cong(\mathbb{R},\ast)$ با $a\ast b=a+b-2$</div>
+<p>روی $\mathbb{R}$ عمل $a\ast b=a+b-2$ را تعریف کنید. این عمل $\mathbb{R}$ را گروه می‌کند:</p>
+<ul>
+<li>شرکت‌پذیری: $(a\ast b)\ast c=a+b+c-4=a\ast(b\ast c)$.</li>
+<li>خنثی $e=2$: $a\ast 2=a+2-2=a$ و $2\ast a=a$.</li>
+<li>وارون $a$ برابر $4-a$ است: $a\ast(4-a)=a+4-a-2=2$.</li>
+</ul>
+<p>تابع $f:\mathbb{R}\to\mathbb{R}$ با $f(x)=x+2$ یک‌به‌یک و پوشاست (وارونش $y\mapsto y-2$ است) و
+$$f(x+y)=x+y+2=(x+2)+(y+2)-2=f(x)\ast f(y).$$
+پس $f$ یکریختی از $(\mathbb{R},+)$ به $(\mathbb{R},\ast)$ است. یعنی $(\mathbb{R},\ast)$ گروه جدیدی نیست؛ همان $(\mathbb{R},+)$ است که «اسم جدید صفر، دو است» و به همه‌ی اعداد دو واحد اضافه شده است.</p>
+</div>
+
+<div class="widget" id="w-iso"><div class="wt">🔬 تغییر نام: $\mathbb{Z}_4$ همان $U(5)$ است</div>
+<p>در $U(5)=\{1,2,3,4\}$ توان‌های $2$ عبارت‌اند از $2^0=1,\ 2^1=2,\ 2^2=4,\ 2^3=8\equiv 3$. تابع $f([k])=2^k$ یک یکریختی از $\mathbb{Z}_4$ به $U(5)$ است، چون $2^{k+l}=2^k2^l$. دکمه را بزن تا اعضای جدول $\mathbb{Z}_4$ «تغییر نام» بدهند.</p>
+<button class="btn" id="iso-btn">تغییر نام با $f$</button>
+<div class="cards"><div class="card"><b id="iso-title">$\mathbb{Z}_4$ با جمع</b><div id="iso-left"></div></div><div class="card"><b>$U(5)$ با ضرب (سطرها به ترتیب $1,2,4,3$)</b><div id="iso-right"></div></div></div>
+<div class="out" id="iso-out"></div>
+</div>
+
+<div class="box thm"><div class="bt">گزاره‌ی ۵.۳</div>
+<p>فرض کنید $G$، $H$ و $K$ سه گروه دلخواه باشند. در این صورت</p>
+<ol>
+<li>تابع همانی $1_G:G\to G$ یک یکریختی از $G$ به $G$ است.</li>
+<li>اگر $f:G\to H$ یک یکریختی باشد، آن‌گاه $f^{-1}:H\to G$ یک یکریختی از $H$ به $G$ است.</li>
+<li>اگر $f:G\to H$ و $g:H\to K$ یکریختی باشند، آن‌گاه $gf:G\to K$ یک یکریختی از $G$ به $K$ است.</li>
+</ol>
+<details class="proof"><summary>اثبات</summary><div class="inner">
+<p><b>(۱)</b> واضح است که $1_G$ یک‌به‌یک و پوشاست و به‌ازای هر $a,b\in G$: $1_G(ab)=ab=1_G(a)1_G(b)$.</p>
+<p><b>(۲)</b> چون $f$ یک‌به‌یک و پوشاست، $f^{-1}:H\to G$ وجود دارد و آن هم یک‌به‌یک و پوشاست. فرض کنید $a,b\in H$ دلخواه باشند. از پوشایی $f$، عضوهای $x,y\in G$ هستند که $a=f(x)$ و $b=f(y)$ (یعنی $x=f^{-1}(a)$ و $y=f^{-1}(b)$). آن‌گاه
+$$f^{-1}(ab)=f^{-1}\big(f(x)f(y)\big)=f^{-1}\big(f(xy)\big)=xy=f^{-1}(a)f^{-1}(b).$$</p>
+<p><b>(۳)</b> ترکیب دو تابع یک‌به‌یک و پوشا، یک‌به‌یک و پوشاست؛ پس $gf:G\to K$ یک‌به‌یک و پوشاست. همچنین به‌ازای هر $a,b\in G$:
+$$gf(ab)=g\big(f(ab)\big)=g\big(f(a)f(b)\big)=g(f(a))\,g(f(b))=gf(a)\,gf(b).$$
+<span class="qed">∎</span></p>
+</div></details>
+</div>
+<p><b>تذکر.</b> به زبان رابطه‌ها: برای هر سه گروه $G$، $H$ و $K$،
+$$G\cong G,\qquad G\cong H\Rightarrow H\cong G,\qquad G\cong H,\ H\cong K\Rightarrow G\cong K.$$
+یعنی $\cong$ روی خانواده‌ی گروه‌ها مثل یک رابطه‌ی هم‌ارزی رفتار می‌کند (بازتابی، تقارنی، تعدی). به خاطر خاصیت تقارنی، به‌جای «$G$ با $H$ یکریخت است» می‌گوییم «$G$ و $H$ یکریخت‌اند».</p>
+<figure class="fig">
+<svg viewBox="0 0 360 180" width="100%" role="img" aria-label="ترکیب یکریختی‌ها">
+  <defs><marker id="m9" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--accent)"/></marker>
+  <marker id="m10" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--rose)"/></marker></defs>
+  <g direction="ltr">
+  <circle cx="60" cy="130" r="30" fill="var(--sky-soft)" stroke="var(--sky)" stroke-width="2"/><text x="60" y="136" text-anchor="middle" font-size="16" fill="var(--ink)">G</text>
+  <circle cx="180" cy="40" r="30" fill="var(--teal-soft)" stroke="var(--teal)" stroke-width="2"/><text x="180" y="46" text-anchor="middle" font-size="16" fill="var(--ink)">H</text>
+  <circle cx="300" cy="130" r="30" fill="var(--amber-soft)" stroke="var(--amber)" stroke-width="2"/><text x="300" y="136" text-anchor="middle" font-size="16" fill="var(--ink)">K</text>
+  <path d="M84,110 L154,58" stroke="var(--accent)" stroke-width="2" marker-end="url(#m9)"/><text x="108" y="76" font-size="14" fill="var(--accent)">f</text>
+  <path d="M206,58 L276,110" stroke="var(--accent)" stroke-width="2" marker-end="url(#m9)"/><text x="246" y="76" font-size="14" fill="var(--accent)">g</text>
+  <path d="M92,136 L268,136" stroke="var(--rose)" stroke-width="2" marker-end="url(#m10)"/><text x="180" y="158" text-anchor="middle" font-size="14" fill="var(--rose)">g∘f</text>
+  </g>
+</svg>
+<figcaption>شکل ۷. تعدی: اگر $f:G\to H$ و $g:H\to K$ یکریختی باشند، ترکیبشان $gf$ هم یکریختی است.</figcaption>
+</figure>
+
+<div class="box ex"><div class="bt">مثال ۱. $\{1,-1\}\cong\mathbb{Z}_2$</div>
+<p>تابع یک‌به‌یک و پوشای $f:\{1,-1\}\to\mathbb{Z}_2$ با $f(1)=[0]$ و $f(-1)=[1]$ این خاصیت را دارد که به‌ازای هر $a,b$: $f(ab)=f(a)+f(b)$ (همان چهار تساوی بالا). پس $f$ یکریختی است.</p>
+</div>
+
+<div class="box ex"><div class="bt">مثال ۲. اگر $\Omega$ مجموعه‌ای $n$ عضوی باشد، $S_\Omega\cong S_n$</div>
+<p><b>ایده:</b> اعضای $\Omega$ را شماره‌گذاری کن ($\omega_1,\dots,\omega_n$) و به‌جای $\omega_i$ بنویس $i$. هر جایگشت $\Omega$ به جایگشتی از $\{1,\dots,n\}$ تبدیل می‌شود.</p>
+<p><b>اثبات دقیق.</b> چون $\Omega$ $n$ عضوی است، تابع یک‌به‌یک و پوشای $g:\{1,\dots,n\}\to\Omega$ موجود است. تعریف می‌کنیم
+$$f:S_\Omega\to S_n,\qquad f(h)=g^{-1}hg.$$</p>
+<ul>
+<li><i>خوش‌تعریفی:</i> $g^{-1}hg$ ترکیب سه دوسویی $\{1,\dots,n\}\xrightarrow{g}\Omega\xrightarrow{h}\Omega\xrightarrow{g^{-1}}\{1,\dots,n\}$ است؛ پس عضوی از $S_n$ است.</li>
+<li><i>یک‌به‌یک:</i> $f(h)=f(h')\Rightarrow g^{-1}hg=g^{-1}h'g\Rightarrow g(g^{-1}hg)g^{-1}=g(g^{-1}h'g)g^{-1}\Rightarrow h=h'$.</li>
+<li><i>پوشا:</i> برای $\sigma\in S_n$، قرار دهید $h=g\sigma g^{-1}\in S_\Omega$؛ آن‌گاه $f(h)=g^{-1}(g\sigma g^{-1})g=\sigma$.</li>
+<li><i>حفظ عمل:</i> $f(hh')=g^{-1}hh'g=(g^{-1}hg)(g^{-1}h'g)=f(h)f(h')$، چون $gg^{-1}$ همانی $\Omega$ است.</li>
+</ul>
+<p>پس $f$ یکریختی است و $S_\Omega\cong S_n$.</p>
+</div>
+
+<div class="box thm"><div class="bt">گزاره‌ی ۶.۳ (آبلی بودن تحت یکریختی پایاست)</div>
+<p>اگر دو گروه یکریخت باشند و یکی از آن‌ها آبلی باشد، دیگری هم آبلی است.</p>
+<details class="proof"><summary>اثبات</summary><div class="inner">
+<p>فرض کنید $G\cong H$ و $G$ آبلی باشد؛ ثابت می‌کنیم $H$ آبلی است (حالت برعکس با خاصیت تقارنی $\cong$ از همین نتیجه می‌شود). یکریختی‌ای مثل $f:G\to H$ موجود است. فرض کنید $a,b\in H$ دلخواه باشند. از پوشایی $f$، عضوهای $x,y\in G$ هستند که $a=f(x)$ و $b=f(y)$. پس
+$$ab=f(x)f(y)=f(xy)=f(yx)=f(y)f(x)=ba.$$
+بنابراین به‌ازای هر $a,b\in H$، $ab=ba$؛ یعنی $H$ آبلی است.
+<span class="qed">∎</span></p>
+</div></details>
+</div>
+<p><b>تذکر.</b> ویژگی‌هایی از گروه‌ها که تحت یکریختی حفظ می‌شوند (پایا هستند) <b>ویژگی‌های نظریه‌ی گروهی</b> نام دارند: آبلی بودن، تعداد اعضا، «تعداد جواب‌های $x^2=1$»، «وجود عضوی از مرتبه‌ی ۴» و... . ابزار اصلی برای اثبات <b>یکریخت نبودن</b> دو گروه همین است: یک ویژگی نظریه‌ی گروهی پیدا کن که یکی دارد و دیگری ندارد.</p>
+<div class="box ex"><div class="bt">مثال ۳. $Q_8\not\cong\mathbb{Z}_8$ و $D_8\not\cong\mathbb{Z}_8$</div>
+<p>$Q_8$ و $D_8$ ناآبلی‌اند (مثلاً در $Q_8$: $ij=k$ ولی $ji=-k$) ولی $\mathbb{Z}_8$ آبلی است. پس بنابر گزاره‌ی ۶.۳:
+$$Q_8\not\cong\mathbb{Z}_8,\qquad D_8\not\cong\mathbb{Z}_8.$$
+(کتاب گروه تقارن‌های مربع را $D_8$ می‌نامد، چون ۸ عضو دارد؛ در برخی کتاب‌ها همین گروه $D_4$ نامیده می‌شود.) پس دست‌کم دو گروه غیریکریخت از مرتبه‌ی ۸ می‌شناسیم. کتاب بعداً نشان می‌دهد $Q_8\not\cong D_8$ هم برقرار است؛ پیش‌نمایش: در $Q_8$ فقط یک عضو $x$ با $x^2=1,\ x\neq1$ هست ($-1$)، ولی در $D_8$ پنج عضو چنین‌اند (چرخش $180$ درجه و چهار بازتاب). در بخش مسئله‌ها می‌بینیم چرا این «شمارش» تحت یکریختی پایاست.</p>
+</div>
+</section>
+
+<!-- ================= 9 ================= -->
+<section id="s9"><h2><span class="num">۹</span> جعبه‌ابزار اثبات</h2>
+<div class="box tech"><div class="bt">🛠 ابزار ۱: «ضرب کن و خط بزن» برای اثبات تساوی</div>
+<ol>
+<li>تساوی داده‌شده را بنویس و هر دو طرف را <b>از یک سمت</b> در یک عضو (معمولاً وارون) ضرب کن.</li>
+<li>پرانتزها را با شرکت‌پذیری جابه‌جا کن تا $a^{-1}a$ یا $aa^{-1}$ کنار هم قرار بگیرند.</li>
+<li>آن‌ها را به $1$ تبدیل کن و $1$ را حذف کن.</li>
+</ol>
+<p><i>جمله‌ی شروع:</i> «دو طرف تساوی $\ldots$ را از چپ در $a^{-1}$ ضرب می‌کنیم و از شرکت‌پذیری استفاده می‌کنیم.» یا «بنابر قانون حذف از راست (گزاره‌ی ۱.۳) نتیجه می‌گیریم $\ldots$».</p>
+</div>
+<div class="box tech"><div class="bt">🛠 ابزار ۲: «نامزد + یکتایی» برای اثبات اینکه چیزی وارون است</div>
+<ol>
+<li>نامزد را حدس بزن (مثلاً $b^{-1}a^{-1}$ برای $ab$، یا $ab^na^{-1}$ برای …).</li>
+<li>نشان بده حاصل‌ضربش با عضو مورد نظر $1$ است (در گروه یک طرف کافی است).</li>
+<li>بنویس: «چون وارون یکتاست، $\ldots=\ldots$».</li>
+</ol>
+</div>
+<div class="box tech"><div class="bt">🛠 ابزار ۳: «ثابت کنید $G$ آبلی است»</div>
+<ol>
+<li>فرض را برای $a,b$ دلخواه بنویس و دو طرف را <b>باز کن</b>: مثلاً $(ab)^2=abab$.</li>
+<li>از چپ و راست حذف کن تا به $ba=ab$ برسی.</li>
+<li>اگر فرض درباره‌ی $x^2=1$ است، از $x=x^{-1}$ استفاده کن: $ab=(ab)^{-1}=b^{-1}a^{-1}=ba$.</li>
+<li>اگر فرض درباره‌ی توان‌های متوالی است، دو تساویِ پشت‌سرهم را با هم مقایسه کن تا یک عضو «جابه‌جاشونده» بیرون بیاید.</li>
+<li>ترفند جانشانی: فرض برای <b>همه‌ی</b> $a,b$ برقرار است؛ پس می‌توانی به‌جای $a$ مثلاً $ab^{-1}$ بگذاری.</li>
+</ol>
+<p><i>جمله‌ی شروع:</i> «فرض کنید $a,b\in G$ دلخواه باشند. ثابت می‌کنیم $ab=ba$.»</p>
+</div>
+<div class="box tech"><div class="bt">🛠 ابزار ۴: ثابت کردن اینکه یک نیم‌گروه، گروه است</div>
+<ul>
+<li><b>راه ۱ (گزاره‌ی ۲.۳):</b> شرکت‌پذیری + خنثی چپ + وارون چپ (یا هر سه «راست»؛ قاطی نکن!).</li>
+<li><b>راه ۲ (گزاره‌ی ۳.۳):</b> نشان بده $ax=b$ و $ya=b$ همیشه جواب دارند.</li>
+<li><b>راه ۳ (متناهی):</b> اگر $G$ متناهی است و حذف از دو طرف برقرار است، تابع $x\mapsto ax$ یک‌به‌یک است، پس (چون $G$ متناهی است) پوشاست؛ پس $ax=b$ جواب دارد (مسئله‌ی ۸).</li>
+</ul>
+</div>
+<div class="box tech"><div class="bt">🛠 ابزار ۵: اثبات حکم‌های توانی</div>
+<ol>
+<li>اول برای $n\ge 0$ با استقرا (پایه $n=0$ یا $n=1$، گام: $x^{n+1}=x^nx$).</li>
+<li>بعد برای $n<0$ بنویس $n=-m$ با $m>0$ و از $x^{-m}=(x^{-1})^m=(x^m)^{-1}$ استفاده کن.</li>
+</ol>
+</div>
+<div class="box tech"><div class="bt">🛠 ابزار ۶: یکریختی و نایکریختی</div>
+<p><b>برای اثبات $G\cong H$:</b> ۱) تابع $f:G\to H$ را صریح تعریف کن؛ ۲) نشان بده واقعاً به $H$ می‌رود (خوش‌تعریفی)؛ ۳) یک‌به‌یک: $f(x)=f(y)\Rightarrow x=y$؛ ۴) پوشا: برای $h\in H$ یک $x$ با $f(x)=h$ پیدا کن؛ ۵) $f(ab)=f(a)f(b)$.</p>
+<p><b>برای اثبات $G\not\cong H$:</b> یک ویژگی نظریه‌ی گروهی پیدا کن که فقط یکی از آن‌ها دارد: تعداد اعضا، آبلی بودن، تعداد عضوهای $x$ با $x^2=1$، وجود عضوی که همه را با توان‌هایش بسازد و … . <i>جمله‌ی شروع:</i> «فرض کنید برهان خلف، $f:G\to H$ یکریختی باشد.»</p>
+<p><b>دو خاصیت مفید هر یکریختی:</b> $f(1_G)=1_H$ و $f(a^{-1})=f(a)^{-1}$ (اثبات در مسئله‌ی ۹).</p>
+</div>
+</section>
+
+<!-- ================= 10 ================= -->
+<section id="s10"><h2><span class="num">۱۰</span> مسئله‌های حل‌شده</h2>
+
+<div class="problem"><div class="pt">مسئله ۱ <span class="lvl">ساده</span> <span class="tag exam">مسئله‌ی ۱ کتاب</span></div>
+<p>فرض کنید $G$ یک گروه باشد طوری که به‌ازای هر $a,b\in G$، $(ab)^2=a^2b^2$. ثابت کنید $G$ آبلی است. با مثالی نشان دهید اگر $G$ فقط نیم‌گروه فرض شود، حکم لزوماً برقرار نیست.</p>
+<p class="hint">💡 ایده: دو طرف را باز کن: $abab=aabb$؛ از چپ $a$ و از راست $b$ را حذف کن.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step">فرض کنید $a,b\in G$ دلخواه باشند. بنابر فرض و تعریف توان: $(ab)(ab)=(aa)(bb)$، یعنی با شرکت‌پذیری $a(ba)b=a(ab)b$.</div>
+<div class="step">بنابر قانون حذف از چپ (حذف $a$): $(ba)b=(ab)b$.</div>
+<div class="step">بنابر قانون حذف از راست (حذف $b$): $ba=ab$. چون $a,b$ دلخواه بودند، $G$ آبلی است.</div>
+<div class="step"><b>مثال نقض برای نیم‌گروه:</b> روی مجموعه‌ای با دست‌کم دو عضو، مثلاً $\mathbb{R}$، تعریف کنید $ab=b$. دیدیم که این عمل شرکت‌پذیر است، پس نیم‌گروه داریم. برای هر $a,b$: $(ab)^2=(ab)(ab)=ab=b$ و $a^2b^2=(aa)(bb)=ab=b$. پس $(ab)^2=a^2b^2$ همیشه برقرار است، اما $1\cdot 2=2\neq 1=2\cdot 1$؛ یعنی جابه‌جایی برقرار نیست. (مشکل: بدون وارون، حذف ممکن نیست.)</div>
+</div></div></details>
+</div>
+
+<div class="problem"><div class="pt">مسئله ۲ <span class="lvl">ساده</span> <span class="tag exam">مسئله‌ی ۲ کتاب</span></div>
+<p>فرض کنید $G$ یک گروه باشد طوری که به‌ازای هر $a\in G$، $a^2=1$. ثابت کنید $G$ آبلی است.</p>
+<p class="hint">💡 ایده: $a^2=1$ یعنی $a=a^{-1}$؛ این را برای $a$، $b$ و $ab$ به کار ببر.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step">برای هر $x\in G$، $xx=1$؛ پس بنابر یکتایی وارون (یا «یک طرف کافی است»)، $x^{-1}=x$.</div>
+<div class="step">فرض کنید $a,b\in G$ دلخواه باشند. با به‌کار بردن نتیجه‌ی گام ۱ برای $x=ab$، $x=a$ و $x=b$:
+$$ab=(ab)^{-1}=b^{-1}a^{-1}=ba.$$
+(تساوی وسط، گزاره‌ی ۱.۳(۵) است.)</div>
+<div class="step">پس $G$ آبلی است. (مثال: گروه چهارتایی کلاین $V$ و $\mathbb{Z}_2$.)</div>
+</div></div></details>
+</div>
+
+<div class="problem"><div class="pt">مسئله ۳ <span class="lvl mid">متوسط</span> <span class="tag exam">حکم (۲) گزاره‌ی ۴.۳</span></div>
+<p>فرض کنید $G$ گروه باشد، $a\in G$ و $m,n\in\mathbb{Z}$. ثابت کنید $(a^m)^n=a^{mn}$.</p>
+<p class="hint">💡 ایده: اول $n\ge 0$ با استقرا و قانون $a^ma^n=a^{m+n}$، بعد $n<0$ با وارون‌ها.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step"><b>حالت $n\ge 0$، استقرا روی $n$.</b> پایه $n=0$: $(a^m)^0=1=a^0=a^{m\cdot 0}$.</div>
+<div class="step">گام: فرض کنید $(a^m)^n=a^{mn}$. برای عضو دلخواه $g$ و $n\ge 0$ از تعریف داریم $g^{n+1}=g^ng$. پس با $g=a^m$ و گزاره‌ی ۴.۳(۱):
+$$(a^m)^{n+1}=(a^m)^n\,a^m=a^{mn}a^m=a^{mn+m}=a^{m(n+1)}.$$</div>
+<div class="step"><b>یک لم:</b> $(a^m)^{-1}=a^{-m}$، چون $a^ma^{-m}=a^0=1$ و در گروه یک طرف کافی است. همچنین برای هر عضو $g$ و $k>0$، $g^{-k}=(g^{-1})^k$ (این خودِ تعریف توان منفی است).</div>
+<div class="step"><b>حالت $n<0$.</b> قرار دهید $k=-n>0$. آن‌گاه
+$$(a^m)^n=(a^m)^{-k}=\big((a^m)^{-1}\big)^k=(a^{-m})^k=a^{(-m)k}=a^{mn},$$
+که در تساوی یکی مانده به آخر از حالت $n\ge 0$ (با $-m$ به‌جای $m$) استفاده کردیم.</div>
+</div></div></details>
+</div>
+
+<div class="problem"><div class="pt">مسئله ۴ <span class="lvl mid">متوسط</span> <span class="tag exam">مسئله‌ی ۳ کتاب</span></div>
+<p>فرض کنید $G$ گروه باشد و به‌ازای هر $a,b\in G$، تساوی $(ab)^n=a^nb^n$ برای سه عدد صحیح متوالی $n,\ n+1,\ n+2$ برقرار باشد. ثابت کنید $G$ آبلی است. با مثال نشان دهید اگر $G$ نیم‌گروه باشد، یا تساوی فقط برای دو عدد صحیح متوالی برقرار باشد، حکم لزوماً برقرار نیست.</p>
+<p class="hint">💡 ایده: از دو تساوی متوالی نتیجه می‌شود $b^na=ab^n$. دو بار این کار را بکن تا $b^na=ab^n$ و $b^{n+1}a=ab^{n+1}$ به دست آید؛ سپس $b^n$ را حذف کن.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step">فرض کنید $a,b\in G$ دلخواه باشند. برای هر عدد صحیح $k$ داریم $(ab)^{k+1}=(ab)^k(ab)$ (گزاره‌ی ۴.۳). اگر تساوی برای $k$ و $k+1$ برقرار باشد:
+$$a^{k+1}b^{k+1}=(ab)^{k+1}=(ab)^k(ab)=a^kb^k\,ab.$$</div>
+<div class="step">سمت چپ را به‌صورت $a^k\,(a\,b^k)\,b$ و سمت راست را $a^k\,(b^k a)\,b$ بنویسید (گزاره‌ی ۴.۳). با حذف $a^k$ از چپ و $b$ از راست:
+$$ab^k=b^ka.\qquad(\ast)$$</div>
+<div class="step">با $k=n$ (چون تساوی برای $n,n+1$ برقرار است): $ab^n=b^na$. با $k=n+1$ (چون برای $n+1,n+2$ برقرار است): $ab^{n+1}=b^{n+1}a$.</div>
+<div class="step">حالا $b^{n+1}a=b\,(b^na)=b\,(ab^n)=(ba)b^n$ و $ab^{n+1}=(ab)b^n$. از تساوی این دو و حذف $b^n$ از راست: $ba=ab$. پس $G$ آبلی است.</div>
+<div class="step"><b>مثال نقض نیم‌گروهی:</b> نیم‌گروه $xy=y$ روی $\mathbb{R}$. برای هر $n\ge 1$: $(ab)^n=b^n=b$ (چون هر حاصل‌ضرب برابر آخرین عامل است) و $a^nb^n=ab=b$. پس تساوی برای همه‌ی $n$های طبیعی برقرار است، ولی نیم‌گروه جابه‌جایی نیست.</div>
+<div class="step"><b>مثال نقض برای دو عدد متوالی:</b> در <b>هر</b> گروه، تساوی برای $n=0$ و $n=1$ برقرار است: $(ab)^0=1=a^0b^0$ و $(ab)^1=ab=a^1b^1$. پس هر گروه ناآبلی، مثلاً $S_3$، مثال نقض است.</div>
+</div></div></details>
+</div>
+
+<div class="problem"><div class="pt">مسئله ۵ <span class="lvl mid">متوسط</span> <span class="tag exam">مسئله‌ی ۶ کتاب</span></div>
+<p>فرض کنید $G$ گروه باشد و $a,b\in G$. ثابت کنید به‌ازای هر عدد صحیح $n$، $(aba^{-1})^n=ab^na^{-1}$. همچنین ثابت کنید اگر به‌ازای عدد صحیحی مانند $k$، $aba^{-1}=b^k$، آن‌گاه به‌ازای هر عدد طبیعی $n$، $a^nba^{-n}=b^{k^n}$.</p>
+<p class="hint">💡 ایده: در $(aba^{-1})(aba^{-1})$ وسط، $a^{-1}a$ حذف می‌شود. برای $n$ منفی از وارون استفاده کن. (در قسمت دوم $k^n$ برای $n$ منفی لزوماً عدد صحیح نیست؛ برای همین حکم را برای $n$ طبیعی می‌نویسیم.)</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step"><b>$n\ge 0$، استقرا.</b> $n=0$: $(aba^{-1})^0=1=a1a^{-1}=ab^0a^{-1}$. گام:
+$$(aba^{-1})^{n+1}=(aba^{-1})^n(aba^{-1})=(ab^na^{-1})(aba^{-1})=ab^n(a^{-1}a)ba^{-1}=ab^{n+1}a^{-1}.$$</div>
+<div class="step"><b>$n<0$.</b> اول: $(aba^{-1})^{-1}=(a^{-1})^{-1}b^{-1}a^{-1}=ab^{-1}a^{-1}$ (گزاره‌ی ۱.۳). حال با $m=-n>0$ و حالت قبل (برای عضو $b^{-1}$):
+$$(aba^{-1})^n=\big((aba^{-1})^{-1}\big)^m=(ab^{-1}a^{-1})^m=a(b^{-1})^ma^{-1}=ab^{-m}a^{-1}=ab^na^{-1}.$$</div>
+<div class="step"><b>قسمت دوم، استقرا روی $n\ge 1$.</b> پایه: $a^1ba^{-1}=b^k=b^{k^1}$.</div>
+<div class="step">گام: فرض کنید $a^nba^{-n}=b^{k^n}$. آن‌گاه با قسمت اول:
+$$a^{n+1}ba^{-(n+1)}=a\big(a^nba^{-n}\big)a^{-1}=a\,b^{k^n}a^{-1}=(aba^{-1})^{k^n}=(b^k)^{k^n}=b^{k\cdot k^n}=b^{k^{n+1}}.$$
+(از $a^{n+1}=aa^n$ و $a^{-(n+1)}=a^{-n}a^{-1}$ استفاده کردیم که از گزاره‌ی ۴.۳ می‌آیند.)</div>
+</div></div></details>
+</div>
+
+<div class="problem"><div class="pt">مسئله ۶ <span class="lvl mid">متوسط</span> <span class="tag exam">مسئله‌ی ۸ کتاب</span></div>
+<p>فرض کنید $G$ گروه باشد و $a\in G$. ثابت کنید معادله‌ی $x^2ax=a^{-1}$ در $G$ جواب دارد اگر و فقط اگر $a$ توان سوم عضوی از $G$ باشد.</p>
+<p class="hint">💡 ایده: معادله را به شکل $(xa)^3=a$ بازنویسی کن.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step"><b>($\Rightarrow$)</b> فرض کنید $x$ جواب باشد: $x^2ax=a^{-1}$. دو طرف را از راست در $a$ ضرب کنید: $x^2axa=1$، یعنی $x\,(xa)(xa)=1$.</div>
+<div class="step">پس $(xa)(xa)=x^{-1}$ (از چپ در $x^{-1}$ ضرب کردیم). دو طرف را از راست در $xa$ ضرب کنید: $(xa)^3=x^{-1}xa=a$. پس $a=c^3$ با $c=xa\in G$.</div>
+<div class="step"><b>($\Leftarrow$)</b> فرض کنید $a=c^3$. نامزد: $x=c^{-2}$. آن‌گاه با گزاره‌ی ۴.۳:
+$$x^2ax=c^{-4}c^3c^{-2}=c^{-3}=(c^3)^{-1}=a^{-1}.$$
+پس $x=c^{-2}$ جواب است.</div>
+<div class="step"><b>از کجا حدس زدیم؟</b> اگر $a=c^3$ و بخواهیم $(xa)^3=a=c^3$، ساده‌ترین انتخاب $xa=c$ است، یعنی $x=ca^{-1}=c\,c^{-3}=c^{-2}$.</div>
+</div></div></details>
+</div>
+
+<div class="problem"><div class="pt">مسئله ۷ <span class="lvl mid">متوسط</span> <span class="tag exam">مسئله‌ی ۹ کتاب</span></div>
+<p>فرض کنید $G$ یک نیم‌گروه متناهی باشد. ثابت کنید عضوی مانند $e\in G$ هست که $e^2=e$ (یعنی $G$ عضو خودتوان دارد).</p>
+<p class="hint">💡 ایده: توان‌های یک عضو $a$ نمی‌توانند همه متمایز باشند؛ پس از جایی به بعد دوره‌ای می‌شوند. یک توانِ «مضرب دوره» را بردار.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step">عضوی مانند $a\in G$ بردارید ($G$ ناتهی است). توان‌های $a,a^2,a^3,\dots$ همه در $G$ هستند و $G$ متناهی است، پس $i<j$ طبیعی هستند که $a^i=a^j$. قرار دهید $p=j-i\ge 1$؛ پس $a^i=a^{i+p}$.</div>
+<div class="step">برای هر $m\ge i$: با ضرب دو طرف در $a^{m-i}$ (اگر $m>i$) داریم $a^m=a^{m+p}$. با تکرار، $a^m=a^{m+tp}$ برای هر $t\ge 0$ و هر $m\ge i$.</div>
+<div class="step">قرار دهید $m=ip$. چون $p\ge 1$، $m\ge i$. با $t=i$:
+$$a^{ip}=a^{ip+ip}=a^{2ip}=(a^{ip})^2.$$
+(قانون توان طبیعی در نیم‌گروه از فصل ۱.)</div>
+<div class="step">پس $e=a^{ip}$ خودتوان است: $e^2=e$. ∎ (توجه: در گروه، بنابر گزاره‌ی ۱.۳(۱)، این $e$ همان $1$ است؛ پس در یک گروه متناهی هر عضو توانی دارد که $1$ است، یعنی مرتبه‌ی متناهی دارد.)</div>
+</div></div></details>
+</div>
+
+<div class="problem"><div class="pt">مسئله ۸ <span class="lvl mid">متوسط</span> <span class="tag exam">مسئله‌ی ۱۰ کتاب</span></div>
+<p>فرض کنید $G$ یک نیم‌گروه متناهی باشد که قانون‌های حذف از چپ و راست در آن برقرارند. ثابت کنید $G$ گروه است. با مثال نشان دهید بدون شرط متناهی بودن، حکم لزوماً برقرار نیست.</p>
+<p class="hint">💡 ایده: تابع $x\mapsto ax$ از $G$ به $G$ یک‌به‌یک است و $G$ متناهی است، پس پوشاست. سپس گزاره‌ی ۳.۳.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step">فرض کنید $a,b\in G$. تابع $L_a:G\to G$ با $L_a(x)=ax$ را در نظر بگیرید. اگر $L_a(x)=L_a(x')$ یعنی $ax=ax'$، بنابر حذف از چپ $x=x'$. پس $L_a$ یک‌به‌یک است.</div>
+<div class="step">یک تابع یک‌به‌یک از یک مجموعه‌ی <b>متناهی</b> به خودش، پوشا هم هست (تصویر آن $|G|$ عضو متمایز دارد، پس کل $G$ است). پس $x\in G$ با $ax=L_a(x)=b$ وجود دارد.</div>
+<div class="step">به همین شکل با $R_a(y)=ya$ و حذف از راست، معادله‌ی $ya=b$ جواب دارد.</div>
+<div class="step">بنابر گزاره‌ی ۳.۳، $G$ گروه است.</div>
+<div class="step"><b>مثال نقض نامتناهی:</b> $\mathbb{N}=\{1,2,3,\dots\}$ با جمع معمولی. جمع شرکت‌پذیر است و حذف از دو طرف برقرار است ($a+b=a+c\Rightarrow b=c$)، ولی عضو خنثی ندارد (چون $0\notin\mathbb{N}$)؛ پس گروه نیست. در اینجا $x\mapsto 1+x$ یک‌به‌یک است اما پوشا نیست ($1$ در تصویر نیست).</div>
+</div></div></details>
+</div>
+
+<div class="problem"><div class="pt">مسئله ۹ <span class="lvl mid">متوسط</span> <span class="tag exam">تکمیلی: نایکریختی</span></div>
+<p>(الف) اگر $f:G\to H$ یکریختی باشد، ثابت کنید $f(1_G)=1_H$ و برای هر $a$، $f(a^{-1})=f(a)^{-1}$. (ب) ثابت کنید $\mathbb{Z}_4\not\cong V$، که $V=\{1,a,b,c\}$ گروه چهارتایی کلاین است (هر عضو در خودش $1$ می‌شود).</p>
+<p class="hint">💡 ایده: (الف) $f(1)f(1)=f(1\cdot1)=f(1)$ و گزاره‌ی ۱.۳(۱). (ب) در $V$ هر عضو $x$ در $x^2=1$ صدق می‌کند؛ این ویژگی را با $f$ به $\mathbb{Z}_4$ منتقل کن.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step"><b>(الف)</b> $f(1_G)f(1_G)=f(1_G1_G)=f(1_G)$. پس $f(1_G)$ در $H$ خودتوان است و بنابر گزاره‌ی ۱.۳(۱)، $f(1_G)=1_H$.</div>
+<div class="step">$f(a)f(a^{-1})=f(aa^{-1})=f(1_G)=1_H$. چون در گروه یک طرف کافی است، $f(a^{-1})=f(a)^{-1}$.</div>
+<div class="step"><b>(ب)</b> برهان خلف: فرض کنید $f:V\to\mathbb{Z}_4$ یکریختی باشد (به خاطر تقارن، جهت مهم نیست). برای هر $x\in V$: $x^2=1$، پس $f(x)+f(x)=f(x^2)=f(1)=[0]$.</div>
+<div class="step">چون $f$ پوشاست، $[1]=f(x)$ برای یک $x\in V$؛ پس $[1]+[1]=[0]$، یعنی $[2]=[0]$ در $\mathbb{Z}_4$؛ تناقض. پس $\mathbb{Z}_4\not\cong V$، هرچند هر دو آبلی و چهارعضوی‌اند.</div>
+<div class="step"><b>درس کلی:</b> «تعداد جواب‌های $x^2=1$» تحت یکریختی پایاست: $f$ جواب‌های $x^2=1$ در $G$ را یک‌به‌یک و پوشا به جواب‌های $y^2=1$ در $H$ می‌برد (چون $f(x)^2=f(x^2)$ و $f(1)=1$). همین استدلال نشان می‌دهد $Q_8\not\cong D_8$ (یک جوابِ نابدیهی در برابر پنج جواب).</div>
+</div></div></details>
+</div>
+
+<div class="problem"><div class="pt">مسئله ۱۰ <span class="lvl hard">سخت</span> <span class="tag exam">مسئله‌ی ۱۴ کتاب</span></div>
+<p>فرض کنید $G$ یک تکوار باشد (نیم‌گروه با خنثی $1$) طوری که به‌ازای هر $a\in G$، عضوی مانند $a'\in G$ هست که $aa'=1$ <b>یا</b> $a'a=1$. ثابت کنید $G$ گروه است.</p>
+<p class="hint">💡 ایده: اگر $aa'=1$، آن‌گاه $e=a'a$ خودتوان است. یک خودتوانی که وارونی یک‌طرفه دارد، باید $1$ باشد.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step"><b>لم:</b> اگر $e\in G$ خودتوان باشد ($e^2=e$)، آن‌گاه $e=1$. اثبات: بنابر فرض، $e'$ هست که $ee'=1$ یا $e'e=1$. اگر $ee'=1$: $e=e1=e(ee')=(ee)e'=ee'=1$. اگر $e'e=1$: $e=1e=(e'e)e=e'(ee)=e'e=1$.</div>
+<div class="step">فرض کنید $a\in G$ دلخواه و $a'$ عضو داده‌شده باشد. <b>حالت ۱: $aa'=1$.</b> قرار دهید $e=a'a$. آن‌گاه $e^2=a'(aa')a=a'1a=a'a=e$، پس بنابر لم $a'a=1$.</div>
+<div class="step"><b>حالت ۲: $a'a=1$.</b> قرار دهید $e=aa'$. آن‌گاه $e^2=a(a'a)a'=aa'=e$، پس $aa'=1$.</div>
+<div class="step">در هر دو حالت $aa'=a'a=1$؛ یعنی هر عضو وارون دوطرفه دارد. همراه با شرکت‌پذیری و خنثی، $G$ گروه است.</div>
+</div></div></details>
+</div>
+</section>
+
+<!-- ================= 11 ================= -->
+<section id="s11"><h2><span class="num">۱۱</span> دام‌های رایج</h2>
+<div class="box warn"><div class="bt">⚠️ اشتباه‌هایی که در برگه‌ی امتحان زیاد دیده می‌شود</div>
+<ul>
+<li><b>حذف ضربدری:</b> از $ab=ca$ نتیجه گرفتن $b=c$. فقط وقتی $a$ در <b>یک سمت</b> هر دو طرف باشد می‌توان حذف کرد.</li>
+<li><b>$(ab)^{-1}=a^{-1}b^{-1}$ نوشتن.</b> درستش $b^{-1}a^{-1}$ است. همین‌طور $(ab)^n\neq a^nb^n$ در حالت کلی.</li>
+<li><b>«تقسیم» در گروه ناآبلی:</b> نوشتن $x=\frac{b}{a}$ برای $ax=b$. جواب $a^{-1}b$ است، نه $ba^{-1}$.</li>
+<li><b>استفاده از حذف در نیم‌گروه یا تکوار:</b> قانون حذف از وجود وارون می‌آید؛ در $(\mathbb{Z}_6,\cdot)$ برقرار نیست.</li>
+<li><b>قاطی کردن چپ و راست در گزاره‌ی ۲.۳:</b> «خنثی چپ + وارون راست» گروه نمی‌دهد (مثال $ab=b$).</li>
+<li><b>استفاده از $a1=a$ پیش از اثباتش:</b> در مسئله‌هایی که فقط خنثی چپ داده شده، $a1$ را نمی‌شود به $a$ تبدیل کرد.</li>
+<li><b>نتیجه گرفتن $m=n$ از $a^m=a^n$:</b> فقط نتیجه می‌شود $a^{m-n}=1$.</li>
+<li><b>فراموش کردن پوشایی یا یک‌به‌یکی در اثبات یکریختی:</b> حفظ عمل به‌تنهایی کافی نیست (تابع ثابت $f(x)=1$ عمل را حفظ می‌کند ولی یکریختی نیست).</li>
+<li><b>اثبات یکریخت نبودن با «این تابع خاص کار نمی‌کند»:</b> باید نشان دهی <b>هیچ</b> یکریختی‌ای وجود ندارد؛ با یک ویژگی پایا یا برهان خلف روی یک $f$ دلخواه.</li>
+<li><b>در گروه جمعی، $a^{-1}$ نوشتن به‌جای $-a$ و $a^n$ به‌جای $na$.</b> نماد را با عمل گروه هماهنگ کن.</li>
+</ul>
+</div>
+</section>
+
+<!-- ================= 12 ================= -->
+<section id="s12"><h2><span class="num">۱۲</span> تمرین تشریحی</h2>
+<p>باقی مسئله‌های فصل و چند تمرین تکمیلی. اول خودت تلاش کن؛ بعد راهنما و در آخر راه‌حل کامل را باز کن.</p>
+
+<div class="problem"><div class="pt">تمرین ۱ <span class="lvl">ساده</span> <span class="tag">تکمیلی</span></div>
+<p>ثابت کنید تابع $f:(\mathbb{R},+)\to(\mathbb{R}^{+},\cdot)$ با $f(x)=e^x$ یک یکریختی است ($\mathbb{R}^+$ اعداد حقیقی مثبت با ضرب).</p>
+<details><summary>راهنما</summary><div class="inner"><p>دستور ابزار ۶: خوش‌تعریفی، یک‌به‌یکی (تابع اکیداً صعودی)، پوشایی ($\ln$)، و $e^{x+y}=e^xe^y$.</p></div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+<p>برای هر $x\in\mathbb{R}$، $e^x>0$؛ پس $f$ به $\mathbb{R}^+$ می‌رود. اگر $e^x=e^y$، با گرفتن $\ln$ از دو طرف $x=y$؛ پس یک‌به‌یک است. برای $y>0$، $x=\ln y\in\mathbb{R}$ و $f(x)=y$؛ پس پوشاست. و $f(x+y)=e^{x+y}=e^xe^y=f(x)f(y)$. پس $f$ یکریختی است و $(\mathbb{R},+)\cong(\mathbb{R}^+,\cdot)$. (معنای شهودی: لگاریتم، ضرب را به جمع «ترجمه» می‌کند.)</p>
+</div></details>
+</div>
+
+<div class="problem"><div class="pt">تمرین ۲ <span class="lvl mid">متوسط</span> <span class="tag exam">مسئله‌ی ۱۱ کتاب</span></div>
+<p>فرض کنید $G$ یک نیم‌گروه متناهی باشد که در آن <b>قانون حذف ضربدری</b> برقرار است: به‌ازای هر $a,b,c\in G$، از $ab=bc$ نتیجه شود $a=c$. ثابت کنید $G$ یک گروه آبلی است.</p>
+<details><summary>راهنما</summary><div class="inner"><p>شرکت‌پذیری $(ab)a=a(ba)$ را به شکل «$xy=yz$» با $x=ab$، $y=a$، $z=ba$ ببین؛ جابه‌جایی به دست می‌آید. بعد حذف معمولی را از حذف ضربدری و جابه‌جایی بیرون بکش و از مسئله‌ی ۸ (مسئله‌ی ۱۰ کتاب) استفاده کن.</p></div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+<p><b>جابه‌جایی.</b> فرض کنید $a,b\in G$. بنابر شرکت‌پذیری $(ab)a=a(ba)$. با $x=ab$، $y=a$، $z=ba$ این تساوی به شکل $xy=yz$ است؛ پس بنابر حذف ضربدری $x=z$، یعنی $ab=ba$.</p>
+<p><b>حذف از چپ.</b> اگر $ab=ac$، چون $ab=ba$، داریم $ba=ac$. این به شکل $xy=yz$ با $x=b$، $y=a$، $z=c$ است؛ پس $b=c$.</p>
+<p><b>حذف از راست.</b> اگر $ba=ca$، با جابه‌جایی $ab=ac$ و از قسمت قبل $b=c$.</p>
+<p>پس $G$ نیم‌گروهی متناهی با حذف از دو طرف است و بنابر مسئله‌ی ۸ (مسئله‌ی ۱۰ کتاب) گروه است؛ و آبلی است چون جابه‌جایی را ثابت کردیم.</p>
+</div></details>
+</div>
+
+<div class="problem"><div class="pt">تمرین ۳ <span class="lvl hard">سخت</span> <span class="tag exam">مسئله‌ی ۴ کتاب</span></div>
+<p>فرض کنید $G$ گروهی باشد که در آن، به‌ازای هر $x\in G$، $x^2=1$ ایجاب کند $x=1$. ثابت کنید اگر به‌ازای هر $a,b\in G$، $(ab)^2=(ba)^2$، آن‌گاه $G$ آبلی است. با مثال نشان دهید بدون شرط «$x^2=1\Rightarrow x=1$» حکم لزوماً برقرار نیست.</p>
+<details><summary>راهنما</summary><div class="inner"><p>(۱) در فرض به‌جای $a$ بگذار $ab^{-1}$ و نتیجه بگیر هر مربع $a^2$ با همه جابه‌جا می‌شود. (۲) نشان بده $w=aba^{-1}b^{-1}$ برابر $(ab)^2a^{-2}b^{-2}$ است و $w^{-1}=bab^{-1}a^{-1}=(ba)^2b^{-2}a^{-2}$. (۳) نتیجه بگیر $w=w^{-1}$، یعنی $w^2=1$. مثال نقض: $Q_8$.</p></div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+<p><b>گام ۱: مربع‌ها مرکزی‌اند.</b> فرض برای همه‌ی زوج‌ها برقرار است؛ آن را برای زوج $(ab^{-1},\,b)$ بنویسید:
+$$(ab^{-1}b)^2=(b\,ab^{-1})^2\ \Rightarrow\ a^2=b\,a^2\,b^{-1}$$
+(سمت راست با مسئله‌ی ۵: $(bab^{-1})^2=ba^2b^{-1}$). پس $a^2b=ba^2$ برای هر $a,b$. در نتیجه $a^{-2}=(a^2)^{-1}$ هم با همه جابه‌جا می‌شود (از $a^2b=ba^2$ با ضرب از دو طرف در $a^{-2}$: $ba^{-2}=a^{-2}b$).</p>
+<p><b>گام ۲.</b> قرار دهید $w=aba^{-1}b^{-1}$. چون $a^{-2}$ با $b$ جابه‌جا می‌شود:
+$$(ab)^2a^{-2}b^{-2}=ab\,a\,(b\,a^{-2})\,b^{-2}=ab\,a\,a^{-2}\,b\,b^{-2}=aba^{-1}b^{-1}=w.$$
+به همین شکل (با جابه‌جا کردن نقش $a$ و $b$): $(ba)^2b^{-2}a^{-2}=bab^{-1}a^{-1}$.</p>
+<p><b>گام ۳.</b> چون $(ab)^2=(ba)^2$ و $a^{-2}b^{-2}=b^{-2}a^{-2}$ (مربع‌ها مرکزی‌اند):
+$$w=(ab)^2a^{-2}b^{-2}=(ba)^2b^{-2}a^{-2}=bab^{-1}a^{-1}.$$
+اما بنابر گزاره‌ی ۱.۳(۵)، $w^{-1}=(aba^{-1}b^{-1})^{-1}=bab^{-1}a^{-1}$. پس $w=w^{-1}$، یعنی $w^2=1$.</p>
+<p><b>گام ۴.</b> بنابر شرط مسئله $w=1$، یعنی $aba^{-1}b^{-1}=1$ و با ضرب از راست در $ba$: $ab=ba$. پس $G$ آبلی است.</p>
+<p><b>مثال نقض:</b> $Q_8=\{\pm1,\pm i,\pm j,\pm k\}$. در $Q_8$ مربع هر عضو $\pm 1$ است: $x^2=1$ برای $x=\pm1$ و $x^2=-1$ برای بقیه. چون $ba=a^{-1}(ab)a$ مزدوج $ab$ است و $(ba)^2=a^{-1}(ab)^2a$، و $(ab)^2\in\{1,-1\}$ با همه جابه‌جا می‌شود، داریم $(ba)^2=(ab)^2$ برای هر $a,b$. ولی $Q_8$ آبلی نیست ($ij=k\neq -k=ji$). در اینجا شرط برقرار نیست چون $(-1)^2=1$ ولی $-1\neq 1$.</p>
+</div></details>
+</div>
+
+<div class="problem"><div class="pt">تمرین ۴ <span class="lvl hard">سخت</span> <span class="tag exam">مسئله‌ی ۵ کتاب</span></div>
+<p>فرض کنید $G$ گروه باشد و $m,n$ دو عدد طبیعی نسبت به هم اول. ثابت کنید اگر به‌ازای هر $a,b\in G$، $a^mb^m=b^ma^m$ و $a^nb^n=b^na^n$، آن‌گاه $G$ آبلی است.</p>
+<details><summary>راهنما</summary><div class="inner"><p>اعداد صحیح $r,s$ با $rm+sn=1$ بردار؛ پس هر $g$ برابر $(g^r)^m(g^s)^n$ است. (۱) نشان بده $a^{mn}$ با همه جابه‌جا می‌شود. (۲) برای $x=a^m$ و $y=b^n$، جابه‌جاگر $c=xyx^{-1}y^{-1}$ را در نظر بگیر و نشان بده با $x$ و $y$ جابه‌جا می‌شود. (۳) نشان بده $c^n=1$ و $c^m=1$، پس $c=1$.</p></div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+<p><b>مقدمه.</b> چون $\gcd(m,n)=1$، اعداد صحیح $r,s$ هستند که $rm+sn=1$. پس برای هر $g\in G$:
+$$g=g^{rm+sn}=(g^r)^m\,(g^s)^n.\qquad(\dagger)$$
+یعنی هر عضو، حاصل‌ضرب یک «توان $m$ اُم» و یک «توان $n$ اُم» است. فرض مسئله می‌گوید هر دو توان $m$ اُم با هم جابه‌جا می‌شوند و هر دو توان $n$ اُم با هم.</p>
+<p><b>گام ۱: $a^{mn}$ مرکزی است.</b> $a^{mn}=(a^n)^m$ توان $m$ اُم است، پس با همه‌ی توان‌های $m$ اُم جابه‌جا می‌شود؛ و $a^{mn}=(a^m)^n$ توان $n$ اُم است، پس با همه‌ی توان‌های $n$ اُم جابه‌جا می‌شود. بنابر $(\dagger)$ هر $g$ حاصل‌ضرب یکی از هر نوع است؛ پس $a^{mn}$ با هر $g$ جابه‌جا می‌شود.</p>
+<p><b>گام ۲.</b> $a,b$ را ثابت بگیرید و $x=a^m$، $y=b^n$ و $c=xyx^{-1}y^{-1}$.</p>
+<ul>
+<li>$yxy^{-1}=(b^nab^{-n})^m$ (مسئله‌ی ۵) توان $m$ اُم است، پس با $x$ جابه‌جا می‌شود. در نتیجه $x$ با $c^{-1}=yxy^{-1}x^{-1}$ جابه‌جا می‌شود، و بنابراین با $c$.</li>
+<li>$xyx^{-1}=(a^mba^{-m})^n$ توان $n$ اُم است، پس با $y$ جابه‌جا می‌شود؛ در نتیجه $y$ با $c=(xyx^{-1})y^{-1}$ جابه‌جا می‌شود.</li>
+</ul>
+<p><b>گام ۳: یک اتحاد.</b> چون $c$ با $x$ و $y$ جابه‌جا می‌شود، برای هر $k\ge1$:
+$$x^kyx^{-k}y^{-1}=c^k,\qquad xy^kx^{-1}y^{-k}=c^k.$$
+استقرا برای اولی: $x^{k+1}yx^{-(k+1)}y^{-1}=x\,(x^kyx^{-k}y^{-1})\,yx^{-1}y^{-1}=x\,c^k\,yx^{-1}y^{-1}=c^k\,xyx^{-1}y^{-1}=c^{k+1}$. برای دومی: $xy^{k+1}x^{-1}y^{-(k+1)}=(xy^kx^{-1})(xyx^{-1}y^{-1})y^{-k}=(xy^kx^{-1})\,c\,y^{-k}=(xy^kx^{-1}y^{-k})\,c=c^{k+1}$.</p>
+<p><b>گام ۴.</b> $x^n=a^{mn}$ مرکزی است، پس $c^n=x^nyx^{-n}y^{-1}=yy^{-1}=1$. همچنین $y^m=b^{nm}$ مرکزی است، پس $c^m=xy^mx^{-1}y^{-m}=1$. بنابراین $c=c^{rm+sn}=(c^m)^r(c^n)^s=1$، یعنی $a^mb^n=b^na^m$.</p>
+<p><b>گام ۵.</b> پس هر توان $m$ اُم با هر توان $n$ اُم هم جابه‌جا می‌شود. با فرض، توان‌های $m$ اُم با هم و توان‌های $n$ اُم با هم جابه‌جا می‌شوند. بنابر $(\dagger)$، هر دو عضو $g=(g^r)^m(g^s)^n$ و $h=(h^r)^m(h^s)^n$ حاصل‌ضرب عضوهایی‌اند که دوبه‌دو جابه‌جا می‌شوند؛ پس $gh=hg$. بنابراین $G$ آبلی است.</p>
+</div></details>
+</div>
+
+<div class="problem"><div class="pt">تمرین ۵ <span class="lvl hard">سخت</span> <span class="tag exam">مسئله‌ی ۷ کتاب</span></div>
+<p>فرض کنید $G$ گروه باشد و $a,b\in G$. ثابت کنید اگر $ab^2=b^3a$ و $ba^2=a^3b$، آن‌گاه $a=b=1$. آیا می‌توانید این حکم را تعمیم دهید؟</p>
+<details><summary>راهنما</summary><div class="inner"><p>فرض‌ها را به شکل مزدوج بنویس: $ab^2a^{-1}=b^3$ و $ba^2b^{-1}=a^3$. از مسئله‌ی ۵ برای حساب $ab^{2k}a^{-1}=b^{3k}$ استفاده کن. نشان بده $a$ با $b^9$ جابه‌جا می‌شود، سپس $aba^{-1}=b^{-3}$ و از آنجا $b^9=1$، $b^3=1$، $b=1$.</p></div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+<p>فرض‌ها: (A) $ab^2a^{-1}=b^3$ و (B) $ba^2b^{-1}=a^3$. بنابر مسئله‌ی ۵، $a\,b^{2k}a^{-1}=(ab^2a^{-1})^k=b^{3k}$ برای هر عدد صحیح $k$.</p>
+<p><b>گام ۱.</b> $ab^4a^{-1}=b^6$ و $ab^6a^{-1}=b^9$؛ پس $a^2b^4a^{-2}=a(ab^4a^{-1})a^{-1}=ab^6a^{-1}=b^9$.</p>
+<p><b>گام ۲.</b> از (B): $a^2=b^{-1}a^3b$ و $a^{-2}=b^{-1}a^{-3}b$. پس
+$$b^9=a^2b^4a^{-2}=b^{-1}a^3b\,b^4\,b^{-1}a^{-3}b=b^{-1}\big(a^3b^4a^{-3}\big)b.$$
+اما $a^3b^4a^{-3}=a(a^2b^4a^{-2})a^{-1}=ab^9a^{-1}$. پس $b^9=b^{-1}(ab^9a^{-1})b$ و با مزدوج کردن با $b$: $ab^9a^{-1}=bb^9b^{-1}=b^9$.</p>
+<p><b>گام ۳.</b> $aba^{-1}=(ab^9a^{-1})(ab^{-8}a^{-1})=b^9\cdot b^{-12}=b^{-3}$ (چون $ab^{-8}a^{-1}=b^{3\cdot(-4)}$).</p>
+<p><b>گام ۴.</b> پس $ab^2a^{-1}=(aba^{-1})^2=b^{-6}$. با (A): $b^{-6}=b^3$، یعنی $b^9=1$. سپس $ab^3a^{-1}=(b^{-3})^3=b^{-9}=1$؛ پس $b^3=a^{-1}1a=1$. در نتیجه $aba^{-1}=b^{-3}=1$ و بنابراین $b=1$.</p>
+<p><b>گام ۵.</b> با $b=1$، (B) می‌شود $a^2=a^3$ و با حذف $a^2$: $a=1$.</p>
+<p><b>تعمیم؟</b> پرسش طبیعی این است که برای نماهای دیگر، مثلاً $ab^k=b^{k+1}a$ و $ba^k=a^{k+1}b$، هم نتیجه بگیریم $a=b=1$. حالت $k=1$ ساده است: از $ab=b^2a$ و $ba=a^2b$ داریم $ab=b(ba)=ba^2b$، و با حذف $b$ از راست $a=ba^2$، پس $ba=1$ یعنی $b=a^{-1}$؛ سپس $1=ab=b^2a=a^{-1}$ و $a=b=1$. حالت کلی را به‌عنوان کاوش رها می‌کنیم.</p>
+</div></details>
+</div>
+
+<div class="problem"><div class="pt">تمرین ۶ <span class="lvl hard">سخت</span> <span class="tag exam">مسئله‌ی ۱۲ کتاب</span></div>
+<p>فرض کنید $G$ یک نیم‌گروه باشد طوری که به‌ازای هر $a\in G$، عضو <b>منحصربه‌فرد</b> $b\in G$ موجود باشد که $aba=a$. ثابت کنید $G$ گروه است.</p>
+<details><summary>راهنما</summary><div class="inner"><p>«همدمِ» $a$ را عضو یکتای $b$ با $aba=a$ بنامیم. (۱) همدم هر خودتوان $g$ خودش است. (۲) برای خودتوان $e$ و هر $x$، اگر $y$ همدم $ex$ باشد، نشان بده $xy=e$؛ به‌طور مشابه $y'x=e$. (۳) نتیجه بگیر فقط یک خودتوان هست. (۴) برای هر $a$ با همدم $b$، $ab$ و $ba$ خودتوان‌اند.</p></div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+<p>برای هر $a$، عضو یکتای $b$ با $aba=a$ را همدم $a$ بنامیم.</p>
+<p><b>(۱) همدم خودتوان.</b> اگر $g^2=g$ آن‌گاه $ggg=g$؛ پس همدم $g$ خودِ $g$ است: <i>اگر $gcg=g$ آن‌گاه $c=g$.</i></p>
+<p><b>(۲) خودتوان وجود دارد.</b> برای هر $a$ با همدم $b$: $(ab)^2=(aba)b=ab$؛ پس $ab$ خودتوان است. به همین شکل $ba$.</p>
+<p><b>(۳) لم اصلی.</b> فرض کنید $e$ خودتوان و $x\in G$ دلخواه، و $y$ همدم $ex$ باشد: $(ex)y(ex)=ex$.</p>
+<ul>
+<li>$(ex)(ye)(ex)=exy\,(ee)\,x=exyex=ex$؛ پس $ye$ هم در تعریف همدم $ex$ صدق می‌کند و از یکتایی $ye=y$.</li>
+<li>قرار دهید $g=exy$. آن‌گاه $g^2=(exyex)y=exy=g$ و $ge=exye=exy=g$. پس $geg=gg=g$؛ بنابر (۱)، $e=g$، یعنی $exy=e$.</li>
+<li>پس $e(xy)e=(exy)e=ee=e$ و بنابر (۱) (همدم $e$ خودِ $e$ است): $xy=e$.</li>
+</ul>
+<p>به‌طور قرینه (با همدم $y'$ برای $xe$) به دست می‌آید $y'x=e$. خلاصه: <i>برای هر خودتوان $e$ و هر $x$، عضوهای $y,y'$ هستند که $xy=e$ و $y'x=e$.</i></p>
+<p><b>(۴) یکتایی خودتوان.</b> فرض کنید $e,f$ خودتوان باشند. لم را با $x=f$ به کار ببرید: $fy=e$ و $y'f=e$. پس $fe=f(fy)=fy=e$ و $ef=(y'f)f=y'f=e$. با جابه‌جا کردن نقش $e$ و $f$: $ef=fe=f$. پس $e=f$.</p>
+<p><b>(۵) پایان.</b> فرض کنید $e$ تنها خودتوان باشد (بنابر (۲) وجود دارد). برای هر $a$ با همدم $b$، $ab$ و $ba$ خودتوان‌اند؛ پس $ab=ba=e$. آن‌گاه $ea=(ab)a=a$ و $ae=a(ba)=a$. پس $e$ خنثی است و $b$ وارون $a$ است. بنابراین $G$ گروه است.</p>
+</div></details>
+</div>
+
+<div class="problem"><div class="pt">تمرین ۷ <span class="lvl hard">سخت</span> <span class="tag exam">مسئله‌ی ۱۳ کتاب</span></div>
+<p>نیم‌گروه $G$ را <b>منظم</b> می‌نامیم هرگاه به‌ازای هر $a\in G$، عضوی مانند $b\in G$ باشد که $aba=a$. ثابت کنید اگر $G$ دست‌کم سه عضو داشته باشد و $x\in G$ موجود باشد که $G\setminus\{x\}$ (با همان عمل) گروه باشد، آن‌گاه $G$ منظم است اگر و فقط اگر $x^2=x$.</p>
+<details><summary>راهنما</summary><div class="inner"><p>$H=G\setminus\{x\}$ و خنثی آن را $e$ بنامید (توجه: معلوم نیست $ex=x$). جهت ($\Leftarrow$) ساده است. برای ($\Rightarrow$) با $xbx=x$ دو حالت $b=x$ و $b\in H$ را بررسی کنید؛ از اینکه تنها خودتوان یک گروه خنثی آن است و از $|H|\ge2$ استفاده کنید.</p></div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+<p>قرار دهید $H=G\setminus\{x\}$ که با عمل $G$ گروه است؛ خنثی‌اش را $e$ بنامید. $|H|\ge 2$. یادآوری: در گروه $H$ تنها خودتوان $e$ است (گزاره‌ی ۱.۳(۱)).</p>
+<p><b>($\Leftarrow$)</b> اگر $x^2=x$: برای $a\in H$، $b=a^{-1}$ (وارون در $H$) می‌دهد $aba=a$؛ و برای $x$، $xxx=x$. پس $G$ منظم است.</p>
+<p><b>($\Rightarrow$)</b> فرض کنید $G$ منظم باشد و $b$ عضوی با $xbx=x$. برهان خلف: فرض کنید $x^2\neq x$.</p>
+<p><b>حالت ۱: $b\in H$.</b> $p=xb$ خودتوان است: $p^2=(xbx)b=xb=p$. اگر $p=x$ آن‌گاه $x=xbx=px=xx$، خلاف فرض؛ پس $p\in H$ و چون خودتوان است، $xb=e$. به همین شکل $q=bx$ خودتوان است و اگر $q=x$ آن‌گاه $x=x(bx)=xx$؛ پس $bx=e$. حالا $x=xbx=ex$ و $x=x(bx)=xe$. پس اگر $b^{-1}$ وارون $b$ در $H$ باشد:
+$$x=xe=x(bb^{-1})=(xb)b^{-1}=eb^{-1}=b^{-1}\in H,$$
+تناقض.</p>
+<p><b>حالت ۲: $b=x$.</b> پس $x^3=x$. چون $x^2\neq x$، $h=x^2\in H$. داریم $h^2=x^4=x^3x=x^2=h$، پس $h=e$؛ یعنی $x^2=e$، و $xe=x^3=x$، $ex=x$. حالا برای $g\in H$: اگر $gx\in H$ آن‌گاه $x=ex=(g^{-1}g)x=g^{-1}(gx)\in H$، تناقض؛ پس $gx=x$. در نتیجه
+$$g=ge=g(xx)=(gx)x=xx=e.$$
+پس هر عضو $H$ برابر $e$ است و $|H|=1$، که با $|G|\ge 3$ تناقض دارد.</p>
+<p>در هر دو حالت تناقض شد؛ پس $x^2=x$.</p>
+<p><b>چرا شرط $|G|\ge3$ لازم است؟</b> $G=\{1,-1\}$ با ضرب و $x=-1$: $G\setminus\{x\}=\{1\}$ گروه است، $G$ منظم است (چون گروه است)، ولی $x^2=1\neq x$.</p>
+</div></details>
+</div>
+
+<div class="problem"><div class="pt">تمرین ۸ <span class="lvl mid">متوسط</span> <span class="tag">تکمیلی</span></div>
+<p>روی $G=\mathbb{R}\setminus\{-1\}$ عمل $a\ast b=a+b+ab$ را تعریف کنید. ثابت کنید $(G,\ast)$ گروه است و تابع $f(x)=x+1$ یکریختی‌ای از $(G,\ast)$ به $(\mathbb{R}\setminus\{0\},\cdot)$ است.</p>
+<details><summary>راهنما</summary><div class="inner"><p>اتحاد کلیدی: $1+a\ast b=(1+a)(1+b)$. از آن هم بسته بودن و هم حفظ عمل بیرون می‌آید؛ گروه بودن را هم می‌توانی از طریق همین $f$ به دست آوری یا مستقیم بررسی کنی.</p></div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+<p><b>اتحاد:</b> $1+(a+b+ab)=(1+a)(1+b)$. </p>
+<p><b>بسته بودن:</b> اگر $a,b\neq-1$ آن‌گاه $1+a\neq0$ و $1+b\neq0$؛ پس $1+a\ast b\neq 0$، یعنی $a\ast b\neq -1$.</p>
+<p><b>شرکت‌پذیری:</b> $1+(a\ast b)\ast c=(1+a\ast b)(1+c)=(1+a)(1+b)(1+c)$ و به همین شکل $1+a\ast(b\ast c)=(1+a)(1+b)(1+c)$. پس دو طرف برابرند.</p>
+<p><b>خنثی:</b> $a\ast 0=a+0+0=a$ و $0\ast a=a$.</p>
+<p><b>وارون:</b> $a\ast b=0\iff(1+a)(1+b)=1\iff b=\frac{1}{1+a}-1=\frac{-a}{1+a}$، که $\neq-1$ است. و چون عمل جابه‌جایی است، از دو طرف کار می‌کند.</p>
+<p><b>یکریختی:</b> $f(x)=x+1$ از $G$ به $\mathbb{R}\setminus\{0\}$ می‌رود، یک‌به‌یک است، و پوشاست ($y\neq0$ تصویر $y-1\neq-1$ است). و $f(a\ast b)=1+a\ast b=(1+a)(1+b)=f(a)f(b)$.</p>
+</div></details>
+</div>
+</section>
+
+<!-- ================= 13 ================= -->
+<section id="s13"><h2><span class="num">۱۳</span> خلاصه</h2>
+<div class="box recap"><div class="bt">📌 آنچه باید در ذهنت بماند</div>
+<ul>
+<li>خنثی و وارون یکتا هستند؛ پس «وارون» یک عضو مشخص است و برای اثبات $y=x^{-1}$ کافی است $xy=1$ (در گروه).</li>
+<li><b>گزاره‌ی ۱.۳:</b> $a^2=a\Rightarrow a=1$؛ حذف از چپ و راست؛ $(a^{-1})^{-1}=a$؛ $(ab)^{-1}=b^{-1}a^{-1}$؛ $ax=b$ و $ya=b$ جواب یکتای $a^{-1}b$ و $ba^{-1}$ دارند.</li>
+<li><b>گزاره‌ی ۲.۳:</b> نیم‌گروه + خنثی چپ + وارون چپ ⇐ گروه (چپ و راست را قاطی نکن؛ مثال $ab=b$).</li>
+<li><b>گزاره‌ی ۳.۳:</b> نیم‌گروهی که در آن $ax=b$ و $ya=b$ همیشه جواب دارند، گروه است.</li>
+<li><b>توان‌ها:</b> $a^0=1$، $a^{-n}=(a^{-1})^n=(a^n)^{-1}$، $a^ma^n=a^{m+n}$، $(a^m)^n=a^{mn}$؛ ولی $(ab)^n\neq a^nb^n$ و $a^m=a^n\not\Rightarrow m=n$.</li>
+<li><b>مرتبه:</b> کوچک‌ترین $k\ge1$ با $a^k=1$ (جزئیات در فصل ۵).</li>
+<li><b>یکریختی:</b> دوسویی با $f(ab)=f(a)f(b)$؛ $\cong$ بازتابی، تقارنی و متعدی است؛ آبلی بودن و هر ویژگی نظریه‌ی گروهی تحت یکریختی پایاست.</li>
+</ul>
+</div>
+<dl class="vocab">
+<dt>عضو خنثی (همانی) — identity element</dt><dd>عضو $1$ با $1a=a1=a$؛ یکتاست.</dd>
+<dt>وارون — inverse</dt><dd>عضو $a^{-1}$ با $aa^{-1}=a^{-1}a=1$؛ یکتاست.</dd>
+<dt>خنثی چپ / وارون چپ — left identity / left inverse</dt><dd>$1a=a$ برای همه‌ی $a$ / $ba=1$.</dd>
+<dt>قانون حذف — cancellation law</dt><dd>از $ab=ac$ (یا $ba=ca$) نتیجه بگیر $b=c$.</dd>
+<dt>حذف ضربدری — cross cancellation</dt><dd>از $ab=bc$ نتیجه بگیر $a=c$.</dd>
+<dt>نیم‌گروه — semigroup</dt><dd>مجموعه با عمل دوتایی شرکت‌پذیر.</dd>
+<dt>تکوار — monoid</dt><dd>نیم‌گروه با عضو خنثی.</dd>
+<dt>خودتوان — idempotent</dt><dd>عضو $e$ با $e^2=e$؛ در گروه فقط $1$.</dd>
+<dt>منظم — regular (semigroup)</dt><dd>برای هر $a$ عضوی $b$ با $aba=a$ وجود دارد.</dd>
+<dt>توان صحیح — integer power</dt><dd>$a^n$ برای $n\in\mathbb{Z}$؛ در نماد جمعی $na$.</dd>
+<dt>مرتبه‌ی عضو — order of an element</dt><dd>کوچک‌ترین $k\ge1$ با $a^k=1$؛ نماد $o(a)$.</dd>
+<dt>جدول کیلی — Cayley table</dt><dd>جدول ضرب گروه؛ هر سطر و ستون شامل همه‌ی اعضا دقیقاً یک بار.</dd>
+<dt>یکریختی — isomorphism</dt><dd>تابع یک‌به‌یک و پوشا که عمل را حفظ می‌کند.</dd>
+<dt>یکریخت — isomorphic</dt><dd>$G\cong H$: دو گروه که فقط در نام اعضا فرق دارند.</dd>
+<dt>ویژگی نظریه‌ی گروهی — group-theoretic property</dt><dd>ویژگی‌ای که تحت یکریختی پایاست، مثل آبلی بودن.</dd>
+<dt>پایا — invariant</dt><dd>چیزی که با یکریختی عوض نمی‌شود.</dd>
+<dt>رابطه‌ی هم‌ارزی — equivalence relation</dt><dd>بازتابی، تقارنی و متعدی؛ مثل $\cong$.</dd>
+</dl>
+</section>
+</main>
+
+<script>
+window.PAGE_INIT=function(){
+  /* ---------- widget 1: S3 equations ---------- */
+  (function(){
+    // permutations of {0,1,2} as arrays p[i]=image of i+1 (0-based)
+    const P=[[0,1,2],[1,0,2],[2,1,0],[0,2,1],[1,2,0],[2,0,1]];
+    const L=['e','(12)','(13)','(23)','(123)','(132)'];
+    const comp=(s,t)=>t.map(i=>s[i]); // (s t)(i)=s(t(i))
+    const idx=p=>P.findIndex(q=>q.every((v,k)=>v===p[k]));
+    const op=(i,j)=>idx(comp(P[i],P[j]));
+    const inv=i=>{for(let j=0;j<6;j++)if(op(i,j)===0)return j;};
+    const sa=document.getElementById('eq-a'),sb=document.getElementById('eq-b');
+    L.forEach((l,k)=>{sa.add(new Option(l,k));sb.add(new Option(l,k));});
+    sa.value=4;sb.value=1;
+    const tab=document.getElementById('eq-table'),out=document.getElementById('eq-out');
+    function upd(){
+      const a=+sa.value,b=+sb.value;
+      ALG.cayley(tab,L,op,{e:0,sym:'∘'});
+      const x=op(inv(a),b),y=op(b,inv(a));
+      tab.querySelectorAll('td').forEach(td=>{
+        if(+td.dataset.i===a) td.classList.add('hl');
+        if(+td.dataset.i===a&&+td.dataset.j===x) td.classList.add('hit');
+      });
+      out.innerHTML='a = '+L[a]+' ,  b = '+L[b]+' ,  a⁻¹ = '+L[inv(a)]+'\n'+
+        'ax = b  →  x = a⁻¹b = '+L[x]+'   (check: a∘'+L[x]+' = '+L[op(a,x)]+')\n'+
+        'ya = b  →  y = ba⁻¹ = '+L[y]+'   (check: '+L[y]+'∘a = '+L[op(y,a)]+')\n'+
+        (x===y?'x = y here':'x ≠ y : left and right "division" differ!');
+    }
+    sa.onchange=upd;sb.onchange=upd;upd();
+  })();
+
+  /* ---------- widget 2: powers & order ---------- */
+  (function(){
+    const g=document.getElementById('pw-g'),ni=document.getElementById('pw-n'),ai=document.getElementById('pw-a');
+    const cl=document.getElementById('pw-clock'),out=document.getElementById('pw-out');
+    function upd(){
+      let n=Math.max(2,Math.min(24,parseInt(ni.value)||2));let a=ALG.mod(parseInt(ai.value)||0,n);
+      const add=g.value==='Z';
+      if(!add&&ALG.gcd(a,n)!==1){
+        out.textContent='gcd('+a+', '+n+') ≠ 1 , so '+a+' is not in U('+n+'). Choose a with gcd(a,n)=1.';cl.innerHTML='';return;
+      }
+      const e=add?0:1, mul=(x,y)=>add?ALG.mod(x+y,n):ALG.mod(x*y,n);
+      let pw=[e],cur=e;
+      for(let k=1;k<=n+1;k++){cur=mul(cur,a);pw.push(cur);}
+      let ord=0;for(let k=1;k<pw.length;k++){if(pw[k]===e){ord=k;break;}}
+      // inverse
+      let inv=null;for(let t=0;t<n;t++)if(mul(a,t)===e){inv=t;break;}
+      let neg=[];cur=e;for(let k=1;k<=3;k++){cur=mul(cur,inv);neg.push(cur);}
+      const sym=add?(k=>k+'·'+a):(k=>a+'^'+k);
+      let s=(add?'Z_'+n+' (additive): ':'U('+n+') (multiplicative): ')+'a = '+a+' , identity = '+e+' , a⁻¹ = '+inv+'\n';
+      s+=[-3,-2,-1].map(k=>sym(k)+' = '+neg[-k-1]).join('   ')+'\n';
+      s+=pw.slice(0,Math.min(pw.length,ord+3)).map((v,k)=>sym(k)+' = '+v).join('   ')+'\n';
+      s+='order o(a) = '+ord;
+      out.textContent=s;
+      const hl=pw.slice(0,ord);const arrows=[];for(let k=0;k<ord;k++)arrows.push([pw[k],pw[k+1]]);
+      if(add) ALG.clock(cl,n,{highlight:hl,arrows:arrows,size:240});
+      else{
+        const U=[];for(let t=1;t<n;t++)if(ALG.gcd(t,n)===1)U.push(t);
+        const pos=v=>U.indexOf(v);
+        ALG.clock(cl,U.length,{labels:U,highlight:hl.map(pos),arrows:arrows.map(([p,q])=>[pos(p),pos(q)]),size:240});
+      }
+    }
+    g.onchange=upd;ni.oninput=upd;ai.oninput=upd;upd();
+  })();
+
+  /* ---------- widget 3: Z4 renamed to U(5) ---------- */
+  (function(){
+    const L0=['[0]','[1]','[2]','[3]'],F=['1','2','4','3'];
+    const left=document.getElementById('iso-left'),right=document.getElementById('iso-right');
+    const btn=document.getElementById('iso-btn'),out=document.getElementById('iso-out'),tt=document.getElementById('iso-title');
+    let renamed=false;
+    const opZ=(i,j)=>(i+j)%4;
+    function draw(){
+      ALG.cayley(left,renamed?F:L0,opZ,{e:0,sym:renamed?'·':'+'});
+      // U(5) in order 1,2,4,3 : element index k represents 2^k mod 5
+      ALG.cayley(right,F,(i,j)=>(i+j)%4,{e:0,sym:'·'});
+      tt.textContent=renamed?'Z4 after renaming [k] → 2^k (mod 5)':'Z4 with +';
+      out.textContent=renamed?'f([0])=1, f([1])=2, f([2])=4, f([3])=3 : the two tables are now identical, so Z4 ≅ U(5).':'Press the button to rename every entry [k] as 2^k mod 5.';
+    }
+    btn.onclick=()=>{renamed=!renamed;draw();};
+    draw();
+  })();
+};
+</script>
+</body></html>
