@@ -1,0 +1,661 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>جلسه 7 · همریختی‌ها: هسته، تصویر و ویژگی‌های پایه</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css"><link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/katex/katex.min.js"></script><script defer src="assets/katex/auto-render.min.js"></script><script defer src="assets/app.js"></script>
+</head>
+<body data-session="7">
+<main>
+<section class="hero">
+  <div class="kicker">جلسه‌ی ۷ کلاس · جزوه‌ی ۷</div>
+  <h1>همریختی‌ها: هسته، تصویر و ویژگی‌های پایه</h1>
+  <p class="lead">تا حالا هر گروه را تنها و جدا از بقیه نگاه می‌کردیم. در این جلسه یاد می‌گیریم دو گروه را با یک «پل» به هم وصل کنیم: تابعی که <b>ضرب را حفظ می‌کند</b>، یعنی فرقی نمی‌کند اول در $G$ ضرب کنی و بعد به $H$ بروی، یا اول هر دو عضو را به $H$ ببری و آن‌جا ضرب کنی. به چنین تابعی <b>همریختی</b> می‌گوییم. بعد دو مجموعه‌ی کلیدی می‌سازیم: <b>تصویر</b> (همه‌ی جاهایی که پل به آن‌ها می‌رسد) و <b>هسته</b> (همه‌ی عضوهایی که روی همانیِ $H$ فرود می‌آیند)، و ثابت می‌کنیم هر دو زیرگروه‌اند. در آخر می‌بینیم که همریختی، $G$ را به «دسته‌های» هم‌اندازه به شکل $a\ker\varphi$ تقسیم می‌کند.</p>
+  <div class="meta"><span>⏱ زمان پیشنهادی: ۱۵۰ دقیقه</span><span>📒 منبع: جزوه‌ی جلسه‌ی ۷ کلاس دکتر پورنکی (+ فصل ۸ کتاب)</span></div>
+  <div class="goals"><b>بعد از این جلسه باید بتوانی:</b><ul>
+    <li>تعریف همریختی را بنویسی و برای یک تابع داده‌شده بررسی کنی همریختی هست یا نه (و اگر نیست، مثال نقض بدهی).</li>
+    <li>تک‌ریختی، بروریختی، یک‌ریختی، درون‌ریختی و خودریختی را از هم تشخیص بدهی.</li>
+    <li>تصویر $\varphi(S)$، تصویر وارون $\varphi^{-1}(T)$، $\operatorname{Im}\varphi$ و $\ker\varphi$ را برای مثال‌های جزوه حساب کنی.</li>
+    <li>چهار خاصیت پایه‌ی همریختی‌ها را با اثبات کامل بنویسی: $\varphi(e)=e'$، $\varphi(a^n)=\varphi(a)^n$، $o(\varphi(a))\mid o(a)$ و $\varphi(Z(G))\subseteq Z(\varphi(G))$.</li>
+    <li>ثابت کنی $\ker\varphi\le G$ و $\operatorname{Im}\varphi\le H$، و $a\ker\varphi=b\ker\varphi \iff \varphi(a)=\varphi(b)$.</li>
+  </ul></div>
+  <nav class="toc"></nav>
+</section>
+
+<!-- ================= 1 ================= -->
+<section id="s1"><h2><span class="num">۱</span> شهود: مترجمی که دستور زبان را خراب نمی‌کند</h2>
+<div class="box story"><div class="bt">📖 یک داستان</div>
+فرض کن دو کشور داریم: کشور $G$ و کشور $H$. هر کدام «زبان» خودش را دارد؛ یعنی در هر کدام یک قاعده‌ی ترکیب (ضرب) هست. یک <b>مترجم</b> ($\varphi$) هر کلمه‌ی $G$ را به یک کلمه‌ی $H$ برمی‌گرداند.
+<br>مترجم خوب کسی است که <b>دستور زبان را خراب نکند</b>: اگر در $G$ دو کلمه‌ی $a$ و $b$ را ترکیب کنیم و جمله‌ی $ab$ ساخته شود، ترجمه‌ی این جمله باید همان چیزی باشد که از ترکیب ترجمه‌ها در $H$ به‌دست می‌آید:
+$$\varphi(ab)=\varphi(a)\ast\varphi(b).$$
+مهم نیست مترجم کلمه‌های زیادی را به یک کلمه ترجمه کند (یعنی یک‌به‌یک نباشد) یا بعضی کلمه‌های $H$ هیچ‌وقت در ترجمه ظاهر نشوند (یعنی پوشا نباشد). تنها شرط این است که <b>ساختار</b> حفظ شود. این مترجم همان «همریختی» است: «هم‌ریخت» یعنی «هم‌شکل».
+</div>
+<figure class="fig">
+<svg viewBox="0 0 340 200" width="100%" style="max-width:340px" role="img" aria-label="همریختی از G به H">
+  <defs><marker id="m1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--accent)"/></marker>
+  <marker id="m1b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--teal)"/></marker></defs>
+  <ellipse cx="85" cy="105" rx="72" ry="80" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+  <ellipse cx="262" cy="105" rx="62" ry="66" fill="var(--paper)" stroke="var(--teal)" stroke-width="2"/>
+  <text x="85" y="20" text-anchor="middle" font-size="15" font-weight="700" fill="var(--accent)">G</text>
+  <text x="262" y="32" text-anchor="middle" font-size="15" font-weight="700" fill="var(--teal)">H</text>
+  <circle cx="60" cy="70" r="4" fill="var(--ink)"/><text x="48" y="66" font-size="13" fill="var(--ink)">a</text>
+  <circle cx="110" cy="80" r="4" fill="var(--ink)"/><text x="116" y="76" font-size="13" fill="var(--ink)">b</text>
+  <circle cx="85" cy="145" r="4" fill="var(--rose)"/><text x="68" y="163" font-size="13" fill="var(--rose)">ab</text>
+  <path d="M62,76 Q70,115 82,140" fill="none" stroke="var(--line)" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <path d="M108,86 Q98,118 88,140" fill="none" stroke="var(--line)" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <circle cx="240" cy="78" r="4" fill="var(--ink)"/><text x="214" y="70" font-size="12" fill="var(--ink)">φ(a)</text>
+  <circle cx="288" cy="88" r="4" fill="var(--ink)"/><text x="276" y="80" font-size="12" fill="var(--ink)">φ(b)</text>
+  <circle cx="262" cy="140" r="4" fill="var(--rose)"/><text x="232" y="160" font-size="12" fill="var(--rose)">φ(ab)</text>
+  <path d="M64,70 C130,30 190,40 234,76" fill="none" stroke="var(--accent)" stroke-width="1.8" marker-end="url(#m1)"/>
+  <path d="M114,82 C170,70 230,75 282,88" fill="none" stroke="var(--accent)" stroke-width="1.8" marker-end="url(#m1)"/>
+  <path d="M90,146 C150,170 200,160 256,142" fill="none" stroke="var(--rose)" stroke-width="2" marker-end="url(#m1)"/>
+  <path d="M242,84 Q250,115 259,134" fill="none" stroke="var(--teal)" stroke-width="1.4" marker-end="url(#m1b)"/>
+  <path d="M286,94 Q275,118 265,134" fill="none" stroke="var(--teal)" stroke-width="1.4" marker-end="url(#m1b)"/>
+  <text x="170" y="192" text-anchor="middle" font-size="12" fill="var(--ink)">φ(ab) = φ(a) ∗ φ(b)</text>
+</svg>
+<figcaption>شکل ۱ — همان شکل جزوه: از $a$ و $b$ دو راه به یک نقطه می‌رسد. «اول ضرب در $G$، بعد $\varphi$» با «اول $\varphi$، بعد ضرب در $H$» یکی است.</figcaption>
+</figure>
+<div class="box idea"><div class="bt">💡 یک جمله برای همیشه</div>
+همریختی یعنی «$\varphi$ با ضرب جابه‌جا می‌شود»: ضرب را می‌توانی قبل یا بعد از $\varphi$ انجام بدهی و جواب عوض نمی‌شود. همه‌ی قضیه‌های این جلسه از همین یک تساوی بیرون می‌آیند.
+</div>
+</section>
+
+<!-- ================= 2 ================= -->
+<section id="s2"><h2><span class="num">۲</span> تعریف همریختی و نام‌های خانواده‌اش</h2>
+<div class="box def"><div class="bt">📘 تعریف (همریختی)</div>
+فرض کنیم $(G,\cdot)$ و $(H,\ast)$ دو گروه باشند. منظور از یک <b>همریختی</b> از $G$ به $H$، نگاشتی مانند $\varphi:G\to H$ است به‌طوری‌که
+$$\forall a,b\in G:\qquad \varphi(a\cdot b)=\varphi(a)\ast\varphi(b).$$
+</div>
+<p><b>یعنی چه؟</b> سمت چپ تساوی، ضربِ <b>گروه $G$</b> است (چون $a,b\in G$)؛ سمت راست، ضربِ <b>گروه $H$</b> است (چون $\varphi(a),\varphi(b)\in H$). این دو عمل ممکن است کاملاً متفاوت باشند؛ مثلاً در $G$ جمع و در $H$ ضرب. برای سادگی، از این‌جا به بعد هر دو ضرب را با کنار هم نوشتن نشان می‌دهیم: $\varphi(ab)=\varphi(a)\varphi(b)$، اما همیشه یادت باشد که هر طرف در کدام گروه حساب می‌شود.</p>
+<p>اگر شرط تعریف را هم داشته باشیم، بسته به یک‌به‌یک یا پوشا بودن $\varphi$ نام‌های خاصی به کار می‌بریم (همان فهرست جزوه):</p>
+<div class="tablewrap"><table>
+<tr><th>شرط اضافه روی همریختی $\varphi:G\to H$</th><th>نام فارسی</th><th>نام انگلیسی</th></tr>
+<tr><td>$\varphi$ یک‌به‌یک</td><td>تک‌ریختی</td><td>monomorphism</td></tr>
+<tr><td>$\varphi$ پوشا</td><td>بروریختی</td><td>epimorphism</td></tr>
+<tr><td>$\varphi$ یک‌به‌یک و پوشا</td><td>یک‌ریختی</td><td>isomorphism</td></tr>
+<tr><td>$G=H$</td><td>درون‌ریختی</td><td>endomorphism</td></tr>
+<tr><td>$G=H$ و $\varphi$ یک‌به‌یک و پوشا</td><td>خودریختی</td><td>automorphism</td></tr>
+</table></div>
+<figure class="fig">
+<svg viewBox="0 0 340 190" width="100%" style="max-width:340px" role="img" aria-label="رابطه‌ی نام‌ها">
+  <rect x="10" y="10" width="320" height="170" rx="16" fill="var(--paper)" stroke="var(--line)" stroke-width="2"/>
+  <text x="170" y="30" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">همه‌ی همریختی‌ها</text>
+  <ellipse cx="120" cy="105" rx="95" ry="58" fill="var(--sky)" fill-opacity=".14" stroke="var(--sky)" stroke-width="2"/>
+  <ellipse cx="220" cy="105" rx="95" ry="58" fill="var(--amber)" fill-opacity=".14" stroke="var(--amber)" stroke-width="2"/>
+  <text x="75" y="100" text-anchor="middle" font-size="12" fill="var(--sky)" font-weight="700">تک‌ریختی</text>
+  <text x="75" y="118" text-anchor="middle" font-size="11" fill="var(--ink)">(یک‌به‌یک)</text>
+  <text x="265" y="100" text-anchor="middle" font-size="12" fill="var(--amber)" font-weight="700">بروریختی</text>
+  <text x="265" y="118" text-anchor="middle" font-size="11" fill="var(--ink)">(پوشا)</text>
+  <text x="170" y="98" text-anchor="middle" font-size="12" fill="var(--rose)" font-weight="700">یک‌ریختی</text>
+  <text x="170" y="118" text-anchor="middle" font-size="10" fill="var(--ink)">اگر G=H:</text>
+  <text x="170" y="134" text-anchor="middle" font-size="11" fill="var(--teal)" font-weight="700">خودریختی</text>
+</svg>
+<figcaption>شکل ۲ — یک‌ریختی همان جایی است که «تک‌ریختی» و «بروریختی» هم‌پوشانی دارند؛ خودریختی یک‌ریختیِ یک گروه با خودش است. (درون‌ریختی فقط می‌گوید مبدأ و مقصد یکی است.)</figcaption>
+</figure>
+<div class="box warn"><div class="bt">⚠️ دقت</div>
+کتاب دکتر پورنکی (فصل ۸) از اصطلاح‌های «تک‌ریختی، بروریختی، درون‌ریختی» استفاده نمی‌کند و به‌جایشان می‌گوید «همریختی یک‌به‌یک»، «همریختی پوشا» و «همریختی از $G$ به $G$»؛ ولی در کلاس این نام‌ها گفته شد و خوب است بشناسی‌شان. «یک‌ریختی» و «خودریختی» در هر دو هست.
+</div>
+</section>
+
+<!-- ================= 3 ================= -->
+<section id="s3"><h2><span class="num">۳</span> تصویر، تصویر وارون و هسته</h2>
+<p>در ادامه $\varphi:G\to H$ یک همریختی است و همانی‌های $G$ و $H$ را به‌ترتیب $e$ و $e'$ می‌نامیم (نماد جزوه؛ در $H$ گاهی هم $e_H$ نوشته شده).</p>
+<div class="box def"><div class="bt">📘 تعریف (تصویر یک زیرمجموعه)</div>
+اگر $S\subseteq G$، آن‌گاه <b>تصویر $S$ تحت $\varphi$</b> عبارت است از
+$$\varphi(S)=\{\varphi(x)\mid x\in S\}\subseteq H .$$
+به‌طور خاص اگر $S=G$، مجموعه‌ی $\varphi(G)$ را <b>تصویر نگاشت $\varphi$</b> می‌نامیم و با $\operatorname{Im}\varphi$ نشان می‌دهیم.
+</div>
+<div class="box def"><div class="bt">📘 تعریف (تصویر وارون و هسته)</div>
+اگر $T\subseteq H$، آن‌گاه <b>تصویر وارون $T$ تحت $\varphi$</b> عبارت است از
+$$\varphi^{-1}(T)=\{x\in G\mid \varphi(x)\in T\}\subseteq G .$$
+به‌طور خاص اگر $T=\{e_H\}$، مجموعه‌ی $\varphi^{-1}(\{e_H\})$ را <b>هسته‌ی $\varphi$</b> می‌نامیم و با $\ker\varphi$ نشان می‌دهیم:
+$$\ker\varphi=\{x\in G\mid \varphi(x)=e'\}.$$
+</div>
+<p><b>یعنی چه؟</b> $\varphi(S)$ «جایی است که $S$ می‌رود»؛ $\varphi^{-1}(T)$ «همه‌ی کسانی‌اند که به $T$ می‌روند». هسته، «همه‌ی کسانی است که روی همانی $H$ می‌نشینند»؛ یعنی چیزهایی که مترجم ما آن‌ها را به «هیچ» (کلمه‌ی خنثی) ترجمه می‌کند.</p>
+<figure class="fig">
+<svg viewBox="0 0 340 200" width="100%" style="max-width:340px" role="img" aria-label="تصویر و تصویر وارون">
+  <defs><marker id="m3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--ink)"/></marker></defs>
+  <ellipse cx="95" cy="105" rx="85" ry="85" fill="var(--paper)" stroke="var(--accent)" stroke-width="2"/>
+  <ellipse cx="265" cy="100" rx="62" ry="62" fill="var(--paper)" stroke="var(--teal)" stroke-width="2"/>
+  <text x="95" y="196" text-anchor="middle" font-size="15" font-weight="700" fill="var(--accent)">G</text>
+  <text x="300" y="180" text-anchor="middle" font-size="15" font-weight="700" fill="var(--teal)">H</text>
+  <circle cx="110" cy="60" r="18" fill="var(--sky)" fill-opacity=".25" stroke="var(--sky)" stroke-width="2"/>
+  <text x="110" y="65" text-anchor="middle" font-size="14" fill="var(--ink)">S</text>
+  <path d="M60,120 q15,-25 45,-15 q30,8 25,30 q-5,25 -40,22 q-35,-3 -30,-37z" fill="var(--amber)" fill-opacity=".22" stroke="var(--amber)" stroke-width="2"/>
+  <text x="90" y="140" text-anchor="middle" font-size="12" fill="var(--ink)">φ⁻¹(T)</text>
+  <path d="M245,60 q20,-12 38,2 q12,15 -2,28 q-20,10 -36,-4 q-10,-14 0,-26z" fill="var(--sky)" fill-opacity=".25" stroke="var(--sky)" stroke-width="2"/>
+  <text x="264" y="80" text-anchor="middle" font-size="12" fill="var(--ink)">φ(S)</text>
+  <rect x="245" y="115" width="38" height="26" rx="10" fill="var(--amber)" fill-opacity=".22" stroke="var(--amber)" stroke-width="2"/>
+  <text x="264" y="133" text-anchor="middle" font-size="13" fill="var(--ink)">T</text>
+  <path d="M128,58 C170,40 210,50 240,66" fill="none" stroke="var(--ink)" stroke-width="1.6" marker-end="url(#m3)"/>
+  <path d="M132,132 C180,140 215,135 241,129" fill="none" stroke="var(--ink)" stroke-width="1.6" marker-end="url(#m3)"/>
+</svg>
+<figcaption>شکل ۳ — (همان شکل جزوه) $S$ در $G$ به $\varphi(S)$ در $H$ می‌رود؛ $\varphi^{-1}(T)$ همه‌ی نقطه‌هایی از $G$ است که به داخل $T$ می‌روند.</figcaption>
+</figure>
+<div class="box warn"><div class="bt">⚠️ $\varphi^{-1}(T)$ وارون تابع نیست!</div>
+نماد $\varphi^{-1}(T)$ برای هر $\varphi$ معنی دارد، حتی وقتی $\varphi$ اصلاً وارون‌پذیر نیست. این فقط اسم یک <b>مجموعه</b> است. مثلاً اگر $\varphi$ همه چیز را به $e'$ ببرد، $\varphi^{-1}(\{e'\})=G$ است، با اینکه $\varphi$ وارون ندارد.
+</div>
+</section>
+
+<!-- ================= 4 ================= -->
+<section id="s4"><h2><span class="num">۴</span> مثال‌های جزوه، یکی‌یکی</h2>
+<p>در هر مثال سه سؤال می‌پرسیم: (۱) همریختی است؟ (۲) یک‌به‌یک است؟ پوشاست؟ (۳) هسته و تصویرش چیست؟ برای بررسی همریختی، مثل جزوه، تساوی $\varphi(ab)\overset{?}{=}\varphi(a)\varphi(b)$ را می‌نویسیم و دو طرف را جداگانه حساب می‌کنیم.</p>
+
+<div class="box ex"><div class="bt">✏️ مثال ۱ — همریختی بدیهی</div>
+$\varphi:G\to H$ با ضابطه‌ی $\varphi(x)=e_H$ برای هر $x\in G$.
+$$\underbrace{\varphi(ab)}_{e_H}\ \overset{\checkmark}{=}\ \underbrace{\varphi(a)}_{e_H}\ast\underbrace{\varphi(b)}_{e_H}.$$
+پس همریختی است؛ آن را <b>همریختی بدیهی</b> می‌نامیم. همه به $e_H$ می‌روند، پس
+$$\ker\varphi=G,\qquad \operatorname{Im}\varphi=\{e_H\}.$$
+</div>
+
+<div class="box ex"><div class="bt">✏️ مثال ۲ — همریختی همانی</div>
+$\varphi:G\to G$ با ضابطه‌ی $\varphi(x)=x$. داریم $\varphi(ab)=ab=\varphi(a)\varphi(b)$. این نگاشت یک‌به‌یک و پوشاست و مبدأ و مقصدش یکی است، پس یک <b>خودریختی</b> است (و البته درون‌ریختی هم هست). هسته و تصویر:
+$$\ker\varphi=\{e\},\qquad \operatorname{Im}\varphi=G.$$
+</div>
+
+<div class="box ex"><div class="bt">✏️ مثال ۳ — ضرب در ۴ روی $(\mathbb{Q},+)$</div>
+$\varphi:(\mathbb{Q},+)\to(\mathbb{Q},+)$ با ضابطه‌ی $\varphi(x)=4x$. این‌جا «ضرب» هر دو گروه، جمع است:
+$$\varphi(a+b)=4(a+b)\ \overset{\checkmark}{=}\ 4a+4b=\varphi(a)+\varphi(b).$$
+یک‌به‌یک و پوشاست (اثبات در تمرین کلاس ۳)، پس <b>خودریختی</b> است.
+</div>
+
+<div class="box ex"><div class="bt">✏️ مثال ۴ (نامثال) — ضرب در ۴ روی $(\mathbb{Q}^{+},\cdot)$</div>
+$f:(\mathbb{Q}^{+},\cdot)\to(\mathbb{Q}^{+},\cdot)$ با $f(x)=4x$. حالا عمل، ضرب معمولی است:
+$$f(ab)=4ab\qquad\text{ولی}\qquad f(a)f(b)=4a\cdot4b=16ab .$$
+چون $ab\neq0$، داریم $4ab\neq16ab$؛ مثلاً $f(1\cdot1)=4$ ولی $f(1)f(1)=16$. پس $f$ <b>همریختی نیست</b>.
+<br><b>درس:</b> «همریختی بودن» به عمل‌ها بستگی دارد، نه فقط به ضابطه. همان ضابطه‌ی $4x$ با جمع همریختی است و با ضرب نیست.
+</div>
+
+<div class="box ex"><div class="bt">✏️ مثال ۵ — باقی‌مانده به پیمانه‌ی $n$</div>
+$\varphi:(\mathbb{Z},+)\to\mathbb{Z}_n$ با $\varphi(x)=\bar x$ (که $\bar x$ رده‌ی باقی‌مانده‌ی $x$ به پیمانه‌ی $n$ است). داریم
+$$\varphi(a+b)=\overline{a+b}\ \overset{\checkmark}{=}\ \bar a+\bar b=\varphi(a)+\varphi(b),$$
+که دقیقاً تعریف جمع در $\mathbb{Z}_n$ است. پوشاست ✓، یک‌به‌یک نیست ✗ (برای $n\ge2$)؛ پس یک <b>بروریختی</b> است و
+$$\operatorname{Im}\varphi=\mathbb{Z}_n,\qquad \ker\varphi=n\mathbb{Z}=\{x\in\mathbb{Z}\mid n\mid x\}.$$
+(جزئیات در تمرین کلاس ۴.)
+</div>
+<figure class="fig">
+<svg viewBox="0 0 340 170" width="100%" style="max-width:340px" role="img" aria-label="Z به Z_4">
+  <text x="170" y="16" text-anchor="middle" font-size="12" fill="var(--ink)">n = 4 :  ℤ → ℤ₄</text>
+  <g font-size="12" text-anchor="middle">
+  <!-- integers -8..7 in rows by residue -->
+  <g fill="var(--accent)"><text x="40" y="45">…, −8, −4, 0, 4, 8, …</text></g>
+  <g fill="var(--teal)"><text x="40" y="80">…, −7, −3, 1, 5, 9, …</text></g>
+  <g fill="var(--amber)"><text x="40" y="115">…, −6, −2, 2, 6, 10, …</text></g>
+  <g fill="var(--rose)"><text x="40" y="150">…, −5, −1, 3, 7, 11, …</text></g>
+  </g>
+  <g transform="translate(-60,0)">
+  <rect x="85" y="30" width="155" height="22" rx="11" fill="var(--accent)" fill-opacity=".12"/>
+  <rect x="85" y="65" width="155" height="22" rx="11" fill="var(--teal)" fill-opacity=".12"/>
+  <rect x="85" y="100" width="155" height="22" rx="11" fill="var(--amber)" fill-opacity=".12"/>
+  <rect x="85" y="135" width="155" height="22" rx="11" fill="var(--rose)" fill-opacity=".12"/>
+  </g>
+  <g stroke="var(--ink)" stroke-width="1.4" fill="none">
+  <path d="M190,41 L265,41"/><path d="M190,76 L265,76"/><path d="M190,111 L265,111"/><path d="M190,146 L265,146"/></g>
+  <g font-size="14" font-weight="700" text-anchor="middle">
+  <circle cx="290" cy="41" r="15" fill="var(--accent)"/><text x="290" y="46" fill="#fff">0̄</text>
+  <circle cx="290" cy="76" r="15" fill="var(--teal)"/><text x="290" y="81" fill="#fff">1̄</text>
+  <circle cx="290" cy="111" r="15" fill="var(--amber)"/><text x="290" y="116" fill="#fff">2̄</text>
+  <circle cx="290" cy="146" r="15" fill="var(--rose)"/><text x="290" y="151" fill="#fff">3̄</text></g>
+</svg>
+<figcaption>شکل ۴ — برای $n=4$: هر ردیف رنگی یکی از $\varphi^{-1}(\{\bar r\})$هاست. ردیف بالایی ($4\mathbb{Z}$) همان هسته است و ردیف‌های دیگر «جابه‌جاشده‌ی» هسته‌اند: $1+4\mathbb{Z}$، $2+4\mathbb{Z}$، $3+4\mathbb{Z}$. این دقیقاً همان چیزی است که در بخش ۶ ثابت می‌کنیم.</figcaption>
+</figure>
+
+<div class="box ex"><div class="bt">✏️ مثال ۶ — مشتق دوم روی چندجمله‌ای‌ها</div>
+$\mathbb{R}[x]$ مجموعه‌ی چندجمله‌ای‌ها برحسب $x$ با ضریب حقیقی است و $(\mathbb{R}[x],+)$ یک گروه است. نگاشت
+$$\varphi:(\mathbb{R}[x],+)\to(\mathbb{R}[x],+),\qquad \varphi(f(x))=f''(x)$$
+را در نظر بگیرید. چون مشتق جمع، جمع مشتق‌هاست: $(a+b)''\overset{\checkmark}{=}a''+b''$. پس همریختی است (و چون مبدأ و مقصد یکی است، درون‌ریختی است). یک‌به‌یک نیست ✗، پوشاست ✓؛ پس بروریختی است و
+$$\operatorname{Im}\varphi=\mathbb{R}[x],\qquad \ker\varphi=\{ax+b\mid a,b\in\mathbb{R}\}.$$
+(اثبات کامل در تمرین کلاس ۵.)
+</div>
+
+<div class="box ex"><div class="bt">✏️ مثال ۷ — دترمینان</div>
+$f:GL_n(\mathbb{R})\to(\mathbb{R}^{*},\times)$ با $f(A)=\det A$. ($GL_n(\mathbb{R})$ گروه ماتریس‌های وارون‌پذیر $n\times n$ با ضرب ماتریسی است و $\mathbb{R}^{*}=\mathbb{R}\setminus\{0\}$.) چون $\det A\ne0$، واقعاً $f(A)\in\mathbb{R}^{*}$ و
+$$f(AB)=|AB|\ \overset{\checkmark}{=}\ |A|\,|B|=f(A)f(B).$$
+برای $n\ge2$ یک‌به‌یک نیست (مثلاً $I$ و $\operatorname{diag}(2,\tfrac12,1,\dots,1)$ هر دو دترمینان ۱ دارند)، ولی پوشاست (جزوه: «دلیل؟» — تمرین کلاس ۱). پس بروریختی است و
+$$\ker f=\{A\in GL_n(\mathbb{R})\mid \det A=1\}=SL_n(\mathbb{R}).$$
+</div>
+
+<div class="widget"><div class="wt">🔬 آزمایشگاه: همریختی $\mathbb{Z}_m\to\mathbb{Z}_n$ با ضابطه‌ی $x\mapsto kx$</div>
+<p>عددهای $m$، $n$ و $k$ را انتخاب کن. اگر این ضابطه همریختی باشد، رنگ هر عضو $\mathbb{Z}_m$ نشان می‌دهد به کدام عضو $\mathbb{Z}_n$ می‌رود؛ عضوهای هم‌رنگ دقیقاً یک دسته‌ی $a\ker\varphi$ را می‌سازند.</p>
+<div class="ctl">$m$ = <input type="number" id="wm" value="12" min="1" max="24"> &nbsp; $n$ = <input type="number" id="wn" value="6" min="1" max="24"> &nbsp; $k$ = <input type="number" id="wk" value="2" min="0" max="30"></div>
+<div id="wout" class="out"></div>
+<div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center"><div id="wclk1"></div><div id="wclk2"></div></div>
+</div>
+</section>
+
+<!-- ================= 5 ================= -->
+<section id="s5"><h2><span class="num">۵</span> قضیه‌ی خواص همریختی‌ها</h2>
+<div class="box thm"><div class="bt">📐 قضیه (خواص همریختی‌ها)</div>
+فرض کنیم $\varphi:G\to H$ همریختی است و عضوهای همانی $G$ و $H$ به‌ترتیب $e$ و $e'$ باشند. در این صورت:
+<ol style="list-style:none;padding-right:0">
+<li>الف) $\varphi(e)=e'$؛</li>
+<li>ب) برای هر $a\in G$ و هر $n\in\mathbb{Z}$: $\ (\varphi(a))^n=\varphi(a^n)$؛ به‌خصوص $\varphi(a^{-1})=(\varphi(a))^{-1}$؛</li>
+<li>ج) برای هر $a\in G$ با مرتبه‌ی متناهی: $\ o(\varphi(a))\mid o(a)$؛</li>
+<li>د) $\varphi(Z(G))\subseteq Z(\varphi(G))$.</li>
+</ol>
+(در کتاب: گزاره‌ی ۱.۸ برای الف و ب.)
+</div>
+<p><b>یعنی چه؟</b> همریختی همانی را به همانی، وارون را به وارون و توان را به توان می‌برد. مرتبه‌ها فقط می‌توانند «کوچک‌تر شوند» (به یک مقسوم‌علیه)، و عضوی که با همه جابه‌جا می‌شود، تصویرش هم با همه‌ی <b>تصویرها</b> جابه‌جا می‌شود.</p>
+
+<details class="proof"><summary>اثبات (الف): $\varphi(e)=e'$</summary><div class="inner">
+چون $e=ee$، داریم
+$$\varphi(e)=\varphi(e\,e)=\varphi(e)\,\varphi(e).$$
+$\varphi(e)$ عضوی از گروه $H$ است، پس وارون دارد. دو طرف را از چپ در $[\varphi(e)]^{-1}$ ضرب می‌کنیم:
+$$[\varphi(e)]^{-1}\varphi(e)=[\varphi(e)]^{-1}\varphi(e)\,\varphi(e)\ \Longrightarrow\ e'=e'\,\varphi(e)\ \Longrightarrow\ \varphi(e)=e'.$$
+<span class="qed">∎</span></div></details>
+
+<details class="proof"><summary>اثبات (ب): $(\varphi(a))^n=\varphi(a^n)$</summary><div class="inner">
+<b>حالت $n\in\mathbb{N}$ — استقرا روی $n$.</b>
+<br><i>پایه:</i> برای $n=1$: $(\varphi(a))^1=\varphi(a)=\varphi(a^1)$ ✓. (برای نمونه $n=2$: $\varphi(a^2)=\varphi(a\,a)=\varphi(a)\varphi(a)=(\varphi(a))^2$.)
+<br><i>فرض استقرا:</i> $(\varphi(a))^n=\varphi(a^n)$.
+<br><i>گام استقرا:</i>
+$$\varphi(a^{n+1})=\varphi(a^n\,a)=\varphi(a^n)\,\varphi(a)\overset{\text{فرض}}{=}(\varphi(a))^n\varphi(a)=(\varphi(a))^{n+1}.$$
+پس حکم برای همه‌ی عددهای طبیعی برقرار است.
+<p><b>حالت $n=0$:</b> بدیهی است: $\varphi(a^0)=\varphi(e)=e'=(\varphi(a))^0$ بنا به (الف).</p>
+<p><b>حالت $n=-1$:</b> از $e=aa^{-1}$ و (الف):
+$$e'=\varphi(e)=\varphi(a\,a^{-1})=\varphi(a)\,\varphi(a^{-1}).$$
+دو طرف را از چپ در $[\varphi(a)]^{-1}$ ضرب می‌کنیم:
+$$[\varphi(a)]^{-1}e'=[\varphi(a)]^{-1}\varphi(a)\,\varphi(a^{-1})\ \Longrightarrow\ [\varphi(a)]^{-1}=\varphi(a^{-1}).$$</p>
+<p><b>حالت $n\in\mathbb{Z}^{-}$ (منفی):</b> در این حالت $-n\in\mathbb{N}$. با استفاده از $a^n=(a^{-1})^{-n}$، حالت طبیعی (برای عضو $a^{-1}$ و توان $-n$) و حالت $n=-1$:
+$$\varphi(a^n)=\varphi\big((a^{-1})^{-n}\big)=\big(\varphi(a^{-1})\big)^{-n}=\big([\varphi(a)]^{-1}\big)^{-n}=(\varphi(a))^{n}.$$
+<span class="qed">∎</span></p></div></details>
+
+<details class="proof"><summary>اثبات (ج): $o(\varphi(a))\mid o(a)$</summary><div class="inner">
+فرض کنیم $o(a)=n$ و $o(\varphi(a))=m$. بنا به (ب) و (الف):
+$$(\varphi(a))^n\overset{\text{(ب)}}{=}\varphi(a^n)=\varphi(e)\overset{\text{(الف)}}{=}e'.$$
+می‌دانیم اگر $x^k=e'$ آن‌گاه $o(x)\mid k$ (از جلسه‌های قبل: $x^k=e\iff o(x)\mid k$). پس $m=o(\varphi(a))\mid n=o(a)$.
+<span class="qed">∎</span></div></details>
+
+<details class="proof"><summary>اثبات (د): $\varphi(Z(G))\subseteq Z(\varphi(G))$</summary><div class="inner">
+<p>یادآوری: $Z(K)=\{y\in K\mid \forall a\in K:\ ay=ya\}$. این‌که $\varphi(G)=\operatorname{Im}\varphi$ یک گروه (زیرگروه $H$) است، در قضیه‌ی بعد (بخش ۶) ثابت می‌شود؛ پس $Z(\varphi(G))$ معنی دارد.</p>
+<p>فرض کنیم $y\in\varphi(Z(G))$ دلخواه باشد. پس $x\in Z(G)$ هست به‌طوری‌که $\varphi(x)=y$. حالا $a\in\varphi(G)$ دلخواه را در نظر بگیریم؛ پس $b\in G$ هست که $\varphi(b)=a$. داریم
+$$ay=\varphi(b)\varphi(x)=\varphi(bx)\overset{x\in Z(G)}{=}\varphi(xb)=\varphi(x)\varphi(b)=ya .$$
+پس $y$ با همه‌ی عضوهای $\varphi(G)$ جابه‌جا می‌شود و $y\in\varphi(G)$؛ یعنی $y\in Z(\varphi(G))$. در نتیجه
+$$\varphi(Z(G))\subseteq Z(\varphi(G)).$$
+به زبان جزوه: همه‌ی اعضای $\varphi(Z(G))$ با اعضای $\varphi(G)$ جابه‌جا می‌شوند، پس عضو $Z(\varphi(G))$ هستند.
+<span class="qed">∎</span></p></div></details>
+
+<div class="box warn"><div class="bt">⚠️ چرا $Z(\varphi(G))$ و نه $Z(H)$؟</div>
+تصویر یک عضو مرکزی لزوماً با عضوهای <b>بیرون</b> $\operatorname{Im}\varphi$ جابه‌جا نمی‌شود. مثال: $G=\{e,(1\,2)\}\le S_3$ آبلی است، پس $Z(G)=G$. نگاشت جزئیت $j:G\to S_3$، $j(x)=x$، همریختی است و $j(Z(G))=\{e,(1\,2)\}$، ولی $Z(S_3)=\{e\}$. پس $\varphi(Z(G))\subseteq Z(H)$ در حالت کلی <b>غلط</b> است. (مسئله ۸.)
+</div>
+<div class="box ex"><div class="bt">✏️ مثال برای (ج)</div>
+در $\varphi:\mathbb{Z}_{12}\to\mathbb{Z}_6$، $\varphi(x)=\overline{2x}$ (در آزمایشگاه بالا امتحان کن): $o(\bar1)=12$ در $\mathbb{Z}_{12}$ و $\varphi(\bar1)=\bar2$ با $o(\bar2)=3$ در $\mathbb{Z}_6$؛ و واقعاً $3\mid12$. مرتبه می‌تواند کم شود، ولی همیشه به یک مقسوم‌علیه.
+</div>
+</section>
+
+<!-- ================= 6 ================= -->
+<section id="s6"><h2><span class="num">۶</span> قضیه: هسته و تصویر زیرگروه‌اند، و دسته‌های $a\ker\varphi$</h2>
+<div class="box thm"><div class="bt">📐 قضیه</div>
+فرض کنیم $\varphi:G\to H$ یک همریختی است. در این صورت:
+<ol style="list-style:none;padding-right:0">
+<li>الف) $\ker\varphi\le G$ و $\operatorname{Im}\varphi\le H$؛</li>
+<li>ب) برای هر $a,b\in G$: $\quad a\ker\varphi=b\ker\varphi\iff \varphi(a)=\varphi(b)$؛</li>
+<li>ج) اگر $\varphi(a)=h$، آن‌گاه $a\ker\varphi=\varphi^{-1}(\{h\})$.</li>
+</ol>
+(در کتاب: گزاره‌ی ۲.۸ قسمت‌های ۱ و ۳ به‌شکل کلی‌تر.)
+</div>
+<figure class="fig">
+<svg viewBox="0 0 340 210" width="100%" style="max-width:340px" role="img" aria-label="افراز G به دسته‌های هسته">
+  <defs><marker id="m6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--ink)"/></marker></defs>
+  <rect x="10" y="20" width="150" height="180" rx="18" fill="var(--paper)" stroke="var(--accent)" stroke-width="2"/>
+  <text x="85" y="14" text-anchor="middle" font-size="14" font-weight="700" fill="var(--accent)">G</text>
+  <rect x="20" y="30" width="130" height="34" rx="10" fill="var(--accent)" fill-opacity=".22"/>
+  <text x="85" y="52" text-anchor="middle" font-size="12" fill="var(--ink)">ker φ = e·ker φ</text>
+  <rect x="20" y="72" width="130" height="34" rx="10" fill="var(--teal)" fill-opacity=".22"/>
+  <text x="85" y="94" text-anchor="middle" font-size="12" fill="var(--ink)">a·ker φ</text>
+  <rect x="20" y="114" width="130" height="34" rx="10" fill="var(--amber)" fill-opacity=".22"/>
+  <text x="85" y="136" text-anchor="middle" font-size="12" fill="var(--ink)">b·ker φ</text>
+  <rect x="20" y="156" width="130" height="34" rx="10" fill="var(--rose)" fill-opacity=".22"/>
+  <text x="85" y="178" text-anchor="middle" font-size="12" fill="var(--ink)">c·ker φ</text>
+  <ellipse cx="270" cy="110" rx="62" ry="90" fill="var(--paper)" stroke="var(--teal)" stroke-width="2"/>
+  <text x="300" y="16" text-anchor="middle" font-size="14" font-weight="700" fill="var(--teal)">H</text>
+  <rect x="235" y="30" width="70" height="164" rx="30" fill="var(--sky)" fill-opacity=".12" stroke="var(--sky)" stroke-dasharray="4 3"/>
+  <text x="270" y="206" text-anchor="middle" font-size="11" fill="var(--sky)">Im φ</text>
+  <g font-size="12" text-anchor="middle" fill="var(--ink)">
+  <circle cx="270" cy="47" r="4" fill="var(--accent)"/><text x="270" y="64">e′</text>
+  <circle cx="270" cy="89" r="4" fill="var(--teal)"/><text x="270" y="106">φ(a)</text>
+  <circle cx="270" cy="131" r="4" fill="var(--amber)"/><text x="270" y="148">φ(b)</text>
+  <circle cx="270" cy="173" r="4" fill="var(--rose)"/><text x="270" y="190">φ(c)</text></g>
+  <g stroke="var(--ink)" stroke-width="1.4" fill="none" marker-end="url(#m6)">
+  <path d="M152,47 L262,47"/><path d="M152,89 L262,89"/><path d="M152,131 L262,131"/><path d="M152,173 L262,173"/></g>
+</svg>
+<figcaption>شکل ۵ — هر نوار رنگی یک دسته‌ی $a\ker\varphi$ است و <b>تمامش</b> روی <b>یک</b> نقطه‌ی $\operatorname{Im}\varphi$ فرود می‌آید (قسمت ج). دو نوار متفاوت به دو نقطه‌ی متفاوت می‌روند (قسمت ب).</figcaption>
+</figure>
+
+<details class="proof"><summary>اثبات (الف)، بخش اول: $\ker\varphi\le G$</summary><div class="inner">
+از محک فشرده‌ی زیرگروه استفاده می‌کنیم: کافی است نشان دهیم $\ker\varphi\ne\varnothing$ و $\forall a,b\in\ker\varphi:\ ab^{-1}\in\ker\varphi$.
+<p><b>ناتهی:</b> بنا به قضیه‌ی قبل (الف)، $\varphi(e)=e'$، پس $e\in\ker\varphi$ و $\ker\varphi\neq\varnothing$.</p>
+<p><b>بسته بودن:</b> فرض کنیم $a,b\in\ker\varphi$؛ یعنی $\varphi(a)=e'$ و $\varphi(b)=e'$. آن‌گاه با قضیه‌ی قبل (ب):
+$$\varphi(ab^{-1})=\varphi(a)\varphi(b^{-1})=e'\,(\varphi(b))^{-1}=e'\,(e')^{-1}=e'e'=e'.$$
+پس $ab^{-1}\in\ker\varphi$ و بنا به محک فشرده، $\ker\varphi$ با عمل $G$ زیرگروه است: $\ker\varphi\le G$.
+<span class="qed">∎</span></p></div></details>
+
+<details class="proof"><summary>اثبات (الف)، بخش دوم: $\operatorname{Im}\varphi\le H$</summary><div class="inner">
+<p><b>ناتهی:</b> $\varphi(e)=e'$، پس $e'\in\operatorname{Im}\varphi$ و $\operatorname{Im}\varphi\neq\varnothing$. همچنین روشن است که $\operatorname{Im}\varphi\subseteq H$.</p>
+<p><b>بسته بودن:</b> فرض کنیم $a,b\in\operatorname{Im}\varphi$. پس $x\in G$ و $y\in G$ هستند که $\varphi(x)=a$ و $\varphi(y)=b$؛ بنابراین $b^{-1}=(\varphi(y))^{-1}$. حالا
+$$ab^{-1}=\varphi(x)\,(\varphi(y))^{-1}=\varphi(x)\,\varphi(y^{-1})=\varphi(xy^{-1}),\qquad xy^{-1}\in G .$$
+پس $ab^{-1}$ تصویر یک عضو (یعنی $xy^{-1}$) است: $ab^{-1}\in\operatorname{Im}\varphi$. بنا به محک فشرده $\operatorname{Im}\varphi\le H$.
+<span class="qed">∎</span></p></div></details>
+
+<details class="proof"><summary>اثبات (ج): $\varphi(a)=h\ \Rightarrow\ a\ker\varphi=\varphi^{-1}(\{h\})$</summary><div class="inner">
+تساوی دو مجموعه را با دو شمول ثابت می‌کنیم.
+<p><b>$\varphi^{-1}(\{h\})\subseteq a\ker\varphi$:</b> فرض کنیم $x\in\varphi^{-1}(\{h\})$؛ پس $\varphi(x)\in\{h\}$ یعنی $\varphi(x)=h$. آن‌گاه
+$$\varphi(a^{-1}x)=\varphi(a^{-1})\varphi(x)=[\varphi(a)]^{-1}h=h^{-1}h=e'.$$
+پس $a^{-1}x\in\ker\varphi$. حالا
+$$x=ex=a\,\underbrace{(a^{-1}x)}_{\in\ker\varphi}\ \Longrightarrow\ x\in a\ker\varphi .$$</p>
+<p><b>$a\ker\varphi\subseteq\varphi^{-1}(\{h\})$:</b> فرض کنیم $x\in a\ker\varphi$؛ پس $x=ab$ که در آن $b\in\ker\varphi$، یعنی $\varphi(b)=e'$. آن‌گاه
+$$\varphi(x)=\varphi(a)\varphi(b)=h\,e'=h\ \Longrightarrow\ x\in\varphi^{-1}(\{h\}).$$
+از دو شمول: $a\ker\varphi=\varphi^{-1}(\{h\})$.
+<span class="qed">∎</span></p></div></details>
+
+<details class="proof"><summary>اثبات (ب): $a\ker\varphi=b\ker\varphi\iff\varphi(a)=\varphi(b)$</summary><div class="inner">
+<p><b>جهت «⇐» — روش ۱ (مستقیم، مثل جزوه).</b> فرض کنیم $\varphi(a)=\varphi(b)$. نشان می‌دهیم $b\ker\varphi\subseteq a\ker\varphi$. فرض کنیم $x\in b\ker\varphi$؛ پس $x=bc$ با $\varphi(c)=e'$. از $b^{-1}x=c$ نتیجه می‌شود
+$$\varphi(b^{-1})\varphi(x)=\varphi(c)=e'.\qquad(1)$$
+حال $x=bc=ebc=a\,(a^{-1}bc)$ و
+$$\varphi(a^{-1}bc)=\varphi(a^{-1})\varphi(bc)=[\varphi(a)]^{-1}\varphi(x)\overset{\text{فرض}}{=}[\varphi(b)]^{-1}\varphi(x)=\varphi(b^{-1})\varphi(x)\overset{(1)}{=}e'.$$
+پس $a^{-1}bc\in\ker\varphi$ و $x=a(a^{-1}bc)\in a\ker\varphi$؛ یعنی $b\ker\varphi\subseteq a\ker\varphi$. شمول دیگر، $a\ker\varphi\subseteq b\ker\varphi$، «مشابه است» (جزوه) — اثباتش را در <b>تمرین کلاس ۲</b> کامل نوشته‌ایم.</p>
+<p><b>جهت «⇐» — روش ۲ (با قسمت ج، کوتاه‌تر).</b> اگر $\varphi(a)=\varphi(b)=h$، بنا به (ج):
+$$a\ker\varphi=\varphi^{-1}(\{h\})=b\ker\varphi .$$</p>
+<p><b>جهت «⇒».</b> فرض کنیم $a\ker\varphi=b\ker\varphi$. چون $a=ae$ و $e\in\ker\varphi$ (زیرا $\varphi(e)=e'$)، داریم $a\in a\ker\varphi$. بنا به فرض $a\in b\ker\varphi$؛ پس $c$ هست که $a=bc$ و $\varphi(c)=e'$. بنابراین
+$$\varphi(a)=\varphi(bc)=\varphi(b)\varphi(c)=\varphi(b)e'=\varphi(b).$$
+<span class="qed">∎</span></p></div></details>
+
+<div class="box idea"><div class="bt">💡 نتیجه‌ی مهم: یک‌به‌یک بودن را از روی هسته بخوان</div>
+از (ب) با $b=e$: $\ \varphi(a)=e'\iff a\ker\varphi=\ker\varphi$. اگر $\ker\varphi=\{e\}$، هر دسته $a\ker\varphi=\{a\}$ تک‌عضوی است و (ب) می‌گوید $\varphi(a)=\varphi(b)\Rightarrow\{a\}=\{b\}\Rightarrow a=b$. پس
+$$\varphi\ \text{یک‌به‌یک}\iff\ker\varphi=\{e\}.$$
+(اثبات مستقل در مسئله ۶؛ کتاب: گزاره‌ی ۳.۸.)
+</div>
+
+<div class="widget"><div class="wt">🔬 دسته‌های $\varphi^{-1}(\{\bar h\})$ برای $\varphi:\mathbb{Z}\to\mathbb{Z}_n$</div>
+<div class="ctl">$n$ = <input type="number" id="fn" value="5" min="2" max="12"> &nbsp; $h$ = <input type="number" id="fh" value="2" min="0" max="11"></div>
+<div id="fout" class="out"></div>
+</div>
+</section>
+
+<!-- ================= 7 ================= -->
+<section id="s7"><h2><span class="num">۷</span> جعبه‌ابزار اثبات</h2>
+<div class="box tech"><div class="bt">🛠 نشان دادن اینکه $\varphi$ همریختی است</div>
+۱) مبدأ و مقصد و <b>عمل هر کدام</b> را بنویس (جمع؟ ضرب؟ ترکیب؟).<br>
+۲) بنویس: «فرض کنید $a,b\in G$ دلخواه باشند. باید نشان دهیم $\varphi(ab)=\varphi(a)\varphi(b)$.»<br>
+۳) سمت چپ را با ضابطه حساب کن، سمت راست را جدا حساب کن، و برابری را با یک خاصیت شناخته‌شده توجیه کن (مثل $\det(AB)=\det A\det B$ یا $(f+g)''=f''+g''$).<br>
+<b>برای رد همریختی:</b> فقط <b>یک</b> جفت مشخص $a,b$ بده که $\varphi(ab)\ne\varphi(a)\varphi(b)$ (مثل $a=b=1$ در مثال ۴). یک راه سریع دیگر: اگر $\varphi(e)\neq e'$، همریختی نیست.
+</div>
+<div class="box tech"><div class="bt">🛠 یک‌به‌یک / پوشا</div>
+<b>یک‌به‌یک:</b> یا «فرض کنید $\varphi(a)=\varphi(b)$ … پس $a=b$»، یا (برای همریختی) «فرض کنید $x\in\ker\varphi$ … پس $x=e$».<br>
+<b>رد یک‌به‌یک:</b> دو عضو متمایز با تصویر یکسان، یا یک عضو $\neq e$ در هسته.<br>
+<b>پوشا:</b> «فرض کنید $y\in H$ دلخواه باشد. قرار می‌دهیم $x:=\dots$؛ آن‌گاه $x\in G$ و $\varphi(x)=y$.» (یعنی معادله‌ی $\varphi(x)=y$ را حل کن و بررسی کن جواب در $G$ است.)
+</div>
+<div class="box tech"><div class="bt">🛠 محاسبه‌ی هسته</div>
+معادله‌ی $\varphi(x)=e'$ را حل کن — <b>با همانیِ گروه مقصد</b>: در $(\mathbb{Z}_n,+)$ همانی $\bar0$، در $(\mathbb{R}^{*},\times)$ همانی ۱، در $(\mathbb{R}[x],+)$ همانی چندجمله‌ای صفر. بعد تساوی مجموعه‌ها را با دو شمول بنویس.
+</div>
+<div class="box tech"><div class="bt">🛠 نشان دادن زیرگروه بودن یک مجموعه‌ی ساخته‌شده از $\varphi$</div>
+محک فشرده: ۱) ناتهی (تقریباً همیشه با $\varphi(e)=e'$)، ۲) دو عضو دلخواه بگیر، آن‌ها را به‌شکل $\varphi(x)$ یا با شرط $\varphi(x)\in\dots$ بنویس، ۳) $ab^{-1}$ را حساب کن و با $\varphi(x)\varphi(y)^{-1}=\varphi(xy^{-1})$ برگردان.
+<br>جمله‌ی شروع آماده: «چون $\varphi(e)=e'$، داریم $e\in\ker\varphi$ و لذا $\ker\varphi\neq\varnothing$. حال فرض کنید $a,b\in\ker\varphi$ دلخواه باشند …»
+</div>
+<div class="box tech"><div class="bt">🛠 کار با مرتبه‌ها</div>
+«$x^k=e\iff o(x)\mid k$» را با «$\varphi(a^k)=\varphi(a)^k$» ترکیب کن. هر وقت دیدی $a^k=e$، فوراً بنویس $\varphi(a)^k=e'$ و نتیجه بگیر $o(\varphi(a))\mid k$.
+</div>
+</section>
+
+<!-- ================= 8 ================= -->
+<section id="s8"><h2><span class="num">۸</span> مسئله‌های حل‌شده</h2>
+<p>اول همه‌ی تمرین‌هایی که در جزوه به دانشجو واگذار شده (یا با «دلیل؟» / «مشابه است» رها شده)، بعد چند مسئله‌ی امتحانی هم‌سطح.</p>
+
+<div class="problem"><div class="pt">تمرین کلاس ۱ <span class="lvl">ساده</span></div>
+جزوه: «$f:GL_n(\mathbb{R})\to(\mathbb{R}^{*},\times)$، $f(A)=\det A$ … پوشا ✓ ← دلیل؟». ثابت کنید $f$ پوشاست. همچنین نشان دهید $\ker f=SL_n(\mathbb{R})$.
+<p class="hint">💡 ایده: برای هر $t\ne0$ یک ماتریس قطری با دترمینان $t$ بساز.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step"><b>هدف:</b> برای هر $t\in\mathbb{R}^{*}$ باید $A\in GL_n(\mathbb{R})$ پیدا کنیم که $\det A=t$.</div>
+<div class="step">فرض کنید $t\in\mathbb{R}^{*}$ دلخواه باشد. قرار می‌دهیم
+$$A=\begin{pmatrix}t&0&\cdots&0\\0&1&\cdots&0\\\vdots&&\ddots&\vdots\\0&0&\cdots&1\end{pmatrix}=\operatorname{diag}(t,1,\dots,1).$$</div>
+<div class="step">دترمینان ماتریس قطری، حاصل‌ضرب درایه‌های قطر است: $\det A=t\cdot1\cdots1=t$.</div>
+<div class="step">چون $\det A=t\neq0$، ماتریس $A$ وارون‌پذیر است، یعنی $A\in GL_n(\mathbb{R})$ (وارونش $\operatorname{diag}(t^{-1},1,\dots,1)$ است). پس $f(A)=t$ و $f$ پوشاست.</div>
+<div class="step"><b>هسته:</b> همانی $(\mathbb{R}^{*},\times)$ عدد ۱ است، پس
+$$\ker f=\{A\in GL_n(\mathbb{R})\mid \det A=1\}=SL_n(\mathbb{R}).$$
+(یعنی $SL_n(\mathbb{R})$ خودبه‌خود زیرگروه $GL_n(\mathbb{R})$ است، بنا به قضیه‌ی بخش ۶.)</div>
+<div class="step"><b>جمع‌بندی:</b> $f$ همریختی پوشاست، پس بروریختی است. برای $n\ge2$ یک‌به‌یک نیست چون $\operatorname{diag}(2,\tfrac12,1,\dots,1)\neq I$ ولی هر دو دترمینان ۱ دارند (به زبان هسته: $\ker f\neq\{I\}$). ∎</div>
+</div></div></details>
+</div>
+
+<div class="problem"><div class="pt">تمرین کلاس ۲ <span class="lvl mid">متوسط</span></div>
+جزوه: «اثبات $a\ker\varphi\subseteq b\ker\varphi$ نیز مشابه است». فرض کنید $\varphi:G\to H$ همریختی است و $\varphi(a)=\varphi(b)$. مستقیماً (بدون قسمت ج) ثابت کنید $a\ker\varphi\subseteq b\ker\varphi$.
+<p class="hint">💡 ایده: نقش $a$ و $b$ را در اثبات جزوه عوض کن: عضو $x=ac$ را به‌شکل $b(b^{-1}ac)$ بنویس.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step">فرض کنید $x\in a\ker\varphi$ دلخواه باشد. پس $c\in\ker\varphi$ هست که $x=ac$؛ یعنی $\varphi(c)=e'$.</div>
+<div class="step">از $x=ac$ داریم $a^{-1}x=c$، پس
+$$\varphi(a^{-1})\varphi(x)=\varphi(a^{-1}x)=\varphi(c)=e'.\qquad(1)$$</div>
+<div class="step">می‌نویسیم $x=ac=eac=b\,(b^{-1}ac)$. کافی است نشان دهیم $b^{-1}ac\in\ker\varphi$.</div>
+<div class="step">$$\varphi(b^{-1}ac)=\varphi(b^{-1})\varphi(ac)=[\varphi(b)]^{-1}\varphi(x)\overset{\varphi(a)=\varphi(b)}{=}[\varphi(a)]^{-1}\varphi(x)=\varphi(a^{-1})\varphi(x)\overset{(1)}{=}e'.$$</div>
+<div class="step">پس $b^{-1}ac\in\ker\varphi$ و $x=b(b^{-1}ac)\in b\ker\varphi$. چون $x$ دلخواه بود، $a\ker\varphi\subseteq b\ker\varphi$. همراه با شمول اثبات‌شده در بخش ۶، $a\ker\varphi=b\ker\varphi$. ∎</div>
+</div></div></details>
+</div>
+
+<div class="problem"><div class="pt">تمرین کلاس ۳ <span class="lvl">ساده</span></div>
+ثابت کنید $\varphi:(\mathbb{Q},+)\to(\mathbb{Q},+)$، $\varphi(x)=4x$ یک خودریختی است و $\ker\varphi$ و $\operatorname{Im}\varphi$ را بیابید. سپس نشان دهید $f:(\mathbb{Q}^{+},\cdot)\to(\mathbb{Q}^{+},\cdot)$، $f(x)=4x$ همریختی نیست. (جزوه: «۱-۱ و پوشا است ← اتومرفیسم» و «پس یک همریختی نیست».)
+<p class="hint">💡 ایده: هر سه شرط (همریختی، یک‌به‌یک، پوشا) را جدا بنویس؛ برای $f$ یک مثال نقض عددی بده.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step"><b>خوش‌تعریفی:</b> اگر $x\in\mathbb{Q}$ آن‌گاه $4x\in\mathbb{Q}$، پس $\varphi$ واقعاً به $\mathbb{Q}$ می‌رود.</div>
+<div class="step"><b>همریختی:</b> برای $a,b\in\mathbb{Q}$: $\varphi(a+b)=4(a+b)=4a+4b=\varphi(a)+\varphi(b)$ (پخش‌پذیری).</div>
+<div class="step"><b>یک‌به‌یک:</b> اگر $\varphi(a)=\varphi(b)$ آن‌گاه $4a=4b$ و با ضرب در $\tfrac14$: $a=b$. (یا: $\ker\varphi=\{x\mid 4x=0\}=\{0\}$.)</div>
+<div class="step"><b>پوشا:</b> فرض کنید $y\in\mathbb{Q}$ دلخواه باشد. قرار می‌دهیم $x=\tfrac{y}{4}$؛ چون حاصل تقسیم یک گویا بر ۴ گویاست، $x\in\mathbb{Q}$ و $\varphi(x)=4\cdot\tfrac y4=y$.</div>
+<div class="step">پس $\varphi$ یک همریختی یک‌به‌یک و پوشا از $\mathbb{Q}$ به خودش، یعنی خودریختی است؛ $\ker\varphi=\{0\}$ و $\operatorname{Im}\varphi=\mathbb{Q}$.</div>
+<div class="step"><b>$f$ روی $(\mathbb{Q}^{+},\cdot)$:</b> برای $a=b=1$: $f(1\cdot1)=f(1)=4$ ولی $f(1)f(1)=4\cdot4=16$. چون $4\neq16$، $f$ همریختی نیست. (در حالت کلی $f(ab)=4ab\ne16ab=f(a)f(b)$ چون $ab\ne0$.) راه دیگر: همانی $(\mathbb{Q}^{+},\cdot)$ عدد ۱ است و $f(1)=4\neq1$، که با قضیه‌ی (الف) تناقض دارد. ∎</div>
+</div></div></details>
+</div>
+
+<div class="problem"><div class="pt">تمرین کلاس ۴ <span class="lvl">ساده</span></div>
+فرض کنید $n\ge2$ و $\varphi:(\mathbb{Z},+)\to\mathbb{Z}_n$، $\varphi(x)=\bar x$. ثابت کنید $\varphi$ همریختی پوشاست، یک‌به‌یک نیست، $\operatorname{Im}\varphi=\mathbb{Z}_n$ و $\ker\varphi=n\mathbb{Z}=\{x\in\mathbb{Z}\mid n\mid x\}$.
+<p class="hint">💡 ایده: $\bar x=\bar y\iff n\mid x-y$؛ و جمع در $\mathbb{Z}_n$ با $\bar a+\bar b=\overline{a+b}$ تعریف شده است.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step"><b>همریختی:</b> برای $a,b\in\mathbb{Z}$: $\varphi(a+b)=\overline{a+b}=\bar a+\bar b=\varphi(a)+\varphi(b)$، که تساوی وسط تعریف جمع در $\mathbb{Z}_n$ است.</div>
+<div class="step"><b>پوشا:</b> $\mathbb{Z}_n=\{\bar0,\bar1,\dots,\overline{n-1}\}$. برای هر $\bar r$ با $0\le r\le n-1$، عدد $r\in\mathbb{Z}$ را داریم و $\varphi(r)=\bar r$. پس $\operatorname{Im}\varphi=\mathbb{Z}_n$.</div>
+<div class="step"><b>یک‌به‌یک نیست:</b> $0\neq n$ ولی $\varphi(0)=\bar0=\bar n=\varphi(n)$ (چون $n\mid n-0$).</div>
+<div class="step"><b>هسته:</b> همانی $\mathbb{Z}_n$ عضو $\bar0$ است. پس
+$$x\in\ker\varphi\iff \bar x=\bar0\iff n\mid x-0\iff n\mid x .$$
+یعنی $\ker\varphi=\{x\in\mathbb{Z}\mid n\mid x\}=\{nk\mid k\in\mathbb{Z}\}=n\mathbb{Z}$.</div>
+<div class="step">نتیجه: $\varphi$ بروریختی است با هسته‌ی $n\mathbb{Z}$؛ و بنا به قضیه‌ی بخش ۶ دوباره می‌فهمیم $n\mathbb{Z}\le\mathbb{Z}$، و $\varphi^{-1}(\{\bar r\})=r+n\mathbb{Z}$. ∎</div>
+</div></div></details>
+</div>
+
+<div class="problem"><div class="pt">تمرین کلاس ۵ <span class="lvl mid">متوسط</span></div>
+$\varphi:(\mathbb{R}[x],+)\to(\mathbb{R}[x],+)$، $\varphi(f)=f''$. ثابت کنید $\varphi$ همریختی پوشاست که یک‌به‌یک نیست و $\ker\varphi=\{ax+b\mid a,b\in\mathbb{R}\}$.
+<p class="hint">💡 ایده: برای پوشا بودن، از $q$ دو بار «پادمشتق» بگیر؛ برای هسته، ضریب‌های $f''$ را بنویس.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step"><b>همریختی:</b> مشتق خطی است، پس برای $f,g\in\mathbb{R}[x]$: $(f+g)'=f'+g'$ و دوباره $(f+g)''=f''+g''$؛ یعنی $\varphi(f+g)=\varphi(f)+\varphi(g)$. مشتق دوم یک چندجمله‌ای هم چندجمله‌ای است، پس $\varphi$ خوش‌تعریف است.</div>
+<div class="step"><b>هسته:</b> فرض کنید $f=\sum_{k=0}^{m}a_kx^k$. آن‌گاه
+$$f''=\sum_{k=2}^{m}k(k-1)a_k\,x^{k-2}.$$
+$f''=0$ (چندجمله‌ای صفر، همانی گروه) اگر و فقط اگر همه‌ی ضریب‌ها صفر باشند: $k(k-1)a_k=0$ برای $k\ge2$؛ و چون $k(k-1)\neq0$، یعنی $a_k=0$ برای هر $k\ge2$. پس $f=a_1x+a_0$. برعکس، $(ax+b)''=0$. بنابراین $\ker\varphi=\{ax+b\mid a,b\in\mathbb{R}\}$.</div>
+<div class="step"><b>یک‌به‌یک نیست:</b> $x\in\ker\varphi$ و $x\neq0$؛ یا مستقیم: $\varphi(x)=0=\varphi(0)$ با $x\neq0$.</div>
+<div class="step"><b>پوشا:</b> فرض کنید $q=\sum_{k=0}^{m}c_kx^k\in\mathbb{R}[x]$ دلخواه باشد. قرار می‌دهیم
+$$p=\sum_{k=0}^{m}\frac{c_k}{(k+1)(k+2)}\,x^{k+2}\in\mathbb{R}[x].$$
+آن‌گاه $p'=\sum\frac{c_k}{k+1}x^{k+1}$ و $p''=\sum c_kx^k=q$. پس $\varphi(p)=q$.</div>
+<div class="step">پس $\varphi$ یک درون‌ریختی پوشا (بروریختی) است با $\operatorname{Im}\varphi=\mathbb{R}[x]$ و هسته‌ی $\{ax+b\}$. توجه: $\varphi^{-1}(\{q\})=p+\ker\varphi$، یعنی همه‌ی جواب‌های $y''=q$ به‌شکل $p+ax+b$اند — همان قسمت (ج) قضیه! ∎</div>
+</div></div></details>
+</div>
+
+<div class="problem"><div class="pt">مسئله ۶ <span class="lvl mid">متوسط</span></div>
+فرض کنید $\varphi:G\to H$ همریختی است. ثابت کنید $\varphi$ یک‌به‌یک است اگر و فقط اگر $\ker\varphi=\{e\}$.
+<p class="hint">💡 ایده: $\varphi(x)=\varphi(y)\iff\varphi(xy^{-1})=e'$.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step"><b>(⇒)</b> فرض کنید $\varphi$ یک‌به‌یک باشد و $x\in\ker\varphi$. پس $\varphi(x)=e'=\varphi(e)$ و با یک‌به‌یکی $x=e$. پس $\ker\varphi\subseteq\{e\}$؛ و چون $e\in\ker\varphi$، $\ker\varphi=\{e\}$.</div>
+<div class="step"><b>(⇐)</b> فرض کنید $\ker\varphi=\{e\}$ و $\varphi(x)=\varphi(y)$. ضرب از راست در $\varphi(y)^{-1}=\varphi(y^{-1})$:
+$$e'=\varphi(x)\varphi(y)^{-1}=\varphi(x)\varphi(y^{-1})=\varphi(xy^{-1}).$$</div>
+<div class="step">پس $xy^{-1}\in\ker\varphi=\{e\}$، یعنی $xy^{-1}=e$ و $x=y$. پس $\varphi$ یک‌به‌یک است. ∎</div>
+</div></div></details>
+</div>
+
+<div class="problem"><div class="pt">مسئله ۷ <span class="lvl mid">متوسط</span></div>
+فرض کنید $\varphi:G\to H$ یک همریختی یک‌به‌یک (تک‌ریختی) است و $a\in G$ مرتبه‌ی متناهی دارد. ثابت کنید $o(\varphi(a))=o(a)$.
+<p class="hint">💡 ایده: از قضیه‌ی (ج) یک طرف بخش‌پذیری را داری؛ طرف دیگر را با هسته‌ی بدیهی بگیر.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step">فرض کنید $o(a)=n$ و $o(\varphi(a))=m$. بنا به قسمت (ج) قضیه، $m\mid n$.</div>
+<div class="step">از طرف دیگر $\varphi(a^m)=\varphi(a)^m=e'$، پس $a^m\in\ker\varphi$. چون $\varphi$ یک‌به‌یک است، بنا به مسئله ۶، $\ker\varphi=\{e\}$؛ پس $a^m=e$ و در نتیجه $n=o(a)\mid m$.</div>
+<div class="step">از $m\mid n$ و $n\mid m$ و مثبت بودن هر دو: $m=n$. ∎</div>
+</div></div></details>
+</div>
+
+<div class="problem"><div class="pt">مسئله ۸ <span class="lvl">ساده</span></div>
+با یک مثال نشان دهید در قسمت (د) قضیه نمی‌توان $Z(\varphi(G))$ را با $Z(H)$ عوض کرد؛ یعنی همریختی‌ای مثل $\varphi:G\to H$ بیابید که $\varphi(Z(G))\not\subseteq Z(H)$.
+<p class="hint">💡 ایده: یک زیرگروه آبلی از یک گروه با مرکز کوچک، و نگاشت جزئیت.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step">$H=S_3$ و $G=\{e,(1\,2)\}$. $G$ زیرگروه است (چون $(1\,2)^2=e$) و آبلی است، پس $Z(G)=G$.</div>
+<div class="step">نگاشت جزئیت $j:G\to S_3$، $j(x)=x$ همریختی است: $j(xy)=xy=j(x)j(y)$.</div>
+<div class="step">$j(Z(G))=\{e,(1\,2)\}$. ولی $(1\,2)\notin Z(S_3)$ چون $(1\,2)(1\,3)=(1\,3\,2)$ و $(1\,3)(1\,2)=(1\,2\,3)$ متفاوت‌اند. (در واقع $Z(S_3)=\{e\}$.)</div>
+<div class="step">پس $j(Z(G))\not\subseteq Z(S_3)$، هرچند مطابق قضیه $j(Z(G))\subseteq Z(j(G))=Z(G)=G$. ∎</div>
+</div></div></details>
+</div>
+</section>
+
+<!-- ================= 9 ================= -->
+<section id="s9"><h2><span class="num">۹</span> دام‌های رایج</h2>
+<div class="box warn"><div class="bt">⚠️ اشتباه‌هایی که در امتحان نمره می‌برد</div>
+<ul>
+<li><b>قاطی کردن عمل‌ها:</b> در $\varphi:(\mathbb{Z},+)\to(\mathbb{R}^{*},\times)$ شرط همریختی $\varphi(a+b)=\varphi(a)\varphi(b)$ است، نه $\varphi(a+b)=\varphi(a)+\varphi(b)$.</li>
+<li><b>همانیِ اشتباه در هسته:</b> هسته‌ی $\det$ ماتریس‌های با دترمینان <b>۱</b> است، نه ۰ (همانی $(\mathbb{R}^{*},\times)$ عدد ۱ است).</li>
+<li><b>اثبات همریختی با یک مثال:</b> درستی $\varphi(ab)=\varphi(a)\varphi(b)$ برای چند عدد، اثبات نیست؛ باید برای $a,b$ <b>دلخواه</b> نوشته شود. ولی برای <b>رد</b> آن یک مثال کافی است.</li>
+<li><b>$\varphi^{-1}(T)$ را وارون تابع گرفتن:</b> این نماد برای هر تابعی معنی دارد و یک مجموعه است.</li>
+<li><b>نتیجه‌گیری $o(\varphi(a))=o(a)$:</b> در حالت کلی فقط $o(\varphi(a))\mid o(a)$ داریم؛ تساوی وقتی تضمین است که $\varphi$ یک‌به‌یک باشد.</li>
+<li><b>$\varphi(Z(G))\subseteq Z(H)$:</b> غلط است؛ درستش $\varphi(Z(G))\subseteq Z(\varphi(G))$ است (مسئله ۸).</li>
+<li><b>فراموش کردن ناتهی بودن</b> در محک زیرگروه: همیشه با «$\varphi(e)=e'$» شروع کن.</li>
+<li>در استقرای $\varphi(a^n)=\varphi(a)^n$، حالت‌های $n=0$ و $n$ منفی را <b>جدا</b> بنویس؛ استقرا فقط $n\in\mathbb{N}$ را پوشش می‌دهد.</li>
+</ul></div>
+</section>
+
+<!-- ================= 10 ================= -->
+<section id="s10"><h2><span class="num">۱۰</span> تمرین تشریحی (از مسائل فصل ۸ کتاب، مربوط به همین جلسه)</h2>
+
+<div class="problem"><div class="pt">تمرین ۱ (مسئله‌ی ۵ کتاب) <span class="lvl">ساده</span></div>
+فرض کنید $\varphi:G\to H$ همریختی باشد. ثابت کنید اگر $G$ آبلی (دوری) باشد، آن‌گاه $\operatorname{Im}\varphi$ نیز آبلی (دوری) است.
+<details><summary>راهنما</summary><div class="inner">دو عضو $\operatorname{Im}\varphi$ را به‌شکل $\varphi(a),\varphi(b)$ بنویس. برای دوری: اگر $G=\langle g\rangle$، هر عضو $g^n$ است؛ از $\varphi(g^n)=\varphi(g)^n$ استفاده کن.</div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+<b>آبلی:</b> فرض کنید $x,y\in\operatorname{Im}\varphi$؛ پس $a,b\in G$ هستند که $x=\varphi(a)$، $y=\varphi(b)$. آن‌گاه
+$$xy=\varphi(a)\varphi(b)=\varphi(ab)=\varphi(ba)=\varphi(b)\varphi(a)=yx.$$
+<b>دوری:</b> فرض کنید $G=\langle g\rangle$. ادعا: $\operatorname{Im}\varphi=\langle\varphi(g)\rangle$. چون $\varphi(g)\in\operatorname{Im}\varphi$ و $\operatorname{Im}\varphi\le H$، داریم $\langle\varphi(g)\rangle\subseteq\operatorname{Im}\varphi$. برعکس، هر عضو $\operatorname{Im}\varphi$ به‌شکل $\varphi(x)$ با $x\in G$ است؛ $x=g^n$ برای یک $n\in\mathbb{Z}$، و بنا به قضیه (ب) $\varphi(x)=\varphi(g^n)=\varphi(g)^n\in\langle\varphi(g)\rangle$. پس $\operatorname{Im}\varphi=\langle\varphi(g)\rangle$ دوری است. ∎
+</div></details>
+</div>
+
+<div class="problem"><div class="pt">تمرین ۲ (مسئله‌ی ۶ کتاب) <span class="lvl mid">متوسط</span></div>
+فرض کنید $G$ و $H$ دو گروه متناهی باشند و $\gcd(|G|,|H|)=1$. همه‌ی همریختی‌های از $G$ به $H$ را بیابید.
+<details><summary>راهنما</summary><div class="inner">قسمت (ج) قضیه به‌علاوه‌ی لاگرانژ: $o(\varphi(a))$ هم $|G|$ را می‌شمارد و هم $|H|$ را.</div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+فرض کنید $\varphi:G\to H$ همریختی و $a\in G$ دلخواه باشد. بنا به قسمت (ج)، $o(\varphi(a))\mid o(a)$، و بنا به لاگرانژ $o(a)\mid|G|$؛ پس $o(\varphi(a))\mid|G|$. از طرف دیگر $\varphi(a)\in H$ و باز با لاگرانژ $o(\varphi(a))\mid|H|$. پس $o(\varphi(a))\mid\gcd(|G|,|H|)=1$، یعنی $o(\varphi(a))=1$ و $\varphi(a)=e'$.
+<br>بنابراین تنها همریختی، همریختی بدیهی $\varphi(x)=e'$ است (که واقعاً همریختی است، مثال ۱). ∎
+</div></details>
+</div>
+
+<div class="problem"><div class="pt">تمرین ۳ (مسئله‌ی ۱۱ کتاب) <span class="lvl mid">متوسط</span></div>
+فرض کنید $G$ گروه آبلی متناهی و $n\in\mathbb{Z}$ نسبت به $|G|$ اول باشد. ثابت کنید $f:G\to G$، $f(x)=x^n$ یک خودریختی است.
+<details><summary>راهنما</summary><div class="inner">همریختی از آبلی بودن ($(xy)^n=x^ny^n$)؛ یک‌به‌یک از هسته (مسئله ۶)؛ پوشا از متناهی بودن.</div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+<b>همریختی:</b> در گروه آبلی برای هر $n\in\mathbb{Z}$: $(xy)^n=x^ny^n$ (برای $n\ge0$ با استقرا و جابه‌جایی، برای $n$ منفی با $(xy)^{n}=((xy)^{-1})^{-n}=(y^{-1}x^{-1})^{-n}=(x^{-1}y^{-1})^{-n}$). پس $f(xy)=f(x)f(y)$.
+<br><b>یک‌به‌یک:</b> اگر $x\in\ker f$، آن‌گاه $x^n=e$ و لذا $o(x)\mid n$. همچنین با لاگرانژ $o(x)\mid|G|$. پس $o(x)\mid\gcd(n,|G|)=1$ و $x=e$. بنابراین $\ker f=\{e\}$ و بنا به مسئله ۶، $f$ یک‌به‌یک است.
+<br><b>پوشا:</b> $f$ تابعی یک‌به‌یک از مجموعه‌ی متناهی $G$ به خودش است، پس $|f(G)|=|G|$ و $f(G)=G$.
+<br>پس $f$ خودریختی است. ∎
+</div></details>
+</div>
+
+<div class="problem"><div class="pt">تمرین ۴ (مثال ۱ کتاب) <span class="lvl">ساده</span></div>
+فرض کنید $G$ آبلی است. ثابت کنید $f(x)=x^{-1}$ یک خودریختی و $g(x)=x^2$ یک درون‌ریختی (همریختی از $G$ به $G$) است. نشان دهید اگر $G$ آبلی نباشد، $f$ همریختی نیست.
+<details><summary>راهنما</summary><div class="inner">$(xy)^{-1}=y^{-1}x^{-1}$. برای قسمت آخر: اگر $f$ همریختی باشد، $y^{-1}x^{-1}=x^{-1}y^{-1}$ برای همه.</div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+<b>$f$:</b> $f(xy)=(xy)^{-1}=y^{-1}x^{-1}=x^{-1}y^{-1}=f(x)f(y)$ (آبلی). $f(f(x))=x$، پس $f$ وارون خودش است و در نتیجه یک‌به‌یک و پوشاست. پس خودریختی است.
+<br><b>$g$:</b> $g(xy)=(xy)^2=xyxy=xxyy=x^2y^2=g(x)g(y)$ (با جابه‌جا کردن $y$ و $x$ در وسط). پس همریختی از $G$ به $G$ است (لزوماً یک‌به‌یک نیست، مثلاً در $\mathbb{Z}_2$ همه را به همانی می‌برد).
+<br><b>عکس:</b> اگر $f$ همریختی باشد، برای هر $a,b\in G$: $(ab)^{-1}=a^{-1}b^{-1}$، یعنی $b^{-1}a^{-1}=a^{-1}b^{-1}$. وارون دو طرف: $ab=ba$. پس $G$ آبلی است؛ پس اگر $G$ آبلی نباشد، $f$ همریختی نیست. ∎
+</div></details>
+</div>
+
+<div class="problem"><div class="pt">تمرین ۵ (مسئله‌ی ۱ کتاب) <span class="lvl mid">متوسط</span></div>
+مثالی از یک همریختی $f:G\to H$ بزنید که زیرگروه $\operatorname{Im}f$ در $H$ نرمال نباشد.
+<details><summary>راهنما</summary><div class="inner">نگاشت جزئیت یک زیرگروه نانرمال؛ همان $G=\{e,(1\,2)\}$ در $S_3$.</div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+$G=\{e,(1\,2)\}\le S_3=H$ و $j:G\to S_3$ نگاشت جزئیت (همریختی است: $j(xy)=xy=j(x)j(y)$). $\operatorname{Im}j=G$. حال
+$$(1\,3)(1\,2)(1\,3)^{-1}=(1\,3)(1\,2)(1\,3)=(2\,3)\notin G,$$
+(بررسی: $1\mapsto3\mapsto3\mapsto1$، $2\mapsto2\mapsto1\mapsto3$، $3\mapsto1\mapsto2\mapsto2$؛ یعنی $(2\,3)$.) پس $G$ در $S_3$ نرمال نیست. نتیجه: تصویر یک همریختی همیشه زیرگروه است (بخش ۶) ولی لزوماً نرمال نیست — برخلاف هسته که همیشه نرمال است (کتاب، گزاره‌ی ۲.۸). ∎
+</div></details>
+</div>
+
+<div class="problem"><div class="pt">تمرین ۶ (مسئله‌ی ۳ کتاب) <span class="lvl hard">سخت</span></div>
+فرض کنید $f:G\to H$ همریختی با هسته‌ی $K$ و $A\le G$ باشد. ثابت کنید $f^{-1}(f(A))=AK$ و نتیجه بگیرید $f^{-1}(f(A))=A$ اگر و فقط اگر $K\subseteq A$. (منظور از $AK$ مجموعه‌ی $\{ak\mid a\in A,\ k\in K\}$ است.)
+<details><summary>راهنما</summary><div class="inner">همان ایده‌ی قسمت (ج) قضیه: اگر $f(x)=f(a)$، آن‌گاه $a^{-1}x\in K$ و $x=a(a^{-1}x)$.</div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+<b>$f^{-1}(f(A))\subseteq AK$:</b> اگر $x\in f^{-1}(f(A))$، آن‌گاه $f(x)\in f(A)$؛ پس $a\in A$ هست که $f(x)=f(a)$. آن‌گاه $f(a^{-1}x)=f(a)^{-1}f(x)=e'$ و $k:=a^{-1}x\in K$. پس $x=ak\in AK$.
+<br><b>$AK\subseteq f^{-1}(f(A))$:</b> اگر $x=ak$ با $a\in A$، $k\in K$، آن‌گاه $f(x)=f(a)f(k)=f(a)e'=f(a)\in f(A)$؛ پس $x\in f^{-1}(f(A))$.
+<br>پس $f^{-1}(f(A))=AK$.
+<br><b>نتیجه:</b> باید نشان دهیم $AK=A\iff K\subseteq A$.
+(⇐) اگر $K\subseteq A$، هر $ak$ حاصل‌ضرب دو عضو زیرگروه $A$ است، پس $AK\subseteq A$؛ و چون $e\in K$، $a=ae\in AK$ و $A\subseteq AK$. پس $AK=A$.
+(⇒) اگر $AK=A$، چون $e\in A$، هر $k\in K$ برابر $ek\in AK=A$ است؛ پس $K\subseteq A$. ∎
+</div></details>
+</div>
+</section>
+
+<!-- ================= 11 ================= -->
+<section id="s11"><h2><span class="num">۱۱</span> خلاصه</h2>
+<div class="box recap"><div class="bt">📌 آنچه باید در ذهنت بماند</div>
+<ul>
+<li>همریختی: $\varphi(ab)=\varphi(a)\varphi(b)$ — ضرب سمت چپ در $G$، سمت راست در $H$.</li>
+<li>تک‌ریختی = یک‌به‌یک، بروریختی = پوشا، یک‌ریختی = هر دو؛ درون‌ریختی: $G=H$؛ خودریختی: $G=H$ و یک‌ریختی.</li>
+<li>$\varphi(S)=\{\varphi(x)\mid x\in S\}$، $\varphi^{-1}(T)=\{x\mid\varphi(x)\in T\}$، $\operatorname{Im}\varphi=\varphi(G)$، $\ker\varphi=\varphi^{-1}(\{e'\})$.</li>
+<li>مثال‌ها: بدیهی ($\ker=G$)، همانی ($\ker=\{e\}$)، $4x$ روی $(\mathbb{Q},+)$ (خودریختی)، $\mathbb{Z}\to\mathbb{Z}_n$ ($\ker=n\mathbb{Z}$)، $f\mapsto f''$ ($\ker=\{ax+b\}$)، $\det$ ($\ker=SL_n(\mathbb{R})$).</li>
+<li>$\varphi(e)=e'$، $\varphi(a^n)=\varphi(a)^n$، $\varphi(a^{-1})=\varphi(a)^{-1}$، $o(\varphi(a))\mid o(a)$، $\varphi(Z(G))\subseteq Z(\varphi(G))$.</li>
+<li>$\ker\varphi\le G$، $\operatorname{Im}\varphi\le H$؛ $a\ker\varphi=\varphi^{-1}(\{\varphi(a)\})$؛ $a\ker\varphi=b\ker\varphi\iff\varphi(a)=\varphi(b)$؛ و $\varphi$ یک‌به‌یک $\iff\ker\varphi=\{e\}$.</li>
+</ul></div>
+<dl class="vocab">
+<dt>همریختی — homomorphism</dt><dd>نگاشتی بین دو گروه که ضرب را حفظ می‌کند.</dd>
+<dt>تک‌ریختی — monomorphism</dt><dd>همریختی یک‌به‌یک.</dd>
+<dt>بروریختی — epimorphism</dt><dd>همریختی پوشا.</dd>
+<dt>یک‌ریختی — isomorphism</dt><dd>همریختی یک‌به‌یک و پوشا؛ دو گروه «هم‌ساختار».</dd>
+<dt>درون‌ریختی — endomorphism</dt><dd>همریختی از یک گروه به خودش.</dd>
+<dt>خودریختی — automorphism</dt><dd>یک‌ریختی از یک گروه به خودش.</dd>
+<dt>تصویر — image ($\operatorname{Im}\varphi$)</dt><dd>مجموعه‌ی همه‌ی مقدارهای $\varphi$؛ زیرگروه مقصد.</dd>
+<dt>تصویر وارون — preimage ($\varphi^{-1}(T)$)</dt><dd>همه‌ی عضوهایی که به $T$ نگاشته می‌شوند.</dd>
+<dt>هسته — kernel ($\ker\varphi$)</dt><dd>همه‌ی عضوهایی که به همانی مقصد می‌روند؛ زیرگروه مبدأ.</dd>
+<dt>همریختی بدیهی — trivial homomorphism</dt><dd>همه را به همانی می‌برد.</dd>
+</dl>
+</section>
+</main>
+<script>
+window.PAGE_INIT=function(){
+  const $=id=>document.getElementById(id);
+  const COLS=['var(--accent)','var(--teal)','var(--amber)','var(--rose)','var(--sky)','#8b5cf6','#16a34a','#db2777','#0891b2','#ca8a04','#64748b','#ea580c'];
+  function clockColored(el,n,colOf,title){
+    const R=80,c=100,W=200;const P=k=>{const a=-Math.PI/2+2*Math.PI*k/n;return[c+R*Math.cos(a),c+R*Math.sin(a)]};
+    let s=`<svg viewBox="0 0 ${W} ${W+20}" width="190" role="img"><text x="${c}" y="${W+14}" text-anchor="middle" font-size="13" fill="var(--ink)">${title}</text><circle cx="${c}" cy="${c}" r="${R}" fill="none" stroke="var(--line)" stroke-width="2"/>`;
+    const r=n>16?9:12;
+    for(let k=0;k<n;k++){const[x,y]=P(k);const col=colOf(k);s+=`<circle cx="${x}" cy="${y}" r="${r}" fill="${col||'var(--paper)'}" stroke="${col||'var(--line)'}" stroke-width="2"/><text x="${x}" y="${y+4}" text-anchor="middle" font-size="${n>16?9:11}" fill="${col?'#fff':'var(--ink)'}">${fa(k)}</text>`}
+    el.innerHTML=s+'</svg>';
+  }
+  function upd(){
+    let m=Math.max(1,Math.min(24,+$('wm').value||1)),n=Math.max(1,Math.min(24,+$('wn').value||1)),k=Math.max(0,Math.min(30,+$('wk').value||0));
+    const out=$('wout');
+    if((k*m)%n!==0){
+      out.innerHTML=`<p>✗ این ضابطه <b>خوش‌تعریف نیست</b>: در $\\mathbb{Z}_{${m}}$ داریم $\\bar 0=\\overline{${m}}$ ولی $k\\cdot 0=0$ و $k\\cdot ${m}=${k*m}$ به پیمانه‌ی ${fa(n)} برابر نیستند (باید $n\\mid km$). پس اصلاً تابع نیست، چه رسد به همریختی.</p>`;
+      $('wclk1').innerHTML='';$('wclk2').innerHTML='';ALG.render(out);return;
+    }
+    const img=[...new Set([...Array(m).keys()].map(x=>(k*x)%n))].sort((a,b)=>a-b);
+    const ker=[...Array(m).keys()].filter(x=>(k*x)%n===0);
+    const ci={};img.forEach((v,i)=>ci[v]=COLS[i%COLS.length]);
+    const inj=ker.length===1,sur=img.length===n;
+    let name=inj&&sur?(m===n?'خودریختی (یک‌ریختی)':'یک‌ریختی'):inj?'تک‌ریختی':sur?'بروریختی':'همریختی (نه یک‌به‌یک، نه پوشا)';
+    const ordA=a=>m/ALG.gcd(a,m), ordB=b=>n/ALG.gcd(b,n);
+    let rows=[...Array(m).keys()].map(a=>`<tr><td>${fa(a)}</td><td>${fa((k*a)%n)}</td><td>${fa(ordA(a))}</td><td>${fa(ordB((k*a)%n))}</td></tr>`).join('');
+    out.innerHTML=`<p>✓ همریختی است: $\\varphi(x+y)=k(x+y)=kx+ky$. نوع: <b>${name}</b>.</p>
+    <p>$\\ker\\varphi=\\{${ker.join(',')}\\}$ با ${fa(ker.length)} عضو؛ $\\operatorname{Im}\\varphi=\\{${img.join(',')}\\}$ با ${fa(img.length)} عضو. (توجه: ${fa(ker.length)} × ${fa(img.length)} = ${fa(m)}.)</p>
+    <div class="tablewrap"><table><tr><th>$a$</th><th>$\\varphi(a)$</th><th>$o(a)$</th><th>$o(\\varphi(a))$</th></tr>${rows}</table></div>
+    <p>در ستون آخر هر عدد، عدد ستون قبلی را می‌شمارد: همان $o(\\varphi(a))\\mid o(a)$.</p>`;
+    clockColored($('wclk1'),m,x=>ci[(k*x)%n],'ℤ'+'\u2009'+fa(m)+' (مبدأ)');
+    clockColored($('wclk2'),n,y=>ci[y],'ℤ'+'\u2009'+fa(n)+' (مقصد)');
+    ALG.render(out);
+  }
+  ['wm','wn','wk'].forEach(id=>$(id).addEventListener('input',upd));upd();
+  function upd2(){
+    let n=Math.max(2,Math.min(12,+$('fn').value||2)),h=ALG.mod(+$('fh').value||0,n);
+    const xs=[];for(let x=-3*n;x<=3*n;x++)if(ALG.mod(x,n)===h)xs.push(x);
+    const ks=[];for(let x=-3*n;x<=3*n;x++)if(ALG.mod(x,n)===0)ks.push(x);
+    $('fout').innerHTML=`<p>$\\varphi^{-1}(\\{\\overline{${h}}\\})=\\{\\dots,${xs.join(',')},\\dots\\}$</p><p>$\\ker\\varphi=${n}\\mathbb{Z}=\\{\\dots,${ks.join(',')},\\dots\\}$</p><p>و واقعاً $\\varphi^{-1}(\\{\\overline{${h}}\\})=${h}+${n}\\mathbb{Z}$: هر عضو بالایی، ${fa(h)} به‌علاوه‌ی یک عضو هسته است (قسمت ج قضیه با $a=${h}$).</p>`;
+    ALG.render($('fout'));
+  }
+  ['fn','fh'].forEach(id=>$(id).addEventListener('input',upd2));upd2();
+};
+</script>
+</body></html>

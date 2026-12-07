@@ -1,0 +1,608 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>جلسه ۴ · محک‌های زیرگروه، اشتراک و اجتماع، و ضرب HK</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css"><link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/katex/katex.min.js"></script><script defer src="assets/katex/auto-render.min.js"></script><script defer src="assets/app.js"></script>
+</head>
+<body data-session="4">
+<main>
+<section class="hero">
+  <div class="kicker">جلسه‌ی ۴ کلاس · جزوه‌ی ۴</div>
+  <h1>محک‌های زیرگروه، اشتراک و اجتماع، و ضرب $HK$</h1>
+  <p class="lead">زیرگروه یعنی «یک گروه کوچک‌تر که درونِ یک گروه بزرگ‌تر زندگی می‌کند و با همان قانونِ ضرب کار می‌کند». سؤال این جلسه خیلی عملی است: وقتی یک زیرمجموعه به ما می‌دهند، چطور <b>سریع</b> بفهمیم زیرگروه است یا نه؟ جواب، یک آزمون یک‌خطی است: «اگر $a,b$ در $H$ باشند، $ab^{-1}$ هم در $H$ باشد». بعد می‌بینیم اگر $H$ متناهی باشد کار از این هم ساده‌تر است، اشتراک زیرگروه‌ها همیشه زیرگروه است ولی اجتماعشان تقریباً هیچ‌وقت، و دو زیرگروه $H$ و $K$ را چطور «در هم ضرب» کنیم و اعضای $HK$ را بشماریم. در پایان، دو تمرینی که در کلاس داده شد را قدم‌به‌قدم حل می‌کنیم.</p>
+  <div class="meta"><span>⏱ زمان پیشنهادی: ۱۲۰ دقیقه</span><span>📒 منبع: جزوه‌ی جلسه‌ی ۴ کلاس دکتر پورنکی (+ فصل ۴ و بخشی از فصل ۶ کتاب)</span></div>
+  <div class="goals"><b>بعد از این جلسه باید بتوانی:</b><ul>
+    <li>هم‌ارزی سه شرطِ «زیرگروه بودن» را ثابت کنی و از محک $ab^{-1}\in H$ در اثبات‌ها استفاده کنی.</li>
+    <li>محک متناهی را (با دو روش) ثابت کنی و برای زیرمجموعه‌های متناهی مثل $\{1,13\}$ در $U(14)$ به کار ببری.</li>
+    <li>ثابت کنی اشتراک دو زیرگروه زیرگروه است، اجتماع دو زیرگروه فقط وقتی زیرگروه است که یکی درون دیگری باشد، و اجتماع یک زنجیر زیرگروه است.</li>
+    <li>ثابت کنی $HK\le G$ اگر و فقط اگر $HK=KH$، و فرمول $|HK|=\dfrac{|H||K|}{|H\cap K|}$ را با شمارش اثبات کنی.</li>
+    <li>تمرین‌های کلاس (نیم‌گروه با $aa^{*}a=a$ و گروه با $(ab)^n=a^nb^n$) را کامل حل کنی.</li>
+  </ul></div>
+  <nav class="toc"></nav>
+</section>
+
+<!-- ============ 1 ============ -->
+<section id="s1"><h2><span class="num">۱</span> شهود: باشگاهی درونِ باشگاه</h2>
+<div class="box story"><div class="bt">📖 قصه‌ی باشگاه کوچک</div>
+<p>یک شهر بزرگ را تصور کن (این گروه $G$ است) که در آن هر دو نفر می‌توانند «با هم کاری انجام دهند» و نتیجه، یک نفر از همان شهر است (عمل گروه). حالا گروهی از اهالی می‌خواهند یک <b>باشگاه</b> درست کنند (زیرمجموعه‌ی $H$). باشگاه وقتی واقعاً «مستقل» است که:</p>
+<ul>
+<li>خالی نباشد؛</li>
+<li>اگر دو عضو باشگاه با هم کار کنند، نتیجه هم عضو باشگاه باشد (بسته بودن)؛</li>
+<li>اگر کسی عضو باشگاه است، «برعکسِ» او (وارونش) هم عضو باشگاه باشد.</li>
+</ul>
+<p>دیگر لازم نیست قانون‌های شهر (شرکت‌پذیری) را دوباره چک کنیم؛ باشگاه همان قانون‌های شهر را «به ارث می‌برد». حرف اصلی امروز این است که این دو شرط آخر را می‌شود در <b>یک</b> شرط فشرده کرد: «اگر $a$ و $b$ عضو باشگاه‌اند، $ab^{-1}$ هم عضو باشد».</p>
+</div>
+<figure class="fig">
+<svg viewBox="0 0 340 220" width="100%" style="max-width:360px" role="img">
+<defs><marker id="m1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--teal)"/></marker></defs>
+<ellipse cx="170" cy="110" rx="160" ry="100" fill="var(--sky-soft)" stroke="var(--sky)" stroke-width="2"/>
+<text x="290" y="40" text-anchor="middle" font-size="18" font-weight="700" fill="var(--sky)">G</text>
+<ellipse cx="160" cy="115" rx="95" ry="62" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+<text x="240" y="80" text-anchor="middle" font-size="17" font-weight="700" fill="var(--accent)">H</text>
+<circle cx="110" cy="100" r="5" fill="var(--ink)"/><text x="110" y="92" text-anchor="middle" font-size="13" fill="var(--ink)">a</text>
+<circle cx="115" cy="145" r="5" fill="var(--ink)"/><text x="104" y="160" text-anchor="middle" font-size="13" fill="var(--ink)">b</text>
+<circle cx="200" cy="125" r="6" fill="var(--teal)"/><text x="206" y="146" text-anchor="middle" font-size="13" fill="var(--teal)">ab⁻¹</text>
+<path d="M116,102 Q160,105 193,122" fill="none" stroke="var(--teal)" stroke-width="2" marker-end="url(#m1)"/>
+<path d="M121,143 Q160,140 193,128" fill="none" stroke="var(--teal)" stroke-width="2" marker-end="url(#m1)"/>
+<circle cx="160" cy="80" r="5" fill="var(--rose)"/><text x="160" y="72" text-anchor="middle" font-size="13" fill="var(--rose)">e</text>
+<circle cx="300" cy="150" r="5" fill="var(--ink)"/><text x="300" y="170" text-anchor="middle" font-size="12" fill="var(--ink)">g ∉ H</text>
+</svg>
+<figcaption>شکل ۱. زیرگروه $H$ درون گروه $G$: عضو خنثی $e$ حتماً در $H$ است و از هر دو عضو $a,b$ در $H$، عضو $ab^{-1}$ هم درون $H$ می‌ماند و بیرون نمی‌پرد.</figcaption>
+</figure>
+<div class="box idea"><div class="bt">💡 یادآوری تعریف (از کتاب)</div>
+<p>فرض کنید $G$ گروه و $H$ زیرمجموعه‌ای ناتهی از $G$ باشد. می‌گوییم $H$ <b>زیرگروه</b> $G$ است و می‌نویسیم $H\le G$، هرگاه تحدید عمل $G$ به $H\times H$ یک عمل دوتایی روی $H$ باشد (یعنی حاصل‌ضرب دو عضو $H$ در $H$ بیفتد) و $H$ با همین عمل، خودش یک گروه باشد.</p>
+<p>در این جلسه $e$ عضو خنثی $G$ است و نماد $H\subseteq G$ یعنی «$H$ زیرمجموعه‌ی $G$ است» ولی $H\le G$ یعنی «$H$ زیرگروه $G$ است».</p>
+</div>
+</section>
+
+<!-- ============ 2 ============ -->
+<section id="s2"><h2><span class="num">۲</span> یک محک برای تشخیص زیرگروه بودن</h2>
+<div class="box thm"><div class="bt">🔷 قضیه ۱ (محک زیرگروه؛ در کتاب: گزاره‌ی ۱.۴، «محک فشرده»)</div>
+<p>فرض کنیم $G$ یک گروه باشد و $H\subseteq G$. در این صورت شرایط زیر معادل‌اند:</p>
+<ol>
+<li>$H\le G$؛</li>
+<li>$H$ ناتهی است و $\forall a,b\in H:\ ab\in H,\ a^{-1}\in H$؛</li>
+<li>$H$ ناتهی است و $\forall a,b\in H:\ ab^{-1}\in H$.</li>
+</ol>
+</div>
+<figure class="fig">
+<svg viewBox="0 0 320 170" width="100%" style="max-width:340px" role="img">
+<defs><marker id="m2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--accent)"/></marker></defs>
+<rect x="115" y="10" width="90" height="40" rx="12" fill="var(--teal-soft)" stroke="var(--teal)" stroke-width="2"/><text x="160" y="36" text-anchor="middle" font-size="15" fill="var(--ink)">(1) H ≤ G</text>
+<rect x="10" y="115" width="120" height="44" rx="12" fill="var(--amber-soft)" stroke="var(--amber)" stroke-width="2"/><text x="70" y="135" text-anchor="middle" font-size="13" fill="var(--ink)">(2) ab ∈ H</text><text x="70" y="152" text-anchor="middle" font-size="13" fill="var(--ink)">a⁻¹ ∈ H</text>
+<rect x="190" y="115" width="120" height="44" rx="12" fill="var(--rose-soft)" stroke="var(--rose)" stroke-width="2"/><text x="250" y="142" text-anchor="middle" font-size="14" fill="var(--ink)">(3) ab⁻¹ ∈ H</text>
+<path d="M120,48 L75,110" stroke="var(--accent)" stroke-width="2" marker-end="url(#m2)"/>
+<path d="M135,137 L185,137" stroke="var(--accent)" stroke-width="2" marker-end="url(#m2)"/>
+<path d="M245,110 L200,48" stroke="var(--accent)" stroke-width="2" marker-end="url(#m2)"/>
+<text x="78" y="75" font-size="12" fill="var(--accent)">آسان</text>
+<text x="160" y="130" text-anchor="middle" font-size="12" fill="var(--accent)">آسان</text>
+<text x="250" y="75" font-size="12" fill="var(--accent)">کار اصلی</text>
+</svg>
+<figcaption>شکل ۲. نقشه‌ی اثبات: یک «دور» از استلزام‌ها $(1)\Rightarrow(2)\Rightarrow(3)\Rightarrow(1)$ کافی است تا هر سه شرط معادل شوند.</figcaption>
+</figure>
+<div class="box idea"><div class="bt">🤔 یعنی چه؟</div>
+<p>شرط (۳) از همه کوتاه‌تر است: فقط یک چیز را باید چک کنی. اگر دو عضو دلخواه $a,b$ از $H$ برداری و $ab^{-1}$ را حساب کنی و همیشه در $H$ بیفتد (و $H$ خالی نباشد)، کار تمام است: $H$ زیرگروه است. در نمادگذاری جمعی، شرط (۳) می‌شود: $a-b\in H$.</p>
+</div>
+<details class="proof"><summary>اثبات</summary><div class="inner">
+<p><b>$(1)\Rightarrow(2)$.</b> چون $H$ با عمل تحدیدشده یک گروه است، ناتهی است (عضو خنثی‌اش را دارد) و برای $a,b\in H$ داریم $ab\in H$ (عمل روی $H$ دوتایی است). یک ظرافت: عضو خنثیِ $H$ (آن را $e_H$ بنامیم) همان $e$ است، چون $e_He_H=e_H=e_He$ و در گروه $G$ قانون حذف داریم، پس $e_H=e$. حال اگر $a\in H$، وارونِ $a$ در گروه $H$ (مثلاً $a'$) در $aa'=e_H=e$ صدق می‌کند و چون وارون در $G$ یکتاست، $a'=a^{-1}$. پس $a^{-1}\in H$.</p>
+<p><b>$(2)\Rightarrow(3)$.</b> $H$ ناتهی است. اگر $a,b\in H$، طبق (۲) اول $b^{-1}\in H$ و سپس $a\cdot b^{-1}\in H$.</p>
+<p><b>$(3)\Rightarrow(1)$.</b> (همان اثبات جزوه)</p>
+<ul>
+<li><b>عضو خنثی:</b> $H$ ناتهی است، پس $a\in H$ موجود است؛ طبق فرض (با $b=a$): $aa^{-1}=e\in H$.</li>
+<li><b>عضو وارون:</b> برای هر $b\in H$، چون $e\in H$، طبق فرض: $e\,b^{-1}=b^{-1}\in H$.</li>
+<li><b>عمل بودن (بسته بودن):</b> برای $a,b\in H$، طبق بند قبل $b^{-1}\in H$؛ پس طبق فرض $a(b^{-1})^{-1}\in H$، یعنی $ab\in H$. پس تحدید عمل $G$ به $H\times H$ یک عمل دوتایی روی $H$ است.</li>
+<li><b>شرکت‌پذیری:</b> چون عمل $H$ همان عمل $G$ است و $G$ شرکت‌پذیر است، $H$ هم شرکت‌پذیری را از آن به ارث می‌برد.</li>
+</ul>
+<p>پس $H$ با عمل تحدیدشده یک گروه است، یعنی $H\le G$. <span class="qed">∎</span></p>
+</div></details>
+<div class="box ex"><div class="bt">✏️ مثال کوچک</div>
+<p>$2\mathbb{Z}=\{2k\mid k\in\mathbb{Z}\}$ در $(\mathbb{Z},+)$: ناتهی است ($0\in 2\mathbb{Z}$) و $2k-2k'=2(k-k')\in 2\mathbb{Z}$. پس طبق شرط (۳) به شکل جمعی، $2\mathbb{Z}\le\mathbb{Z}$.</p>
+<p><b>نامثال:</b> مجموعه‌ی اعداد فرد $O$ در $(\mathbb{Z},+)$ زیرگروه نیست: $1,1\in O$ ولی $1-1=0\notin O$.</p>
+</div>
+</section>
+
+<!-- ============ 3 ============ -->
+<section id="s3"><h2><span class="num">۳</span> محک زیرگروه برای زیرمجموعه‌های متناهی</h2>
+<div class="box thm"><div class="bt">🔷 قضیه ۲ (محک متناهی؛ در کتاب: گزاره‌ی ۲.۴)</div>
+<p>فرض کنیم $G$ یک گروه باشد و $H$ زیرمجموعه‌ای <b>متناهی</b> از $G$. در این صورت $H\le G$ اگر و فقط اگر $H$ ناتهی باشد و $\forall a,b\in H:\ ab\in H$.</p>
+</div>
+<div class="box idea"><div class="bt">🤔 یعنی چه؟</div>
+<p>وقتی $H$ متناهی است، دیگر لازم نیست وارون‌ها را چک کنی: «بسته بودن نسبت به ضرب» خودش وارون‌ها را می‌سازد! چرا؟ اگر مدام $a,a^2,a^3,\dots$ را حساب کنی و همه در یک مجموعه‌ی متناهی بیفتند، بالاخره تکرار پیش می‌آید و از تکرار، $e$ و $a^{-1}$ بیرون می‌آیند. (برای $H$ نامتناهی این غلط است: $\mathbb{N}$ در $(\mathbb{Z},+)$ نسبت به جمع بسته است ولی زیرگروه نیست.)</p>
+</div>
+<details class="proof"><summary>اثبات (روش ۱: توان‌ها؛ همان اثبات جزوه)</summary><div class="inner">
+<p><b>$(\Rightarrow)$</b> از قضیه‌ی ۱، $(1)\Rightarrow(2)$ واضح است.</p>
+<p><b>$(\Leftarrow)$</b> فرض: $H\subseteq G$ متناهی، $H\neq\varnothing$ و $\forall a,b\in H:\ ab\in H$. حکم: $H\le G$.</p>
+<p><b>گام ۱ (توان‌ها در $H$ می‌مانند).</b> $a\in H$ دلخواه را بگیر. $a\cdot a=a^2\in H$، سپس $a^2\cdot a=a^3\in H$ و به همین ترتیب (با استقرا) همه‌ی توان‌های مثبت در $H$ هستند. پس $T=\{a,a^2,a^3,\dots\}$ زیرمجموعه‌ی $H$ است: $T\subseteq H$.</p>
+<p><b>گام ۲ (تکرار).</b> $H$ متناهی است و $T\subseteq H$، پس $T$ هم متناهی است؛ ولی فهرست $a,a^2,a^3,\dots$ بی‌پایان است، پس عضو تکراری دارد: اعداد طبیعی $i,j$ با $j<i$ هست که $a^i=a^j$.</p>
+<p><b>گام ۳ (عضو خنثی).</b> $a^i$ و $a^j$ اعضای $G$ هم هستند (چون $T\subseteq H\subseteq G$)، پس $a^{-j}$ در $G$ وجود دارد. دو طرف $a^i=a^j$ را از راست در $a^{-j}$ ضرب می‌کنیم: $a^{i-j}=a^0=e$. چون $i>j$، داریم $i-j\in\mathbb{N}$، پس $a^{i-j}\in T\subseteq H$. یعنی $e\in H$.</p>
+<p><b>گام ۴ (عضو وارون).</b> از $a^{i-j}=e$ داریم $a^{i-j-1}\,a=e$ و $a\,a^{i-j-1}=e$. دو حالت:</p>
+<ul>
+<li>اگر $i=j+1$: آن‌گاه $a^{1}=a^{i-j}=e$، پس $a=e$ و $a^{-1}=e\in H$.</li>
+<li>اگر $i>j+1$: آن‌گاه $i-j-1\in\mathbb{N}$، پس $a^{i-j-1}\in T\subseteq H$ و این همان $a^{-1}$ است. پس $a^{-1}\in H$.</li>
+</ul>
+<p><b>گام ۵.</b> پس $H$ ناتهی است، نسبت به ضرب بسته است (فرض) و وارون هر عضوش در آن است؛ طبق قضیه‌ی ۱، $(2)\Rightarrow(1)$، داریم $H\le G$. (شرکت‌پذیری هم از $G$ به ارث می‌رسد.) <span class="qed">∎</span></p>
+</div></details>
+<details class="proof"><summary>اثبات (روش ۲: قوانین حذف؛ روش دوم جزوه)</summary><div class="inner">
+<p>فرض مثل قبل. در جزوه آمده: چون $G$ گروه است، در $H$ هم قوانین حذف برقرارند: برای $a,b,c\in H$، اگر $ab=ac$ آن‌گاه $b=c$ و اگر $ba=ca$ آن‌گاه $b=c$ (کافی است در $G$ از چپ یا راست در $a^{-1}$ ضرب کنیم). پس $H$ یک نیم‌گروهِ متناهی با قوانین حذف است و «طبق محک جلسه‌ی قبل» گروه است. این ادعا را این‌جا مستقیم و کامل ثابت می‌کنیم («دلیل؟»):</p>
+<ul>
+<li>$a\in H$ را ثابت بگیر و تابع $\lambda_a:H\to H,\ x\mapsto ax$ را در نظر بگیر (خوش‌تعریف است چون $H$ بسته است). طبق قانون حذف چپ، $\lambda_a$ یک‌به‌یک است: $ax=ay\Rightarrow x=y$.</li>
+<li>تابع یک‌به‌یک از یک مجموعه‌ی <b>متناهی</b> به خودش، پوشا هم هست. پس هر عضو $H$ به شکل $ax$ با $x\in H$ است.</li>
+<li>به‌خصوص $a$ خودش: $u\in H$ هست که $au=a=ae$؛ با حذف $a$ در $G$، $u=e$. پس $e\in H$.</li>
+<li>حالا $e\in H$، پس $v\in H$ هست که $av=e$؛ یعنی $v=a^{-1}$ (یکتایی وارون در $G$). پس $a^{-1}\in H$.</li>
+</ul>
+<p>چون $a$ دلخواه بود، $H$ ناتهی، بسته و شامل وارون‌هاست و طبق قضیه‌ی ۱ زیرگروه است. <span class="qed">∎</span></p>
+</div></details>
+<div class="box ex"><div class="bt">✏️ مثال (جزوه): $\{1,13\}\le U(14)$</div>
+<p>$U(14)=\{1,3,5,9,11,13\}$ با ضرب به پیمانه‌ی ۱۴. زیرمجموعه‌ی $\{1,13\}$ متناهی و ناتهی است. همه‌ی ضرب‌ها را چک می‌کنیم:</p>
+$$1\times1=1,\qquad 1\times13=13,\qquad 13\times13=169=12\cdot14+1\equiv 1\pmod{14}.$$
+<p>همه در $\{1,13\}$ می‌افتند، پس طبق محک متناهی $\{1,13\}\le U(14)$.</p>
+</div>
+<div class="box ex"><div class="bt">✏️ نامثال (جزوه): $\{1,13\}\not\le U(16)$</div>
+<p>در $U(16)$ (عضوها: اعداد فرد ۱ تا ۱۵): $13\times13=169=10\cdot16+9\equiv 9\pmod{16}$ و $9\notin\{1,13\}$. پس $\{1,13\}$ نسبت به ضرب بسته نیست و زیرگروه نیست. <b>درس:</b> یک مجموعه‌ی واحد می‌تواند در یک گروه زیرگروه باشد و در گروهی دیگر نباشد؛ همه‌چیز به عمل بستگی دارد.</p>
+</div>
+<div class="widget"><div class="wt">🔬 آزمایشگاه محک متناهی در $U(n)$</div>
+<div class="ctl">n = <input type="number" id="w1n" value="14" min="2" max="60"> زیرمجموعه: <input id="w1s" value="1,13" style="width:10em;direction:ltr"> <button class="btn" id="w1go">بررسی</button></div>
+<div class="ctl"><button class="btn ghost" data-p="14|1,13">U(14): {1,13}</button><button class="btn ghost" data-p="16|1,13">U(16): {1,13}</button><button class="btn ghost" data-p="15|1,4,11,14">U(15): {1,4,11,14}</button><button class="btn ghost" data-p="16|1,7,9,15">U(16): {1,7,9,15}</button><button class="btn ghost" data-p="14|1,3,5">U(14): {1,3,5}</button></div>
+<div id="w1o" class="out"></div>
+<div id="w1t"></div>
+</div>
+</section>
+
+<!-- ============ 4 ============ -->
+<section id="s4"><h2><span class="num">۴</span> اشتراک و اجتماع زیرگروه‌ها</h2>
+<div class="box thm"><div class="bt">🔷 گزاره ۳ (اشتراک؛ در کتاب حالت کلی: گزاره‌ی ۳.۴)</div>
+<p>اگر $H,K\le G$، آن‌گاه $H\cap K\le G$.</p>
+</div>
+<details class="proof"><summary>اثبات</summary><div class="inner">
+<p><b>(۱) ناتهی بودن:</b> $e\in H$ و $e\in K$ (زیرگروه‌اند)، پس $e\in H\cap K$ و $H\cap K\neq\varnothing$.</p>
+<p><b>(۲)</b> $a,b\in H\cap K$ دلخواه. چون $a,b\in H$ و $H\le G$: $b^{-1}\in H$ و سپس $ab^{-1}\in H$. به همین شکل چون $a,b\in K$ و $K\le G$: $ab^{-1}\in K$. پس $ab^{-1}\in H\cap K$.</p>
+<p>از (۱) و (۲)، طبق محک ثابت‌شده در ابتدای جلسه (قضیه‌ی ۱، شرط ۳)، $H\cap K\le G$. <span class="qed">∎</span></p>
+</div></details>
+<p>همین اثبات کلمه‌به‌کلمه برای اشتراکِ هر خانواده‌ی ناتهی $\{H_i\}_{i\in\Lambda}$ از زیرگروه‌ها کار می‌کند: $\bigcap_{i\in\Lambda}H_i\le G$.</p>
+<p>اما اجتماع داستان دیگری است: $2\mathbb{Z}$ و $3\mathbb{Z}$ زیرگروه‌های $\mathbb{Z}$اند ولی $2,3\in 2\mathbb{Z}\cup3\mathbb{Z}$ و $2+3=5\notin 2\mathbb{Z}\cup 3\mathbb{Z}$. گزاره‌ی بعد دقیقاً می‌گوید کِی اجتماع کار می‌کند.</p>
+<div class="box thm"><div class="bt">🔷 گزاره ۴ (اجتماع دو زیرگروه؛ تمرین ۱۰ فصل ۴ کتاب)</div>
+<p>اگر $H,K\le G$، آن‌گاه $H\cup K\le G$ اگر و فقط اگر $H\subseteq K$ یا $K\subseteq H$.</p>
+</div>
+<figure class="fig">
+<svg viewBox="0 0 340 200" width="100%" style="max-width:360px" role="img">
+<circle cx="130" cy="100" r="80" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2" opacity=".9"/>
+<circle cx="210" cy="100" r="80" fill="var(--teal-soft)" stroke="var(--teal)" stroke-width="2" opacity=".85"/>
+<text x="70" y="40" font-size="17" font-weight="700" fill="var(--accent)">H</text>
+<text x="262" y="40" font-size="17" font-weight="700" fill="var(--teal)">K</text>
+<circle cx="95" cy="110" r="5" fill="var(--ink)"/><text x="95" y="132" text-anchor="middle" font-size="13" fill="var(--ink)">h</text>
+<circle cx="245" cy="110" r="5" fill="var(--ink)"/><text x="245" y="132" text-anchor="middle" font-size="13" fill="var(--ink)">k</text>
+<circle cx="170" cy="100" r="5" fill="var(--rose)"/><text x="170" y="92" text-anchor="middle" font-size="12" fill="var(--rose)">e</text>
+<text x="170" y="190" text-anchor="middle" font-size="13" fill="var(--rose)">hk ∈ H ⇒ k ∈ H ✗ ؛ hk ∈ K ⇒ h ∈ K ✗</text>
+</svg>
+<figcaption>شکل ۳. اگر $h\in H\setminus K$ و $k\in K\setminus H$، آن‌گاه $hk$ نه می‌تواند در $H$ باشد و نه در $K$؛ پس $H\cup K$ نسبت به ضرب بسته نیست.</figcaption>
+</figure>
+<details class="proof"><summary>اثبات</summary><div class="inner">
+<p><b>$(\Leftarrow)$</b> اگر $H\subseteq K$ آن‌گاه $H\cup K=K\le G$ و اگر $K\subseteq H$ آن‌گاه $H\cup K=H\le G$.</p>
+<p><b>$(\Rightarrow)$ (برهان خلف؛ همان اثبات جزوه).</b> فرض کنیم $H\cup K\le G$ ولی $H\not\subseteq K$ و $K\not\subseteq H$. پس</p>
+$$\exists\, h\in H\setminus K\quad\text{and}\quad \exists\, k\in K\setminus H.$$
+<p>چون $h,k\in H\cup K$ و $H\cup K$ زیرگروه است، $hk\in H\cup K$؛ یعنی $hk\in H$ یا $hk\in K$.</p>
+<ul>
+<li>اگر $hk\in H$: چون $h\in H$ و $H\le G$، $h^{-1}\in H$ و لذا $h^{-1}(hk)=k\in H$؛ تناقض با $k\notin H$.</li>
+<li>اگر $hk\in K$: به صورت مشابه $(hk)k^{-1}=h\in K$؛ تناقض با $h\notin K$.</li>
+</ul>
+<p>پس فرض خلف باطل و حکم برقرار است. <span class="qed">∎</span></p>
+</div></details>
+<div class="box thm"><div class="bt">🔷 گزاره ۵ (اجتماع یک زنجیر؛ تمرین ۱۲ فصل ۴ کتاب)</div>
+<p>فرض کنیم $H_1\subseteq H_2\subseteq H_3\subseteq\cdots$ زیرگروه‌هایی از $G$ باشند. در این صورت $\displaystyle\bigcup_{i=1}^{\infty}H_i\le G$.</p>
+</div>
+<figure class="fig">
+<svg viewBox="0 0 340 180" width="100%" style="max-width:360px" role="img">
+<ellipse cx="170" cy="95" rx="160" ry="80" fill="var(--sky-soft)" stroke="var(--sky)" stroke-width="2"/>
+<ellipse cx="150" cy="100" rx="115" ry="60" fill="var(--teal-soft)" stroke="var(--teal)" stroke-width="2"/>
+<ellipse cx="130" cy="105" rx="72" ry="40" fill="var(--amber-soft)" stroke="var(--amber)" stroke-width="2"/>
+<ellipse cx="112" cy="110" rx="34" ry="20" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+<text x="112" y="115" text-anchor="middle" font-size="13" fill="var(--accent)">H₁</text>
+<text x="180" y="112" text-anchor="middle" font-size="13" fill="var(--amber)">H₂</text>
+<text x="240" y="105" text-anchor="middle" font-size="13" fill="var(--teal)">H₃</text>
+<text x="295" y="95" text-anchor="middle" font-size="13" fill="var(--sky)">…</text>
+<circle cx="100" cy="108" r="4" fill="var(--ink)"/><text x="88" y="104" font-size="12" fill="var(--ink)">a</text>
+<circle cx="215" cy="120" r="4" fill="var(--ink)"/><text x="222" y="132" font-size="12" fill="var(--ink)">b</text>
+</svg>
+<figcaption>شکل ۴. زنجیر تودرتو: اگر $a\in H_n$ و $b\in H_m$ با $m\ge n$، هر دو در «بزرگ‌ترین» یعنی $H_m$ هستند و همان‌جا می‌توان $ab^{-1}$ را ساخت.</figcaption>
+</figure>
+<details class="proof"><summary>اثبات</summary><div class="inner">
+<p><b>ناتهی:</b> $H_1\le G$ پس $e\in H_1\subseteq\bigcup_{i=1}^{\infty}H_i$.</p>
+<p><b>محک:</b> $a,b\in\bigcup_{i=1}^{\infty}H_i$ دلخواه. پس $m,n\in\mathbb{N}$ هست که $a\in H_n$ و $b\in H_m$. بدون از دست رفتن کلیت فرض کنیم $m\ge n$ (حالت دیگر با جابه‌جایی نقش‌ها یکسان است). چون زنجیر صعودی است، $H_n\subseteq H_m$، پس $a,b\in H_m$. چون $H_m\le G$، $ab^{-1}\in H_m\subseteq\bigcup_{i=1}^{\infty}H_i$.</p>
+<p>طبق قضیه‌ی ۱، $\bigcup_{i=1}^{\infty}H_i\le G$. <span class="qed">∎</span></p>
+</div></details>
+<div class="box warn"><div class="bt">⚠️ مقایسه کن</div>
+<p>اجتماع <b>دو</b> زیرگروه دلخواه معمولاً زیرگروه نیست؛ ولی اجتماع یک <b>زنجیر</b> همیشه زیرگروه است، چون هر دو عضو بالاخره در یک حلقه‌ی مشترک زنجیر قرار می‌گیرند.</p>
+</div>
+</section>
+
+<!-- ============ 5 ============ -->
+<section id="s5"><h2><span class="num">۵</span> ضرب دو زیرمجموعه و قضیه‌ی $HK=KH$</h2>
+<div class="box def"><div class="bt">📘 تعریف (ضرب دو زیرمجموعه)</div>
+<p>اگر $A$ و $B$ دو زیرمجموعه از گروه $G$ باشند، $AB$ را این‌گونه تعریف می‌کنیم:</p>
+$$AB=\{ab\mid a\in A,\ b\in B\}.$$
+<p>(*) اگر $A=\{a\}$ تک‌عضوی باشد، به‌جای $\{a\}B$ می‌نویسیم $aB$: $\quad aB=\{ab\mid b\in B\}$. به همین ترتیب $Ba=\{ba\mid b\in B\}$.</p>
+</div>
+<div class="box idea"><div class="bt">🤔 یعنی چه؟</div>
+<p>$AB$ یعنی «همه‌ی حاصل‌ضرب‌هایی که می‌شود ساخت، وقتی عامل چپ را از $A$ و عامل راست را از $B$ برداری». ترتیب مهم است: در گروه ناآبلی $AB$ و $BA$ ممکن است فرق کنند. در نمادگذاری جمعی (مثل $\mathbb{Z}_n$) به‌جای $HK$ می‌نویسیم $H+K$.</p>
+</div>
+<div class="box ex"><div class="bt">✏️ مثال کوچک</div>
+<p>در $\mathbb{Z}_{12}$ با $H=\{0,4,8\}$ و $K=\{0,6\}$: $H+K=\{0,4,8,6,10,2\}=\{0,2,4,6,8,10\}$.</p>
+</div>
+<div class="box thm"><div class="bt">🔷 قضیه ۶ (در کتاب: گزاره‌ی ۱۰.۶)</div>
+<p>فرض کنیم $H,K\le G$. در این صورت $HK\le G$ اگر و فقط اگر $HK=KH$.</p>
+</div>
+<details class="proof"><summary>اثبات</summary><div class="inner">
+<p><b>$(\Leftarrow)$ فرض: $HK=KH$ و $H,K\le G$. حکم: $HK\le G$.</b></p>
+<ul>
+<li><b>ناتهی:</b> $e\in H$ و $e\in K$، پس $e\cdot e=e\in HK$ و $HK\ne\varnothing$.</li>
+<li><b>محک:</b> $a,b\in HK$ دلخواه؛ پس $a=h_1k_1$ و $b=h_2k_2$ با $h_1,h_2\in H$ و $k_1,k_2\in K$. داریم
+$$ab^{-1}=h_1k_1(h_2k_2)^{-1}=h_1\,(k_1k_2^{-1}h_2^{-1}).$$
+عبارت داخل پرانتز: $k_1k_2^{-1}\in K$ و $h_2^{-1}\in H$، پس $k_1k_2^{-1}h_2^{-1}\in KH=HK$. یعنی $h_3\in H$ و $k_3\in K$ هست که $k_1k_2^{-1}h_2^{-1}=h_3k_3$. پس
+$$ab^{-1}=(h_1h_3)\,k_3\in HK,$$
+چون $h_1h_3\in H$ و $k_3\in K$.</li>
+</ul>
+<p>طبق محک (قضیه‌ی ۱)، $HK\le G$.</p>
+<p><b>$(\Rightarrow)$ فرض: $HK\le G$. حکم: $HK=KH$.</b></p>
+<ul>
+<li><b>$KH\subseteq HK$:</b> اگر $a\in KH$، $a=k_1h_1$. پس $a^{-1}=h_1^{-1}k_1^{-1}\in HK$ (چون $h_1^{-1}\in H$، $k_1^{-1}\in K$). چون $HK$ زیرگروه است، وارونِ $a^{-1}$ یعنی $a$ هم در $HK$ است.</li>
+<li><b>$HK\subseteq KH$:</b> اگر $a\in HK$، چون $HK\le G$، $a^{-1}\in HK$؛ پس $a^{-1}=h_1k_1$ و لذا $a=k_1^{-1}h_1^{-1}\in KH$.</li>
+</ul>
+<p>پس $HK=KH$. <span class="qed">∎</span></p>
+</div></details>
+<div class="box warn"><div class="bt">⚠️ ظرافت</div>
+<p>$HK=KH$ یک تساویِ <b>مجموعه‌ای</b> است، نه اینکه «هر $h$ با هر $k$ جابه‌جا شود». یعنی برای هر $h,k$ لازم است $h',k'$ پیدا شوند با $hk=k'h'$؛ لزومی ندارد $hk=kh$. البته اگر $G$ آبلی باشد، به‌وضوح $HK=KH$ و لذا $HK$ همیشه زیرگروه است.</p>
+</div>
+</section>
+
+<!-- ============ 6 ============ -->
+<section id="s6"><h2><span class="num">۶</span> شمارش اعضای $HK$</h2>
+<div class="box thm"><div class="bt">🔷 گزاره ۷ (در کتاب: گزاره‌ی ۱۱.۶)</div>
+<p>اگر $H,K\le G$ متناهی باشند، آن‌گاه</p>
+$$|HK|=|KH|=\frac{|H|\,|K|}{|H\cap K|}.$$
+</div>
+<div class="box idea"><div class="bt">🤔 یعنی چه؟</div>
+<p>جدولی بساز که سطرهایش اعضای $H$ و ستون‌هایش اعضای $K$ باشند و در هر خانه حاصل‌ضرب را بنویس. این جدول $|H||K|$ خانه دارد ولی بعضی عددها تکرار می‌شوند. ادعا این است که <b>هر</b> حاصل‌ضرب <b>دقیقاً</b> $|H\cap K|$ بار تکرار می‌شود؛ پس تعداد حاصل‌ضرب‌های متمایز، $|H||K|$ تقسیم بر $|H\cap K|$ است.</p>
+</div>
+<figure class="fig"><svg viewBox="0 0 260 330" width="100%" style="max-width:340px" role="img"><text x="150" y="18" text-anchor="middle" font-size="13" fill="var(--ink)">k ∈ K</text><text x="22" y="170" text-anchor="middle" font-size="13" fill="var(--ink)">h ∈ H</text><text x="90.0" y="42" text-anchor="middle" font-size="14" font-weight="700" fill="var(--teal)">0</text><text x="130.0" y="42" text-anchor="middle" font-size="14" font-weight="700" fill="var(--teal)">3</text><text x="170.0" y="42" text-anchor="middle" font-size="14" font-weight="700" fill="var(--teal)">6</text><text x="210.0" y="42" text-anchor="middle" font-size="14" font-weight="700" fill="var(--teal)">9</text><text x="58" y="75.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--accent)">0</text><rect x="72" y="52" width="36" height="36" rx="7" fill="var(--teal)" stroke="var(--line)"/><text x="90.0" y="75.0" text-anchor="middle" font-size="14" fill="#fff">0</text><rect x="112" y="52" width="36" height="36" rx="7" fill="var(--paper)" stroke="var(--line)"/><text x="130.0" y="75.0" text-anchor="middle" font-size="14" fill="var(--ink)">3</text><rect x="152" y="52" width="36" height="36" rx="7" fill="var(--paper)" stroke="var(--line)"/><text x="170.0" y="75.0" text-anchor="middle" font-size="14" fill="var(--ink)">6</text><rect x="192" y="52" width="36" height="36" rx="7" fill="var(--paper)" stroke="var(--line)"/><text x="210.0" y="75.0" text-anchor="middle" font-size="14" fill="var(--ink)">9</text><text x="58" y="115.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--accent)">2</text><rect x="72" y="92" width="36" height="36" rx="7" fill="var(--paper)" stroke="var(--line)"/><text x="90.0" y="115.0" text-anchor="middle" font-size="14" fill="var(--ink)">2</text><rect x="112" y="92" width="36" height="36" rx="7" fill="var(--rose)" stroke="var(--line)"/><text x="130.0" y="115.0" text-anchor="middle" font-size="14" fill="#fff">5</text><rect x="152" y="92" width="36" height="36" rx="7" fill="var(--amber)" stroke="var(--line)"/><text x="170.0" y="115.0" text-anchor="middle" font-size="14" fill="#fff">8</text><rect x="192" y="92" width="36" height="36" rx="7" fill="var(--paper)" stroke="var(--line)"/><text x="210.0" y="115.0" text-anchor="middle" font-size="14" fill="var(--ink)">11</text><text x="58" y="155.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--accent)">4</text><rect x="72" y="132" width="36" height="36" rx="7" fill="var(--paper)" stroke="var(--line)"/><text x="90.0" y="155.0" text-anchor="middle" font-size="14" fill="var(--ink)">4</text><rect x="112" y="132" width="36" height="36" rx="7" fill="var(--paper)" stroke="var(--line)"/><text x="130.0" y="155.0" text-anchor="middle" font-size="14" fill="var(--ink)">7</text><rect x="152" y="132" width="36" height="36" rx="7" fill="var(--paper)" stroke="var(--line)"/><text x="170.0" y="155.0" text-anchor="middle" font-size="14" fill="var(--ink)">10</text><rect x="192" y="132" width="36" height="36" rx="7" fill="var(--paper)" stroke="var(--line)"/><text x="210.0" y="155.0" text-anchor="middle" font-size="14" fill="var(--ink)">1</text><text x="58" y="195.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--accent)">6</text><rect x="72" y="172" width="36" height="36" rx="7" fill="var(--paper)" stroke="var(--line)"/><text x="90.0" y="195.0" text-anchor="middle" font-size="14" fill="var(--ink)">6</text><rect x="112" y="172" width="36" height="36" rx="7" fill="var(--paper)" stroke="var(--line)"/><text x="130.0" y="195.0" text-anchor="middle" font-size="14" fill="var(--ink)">9</text><rect x="152" y="172" width="36" height="36" rx="7" fill="var(--teal)" stroke="var(--line)"/><text x="170.0" y="195.0" text-anchor="middle" font-size="14" fill="#fff">0</text><rect x="192" y="172" width="36" height="36" rx="7" fill="var(--paper)" stroke="var(--line)"/><text x="210.0" y="195.0" text-anchor="middle" font-size="14" fill="var(--ink)">3</text><text x="58" y="235.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--accent)">8</text><rect x="72" y="212" width="36" height="36" rx="7" fill="var(--amber)" stroke="var(--line)"/><text x="90.0" y="235.0" text-anchor="middle" font-size="14" fill="#fff">8</text><rect x="112" y="212" width="36" height="36" rx="7" fill="var(--paper)" stroke="var(--line)"/><text x="130.0" y="235.0" text-anchor="middle" font-size="14" fill="var(--ink)">11</text><rect x="152" y="212" width="36" height="36" rx="7" fill="var(--paper)" stroke="var(--line)"/><text x="170.0" y="235.0" text-anchor="middle" font-size="14" fill="var(--ink)">2</text><rect x="192" y="212" width="36" height="36" rx="7" fill="var(--rose)" stroke="var(--line)"/><text x="210.0" y="235.0" text-anchor="middle" font-size="14" fill="#fff">5</text><text x="58" y="275.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--accent)">10</text><rect x="72" y="252" width="36" height="36" rx="7" fill="var(--paper)" stroke="var(--line)"/><text x="90.0" y="275.0" text-anchor="middle" font-size="14" fill="var(--ink)">10</text><rect x="112" y="252" width="36" height="36" rx="7" fill="var(--paper)" stroke="var(--line)"/><text x="130.0" y="275.0" text-anchor="middle" font-size="14" fill="var(--ink)">1</text><rect x="152" y="252" width="36" height="36" rx="7" fill="var(--paper)" stroke="var(--line)"/><text x="170.0" y="275.0" text-anchor="middle" font-size="14" fill="var(--ink)">4</text><rect x="192" y="252" width="36" height="36" rx="7" fill="var(--paper)" stroke="var(--line)"/><text x="210.0" y="275.0" text-anchor="middle" font-size="14" fill="var(--ink)">7</text><text x="130" y="316" text-anchor="middle" font-size="12" fill="var(--ink)">6 × 4 = 24 = 12 × 2</text></svg>
+<figcaption>شکل ۵. در $\mathbb{Z}_{12}$ با $H=\{0,2,4,6,8,10\}$ و $K=\{0,3,6,9\}$: داریم $H\cap K=\{0,6\}$. هر عدد در جدول دقیقاً دو بار آمده (مثلاً $0$ سبز، $5$ قرمز، $8$ زرد)، پس $|H+K|=\frac{6\cdot 4}{2}=12$.</figcaption>
+</figure>
+<details class="proof"><summary>اثبات (به روش جزوه: شمارش تکرارها)</summary><div class="inner">
+<p>اول $|KH|$ را می‌شماریم: $KH=\{kh\mid k\in K,\ h\in H\}$. از آنجا که $e\in H$ و $e\in K$، $e\in H\cap K$ و لذا $H\cap K\neq\varnothing$.</p>
+<p><b>گام ۱ (هر حاصل‌ضرب حداقل $|H\cap K|$ بار تکرار می‌شود).</b> برای $h_1\in H$، $k_1\in K$ و هر $z\in H\cap K$:
+$$k_1h_1=(k_1z)(z^{-1}h_1),$$
+و $k_1z\in K$ (چون $z\in K$)، $z^{-1}h_1\in H$ (چون $z\in H$). به ازای $z$های متفاوت، جفت‌های $(k_1z,\,z^{-1}h_1)$ متفاوت‌اند (مؤلفه‌ی اول با قانون حذف فرق می‌کند). پس $k_1h_1$ حداقل به اندازه‌ی تعداد $z$های ممکن، یعنی $|H\cap K|$ بار، تکرار می‌شود.</p>
+<p><b>گام ۲ (دقیقاً همین‌قدر).</b> فرض کنیم $k_1h_1=k_2h_2$ با $h_1,h_2\in H$ و $k_1,k_2\in K$. قرار دهید $z=k_1^{-1}k_2$. آن‌گاه:</p>
+<ul>
+<li>(*) از $k_1h_1=k_2h_2$ داریم $k_2^{-1}k_1=h_2h_1^{-1}$، یعنی $z^{-1}=k_2^{-1}k_1=h_2h_1^{-1}$.</li>
+<li>(**) $z^{-1}=k_2^{-1}k_1\in K$ پس $z\in K$؛ و $z^{-1}=h_2h_1^{-1}\in H$ پس $z\in H$. لذا $z\in H\cap K$.</li>
+<li>و $k_2=k_1z$، $h_2=z^{-1}h_1$. یعنی هر جفت با همان حاصل‌ضرب، از همان شکل گام ۱ است.</li>
+</ul>
+<p>پس تعداد جفت‌هایی که حاصل‌ضربشان برابر یک عضو ثابت $k_1h_1$ است، دقیقاً $|H\cap K|$ است.</p>
+<p><b>گام ۳ (شمارش).</b> $|K||H|$ جفت $(k,h)$ داریم و آن‌ها به دسته‌هایی $|H\cap K|$تایی تقسیم می‌شوند که هر دسته یک عضو $KH$ را می‌سازد. پس
+$$|H\cap K|\cdot|KH|=|H|\,|K|\quad\Longrightarrow\quad |KH|=\frac{|H||K|}{|H\cap K|}.$$</p>
+<p><b>گام ۴ ($|HK|=|KH|$).</b> تابع $x\mapsto x^{-1}$ از $HK$ به $KH$ را در نظر بگیرید: $(hk)^{-1}=k^{-1}h^{-1}\in KH$، و به همین ترتیب وارونِ هر عضو $KH$ در $HK$ است. این تابع یک‌به‌یک و پوشاست (وارونِ خودش است)، پس $|HK|=|KH|$. (یا: همان استدلال گام‌های ۱–۳ را با نقش‌های جابه‌جا تکرار کنید.) <span class="qed">∎</span></p>
+</div></details>
+<div class="widget"><div class="wt">🔬 $H+K$ در $\mathbb{Z}_n$ و آزمون فرمول</div>
+<div class="ctl">n = <input type="number" id="w2n" value="12" min="2" max="40"> H = ⟨<input type="number" id="w2a" value="2" min="0" max="40">⟩ K = ⟨<input type="number" id="w2b" value="3" min="0" max="40">⟩ <button class="btn" id="w2go">محاسبه</button></div>
+<div id="w2o" class="out"></div>
+<div id="w2c" style="text-align:center"></div>
+</div>
+</section>
+
+<!-- ============ 7 ============ -->
+<section id="s7"><h2><span class="num">۷</span> جعبه‌ابزار اثبات</h2>
+<div class="box tech"><div class="bt">🧰 نشان دادن $H\le G$ (محک یک‌خطی)</div>
+<ol><li>نشان بده $H\subseteq G$ و $H\ne\varnothing$ (معمولاً: «$e\in H$ چون …»).</li>
+<li>بنویس: «فرض کنیم $a,b\in H$ دلخواه باشند.» سپس $a$ و $b$ را با تعریف $H$ باز کن.</li>
+<li>$ab^{-1}$ را حساب کن و نشان بده در شرط عضویت $H$ صدق می‌کند.</li>
+<li>جمله‌ی پایانی: «پس طبق محک زیرگروه، $H\le G$.»</li></ol>
+</div>
+<div class="box tech"><div class="bt">🧰 وقتی $H$ متناهی است</div>
+<p>فقط ناتهی بودن و بسته بودن نسبت به ضرب را چک کن: «$H$ متناهی و ناتهی است و برای هر $a,b\in H$ داریم $ab\in H$؛ پس طبق محک متناهی $H\le G$.» برای مجموعه‌های کوچک، جدول ضرب را کامل بنویس.</p>
+</div>
+<div class="box tech"><div class="bt">🧰 نشان دادن اینکه $H$ زیرگروه <b>نیست</b></div>
+<p>یک مثال نقض مشخص کافی است: یا $e\notin H$، یا دو عضو $a,b\in H$ با $ab\notin H$، یا $a\in H$ با $a^{-1}\notin H$. با عدد مشخص بنویس (مثل $13\cdot13\equiv9\pmod{16}$).</p>
+</div>
+<div class="box tech"><div class="bt">🧰 برهان خلف با «عضو در یکی و نه دیگری»</div>
+<p>برای حکم‌هایی مثل «$H\subseteq K$ یا $K\subseteq H$»: «فرض خلف: $h\in H\setminus K$ و $k\in K\setminus H$ وجود دارند.» سپس عضو ترکیبی مثل $hk$ را بساز و با ضرب در $h^{-1}$ یا $k^{-1}$ به تناقض برس.</p>
+</div>
+<div class="box tech"><div class="bt">🧰 کار با $HK$</div>
+<ul><li>عضو دلخواه $HK$ را همیشه به شکل $h_1k_1$ بنویس (نه «$hk$» بدون اندیس، وقتی دو عضو داری).</li>
+<li>برای اثبات تساوی دو مجموعه ($HK=KH$) دو شمول $\subseteq$ و $\supseteq$ را جدا ثابت کن.</li>
+<li>برای شمارش: «تابع $H\times K\to HK$، $(h,k)\mapsto hk$ پوشاست و هر عضو دقیقاً $|H\cap K|$ پیش‌نگاره دارد.»</li></ul>
+</div>
+<div class="box tech"><div class="bt">🧰 ترفند «یکتایی» (برای تمرین نیم‌گروه)</div>
+<p>وقتی می‌دانی فقط <b>یک</b> عضو در یک معادله صدق می‌کند (مثلاً $a^*$ تنها جواب $aza=a$ است)، برای اثبات $x=a^*$ کافی است نشان دهی $axa=a$. یعنی «نامزد را بساز، در معادله امتحانش کن، یکتایی بقیه را انجام می‌دهد.»</p>
+</div>
+</section>
+
+<!-- ============ 8 ============ -->
+<section id="s8"><h2><span class="num">۸</span> مسئله‌های حل‌شده</h2>
+<p>اول دو تمرینی که در کلاس داده شد (عیناً از جزوه)، بعد چند مسئله‌ی امتحانی دیگر روی همین مطالب.</p>
+
+<div class="problem"><div class="pt">مسئله ۱ <span class="lvl hard">سخت</span> <span class="tag exam">تمرین کلاس ۱</span></div>
+<p>«$S$ نیم‌گروهی است با این ویژگی که به ازای هر $a\in S$، عنصر <b>یکتای</b> $a^{*}\in S$ موجود است که $aa^{*}a=a$. با طی گام‌های زیر، گروه بودن $S$ را نشان دهید.</p>
+<p>الف) اگر $c$ خودتوان باشد ($c^2=c$)، آن‌گاه $c^{*}=c$.<br>
+ب) اگر $a^{*}x=a^{*}$، آن‌گاه $x=aa^{*}$.<br>
+ج) $\forall a\in S:\ a^{*}aa^{*}=a^{*}$ و $(a^{*})^{*}=a$.<br>
+د) معادله‌ی $xb=a$ دارای جواب $x=(ba^{*})^{*}$ است.»</p>
+<p class="hint">💡 ایده: همه‌جا از «یکتایی» استفاده کن: هر وقت عضوی مثل $z$ پیدا کردی که $aza=a$، نتیجه بگیر $z=a^{*}$. بعد نشان بده $S$ فقط <b>یک</b> عضو خودتوان دارد؛ همان عضو خنثی است.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step"><b>اصل یکتایی (ابزار اصلی).</b> برای هر $a\in S$: اگر $z\in S$ و $aza=a$، آن‌گاه $z=a^{*}$. (چون طبق فرض فقط یک عضو چنین خاصیتی دارد.) این را در همه‌ی گام‌ها به کار می‌بریم.</div>
+<div class="step"><b>الف)</b> فرض: $c^2=c$. آن‌گاه $c\,c\,c=c^2c=cc=c$. یعنی $z=c$ در $czc=c$ صدق می‌کند؛ طبق اصل یکتایی $c^{*}=c$.</div>
+<div class="step"><b>ب)</b> فرض: $a^{*}x=a^{*}$. قرار دهید $e_a=aa^{*}$. اول: $e_a$ خودتوان است، چون $e_ae_a=(aa^{*}a)a^{*}=aa^{*}=e_a$.<br>
+دو طرف فرض را از چپ در $a$ ضرب می‌کنیم: $aa^{*}x=aa^{*}$، یعنی $e_ax=e_a$. پس
+$$e_a\,x\,e_a=(e_ax)e_a=e_ae_a=e_a.$$
+یعنی $x$ در معادله‌ی $e_aze_a=e_a$ صدق می‌کند. از طرفی $e_a$ هم در آن صدق می‌کند ($e_ae_ae_a=e_a$). طبق یکتایی (جواب یکتای این معادله $e_a^{*}$ است) $x=e_a^{*}=e_a=aa^{*}$.</div>
+<div class="step"><b>ج) قسمت اول.</b> قرار دهید $z=a^{*}aa^{*}$. داریم
+$$a\,z\,a=(aa^{*}a)(a^{*}a)=a\,a^{*}a=a.$$
+پس طبق یکتایی $z=a^{*}$، یعنی $a^{*}aa^{*}=a^{*}$.<br>
+<b>قسمت دوم.</b> $(a^{*})^{*}$ تنها عضوی است که $a^{*}\,z\,a^{*}=a^{*}$. اما طبق قسمت اول، $z=a$ در این معادله صدق می‌کند. پس $(a^{*})^{*}=a$.<br>
+<small>(نکته: در دست‌نوشته‌ی جزوه سمت راست این تساوی شبیه $a^{*}$ خوانده می‌شود؛ تساوی درست $(a^{*})^{*}=a$ است، همان‌طور که در گروه وارونِ وارون، خودِ عضو است.)</small></div>
+<div class="step"><b>گام کمکی (قرینه‌ی ب).</b> اگر $xa^{*}=a^{*}$ آن‌گاه $x=a^{*}a$. اثبات قرینه‌ی (ب) است: $f_a=a^{*}a$ خودتوان است ($f_af_a=a^{*}(aa^{*}a)=a^{*}a$)؛ با ضرب از راست در $a$: $xf_a=f_a$، پس $f_axf_a=f_af_a=f_a$ و طبق یکتایی $x=f_a^{*}=f_a$.<br>
+حالا (ب) و قرینه‌اش را برای عضو $a^{*}$ به جای $a$ به کار می‌بریم و از $(a^{*})^{*}=a$ استفاده می‌کنیم:
+$$ax=a\ \Rightarrow\ x=a^{*}a,\qquad\qquad xa=a\ \Rightarrow\ x=aa^{*}.\qquad(\dagger)$$</div>
+<div class="step"><b>گام کلیدی: $S$ فقط یک خودتوان دارد.</b> فرض کنیم $g^2=g$ و $h^2=h$. قرار دهید $c=gh$ و $d=c^{*}$.<br>
+• $c\,h=gh\,h=gh=c$، پس طبق $(\dagger)$ (حالت اول): $h=c^{*}c=dc$.<br>
+• $g\,c=g\,gh=gh=c$، پس طبق $(\dagger)$ (حالت دوم): $g=cc^{*}=cd$.<br>
+• حالا $c=gh=(cd)(dc)=c\,(dd)\,c$. یعنی $dd$ هم در $czc=c$ صدق می‌کند؛ ولی جواب یکتای آن $d=c^{*}$ است. پس $dd=d$، یعنی $d$ خودتوان است.<br>
+• طبق (الف) $d^{*}=d$، و طبق (ج) $d^{*}=(c^{*})^{*}=c$. پس $c=d$.<br>
+• در نتیجه $g=cd=cc=dd=d=c$ و $h=dc=c$. پس $g=h$.</div>
+<div class="step"><b>$S$ گروه است.</b> برای هر $a$، $aa^{*}$ و $a^{*}a$ خودتوان‌اند (گام ب و گام کمکی). چون فقط یک خودتوان هست، آن را $e$ می‌نامیم: $aa^{*}=a^{*}a=e$ برای همه‌ی $a$.<br>
+• عضو خنثی: $ea=(aa^{*})a=a$ و $ae=a(a^{*}a)=a$.<br>
+• وارون: $aa^{*}=a^{*}a=e$، پس $a^{*}$ وارون $a$ است.<br>
+• شرکت‌پذیری: $S$ نیم‌گروه است.<br>
+پس $S$ یک گروه است و در آن $a^{*}=a^{-1}$.</div>
+<div class="step"><b>د)</b> حالا که $a^{*}=a^{-1}$:
+$$x=(ba^{*})^{*}=(ba^{-1})^{-1}=ab^{-1},\qquad xb=ab^{-1}b=a.$$
+پس معادله‌ی $xb=a$ جواب $x=(ba^{*})^{*}$ دارد (و جواب یکتاست: اگر $xb=yb$ آن‌گاه با ضرب در $b^{-1}$، $x=y$). <small>(در جزوه، (د) همراه با محک جلسه‌ی قبل برای گروه بودن به کار رفته؛ راه بالا خودکفاست و (د) را هم به‌عنوان نتیجه می‌دهد.)</small> <span class="qed">∎</span></div>
+</div></div></details>
+</div>
+
+<div class="problem"><div class="pt">مسئله ۲ <span class="lvl mid">متوسط</span> <span class="tag exam">تمرین کلاس ۲</span></div>
+<p>«فرض کنیم $G$ یک گروه است و $n\in\mathbb{N}$، به طوری که برای هر $a,b$ در $G$ داریم $(ab)^n=a^nb^n$. حال برای هر $a$ و $b$ ثابت کنید:</p>
+<p>الف) $a^nb^{n-1}=b^{n-1}a^n$ &nbsp;&nbsp; ب) $(ab)^{n-1}=b^{n-1}a^{n-1}$ &nbsp;&nbsp; ج) $(aba^{-1}b^{-1})^{n(n-1)}=e$.»</p>
+<p class="hint">💡 ایده: $(ab)^n$ را دو جور باز کن: یک بار $a(ba)^{n-1}b$ و یک بار $(ab)^{n-1}(ab)$؛ با فرض مقایسه کن و قانون حذف را به کار ببر. برای (ج) اول نشان بده $a^{n(n-1)}$ و $b^{n(n-1)}$ جابه‌جا می‌شوند.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step"><b>ب) را اول ثابت می‌کنیم.</b> با شرکت‌پذیری:
+$$(ab)^n=\underbrace{(ab)(ab)\cdots(ab)}_{n}=a\,\underbrace{(ba)(ba)\cdots(ba)}_{n-1}\,b=a\,(ba)^{n-1}\,b.$$
+از طرفی طبق فرض $(ab)^n=a^nb^n=a\,(a^{n-1}b^{n-1})\,b$. پس $a(ba)^{n-1}b=a(a^{n-1}b^{n-1})b$ و با حذف $a$ از چپ و $b$ از راست:
+$$(ba)^{n-1}=a^{n-1}b^{n-1}\qquad\forall a,b\in G.$$
+چون $a,b$ دلخواه‌اند، جای نام‌ها را عوض می‌کنیم: $(ab)^{n-1}=b^{n-1}a^{n-1}$. (برای $n=1$ هر دو طرف $e$ است.)</div>
+<div class="step"><b>الف)</b> $(ab)^n=(ab)^{n-1}(ab)$ و طبق (ب):
+$$(ab)^n=b^{n-1}a^{n-1}\,ab=b^{n-1}a^{n}\,b.$$
+از طرفی طبق فرض $(ab)^n=a^nb^n=a^nb^{n-1}\,b$. پس $b^{n-1}a^nb=a^nb^{n-1}b$ و با حذف $b$ از راست: $a^nb^{n-1}=b^{n-1}a^n$.</div>
+<div class="step"><b>ج) گام اول: $a^{m}$ و $b^{m}$ جابه‌جا می‌شوند، که $m=n(n-1)$.</b> طبق (الف)، $a^n$ با $b^{n-1}$ جابه‌جا می‌شود. اگر عضوی با $y$ جابه‌جا شود، با هر توان $y$ هم جابه‌جا می‌شود؛ پس $a^n$ با $(b^{n-1})^n=b^{m}$ جابه‌جا می‌شود. باز به همین دلیل، $(a^n)^{n-1}=a^{m}$ با $b^{m}$ جابه‌جا می‌شود. در نتیجه $a^{-m}$ هم با $b^m$ جابه‌جا می‌شود (از $a^mb^m=b^ma^m$ با ضرب در $a^{-m}$ از دو طرف).</div>
+<div class="step"><b>گام دوم: $c^n$.</b> قرار دهید $c=aba^{-1}b^{-1}=(ab)(a^{-1}b^{-1})$. با دو بار استفاده از فرض:
+$$c^n=(ab)^n(a^{-1}b^{-1})^n=a^nb^n\,(a^{-1})^n(b^{-1})^n=(a^nb^n)(a^{-n}b^{-n}).$$</div>
+<div class="step"><b>گام سوم: $c^{m}=(c^n)^{n-1}$.</b> طبق (ب) با $X=a^nb^n$ و $Y=a^{-n}b^{-n}$: $(XY)^{n-1}=Y^{n-1}X^{n-1}$. باز طبق (ب):
+$$Y^{n-1}=(a^{-n}b^{-n})^{n-1}=b^{-m}a^{-m},\qquad X^{n-1}=(a^nb^n)^{n-1}=b^{m}a^{m}.$$
+پس
+$$c^{m}=b^{-m}a^{-m}\,b^{m}a^{m}=b^{-m}\,b^{m}a^{-m}\,a^{m}=e,$$
+که در تساوی دوم از گام اول ($a^{-m}b^m=b^ma^{-m}$) استفاده کردیم. یعنی $(aba^{-1}b^{-1})^{n(n-1)}=e$. <span class="qed">∎</span></div>
+</div></div></details>
+</div>
+
+<div class="problem"><div class="pt">مسئله ۳ <span class="lvl">ساده</span> <span class="tag">«چرا؟» کتاب</span></div>
+<p>ثابت کنید زیرگروه بودن خاصیت تعدی دارد: اگر $K\le H$ و $H\le G$، آن‌گاه $K\le G$.</p>
+<p class="hint">💡 ایده: عمل $H$ همان عمل $G$ است، و وارون در $H$ همان وارون در $G$.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step">$K\subseteq H\subseteq G$ و $K\ne\varnothing$ (چون $K$ گروه است).</div>
+<div class="step">$a,b\in K$ دلخواه. چون $K\le H$، طبق قضیه‌ی ۱ (اعمال شده در گروه $H$)، $ab^{-1}\in K$ که در آن $b^{-1}$ وارون $b$ در $H$ است.</div>
+<div class="step">ولی طبق اثبات $(1)\Rightarrow(2)$ قضیه‌ی ۱، وارون $b$ در زیرگروه $H$ همان وارون $b$ در $G$ است و ضرب $H$ همان ضرب $G$. پس $ab^{-1}$ (محاسبه در $G$) عضو $K$ است.</div>
+<div class="step">طبق محک، $K\le G$. <span class="qed">∎</span></div>
+</div></div></details>
+</div>
+
+<div class="problem"><div class="pt">مسئله ۴ <span class="lvl">ساده</span> <span class="tag">فصل ۶ کتاب</span></div>
+<p>فرض کنیم $H,K\le G$. ثابت کنید $HK=H$ اگر و فقط اگر $K\subseteq H$.</p>
+<p class="hint">💡 ایده: $e$ را در جای مناسب بگذار: $k=ek$ و $h=he$.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step"><b>$(\Rightarrow)$</b> اگر $k\in K$، چون $e\in H$: $k=ek\in HK=H$. پس $K\subseteq H$.</div>
+<div class="step"><b>$(\Leftarrow)$</b> $H\subseteq HK$: هر $h=he$ با $e\in K$. و $HK\subseteq H$: اگر $hk\in HK$، چون $k\in K\subseteq H$ و $H$ نسبت به ضرب بسته است، $hk\in H$. پس $HK=H$. <span class="qed">∎</span></div>
+</div></div></details>
+</div>
+
+<div class="problem"><div class="pt">مسئله ۵ <span class="lvl mid">متوسط</span> <span class="tag exam">امتحانی</span></div>
+<p>مثالی از گروه $G$ و دو زیرگروه $H,K$ بیاورید که $HK$ زیرگروه $G$ نباشد.</p>
+<p class="hint">💡 ایده: در گروه آبلی محال است (چرا؟)؛ پس در $S_3$ دنبالش بگرد و از قضیه‌ی ۶ استفاده کن.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step">در $S_3$ قرار دهید $H=\{\varepsilon,(1\,2)\}$ و $K=\{\varepsilon,(1\,3)\}$ ($\varepsilon$ جایگشت همانی). هر دو زیرگروه‌اند (متناهی، ناتهی و بسته، چون مربع هر ترانهش همانی است).</div>
+<div class="step">$HK=\{\varepsilon,\ (1\,2),\ (1\,3),\ (1\,2)(1\,3)\}$ و $KH=\{\varepsilon,\ (1\,3),\ (1\,2),\ (1\,3)(1\,2)\}$. طبق گزاره‌ی ۷، $|HK|=\frac{2\cdot2}{1}=4$.</div>
+<div class="step">$(1\,2)(1\,3)$ و $(1\,3)(1\,2)$ دو دور سه‌تایی‌اند که وارون یکدیگرند: $\big((1\,2)(1\,3)\big)^{-1}=(1\,3)^{-1}(1\,2)^{-1}=(1\,3)(1\,2)$. دور سه‌تایی با وارونش برابر نیست (مربعش همانی نیست). پس این دو متمایزند.</div>
+<div class="step">عضو $(1\,2)(1\,3)$ در $HK$ هست ولی در $KH$ نیست (سه عضو دیگر $KH$ همانی یا ترانهش‌اند). پس $HK\ne KH$ و طبق قضیه‌ی ۶، $HK\not\le S_3$. <span class="qed">∎</span></div>
+</div></div></details>
+</div>
+
+<div class="problem"><div class="pt">مسئله ۶ <span class="lvl mid">متوسط</span> <span class="tag exam">تمرین ۸ فصل ۴ کتاب</span></div>
+<p>فرض کنیم $H$ زیرمجموعه‌ای ناتهی از گروه $G$ است و برای هر $a,b\in H$، $a^{-1}b^{-1}\in H$. آیا می‌توان نتیجه گرفت $H\le G$؟ چرا؟</p>
+<p class="hint">💡 ایده: در $(\mathbb{Z},+)$ شرط می‌شود $-a-b\in H$. دنبال مجموعه‌ای بگرد که $0$ را ندارد.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step"><b>جواب: خیر.</b> $G=(\mathbb{Z},+)$ و $H=\{x\in\mathbb{Z}\mid x\equiv1\pmod 3\}=\{\dots,-2,1,4,7,\dots\}$.</div>
+<div class="step">$H$ ناتهی است ($1\in H$). در نماد جمعی، $a^{-1}b^{-1}$ یعنی $(-a)+(-b)$. برای $a,b\in H$: $-a-b\equiv-1-1=-2\equiv1\pmod3$، پس $-a-b\in H$. شرط برقرار است.</div>
+<div class="step">ولی $0\not\equiv1\pmod 3$، پس عضو خنثی $0\notin H$ و $H$ زیرگروه نیست. <span class="qed">∎</span></div>
+</div></div></details>
+</div>
+
+<div class="problem"><div class="pt">مسئله ۷ <span class="lvl mid">متوسط</span> <span class="tag exam">تمرین ۹ فصل ۴ کتاب</span></div>
+<p>فرض کنیم $H$ زیرمجموعه‌ای ناتهی از گروه $G$ است، برای هر $a,b\in H$، $ab\in H$ و برای هر $a\in G\setminus H$، $a^{-1}\in G\setminus H$. آیا $H\le G$؟</p>
+<p class="hint">💡 ایده: وارونِ عضوی از $H$ اگر بیرون باشد، وارونِ آن (یعنی خود عضو) هم باید بیرون باشد!</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step"><b>جواب: بله.</b> طبق قضیه‌ی ۱ (شرط ۲) فقط کافی است نشان دهیم $a\in H\Rightarrow a^{-1}\in H$.</div>
+<div class="step">$a\in H$ را بگیر و فرض خلف کن $a^{-1}\notin H$، یعنی $a^{-1}\in G\setminus H$. طبق فرض، وارون آن هم در $G\setminus H$ است: $(a^{-1})^{-1}=a\in G\setminus H$؛ تناقض با $a\in H$.</div>
+<div class="step">پس $a^{-1}\in H$. همراه با ناتهی بودن و بسته بودن، طبق قضیه‌ی ۱، $H\le G$. <span class="qed">∎</span></div>
+</div></div></details>
+</div>
+
+<div class="problem"><div class="pt">مسئله ۸ <span class="lvl hard">سخت</span> <span class="tag exam">تمرین ۱۱ فصل ۴ کتاب</span></div>
+<p>آیا یک گروه را می‌توان به صورت اجتماع دو زیرگروه سره‌ی آن نوشت؟ آیا گروهی هست که اجتماع سه زیرگروه سره‌ی خود باشد؟</p>
+<p class="hint">💡 ایده: برای بخش اول از گزاره‌ی ۴ استفاده کن. برای بخش دوم به زیرگروه‌های $Q_8$ نگاه کن.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step"><b>بخش اول: خیر.</b> فرض خلف: $G=H\cup K$ با $H,K$ زیرگروه سره. چون $G\le G$، اجتماع $H\cup K$ زیرگروه است و طبق گزاره‌ی ۴، $H\subseteq K$ یا $K\subseteq H$.</div>
+<div class="step">اگر $H\subseteq K$ آن‌گاه $G=H\cup K=K$، که با سره بودن $K$ تناقض دارد؛ حالت $K\subseteq H$ هم به $G=H$ می‌رسد. پس چنین نمایشی ممکن نیست.</div>
+<div class="step"><b>بخش دوم: بله.</b> در $Q_8=\{\pm1,\pm i,\pm j,\pm k\}$ (مثال ۲ فصل ۴ کتاب) سه زیرگروه سره‌ی $\{\pm1,\pm i\}$، $\{\pm1,\pm j\}$ و $\{\pm1,\pm k\}$ هست و اجتماعشان کل $Q_8$ است:
+$$Q_8=\{\pm1,\pm i\}\cup\{\pm1,\pm j\}\cup\{\pm1,\pm k\}.$$
+(هر کدام زیرگروه است: مثلاً $\{\pm1,\pm i\}$ متناهی و با ضرب بسته است چون $i^2=-1$، $(-i)^2=-1$، $i(-i)=1$.) <span class="qed">∎</span></div>
+</div></div></details>
+</div>
+</section>
+
+<!-- ============ 9 ============ -->
+<section id="s9"><h2><span class="num">۹</span> دام‌های رایج</h2>
+<div class="box warn"><div class="bt">⚠️ اشتباه‌هایی که نمره کم می‌کنند</div>
+<ul>
+<li><b>فراموش کردن ناتهی بودن.</b> مجموعه‌ی تهی به‌طور «تهی» در شرط $ab^{-1}\in H$ صدق می‌کند ولی زیرگروه نیست. همیشه اول بنویس $e\in H$.</li>
+<li><b>استفاده از محک متناهی برای مجموعه‌ی نامتناهی.</b> $\mathbb{N}$ در $(\mathbb{Z},+)$ بسته است ولی زیرگروه نیست.</li>
+<li><b>«اجتماع زیرگروه‌ها زیرگروه است».</b> غلط؛ فقط وقتی یکی در دیگری است (یا برای زنجیرها).</li>
+<li><b>برداشتن عضو $HK$ به شکل $hk$ و $hk'$ با یک $h$.</b> دو عضو دلخواه $HK$ را باید $h_1k_1$ و $h_2k_2$ نوشت.</li>
+<li><b>$(ab)^{-1}=a^{-1}b^{-1}$ نوشتن.</b> درستش $(ab)^{-1}=b^{-1}a^{-1}$ است؛ همین است که $(hk)^{-1}$ به $KH$ می‌رود نه $HK$.</li>
+<li><b>خلط $HK=KH$ با «همه‌ی $h$ و $k$ جابه‌جا می‌شوند».</b> اولی تساوی مجموعه‌هاست و ضعیف‌تر است.</li>
+<li><b>فراموش کردن $|H\cap K|$ در شمارش.</b> $|HK|$ معمولاً کمتر از $|H||K|$ است؛ تساوی فقط وقتی است که $H\cap K=\{e\}$.</li>
+<li><b>در تمرین نیم‌گروه، فرض وجود $e$.</b> $S$ فقط نیم‌گروه است؛ نمی‌توانی از اول بنویسی $e$ یا $a^{-1}$؛ باید آن‌ها را بسازی.</li>
+</ul>
+</div>
+</section>
+
+<!-- ============ 10 ============ -->
+<section id="s10"><h2><span class="num">۱۰</span> تمرین تشریحی</h2>
+<p>چند تمرین دیگر از مسایل فصل ۴ کتاب که فقط با محک‌های همین جلسه حل می‌شوند. اول خودت امتحان کن، بعد راهنما و سپس راه‌حل را باز کن.</p>
+
+<div class="problem"><div class="pt">تمرین ۱ <span class="tag">تمرین ۳ فصل ۴ کتاب</span></div>
+<p>فرض کنید $n$ عدد طبیعی و $k$ شمارنده‌ی مثبت $n$ باشد. ثابت کنید $H=\{[a]\in U(\mathbb{Z}_n)\mid a\equiv1\pmod k\}$ زیرگروهی از $U(\mathbb{Z}_n)$ است.</p>
+<details><summary>راهنما</summary><div class="inner"><p>$U(\mathbb{Z}_n)$ متناهی است؛ از محک متناهی استفاده کن. فقط خوش‌تعریفی شرط (مستقل بودن از نماینده) را با $k\mid n$ توجیه کن.</p></div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+<p><b>خوش‌تعریفی:</b> اگر $[a]=[a']$ آن‌گاه $n\mid a-a'$ و چون $k\mid n$، $k\mid a-a'$؛ پس $a\equiv1\pmod k$ اگر و فقط اگر $a'\equiv 1\pmod k$.</p>
+<p><b>ناتهی:</b> $[1]\in H$ زیرا $1\equiv1\pmod k$.</p>
+<p><b>بسته بودن:</b> اگر $[a],[b]\in H$ آن‌گاه $[a][b]=[ab]$ و $ab\equiv1\cdot1=1\pmod k$؛ و $[ab]\in U(\mathbb{Z}_n)$ چون $U(\mathbb{Z}_n)$ گروه است. پس $[ab]\in H$.</p>
+<p>$H$ زیرمجموعه‌ی متناهی و ناتهی و بسته است؛ طبق محک متناهی $H\le U(\mathbb{Z}_n)$. <span class="qed">∎</span></p>
+</div></details>
+</div>
+
+<div class="problem"><div class="pt">تمرین ۲ <span class="tag">تمرین ۴ فصل ۴ کتاب</span></div>
+<p>ثابت کنید $H=\left\{\begin{pmatrix}a&b\\0&a\end{pmatrix}\ \middle|\ a,b\in\mathbb{R},\ a\ne0\right\}$ زیرگروهی از $GL_2(\mathbb{R})$ است.</p>
+<details><summary>راهنما</summary><div class="inner"><p>شرط (۲) قضیه‌ی ۱: حاصل‌ضرب دو ماتریس این شکلی را حساب کن و وارون را صریحاً بنویس.</p></div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+<p>دترمینان $\begin{pmatrix}a&b\\0&a\end{pmatrix}$ برابر $a^2\neq0$ است، پس $H\subseteq GL_2(\mathbb{R})$؛ و $I\in H$ ($a=1,b=0$).</p>
+<p><b>ضرب:</b> $\begin{pmatrix}a&b\\0&a\end{pmatrix}\begin{pmatrix}c&d\\0&c\end{pmatrix}=\begin{pmatrix}ac&ad+bc\\0&ac\end{pmatrix}\in H$ چون $ac\neq0$.</p>
+<p><b>وارون:</b> $\begin{pmatrix}a&b\\0&a\end{pmatrix}^{-1}=\begin{pmatrix}1/a&-b/a^2\\0&1/a\end{pmatrix}\in H$؛ بررسی: حاصل‌ضرب برابر $\begin{pmatrix}1&-b/a+b/a\\0&1\end{pmatrix}=I$.</p>
+<p>طبق قضیه‌ی ۱ ($(2)\Rightarrow(1)$)، $H\le GL_2(\mathbb{R})$. <span class="qed">∎</span></p>
+</div></details>
+</div>
+
+<div class="problem"><div class="pt">تمرین ۳ <span class="tag">تمرین ۵ فصل ۴ کتاب</span></div>
+<p>ثابت کنید $H=\{A\in GL_n(\mathbb{R})\mid \det A$ توانی صحیح از ۲ است$\}$ زیرگروهی از $GL_n(\mathbb{R})$ است.</p>
+<details><summary>راهنما</summary><div class="inner"><p>از $\det(AB^{-1})=\det A\,(\det B)^{-1}$ استفاده کن.</p></div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+<p>$\det I=1=2^0$ پس $I\in H$. اگر $A,B\in H$، $\det A=2^s$ و $\det B=2^t$ با $s,t\in\mathbb{Z}$. آن‌گاه</p>
+$$\det(AB^{-1})=\det A\cdot\det(B)^{-1}=2^s\cdot2^{-t}=2^{s-t},$$
+<p>و $s-t\in\mathbb{Z}$. پس $AB^{-1}\in H$ و طبق محک، $H\le GL_n(\mathbb{R})$. <span class="qed">∎</span></p>
+</div></details>
+</div>
+
+<div class="problem"><div class="pt">تمرین ۴ <span class="tag">تمرین ۶ فصل ۴ کتاب</span></div>
+<p>فرض کنید $G$ گروه و $a,b\in G$ با $ab=ba$. ثابت کنید $H=\{x\in G\mid axb=bxa\}$ زیرگروهی از $G$ است.</p>
+<details><summary>راهنما</summary><div class="inner"><p>شرط $axb=bxa$ را به شکل «$x$ با عضو ثابت $c=b^{-1}a$ جابه‌جا می‌شود» بازنویسی کن.</p></div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+<p>چون $ab=ba$، داریم $ab^{-1}=b^{-1}a$ (دو طرف $ab=ba$ را از چپ و راست در $b^{-1}$ ضرب کن). قرار دهید $c=b^{-1}a=ab^{-1}$.</p>
+<p><b>بازنویسی شرط:</b> $axb=bxa\iff b^{-1}axbb^{-1}=b^{-1}bxab^{-1}\iff (b^{-1}a)x=x(ab^{-1})\iff cx=xc$. پس $H=\{x\in G\mid cx=xc\}$.</p>
+<p><b>ناتهی:</b> $ce=ec$، پس $e\in H$.</p>
+<p><b>محک:</b> $x,y\in H$. از $cy=yc$ با ضرب در $y^{-1}$ از دو طرف: $y^{-1}c=cy^{-1}$. پس
+$$c(xy^{-1})=(cx)y^{-1}=x(cy^{-1})=x(y^{-1}c)=(xy^{-1})c,$$
+یعنی $xy^{-1}\in H$. طبق محک، $H\le G$. <span class="qed">∎</span></p>
+</div></details>
+</div>
+
+<div class="problem"><div class="pt">تمرین ۵ <span class="tag">تمرین ۷ فصل ۴ کتاب</span></div>
+<p>فرض کنید $G$ گروهی آبلی و $n\in\mathbb{Z}$. ثابت کنید $H=\{x\in G\mid x^n=e\}$ و $K=\{x^n\mid x\in G\}$ زیرگروه‌های $G$ هستند. آیا می‌توان شرط آبلی بودن را حذف کرد؟</p>
+<details><summary>راهنما</summary><div class="inner"><p>در گروه آبلی $(xy^{-1})^n=x^ny^{-n}$. برای بخش دوم در $S_3$ ترانهش‌ها را امتحان کن ($n=2$ برای $H$ و $n=3$ برای $K$).</p></div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+<p>در گروه آبلی برای هر $x,y$ و هر $n\in\mathbb{Z}$: $(xy^{-1})^n=x^n(y^{-1})^n=x^ny^{-n}$ (چون عامل‌ها را می‌توان مرتب کرد).</p>
+<p><b>$H$:</b> $e^n=e$، پس $e\in H$. اگر $x,y\in H$: $(xy^{-1})^n=x^n(y^n)^{-1}=e\cdot e=e$، پس $xy^{-1}\in H$.</p>
+<p><b>$K$:</b> $e=e^n\in K$. اگر $x^n,y^n\in K$: $x^n(y^n)^{-1}=x^ny^{-n}=(xy^{-1})^n\in K$.</p>
+<p>طبق محک هر دو زیرگروه‌اند.</p>
+<p><b>حذف آبلی بودن: نمی‌شود.</b> در $S_3$:</p>
+<ul><li>$n=2$: $H=\{x\mid x^2=\varepsilon\}=\{\varepsilon,(1\,2),(1\,3),(2\,3)\}$، ولی $(1\,2)(1\,3)$ یک دور سه‌تایی است و مربعش همانی نیست، پس $H$ بسته نیست.</li>
+<li>$n=3$: مکعب هر ترانهش خودش است و مکعب هر دور سه‌تایی همانی است، پس $K=\{\varepsilon,(1\,2),(1\,3),(2\,3)\}$ که به همان دلیل زیرگروه نیست.</li></ul>
+<span class="qed">∎</span>
+</div></details>
+</div>
+
+<div class="problem"><div class="pt">تمرین ۶ <span class="tag">تکمیلی</span></div>
+<p>فرض کنید $H$ و $K$ زیرگروه‌هایی متناهی از $G$ باشند و $|H|$ و $|K|$ نسبت به هم اول باشند. نشان دهید $H\cap K=\{e\}$ و $|HK|=|H||K|$.</p>
+<details><summary>راهنما</summary><div class="inner"><p>قرار بده $L=H\cap K$. نشان بده $H$ به دسته‌های $Lh=\{zh\mid z\in L\}$ افراز می‌شود که هر کدام دقیقاً $|L|$ عضو دارند؛ پس $|L|$ عدد $|H|$ را می‌شمارد. همین برای $K$. بعد از گزاره‌ی ۷ استفاده کن.</p></div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+<p>قرار دهید $L=H\cap K$. طبق گزاره‌ی ۳، $L$ زیرگروه است و $L\subseteq H$، $L\subseteq K$.</p>
+<p><b>ادعا: $|L|$ عدد $|H|$ را می‌شمارد.</b> برای $h\in H$ قرار دهید $Lh=\{zh\mid z\in L\}\subseteq H$.</p>
+<ul><li>$h\in Lh$ (چون $e\in L$)، پس این دسته‌ها همه‌ی $H$ را می‌پوشانند.</li>
+<li>هر دسته دقیقاً $|L|$ عضو دارد: $zh=z'h\Rightarrow z=z'$ (حذف از راست).</li>
+<li>دو دسته یا برابرند یا جدا: اگر $x\in Lh\cap Lh'$، $x=zh=z'h'$ و لذا $h'=z'^{-1}zh$ با $z'^{-1}z\in L$؛ پس هر عضو $Lh'$ به شکل $w\,z'^{-1}z\,h\in Lh$ است، یعنی $Lh'\subseteq Lh$ و به‌طور قرینه $Lh\subseteq Lh'$.</li></ul>
+<p>پس $H$ اجتماع جدا از هم چند دسته‌ی $|L|$عضوی است و $|L|\mid|H|$. به همین ترتیب $|L|\mid|K|$.</p>
+<p>چون $\gcd(|H|,|K|)=1$، داریم $|L|=1$ یعنی $H\cap K=\{e\}$، و طبق گزاره‌ی ۷: $|HK|=\frac{|H||K|}{1}=|H||K|$. <span class="qed">∎</span></p>
+<p><small>(این همان ایده‌ی قضیه‌ی لاگرانژ است که در فصل ۶ کتاب به‌طور کامل می‌آید.)</small></p>
+</div></details>
+</div>
+</section>
+
+<!-- ============ 11 ============ -->
+<section id="s11"><h2><span class="num">۱۱</span> خلاصه</h2>
+<div class="box recap"><div class="bt">🧾 جمع‌بندی جلسه‌ی ۴</div>
+<ul>
+<li><b>محک زیرگروه:</b> $H\le G\iff H\ne\varnothing$ و $ab,a^{-1}\in H\iff H\neq\varnothing$ و $ab^{-1}\in H$ (برای همه‌ی $a,b\in H$).</li>
+<li><b>محک متناهی:</b> برای $H$ متناهی: $H\le G\iff H\ne\varnothing$ و $ab\in H$. (اثبات: توان‌ها تکرار می‌شوند، یا قوانین حذف + متناهی بودن.)</li>
+<li>$\{1,13\}\le U(14)$ ولی $\{1,13\}\not\le U(16)$ چون $13^2\equiv9\pmod{16}$.</li>
+<li><b>اشتراک</b> زیرگروه‌ها همیشه زیرگروه است؛ <b>اجتماع</b> دو زیرگروه فقط وقتی که یکی در دیگری باشد؛ اجتماع یک <b>زنجیر</b> همیشه زیرگروه است.</li>
+<li>$AB=\{ab\mid a\in A,b\in B\}$ و $aB=\{ab\mid b\in B\}$.</li>
+<li>$HK\le G\iff HK=KH$؛ در گروه آبلی همیشه برقرار است.</li>
+<li>$|HK|=|KH|=\dfrac{|H||K|}{|H\cap K|}$؛ هر حاصل‌ضرب دقیقاً $|H\cap K|$ بار تکرار می‌شود.</li>
+<li>تمرین‌های کلاس: نیم‌گروه با $a^{*}$ یکتا گروه است؛ از $(ab)^n=a^nb^n$ نتیجه می‌شود $(ab)^{n-1}=b^{n-1}a^{n-1}$ و $[a,b]^{n(n-1)}=e$.</li>
+</ul>
+</div>
+<dl class="vocab">
+<dt>زیرگروه — <span class="ltr">subgroup</span></dt><dd>زیرمجموعه‌ای که با همان عمل گروه، خودش گروه است.</dd>
+<dt>محک زیرگروه — <span class="ltr">subgroup criterion (one-step test)</span></dt><dd>ناتهی بودن و $ab^{-1}\in H$ برای همه‌ی $a,b\in H$.</dd>
+<dt>محک متناهی — <span class="ltr">finite subgroup test</span></dt><dd>برای $H$ متناهی، بسته بودن نسبت به ضرب کافی است.</dd>
+<dt>بسته بودن — <span class="ltr">closure</span></dt><dd>حاصل عمل روی دو عضو مجموعه، در خود مجموعه بیفتد.</dd>
+<dt>قوانین حذف — <span class="ltr">cancellation laws</span></dt><dd>$ab=ac\Rightarrow b=c$ و $ba=ca\Rightarrow b=c$.</dd>
+<dt>زنجیر زیرگروه‌ها — <span class="ltr">chain of subgroups</span></dt><dd>دنباله‌ی تودرتوی $H_1\subseteq H_2\subseteq\cdots$.</dd>
+<dt>ضرب دو زیرمجموعه — <span class="ltr">product set HK</span></dt><dd>مجموعه‌ی همه‌ی $hk$ با $h\in H$ و $k\in K$.</dd>
+<dt>خودتوان — <span class="ltr">idempotent</span></dt><dd>عضوی که $c^2=c$.</dd>
+<dt>نیم‌گروه — <span class="ltr">semigroup</span></dt><dd>مجموعه با یک عمل دوتایی شرکت‌پذیر (نه لزوماً خنثی و وارون).</dd>
+<dt>برهان خلف — <span class="ltr">proof by contradiction</span></dt><dd>فرض نقیض حکم و رسیدن به تناقض.</dd>
+</dl>
+</section>
+</main>
+<script>
+window.PAGE_INIT=function(){
+ const $=id=>document.getElementById(id);
+ function w1(){
+  const n=Math.max(2,Math.min(60,parseInt($('w1n').value)||14));
+  let S=[...new Set($('w1s').value.split(/[,\s،]+/).filter(x=>x!=='').map(x=>ALG.mod(parseInt(x)||0,n)))].sort((a,b)=>a-b);
+  const o=$('w1o'),t=$('w1t');t.innerHTML='';
+  if(!S.length){o.textContent='مجموعه تهی است ⇒ زیرگروه نیست.';return}
+  const bad=S.filter(x=>ALG.gcd(x,n)!==1);
+  if(bad.length){o.innerHTML='<bdi>'+bad.join(', ')+'</bdi> در U('+n+') نیست (نسبت به '+n+' اول نیست).';return}
+  const fails=[];for(const a of S)for(const b of S){const c=(a*b)%n;if(!S.includes(c))fails.push(a+'×'+b+' ≡ '+c+' (mod '+n+')')}
+  let s='H = {'+S.join(', ')+'} ⊆ U('+n+'),  |H| = '+S.length+'\n';
+  if(fails.length){s+='✗ not closed:  '+fails.slice(0,4).join(' ;  ')+'\n⇒ H زیرگروه نیست.';o.textContent=s;return}
+  s+='✓ closed under × mod '+n+'  ⇒ (finite test) H ≤ U('+n+')';o.textContent=s;
+  ALG.cayley(t,S.map(String),(i,j)=>S.indexOf((S[i]*S[j])%n),{e:S.indexOf(1),sym:'×'});
+ }
+ $('w1go').onclick=w1;
+ document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{const[p,q]=b.dataset.p.split('|');$('w1n').value=p;$('w1s').value=q;w1()});
+ w1();
+ function w2(){
+  const n=Math.max(2,Math.min(40,parseInt($('w2n').value)||12));
+  const a=ALG.mod(parseInt($('w2a').value)||0,n),b=ALG.mod(parseInt($('w2b').value)||0,n);
+  const gen=g=>{const s=new Set();for(let k=0;k<n;k++)s.add((k*g)%n);return[...s].sort((x,y)=>x-y)};
+  const H=gen(a),K=gen(b),I=H.filter(x=>K.includes(x));
+  const HK=[...new Set(H.flatMap(h=>K.map(k=>(h+k)%n)))].sort((x,y)=>x-y);
+  const f=H.length*K.length/I.length;
+  $('w2o').textContent='H = {'+H.join(',')+'}   |H| = '+H.length+'\nK = {'+K.join(',')+'}   |K| = '+K.length+'\nH ∩ K = {'+I.join(',')+'}   |H∩K| = '+I.length+'\nH + K = {'+HK.join(',')+'}   |H+K| = '+HK.length+'\n|H|·|K| / |H∩K| = '+H.length+'·'+K.length+' / '+I.length+' = '+f+(f===HK.length?'   ✓':'   ✗');
+  ALG.clock($('w2c'),n,{highlight:HK,size:220});
+ }
+ $('w2go').onclick=w2;['w2n','w2a','w2b'].forEach(i=>$(i).onchange=w2);w2();
+};
+</script>
+</body></html>
