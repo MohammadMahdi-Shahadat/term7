@@ -769,7 +769,7 @@ window.PAGE_INIT=function(){
   document.getElementById('w2svg').innerHTML=s+'</svg>';
   let t='<div class="tablewrap"><table><tr><th>$d$</th><th>زیرگروه مرتبه‌ی $d$</th><th>اعضای مرتبه‌ی $d$</th><th>$\\varphi(d)$</th></tr>';let sum=0;
   D.forEach(d=>{const els=[];for(let k=0;k<n;k++)if(n/g(n,k||n)===d||(k===0&&d===1))els.push(k);const uniq=[...new Set(els)];sum+=phi(d);t+=`<tr><td>${fa(d)}</td><td>$\\langle ${n/d===n?0:n/d}\\rangle$</td><td><bdi class="ltr">${uniq.map(fa).join(', ')}</bdi></td><td>${fa(phi(d))}</td></tr>`});
-  t+=`<tr><th colspan="3">جمع</th><th>${fa(sum)} = $n$</th></tr></table></div>`;
+  t+=`<tr><th colspan="3">جمع</th><th>${fa(sum)} (همان $n$)</th></tr></table></div>`;
   const el=document.getElementById('w2tab');el.innerHTML=t;ALG.render(el)};
  document.getElementById('w2n').addEventListener('input',w2);w2();
  // W3: U(Z_n)
