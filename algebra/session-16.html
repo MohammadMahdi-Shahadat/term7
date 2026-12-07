@@ -1,0 +1,715 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>جلسه ۱۶ · جایگشت‌ها، دورها، گروه‌های مرتبه‌ی ۶ و قضیه‌ی کیلی</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css"><link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/katex/katex.min.js"></script><script defer src="assets/katex/auto-render.min.js"></script><script defer src="assets/app.js"></script>
+<style>
+.fig svg{display:block;margin:0 auto;max-width:360px;direction:ltr}
+.note-src{font-size:.9em;color:var(--ink-2)}
+.widget input[type=text]{font-family:"JetBrains Mono",monospace;direction:ltr;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:3px 8px;width:11em;max-width:100%}
+.widget select,.widget input[type=number]{font-family:inherit;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:2px 6px}
+.elbtn{font-family:inherit;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:2px 10px;margin:2px;cursor:pointer;direction:ltr}
+.elbtn.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+</style>
+</head>
+<body data-session="16">
+<main>
+<section class="hero">
+  <div class="kicker">جلسه‌ی ۱۶ کلاس · جزوه‌ی ۱۶</div>
+  <h1>جایگشت‌ها، دورها، گروه‌های مرتبه‌ی ۶ و قضیه‌ی کیلی</h1>
+  <p class="lead">جایگشت یعنی «جابه‌جا کردن چیزها»: چند نفر روی چند صندلی نشسته‌اند و ما همه را با هم جابه‌جا می‌کنیم، طوری که باز هم روی هر صندلی دقیقاً یک نفر بنشیند. این جابه‌جایی‌ها با «پشت‌سرهم انجام دادن» یک گروه می‌سازند: گروه متقارن $S_n$. امروز زبان «دور» را برای نوشتن جایگشت‌ها یاد می‌گیریم، می‌بینیم مرکز $S_n$ بدیهی است، $S_3$ را از نزدیک می‌شناسیم و ثابت می‌کنیم <b>هر</b> گروه ۶عضوی یا $\mathbb{Z}_6$ است یا $S_3$. در پایان به یک نتیجه‌ی شگفت می‌رسیم: <b>هر</b> گروهی، در اصل، یک گروه جایگشتی است (قضیه‌ی کیلی).</p>
+  <div class="meta"><span>⏱ زمان پیشنهادی: ۱۵۰ دقیقه</span><span>📒 منبع: جزوه‌ی جلسه‌ی ۱۶ کلاس دکتر پورنکی (+ فصل ۲ کتاب)</span></div>
+  <div class="goals"><b>بعد از این جلسه باید بتوانی:</b><ul>
+    <li>جایگشت‌ها را با نماد دوسطری و با نماد دوری بنویسی و حاصل‌ضربشان را (از راست به چپ) حساب کنی؛</li>
+    <li>ثابت کنی مرتبه‌ی یک دور به طول $k$ برابر $k$ است و $\sigma^{-1}=\sigma^{k-1}$؛</li>
+    <li>ثابت کنی به‌ازای $n\ge 3$، $Z(S_n)=\{e\}$؛</li>
+    <li>$S_3$ را با دو مولد $\sigma_1,\tau_1$ و رابطه‌های $\sigma_1^3=\tau_1^2=e$، $\tau_1\sigma_1=\sigma_1^2\tau_1$ توصیف کنی؛</li>
+    <li>اثبات کامل «هر گروه از مرتبه‌ی ۶ با $\mathbb{Z}_6$ یا $S_3$ یکریخت است» را بنویسی؛</li>
+    <li>قضیه‌ی کیلی را با همریختی $a\mapsto T_a$ و قضیه‌ی اول یکریختی ثابت کنی؛</li>
+    <li>ثابت کنی دورهای مجزا با هم جابه‌جا می‌شوند.</li>
+  </ul></div>
+  <nav class="toc"></nav>
+</section>
+
+<!-- ============ 1 ============ -->
+<section id="s1"><h2><span class="num">۱</span> شهود: صندلی‌ها را جابه‌جا کن!</h2>
+<div class="box story"><div class="bt">📖 یک داستان</div>
+<p>چهار دانشجو روی چهار صندلی با شماره‌های ۱ تا ۴ نشسته‌اند. استاد می‌گوید: «کسی که روی صندلی ۱ است برود روی صندلی ۴، کسی که روی ۲ است برود روی ۱، کسی که روی ۳ است برود روی ۲ و کسی که روی ۴ است برود روی ۳.» این دستور، یک <b>جایگشت</b> است: یک تابع از $\{1,2,3,4\}$ به خودش که هیچ دو نفری را روی یک صندلی نمی‌نشاند (یک‌به‌یک) و هیچ صندلی‌ای را خالی نمی‌گذارد (پوشا).</p>
+<p>حالا اگر استاد دو دستور را پشت‌سرهم بدهد، نتیجه باز هم یک جابه‌جایی است. «هیچ کاری نکن» هم یک جابه‌جایی است (همانی)، و هر جابه‌جایی را می‌شود «پس گرفت» (وارون). پس جابه‌جایی‌ها یک <b>گروه</b> می‌سازند. این گروه، با اینکه ساده به نظر می‌رسد، به یک معنا «مادر همه‌ی گروه‌ها»ست: آخر جلسه ثابت می‌کنیم هر گروهی درون یک گروه جایگشتی جا می‌شود.</p>
+</div>
+<figure class="fig"><svg viewBox="0 0 340 175" width="100%" role="img">
+  <defs><marker id="fa1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--accent)"/></marker></defs>
+  <text x="18" y="45" font-size="13" fill="var(--ink-2)">قبل</text>
+  <text x="18" y="140" font-size="13" fill="var(--ink-2)">بعد</text>
+  <g stroke="var(--accent)" stroke-width="2.2" marker-end="url(#fa1)">
+    <line x1="80" y1="58" x2="284" y2="118"/>
+    <line x1="146" y1="58" x2="86" y2="118"/>
+    <line x1="214" y1="58" x2="154" y2="118"/>
+    <line x1="280" y1="58" x2="220" y2="118"/>
+  </g>
+  <g font-size="15" text-anchor="middle">
+    <circle cx="80" cy="40" r="17" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.6"/><text x="80" y="45" fill="var(--ink)">1</text>
+    <circle cx="146" cy="40" r="17" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.6"/><text x="146" y="45" fill="var(--ink)">2</text>
+    <circle cx="214" cy="40" r="17" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.6"/><text x="214" y="45" fill="var(--ink)">3</text>
+    <circle cx="280" cy="40" r="17" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.6"/><text x="280" y="45" fill="var(--ink)">4</text>
+    <circle cx="80" cy="136" r="17" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.6"/><text x="80" y="141" fill="var(--ink)">1</text>
+    <circle cx="146" cy="136" r="17" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.6"/><text x="146" y="141" fill="var(--ink)">2</text>
+    <circle cx="214" cy="136" r="17" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.6"/><text x="214" y="141" fill="var(--ink)">3</text>
+    <circle cx="280" cy="136" r="17" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.6"/><text x="280" y="141" fill="var(--ink)">4</text>
+  </g>
+  <text x="180" y="170" text-anchor="middle" font-size="13" fill="var(--accent)">σ: 1→4, 2→1, 3→2, 4→3</text>
+</svg><figcaption>شکل ۱. جایگشت $\sigma=\begin{pmatrix}1&2&3&4\\4&1&2&3\end{pmatrix}$ به‌صورت پیکان: از هر دایره‌ی بالا دقیقاً یک پیکان بیرون می‌آید و به هر دایره‌ی پایین دقیقاً یک پیکان می‌رسد (یک‌به‌یک و پوشا).</figcaption></figure>
+<div class="box idea"><div class="bt">💡 نقشه‌ی جلسه (به ترتیب جزوه)</div>
+<p>۱) گروه متقارن $S_X$ و $S_n$، گروه جایگشتی، نماد دوسطری و ضرب. ۲) دور و ترانهش، با مثال در $S_4$. ۳) مرتبه‌ی دور. ۴) $Z(S_n)=\{e\}$. ۵) مطالعه‌ی $S_3$ و توصیف با مولد و رابطه. ۶) قضیه: هر گروه ۶عضوی با $S_3$ یا $\mathbb{Z}_6$ یکریخت است. ۷) قضیه‌ی کیلی. ۸) دورهای مجزا جابه‌جا می‌شوند.</p>
+</div>
+</section>
+
+<!-- ============ 2 ============ -->
+<section id="s2"><h2><span class="num">۲</span> گروه متقارن، گروه جایگشتی و نماد دوسطری</h2>
+<div class="box def"><div class="bt">تعریف (گروه متقارن)</div>
+<p>فرض کنیم $X$ مجموعه‌ای ناتهی باشد. مجموعه‌ی همه‌ی تابع‌های یک‌به‌یک و پوشا از $X$ به $X$ را با $S_X$ نشان می‌دهیم. $S_X$ با <b>ترکیب تابع‌ها</b> یک گروه است و به آن <b>گروه متقارن روی $X$</b> می‌گوییم. اگر $X=\{1,2,\dots,n\}$، به‌جای $S_X$ می‌نویسیم $S_n$ و آن را <b>گروه متقارن از درجه‌ی $n$</b> می‌نامیم. هر عضو $S_n$ را یک <b>جایگشت</b> می‌گوییم.</p>
+<p>هر زیرگروه $H\le S_n$ (یا $H\le S_X$) را یک <b>گروه جایگشتی</b> می‌نامیم.</p>
+</div>
+<p><b>یعنی چه؟</b> چرا $S_X$ گروه است؟ (این همان مثال ۴ فصل ۲ کتاب است.) ترکیب دو تابع یک‌به‌یک و پوشا، باز یک‌به‌یک و پوشاست، پس ترکیب یک عمل دوتایی روی $S_X$ است؛ ترکیب تابع‌ها شرکت‌پذیر است؛ تابع همانی $\mathrm{id}_X$ (که آن را $e$ هم می‌نامیم) عضو خنثی است؛ و هر تابع یک‌به‌یک و پوشا وارون‌پذیر است و وارونش هم یک‌به‌یک و پوشاست. اگر $X$ متناهی و $|X|=n$، آن‌گاه $|S_X|=n!$.</p>
+
+<div class="box def"><div class="bt">نماد دوسطری</div>
+<p>برای $\sigma\in S_n$ (یعنی $\sigma:\{1,\dots,n\}\to\{1,\dots,n\}$ یک‌به‌یک و پوشا) می‌نویسیم
+$$\sigma=\begin{pmatrix}1&2&\cdots&n\\ \sigma(1)&\sigma(2)&\cdots&\sigma(n)\end{pmatrix}.$$
+سطر بالا «ورودی» و سطر پایین «خروجی» است: زیر هر عدد، جایی که $\sigma$ آن را می‌برد.</p>
+</div>
+
+<div class="box warn"><div class="bt">⚠️ قرارداد ضرب: از راست به چپ</div>
+<p>ضرب در $S_n$ همان ترکیب تابع است: $\sigma\tau=\sigma\circ\tau$، یعنی $(\sigma\tau)(i)=\sigma(\tau(i))$. پس <b>اول $\tau$ (سمت راست)</b> اعمال می‌شود و <b>بعد $\sigma$</b>. این قرارداد جزوه و کتاب است و همه‌ی محاسبه‌های این صفحه با آن است.</p>
+</div>
+
+<div class="box ex"><div class="bt">مثال (در $S_4$، از جزوه)</div>
+<p>$$\begin{pmatrix}1&2&3&4\\4&1&2&3\end{pmatrix}\begin{pmatrix}1&2&3&4\\3&1&2&4\end{pmatrix}=\begin{pmatrix}1&2&3&4\\2&4&1&3\end{pmatrix}.$$</p>
+<p>بگذاریم $\sigma$ اولی و $\tau$ دومی باشد. عدد به عدد: $1\xrightarrow{\tau}3\xrightarrow{\sigma}2$، $2\xrightarrow{\tau}1\xrightarrow{\sigma}4$، $3\xrightarrow{\tau}2\xrightarrow{\sigma}1$، $4\xrightarrow{\tau}4\xrightarrow{\sigma}3$. پس سطر پایین حاصل $2,4,1,3$ است.</p>
+</div>
+<figure class="fig"><svg viewBox="0 0 340 215" width="100%" role="img">
+  <defs>
+    <marker id="fa2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--teal)"/></marker>
+    <marker id="fa3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--amber)"/></marker>
+  </defs>
+  <text x="22" y="105" font-size="15" fill="var(--teal)">τ</text>
+  <text x="22" y="175" font-size="15" fill="var(--amber)">σ</text>
+  <g stroke="var(--teal)" stroke-width="2.2" marker-end="url(#fa2)">
+    <line x1="84" y1="44" x2="208" y2="88"/>
+    <line x1="142" y1="44" x2="84" y2="88"/>
+    <line x1="208" y1="44" x2="146" y2="88"/>
+    <line x1="270" y1="46" x2="270" y2="86"/>
+  </g>
+  <g stroke="var(--amber)" stroke-width="2.2" marker-end="url(#fa3)">
+    <line x1="84" y1="119" x2="264" y2="163"/>
+    <line x1="142" y1="119" x2="84" y2="163"/>
+    <line x1="208" y1="119" x2="146" y2="163"/>
+    <line x1="266" y1="119" x2="214" y2="163"/>
+  </g>
+  <g font-size="14" text-anchor="middle">
+    <circle cx="80" cy="30" r="15" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.5"/><text x="80" y="35" fill="var(--ink)">1</text>
+    <circle cx="146" cy="30" r="15" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.5"/><text x="146" y="35" fill="var(--ink)">2</text>
+    <circle cx="210" cy="30" r="15" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.5"/><text x="210" y="35" fill="var(--ink)">3</text>
+    <circle cx="270" cy="30" r="15" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.5"/><text x="270" y="35" fill="var(--ink)">4</text>
+    <circle cx="80" cy="103" r="15" fill="var(--teal-soft)" stroke="var(--teal)" stroke-width="1.5"/><text x="80" y="108" fill="var(--ink)">1</text>
+    <circle cx="146" cy="103" r="15" fill="var(--teal-soft)" stroke="var(--teal)" stroke-width="1.5"/><text x="146" y="108" fill="var(--ink)">2</text>
+    <circle cx="210" cy="103" r="15" fill="var(--teal-soft)" stroke="var(--teal)" stroke-width="1.5"/><text x="210" y="108" fill="var(--ink)">3</text>
+    <circle cx="270" cy="103" r="15" fill="var(--teal-soft)" stroke="var(--teal)" stroke-width="1.5"/><text x="270" y="108" fill="var(--ink)">4</text>
+    <circle cx="80" cy="178" r="15" fill="var(--amber-soft)" stroke="var(--amber)" stroke-width="1.5"/><text x="80" y="183" fill="var(--ink)">1</text>
+    <circle cx="146" cy="178" r="15" fill="var(--amber-soft)" stroke="var(--amber)" stroke-width="1.5"/><text x="146" y="183" fill="var(--ink)">2</text>
+    <circle cx="210" cy="178" r="15" fill="var(--amber-soft)" stroke="var(--amber)" stroke-width="1.5"/><text x="210" y="183" fill="var(--ink)">3</text>
+    <circle cx="270" cy="178" r="15" fill="var(--amber-soft)" stroke="var(--amber)" stroke-width="1.5"/><text x="270" y="183" fill="var(--ink)">4</text>
+  </g>
+  <text x="175" y="210" text-anchor="middle" font-size="13" fill="var(--ink)">στ: 1→2, 2→4, 3→1, 4→3</text>
+</svg><figcaption>شکل ۲. ضرب $\sigma\tau$: اول از طبقه‌ی بالا با پیکان‌های سبزآبیِ $\tau$ پایین می‌آییم، بعد با پیکان‌های نارنجیِ $\sigma$. مثلاً $1\to3\to2$.</figcaption></figure>
+</section>
+
+<!-- ============ 3 ============ -->
+<section id="s3"><h2><span class="num">۳</span> دور و ترانهش</h2>
+<div class="box def"><div class="bt">تعریف (دور)</div>
+<p>$\sigma\in S_n$ را یک <b>دور</b> (به طول $k$) می‌نامیم هرگاه عضوهای متمایز $x_1,x_2,\dots,x_k\in\{1,\dots,n\}$ وجود داشته باشند که
+$$\sigma(x_1)=x_2,\quad \sigma(x_2)=x_3,\quad\dots,\quad \sigma(x_{k-1})=x_k,\quad \sigma(x_k)=x_1,$$
+و به‌ازای هر $y$ دیگر (یعنی $y\notin\{x_1,\dots,x_k\}$)، $\sigma(y)=y$.</p>
+<p><b>نماد:</b> این دور را با $(x_1\ x_2\ \cdots\ x_k)$ نشان می‌دهیم. دور به طول ۲ را <b>ترانهش</b> می‌نامیم.</p>
+</div>
+<figure class="fig"><svg viewBox="0 0 340 200" width="100%" role="img">
+  <defs><marker id="fa4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--rose)"/></marker></defs>
+  <g stroke="var(--rose)" stroke-width="2.2" marker-end="url(#fa4)">
+    <line x1="145.4" y1="46.2" x2="181.2" y2="72.2"/>
+    <line x1="190.7" y1="101.4" x2="177" y2="143.6"/>
+    <line x1="152.1" y1="161.6" x2="107.9" y2="161.6"/>
+    <line x1="83" y1="143.6" x2="69.3" y2="101.4"/>
+    <line x1="78.8" y1="72.2" x2="114.6" y2="46.2"/>
+  </g>
+  <g font-size="14" text-anchor="middle">
+    <circle cx="130" cy="35" r="17" fill="var(--rose-soft)" stroke="var(--rose)" stroke-width="1.6"/><text x="130" y="40" fill="var(--ink)">x₁</text>
+    <circle cx="196.6" cy="83.4" r="17" fill="var(--rose-soft)" stroke="var(--rose)" stroke-width="1.6"/><text x="196.6" y="88.4" fill="var(--ink)">x₂</text>
+    <circle cx="171.1" cy="161.6" r="17" fill="var(--rose-soft)" stroke="var(--rose)" stroke-width="1.6"/><text x="171.1" y="166.6" fill="var(--ink)">x₃</text>
+    <circle cx="88.9" cy="161.6" r="17" fill="var(--rose-soft)" stroke="var(--rose)" stroke-width="1.6"/><text x="88.9" y="166.6" fill="var(--ink)">⋯</text>
+    <circle cx="63.4" cy="83.4" r="17" fill="var(--rose-soft)" stroke="var(--rose)" stroke-width="1.6"/><text x="63.4" y="88.4" fill="var(--ink)">xₖ</text>
+    <circle cx="285" cy="110" r="17" fill="var(--paper)" stroke="var(--ink-2)" stroke-width="1.6"/><text x="285" y="115" fill="var(--ink)">y</text>
+  </g>
+  <path d="M297,98 C325,70 330,135 302,120" fill="none" stroke="var(--ink-2)" stroke-width="2" marker-end="url(#fa4)"/>
+  <text x="285" y="155" text-anchor="middle" font-size="12" fill="var(--ink-2)">σ(y) = y</text>
+</svg><figcaption>شکل ۳. دور $(x_1\ x_2\ \cdots\ x_k)$ مثل یک «گردونه» است: هر عضو روی دایره یک قدم جلو می‌رود و آخری به اولی برمی‌گردد؛ بقیه‌ی عضوها (مثل $y$) سر جایشان می‌مانند.</figcaption></figure>
+<p><b>یعنی چه؟</b> یک دور فقط چند عدد را «دور یک دایره» می‌چرخاند. مثلاً در $S_4$، $(1\ 2\ 4)$ یعنی $1\mapsto2$، $2\mapsto4$، $4\mapsto1$ و $3\mapsto3$. نماد دوری خیلی کوتاه‌تر از نماد دوسطری است. توجه کن که $(1\ 2\ 4)=(2\ 4\ 1)=(4\ 1\ 2)$: از هر جای دایره شروع کنیم همان دور است.</p>
+<div class="box ex"><div class="bt">مثال (در $S_4$، از جزوه)</div>
+<p>$$(1\ 2\ 4)(3\ 4\ 1)=\begin{pmatrix}1&2&3&4\\3&4&1&2\end{pmatrix}=(1\ 3)(2\ 4).$$
+از راست به چپ: $1\to3\to3$، پس $1\mapsto3$. $2\to2\to4$، پس $2\mapsto4$. $3\to4\to1$، پس $3\mapsto1$. $4\to1\to2$، پس $4\mapsto2$. حاصل ۱ و ۳ را با هم و ۲ و ۴ را با هم عوض می‌کند: $(1\ 3)(2\ 4)$، حاصل‌ضرب دو ترانهش.</p>
+</div>
+<div class="box ex"><div class="bt">نمونه‌ی غیر دور</div>
+<p>$(1\ 3)(2\ 4)$ خودش یک دور نیست: اگر دور بود، از ۱ شروع می‌کردیم و $1\to3\to1$ دایره را می‌بست، پس دور باید $(1\ 3)$ باشد و ۲ و ۴ را ثابت نگه دارد؛ اما ۲ را به ۴ می‌برد. همچنین همانی را می‌توان به‌صورت دور به طول ۱ نوشت: به‌ازای هر $i$، $(i)=e$.</p>
+</div>
+
+<div class="widget"><div class="wt">🔬 آزمایشگاه: ماشین‌حساب جایگشت</div>
+<p>دو جایگشت را به‌صورت حاصل‌ضرب دورها بنویس (مثل <code>(1 2 4)(3 4 1)</code>؛ رشته‌ی خالی یعنی $e$). ماشین $\sigma\tau$ و $\tau\sigma$ را از راست به چپ حساب می‌کند، به نماد دوسطری و دورهای مجزا می‌برد و مرتبه را می‌دهد.</p>
+<div class="ctl">$n=$ <select id="pn"><option>3</option><option selected>4</option><option>5</option><option>6</option><option>7</option></select>
+ &nbsp; σ = <input type="text" id="ps" value="(1 2 4)"> &nbsp; τ = <input type="text" id="pt" value="(3 4 1)"></div>
+<div class="out" id="pout"></div>
+</div>
+</section>
+
+<!-- ============ 4 ============ -->
+<section id="s4"><h2><span class="num">۴</span> مرتبه‌ی یک دور</h2>
+<div class="box thm"><div class="bt">گزاره ۱</div>
+<p>مرتبه‌ی هر دور به طول $k$ در $S_n$ برابر $k$ است. به‌علاوه اگر $\sigma$ دوری به طول $k$ باشد، $\sigma^{-1}=\sigma^{k-1}$.</p>
+</div>
+<p><b>ایده:</b> روی دایره‌ی شکل ۳، $\sigma^\ell$ یعنی «$\ell$ قدم جلو برو». $k$ قدم یعنی یک دور کامل؛ کمتر از $k$ قدم، $x_1$ را به جای دیگری می‌برد.</p>
+<details class="proof"><summary>اثبات</summary><div class="inner">
+<p>فرض کنیم $\sigma=(x_1\ \cdots\ x_k)$. اندیس‌ها را به پیمانه‌ی $k$ می‌خوانیم (یعنی $x_{k+1}=x_1$، $x_{k+2}=x_2$ و …). پس تعریف دور یعنی $\sigma(x_i)=x_{i+1}$.</p>
+<p><b>گام ۱:</b> به‌ازای هر $\ell\ge1$: $\sigma^\ell(x_i)=x_{i+\ell}$ و $\sigma^\ell(y)=y$ برای $y\notin\{x_1,\dots,x_k\}$. با استقرا روی $\ell$: برای $\ell=1$ تعریف است. اگر برای $\ell$ درست باشد، $\sigma^{\ell+1}(x_i)=\sigma(\sigma^\ell(x_i))=\sigma(x_{i+\ell})=x_{i+\ell+1}$ و $\sigma^{\ell+1}(y)=\sigma(y)=y$.</p>
+<p><b>گام ۲ ($\sigma^k=e$):</b> با $\ell=k$: $\sigma^k(x_i)=x_{i+k}=x_i$ و $\sigma^k(y)=y$. پس $\sigma^k$ همه‌ی عضوها را ثابت نگه می‌دارد، یعنی $\sigma^k=e$. (مثلاً $\sigma^2(x_1)=x_3,\ \sigma^2(x_2)=x_4,\dots$ و $\sigma^k(x_1)=x_1,\ \sigma^k(x_2)=x_2,\dots,\sigma^k(x_k)=x_k$.)</p>
+<p><b>گام ۳ (اگر $1\le\ell\lt k$ آن‌گاه $\sigma^\ell\ne e$):</b> $\sigma^\ell(x_1)=x_{1+\ell}$ و چون $2\le 1+\ell\le k$، این عضو یکی از $x_2,\dots,x_k$ است که همه با $x_1$ متمایزند. پس $\sigma^\ell(x_1)\ne x_1$ و $\sigma^\ell\ne e$.</p>
+<p>از گام ۲ و ۳: کوچک‌ترین توان مثبتی که $e$ می‌دهد $k$ است، یعنی $O(\sigma)=k$.</p>
+<p><b>وارون:</b> $\sigma\,\sigma^{k-1}=\sigma^{k}=e$ و $\sigma^{k-1}\sigma=\sigma^k=e$، پس $\sigma^{-1}=\sigma^{k-1}$.<span class="qed">∎</span></p>
+</div></details>
+<div class="box ex"><div class="bt">مثال (از جزوه)</div>
+<p>$\sigma=(1\ 2\ 3)$. آن‌گاه $\sigma^2=(1\ 2\ 3)(1\ 2\ 3)=\begin{pmatrix}1&2&3\\3&1&2\end{pmatrix}=(1\ 3\ 2)$، و $\sigma^3=e$. پس $O(\sigma)=3$ و $\sigma^{-1}=\sigma^2=(1\ 3\ 2)$: وارون یک دور، همان دور است که <b>برعکس</b> خوانده شود. به‌طور کلی $(x_1\ x_2\ \cdots\ x_k)^{-1}=(x_k\ \cdots\ x_2\ x_1)$.</p>
+</div>
+<p>هر ترانهش مرتبه‌ی ۲ دارد: $(i\ j)^2=e$ و $(i\ j)^{-1}=(i\ j)$.</p>
+</section>
+
+<!-- ============ 5 ============ -->
+<section id="s5"><h2><span class="num">۵</span> مرکز $S_n$ بدیهی است</h2>
+<div class="box thm"><div class="bt">گزاره ۲</div>
+<p>اگر $n\ge3$، آن‌گاه $Z(S_n)=\{e\}$.</p>
+</div>
+<p><b>ایده:</b> اگر $\sigma\ne e$ چیزی را جابه‌جا کند، مثلاً $i$ را به $j$ ببرد، یک ترانهش می‌سازیم که $j$ را با یک عضو سوم $k$ عوض کند. این ترانهش با $\sigma$ جابه‌جا نمی‌شود، پس $\sigma$ در مرکز نیست. برای این کار به یک عضو سوم احتیاج داریم؛ برای همین $n\ge3$ لازم است.</p>
+<details class="proof"><summary>اثبات</summary><div class="inner">
+<p>واضح است $e\in Z(S_n)$. فرض کنیم $e\ne\sigma\in S_n$. نشان می‌دهیم $\sigma\notin Z(S_n)$.</p>
+<p>چون $\sigma\ne e$، عضوهای $i,j$ وجود دارند که $\sigma(i)=j$ و $i\ne j$.</p>
+<p>چون $n\ge3$، عضو $k\in\{1,\dots,n\}$ وجود دارد که $k\ne i$ و $k\ne j$. تعریف می‌کنیم $\rho=(j\ k)$.</p>
+<p>حالا: $\rho(\sigma(i))=\rho(j)=k$. از طرف دیگر چون $i\notin\{j,k\}$، $\rho(i)=i$ و $\sigma(\rho(i))=\sigma(i)=j$.</p>
+<p>چون $k\ne j$، داریم $(\rho\sigma)(i)\ne(\sigma\rho)(i)$، پس $\sigma\rho\ne\rho\sigma$. یعنی $\sigma$ با $\rho\in S_n$ جابه‌جا نمی‌شود و $\sigma\notin Z(S_n)$. بنابراین $Z(S_n)=\{e\}$.<span class="qed">∎</span></p>
+</div></details>
+<div class="box warn"><div class="bt">⚠️ چرا $n\ge3$؟</div>
+<p>$S_1=\{e\}$ و $S_2=\{e,(1\ 2)\}$ هر دو آبلی‌اند، پس $Z(S_2)=S_2\ne\{e\}$. در اثبات بالا برای $n=2$ عضو سوم $k$ وجود ندارد. نتیجه‌ی جانبی: برای $n\ge3$، $S_n$ آبلی نیست (چون مرکز یک گروه آبلی کل گروه است).</p>
+</div>
+</section>
+
+<!-- ============ 6 ============ -->
+<section id="s6"><h2><span class="num">۶</span> مطالعه‌ی $S_3$: مولد و رابطه</h2>
+<p>$|S_3|=3!=6$. در جزوه عضوهای $S_3$ این‌طور نام‌گذاری شده‌اند:</p>
+<div class="tablewrap"><table>
+<tr><th>نام</th><th>نماد دوری</th><th>نوع</th><th>مرتبه</th></tr>
+<tr><td>$e$</td><td>$(1)=(2)=(3)$</td><td>همانی</td><td>۱</td></tr>
+<tr><td>$\sigma_1$</td><td>$(1\ 2\ 3)$</td><td>دور به طول ۳</td><td>۳</td></tr>
+<tr><td>$\sigma_2$</td><td>$(1\ 3\ 2)$</td><td>دور به طول ۳</td><td>۳</td></tr>
+<tr><td>$\tau_1$</td><td>$(2\ 3)$</td><td>ترانهش</td><td>۲</td></tr>
+<tr><td>$\tau_2$</td><td>$(1\ 3)$</td><td>ترانهش</td><td>۲</td></tr>
+<tr><td>$\tau_3$</td><td>$(1\ 2)$</td><td>ترانهش</td><td>۲</td></tr>
+</table></div>
+<p>پس $S_3$ از ۳ ترانهش، ۲ دور به طول ۳ و جایگشت همانی تشکیل شده است.</p>
+<div class="box thm"><div class="bt">رابطه‌ها (از جزوه)</div>
+<p>$$\sigma_1^2=\sigma_2,\qquad \sigma_1\tau_1=\tau_3,\qquad \sigma_1^2\tau_1=\sigma_2\tau_1=\tau_2,\qquad \tau_1\sigma_1=\sigma_1^2\tau_1,\qquad e=\sigma_1^3=\tau_1^2.$$
+در نتیجه $S_3=\langle\tau_1,\sigma_1\rangle$.</p>
+</div>
+<p>(وارسی همه‌ی این رابطه‌ها در تمرین کلاس ۷ آمده است.) نتیجه‌ی آخر از اینجا می‌آید که هر شش عضو بر حسب $\sigma_1,\tau_1$ نوشته شده‌اند: $e,\ \sigma_1,\ \sigma_1^2,\ \tau_1,\ \sigma_1\tau_1,\ \sigma_1^2\tau_1$.</p>
+<figure class="fig"><svg viewBox="0 0 360 215" width="100%" role="img">
+  <defs><marker id="fa5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--accent)"/></marker></defs>
+  <polygon points="180,35 249.3,155 110.7,155" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+  <line x1="180" y1="18" x2="180" y2="178" stroke="var(--rose)" stroke-width="2" stroke-dasharray="6 4"/>
+  <path d="M235,70 A90,90 0 0 1 268,125" fill="none" stroke="var(--accent)" stroke-width="2.2" marker-end="url(#fa5)"/>
+  <text x="275" y="85" font-size="14" fill="var(--accent)">σ₁ = (1 2 3)</text>
+  <text x="180" y="200" text-anchor="middle" font-size="14" fill="var(--rose)">محور τ₁ = (2 3)</text>
+  <g font-size="14" text-anchor="middle">
+    <circle cx="180" cy="35" r="15" fill="var(--paper)" stroke="var(--accent)" stroke-width="2"/><text x="180" y="40" fill="var(--ink)">1</text>
+    <circle cx="249.3" cy="155" r="15" fill="var(--paper)" stroke="var(--accent)" stroke-width="2"/><text x="249.3" y="160" fill="var(--ink)">2</text>
+    <circle cx="110.7" cy="155" r="15" fill="var(--paper)" stroke="var(--accent)" stroke-width="2"/><text x="110.7" y="160" fill="var(--ink)">3</text>
+  </g>
+</svg><figcaption>شکل ۴. یک تصویر برای $S_3$: رأس‌های مثلث را ۱، ۲، ۳ بنامیم. دوران ۱۲۰ درجه رأس‌ها را به‌صورت $1\to2\to3\to1$ می‌برد ($\sigma_1$) و بازتاب نسبت به محور گذرنده از رأس ۱ رأس‌های ۲ و ۳ را عوض می‌کند ($\tau_1$). هر یک از ۶ جایگشت $\{1,2,3\}$ یکی از تقارن‌های مثلث است.</figcaption></figure>
+
+<h3>مولد و رابطه: گروه را با «قانون‌هایش» توصیف کنیم</h3>
+<p>جزوه این ایده را اول با $\mathbb{Z}_n$ توضیح می‌دهد: $\mathbb{Z}_n$ گروهی است که توسط $\bar1$ تولید می‌شود، طوری که $n\bar1=\bar0$. یعنی عضوها $\bar1=\bar1$، $2\bar1=\bar2$، $3\bar1=\bar3$، …، $n\bar1=\bar0$ هستند. <b>عضوها مستقیماً با رابطه‌ی بینشان مشخص شده‌اند.</b></p>
+<p>به همین صورت: $S_3$ توسط $\sigma_1$ و $\tau_1$ با رابطه‌های
+$$\tau_1^2=e,\qquad \sigma_1^3=e,\qquad \tau_1\sigma_1=\sigma_1^2\tau_1$$
+تولید می‌شود. از این سه رابطه، عضوهای ۶تایی نتیجه می‌شوند: $\{e,\ \tau_1,\ \sigma_1,\ \sigma_1^2,\ \sigma_1\tau_1,\ \sigma_1^2\tau_1\}$. چرا؟ هر حاصل‌ضرب از $\sigma_1$ها و $\tau_1$ها را می‌شود با قانون $\tau_1\sigma_1=\sigma_1^2\tau_1$ طوری بازنویسی کرد که همه‌ی $\sigma_1$ها چپ و همه‌ی $\tau_1$ها راست بیفتند، و بعد با $\sigma_1^3=e$ و $\tau_1^2=e$ توان‌ها را کوچک کرد (جزئیات در تمرین کلاس ۸).</p>
+<div class="widget"><div class="wt">🔬 جدول کیلی $S_3$</div>
+<p>سطر $x$ و ستون $y$ حاصل $xy$ را می‌دهد (اول $y$، بعد $x$). نشانگر را روی خانه‌ها نگه دار. مثلاً خانه‌ی سطر $\tau_1$ و ستون $\sigma_1$ برابر $\sigma_1^2\tau_1$ است، در حالی که سطر $\sigma_1$ و ستون $\tau_1$ برابر $\sigma_1\tau_1$ است: $S_3$ آبلی نیست.</p>
+<div id="cay3"></div>
+</div>
+</section>
+
+<!-- ============ 7 ============ -->
+<section id="s7"><h2><span class="num">۷</span> هر گروه ۶عضوی: $\mathbb{Z}_6$ یا $S_3$</h2>
+<div class="box thm"><div class="bt">قضیه ۳</div>
+<p>هر گروه ۶عضوی یا با $S_3$ یکریخت است و یا با $\mathbb{Z}_6$.</p>
+</div>
+<p><b>ایده‌ی کلی:</b> در گروه ۶عضوی یک عضو $a$ از مرتبه‌ی ۲ و یک عضو $b$ از مرتبه‌ی ۳ پیدا می‌کنیم. زیرگروه $\langle b\rangle$ نیمی از گروه است، پس نرمال است؛ بنابراین $aba^{-1}$ باید یکی از سه عضو $e,b,b^2$ باشد. اولی ناممکن است، دومی به $\mathbb{Z}_6$ و سومی به $S_3$ می‌رسد.</p>
+<figure class="fig"><svg viewBox="0 0 360 230" width="100%" role="img">
+  <defs><marker id="fa6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--ink-2)"/></marker></defs>
+  <rect x="95" y="8" width="170" height="44" rx="12" fill="var(--paper)" stroke="var(--accent)" stroke-width="2"/>
+  <text x="180" y="27" text-anchor="middle" font-size="13" fill="var(--ink)">|G| = 6 , O(a)=2 , O(b)=3</text>
+  <text x="180" y="45" text-anchor="middle" font-size="13" fill="var(--ink)">⟨b⟩ ⊴ G ⇒ aba⁻¹ ∈ {e, b, b²}</text>
+  <g stroke="var(--ink-2)" stroke-width="2" marker-end="url(#fa6)">
+    <line x1="140" y1="54" x2="62" y2="108"/>
+    <line x1="180" y1="54" x2="180" y2="108"/>
+    <line x1="220" y1="54" x2="298" y2="108"/>
+  </g>
+  <rect x="8" y="112" width="104" height="46" rx="12" fill="var(--rose-soft)" stroke="var(--rose)" stroke-width="2"/>
+  <text x="60" y="131" text-anchor="middle" font-size="13" fill="var(--ink)">aba⁻¹ = e</text>
+  <text x="60" y="150" text-anchor="middle" font-size="13" fill="var(--rose)">b = e  ✗</text>
+  <rect x="128" y="112" width="104" height="46" rx="12" fill="var(--teal-soft)" stroke="var(--teal)" stroke-width="2"/>
+  <text x="180" y="131" text-anchor="middle" font-size="13" fill="var(--ink)">aba⁻¹ = b</text>
+  <text x="180" y="150" text-anchor="middle" font-size="13" fill="var(--teal)">ab = ba</text>
+  <rect x="248" y="112" width="104" height="46" rx="12" fill="var(--amber-soft)" stroke="var(--amber)" stroke-width="2"/>
+  <text x="300" y="131" text-anchor="middle" font-size="13" fill="var(--ink)">aba⁻¹ = b²</text>
+  <text x="300" y="150" text-anchor="middle" font-size="13" fill="var(--amber)">ab = b²a</text>
+  <g stroke="var(--ink-2)" stroke-width="2" marker-end="url(#fa6)">
+    <line x1="180" y1="160" x2="180" y2="186"/>
+    <line x1="300" y1="160" x2="300" y2="186"/>
+  </g>
+  <text x="180" y="208" text-anchor="middle" font-size="14" fill="var(--teal)">O(ab)=6 ⇒ G ≅ ℤ₆</text>
+  <text x="300" y="208" text-anchor="middle" font-size="14" fill="var(--amber)">G ≅ S₃</text>
+</svg><figcaption>شکل ۵. نقشه‌ی اثبات قضیه‌ی ۳: سه حالت برای $aba^{-1}$.</figcaption></figure>
+<details class="proof"><summary>اثبات</summary><div class="inner">
+<p><b>گام ۰ (عضوهای مرتبه‌ی ۲ و ۳):</b> چون $|G|=6$ و $2\mid 6$ و $3\mid6$، بنا به <b>قضیه‌ی کشی</b> عضوهای $a,b\in G$ با $O(a)=2$ و $O(b)=3$ وجود دارند. (یک استدلال مستقیم برای $|G|=6$ را در تمرین کلاس ۹ آورده‌ایم.) پس $|\langle a\rangle|=2$ و $|\langle b\rangle|=3$.</p>
+<p><b>گام ۱ ($\langle b\rangle$ نرمال است):</b> شاخص $\langle b\rangle$ برابر $6/3=2$ است و هر زیرگروه با شاخص ۲ نرمال است (فصل ۷ کتاب: اگر $x\notin H$، هم $xH$ و هم $Hx$ برابر $G\setminus H$اند). پس $\langle b\rangle\trianglelefteq G$ و در نتیجه $aba^{-1}\in\langle b\rangle=\{e,b,b^2\}$. سه حالت داریم:</p>
+<p><b>حالت ۱: $aba^{-1}=e$.</b> آن‌گاه $b=a^{-1}ea=e$، که با $O(b)=3$ تناقض دارد. ✗</p>
+<p><b>حالت ۲: $aba^{-1}=b$.</b> آن‌گاه $ab=ba$. چون $a,b$ جابه‌جا می‌شوند، $(ab)^m=a^mb^m$. داریم $(ab)^2=a^2b^2=b^2\ne e$، $(ab)^3=a^3b^3=a\ne e$ و $(ab)^6=a^6b^6=e$. پس $O(ab)$ عددی است که ۶ را می‌شمارد ولی ۱، ۲ و ۳ نیست؛ یعنی $O(ab)=6=O(a)O(b)$ (این همان قاعده‌ی «اگر $ab=ba$ و $(O(a),O(b))=1$ آن‌گاه $O(ab)=O(a)O(b)$» است). پس $|\langle ab\rangle|=6=|G|$، یعنی $G=\langle ab\rangle$ دوری از مرتبه‌ی ۶ است و $G\cong\mathbb{Z}_6$.</p>
+<p><b>حالت ۳: $aba^{-1}=b^2$.</b> آن‌گاه $ab=b^2a$. ابتدا نشان می‌دهیم
+$$G=\{e,\ b,\ b^2,\ a,\ ba,\ b^2a\}$$
+و این شش عضو متمایزند. $e,b,b^2$ متمایزند چون $O(b)=3$؛ $a,ba,b^2a$ متمایزند (با حذف $a$ از راست، به $e,b,b^2$ می‌رسیم). اگر $b^i=b^ja$ (با $0\le i,j\le2$)، آن‌گاه $a=b^{i-j}\in\langle b\rangle$؛ اما عضوهای $\langle b\rangle$ مرتبه‌ی ۱ یا ۳ دارند ($O(e)=1$، $O(b)=O(b^2)=3$)، نه ۲. تناقض. پس شش عضو متمایزند و چون $|G|=6$ همه‌ی $G$ را پر می‌کنند.</p>
+<p>حالا تعریف می‌کنیم $\varphi:G\to S_3$ با $\varphi(b^ia^j)=\sigma_1^i\tau_1^j$ ($i\in\{0,1,2\}$، $j\in\{0,1\}$):</p>
+<div class="tablewrap"><table><tr><th>$G$</th><td>$e$</td><td>$b$</td><td>$b^2$</td><td>$a$</td><td>$ba$</td><td>$b^2a$</td></tr>
+<tr><th>$S_3$</th><td>$e$</td><td>$\sigma_1$</td><td>$\sigma_2=\sigma_1^2$</td><td>$\tau_1$</td><td>$\tau_3=\sigma_1\tau_1$</td><td>$\tau_2=\sigma_1^2\tau_1$</td></tr></table></div>
+<p>$\varphi$ یک‌به‌یک و پوشاست (جدول). یکریختی است، چون همان رابطه‌ها در هر دو طرف برقرارند: در $G$، $b^3=e$، $a^2=e$، $ab=b^2a$؛ در $S_3$، $\sigma_1^3=e$، $\tau_1^2=e$، $\tau_1\sigma_1=\sigma_1^2\tau_1$. ضرب هر دو عضو فقط با همین قانون‌ها حساب می‌شود، پس $\varphi$ ضرب را حفظ می‌کند (اثبات دقیق: تمرین کلاس ۱۰). بنابراین $G\cong S_3$.</p>
+<p>دو حالت با هم تداخل ندارند، چون $\mathbb{Z}_6$ آبلی است و $S_3$ نه.<span class="qed">∎</span></p>
+</div></details>
+<p class="note-src">در جدول $\varphi$ جزوه حرف‌ها جابه‌جا نوشته شده‌اند (آنجا $a\mapsto\sigma_1$ و $b\mapsto\tau_1$ آمده، در حالی که در کنارش رابطه‌های $a^2=e$، $b^3=e$، $ab=b^2a$ نوشته شده است). برای اینکه با $O(a)=2$ و $O(b)=3$ سازگار باشد، ما $b\mapsto\sigma_1$ و $a\mapsto\tau_1$ گرفته‌ایم؛ تصویرها همان‌اند ($\sigma_1,\sigma_1^2,\tau_1,\tau_3=\sigma_1\tau_1,\tau_2=\sigma_1^2\tau_1$).</p>
+</section>
+
+<!-- ============ 8 ============ -->
+<section id="s8"><h2><span class="num">۸</span> قضیه‌ی کیلی: هر گروه یک گروه جایگشتی است</h2>
+<div class="box thm"><div class="bt">قضیه ۴ (کیلی)</div>
+<p>هر گروه با یک گروه جایگشتی یکریخت است. دقیق‌تر: اگر $G$ یک گروه باشد، $G$ با زیرگروهی از $S_G$ یکریخت است؛ می‌نویسیم $G\hookrightarrow S_G$.</p>
+</div>
+<p><b>ایده:</b> جدول کیلی را نگاه کن: هر سطر آن، فهرست همه‌ی عضوهای گروه است، هر کدام دقیقاً یک بار. پس «ضرب کردن از چپ در $a$» عضوها را بُر می‌زند، یعنی یک جایگشت روی $G$ است. به هر $a$ جایگشت $T_a$ را نسبت می‌دهیم و این نسبت دادن، گروه را بدون از دست دادن اطلاعات درون $S_G$ می‌نشاند.</p>
+<figure class="fig"><svg viewBox="0 0 360 200" width="100%" role="img">
+  <defs><marker id="fa7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--accent)"/></marker></defs>
+  <ellipse cx="80" cy="95" rx="62" ry="78" fill="var(--teal-soft)" stroke="var(--teal)" stroke-width="2"/>
+  <ellipse cx="270" cy="95" rx="82" ry="85" fill="var(--amber-soft)" stroke="var(--amber)" stroke-width="2"/>
+  <ellipse cx="262" cy="100" rx="52" ry="58" fill="var(--paper)" stroke="var(--accent)" stroke-width="2" stroke-dasharray="5 4"/>
+  <text x="80" y="30" text-anchor="middle" font-size="14" fill="var(--teal)">G</text>
+  <text x="270" y="24" text-anchor="middle" font-size="14" fill="var(--amber)">S<tspan baseline-shift="sub" font-size="10">G</tspan></text>
+  <text x="262" y="56" text-anchor="middle" font-size="12" fill="var(--accent)">Im φ</text>
+  <g font-size="14" text-anchor="middle" fill="var(--ink)">
+    <text x="80" y="75">e</text><text x="80" y="108">a</text><text x="80" y="141">b</text>
+    <text x="262" y="83">T<tspan baseline-shift="sub" font-size="10">e</tspan> = id</text><text x="262" y="113">T<tspan baseline-shift="sub" font-size="10">a</tspan></text><text x="262" y="143">T<tspan baseline-shift="sub" font-size="10">b</tspan></text>
+  </g>
+  <g stroke="var(--accent)" stroke-width="2" marker-end="url(#fa7)">
+    <line x1="92" y1="70" x2="214" y2="78"/>
+    <line x1="92" y1="104" x2="242" y2="108"/>
+    <line x1="92" y1="137" x2="242" y2="138"/>
+  </g>
+  <text x="175" y="196" text-anchor="middle" font-size="13" fill="var(--accent)">φ(a) = T<tspan baseline-shift="sub" font-size="10">a</tspan> ,  T<tspan baseline-shift="sub" font-size="10">a</tspan>(x) = ax</text>
+</svg><figcaption>شکل ۶. همریختی $\varphi:G\to S_G$ با $\varphi(a)=T_a$. چون هسته بدیهی است، $G$ با تصویرش $\operatorname{Im}\varphi$ (بیضی خط‌چین) که زیرگروهی از $S_G$ است یکریخت می‌شود.</figcaption></figure>
+<details class="proof"><summary>اثبات</summary><div class="inner">
+<p><b>گام ۱ (ساختن جایگشت‌ها):</b> $G$ گروهی دلخواه است. به‌ازای هر $a\in G$ تعریف می‌کنیم $T_a:G\to G$ با $T_a(x)=ax$.</p>
+<ul>
+<li><b>یک‌به‌یک</b> (با قانون حذف): اگر $T_a(x)=T_a(y)$ آن‌گاه $ax=ay$، و با ضرب از چپ در $a^{-1}$، $x=y$.</li>
+<li><b>پوشا</b> (با عضو وارون): برای $y\in G$ دلخواه، $x=a^{-1}y$ را بگیر؛ $T_a(x)=a(a^{-1}y)=y$.</li>
+</ul>
+<p>پس $T_a\in S_G$.</p>
+<p><b>گام ۲ (همریختی):</b> تعریف می‌کنیم $\varphi:G\to S_G$ با $\varphi(a)=T_a$. برای هر $a,b,x\in G$: $T_{ab}(x)=(ab)x=a(bx)=T_a(T_b(x))=(T_a\circ T_b)(x)$. پس $\varphi(ab)=T_{ab}=T_a\circ T_b=\varphi(a)\varphi(b)$، و $\varphi$ همریختی است.</p>
+<p><b>گام ۳ (هسته):</b> عضو خنثی‌ی $S_G$ تابع همانی $\mathrm{id}$ است. پس
+$$\ker\varphi=\{x\in G\mid \varphi(x)=\mathrm{id}\}=\{x\in G\mid T_x=\mathrm{id}\}=\{x\in G\mid \forall g\in G:\ xg=g\}.$$
+اگر $x$ در این مجموعه باشد، با $g=e_G$ داریم $x=xe_G=e_G$. برعکس $T_{e_G}=\mathrm{id}$. پس $\ker\varphi=\{e_G\}$.</p>
+<p><b>گام ۴ (قضیه‌ی اول یکریختی):</b> $G/\ker\varphi\cong\operatorname{Im}\varphi$، یعنی $G/\{e_G\}\cong\operatorname{Im}\varphi\le S_G$. از طرفی $G/\{e_G\}\cong G$ (با $g\{e_G\}\leftrightarrow g$). پس $G\cong\operatorname{Im}\varphi$، که زیرگروهی از $S_G$، یعنی یک گروه جایگشتی است. بنابراین $G\hookrightarrow S_G$.<span class="qed">∎</span></p>
+</div></details>
+<div class="box idea"><div class="bt">💡 نتیجه برای گروه‌های متناهی</div>
+<p>اگر $|G|=n$، با یک تناظر یک‌به‌یک $f:G\to\{1,\dots,n\}$ (شماره‌گذاری عضوها) هر جایگشت $\pi$ از $G$ به جایگشت $f\pi f^{-1}$ از $\{1,\dots,n\}$ تبدیل می‌شود و $\pi\mapsto f\pi f^{-1}$ یک یکریختی $S_G\cong S_n$ است (چون $f(\pi\pi')f^{-1}=(f\pi f^{-1})(f\pi'f^{-1})$ و وارونش $\rho\mapsto f^{-1}\rho f$ است). پس <b>هر گروه از مرتبه‌ی $n$ با زیرگروهی از $S_n$ یکریخت است.</b></p>
+</div>
+<div class="widget"><div class="wt">🔬 آزمایشگاه: جایگشت $T_a$ در قضیه‌ی کیلی</div>
+<p>یک گروه و یک عضو $a$ انتخاب کن. سطر پایین، $T_a(x)=ax$ است: همان سطر $a$ در جدول کیلی. ببین که هر عضو دقیقاً یک بار ظاهر می‌شود.</p>
+<div class="ctl">گروه: <select id="cg"><option value="Z4">ℤ₄</option><option value="Z6" selected>ℤ₆</option><option value="U8">U(8)</option><option value="U10">U(10)</option><option value="S3">S₃</option></select></div>
+<div class="ctl" id="cbtns"></div>
+<div class="out" id="cout"></div>
+</div>
+</section>
+
+<!-- ============ 9 ============ -->
+<section id="s9"><h2><span class="num">۹</span> دورهای مجزا</h2>
+<div class="box def"><div class="bt">تعریف</div>
+<p>دو دور $(a_1\ \cdots\ a_m)$ و $(b_1\ \cdots\ b_\ell)$ را در $S_n$ <b>مجزا</b> می‌نامیم هرگاه به‌ازای هر $i,j$: $a_i\ne b_j$؛ یعنی هیچ عدد مشترکی نداشته باشند.</p>
+</div>
+<div class="box thm"><div class="bt">گزاره ۵</div>
+<p>هر دو دور مجزا با هم جابه‌جا می‌شوند:
+$$(a_1\ \cdots\ a_m)(b_1\ \cdots\ b_\ell)=(b_1\ \cdots\ b_\ell)(a_1\ \cdots\ a_m).$$</p>
+</div>
+<figure class="fig"><svg viewBox="0 0 340 150" width="100%" role="img">
+  <circle cx="90" cy="72" r="52" fill="var(--sky-soft, var(--accent-soft))" stroke="var(--sky)" stroke-width="2"/>
+  <circle cx="250" cy="72" r="52" fill="var(--rose-soft)" stroke="var(--rose)" stroke-width="2"/>
+  <g font-size="14" text-anchor="middle" fill="var(--ink)">
+    <text x="90" y="40">a₁</text><text x="125" y="78">a₂</text><text x="90" y="115">⋯</text><text x="55" y="78">aₘ</text>
+    <text x="250" y="40">b₁</text><text x="285" y="78">b₂</text><text x="250" y="115">⋯</text><text x="215" y="78">b<tspan baseline-shift="sub" font-size="10">ℓ</tspan></text>
+  </g>
+  <text x="90" y="143" text-anchor="middle" font-size="13" fill="var(--sky)">α</text>
+  <text x="250" y="143" text-anchor="middle" font-size="13" fill="var(--rose)">β</text>
+  <text x="170" y="78" text-anchor="middle" font-size="18" fill="var(--ink-2)">∅</text>
+</svg><figcaption>شکل ۷. دو گردونه‌ی جدا از هم: $\alpha$ فقط عددهای دایره‌ی آبی را می‌چرخاند و $\beta$ فقط عددهای دایره‌ی صورتی را. مهم نیست اول کدام بچرخد.</figcaption></figure>
+<details class="proof"><summary>اثبات</summary><div class="inner">
+<p>بگذاریم $\alpha=(a_1\ \cdots\ a_m)$ و $\beta=(b_1\ \cdots\ b_\ell)$ (اندیس‌ها به پیمانه‌ی طول دور). باید نشان دهیم به‌ازای هر $x\in\{1,\dots,n\}$، $\alpha\beta(x)=\beta\alpha(x)$. سه حالت:</p>
+<p><b>حالت ۱: $x=a_i$.</b> چون $a_i$ هیچ‌کدام از $b_j$ها نیست، $\beta(a_i)=a_i$؛ پس $\alpha\beta(x)=\alpha(a_i)=a_{i+1}$. از طرف دیگر $\beta\alpha(x)=\beta(a_{i+1})=a_{i+1}$ (باز چون $a_{i+1}$ هیچ $b_j$ای نیست). پس $a_{i+1}=a_{i+1}$ ✓.</p>
+<p><b>حالت ۲: $x=b_i$.</b> به همین ترتیب $\alpha(b_i)=b_i$ و $\alpha(b_{i+1})=b_{i+1}$، پس $\alpha\beta(x)=\alpha(b_{i+1})=b_{i+1}$ و $\beta\alpha(x)=\beta(b_i)=b_{i+1}$ ✓.</p>
+<p><b>حالت ۳: $x$ نه از $a_i$هاست و نه از $b_i$ها.</b> هر دو دور $x$ را ثابت نگه می‌دارند، پس $\alpha\beta(x)=x=\beta\alpha(x)$ ✓.</p>
+<p>چون حالت‌ها همه‌ی $x$ها را می‌پوشانند (و به‌خاطر مجزا بودن، حالت ۱ و ۲ هم‌زمان رخ نمی‌دهند)، $\alpha\beta=\beta\alpha$.<span class="qed">∎</span></p>
+</div></details>
+<div class="box ex"><div class="bt">مثال و نامثال</div>
+<p>$(1\ 3)(2\ 4)=(2\ 4)(1\ 3)$، چون مجزا هستند. اما $(1\ 2)$ و $(1\ 3)$ مجزا نیستند (عدد ۱ مشترک است) و جابه‌جا هم نمی‌شوند: $(1\ 2)(1\ 3)=(1\ 3\ 2)$ ولی $(1\ 3)(1\ 2)=(1\ 2\ 3)$.</p>
+</div>
+</section>
+
+<!-- ============ 10 ============ -->
+<section id="s10"><h2><span class="num">۱۰</span> جعبه‌ابزار اثبات</h2>
+<div class="box tech"><div class="bt">🧰 ضرب جایگشت‌ها بدون خطا</div>
+<p>۱) قرارداد را بنویس: «$(\sigma\tau)(i)=\sigma(\tau(i))$، از راست به چپ». ۲) برای هر $i$ زنجیره را کامل بنویس: $i\xrightarrow{\tau}\ \cdot\ \xrightarrow{\sigma}\ \cdot$. ۳) برای نماد دوری: از کوچک‌ترین عدد شروع کن، دنبالش برو تا به خودش برگردی؛ دایره را ببند و از کوچک‌ترین عدد استفاده‌نشده دوباره شروع کن.</p>
+</div>
+<div class="box tech"><div class="bt">🧰 نشان دادن «$O(g)=k$»</div>
+<p>دو کار: ۱) $g^k=e$؛ ۲) به‌ازای هر $1\le\ell\lt k$، $g^\ell\ne e$ (کافی است یک نقطه پیدا کنی که $g^\ell$ آن را جابه‌جا کند). جمله‌ی شروع: «فرض کنیم $\sigma=(x_1\ \cdots\ x_k)$؛ با استقرا $\sigma^\ell(x_i)=x_{i+\ell}$ …»</p>
+</div>
+<div class="box tech"><div class="bt">🧰 نشان دادن اینکه عضوی در مرکز نیست / دو جایگشت جابه‌جا نمی‌شوند</div>
+<p>یک نقطه‌ی $i$ پیدا کن که $(\sigma\rho)(i)\ne(\rho\sigma)(i)$. ترفند جزوه: اگر $\sigma(i)=j\ne i$، یک $k\notin\{i,j\}$ بگیر و $\rho=(j\ k)$. آن‌گاه $\rho\sigma(i)=k$ اما $\sigma\rho(i)=j$.</p>
+</div>
+<div class="box tech"><div class="bt">🧰 دسته‌بندی گروه‌های یک مرتبه‌ی کوچک (الگوی قضیه‌ی ۳)</div>
+<p>۱) با قضیه‌ی کشی عضوهایی از مرتبه‌های اول پیدا کن. ۲) زیرگروهی با شاخص ۲ (یا به هر دلیل نرمال) پیدا کن. ۳) مزدوج مولد را در آن زیرگروه حالت‌بندی کن: $aba^{-1}\in\{e,b,b^2,\dots\}$. ۴) هر حالت یا تناقض است، یا رابطه‌ها را کامل مشخص می‌کند. ۵) با نوشتن همه‌ی عضوها به‌صورت $b^ia^j$ و مقایسه‌ی رابطه‌ها، یکریختی بساز.</p>
+</div>
+<div class="box tech"><div class="bt">🧰 ساختن یکریختی با قضیه‌ی اول یکریختی (الگوی کیلی)</div>
+<p>«تعریف می‌کنیم $\varphi:G\to\dots$. ۱) خوش‌تعریف است (مقدار در مقصد است). ۲) همریختی است: $\varphi(ab)=\varphi(a)\varphi(b)$. ۳) $\ker\varphi=\{e\}$. پس بنا به قضیه‌ی اول یکریختی $G\cong G/\{e\}\cong\operatorname{Im}\varphi$.»</p>
+</div>
+<div class="box tech"><div class="bt">🧰 نشان دادن اینکه یک تابع جایگشت است</div>
+<p>یک‌به‌یک: «فرض کنیم $T(x)=T(y)$ … پس $x=y$» (معمولاً با قانون حذف). پوشا: «$y$ دلخواه؛ قرار می‌دهیم $x=\dots$؛ آن‌گاه $T(x)=y$» (معمولاً با عضو وارون).</p>
+</div>
+</section>
+
+<!-- ============ 11 ============ -->
+<section id="s11"><h2><span class="num">۱۱</span> مسئله‌های حل‌شده</h2>
+<p>اول همه‌ی تمرین‌هایی که در جزوه آمده یا با «دلیل؟»، «چرا؟» و «بررسی کنید» به دانشجو سپرده شده، سپس یک مسئله‌ی امتحانی دیگر.</p>
+
+<div class="problem"><div class="pt">تمرین کلاس ۱ <span class="lvl">ساده</span></div>
+<p>«مثال در $S_4$: $\begin{pmatrix}1&2&3&4\\4&1&2&3\end{pmatrix}\begin{pmatrix}1&2&3&4\\3&1&2&4\end{pmatrix}=\begin{pmatrix}1&2&3&4\\2&4&1&3\end{pmatrix}$.» درستی را بررسی کنید و حاصل را به نماد دوری بنویسید. حاصل‌ضرب را به ترتیب عکس هم حساب کنید.</p>
+<p class="hint">💡 ایده: از راست به چپ؛ برای هر عدد زنجیره‌ی دو قدمی بنویس.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step">بگذاریم $\sigma=\begin{pmatrix}1&2&3&4\\4&1&2&3\end{pmatrix}$ و $\tau=\begin{pmatrix}1&2&3&4\\3&1&2&4\end{pmatrix}$. $(\sigma\tau)(i)=\sigma(\tau(i))$.</div>
+<div class="step">$\sigma\tau(1)=\sigma(3)=2$، $\sigma\tau(2)=\sigma(1)=4$، $\sigma\tau(3)=\sigma(2)=1$، $\sigma\tau(4)=\sigma(4)=3$. پس $\sigma\tau=\begin{pmatrix}1&2&3&4\\2&4&1&3\end{pmatrix}$ ✓.</div>
+<div class="step">نماد دوری: $1\to2\to4\to3\to1$، پس $\sigma\tau=(1\ 2\ 4\ 3)$، یک دور به طول ۴. (همچنین $\sigma=(1\ 4\ 3\ 2)$ و $\tau=(1\ 3\ 2)$.)</div>
+<div class="step">ترتیب عکس: $\tau\sigma(1)=\tau(4)=4$، $\tau\sigma(2)=\tau(1)=3$، $\tau\sigma(3)=\tau(2)=1$، $\tau\sigma(4)=\tau(3)=2$. پس $\tau\sigma=\begin{pmatrix}1&2&3&4\\4&3&1&2\end{pmatrix}=(1\ 4\ 2\ 3)\ne\sigma\tau$. این هم نمونه‌ای از ناآبلی بودن $S_4$ است.<span class="qed">∎</span></div>
+</div></div></details></div>
+
+<div class="problem"><div class="pt">تمرین کلاس ۲ <span class="lvl">ساده</span></div>
+<p>«مثال در $S_4$: $(1\ 2\ 4)(3\ 4\ 1)=\begin{pmatrix}1&2&3&4\\3&4&1&2\end{pmatrix}=(1\ 3)(2\ 4)$.» بررسی کنید.</p>
+<p class="hint">💡 ایده: هر دور را به‌صورت یک تابع بخوان؛ اول $(3\ 4\ 1)$ را اعمال کن.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step">$\beta=(3\ 4\ 1)$: $3\mapsto4$، $4\mapsto1$، $1\mapsto3$، $2\mapsto2$. $\alpha=(1\ 2\ 4)$: $1\mapsto2$، $2\mapsto4$، $4\mapsto1$، $3\mapsto3$.</div>
+<div class="step">$\alpha\beta(1)=\alpha(3)=3$، $\alpha\beta(2)=\alpha(2)=4$، $\alpha\beta(3)=\alpha(4)=1$، $\alpha\beta(4)=\alpha(1)=2$.</div>
+<div class="step">پس $\alpha\beta=\begin{pmatrix}1&2&3&4\\3&4&1&2\end{pmatrix}$. دنبال کردن: $1\to3\to1$ و $2\to4\to2$، پس $\alpha\beta=(1\ 3)(2\ 4)$ ✓.<span class="qed">∎</span></div>
+</div></div></details></div>
+
+<div class="problem"><div class="pt">تمرین کلاس ۳ <span class="lvl mid">متوسط</span></div>
+<p>«گزاره: مرتبه‌ی دور به طول $k$ در $S_n$ برابر $k$ است. دلیل: $\sigma^k=e$ (بررسی کنید) و اگر $\ell\lt k$ آن‌گاه $\sigma^\ell\ne e$. دلیل؟ $\sigma^\ell(x_i)=x_{i+\ell}$.»</p>
+<p class="hint">💡 ایده: ابتدا فرمول $\sigma^\ell(x_i)=x_{i+\ell}$ را با استقرا ثابت کن؛ بعد از آن هر دو ادعا یک‌خطی‌اند.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step">فرض کنیم $\sigma=(x_1\ \cdots\ x_k)$ و اندیس‌ها به پیمانه‌ی $k$ باشند ($x_{k+1}=x_1$). پس $\sigma(x_i)=x_{i+1}$ برای هر $i$ و $\sigma(y)=y$ برای $y\notin\{x_1,\dots,x_k\}$.</div>
+<div class="step"><b>ادعا:</b> برای هر $\ell\ge1$، $\sigma^\ell(x_i)=x_{i+\ell}$ و $\sigma^\ell(y)=y$. <b>پایه:</b> $\ell=1$ همان تعریف است. <b>گام:</b> $\sigma^{\ell+1}(x_i)=\sigma(\sigma^{\ell}(x_i))=\sigma(x_{i+\ell})=x_{i+\ell+1}$ و $\sigma^{\ell+1}(y)=\sigma(y)=y$.</div>
+<div class="step"><b>$\sigma^k=e$:</b> $\sigma^k(x_i)=x_{i+k}=x_i$ برای هر $i$، و $\sigma^k(y)=y$. پس $\sigma^k$ هر عضو $\{1,\dots,n\}$ را ثابت نگه می‌دارد: $\sigma^k=e$.</div>
+<div class="step"><b>$1\le\ell\lt k\Rightarrow\sigma^\ell\ne e$:</b> $\sigma^\ell(x_1)=x_{1+\ell}$ و $2\le1+\ell\le k$، پس $x_{1+\ell}\in\{x_2,\dots,x_k\}$ که همه با $x_1$ فرق دارند. لذا $\sigma^\ell(x_1)\ne x_1$ و $\sigma^\ell\ne e$.</div>
+<div class="step">پس $k$ کوچک‌ترین عدد مثبت با $\sigma^k=e$ است: $O(\sigma)=k$.<span class="qed">∎</span></div>
+</div></div></details></div>
+
+<div class="problem"><div class="pt">تمرین کلاس ۴ <span class="lvl">ساده</span></div>
+<p>«$\sigma^{-1}=\sigma^{k-1}$ و به‌ازای هر $i\in\mathbb{N}$: $(i)=e$.» ثابت کنید. همچنین نشان دهید $(x_1\ x_2\ \cdots\ x_k)^{-1}=(x_k\ \cdots\ x_2\ x_1)$.</p>
+<p class="hint">💡 ایده: وارون در گروه یکتاست؛ کافی است حاصل‌ضرب را $e$ ببینی.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step">بنا به تمرین ۳، $\sigma^k=e$. پس $\sigma\sigma^{k-1}=\sigma^{k}=e$ و $\sigma^{k-1}\sigma=\sigma^k=e$. چون وارون یکتاست، $\sigma^{-1}=\sigma^{k-1}$.</div>
+<div class="step">بگذاریم $\rho=(x_k\ \cdots\ x_2\ x_1)$؛ یعنی $\rho(x_{i+1})=x_i$ و بقیه ثابت. آن‌گاه $\rho\sigma(x_i)=\rho(x_{i+1})=x_i$ و $\rho\sigma(y)=y$. پس $\rho\sigma=e$ و (در گروه متناهی یا با محاسبه‌ی مشابه $\sigma\rho=e$) $\rho=\sigma^{-1}$.</div>
+<div class="step">دور به طول ۱، $(i)$، طبق تعریف $i\mapsto i$ است و هر $y\ne i$ را هم ثابت نگه می‌دارد. پس همه‌ی عضوها ثابت‌اند و $(i)=e$. مثلاً در $S_3$: $e=(1)=(2)=(3)$.<span class="qed">∎</span></div>
+</div></div></details></div>
+
+<div class="problem"><div class="pt">تمرین کلاس ۵ <span class="lvl">ساده</span></div>
+<p>«$\sigma=(1\ 2\ 3)\ \Rightarrow\ \sigma^2=(1\ 2\ 3)(1\ 2\ 3)=\begin{pmatrix}1&2&3\\3&1&2\end{pmatrix}=(1\ 3\ 2)$.» بررسی کنید و $\sigma^3$ را حساب کنید.</p>
+<p class="hint">💡 ایده: $\sigma^2$ یعنی دو قدم روی دایره‌ی $1\to2\to3\to1$.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step">$\sigma^2(1)=\sigma(2)=3$، $\sigma^2(2)=\sigma(3)=1$، $\sigma^2(3)=\sigma(1)=2$. پس $\sigma^2=\begin{pmatrix}1&2&3\\3&1&2\end{pmatrix}$.</div>
+<div class="step">دنبال کردن: $1\to3\to2\to1$، یعنی $\sigma^2=(1\ 3\ 2)$ ✓.</div>
+<div class="step">$\sigma^3=\sigma\sigma^2$: $1\to3\to1$، $2\to1\to2$، $3\to2\to3$؛ پس $\sigma^3=e$ و $O(\sigma)=3$، مطابق تمرین ۳.<span class="qed">∎</span></div>
+</div></div></details></div>
+
+<div class="problem"><div class="pt">تمرین کلاس ۶ <span class="lvl mid">متوسط</span></div>
+<p>«گزاره ($n\ge3$): $Z(S_n)=\{e\}$. … از آنجایی که $n\ge3$، $k\ne i,j$ وجود دارد. تعریف می‌کنیم $\rho=(j\ k)$.» اثبات را کامل بنویسید و نشان دهید شرط $n\ge3$ لازم است.</p>
+<p class="hint">💡 ایده: یک نقطه پیدا کن که $\rho\sigma$ و $\sigma\rho$ آن را به جاهای متفاوت ببرند.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step">$e\in Z(S_n)$ همیشه. فرض کنیم $\sigma\in S_n$ و $\sigma\ne e$. پس $i$ وجود دارد که $\sigma(i)\ne i$؛ بگذاریم $j=\sigma(i)$، پس $i\ne j$.</div>
+<div class="step">چون $n\ge3$، مجموعه‌ی $\{1,\dots,n\}\setminus\{i,j\}$ ناتهی است؛ $k$ را از آن بردار. $\rho=(j\ k)\in S_n$.</div>
+<div class="step">$\rho\sigma(i)=\rho(j)=k$. چون $i\ne j$ و $i\ne k$، $\rho(i)=i$ و $\sigma\rho(i)=\sigma(i)=j$.</div>
+<div class="step">$k\ne j$، پس $\rho\sigma\ne\sigma\rho$ و $\sigma\notin Z(S_n)$. نتیجه: $Z(S_n)=\{e\}$.</div>
+<div class="step"><b>لزوم شرط:</b> $S_2=\{e,(1\ 2)\}$ دو عضو دارد و آبلی است، پس $Z(S_2)=S_2\ne\{e\}$.<span class="qed">∎</span></div>
+</div></div></details></div>
+
+<div class="problem"><div class="pt">تمرین کلاس ۷ <span class="lvl">ساده</span></div>
+<p>«مطالعه‌ی $S_3$: $\sigma_1=(1\ 2\ 3)$، $\sigma_2=(1\ 3\ 2)$، $\tau_1=(2\ 3)$، $\tau_2=(1\ 3)$، $\tau_3=(1\ 2)$. روابط: $\sigma_1^2=\sigma_2$، $\sigma_1\tau_1=\tau_3$، $\sigma_1^2\tau_1=\sigma_2\tau_1=\tau_2$، $\tau_1\sigma_1=\sigma_1^2\tau_1$، $e=\sigma_1^3=\tau_1^2$ و $S_3=\langle\tau_1,\sigma_1\rangle$.» همه را بررسی کنید.</p>
+<p class="hint">💡 ایده: هر حاصل‌ضرب را عدد به عدد (از راست به چپ) حساب کن.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step">$\sigma_1^2=(1\ 3\ 2)=\sigma_2$ (تمرین ۵) و $\sigma_1^3=e$. $\tau_1^2=e$ چون ترانهش است.</div>
+<div class="step">$\sigma_1\tau_1$: $1\to1\to2$، $2\to3\to1$، $3\to2\to3$. پس $\sigma_1\tau_1=(1\ 2)=\tau_3$ ✓.</div>
+<div class="step">$\sigma_2\tau_1$ (با $\sigma_2=(1\ 3\ 2)$: $1\mapsto3,\ 3\mapsto2,\ 2\mapsto1$): $1\to1\to3$، $2\to3\to2$، $3\to2\to1$. پس $\sigma_1^2\tau_1=\sigma_2\tau_1=(1\ 3)=\tau_2$ ✓.</div>
+<div class="step">$\tau_1\sigma_1$: $1\to2\to3$، $2\to3\to2$، $3\to1\to1$. پس $\tau_1\sigma_1=(1\ 3)=\tau_2=\sigma_1^2\tau_1$ ✓.</div>
+<div class="step">پس $S_3=\{e,\sigma_1,\sigma_1^2,\tau_1,\sigma_1\tau_1,\sigma_1^2\tau_1\}$ و همه‌ی عضوها در $\langle\tau_1,\sigma_1\rangle$اند؛ یعنی $S_3=\langle\tau_1,\sigma_1\rangle$.<span class="qed">∎</span></div>
+</div></div></details></div>
+
+<div class="problem"><div class="pt">تمرین کلاس ۸ <span class="lvl mid">متوسط</span></div>
+<p>«$S_3$ تولید می‌شود با $\sigma_1$ و $\tau_1$ و با روابط $\tau_1^2=e$، $\sigma_1^3=e$، $\tau_1\sigma_1=\sigma_1^2\tau_1$ ⇐ اعضای ۶تایی: $\{e,\tau_1,\sigma_1,\sigma_1^2,\sigma_1\tau_1,\sigma_1^2\tau_1\}$.» نشان دهید فقط با این سه رابطه، هر حاصل‌ضرب از $\sigma_1,\tau_1$ به یکی از این شش شکل درمی‌آید، و این شش عضو متمایزند.</p>
+<p class="hint">💡 ایده: قانون $\tau_1\sigma_1^k=\sigma_1^{-k}\tau_1$ را ثابت کن و با آن $\tau_1$ها را به راست هل بده.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step">از $\sigma_1^3=e$: $\sigma_1^2=\sigma_1^{-1}$؛ پس رابطه‌ی سوم یعنی $\tau_1\sigma_1=\sigma_1^{-1}\tau_1$.</div>
+<div class="step"><b>ادعا:</b> $\tau_1\sigma_1^k=\sigma_1^{-k}\tau_1$ برای هر $k\ge0$. استقرا: $k=0$ بدیهی. اگر برای $k$ درست باشد: $\tau_1\sigma_1^{k+1}=(\tau_1\sigma_1^k)\sigma_1=\sigma_1^{-k}\tau_1\sigma_1=\sigma_1^{-k}\sigma_1^{-1}\tau_1=\sigma_1^{-(k+1)}\tau_1$.</div>
+<div class="step">پس $(\sigma_1^i\tau_1^j)(\sigma_1^k\tau_1^l)=\sigma_1^{i+(-1)^jk}\tau_1^{j+l}$: اگر $j=0$ واضح است؛ اگر $j=1$، $\tau_1\sigma_1^k=\sigma_1^{-k}\tau_1$ را جایگذاری کن. یعنی مجموعه‌ی $\{\sigma_1^i\tau_1^j\}$ تحت ضرب بسته است و با استقرا روی طول کلمه، هر حاصل‌ضرب از $\sigma_1^{\pm1},\tau_1^{\pm1}$ به‌صورت $\sigma_1^i\tau_1^j$ درمی‌آید (توجه: $\sigma_1^{-1}=\sigma_1^2$، $\tau_1^{-1}=\tau_1$).</div>
+<div class="step">با $\sigma_1^3=e$ و $\tau_1^2=e$ می‌توان $i\in\{0,1,2\}$ و $j\in\{0,1\}$ گرفت: حداکثر ۶ عضو $e,\sigma_1,\sigma_1^2,\tau_1,\sigma_1\tau_1,\sigma_1^2\tau_1$.</div>
+<div class="step"><b>تمایز:</b> طبق تمرین ۷ این‌ها به‌ترتیب $e,(1\ 2\ 3),(1\ 3\ 2),(2\ 3),(1\ 2),(1\ 3)$ هستند که شش جایگشت متفاوت‌اند. پس $\langle\sigma_1,\tau_1\rangle$ دقیقاً همین ۶ عضو است و $=S_3$.<span class="qed">∎</span></div>
+</div></div></details></div>
+
+<div class="problem"><div class="pt">تمرین کلاس ۹ <span class="lvl hard">سخت</span></div>
+<p>در اثبات قضیه‌ی ۳ از جزوه: «$|G|=6$ ⇐ (قضیه‌ی کشی) $\exists a,b:\ O(a)=2,\ O(b)=3$؛ $|\langle b\rangle|=3$، شاخص ۲ $\Rightarrow\langle b\rangle\trianglelefteq G\Rightarrow aba^{-1}\in\langle b\rangle$.» (الف) بدون استفاده از قضیه‌ی کشی، وجود $a$ و $b$ را برای $|G|=6$ ثابت کنید. (ب) ثابت کنید هر زیرگروه با شاخص ۲ نرمال است. (ج) در حالت $aba^{-1}=b$ نشان دهید $O(ab)=6$.</p>
+<p class="hint">💡 ایده: (الف) عضوها را با وارونشان جفت کن؛ برای مرتبه‌ی ۳ با برهان خلف به یک زیرگروه ۴عضوی برس. (ب) هم‌دسته‌ی غیر از $H$ مکمل $H$ است.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step"><b>(الف) مرتبه‌ی ۲:</b> عضوهای $G\setminus\{e\}$ (پنج عضو) را با وارونشان جفت کن: $\{x,x^{-1}\}$. هر جفت با $x\ne x^{-1}$ دو عضو دارد؛ چون ۵ فرد است، دست‌کم یک $x\ne e$ با $x=x^{-1}$ هست، یعنی $x^2=e$ و $O(x)=2$. این را $a$ بنامیم.</div>
+<div class="step"><b>(الف) مرتبه‌ی ۳:</b> بنا به لاگرانژ مرتبه‌ی هر عضو ۱، ۲، ۳ یا ۶ است. اگر عضوی از مرتبه‌ی ۶ مثل $g$ باشد، $O(g^2)=6/(6,2)=3$. اگر عضوی از مرتبه‌ی ۳ نباشد، پس همه‌ی عضوهای غیرخنثی مرتبه‌ی ۲ دارند. در این صورت $G$ آبلی است ($xy=(xy)^{-1}=y^{-1}x^{-1}=yx$). دو عضو متمایز غیرخنثی $x,y$ بگیر؛ $\{e,x,y,xy\}$ چهار عضو متمایز دارد ($xy\ne e,x,y$ چون $y\ne x^{-1}=x$، $y\ne e$، $x\ne e$) و زیرگروه است (بسته: $x^2=y^2=e$، $x(xy)=y$، $y(xy)=x$، $(xy)^2=x^2y^2=e$). اما $4\nmid6$، تناقض با لاگرانژ. پس $b$ با $O(b)=3$ وجود دارد.</div>
+<div class="step"><b>(ب)</b> فرض کنیم $[G:H]=2$ و $x\in G$. اگر $x\in H$، $xH=H=Hx$. اگر $x\notin H$، هم‌دسته‌های چپ $H$ و $xH$ مجزا و اجتماعشان $G$ است، پس $xH=G\setminus H$؛ به همین ترتیب $Hx=G\setminus H$. پس $xH=Hx$ برای هر $x$، یعنی $H\trianglelefteq G$ و بنابراین $xHx^{-1}=H$؛ به‌ویژه $aba^{-1}\in\langle b\rangle=\{e,b,b^2\}$.</div>
+<div class="step"><b>(ج)</b> از $aba^{-1}=b$: $ab=ba$، پس $(ab)^m=a^mb^m$ (با استقرا). $(ab)^1=ab\ne e$ (وگرنه $b=a^{-1}=a$ و $O(b)=2$)، $(ab)^2=a^2b^2=b^2\ne e$، $(ab)^3=a^3b^3=a\ne e$، $(ab)^6=(a^2)^3(b^3)^2=e$. مرتبه ۶ را می‌شمارد و برابر ۱، ۲، ۳ نیست، پس $O(ab)=6$ و $G=\langle ab\rangle\cong\mathbb{Z}_6$.<span class="qed">∎</span></div>
+</div></div></details></div>
+
+<div class="problem"><div class="pt">تمرین کلاس ۱۰ <span class="lvl hard">سخت</span></div>
+<p>«(حالت ۳) $aba^{-1}=b^2$ ⇐ $G=\{e,b,b^2,a,ba,b^2a\}$. دلیل؟ … حال تعریف می‌کنیم $\varphi:G\to S_3$. یکریختی ✓. چرا؟ رابطه‌ها $a^2=e$، $b^3=e$، $ab=b^2a$ برقرار است.» ثابت کنید شش عضو متمایزند و $\varphi$ یکریختی است.</p>
+<p class="hint">💡 ایده: فرمول ضرب $(b^ia^j)(b^ka^l)=b^{i+(-1)^jk}a^{j+l}$ در هر دو گروه یکی است.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step"><b>تمایز:</b> $e,b,b^2$ متمایزند ($O(b)=3$). اگر $b^ia=b^ja$ آن‌گاه با حذف $b^i=b^j$. اگر $b^i=b^ja$ آن‌گاه $a=b^{i-j}\in\langle b\rangle$؛ ولی در $\langle b\rangle$ مرتبه‌ها $O(e)=1$ و $O(b)=O(b^2)=3$ (مثلاً $(b^2)^2=b^4=b^3b=b\ne e$)؛ هیچ‌کدام ۲ نیست، تناقض. پس شش عضو متمایزند و چون $|G|=6$، همه‌ی $G$اند.</div>
+<div class="step"><b>قانون جابه‌جایی:</b> $ab=b^2a=b^{-1}a$. با استقرا (مثل تمرین ۸) $ab^k=b^{-k}a$. لذا $(b^ia^j)(b^ka^l)=b^{i+(-1)^jk}a^{j+l}$، که توان $b$ به پیمانه‌ی ۳ و توان $a$ به پیمانه‌ی ۲ خوانده می‌شود.</div>
+<div class="step">در $S_3$ هم $\tau_1\sigma_1=\sigma_1^2\tau_1=\sigma_1^{-1}\tau_1$، $\sigma_1^3=e$، $\tau_1^2=e$؛ پس همان استدلال می‌دهد $(\sigma_1^i\tau_1^j)(\sigma_1^k\tau_1^l)=\sigma_1^{i+(-1)^jk}\tau_1^{j+l}$.</div>
+<div class="step">$\varphi(b^ia^j)=\sigma_1^i\tau_1^j$ خوش‌تعریف است (هر عضو $G$ به‌طور یکتا $b^ia^j$ است). همریختی: $\varphi\big((b^ia^j)(b^ka^l)\big)=\varphi(b^{i+(-1)^jk}a^{j+l})=\sigma_1^{i+(-1)^jk}\tau_1^{j+l}=(\sigma_1^i\tau_1^j)(\sigma_1^k\tau_1^l)=\varphi(b^ia^j)\varphi(b^ka^l)$.</div>
+<div class="step">دوسویی: تصویرها $e,\sigma_1,\sigma_1^2,\tau_1,\sigma_1\tau_1=\tau_3,\sigma_1^2\tau_1=\tau_2$ هستند، یعنی شش عضو متمایز $S_3$ (تمرین ۸). پس $\varphi$ یک‌به‌یک و پوشا و در نتیجه یکریختی است: $G\cong S_3$.<span class="qed">∎</span></div>
+</div></div></details></div>
+
+<div class="problem"><div class="pt">تمرین کلاس ۱۱ <span class="lvl mid">متوسط</span></div>
+<p>«قضیه‌ی کیلی: هر گروهی با یک گروه جایگشتی یکریخت است. $T_a:G\to G$، $T_a(x)=ax$. $T_a$ پوشا و ۱-۱ است (عضو وارون، حذف)، پس $T_a\in S_G$. $\varphi(a)=T_a$ همریختی ✓. $\ker\varphi=\{e_G\}$.» همه‌ی ادعاها را ثابت کنید.</p>
+<p class="hint">💡 ایده: $T_{ab}=T_a\circ T_b$ همان شرکت‌پذیری است.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step"><b>۱-۱:</b> $T_a(x)=T_a(y)\Rightarrow ax=ay\Rightarrow a^{-1}(ax)=a^{-1}(ay)\Rightarrow x=y$.</div>
+<div class="step"><b>پوشا:</b> برای $y\in G$، $T_a(a^{-1}y)=aa^{-1}y=y$. پس $T_a\in S_G$.</div>
+<div class="step"><b>همریختی:</b> برای هر $x$: $T_{ab}(x)=(ab)x=a(bx)=T_a(T_b(x))$. پس $\varphi(ab)=\varphi(a)\circ\varphi(b)$.</div>
+<div class="step"><b>هسته:</b> $x\in\ker\varphi\iff T_x=\mathrm{id}\iff \forall g:\ xg=g$. با $g=e$: $x=e$. و $T_e=\mathrm{id}$. پس $\ker\varphi=\{e_G\}$ (یعنی $\varphi$ یک‌به‌یک است).</div>
+<div class="step">قضیه‌ی اول یکریختی: $G\cong G/\{e_G\}\cong\operatorname{Im}\varphi\le S_G$. پس $G$ با زیرگروهی از $S_G$ یکریخت است.<span class="qed">∎</span></div>
+</div></div></details></div>
+
+<div class="problem"><div class="pt">تمرین کلاس ۱۲ <span class="lvl">ساده</span></div>
+<p>«گزاره: هر دو دور مجزا با هم جابه‌جا می‌شوند. دلیل: برای هر $x$، سه حالت: $x=a_i$، $x=b_i$، $x\ne a_i,b_i$.» اثبات را کامل کنید.</p>
+<p class="hint">💡 ایده: هر دور، عددهای دور دیگر را ثابت نگه می‌دارد.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step">$\alpha=(a_1\ \cdots\ a_m)$ و $\beta=(b_1\ \cdots\ b_\ell)$ با $a_i\ne b_j$. پس $\beta$ هر $a_i$ را و $\alpha$ هر $b_j$ را ثابت نگه می‌دارد.</div>
+<div class="step">$x=a_i$: $\alpha\beta(a_i)=\alpha(a_i)=a_{i+1}$ و $\beta\alpha(a_i)=\beta(a_{i+1})=a_{i+1}$.</div>
+<div class="step">$x=b_i$: $\alpha\beta(b_i)=\alpha(b_{i+1})=b_{i+1}$ و $\beta\alpha(b_i)=\beta(b_i)=b_{i+1}$.</div>
+<div class="step">بقیه‌ی $x$ها: $\alpha\beta(x)=x=\beta\alpha(x)$. پس دو تابع در همه‌ی نقاط برابرند: $\alpha\beta=\beta\alpha$.<span class="qed">∎</span></div>
+</div></div></details></div>
+
+<div class="problem"><div class="pt">مسئله ۱۳ <span class="lvl mid">متوسط</span> <span class="tag exam">امتحانی</span></div>
+<p>مرتبه‌ی $\pi=(1\ 2)(3\ 4\ 5)\in S_5$ را پیدا کنید. نتیجه بگیرید $S_5$ عضوی از مرتبه‌ی ۶ دارد ولی $S_5$ دوری نیست.</p>
+<p class="hint">💡 ایده: دورهای مجزا جابه‌جا می‌شوند، پس $\pi^m=(1\ 2)^m(3\ 4\ 5)^m$.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step">$\alpha=(1\ 2)$ و $\beta=(3\ 4\ 5)$ مجزا هستند، پس (گزاره‌ی ۵) $\alpha\beta=\beta\alpha$ و $\pi^m=\alpha^m\beta^m$.</div>
+<div class="step">$\alpha^m$ فقط ۱ و ۲ را حرکت می‌دهد و $\beta^m$ فقط ۳، ۴، ۵ را. پس $\pi^m=e\iff\alpha^m=e$ و $\beta^m=e\iff 2\mid m$ و $3\mid m\iff6\mid m$ (با $O(\alpha)=2$ و $O(\beta)=3$ از گزاره‌ی ۱).</div>
+<div class="step">پس $O(\pi)=6$. ولی $|S_5|=120$ و اگر $S_5$ دوری بود آبلی می‌شد، در حالی که $Z(S_5)=\{e\}$ (گزاره‌ی ۲). پس $S_5$ دوری نیست.<span class="qed">∎</span></div>
+</div></div></details></div>
+</section>
+
+<!-- ============ 12 ============ -->
+<section id="s12"><h2><span class="num">۱۲</span> دام‌های رایج</h2>
+<div class="box warn"><div class="bt">⚠️ اشتباه‌هایی که زیاد دیده می‌شود</div><ul>
+<li><b>ترتیب ضرب:</b> $\sigma\tau$ یعنی اول $\tau$. اگر از چپ به راست حساب کنی، جواب $\tau\sigma$ را گرفته‌ای که در حالت کلی فرق دارد.</li>
+<li><b>نوشتن دور:</b> $(1\ 2\ 3)$ و $(1\ 3\ 2)$ متفاوت‌اند (وارون هم‌اند)، اما $(1\ 2\ 3)=(2\ 3\ 1)$.</li>
+<li><b>هر جایگشت دور نیست:</b> $(1\ 3)(2\ 4)$ دور نیست؛ حاصل‌ضرب دو دور مجزاست.</li>
+<li><b>مرتبه‌ی حاصل‌ضرب:</b> قاعده‌ی $O(ab)=O(a)O(b)$ فقط وقتی است که $ab=ba$ و $(O(a),O(b))=1$. مثلاً $(1\ 2)$ و $(2\ 3)$ هر دو مرتبه‌ی ۲ دارند ولی حاصل‌ضربشان دور به طول ۳ است.</li>
+<li><b>شرط $n\ge3$:</b> $Z(S_2)=S_2$. در اثبات $Z(S_n)=\{e\}$ وجود $k\ne i,j$ را صریحاً از $n\ge3$ نتیجه بگیر.</li>
+<li><b>قضیه‌ی ۳:</b> نوشتن «$G=\{e,b,b^2,a,ba,b^2a\}$» کافی نیست؛ باید متمایز بودن این شش عضو را ثابت کنی. همچنین فهرست‌کردن یک تناظر یکریختی نیست؛ حفظ ضرب را باید نشان داد.</li>
+<li><b>کیلی:</b> $T_a$ همریختی <b>نیست</b> (برای $a\ne e$، $T_a(e)=a\ne e$)؛ چیزی که همریختی است $\varphi:a\mapsto T_a$ است. $T_a$ فقط یک جایگشت (عضوی از $S_G$) است.</li>
+</ul></div>
+</section>
+
+<!-- ============ 13 ============ -->
+<section id="s13"><h2><span class="num">۱۳</span> تمرین تشریحی</h2>
+<p>تمرین‌های کتاب که درباره‌ی $S_3$ و $S_4$ است (از فصل‌های ۴، ۶، ۷ و ۸)، با ابزار این جلسه.</p>
+
+<div class="problem"><div class="pt">تمرین ۱ <span class="lvl">ساده</span> <span class="tag">تمرین ۲ فصل ۴</span></div>
+<p>شبکه‌ی زیرگروه‌های $S_3$ را رسم کنید.</p>
+<details><summary>راهنما</summary><div class="inner"><p>بنا به لاگرانژ مرتبه‌ی زیرگروه‌ها ۱، ۲، ۳ یا ۶ است. زیرگروه‌های مرتبه‌ی اول دوری‌اند.</p></div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+<p>مرتبه‌ی ۱: $\{e\}$. مرتبه‌ی ۲ و ۳: چون ۲ و ۳ اول‌اند، هر زیرگروه از این مرتبه‌ها دوری است و توسط یک عضو از همان مرتبه تولید می‌شود. عضوهای مرتبه‌ی ۲: $\tau_1,\tau_2,\tau_3$، پس سه زیرگروه $\langle(2\ 3)\rangle$، $\langle(1\ 3)\rangle$، $\langle(1\ 2)\rangle$. عضوهای مرتبه‌ی ۳: $\sigma_1,\sigma_2=\sigma_1^2$ که یک زیرگروه $\langle\sigma_1\rangle=\{e,\sigma_1,\sigma_2\}$ می‌دهند. مرتبه‌ی ۶: $S_3$.</p>
+<p>شبکه: $S_3$ در بالا؛ زیر آن چهار زیرگروه $\langle\sigma_1\rangle,\langle\tau_1\rangle,\langle\tau_2\rangle,\langle\tau_3\rangle$؛ و $\{e\}$ در پایین، که به همه‌ی آن چهار وصل است. هیچ دو زیرگروه میانی شامل هم نیستند (مرتبه‌ها ۲ و ۳ هم را نمی‌شمارند، و دو زیرگروه متفاوت مرتبه‌ی ۲ فقط در $e$ مشترک‌اند). در مجموع ۶ زیرگروه.<span class="qed">∎</span></p>
+<figure class="fig"><svg viewBox="0 0 340 170" width="100%" role="img">
+  <g stroke="var(--line)" stroke-width="2">
+    <line x1="170" y1="32" x2="50" y2="82"/><line x1="170" y1="32" x2="130" y2="82"/><line x1="170" y1="32" x2="210" y2="82"/><line x1="170" y1="32" x2="290" y2="82"/>
+    <line x1="170" y1="142" x2="50" y2="94"/><line x1="170" y1="142" x2="130" y2="94"/><line x1="170" y1="142" x2="210" y2="94"/><line x1="170" y1="142" x2="290" y2="94"/>
+  </g>
+  <g font-size="13" text-anchor="middle">
+    <rect x="140" y="12" width="60" height="26" rx="10" fill="var(--accent-soft)" stroke="var(--accent)"/><text x="170" y="30" fill="var(--ink)">S₃</text>
+    <rect x="12" y="76" width="76" height="26" rx="10" fill="var(--amber-soft)" stroke="var(--amber)"/><text x="50" y="94" fill="var(--ink)">⟨(1 2 3)⟩</text>
+    <rect x="96" y="76" width="68" height="26" rx="10" fill="var(--teal-soft)" stroke="var(--teal)"/><text x="130" y="94" fill="var(--ink)">⟨(2 3)⟩</text>
+    <rect x="176" y="76" width="68" height="26" rx="10" fill="var(--teal-soft)" stroke="var(--teal)"/><text x="210" y="94" fill="var(--ink)">⟨(1 3)⟩</text>
+    <rect x="256" y="76" width="68" height="26" rx="10" fill="var(--teal-soft)" stroke="var(--teal)"/><text x="290" y="94" fill="var(--ink)">⟨(1 2)⟩</text>
+    <rect x="140" y="136" width="60" height="26" rx="10" fill="var(--paper)" stroke="var(--ink-2)"/><text x="170" y="154" fill="var(--ink)">{e}</text>
+  </g>
+</svg><figcaption>شکل ۸. شبکه‌ی زیرگروه‌های $S_3$.</figcaption></figure>
+</div></details></div>
+
+<div class="problem"><div class="pt">تمرین ۲ <span class="lvl">ساده</span> <span class="tag">تمرین ۱۳ فصل ۴ (بخش $S_3$)</span></div>
+<p>مرکزساز همه‌ی عضوهای $S_3$ و مرکز $S_3$ را پیدا کنید.</p>
+<details><summary>راهنما</summary><div class="inner"><p>$C(x)$ زیرگروهی است که $\langle x\rangle$ را دارد؛ از شبکه‌ی تمرین ۱ استفاده کن.</p></div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+<p>$C(e)=S_3$. برای $\sigma_1$: $\langle\sigma_1\rangle\subseteq C(\sigma_1)$ و $\tau_1\sigma_1=\sigma_1^2\tau_1\ne\sigma_1\tau_1$ (چون $\sigma_1^2\ne\sigma_1$)، پس $C(\sigma_1)\ne S_3$. زیرگروهی سره که شامل $\langle\sigma_1\rangle$ باشد فقط خودش است (تمرین ۱)، پس $C(\sigma_1)=C(\sigma_2)=\langle\sigma_1\rangle=\{e,\sigma_1,\sigma_2\}$.</p>
+<p>برای $\tau_1$: $\langle\tau_1\rangle\subseteq C(\tau_1)\ne S_3$ (چون $\sigma_1\notin C(\tau_1)$). تنها زیرگروه سره‌ی شامل $\langle\tau_1\rangle$ خودش است، پس $C(\tau_1)=\{e,\tau_1\}$؛ به همین ترتیب $C(\tau_2)=\{e,\tau_2\}$، $C(\tau_3)=\{e,\tau_3\}$.</p>
+<p>$Z(S_3)=\bigcap_x C(x)=\{e\}$، مطابق گزاره‌ی ۲.<span class="qed">∎</span></p>
+</div></details></div>
+
+<div class="problem"><div class="pt">تمرین ۳ <span class="lvl">ساده</span> <span class="tag">تمرین ۱۵ فصل ۴</span></div>
+<p>در $S_3$ زیرگروه $\left\langle\begin{pmatrix}1&2&3\\1&3&2\end{pmatrix},\begin{pmatrix}1&2&3\\3&2&1\end{pmatrix}\right\rangle$ را مشخص کنید.</p>
+<details><summary>راهنما</summary><div class="inner"><p>این دو جایگشت $(2\ 3)$ و $(1\ 3)$ هستند. حاصل‌ضربشان را حساب کن و مرتبه‌ی زیرگروه را با لاگرانژ تعیین کن.</p></div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+<p>دو مولد $\tau_1=(2\ 3)$ و $\tau_2=(1\ 3)$اند. $\tau_1\tau_2$: $1\to3\to2$، $2\to2\to3$، $3\to1\to1$، پس $\tau_1\tau_2=(1\ 2\ 3)=\sigma_1$. پس زیرگروه $H$ عضوی از مرتبه‌ی ۲ و عضوی از مرتبه‌ی ۳ دارد؛ بنا به لاگرانژ $2\mid|H|$ و $3\mid|H|$، پس $6\mid|H|\le6$ و $H=S_3$.<span class="qed">∎</span></p>
+</div></details></div>
+
+<div class="problem"><div class="pt">تمرین ۴ <span class="lvl">ساده</span> <span class="tag">تمرین ۱ فصل ۶</span></div>
+<p>$G=S_3$ و $H=\{\sigma\in S_3\mid\sigma(1)=1\}$. همه‌ی هم‌دسته‌های راست $H$ را بنویسید. همین کار را برای گروه دوری $G=\langle a\rangle$ از مرتبه‌ی ۱۰ و $H=\langle a^5\rangle$ انجام دهید.</p>
+<details><summary>راهنما</summary><div class="inner"><p>$H=\{e,(2\ 3)\}$. $[G:H]=3$، پس سه هم‌دسته؛ $H(1\ 2)$ و $H(1\ 3)$ را حساب کن.</p></div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+<p>عضوهای $S_3$ که ۱ را ثابت نگه می‌دارند: $e$ و $(2\ 3)$. پس $H=\{e,(2\ 3)\}$ و $[S_3:H]=6/2=3$.</p>
+<p>$(2\ 3)(1\ 2)$: $1\to2\to3$، $2\to1\to1$، $3\to3\to2$، یعنی $(1\ 3\ 2)$. پس $H(1\ 2)=\{(1\ 2),(1\ 3\ 2)\}$.</p>
+<p>$(2\ 3)(1\ 3)$: $1\to3\to2$، $2\to2\to3$، $3\to1\to1$، یعنی $(1\ 2\ 3)$. پس $H(1\ 3)=\{(1\ 3),(1\ 2\ 3)\}$.</p>
+<p>هم‌دسته‌های راست: $H$، $\{(1\ 2),(1\ 3\ 2)\}$، $\{(1\ 3),(1\ 2\ 3)\}$ (افرازی از ۶ عضو). (هم‌دسته‌ی $Hx$ دقیقاً عضوهایی است که همان عدد $x^{-1}(1)$ را به ۱ می‌برند.)</p>
+<p>برای $G=\langle a\rangle$، $|a|=10$: $H=\langle a^5\rangle=\{e,a^5\}$، $[G:H]=5$ و هم‌دسته‌ها $Ha^i=\{a^i,a^{i+5}\}$ برای $i=0,1,2,3,4$.<span class="qed">∎</span></p>
+</div></details></div>
+
+<div class="problem"><div class="pt">تمرین ۵ <span class="lvl mid">متوسط</span> <span class="tag">تمرین ۲ فصل ۶</span></div>
+<p>$G=S_3$، $H=\left\langle\begin{pmatrix}1&2&3\\2&1&3\end{pmatrix}\right\rangle$ و $K=\left\langle\begin{pmatrix}1&2&3\\2&3&1\end{pmatrix}\right\rangle$. نشان دهید هیچ هم‌دسته‌ی راست $H$ (به‌جز خود $H$) هم‌دسته‌ی چپ $H$ نیست، ولی هر هم‌دسته‌ی راست $K$ یک هم‌دسته‌ی چپ $K$ هم هست.</p>
+<details><summary>راهنما</summary><div class="inner"><p>$H=\{e,(1\ 2)\}$ و $K=\{e,(1\ 2\ 3),(1\ 3\ 2)\}$. برای $K$ از «شاخص ۲ ⇒ نرمال» استفاده کن.</p></div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+<p>$H=\{e,(1\ 2)\}$. حاصل‌ضرب‌ها (از راست به چپ): $(1\ 2)(1\ 3)=(1\ 3\ 2)$، $(1\ 3)(1\ 2)=(1\ 2\ 3)$، $(1\ 2)(2\ 3)=(1\ 2\ 3)$، $(2\ 3)(1\ 2)=(1\ 3\ 2)$.</p>
+<p>هم‌دسته‌های راست: $H$، $H(1\ 3)=\{(1\ 3),(1\ 3\ 2)\}$، $H(2\ 3)=\{(2\ 3),(1\ 2\ 3)\}$.<br>هم‌دسته‌های چپ: $H$، $(1\ 3)H=\{(1\ 3),(1\ 2\ 3)\}$، $(2\ 3)H=\{(2\ 3),(1\ 3\ 2)\}$.</p>
+<p>هیچ‌یک از دو هم‌دسته‌ی راست غیر از $H$ در فهرست چپ نیست. (پس $H$ نرمال نیست.)</p>
+<p>$K=\langle(1\ 2\ 3)\rangle=\{e,(1\ 2\ 3),(1\ 3\ 2)\}$ و $[S_3:K]=2$. پس (تمرین کلاس ۹ ب) برای هر $x$: $xK=Kx$؛ دقیق‌تر هم‌دسته‌های راست و چپ هر دو $K$ و $S_3\setminus K=\{(1\ 2),(1\ 3),(2\ 3)\}$اند.<span class="qed">∎</span></p>
+</div></details></div>
+
+<div class="problem"><div class="pt">تمرین ۶ <span class="lvl">ساده</span> <span class="tag">تمرین ۱ فصل ۷</span></div>
+<p>$G=S_3$ و $H=\left\langle\begin{pmatrix}1&2&3\\2&1&3\end{pmatrix}\right\rangle$. آیا $H\trianglelefteq G$؟</p>
+<details><summary>راهنما</summary><div class="inner"><p>یک مزدوج $x(1\ 2)x^{-1}$ پیدا کن که در $H$ نباشد.</p></div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+<p>$H=\{e,(1\ 2)\}$. با $x=(1\ 3)=x^{-1}$: $(1\ 3)(1\ 2)(1\ 3)$: $1\to3\to3\to1$، $2\to2\to1\to3$، $3\to1\to2\to2$؛ پس حاصل $(2\ 3)\notin H$. لذا $H$ نرمال نیست. (تمرین ۵ هم همین را نشان داد.)<span class="qed">∎</span></p>
+</div></details></div>
+
+<div class="problem"><div class="pt">تمرین ۷ <span class="lvl mid">متوسط</span> <span class="tag">تمرین ۲ فصل ۷</span></div>
+<p>$G=S_4$ و $H=\{\sigma\in S_4\mid\sigma(4)=4\}$. آیا $H\trianglelefteq G$؟</p>
+<details><summary>راهنما</summary><div class="inner"><p>$H$ زیرگروه است و $|H|=6$. عضوی از $H$ را با جایگشتی که ۴ را جابه‌جا می‌کند مزدوج کن.</p></div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+<p>$H$ زیرگروه است: $e\in H$ و اگر $\sigma(4)=\tau(4)=4$ آن‌گاه $\sigma\tau^{-1}(4)=\sigma(4)=4$.</p>
+<p>$(1\ 2)\in H$. با $x=(1\ 4)=x^{-1}$: $(1\ 4)(1\ 2)(1\ 4)$: $1\to4\to4\to1$، $2\to2\to1\to4$، $4\to1\to2\to2$، $3\to3$. حاصل $(2\ 4)$ است که ۴ را به ۲ می‌برد، پس $\notin H$. بنابراین $H$ در $S_4$ نرمال نیست.<span class="qed">∎</span></p>
+</div></details></div>
+
+<div class="problem"><div class="pt">تمرین ۸ <span class="lvl hard">سخت</span> <span class="tag">تمرین ۱۶ فصل ۸ (بخش اول)</span></div>
+<p>ثابت کنید $\mathrm{Inn}(S_3)\cong S_3$.</p>
+<details><summary>راهنما</summary><div class="inner"><p>تابع $a\mapsto\sigma_a$ (با $\sigma_a(x)=axa^{-1}$) از $G$ به $\mathrm{Inn}(G)$ همریختی پوشا با هسته‌ی $Z(G)$ است. از $Z(S_3)=\{e\}$ استفاده کن.</p></div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+<p>برای گروه $G$ تعریف کن $\psi:G\to\mathrm{Inn}(G)$، $\psi(a)=\sigma_a$ که $\sigma_a(x)=axa^{-1}$. همریختی است: $\sigma_{ab}(x)=abx(ab)^{-1}=a(bxb^{-1})a^{-1}=\sigma_a(\sigma_b(x))$. پوشاست چون $\mathrm{Inn}(G)=\{\sigma_a\mid a\in G\}$.</p>
+<p>هسته: $\sigma_a=\mathrm{id}\iff\forall x:\ axa^{-1}=x\iff\forall x:\ ax=xa\iff a\in Z(G)$. پس $\ker\psi=Z(G)$.</p>
+<p>بنا به قضیه‌ی اول یکریختی $\mathrm{Inn}(G)\cong G/Z(G)$. برای $G=S_3$، $Z(S_3)=\{e\}$ (گزاره‌ی ۲)، پس $\mathrm{Inn}(S_3)\cong S_3/\{e\}\cong S_3$.<span class="qed">∎</span></p>
+</div></details></div>
+</section>
+
+<!-- ============ 14 ============ -->
+<section id="s14"><h2><span class="num">۱۴</span> خلاصه</h2>
+<div class="box recap"><div class="bt">📌 آنچه باید در ذهنت بماند</div><ul>
+<li>$S_X$ = تابع‌های یک‌به‌یک و پوشای $X\to X$ با ترکیب؛ $S_n=S_{\{1,\dots,n\}}$، $|S_n|=n!$؛ هر $H\le S_n$ گروه جایگشتی است.</li>
+<li>ضرب از راست به چپ: $(\sigma\tau)(i)=\sigma(\tau(i))$.</li>
+<li>دور $(x_1\ \cdots\ x_k)$: $x_i\mapsto x_{i+1}$، $x_k\mapsto x_1$، بقیه ثابت. دور به طول ۲ = ترانهش. $(i)=e$.</li>
+<li>مرتبه‌ی دور به طول $k$ برابر $k$؛ $\sigma^{-1}=\sigma^{k-1}=(x_k\ \cdots\ x_1)$.</li>
+<li>$n\ge3\Rightarrow Z(S_n)=\{e\}$ (ترفند $\rho=(j\ k)$).</li>
+<li>$S_3=\langle\sigma_1,\tau_1\mid\sigma_1^3=\tau_1^2=e,\ \tau_1\sigma_1=\sigma_1^2\tau_1\rangle=\{e,\sigma_1,\sigma_1^2,\tau_1,\sigma_1\tau_1,\sigma_1^2\tau_1\}$.</li>
+<li>هر گروه ۶عضوی $\cong\mathbb{Z}_6$ یا $S_3$ (کشی + شاخص ۲ + سه حالت $aba^{-1}$).</li>
+<li>کیلی: $\varphi(a)=T_a$، $T_a(x)=ax$؛ $\ker\varphi=\{e\}$، پس $G\cong\operatorname{Im}\varphi\le S_G$.</li>
+<li>دورهای مجزا جابه‌جا می‌شوند.</li>
+</ul></div>
+<dl class="vocab">
+<dt>جایگشت</dt><dd>permutation — تابع یک‌به‌یک و پوشا از یک مجموعه به خودش.</dd>
+<dt>گروه متقارن</dt><dd>symmetric group $S_X$, $S_n$ — همه‌ی جایگشت‌ها با ترکیب.</dd>
+<dt>گروه جایگشتی</dt><dd>permutation group — زیرگروهی از یک گروه متقارن.</dd>
+<dt>نماد دوسطری</dt><dd>two-line notation — نوشتن $i$ در بالا و $\sigma(i)$ در پایین.</dd>
+<dt>دور</dt><dd>cycle — جایگشتی که چند عضو را دایره‌وار می‌چرخاند و بقیه را ثابت نگه می‌دارد.</dd>
+<dt>ترانهش</dt><dd>transposition — دور به طول ۲؛ عوض کردن جای دو عضو.</dd>
+<dt>دورهای مجزا</dt><dd>disjoint cycles — دورهایی که عضو مشترک ندارند.</dd>
+<dt>مولد و رابطه</dt><dd>generators and relations — توصیف گروه با چند عضو مولد و قانون‌های بینشان.</dd>
+<dt>قضیه‌ی کیلی</dt><dd>Cayley's theorem — هر گروه با زیرگروهی از $S_G$ یکریخت است.</dd>
+<dt>قضیه‌ی کشی</dt><dd>Cauchy's theorem — اگر عدد اول $p$ مرتبه‌ی گروه متناهی را بشمارد، عضوی از مرتبه‌ی $p$ هست.</dd>
+<dt>نشاندن</dt><dd>embedding $G\hookrightarrow S_G$ — همریختی یک‌به‌یک.</dd>
+</dl>
+</section>
+</main>
+<script>
+window.PAGE_INIT=function(){
+ // permutations as arrays p[i] = image of i (0-based)
+ const id=n=>[...Array(n).keys()];
+ const comp=(p,q)=>q.map(i=>p[i]); // (p∘q)(i)=p(q(i))
+ function cyc(p){const seen=[],out=[];for(let i=0;i<p.length;i++){if(seen[i]||p[i]===i){seen[i]=1;continue}let c=[],j=i;while(!seen[j]){seen[j]=1;c.push(j+1);j=p[j]}out.push('('+c.join(' ')+')')}return out.join('')||'e'}
+ function ord(p){let k=1,q=p.slice();const n=p.length;while(q.some((v,i)=>v!==i)){q=comp(p,q);k++}return k}
+ function parse(s,n){let p=id(n);const cs=s.match(/\(([^)]*)\)/g)||[];if(s.replace(/\([^)]*\)/g,'').trim())throw 'bad';
+  const list=cs.map(c=>c.slice(1,-1).trim().split(/[\s,]+/).filter(x=>x).map(Number));
+  for(let k=list.length-1;k>=0;k--){const c=list[k];if(c.some(x=>!(x>=1&&x<=n)))throw 'range';if(new Set(c).size!==c.length)throw 'dup';
+   const q=id(n);c.forEach((x,i)=>{q[x-1]=c[(i+1)%c.length]-1});p=comp(q,p)}
+  return p}
+ const two=p=>'  '+p.map((v,i)=>i+1).join(' ')+'\n  '+p.map(v=>v+1).join(' ');
+ const pn=document.getElementById('pn'),ps=document.getElementById('ps'),pt=document.getElementById('pt'),po=document.getElementById('pout');
+ function calc(){const n=+pn.value;let s,t;try{s=parse(ps.value,n);t=parse(pt.value,n)}catch(e){po.textContent='Input error: write cycles like (1 2 4)(3 5) using numbers 1..'+n+' without repeats inside a cycle.';return}
+  const st=comp(s,t),ts=comp(t,s);
+  po.textContent=`σ = ${cyc(s)}   O(σ) = ${ord(s)}\nτ = ${cyc(t)}   O(τ) = ${ord(t)}\n\nστ  (first τ, then σ):\n${two(st)}\n  = ${cyc(st)}   O(στ) = ${ord(st)}\n\nτσ  (first σ, then τ):\n${two(ts)}\n  = ${cyc(ts)}   O(τσ) = ${ord(ts)}\n\n${cyc(st)===cyc(ts)?'στ = τσ  (they commute)':'στ ≠ τσ  (they do not commute)'}`;}
+ [pn,ps,pt].forEach(el=>el.addEventListener('input',calc));pn.addEventListener('change',calc);calc();
+
+ // S3 Cayley table
+ const s1=[1,2,0],t1=[0,2,1],e3=[0,1,2];
+ const S3=[e3,s1,comp(s1,s1),t1,comp(s1,t1),comp(comp(s1,s1),t1)];
+ const S3lab=['e','σ₁','σ₁²','τ₁','σ₁τ₁','σ₁²τ₁'];
+ const key=p=>p.join(',');const idx3=p=>S3.findIndex(q=>key(q)===key(p));
+ ALG.cayley(document.getElementById('cay3'),S3lab,(i,j)=>idx3(comp(S3[i],S3[j])),{e:0,sym:'·'});
+
+ // Cayley theorem widget
+ const gcd=ALG.gcd;
+ function grp(name){
+  if(name==='Z4'||name==='Z6'){const n=name==='Z4'?4:6;const el=id(n);return{lab:el.map(String),op:(i,j)=>(i+j)%n}}
+  if(name==='U8'||name==='U10'){const n=name==='U8'?8:10;const el=[];for(let k=1;k<n;k++)if(gcd(k,n)===1)el.push(k);return{lab:el.map(String),op:(i,j)=>el.indexOf((el[i]*el[j])%n)}}
+  return{lab:S3lab,op:(i,j)=>idx3(comp(S3[i],S3[j]))}}
+ const cg=document.getElementById('cg'),cb=document.getElementById('cbtns'),co=document.getElementById('cout');let G,sel=1;
+ function show(){const n=G.lab.length;const img=[...Array(n).keys()].map(x=>G.op(sel,x));
+  [...cb.children].forEach((b,i)=>b.className='elbtn'+(i===sel?' on':''));
+  const w=Math.max(...G.lab.map(s=>s.length))+1;const pad=s=>s.padEnd(w,' ');
+  const cy=[];const seen=[];for(let i=0;i<n;i++){if(seen[i])continue;let c=[],j=i;while(!seen[j]){seen[j]=1;c.push(G.lab[j]);j=img[j]}if(c.length>1)cy.push('('+c.join(' ')+')')}
+  const ok=new Set(img).size===n;
+  co.textContent=`a = ${G.lab[sel]}\n x     : ${G.lab.map(pad).join(' ')}\n T_a(x): ${img.map(k=>pad(G.lab[k])).join(' ')}\n\nT_a as cycles on G: ${cy.join('')||'id'}\n${ok?'every element appears exactly once  =>  T_a is a permutation of G':''}\n${sel===0?'a = e  =>  T_e = id  (only e is sent to id: ker φ = {e})':'T_a ≠ id, since T_a(e) = a ≠ e'}`;}
+ function build(){G=grp(cg.value);sel=Math.min(1,G.lab.length-1);cb.innerHTML='';G.lab.forEach((x,i)=>{const b=document.createElement('button');b.className='elbtn';b.textContent=x;b.onclick=()=>{sel=i;show()};cb.appendChild(b)});show()}
+ cg.addEventListener('change',build);build();
+};
+</script>
+</body></html>

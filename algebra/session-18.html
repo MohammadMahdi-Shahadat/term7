@@ -1,0 +1,723 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>جلسه 18 · مرکز Dₙ، زوجیت جایگشت‌ها و گروه متناوب Aₙ</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css"><link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/katex/katex.min.js"></script><script defer src="assets/katex/auto-render.min.js"></script><script defer src="assets/app.js"></script>
+</head>
+<body data-session="18">
+<main>
+<section class="hero">
+  <div class="kicker">جلسه‌ی ۱۸ کلاس · جزوه‌ی ۱۸</div>
+  <h1>مرکز Dₙ، زوجیت جایگشت‌ها و گروه متناوب Aₙ</h1>
+  <p class="lead">این جلسه از سه تکه ساخته شده. اول، با همان رابطه‌ی آشنای $\tau\sigma=\sigma^{-1}\tau$ پیدا می‌کنیم کدام عضوهای گروه دووجهی $D_n$ با همه جابه‌جا می‌شوند (جواب: فقط $e$، و اگر $n$ زوج باشد چرخش نیم‌دور $\sigma^{n/2}$ هم). دوم، یک «راز» جایگشت‌ها را کشف می‌کنیم: هر جایگشت را می‌شود با جابه‌جا کردنِ دوتا‌دوتا (ترانهش‌ها) ساخت، به روش‌های خیلی مختلف؛ ولی <b>زوج یا فرد بودن</b> تعداد این جابه‌جایی‌ها هیچ‌وقت عوض نمی‌شود. از همین «زوجیت» گروه متناوب $A_n$ به دنیا می‌آید. سوم، $A_4$ را از نزدیک کالبدشکافی می‌کنیم و می‌بینیم این گروه ۱۲عضوی <b>هیچ زیرگروه ۶عضوی ندارد</b>؛ یعنی عکس قضیه‌ی لاگرانژ درست نیست.</p>
+  <div class="meta"><span>⏱ زمان پیشنهادی: ۱۵۰ دقیقه</span><span>📒 منبع: جزوه‌ی جلسه‌ی ۱۸ کلاس دکتر پورنکی (+ فصل ۲ و ۴ کتاب)</span></div>
+  <div class="goals"><b>بعد از این جلسه باید بتوانی:</b><ul>
+    <li>مرکز $D_n$ را برای $n$ زوج و فرد ثابت کنی و برای $n$ مشخص (مثلاً ۴ یا ۶) بنویسی.</li>
+    <li>هر جایگشت را به حاصل‌ضرب ترانهش‌ها بنویسی (دو فرمول برای یک دور) و نشان دهی این نوشتن یکتا نیست.</li>
+    <li>با چندجمله‌ای $P=\prod_{i&lt;j}(x_i-x_j)$ ثابت کنی زوجیتِ تعداد ترانهش‌ها یکتاست.</li>
+    <li>جایگشت زوج و فرد را تشخیص دهی، همریختی علامت $\varepsilon:S_n\to\{\pm1\}$ را بسازی و نتیجه بگیری $A_n\trianglelefteq S_n$ و $|A_n|=\frac{n!}{2}$.</li>
+    <li>کلاس‌های تزویج $A_4$ را بنویسی و ثابت کنی تنها زیرگروه نرمال سره‌ی نابدیهی $A_4$، گروه کلاین $N=\{e,a,b,c\}$ است و $A_4$ زیرگروه ۶عضوی ندارد.</li>
+  </ul></div>
+  <nav class="toc"></nav>
+</section>
+
+<!-- ============ 1 ============ -->
+<section id="s1"><h2><span class="num">۱</span> شهود: کلید چراغ و جابه‌جایی کارت‌ها</h2>
+<div class="box story"><div class="bt">🃏 چند کارت روی میز</div>
+چهار کارت با شماره‌های ۱ تا ۴ روی میز داری. تنها کاری که اجازه داری انجام بدهی این است که <b>دو کارت را با هم عوض کنی</b>. دو چیز جالب پیش می‌آید:
+<br>۱) با همین حرکت ساده می‌توانی به <b>هر</b> ترتیبی که بخواهی برسی (مثل مرتب کردن کارت‌های بازی در دست).
+<br>۲) فرض کن کنار میز یک کلید چراغ است و بعد از هر جابه‌جایی کلید را یک بار می‌زنی. دو نفر از یک ترتیب شروع می‌کنند و هر کدام به روش خودش (با تعداد حرکت‌های متفاوت) به یک ترتیب نهایی می‌رسد. شگفت اینکه <b>وضعیت چراغ در پایان برای هر دو یکی است!</b> یعنی ممکن است یکی ۳ حرکت بزند و دیگری ۷ حرکت، ولی محال است یکی ۳ حرکت بزند و دیگری ۴ حرکت.
+<br><br>در زبان جبر: «کارت‌ها» عددهای $1,\dots,n$، «ترتیب نهایی» یک جایگشت در $S_n$، و «جابه‌جایی دوتایی» یک <b>ترانهش</b> است. حکم (۱) می‌گوید هر جایگشت حاصل‌ضرب ترانهش‌هاست و حکم (۲) می‌گوید <b>زوجیت</b> تعداد ترانهش‌ها یکتاست. جایگشت‌هایی که چراغ را «روشن نگه می‌دارند» (تعداد زوج) یک گروه می‌سازند: گروه متناوب $A_n$.
+</div>
+<figure class="fig">
+<svg viewBox="0 0 340 170" width="100%" style="max-width:360px" role="img" aria-label="جابه‌جایی کارت‌ها و کلید چراغ">
+  <defs><marker id="m1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--rose)"/></marker></defs>
+  <rect x="4" y="4" width="332" height="162" rx="14" fill="var(--paper)" stroke="var(--line)"/>
+  <g font-size="16" text-anchor="middle" fill="var(--ink)">
+    <rect x="30" y="70" width="40" height="56" rx="6" fill="none" stroke="var(--accent)" stroke-width="2"/><text x="50" y="104">1</text>
+    <rect x="90" y="70" width="40" height="56" rx="6" fill="none" stroke="var(--accent)" stroke-width="2"/><text x="110" y="104">2</text>
+    <rect x="150" y="70" width="40" height="56" rx="6" fill="none" stroke="var(--accent)" stroke-width="2"/><text x="170" y="104">3</text>
+    <rect x="210" y="70" width="40" height="56" rx="6" fill="none" stroke="var(--accent)" stroke-width="2"/><text x="230" y="104">4</text>
+  </g>
+  <path d="M50,66 Q80,30 108,64" fill="none" stroke="var(--rose)" stroke-width="2" marker-end="url(#m1)"/>
+  <path d="M110,130 Q80,160 52,132" fill="none" stroke="var(--rose)" stroke-width="2" marker-end="url(#m1)"/>
+  <text x="80" y="36" font-size="12" text-anchor="middle" fill="var(--rose)">ترانهش (1 2)</text>
+  <circle cx="295" cy="70" r="20" fill="var(--amber)" opacity=".85"/>
+  <rect x="287" y="92" width="16" height="12" rx="2" fill="var(--line)"/>
+  <text x="295" y="128" font-size="12" text-anchor="middle" fill="var(--ink)">هر جابه‌جایی:</text>
+  <text x="295" y="146" font-size="12" text-anchor="middle" fill="var(--ink)">کلید یک بار</text>
+</svg>
+<figcaption>هر ترانهش (جابه‌جایی دو کارت) کلید چراغ را یک بار می‌زند. وضعیت پایانی چراغ فقط به ترتیب نهایی بستگی دارد، نه به راهی که رفته‌ای.</figcaption>
+</figure>
+<div class="box idea"><div class="bt">🧭 نقشه‌ی جلسه (به ترتیب جزوه)</div>
+۱) مرکز $D_n$ ← ۲) هر جایگشت = ضرب ترانهش‌ها ← ۳) یکتایی زوجیت با چندجمله‌ای $P$ ← ۴) جایگشت زوج/فرد و گروه $A_n$ با همریختی $\varepsilon$ ← ۵) $A_1,\dots,A_4$ و کلاس‌های تزویج $A_4$ ← ۶) تنها زیرگروه نرمال سره‌ی نابدیهی $A_4$ ← ۷) عکس لاگرانژ غلط است.
+</div>
+</section>
+
+<!-- ============ 2 ============ -->
+<section id="s2"><h2><span class="num">۲</span> مرکز گروه دووجهی $D_n$</h2>
+<div class="box def"><div class="bt">📘 یادآوری: گروه دووجهی و نمادگذاری</div>
+گروه تقارن‌های یک $n$ضلعی منتظم ($n\ge3$) را با $\sigma$ (چرخش به اندازه‌ی $\frac{2\pi}{n}$) و $\tau$ (یک بازتاب) می‌سازیم:
+$$D_n=\{e,\sigma,\dots,\sigma^{n-1},\ \tau,\sigma\tau,\dots,\sigma^{n-1}\tau\},\qquad O(\sigma)=n,\quad O(\tau)=2,\quad \tau\sigma=\sigma^{-1}\tau .$$
+از رابطه‌ی آخر با استقرا نتیجه می‌شود $\tau\sigma^{j}=\sigma^{-j}\tau$ برای هر $j\in\mathbb Z$.
+<br><b>نکته‌ی نمادگذاری (جزوه):</b> این گروه $2n$ عضو دارد. در این جزوه آن را $D_n$ می‌نامیم (اندیس = تعداد ضلع‌ها)؛ بعضی کتاب‌ها، از جمله کتاب «نخستین درس در مبانی جبر»، آن را $D_{2n}$ می‌نامند (اندیس = مرتبه‌ی گروه). مثلاً گروه تقارن‌های مربع در این جزوه $D_4$ و در کتاب $D_8$ است.
+</div>
+
+<div class="box thm"><div class="bt">🔷 قضیه ۱ (مرکز $D_n$)</div>
+برای $n\ge3$:
+$$Z(D_n)=\begin{cases}\{e,\ \sigma^{n/2}\} &amp; n \text{ even},\\ \{e\} &amp; n\text{ odd}.\end{cases}$$
+یعنی اگر $n$ زوج باشد مرکز دوعضوی است و اگر $n$ فرد باشد مرکز بدیهی است.
+</div>
+<p><b>یعنی چه؟</b> هیچ بازتابی با همه جابه‌جا نمی‌شود، و از چرخش‌ها فقط «هیچ‌کاری نکردن» و «نیم‌دور چرخیدن» با همه جابه‌جا می‌شوند. نیم‌دور فقط وقتی وجود دارد که $n$ زوج باشد (در ۵ضلعی چرخش ۱۸۰ درجه تقارن نیست).</p>
+<details class="proof"><summary>اثبات</summary><div class="inner">
+<p><b>گام ۱: هیچ بازتابی در مرکز نیست.</b> ادعا: برای هر $i\in\mathbb Z$، $\sigma^i\tau\notin Z(D_n)$ (همه‌ی «بازتاب‌ها» یعنی اعضای به شکل $\sigma^i\tau$ با $\sigma$ جابه‌جا نمی‌شوند).
+برهان خلف: فرض کنیم $\sigma(\sigma^i\tau)=(\sigma^i\tau)\sigma$. سمت چپ $\sigma^{i+1}\tau$ است و سمت راست
+$$\sigma^i\tau\sigma=\sigma^i\sigma^{-1}\tau=\sigma^{i-1}\tau .$$
+پس $\sigma^{i+1}\tau=\sigma^{i-1}\tau$ و با حذف $\tau$ از راست و $\sigma^{i-1}$ از چپ: $\sigma^2=e$. اما $O(\sigma)=n\ge3$ پس $\sigma^2\ne e$؛ تناقض.</p>
+<p><b>گام ۲: پس اعضای مرکز فقط از چرخش‌ها هستند.</b> فرض کنیم $\sigma^i\in Z(D_n)$ با $0\le i\le n-1$. می‌دانیم $\sigma^i$ با همه‌ی توان‌های $\sigma$ جابه‌جا می‌شود؛ پس فقط باید جابه‌جایی با $\tau$ بررسی شود (هر عضو $D_n$ حاصل‌ضربی از $\sigma$ و $\tau$ است، پس اگر $\sigma^i$ با $\sigma$ و $\tau$ جابه‌جا شود با همه جابه‌جا می‌شود):
+$$\sigma^i\tau=\tau\sigma^i\iff \sigma^i\tau=\sigma^{-i}\tau\iff\sigma^{i}=\sigma^{-i}\iff\sigma^{2i}=e .$$</p>
+<p><b>گام ۳: حل $\sigma^{2i}=e$.</b> چون $O(\sigma)=n$: $\sigma^{2i}=e\iff n\mid 2i$. با $0\le i\le n-1$ داریم $0\le 2i\le 2n-2&lt;2n$، پس $2i\in\{0,n\}$:
+اگر $n$ فرد باشد $2i=n$ ممکن نیست و $i=0$؛ اگر $n$ زوج باشد $i=0$ یا $i=\frac n2$.</p>
+<p><b>نتیجه:</b> $Z(D_n)=\{e\}$ برای $n$ فرد و $Z(D_n)=\{e,\sigma^{n/2}\}$ برای $n$ زوج. <span class="qed">∎</span></p>
+</div></details>
+
+<figure class="fig">
+<svg viewBox="0 0 340 210" width="100%" style="max-width:360px" role="img" aria-label="شش‌ضلعی و نیم‌دور">
+  <defs><marker id="m2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--teal)"/></marker></defs>
+  <polygon points="100,25 164,62 164,136 100,173 36,136 36,62" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+  <line x1="100" y1="10" x2="100" y2="190" stroke="var(--rose)" stroke-width="2" stroke-dasharray="5 4"/>
+  <path d="M130,99 A30,30 0 1 1 70,99" fill="none" stroke="var(--teal)" stroke-width="2.5" marker-end="url(#m2)"/>
+  <circle cx="100" cy="99" r="3" fill="var(--ink)"/>
+  <g font-size="12" fill="var(--ink)" text-anchor="middle">
+    <text x="100" y="20">1</text><text x="175" y="60">2</text><text x="175" y="145">3</text><text x="100" y="190">4</text><text x="25" y="145">5</text><text x="25" y="60">6</text>
+  </g>
+  <text x="108" y="66" font-size="12" fill="var(--teal)">σ³</text>
+  <text x="104" y="205" font-size="11" fill="var(--rose)">τ</text>
+  <g font-size="12" fill="var(--ink)" text-anchor="start">
+    <text x="330" y="60">نیم‌دور σ³ هر رأس را</text>
+    <text x="330" y="80">به رأس روبه‌رو می‌برد؛</text>
+    <text x="330" y="105">قبل یا بعد از بازتاب τ</text>
+    <text x="330" y="125">فرقی نمی‌کند:</text>
+    <text x="330" y="150" fill="var(--accent)">Z(D₆) = {e, σ³}</text>
+  </g>
+</svg>
+<figcaption>در شش‌ضلعی ($n=6$) چرخش نیم‌دور $\sigma^3$ با همه‌ی تقارن‌ها جابه‌جا می‌شود. در پنج‌ضلعی چنین چرخشی وجود ندارد و مرکز بدیهی است.</figcaption>
+</figure>
+
+<div class="box ex"><div class="bt">✏️ مثال</div>
+$Z(D_3)=\{e\}$، $Z(D_4)=\{e,\sigma^2\}$ (در نمادگذاری کتاب: $Z(D_8)=\{R_0,R_\pi\}$)، $Z(D_5)=\{e\}$، $Z(D_6)=\{e,\sigma^3\}$.
+</div>
+
+<div class="widget"><div class="wt">🔬 آزمایشگاه: مرکز $D_n$</div>
+<div class="ctl">تعداد ضلع‌ها $n$: <input type="number" id="dn" min="3" max="12" value="6"></div>
+<div id="dnpoly" style="text-align:center"></div>
+<div class="out" id="dnout"></div>
+<p style="font-size:.9em">برنامه برای هر عضو $\sigma^k\tau^f$ بررسی می‌کند که با همه‌ی $2n$ عضو جابه‌جا می‌شود یا نه. $n$ را بین زوج و فرد عوض کن.</p>
+</div>
+</section>
+
+<!-- ============ 3 ============ -->
+<section id="s3"><h2><span class="num">۳</span> هر جایگشت حاصل‌ضرب ترانهش‌هاست</h2>
+<div class="box def"><div class="bt">📘 یادآوری</div>
+<b>ترانهش</b> (transposition) دوری به طول ۲ است: $(k\ l)$ که فقط $k$ و $l$ را با هم عوض می‌کند. ضرب جایگشت‌ها ترکیب توابع است و <b>از راست به چپ</b> خوانده می‌شود: در $\alpha\beta$ اول $\beta$ و بعد $\alpha$ اثر می‌کند. از جلسه‌ی قبل می‌دانیم هر جایگشت را می‌توان به صورت حاصل‌ضرب دورهای مجزا نوشت.
+</div>
+<div class="box thm"><div class="bt">🔷 قضیه ۲</div>
+هر عضو $S_n$ ($n\ge2$) را می‌توان به صورت حاصل‌ضرب ترانهش‌ها نوشت.
+</div>
+<details class="proof"><summary>اثبات</summary><div class="inner">
+<p>می‌دانیم هر عضو را می‌توان به صورت ضرب دورهای مجزا نوشت. پس کافی است نشان دهیم هر دور را می‌توان به صورت ضرب ترانهش‌ها نوشت. ادعا: برای دور $(a_1\ a_2\ \cdots\ a_m)$،
+$$(a_1\ a_2\ \cdots\ a_m)=(a_1\ a_2)(a_2\ a_3)(a_3\ a_4)\cdots(a_{m-1}\ a_m)\qquad(\square)$$
+و همچنین
+$$(a_1\ a_2\ \cdots\ a_m)=(a_1\ a_m)(a_1\ a_{m-1})(a_1\ a_{m-2})\cdots(a_1\ a_2).$$
+اثبات کامل هر دو فرمول در تمرین کلاس ۲ آمده است. اگر دور به طول ۱ باشد (یعنی همانی)، $e=(1\ 2)(1\ 2)$. پس هر دور و در نتیجه هر جایگشت حاصل‌ضرب ترانهش‌هاست. <span class="qed">∎</span></p>
+</div></details>
+
+<figure class="fig">
+<svg viewBox="0 0 340 190" width="100%" style="max-width:360px" role="img" aria-label="شکستن یک دور به ترانهش‌ها">
+  <defs><marker id="m3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--accent)"/></marker>
+  <marker id="m3b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--rose)"/></marker></defs>
+  <g font-size="13" text-anchor="middle" fill="var(--ink)">
+    <circle cx="70" cy="40" r="15" fill="var(--paper)" stroke="var(--accent)" stroke-width="2"/><text x="70" y="45">a₁</text>
+    <circle cx="120" cy="90" r="15" fill="var(--paper)" stroke="var(--accent)" stroke-width="2"/><text x="120" y="95">a₂</text>
+    <circle cx="70" cy="140" r="15" fill="var(--paper)" stroke="var(--accent)" stroke-width="2"/><text x="70" y="145">a₃</text>
+    <circle cx="20" cy="90" r="15" fill="var(--paper)" stroke="var(--accent)" stroke-width="2"/><text x="20" y="95">a₄</text>
+  </g>
+  <path d="M82,50 L108,78" stroke="var(--accent)" stroke-width="2" marker-end="url(#m3)"/>
+  <path d="M108,102 L82,128" stroke="var(--accent)" stroke-width="2" marker-end="url(#m3)"/>
+  <path d="M58,128 L32,102" stroke="var(--accent)" stroke-width="2" marker-end="url(#m3)"/>
+  <path d="M32,78 L58,50" stroke="var(--accent)" stroke-width="2" marker-end="url(#m3)"/>
+  <text x="70" y="178" font-size="12" text-anchor="middle" fill="var(--accent)">(a₁ a₂ a₃ a₄)</text>
+  <text x="165" y="95" font-size="20" text-anchor="middle" fill="var(--ink)">=</text>
+  <g font-size="12" fill="var(--ink)" text-anchor="middle">
+    <text x="300" y="40">(a₃ a₄)</text><text x="300" y="56" fill="var(--rose)">اول</text>
+    <text x="250" y="90">(a₂ a₃)</text><text x="250" y="106" fill="var(--rose)">دوم</text>
+    <text x="200" y="140">(a₁ a₂)</text><text x="200" y="156" fill="var(--rose)">سوم</text>
+  </g>
+  <path d="M290,64 L262,80" stroke="var(--rose)" stroke-width="1.8" marker-end="url(#m3b)"/>
+  <path d="M240,114 L212,130" stroke="var(--rose)" stroke-width="1.8" marker-end="url(#m3b)"/>
+  <text x="250" y="180" font-size="11" text-anchor="middle" fill="var(--ink)">(a₁ a₂)(a₂ a₃)(a₃ a₄) — از راست به چپ</text>
+</svg>
+<figcaption>دور به طول $m$ حاصل‌ضرب $m-1$ ترانهش است. ترتیب اثر از راست به چپ است: اول $(a_3\ a_4)$، بعد $(a_2\ a_3)$، بعد $(a_1\ a_2)$.</figcaption>
+</figure>
+
+<div class="box warn"><div class="bt">⚠️ این نگارش یکتا نیست؛ حتی تعداد هم یکتا نیست</div>
+مثلاً $(1\ 2\ 3)=(1\ 2)(2\ 3)$، و همچنین $(1\ 2\ 3)=(1\ 3)(1\ 2)$، و نیز $(1\ 2\ 3)=(1\ 2)(2\ 3)(1\ 4)(1\ 4)$. دو نوشتن اول هر دو ۲ ترانهش دارند ولی ترانهش‌هایشان فرق دارد؛ سومی ۴ ترانهش دارد. (جزئیات در تمرین کلاس ۳.) پس نه خود ترانهش‌ها یکتاست نه تعدادشان. سؤال طبیعی: آیا <b>چیزی</b> یکتاست؟ جواب بخش بعد: بله، زوجیت تعداد.
+</div>
+</section>
+
+<!-- ============ 4 ============ -->
+<section id="s4"><h2><span class="num">۴</span> زوجیت یکتاست: چندجمله‌ی $P$</h2>
+<div class="box thm"><div class="bt">🔷 قضیه ۳</div>
+فرض کنیم $\sigma\in S_n$ را بتوان به صورت ضرب $r$ ترانهش و همچنین به صورت ضرب $s$ ترانهش نوشت. در این صورت $s\equiv r\pmod 2$.
+</div>
+<p><b>ایده:</b> یک «دستگاه اندازه‌گیری» می‌سازیم که هر ترانهش علامتش را عوض کند. این دستگاه چندجمله‌ای زیر با $n$ متغیر است:</p>
+<div class="box def"><div class="bt">📘 تعریف: چندجمله‌ای $P$ و اثر جایگشت روی آن</div>
+$$P:=\prod_{1\le i&lt;j\le n}(x_i-x_j)$$
+و اثر $\alpha\in S_n$ روی $P$ را به صورت زیر تعریف می‌کنیم:
+$$\alpha(P)=\prod_{i&lt;j}\bigl(x_{\alpha(i)}-x_{\alpha(j)}\bigr).$$
+به طور کلی برای هر چندجمله‌ای $f(x_1,\dots,x_n)$، $\alpha(f)=f(x_{\alpha(1)},\dots,x_{\alpha(n)})$؛ یعنی هر $x_m$ را با $x_{\alpha(m)}$ جایگزین می‌کنیم.
+</div>
+<div class="box ex"><div class="bt">✏️ مثال کوچک ($n=3$)</div>
+$P=(x_1-x_2)(x_1-x_3)(x_2-x_3)$. برای $\alpha=(1\ 2)$: $\alpha(P)=(x_2-x_1)(x_2-x_3)(x_1-x_3)$. عامل اول علامتش عوض شده، دو عامل دیگر فقط جایشان عوض شده. پس $\alpha(P)=-P$.
+<br>برای $\alpha=(1\ 2\ 3)$: $\alpha(P)=(x_2-x_3)(x_2-x_1)(x_3-x_1)=(x_2-x_3)\cdot(-1)(x_1-x_2)\cdot(-1)(x_1-x_3)=P$.
+</div>
+<p>دو خاصیت ساده که در اثبات به کار می‌آیند (تمرین کلاس ۴): (الف) جایگزینی متغیرها با ضرب و منفی کردن سازگار است: $\alpha(fg)=\alpha(f)\alpha(g)$ و $\alpha(-f)=-\alpha(f)$؛ (ب) $(\alpha\beta)(f)=\alpha(\beta(f))$.</p>
+
+<div class="box thm"><div class="bt">🔷 لم (ادعای جزوه)</div>
+اگر $\alpha=(k\ l)$ با $k&lt;l$ یک ترانهش باشد، آنگاه $\alpha(P)=-P$.
+</div>
+<details class="proof"><summary>اثبات (بررسی حالت‌ها، مطابق جزوه)</summary><div class="inner">
+<p>$\alpha(P)$ هم به صورت ضرب چند عامل است: عامل $(x_i-x_j)$ از $P$ به $(x_{\alpha(i)}-x_{\alpha(j)})$ تبدیل می‌شود. می‌خواهیم این عامل‌ها را حالت‌به‌حالت بررسی کنیم. عامل $(x_i-x_j)$ با $i&lt;j$ را در نظر بگیر:</p>
+<p><b>حالت ۱: $\{i,j\}=\{k,l\}$.</b> چون $k&lt;l$ و $i&lt;j$، $i=k$ و $j=l$. عامل $x_k-x_l$ به $x_l-x_k=-(x_k-x_l)$ تبدیل می‌شود: <b>یک تغییر علامت</b>.</p>
+<p><b>حالت ۲: $\{i,j\}\cap\{k,l\}=\varnothing$.</b> $\alpha(i)=i$ و $\alpha(j)=j$، پس $x_i-x_j$ تغییری نمی‌کند.</p>
+<p><b>حالت ۳: دقیقاً یک عضو مشترک.</b> یعنی عامل یکی از $x_k$ و $x_l$ و یک اندیس $i\notin\{k,l\}$ دارد. برای هر چنین $i$، هر عامل یک «جفت مربوط» دارد: عاملی که $i$ را با اندیس دیگر از $\{k,l\}$ دارد (این جفت در حالت‌های قبلی نیست). این دو عامل را با هم بررسی می‌کنیم. بسته به جای $i$ سه حالت داریم:</p>
+<ul>
+<li>$i&lt;k&lt;l$: $(x_i-x_k)(x_i-x_l)\ \xrightarrow{\ \alpha\ }\ (x_i-x_l)(x_i-x_k)$؛ همان حاصل‌ضرب.</li>
+<li>$k&lt;i&lt;l$: $(x_k-x_i)(x_i-x_l)\ \xrightarrow{\ \alpha\ }\ (x_l-x_i)(x_i-x_k)$. هر دو عامل علامتشان عوض شده: $(x_l-x_i)(x_i-x_k)=[-(x_i-x_l)][-(x_k-x_i)]=(x_k-x_i)(x_i-x_l)$؛ باز همان حاصل‌ضرب.</li>
+<li>$k&lt;l&lt;i$: $(x_k-x_i)(x_l-x_i)\ \xrightarrow{\ \alpha\ }\ (x_l-x_i)(x_k-x_i)$؛ همان حاصل‌ضرب.</li>
+</ul>
+<p>پس در هر سه حالت حاصل‌ضرب دو عامل مربوط تغییری نمی‌کند. هر عامل $P$ دقیقاً در یکی از حالت‌ها قرار دارد، پس تنها تغییر کل، تغییر علامت یک عامل $x_k-x_l$ است. در نتیجه $\alpha(P)=-P$. <span class="qed">∎</span></p>
+</div></details>
+
+<details class="proof"><summary>اثبات قضیه ۳</summary><div class="inner">
+<p>فرض کنیم $\sigma=\sigma_1\sigma_2\cdots\sigma_r$ که هر $\sigma_t$ یک ترانهش است. با خاصیت (ب) و لم (و خاصیت (الف) برای بیرون آوردن منفی‌ها):
+$$\sigma(P)=(\sigma_1\sigma_2\cdots\sigma_r)(P)=\sigma_1\Bigl(\sigma_2\bigl(\cdots\underbrace{\sigma_r(P)}_{-P}\cdots\bigr)\Bigr)=(-1)^rP .$$
+از طرفی اگر $\sigma=\zeta_1\zeta_2\cdots\zeta_s$ (هر $\zeta_t$ ترانهش)، به همان دلیل $\sigma(P)=(-1)^sP$.
+پس $(-1)^sP=(-1)^rP$. چون $P$ چندجمله‌ای صفر نیست (حاصل‌ضرب چندجمله‌ای‌های ناصفر است)، $(-1)^s=(-1)^r$، یعنی $s\equiv r\pmod 2$. <span class="qed">∎</span></p>
+</div></details>
+
+<div class="box idea"><div class="bt">💡 نگاه دیگر</div>
+عامل $(x_{\alpha(i)}-x_{\alpha(j)})$ دقیقاً وقتی «برعکس» است که $\alpha(i)&gt;\alpha(j)$. پس $\alpha(P)=(-1)^{\text{inv}(\alpha)}P$ که $\text{inv}(\alpha)$ تعداد جفت‌های $i&lt;j$ با $\alpha(i)&gt;\alpha(j)$ است (تعداد «وارونگی‌ها»). آزمایشگاه زیر همین را نشان می‌دهد.
+</div>
+
+<div class="widget"><div class="wt">🔬 آزمایشگاه: جایگشت، ترانهش‌ها و علامت</div>
+<div class="ctl">تصویر $1,2,\dots,n$ را به ترتیب بنویس (با فاصله): <input type="text" id="pin" value="3 5 1 4 2 6" style="width:11em;direction:ltr"> <button class="btn" id="pgo">محاسبه</button></div>
+<div class="out" id="pout"></div>
+<p style="font-size:.9em">مثلاً «3 5 1 4 2 6» یعنی $1\mapsto3,\ 2\mapsto5,\ 3\mapsto1,\dots$. برنامه دورهای مجزا، یک نوشتن با ترانهش‌ها (فرمول $\square$)، تعداد عامل‌های $P$ که علامتشان عوض می‌شود و علامت نهایی را نشان می‌دهد. دو عدد «تعداد ترانهش‌ها» و «تعداد وارونگی‌ها» معمولاً فرق دارند، ولی زوجیتشان همیشه یکی است.</p>
+</div>
+</section>
+
+<!-- ============ 5 ============ -->
+<section id="s5"><h2><span class="num">۵</span> جایگشت زوج و فرد، گروه متناوب $A_n$</h2>
+<div class="box def"><div class="bt">📘 تعریف (جایگشت زوج و فرد)</div>
+منظور از <b>جایگشت فرد</b> جایگشتی است که به صورت ضرب تعدادی فرد ترانهش قابل نگارش است؛ و <b>جایگشت زوج</b> جایگشتی که به صورت ضرب تعدادی زوج ترانهش قابل نگارش است. طبق قضیه‌های ۲ و ۳ هر جایگشت دقیقاً یکی از این دوست.
+</div>
+<div class="box ex"><div class="bt">✏️ مثال</div>
+<ul>
+<li>هر ترانهش فرد است. دور به طول ۳ زوج است (۲ ترانهش)، دور به طول ۴ فرد است (۳ ترانهش)، و به طور کلی دور به طول $m$ حاصل‌ضرب $m-1$ ترانهش است؛ پس <b>دور به طول زوج، فرد است و دور به طول فرد، زوج است</b> (تمرین کلاس ۶).</li>
+<li>جایگشت همانی زوج است: $e=(1\ 2)(1\ 2)$.</li>
+<li>$(1\ 2)(3\ 4\ 5)$: $1+2=3$ ترانهش، پس فرد.</li>
+</ul>
+</div>
+<div class="box def"><div class="bt">📘 تعریف (گروه متناوب)</div>
+مجموعه‌ی تمام جایگشت‌های زوج در $S_n$ تشکیل گروه می‌دهد که آن را با نماد $A_n$ نمایش می‌دهیم و آن را <b>گروه متناوب از درجه‌ی $n$</b> می‌نامیم.
+</div>
+<p>برای اینکه ببینیم $A_n$ واقعاً گروه (زیرگروه $S_n$) است، و خیلی بیشتر، تابع علامت را تعریف می‌کنیم:</p>
+$$\varepsilon:S_n\to\{\pm1\},\qquad \varepsilon(\alpha)=\begin{cases}1&amp;\alpha \text{ even}\\-1&amp;\alpha\text{ odd}\end{cases}$$
+<p>(طبق قضیه ۳ خوش‌تعریف است.) $\{\pm1\}$ با ضرب معمولی گروه است.</p>
+<div class="box thm"><div class="bt">🔷 گزاره ۴</div>
+(الف) $\varepsilon$ همریختی است. (ب) برای $n\ge2$، $\varepsilon$ پوشاست. (ج) $\ker\varepsilon=A_n$.
+<br><b>نتایج:</b> $A_n\trianglelefteq S_n$؛ $S_n/A_n\cong\operatorname{Im}\varepsilon=\{\pm1\}$؛ پس $\frac{|S_n|}{|A_n|}=2$، یعنی $[S_n:A_n]=2$ و $|A_n|=\frac{n!}{2}$ (برای $n\ge2$).
+</div>
+<details class="proof"><summary>اثبات</summary><div class="inner">
+<p><b>(الف)</b> اگر $\alpha$ ضرب $r$ ترانهش و $\beta$ ضرب $s$ ترانهش باشد، با کنار هم گذاشتن دو نوشتن، $\alpha\beta$ ضرب $r+s$ ترانهش است. پس $\varepsilon(\alpha\beta)=(-1)^{r+s}=(-1)^r(-1)^s=\varepsilon(\alpha)\varepsilon(\beta)$.
+<br><b>(ب)</b> $\varepsilon(e)=1$ و برای $n\ge2$ ترانهش $(1\ 2)$ در $S_n$ هست و $\varepsilon((1\ 2))=-1$.
+<br><b>(ج)</b> $\ker\varepsilon=\{\alpha:\varepsilon(\alpha)=1\}$ = جایگشت‌های زوج $=A_n$. هسته‌ی هر همریختی زیرگروه نرمال است؛ پس $A_n$ گروه است و $A_n\trianglelefteq S_n$.
+<br><b>نتایج:</b> طبق قضیه‌ی اول یکریختی $S_n/\ker\varepsilon\cong\operatorname{Im}\varepsilon=\{\pm1\}$، پس $|S_n/A_n|=2$، یعنی $\frac{|S_n|}{|A_n|}=2$ و $|A_n|=\frac{n!}{2}$. <span class="qed">∎</span></p>
+</div></details>
+
+<figure class="fig">
+<svg viewBox="0 0 340 170" width="100%" style="max-width:360px" role="img" aria-label="همریختی علامت">
+  <defs><marker id="m5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--ink)"/></marker></defs>
+  <ellipse cx="240" cy="85" rx="90" ry="70" fill="var(--paper)" stroke="var(--line)" stroke-width="2"/>
+  <path d="M240,15 L240,155" stroke="var(--line)" stroke-width="2"/>
+  <text x="285" y="80" font-size="14" text-anchor="middle" fill="var(--teal)">Aₙ</text>
+  <text x="285" y="100" font-size="11" text-anchor="middle" fill="var(--teal)">زوج‌ها</text>
+  <text x="195" y="80" font-size="14" text-anchor="middle" fill="var(--rose)">(1 2)Aₙ</text>
+  <text x="195" y="100" font-size="11" text-anchor="middle" fill="var(--rose)">فردها</text>
+  <text x="240" y="168" font-size="12" text-anchor="middle" fill="var(--ink)">Sₙ</text>
+  <circle cx="50" cy="55" r="18" fill="var(--teal)" opacity=".85"/><text x="50" y="60" font-size="14" text-anchor="middle" fill="#fff">+1</text>
+  <circle cx="50" cy="120" r="18" fill="var(--rose)" opacity=".85"/><text x="50" y="125" font-size="14" text-anchor="middle" fill="#fff">−1</text>
+  <path d="M262,62 Q160,30 72,52" fill="none" stroke="var(--teal)" stroke-width="2" marker-end="url(#m5)"/>
+  <path d="M190,112 Q130,135 72,122" fill="none" stroke="var(--rose)" stroke-width="2" marker-end="url(#m5)"/>
+  <text x="130" y="30" font-size="13" text-anchor="middle" fill="var(--ink)">ε</text>
+</svg>
+<figcaption>$\varepsilon$ نیمه‌ی زوج $S_n$ (یعنی $A_n=\ker\varepsilon$) را به $+1$ و نیمه‌ی فرد (هم‌دسته‌ی $(1\ 2)A_n$) را به $-1$ می‌برد.</figcaption>
+</figure>
+
+<div class="box idea"><div class="bt">🔁 دو یکریختی کوچک (کادر جزوه)</div>
+$S_3\cong D_3$ و $D_2$ همان گروه کلاین است. (در نمادگذاری جزوه $D_n$ مرتبه‌ی $2n$ دارد؛ پس $D_3$ شش‌عضوی و $D_2$ چهارعضوی است.) اثبات هر دو در تمرین کلاس ۷.
+</div>
+</section>
+
+<!-- ============ 6 ============ -->
+<section id="s6"><h2><span class="num">۶</span> بررسی برخی $A_n$ها و کلاس‌های تزویج $A_4$</h2>
+<ul>
+<li>$A_1=\{e\}$ و $A_2=\{e\}$ (در $S_2=\{e,(1\ 2)\}$ تنها جایگشت زوج $e$ است).</li>
+<li>$A_3=\{e,\sigma,\sigma^2\}\cong\mathbb Z_3$ که $\sigma=(1\ 2\ 3)$ (سه عضو $=\frac{3!}{2}$؛ دو دور به طول ۳ و همانی).</li>
+<li>$A_4$ با $\frac{4!}{2}=12$ عضو:
+$$A_4=\{e,\ \underbrace{(1\,2\,3)}_{\alpha},\ \underbrace{(1\,3\,4)}_{\beta},\ \underbrace{(1\,4\,2)}_{\gamma},\ \underbrace{(2\,4\,3)}_{\delta},\ \alpha^2,\beta^2,\gamma^2,\delta^2,\ \underbrace{(1\,2)(3\,4)}_{a},\ \underbrace{(2\,3)(1\,4)}_{b},\ \underbrace{(1\,3)(2\,4)}_{c}\}.$$
+یعنی همانی، ۸ دور به طول ۳ ($\alpha^2=(1\,3\,2)$، $\beta^2=(1\,4\,3)$، $\gamma^2=(1\,2\,4)$، $\delta^2=(2\,3\,4)$) و ۳ حاصل‌ضرب دو ترانهش مجزا.</li>
+</ul>
+
+<div class="box thm"><div class="bt">🔷 کلاس‌های تزویج $A_4$</div>
+$A_4$ دقیقاً چهار کلاس تزویج دارد:
+$$\{e\},\qquad \{\alpha,\beta,\gamma,\delta\},\qquad\{\alpha^2,\beta^2,\gamma^2,\delta^2\},\qquad\{a,b,c\}.$$
+</div>
+<details class="proof"><summary>اثبات (مطابق جزوه)</summary><div class="inner">
+<p><b>۱)</b> $\{e\}$ همیشه یک کلاس است.</p>
+<p><b>۲)</b> با محاسبه (تمرین کلاس ۸): $\alpha\beta\alpha^{-1}=\gamma$، $\beta\alpha\beta^{-1}=\delta$، $\alpha\gamma\alpha^{-1}=\delta$ و ... ؛ در واقع مزدوج‌های $\alpha$ در $A_4$ دقیقاً $\alpha,\beta,\gamma,\delta$ هستند.</p>
+<p><b>۳)</b> با به توان ۲ رساندن: اگر $x\alpha x^{-1}=\gamma$ آنگاه $x\alpha^2x^{-1}=(x\alpha x^{-1})^2=\gamma^2$. پس $\alpha^2,\beta^2,\gamma^2,\delta^2$ هم در یک کلاس‌اند.</p>
+<p><b>۴)</b> $a,b,c$ در یک کلاس‌اند، مثلاً $\alpha a\alpha^{-1}=c$ و $\alpha c\alpha^{-1}=b$ (تمرین کلاس ۸).</p>
+<p><b>چرا کلاس‌های ۲ و ۳ یکی نمی‌شوند؟</b> اگر $\alpha$ و $\alpha^2$ در یک کلاس باشند، آن کلاس دست‌کم ۸ عضو دارد (همه‌ی دورهای به طول ۳). ولی اندازه‌ی کلاس، شاخص مرکزساز است:
+$$|cl(\alpha)|=[A_4:C(\alpha)]=\frac{12}{|C(\alpha)|}$$
+که باید ۱۲ را بشمارد؛ و ۸ عاد کننده‌ی ۱۲ نیست. تناقض. پس $A_4$ دقیقاً ۴ کلاس تزویج دارد ($1+4+4+3=12$). <span class="qed">∎</span></p>
+</div></details>
+
+<div class="box warn"><div class="bt">⚠️ توجه (جزوه)</div>
+در $S_4$ همه‌ی $\alpha,\beta,\gamma,\delta,\alpha^2,\beta^2,\gamma^2,\delta^2$ در یک کلاس هستند، چرا که ساختار دوری یکسانی دارند. اما اینجا $S_4$ نیست و $A_4$ است؛ و نباید به اشتباه بیفتیم: یعنی $\alpha$ و $\alpha^2$ در $S_4$ مزدوج‌اند (با یک جایگشت فرد)، اما در $A_4$ نه.
+</div>
+
+<figure class="fig">
+<svg viewBox="0 0 340 200" width="100%" style="max-width:360px" role="img" aria-label="افراز A4 به کلاس‌های تزویج">
+  <rect x="4" y="4" width="332" height="192" rx="16" fill="var(--paper)" stroke="var(--line)" stroke-width="2"/>
+  <text x="320" y="26" font-size="13" text-anchor="end" fill="var(--ink)" font-weight="700">A₄ (۱۲ عضو)</text>
+  <rect x="16" y="36" width="70" height="150" rx="12" fill="none" stroke="var(--teal)" stroke-width="2.5"/>
+  <text x="51" y="58" font-size="11" text-anchor="middle" fill="var(--teal)">N ≅ K₄</text>
+  <rect x="26" y="66" width="50" height="28" rx="8" fill="var(--accent)" opacity=".18"/><text x="51" y="85" font-size="14" text-anchor="middle" fill="var(--ink)">e</text>
+  <rect x="26" y="102" width="50" height="76" rx="8" fill="var(--amber)" opacity=".25"/>
+  <text x="51" y="122" font-size="14" text-anchor="middle" fill="var(--ink)">a</text><text x="51" y="146" font-size="14" text-anchor="middle" fill="var(--ink)">b</text><text x="51" y="170" font-size="14" text-anchor="middle" fill="var(--ink)">c</text>
+  <rect x="100" y="40" width="110" height="146" rx="10" fill="var(--sky)" opacity=".18"/>
+  <text x="155" y="60" font-size="11" text-anchor="middle" fill="var(--sky)">کلاس α (۴ عضو)</text>
+  <g font-size="14" text-anchor="middle" fill="var(--ink)"><text x="130" y="95">α</text><text x="180" y="95">β</text><text x="130" y="150">γ</text><text x="180" y="150">δ</text></g>
+  <rect x="220" y="40" width="110" height="146" rx="10" fill="var(--rose)" opacity=".16"/>
+  <text x="275" y="60" font-size="11" text-anchor="middle" fill="var(--rose)">کلاس α² (۴ عضو)</text>
+  <g font-size="14" text-anchor="middle" fill="var(--ink)"><text x="250" y="95">α²</text><text x="300" y="95">β²</text><text x="250" y="150">γ²</text><text x="300" y="150">δ²</text></g>
+</svg>
+<figcaption>چهار کلاس تزویج $A_4$ با اندازه‌های ۱، ۳، ۴، ۴. قاب سبزآبی زیرگروه $N=\{e,a,b,c\}$ است که اجتماع دو کلاس کامل است، پس نرمال است.</figcaption>
+</figure>
+
+<div class="widget"><div class="wt">🔬 آزمایشگاه: مزدوج‌ها در $A_4$ و در $S_4$</div>
+<div class="ctl">عضو: <select id="a4x"></select></div>
+<div class="out" id="a4out"></div>
+<p style="font-size:.9em">ببین برای یک دور به طول ۳، کلاس در $S_4$ هشت عضو دارد ولی در $A_4$ نصف می‌شود. برای $a,b,c$ دو کلاس یکی است.</p>
+</div>
+</section>
+
+<!-- ============ 7 ============ -->
+<section id="s7"><h2><span class="num">۷</span> تنها زیرگروه نرمال سره‌ی نابدیهی $A_4$</h2>
+<div class="box thm"><div class="bt">🔷 گزاره ۵</div>
+$N=\{e,a,b,c\}$ یکریخت با $K_4$ (گروه کلاین) است. تنها زیرگروه نرمال سره‌ی نابدیهی $A_4$ است.
+</div>
+<details class="proof"><summary>اثبات</summary><div class="inner">
+<p><b>$N\le A_4$:</b> چون نسبت به عمل بسته است و متناهی است (محک متناهی). بسته بودن: $a^2=b^2=c^2=e$ و $ab=c$، $bc=a$، $ca=b$ (جدول زیر).</p>
+<p><b>$N\cong K_4$:</b> به خاطر جدول کیلی: هر عضو نابدیهی مرتبه‌ی ۲ دارد و حاصل‌ضرب هر دو عضو نابدیهی متمایز، سومی است؛ دقیقاً جدول گروه کلاین.</p>
+<p><b>$N\trianglelefteq A_4$:</b> چرا که همه‌ی کلاس‌های تزویج خودش را دارد: $N=\{e\}\cup\{a,b,c\}$ اجتماع دو کلاس تزویج است. پس برای هر $x\in A_4$ و $n\in N$، $xnx^{-1}$ در کلاس $n$ و لذا در $N$ است: $xNx^{-1}\subseteq N$.</p>
+<p><b>بخش آخر (یکتایی):</b> فرض کنیم $H\trianglelefteq A_4$ و $H\ne\{e\},N,A_4$.</p>
+<ul>
+<li>اگر $H$ فاقد $\alpha,\dots,\delta,\alpha^2,\dots,\delta^2$ باشد، آنگاه $H\subseteq N$. اما اعضای نابدیهی $N$ یعنی $a,b,c$ در یک کلاس‌اند و $H$ نرمال است، پس اگر یکی از آن‌ها در $H$ باشد همه هستند. پس $H=N$ یا $H=\{e\}$؛ که هر دو ناممکن‌اند.</li>
+<li>پس $H$ یک دور به طول ۳ دارد. اگر $\alpha\in H$ آنگاه $\alpha^2\in H$ و برعکس (زیرا $O(\alpha)=3$ و $(\alpha^2)^2=\alpha^4=\alpha$)؛ همین برای $\beta,\gamma,\delta$. چون $H$ نرمال است و یکی از $\alpha,\dots,\delta^2$ را دارد، کل کلاس آن را دارد (۴ عضو)، و با توان ۲، کل کلاس دیگر را هم دارد (۴ عضو). پس $H$ باید هر ۸ دور به طول ۳ را داشته باشد، به‌علاوه‌ی $e$: $|H|\ge9$.</li>
+<li>اما طبق لاگرانژ $|H|\mid 12$ و $|H|\ge9$، که نتیجه می‌شود $|H|=12$، یعنی $H=A_4$؛ که با سره بودن آن تناقض دارد.</li>
+</ul>
+<p>لذا $H$ مورد نظر وجود ندارد. <span class="qed">∎</span></p>
+</div></details>
+<p><b>جدول کیلی $N$</b> (روی خانه‌ها حرکت کن):</p>
+<div id="ncay"></div>
+
+<figure class="fig">
+<svg viewBox="0 0 340 230" width="100%" style="max-width:360px" role="img" aria-label="زیرگروه‌های A4">
+  <g stroke="var(--line)" stroke-width="1.6">
+    <line x1="170" y1="32" x2="70" y2="92"/>
+    <line x1="170" y1="32" x2="200" y2="120"/><line x1="170" y1="32" x2="240" y2="120"/><line x1="170" y1="32" x2="280" y2="120"/><line x1="170" y1="32" x2="320" y2="120"/>
+    <line x1="70" y1="92" x2="30" y2="150"/><line x1="70" y1="92" x2="70" y2="150"/><line x1="70" y1="92" x2="110" y2="150"/>
+    <line x1="30" y1="150" x2="170" y2="208"/><line x1="70" y1="150" x2="170" y2="208"/><line x1="110" y1="150" x2="170" y2="208"/>
+    <line x1="200" y1="120" x2="170" y2="208"/><line x1="240" y1="120" x2="170" y2="208"/><line x1="280" y1="120" x2="170" y2="208"/><line x1="320" y1="120" x2="170" y2="208"/>
+  </g>
+  <g font-size="12" text-anchor="middle">
+    <rect x="145" y="16" width="50" height="24" rx="8" fill="var(--paper)" stroke="var(--accent)" stroke-width="2"/><text x="170" y="33" fill="var(--ink)">A₄</text>
+    <rect x="45" y="80" width="50" height="24" rx="8" fill="var(--paper)" stroke="var(--teal)" stroke-width="2.5"/><text x="70" y="97" fill="var(--teal)">N</text>
+    <g fill="var(--paper)" stroke="var(--line)"><circle cx="30" cy="150" r="13"/><circle cx="70" cy="150" r="13"/><circle cx="110" cy="150" r="13"/>
+    <circle cx="200" cy="120" r="13"/><circle cx="240" cy="120" r="13"/><circle cx="280" cy="120" r="13"/><circle cx="320" cy="120" r="13"/></g>
+    <g fill="var(--ink)" font-size="10"><text x="30" y="154">⟨a⟩</text><text x="70" y="154">⟨b⟩</text><text x="110" y="154">⟨c⟩</text>
+    <text x="200" y="124">⟨α⟩</text><text x="240" y="124">⟨β⟩</text><text x="280" y="124">⟨γ⟩</text><text x="320" y="124">⟨δ⟩</text></g>
+    <rect x="150" y="196" width="40" height="24" rx="8" fill="var(--paper)" stroke="var(--accent)" stroke-width="2"/><text x="170" y="213" fill="var(--ink)">{e}</text>
+    <rect x="230" y="40" width="96" height="40" rx="8" fill="none" stroke="var(--rose)" stroke-width="2" stroke-dasharray="5 4"/>
+    <text x="278" y="57" fill="var(--rose)">مرتبه‌ی ۶ ؟</text><text x="278" y="73" fill="var(--rose)">وجود ندارد ✗</text>
+  </g>
+  <text x="10" y="20" font-size="11" fill="var(--ink)" text-anchor="end">مرتبه</text>
+  <g font-size="10" fill="var(--ink)"><text x="10" y="36">12</text><text x="10" y="96">4</text><text x="10" y="126">3</text><text x="10" y="154">2</text><text x="10" y="212">1</text></g>
+</svg>
+<figcaption>شبکه‌ی زیرگروه‌های $A_4$: سه زیرگروه مرتبه‌ی ۲، چهار زیرگروه دوری مرتبه‌ی ۳، $N$ از مرتبه‌ی ۴، و هیچ زیرگروهی از مرتبه‌ی ۶. از این‌ها فقط $\{e\}$، $N$ و $A_4$ نرمال‌اند.</figcaption>
+</figure>
+</section>
+
+<!-- ============ 8 ============ -->
+<section id="s8"><h2><span class="num">۸</span> آیا عکس قضیه‌ی لاگرانژ درست است؟</h2>
+<div class="box story"><div class="bt">❓ سؤال جزوه</div>
+یعنی اگر گروهی دلخواه با مرتبه‌ی $n$ داشته باشیم و عدد $d$ به صورت $d\mid n$، آیا زیرگروهی از مرتبه‌ی $d$ موجود است؟
+</div>
+<ul>
+<li><b>اگر $d=p$ اول باشد: بله.</b> طبق قضیه‌ی کوشی عضوی از مرتبه‌ی $p$ داریم، پس گروه تولیدشده توسط آن عضو، زیرگروهی از مرتبه‌ی $p$ است. (جلسه‌ی ۱۳ کوشی را برای گروه‌های آبلی ثابت کرد؛ حکم برای هر گروه متناهی درست است.)</li>
+<li><b>اما به حالت کلی این موضوع برقرار نیست.</b> مثال: $|A_4|=12$ و $6\mid12$، اما هیچ زیرگروهی از مرتبه‌ی ۶ نداریم.</li>
+</ul>
+<div class="box thm"><div class="bt">🔷 گزاره ۶</div>
+$A_4$ زیرگروهی از مرتبه‌ی ۶ ندارد. پس عکس قضیه‌ی لاگرانژ در حالت کلی درست نیست.
+</div>
+<details class="proof"><summary>اثبات</summary><div class="inner">
+<p>چرا؟ چون اگر $H\le A_4$ با $|H|=6$ داشتیم، شاخص آن $[A_4:H]=\frac{12}{6}=2$ می‌شد. هر زیرگروه از شاخص ۲ نرمال است (تمرین کلاس ۱۰، گام ۱)، پس $H\trianglelefteq A_4$. اما $H\ne\{e\}$ و $H\ne A_4$ و $H\ne N$ (اندازه‌اش ۶ است)، و طبق گزاره‌ی ۵ چنین زیرگروه نرمالی وجود ندارد. تناقض. <span class="qed">∎</span></p>
+</div></details>
+</section>
+
+<!-- ============ 9 ============ -->
+<section id="s9"><h2><span class="num">۹</span> جعبه‌ابزار اثبات</h2>
+<div class="box tech"><div class="bt">🧰 پیدا کردن مرکز گروهی که با مولد و رابطه داده شده</div>
+۱) هر عضو را به شکل نرمال بنویس (در $D_n$: $\sigma^i$ یا $\sigma^i\tau$).
+<br>۲) عضو در مرکز است ⇔ با <b>همه‌ی مولدها</b> جابه‌جا شود (کافی است با $\sigma$ و $\tau$ چک کنی).
+<br>۳) جابه‌جایی را با رابطه‌ها ساده کن ($\tau\sigma^j=\sigma^{-j}\tau$) تا به یک معادله‌ی توانی برسی ($\sigma^2=e$ یا $\sigma^{2i}=e$).
+<br>۴) معادله را با «$\sigma^k=e\iff O(\sigma)\mid k$» حل کن و بازه‌ی $0\le i\le n-1$ را در نظر بگیر.
+<br><i>جمله‌ی شروع:</i> «فرض کنیم $x\in Z(G)$؛ در این صورت به‌خصوص $x\sigma=\sigma x$ و $x\tau=\tau x$ ...»
+</div>
+<div class="box tech"><div class="bt">🧰 تعیین زوجیت یک جایگشت</div>
+۱) جایگشت را به دورهای مجزا بشکن.
+<br>۲) هر دور به طول $m$ را $m-1$ ترانهش بشمار.
+<br>۳) جمع کن: اگر $\sum(m_t-1)$ زوج بود، جایگشت زوج است. (یا معادلاً: تعداد دورهای به طول زوج را بشمار؛ اگر زوج بود، جایگشت زوج است.)
+<br><i>هشدار:</i> برای «فرد نبودن» نشان دادن یک نوشتن با تعداد زوج کافی است؛ قضیه ۳ تضمین می‌کند نوشتن فرد وجود ندارد.
+</div>
+<div class="box tech"><div class="bt">🧰 ثابت کردن نرمال بودن یا نبودن با کلاس‌های تزویج</div>
+۱) $H\trianglelefteq G\iff H$ اجتماعی از کلاس‌های تزویج کامل است.
+<br>۲) اندازه‌ی هر کلاس $|cl(x)|=[G:C(x)]$ است و $|G|$ را می‌شمارد.
+<br>۳) $|H|$ = جمع اندازه‌ی چند کلاس که شامل $\{e\}$ است، و باید $|G|$ را بشمارد (لاگرانژ). این دو شرط با هم معمولاً حالت‌های ممکن را خیلی کم می‌کنند.
+<br><i>جمله‌ی شروع:</i> «چون $H$ نرمال است، با هر عضو، کل کلاس تزویج آن را دارد؛ پس $|H|=1+\dots$ .»
+</div>
+<div class="box tech"><div class="bt">🧰 ساختن زیرگروه نرمال و شاخص با همریختی</div>
+برای ثابت کردن $K\trianglelefteq G$ و محاسبه‌ی $[G:K]$: یک همریختی $\varphi:G\to G'$ بساز که $\ker\varphi=K$؛ آنگاه $K$ نرمال است و $G/K\cong\operatorname{Im}\varphi$، پس $[G:K]=|\operatorname{Im}\varphi|$. (الگو: $\varepsilon:S_n\to\{\pm1\}$ ⇒ $[S_n:A_n]=2$.)
+</div>
+<div class="box tech"><div class="bt">🧰 رد وجود زیرگروهی با مرتبه‌ی داده‌شده</div>
+اگر $|H|=\frac{|G|}{2}$ باشد، $H$ از شاخص ۲ و لذا نرمال است. پس کافی است نشان دهی $G$ زیرگروه نرمالی با آن مرتبه ندارد (مثل $A_4$ و مرتبه‌ی ۶).
+</div>
+</section>
+
+<!-- ============ 10 ============ -->
+<section id="s10"><h2><span class="num">۱۰</span> مسئله‌های حل‌شده</h2>
+<p>اینجا اول همه‌ی مواردی که جزوه به عهده‌ی دانشجو گذاشته («چرا؟»، «بررسی»، تیک‌های ✓ بدون اثبات و ادعاهای کادرشده) به ترتیب جزوه صورت‌بندی و کامل حل شده‌اند (۱۱ تمرین کلاس)، و بعد یک مسئله‌ی امتحانی اضافه.</p>
+
+<div class="problem" id="p1"><div class="pt">تمرین کلاس ۱ <span class="lvl">ساده</span></div>
+<b>از جزوه:</b> در اثبات $\sigma^i\tau\notin Z(D_n)$ به $\sigma^2=e$ رسیدیم و نوشتیم «✗ (چرا که مرتبه‌ی $\sigma$ برابر $n$ است و $n\ge3$)». این را دقیق کنید و توضیح دهید چرا قضیه برای $n=2$ درست نیست.
+<p class="hint">💡 ایده: $\sigma^k=e\iff O(\sigma)\mid k$.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step"><b>محاسبه:</b> $\sigma(\sigma^i\tau)=\sigma^{i+1}\tau$ و $(\sigma^i\tau)\sigma=\sigma^i(\tau\sigma)=\sigma^i\sigma^{-1}\tau=\sigma^{i-1}\tau$. برابری این دو، با ضرب از راست در $\tau^{-1}$ و از چپ در $\sigma^{-(i-1)}$، می‌دهد $\sigma^2=e$.</div>
+<div class="step"><b>چرا ناممکن:</b> اگر $\sigma^2=e$ آنگاه $O(\sigma)\mid2$، یعنی $n=O(\sigma)\in\{1,2\}$. ولی $n\ge3$. تناقض. پس هیچ $\sigma^i\tau$ با $\sigma$ جابه‌جا نمی‌شود و در مرکز نیست.</div>
+<div class="step"><b>حالت $n=2$:</b> $D_2=\{e,\sigma,\tau,\sigma\tau\}$ با $\sigma^2=e$؛ رابطه‌ی $\tau\sigma=\sigma^{-1}\tau=\sigma\tau$ یعنی $D_2$ آبلی است و $Z(D_2)=D_2$. پس فرض $n\ge3$ لازم است (و همین $D_2$ همان گروه کلاین است؛ تمرین ۷). <span class="qed">∎</span></div>
+</div></div></details>
+</div>
+
+<div class="problem" id="p2"><div class="pt">تمرین کلاس ۲ <span class="lvl mid">متوسط</span></div>
+<b>از جزوه:</b> «پس کافی است نشان دهیم هر دور را می‌توان به صورت ضرب چند ترانهش نوشت: $(a_1\,a_2\cdots a_m)=(a_1\,a_2)(a_2\,a_3)\cdots(a_{m-1}\,a_m)$، یا مثلاً $(a_1\,a_m)(a_1\,a_{m-1})\cdots(a_1\,a_2)$.» هر دو فرمول را ثابت کنید.
+<p class="hint">💡 ایده: دو جایگشت برابرند اگر روی هر نقطه یک اثر داشته باشند. نقطه را از راست به چپ در ترانهش‌ها «دنبال کن».</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step"><b>فرمول اول، نقطه‌ی $a_k$ با $1\le k\le m-1$:</b> سمت راست را از راست به چپ اعمال کن: ترانهش‌های $(a_{m-1}\,a_m),\dots,(a_{k+1}\,a_{k+2})$ به $a_k$ دست نمی‌زنند. $(a_k\,a_{k+1})$ آن را به $a_{k+1}$ می‌برد. ترانهش‌های باقی‌مانده $(a_{k-1}\,a_k),\dots,(a_1\,a_2)$ شامل $a_{k+1}$ نیستند. پس $a_k\mapsto a_{k+1}$.</div>
+<div class="step"><b>فرمول اول، نقطه‌ی $a_m$:</b> $(a_{m-1}\,a_m)$ آن را به $a_{m-1}$ می‌برد، سپس $(a_{m-2}\,a_{m-1})$ به $a_{m-2}$، ...، و بالاخره $(a_1\,a_2)$ به $a_1$. پس $a_m\mapsto a_1$.</div>
+<div class="step"><b>نقاط دیگر:</b> اگر $x\notin\{a_1,\dots,a_m\}$، هیچ ترانهشی $x$ را جابه‌جا نمی‌کند؛ دور هم $x$ را ثابت نگه می‌دارد. پس دو طرف روی همه‌ی نقاط برابرند.</div>
+<div class="step"><b>فرمول دوم، $(a_1\,a_m)(a_1\,a_{m-1})\cdots(a_1\,a_2)$:</b>
+<br>• $a_1$: اولین (راست‌ترین) ترانهش $(a_1\,a_2)$ آن را به $a_2$ می‌برد و بقیه $a_2$ را ندارند: $a_1\mapsto a_2$.
+<br>• $a_k$ با $2\le k\le m-1$: ترانهش‌های $(a_1\,a_2),\dots,(a_1\,a_{k-1})$ به آن کاری ندارند؛ $(a_1\,a_k)$ آن را به $a_1$ می‌برد؛ ترانهش بعدی $(a_1\,a_{k+1})$ آن را به $a_{k+1}$ می‌برد؛ بقیه $a_{k+1}$ را ندارند. پس $a_k\mapsto a_{k+1}$.
+<br>• $a_m$: فقط آخرین (چپ‌ترین) ترانهش $(a_1\,a_m)$ شامل آن است و آن را به $a_1$ می‌برد: $a_m\mapsto a_1$.
+<br>• نقاط بیرون دور ثابت‌اند.</div>
+<div class="step"><b>نتیجه:</b> هر دو حاصل‌ضرب برابر $(a_1\,a_2\cdots a_m)$ است؛ هر کدام $m-1$ ترانهش دارد. مثال: $(1\,2\,3\,4)=(1\,2)(2\,3)(3\,4)=(1\,4)(1\,3)(1\,2)$. <span class="qed">∎</span></div>
+</div></div></details>
+</div>
+
+<div class="problem" id="p3"><div class="pt">تمرین کلاس ۳ <span class="lvl">ساده</span></div>
+<b>از جزوه:</b> «پس یکتا نیست این نگارش + تعداد هم یکتا نیست.» با مثال نشان دهید.
+<p class="hint">💡 ایده: دو فرمول تمرین ۲ برای یک دور، و افزودن $(k\,l)(k\,l)=e$.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step"><b>ترانهش‌ها یکتا نیستند:</b> طبق تمرین ۲، $(1\,2\,3)=(1\,2)(2\,3)$ و $(1\,2\,3)=(1\,3)(1\,2)$. بررسی مستقیم دومی: $1\to2\to2$، $2\to1\to3$، $3\to3\to1$؛ یعنی $(1\,2\,3)$ ✓. مجموعه‌ی ترانهش‌ها $\{(1\,2),(2\,3)\}$ و $\{(1\,3),(1\,2)\}$ متفاوت‌اند.</div>
+<div class="step"><b>تعداد یکتا نیست:</b> چون $(1\,4)(1\,4)=e$، $(1\,2\,3)=(1\,2)(2\,3)(1\,4)(1\,4)$ (در $S_4$) با ۴ ترانهش. یا در $S_3$: $(1\,2\,3)=(1\,2)(2\,3)(1\,2)(1\,2)$.</div>
+<div class="step"><b>آنچه یکتا می‌ماند:</b> ۲ و ۴ هر دو زوج‌اند؛ طبق قضیه ۳ هرگز نمی‌توان $(1\,2\,3)$ را با تعداد فردی ترانهش نوشت. <span class="qed">∎</span></div>
+</div></div></details>
+</div>
+
+<div class="problem" id="p4"><div class="pt">تمرین کلاس ۴ <span class="lvl mid">متوسط</span></div>
+<b>از جزوه:</b> در اثبات قضیه ۳ نوشتیم $\sigma(P)=(\sigma_1\sigma_2\cdots\sigma_r)(P)=\sigma_1(\sigma_2(\cdots\sigma_r(P)\cdots))=(-1)^rP$. ثابت کنید (الف) $(\alpha\beta)(f)=\alpha(\beta(f))$ و (ب) $\alpha(-f)=-\alpha(f)$، و سپس تساوی را با استقرا روی $r$ نتیجه بگیرید. به عنوان آزمایش، $\alpha(P)$ را برای $n=4$ و $\alpha=(2\ 4)$ مستقیم حساب کنید.
+<p class="hint">💡 ایده: $\alpha$ یعنی «جایگزینی $x_m\to x_{\alpha(m)}$». دو جایگزینی پشت سر هم را دنبال کن.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step"><b>(الف):</b> $g:=\beta(f)=f(x_{\beta(1)},\dots,x_{\beta(n)})$. اعمال $\alpha$ روی $g$ یعنی در $g$ هر $x_m$ را با $x_{\alpha(m)}$ عوض کنیم؛ متغیر $x_{\beta(t)}$ (که $m=\beta(t)$) به $x_{\alpha(\beta(t))}$ تبدیل می‌شود. پس $\alpha(g)=f(x_{\alpha\beta(1)},\dots,x_{\alpha\beta(n)})=(\alpha\beta)(f)$.</div>
+<div class="step"><b>(ب):</b> جایگزینی متغیرها با جمع و ضرب و ضرب در عدد سازگار است؛ پس $\alpha(-f)=-\alpha(f)$ (و $\alpha(fg)=\alpha(f)\alpha(g)$).</div>
+<div class="step"><b>استقرا:</b> برای $r=1$ همان لم است. اگر برای $r-1$ درست باشد، با $\rho=\sigma_2\cdots\sigma_r$: $\sigma(P)=\sigma_1(\rho(P))=\sigma_1((-1)^{r-1}P)=(-1)^{r-1}\sigma_1(P)=(-1)^{r-1}(-P)=(-1)^rP$.</div>
+<div class="step"><b>آزمایش $n=4$، $\alpha=(2\,4)$:</b> $P=(x_1-x_2)(x_1-x_3)(x_1-x_4)(x_2-x_3)(x_2-x_4)(x_3-x_4)$. با $x_2\leftrightarrow x_4$:
+$$\alpha(P)=(x_1-x_4)(x_1-x_3)(x_1-x_2)(x_4-x_3)(x_4-x_2)(x_3-x_2).$$
+سه عامل اول همان سه عامل $P$ هستند (حالت $i=1&lt;k&lt;l$). $(x_4-x_3)(x_3-x_2)=(x_3-x_4)(x_2-x_3)$ (حالت $k&lt;i=3&lt;l$، دو تغییر علامت). و $(x_4-x_2)=-(x_2-x_4)$ (حالت ۱). پس $\alpha(P)=-P$ ✓. <span class="qed">∎</span></div>
+</div></div></details>
+</div>
+
+<div class="problem" id="p5"><div class="pt">تمرین کلاس ۵ <span class="lvl">ساده</span></div>
+<b>از جزوه:</b> «تعریف کنیم $\varepsilon:S_n\to\{\pm1\}$ ... $\varepsilon$ همریختی ✓، $\varepsilon$ پوشا ✓ $(n\ge2)$، $\ker\varepsilon=A_n$. نتایج: $A_n$ نرمال است، $|A_n|=\frac{n!}{2}$.» تیک‌ها را ثابت کنید و از آن نتیجه بگیرید $A_n$ گروه است.
+<p class="hint">💡 ایده: ضرب دو نوشتن با $r$ و $s$ ترانهش، نوشتنی با $r+s$ ترانهش است. خوش‌تعریفی از قضیه ۳.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step"><b>خوش‌تعریفی:</b> طبق قضیه ۲ هر $\alpha$ ضرب تعدادی ترانهش است، و طبق قضیه ۳ زوجیت این تعداد مستقل از نوشتن است؛ پس $\varepsilon(\alpha)=(-1)^r$ (که $r$ تعداد ترانهش‌ها در یک نوشتن دلخواه است) خوش‌تعریف است.</div>
+<div class="step"><b>همریختی:</b> اگر $\alpha=\sigma_1\cdots\sigma_r$ و $\beta=\zeta_1\cdots\zeta_s$، آنگاه $\alpha\beta=\sigma_1\cdots\sigma_r\zeta_1\cdots\zeta_s$ با $r+s$ ترانهش. پس $\varepsilon(\alpha\beta)=(-1)^{r+s}=\varepsilon(\alpha)\varepsilon(\beta)$.</div>
+<div class="step"><b>پوشا ($n\ge2$):</b> $\varepsilon(e)=\varepsilon((1\,2)(1\,2))=1$ و $\varepsilon((1\,2))=-1$. (برای $n=1$، $S_1=\{e\}$ و $\varepsilon$ پوشا نیست.)</div>
+<div class="step"><b>هسته:</b> $\ker\varepsilon=\{\alpha:\varepsilon(\alpha)=1\}$ = جایگشت‌های زوج $=A_n$. هسته‌ی همریختی زیرگروه نرمال است، پس $A_n$ گروه و $A_n\trianglelefteq S_n$.</div>
+<div class="step"><b>مرتبه:</b> قضیه‌ی اول یکریختی: $S_n/A_n\cong\{\pm1\}$، پس $[S_n:A_n]=2$ و $|A_n|=\frac{|S_n|}{2}=\frac{n!}{2}$. <span class="qed">∎</span></div>
+</div></div></details>
+</div>
+
+<div class="problem" id="p6"><div class="pt">تمرین کلاس ۶ <span class="lvl">ساده</span></div>
+<b>از جزوه (مثال‌های بعد از تعریف):</b> نشان دهید دور به طول $m$ زوج است اگر و تنها اگر $m$ فرد باشد؛ همانی زوج است؛ و زوجیت $(1\,2\,3\,4)(5\,6)(7\,8\,9)$ را تعیین کنید.
+<p class="hint">💡 ایده: دور به طول $m$ = $m-1$ ترانهش؛ $\varepsilon$ ضربی است.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step"><b>دور:</b> طبق تمرین ۲، $(a_1\cdots a_m)$ ضرب $m-1$ ترانهش است؛ پس $\varepsilon=(-1)^{m-1}$، که برابر ۱ است دقیقاً وقتی $m-1$ زوج، یعنی $m$ فرد باشد.</div>
+<div class="step"><b>همانی:</b> $e=(1\,2)(1\,2)$، دو ترانهش، پس زوج. (یا: $\varepsilon$ همریختی است و $\varepsilon(e)=1$.)</div>
+<div class="step"><b>مثال:</b> $\varepsilon=(-1)^{3}\cdot(-1)^{1}\cdot(-1)^{2}=(-1)^6=1$. پس این جایگشت زوج است (در $A_9$). <span class="qed">∎</span></div>
+</div></div></details>
+</div>
+
+<div class="problem" id="p7"><div class="pt">تمرین کلاس ۷ <span class="lvl mid">متوسط</span></div>
+<b>از جزوه (کادر):</b> «$S_3\cong D_3$» و «$D_2$ ← گروه کلاین». هر دو را ثابت کنید.
+<p class="hint">💡 ایده: $D_3$ روی سه رأس مثلث جایگشت می‌سازد. برای $D_2$ از $\sigma^2=e$ استفاده کن.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step"><b>$S_3\cong D_3$، تعریف نگاشت:</b> رأس‌های مثلث را ۱، ۲، ۳ بنام. هر تقارن $g\in D_3$ رأس‌ها را جابه‌جا می‌کند؛ جایگشت حاصل را $\varphi(g)\in S_3$ بنام. مثلاً $\varphi(\sigma)=(1\,2\,3)$ و برای بازتاب از رأس ۱، $\varphi(\tau)=(2\,3)$.</div>
+<div class="step"><b>همریختی:</b> اثر $gh$ روی رأس‌ها، اثر $h$ و سپس $g$ است؛ پس $\varphi(gh)=\varphi(g)\varphi(h)$.</div>
+<div class="step"><b>یک‌به‌یک:</b> تقارنی که هر سه رأس را ثابت نگه دارد، همانی است (یک تبدیل طولپا با سه نقطه‌ی ثابت غیرهم‌خط، همانی است). پس $\ker\varphi=\{e\}$.</div>
+<div class="step"><b>پوشا:</b> $|D_3|=6=|S_3|$ و $\varphi$ یک‌به‌یک است، پس پوشاست. لذا $D_3\cong S_3$. (راه جبری: $\varphi(\sigma)$ و $\varphi(\tau)$ همان رابطه‌ها را دارند: $(1\,2\,3)^3=e$، $(2\,3)^2=e$ و $(2\,3)(1\,2\,3)=(1\,3)=(1\,3\,2)(2\,3)$.)</div>
+<div class="step"><b>$D_2\cong K_4$:</b> $D_2=\{e,\sigma,\tau,\sigma\tau\}$ با $O(\sigma)=2$ و $O(\tau)=2$ و $\tau\sigma=\sigma^{-1}\tau=\sigma\tau$. پس $(\sigma\tau)^2=\sigma\tau\sigma\tau=\sigma\sigma\tau\tau=e$. چهار عضو، همه‌ی عضوهای نابدیهی مرتبه‌ی ۲، و حاصل‌ضرب هر دو عضو نابدیهی متمایز سومی است ($\sigma\cdot\tau=\sigma\tau$، $\sigma\cdot\sigma\tau=\tau$، $\tau\cdot\sigma\tau=\sigma$)؛ این دقیقاً جدول گروه کلاین است. (شکل: تقارن‌های یک مستطیل غیرمربع.) <span class="qed">∎</span></div>
+</div></div></details>
+</div>
+
+<div class="problem" id="p8"><div class="pt">تمرین کلاس ۸ <span class="lvl mid">متوسط</span></div>
+<b>از جزوه:</b> «$\alpha\beta\alpha^{-1}=\gamma$ $\xrightarrow{\text{۲}}$ $\alpha\beta^2\alpha^{-1}=\gamma^2$». ثابت کنید و نشان دهید $\{\alpha,\beta,\gamma,\delta\}$ و $\{\alpha^2,\beta^2,\gamma^2,\delta^2\}$ و $\{a,b,c\}$ کلاس تزویج‌اند ($\alpha=(1\,2\,3)$، $\beta=(1\,3\,4)$، $\gamma=(1\,4\,2)$، $\delta=(2\,4\,3)$).
+<p class="hint">💡 ایده: قاعده‌ی «برچسب‌گذاری دوباره»: $x(a_1\,a_2\cdots a_m)x^{-1}=(x(a_1)\ x(a_2)\cdots x(a_m))$. سپس اندازه‌ی کلاس را با $[A_4:C(x)]$ کنترل کن.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step"><b>قاعده:</b> اگر $\rho=(a_1\cdots a_m)$ و $x\in S_n$، آنگاه $x\rho x^{-1}$ نقطه‌ی $x(a_t)$ را این‌طور می‌برد: $x^{-1}$ آن را به $a_t$، $\rho$ به $a_{t+1}$، $x$ به $x(a_{t+1})$. نقاطی که به شکل $x(a_t)$ نیستند ثابت‌اند. پس $x\rho x^{-1}=(x(a_1)\cdots x(a_m))$.</div>
+<div class="step"><b>$\alpha\beta\alpha^{-1}$:</b> $\alpha:1\mapsto2,2\mapsto3,3\mapsto1,4\mapsto4$. پس $\alpha(1\,3\,4)\alpha^{-1}=(2\,1\,4)=(1\,4\,2)=\gamma$ ✓. به همین ترتیب $\alpha\gamma\alpha^{-1}=(2\,4\,3)=\delta$ و $\alpha\delta\alpha^{-1}=(3\,4\,1)=(1\,3\,4)=\beta$. پس $\beta,\gamma,\delta$ مزدوج یکدیگرند. همچنین $\beta\alpha\beta^{-1}$ ($\beta:1\mapsto3,3\mapsto4,4\mapsto1$) $=(3\,2\,4)=(2\,4\,3)=\delta$؛ پس $\alpha$ هم در همان کلاس است: $\{\alpha,\beta,\gamma,\delta\}\subseteq cl(\alpha)$.</div>
+<div class="step"><b>کلاس دقیقاً همین است:</b> $C(\alpha)\supseteq\langle\alpha\rangle$، پس $|C(\alpha)|\ge3$ و $|cl(\alpha)|=\frac{12}{|C(\alpha)|}\le4$. با ۴ عضو پیداشده، $cl(\alpha)=\{\alpha,\beta,\gamma,\delta\}$.</div>
+<div class="step"><b>توان ۲:</b> $x\rho^2x^{-1}=(x\rho x^{-1})(x\rho x^{-1})=(x\rho x^{-1})^2$. پس از $\alpha\beta\alpha^{-1}=\gamma$ نتیجه می‌شود $\alpha\beta^2\alpha^{-1}=\gamma^2$ و کل کلاس دوم به توان ۲ می‌رود: $\{\alpha^2,\beta^2,\gamma^2,\delta^2\}$ یک کلاس است (با همان استدلال اندازه).</div>
+<div class="step"><b>$\{a,b,c\}$:</b> با قاعده (برای هر دور جداگانه): $\alpha a\alpha^{-1}=\alpha(1\,2)(3\,4)\alpha^{-1}=(2\,3)(1\,4)=b$ و $\alpha b\alpha^{-1}=(3\,1)(2\,4)=c$. پس $a,b,c$ هم‌کلاس‌اند. و چون $N=\{e,a,b,c\}$ آبلی است، $C(a)\supseteq N$، پس $|cl(a)|\le3$ و $cl(a)=\{a,b,c\}$. <span class="qed">∎</span></div>
+</div></div></details>
+</div>
+
+<div class="problem" id="p9"><div class="pt">تمرین کلاس ۹ <span class="lvl">ساده</span></div>
+<b>از جزوه:</b> «به علاوه، اگر $\alpha$ و $\alpha^2$ توی یک کلاس باشند، کلاس تزویج ۸ عضوی داریم که در آن صورت $|cl(\alpha)|=[A_4:C(\alpha)]=8=\frac{12}{|C(\alpha)|}$ ✗.» کامل کنید و نتیجه بگیرید $A_4$ دقیقاً ۴ کلاس تزویج دارد.
+<p class="hint">💡 ایده: $8\nmid12$.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step">اگر $\alpha^2\in cl(\alpha)$ آنگاه کلاس $\alpha^2$ همان کلاس $\alpha$ است و طبق تمرین ۸ کلاس $\alpha$ شامل هر هشت دور به طول ۳ است: $|cl(\alpha)|\ge8$. اما $|cl(\alpha)|\le|A_4|-|\{e,a,b,c\}|=8$ (چون $e,a,b,c$ دور به طول ۳ نیستند و مزدوج یک دور به طول ۳، دور به طول ۳ است). پس $|cl(\alpha)|=8$.</div>
+<div class="step">از طرفی $|cl(\alpha)|=[A_4:C(\alpha)]=\frac{12}{|C(\alpha)|}$؛ پس $|C(\alpha)|=\frac{12}{8}$ که عدد صحیح نیست. تناقض.</div>
+<div class="step">پس کلاس‌ها: $\{e\}$ (۱)، $cl(\alpha)$ (۴)، $cl(\alpha^2)$ (۴)، $cl(a)$ (۳)؛ جمعاً $1+4+4+3=12$، یعنی همه‌ی عضوها پوشیده شده و $A_4$ دقیقاً ۴ کلاس دارد. <span class="qed">∎</span></div>
+</div></div></details>
+</div>
+
+<div class="problem" id="p10"><div class="pt">تمرین کلاس ۱۰ <span class="lvl mid">متوسط</span></div>
+<b>از جزوه (گزاره):</b> «$N=\{e,a,b,c\}$ ... $N\le A_4$ چرا که نسبت به عمل بسته است و متناهی است. $N\cong K_4$ به خاطر جدول کیلی ✓. $N\trianglelefteq A_4$ چرا که همه‌ی کلاس‌های تزویج خودش را دارد.» این سه ادعا را کامل ثابت کنید. همچنین ثابت کنید هر زیرگروه از شاخص ۲ نرمال است (که در بخش ۸ به کار رفت).
+<p class="hint">💡 ایده: $a,b,c$ را مستقیم ضرب کن. برای شاخص ۲: هم‌دسته‌های چپ و راست هر دو «$H$ و بقیه» هستند.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step"><b>ضرب‌ها:</b> هر کدام از $a,b,c$ حاصل‌ضرب دو ترانهش مجزاست، پس $a^2=b^2=c^2=e$. $ab=(1\,2)(3\,4)(2\,3)(1\,4)$: $1\to4\to3$، $3\to2\to1$، $2\to3\to4$، $4\to1\to2$؛ پس $ab=(1\,3)(2\,4)=c$. به همین ترتیب $ba=c$، $bc=cb=a$، $ac=ca=b$.</div>
+<div class="step"><b>$N\le A_4$:</b> $N$ ناتهی، متناهی و بسته است (جدول). محک متناهی: زیرمجموعه‌ی ناتهی متناهی و بسته‌ی یک گروه، زیرگروه است.</div>
+<div class="step"><b>$N\cong K_4$:</b> جدول کیلی $N$ (بالای صفحه) با $e\mapsto e$ و $a,b,c\mapsto$ سه عضو نابدیهی گروه کلاین، عیناً جدول کلاین است؛ پس این تناظر یکریختی است.</div>
+<div class="step"><b>$N\trianglelefteq A_4$:</b> برای $x\in A_4$ و $n\in N$، $xnx^{-1}\in cl(n)$. طبق تمرین ۸، $cl(e)=\{e\}$ و $cl(a)=\{a,b,c\}$؛ هر دو داخل $N$. پس $xNx^{-1}\subseteq N$ برای هر $x$، یعنی $N\trianglelefteq A_4$.</div>
+<div class="step"><b>شاخص ۲ ⇒ نرمال:</b> فرض کنیم $[G:H]=2$. هم‌دسته‌های چپ $G$ را افراز می‌کنند: $H$ و $G\setminus H$. هم‌دسته‌های راست هم: $H$ و $G\setminus H$. اگر $x\in H$، $xH=H=Hx$. اگر $x\notin H$، $xH\ne H$ پس $xH=G\setminus H$، و به همین دلیل $Hx=G\setminus H$. پس برای هر $x$: $xH=Hx$، یعنی $H\trianglelefteq G$. <span class="qed">∎</span></div>
+</div></div></details>
+</div>
+
+<div class="problem" id="p11"><div class="pt">تمرین کلاس ۱۱ <span class="lvl hard">سخت</span></div>
+<b>از جزوه (سؤال):</b> «آیا عکس قضیه‌ی لاگرانژ صحیح است؟ ... مثلاً $|A_4|=12$ و $6\mid12$، اما هیچ زیرگروهی نداریم. چرا؟» اثبات کامل و مستقل بنویسید.
+<p class="hint">💡 ایده: شاخص ۲ ⇒ نرمال ⇒ اجتماع کلاس‌ها ⇒ $6=1+\dots$ با اندازه‌های ۳، ۴، ۴ ناممکن.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step"><b>فرض خلف:</b> $H\le A_4$ با $|H|=6$. آنگاه $[A_4:H]=12/6=2$، پس طبق تمرین ۱۰، $H\trianglelefteq A_4$.</div>
+<div class="step"><b>نرمال ⇒ اجتماع کلاس‌ها:</b> اگر $h\in H$ آنگاه برای هر $x$، $xhx^{-1}\in H$؛ پس $H$ با هر عضو کل کلاس آن را دارد و $H$ اجتماعی از کلاس‌های تزویج کامل است که شامل $\{e\}$ است.</div>
+<div class="step"><b>شمارش:</b> اندازه‌ی کلاس‌ها ۱، ۳، ۴، ۴ است. باید $6=1+(\text{sum of some of } 3,4,4)$، یعنی جمع چند تا از $\{3,4,4\}$ برابر ۵ شود. جمع‌های ممکن: ۰، ۳، ۴، ۷، ۸، ۱۱. هیچ‌کدام ۵ نیست. تناقض.</div>
+<div class="step"><b>(راه جزوه):</b> معادلاً، طبق گزاره‌ی ۵ تنها زیرگروه‌های نرمال $A_4$ عبارت‌اند از $\{e\}$، $N$ و $A_4$ با مرتبه‌های ۱، ۴، ۱۲؛ ۶ در میان آن‌ها نیست.</div>
+<div class="step"><b>نتیجه:</b> $A_4$ زیرگروه از مرتبه‌ی ۶ ندارد؛ پس از $d\mid|G|$ نمی‌توان وجود زیرگروهی از مرتبه‌ی $d$ را نتیجه گرفت. (برای $d$ اول، کوشی وجود را تضمین می‌کند.) <span class="qed">∎</span></div>
+</div></div></details>
+</div>
+
+<div class="problem" id="p12"><div class="pt">مسئله ۱۲ (امتحانی) <span class="lvl mid">متوسط</span></div>
+مرکزساز هر عضو $D_4$ را پیدا کنید و از آن دوباره $Z(D_4)$ را بدست آورید. (این همان تمرین ۱۳ فصل ۴ کتاب برای $D_8$ است.)
+<p class="hint">💡 ایده: از $\sigma^j\cdot\sigma^i\tau=\sigma^{i+j}\tau$، $\sigma^i\tau\cdot\sigma^j=\sigma^{i-j}\tau$ و $\sigma^i\tau\cdot\sigma^j\tau=\sigma^{i-j}$ استفاده کن.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step"><b>چرخش با بازتاب:</b> $\sigma^j$ و $\sigma^i\tau$ جابه‌جا می‌شوند ⇔ $\sigma^{i+j}\tau=\sigma^{i-j}\tau$ ⇔ $\sigma^{2j}=e$ ⇔ $4\mid2j$ ⇔ $j\in\{0,2\}$ (به پیمانه‌ی ۴).</div>
+<div class="step"><b>بازتاب با بازتاب:</b> $\sigma^i\tau\sigma^j\tau=\sigma^{i}\sigma^{-j}\tau\tau=\sigma^{i-j}$ و به همین ترتیب $\sigma^j\tau\sigma^i\tau=\sigma^{j-i}$. برابرند ⇔ $\sigma^{2(i-j)}=e$ ⇔ $i\equiv j\pmod 2$.</div>
+<div class="step"><b>مرکزسازها:</b> $C(e)=C(\sigma^2)=D_4$؛ $C(\sigma)=C(\sigma^3)=\langle\sigma\rangle=\{e,\sigma,\sigma^2,\sigma^3\}$؛ $C(\tau)=C(\sigma^2\tau)=\{e,\sigma^2,\tau,\sigma^2\tau\}$؛ $C(\sigma\tau)=C(\sigma^3\tau)=\{e,\sigma^2,\sigma\tau,\sigma^3\tau\}$. (همه مرتبه‌ی ۸ یا ۴ دارند و ۸ را می‌شمارند ✓.)</div>
+<div class="step"><b>مرکز:</b> $Z(D_4)=\bigcap_x C(x)=\{e,\sigma^2\}$، مطابق قضیه ۱ با $n=4$: $\sigma^{n/2}=\sigma^2$. <span class="qed">∎</span></div>
+</div></div></details>
+</div>
+</section>
+
+<!-- ============ 11 ============ -->
+<section id="s11"><h2><span class="num">۱۱</span> دام‌های رایج</h2>
+<div class="box warn"><div class="bt">⚠️ اشتباه‌های متداول</div>
+<ul>
+<li><b>ترتیب ضرب:</b> در این درس $\alpha\beta$ یعنی اول $\beta$ بعد $\alpha$. با ترتیب برعکس، $(1\,2)(2\,3)$ به جای $(1\,2\,3)$ می‌شود $(1\,3\,2)$.</li>
+<li><b>طول دور و زوجیت برعکس‌اند:</b> دور به طول ۳ <b>زوج</b> است (۲ ترانهش)، نه فرد. فرمول: $\varepsilon=(-1)^{m-1}$.</li>
+<li><b>«تعداد ترانهش‌ها یکتاست»</b> غلط است؛ فقط زوجیت آن یکتاست.</li>
+<li><b>کلاس در $S_4$ ≠ کلاس در $A_4$:</b> هم‌ساختار بودن دوری در $S_n$ یعنی مزدوج بودن در $S_n$، ولی در $A_n$ ممکن است یک کلاس دو تکه شود ($\alpha$ و $\alpha^2$ در $A_4$).</li>
+<li><b>عکس لاگرانژ:</b> «$d\mid|G|$ ⇒ زیرگروه مرتبه‌ی $d$» در حالت کلی غلط است ($A_4$، $d=6$)؛ فقط برای $d$ اول (کوشی) تضمین شده.</li>
+<li><b>نمادگذاری $D_n$:</b> در جزوه $|D_n|=2n$، در کتاب $D_{2n}$ با همان معنا. $D_4$ جزوه = $D_8$ کتاب. «$Z(D_4)$» را با فرمول قضیه ۱ و $n=4$ حساب کن، نه $n=8$.</li>
+<li><b>فراموش کردن $n\ge3$</b> در قضیه‌ی مرکز $D_n$ و $n\ge2$ در پوشایی $\varepsilon$.</li>
+<li><b>در لم $\alpha(P)=-P$</b> فقط عامل‌ها را با $i&lt;j$ بنویس؛ اگر بعضی عامل‌ها را با ترتیب دلخواه بنویسی علامت‌ها به هم می‌ریزد.</li>
+</ul></div>
+</section>
+
+<!-- ============ 12 ============ -->
+<section id="s12"><h2><span class="num">۱۲</span> تمرین تشریحی</h2>
+<p>این تمرین‌ها تکمیلی‌اند (کتاب فصل جداگانه‌ای درباره‌ی $A_n$ ندارد؛ تمرین ۱ از تمرین ۱۳ فصل ۴ کتاب گرفته شده).</p>
+
+<div class="problem"><div class="pt">تمرین ۱ (کتاب، فصل ۴، تمرین ۱۳)</div>
+مرکزساز تمام اعضا و نیز مرکز گروه‌های $D_8$ (نماد کتاب؛ همان $D_4$ جزوه)، $Q_8$ و $S_3$ را به‌دست آورید.
+<details><summary>راهنما</summary><div class="inner">$D_8$ در مسئله ۱۲ حل شد. برای $Q_8$ از $ij=k=-ji$ و دوری بودن $\langle i\rangle$ استفاده کن؛ برای $S_3$ از $S_3\cong D_3$ و قضیه ۱.</div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+<p><b>$D_8$:</b> مسئله ۱۲: $Z=\{e,\sigma^2\}$ (در نماد کتاب $\{R_0,R_\pi\}$).</p>
+<p><b>$Q_8=\{\pm1,\pm i,\pm j,\pm k\}$:</b> $\pm1$ با همه جابه‌جا می‌شوند، پس $C(\pm1)=Q_8$. $C(i)\supseteq\langle i\rangle=\{\pm1,\pm i\}$ (مرتبه‌ی ۴). $j\notin C(i)$ چون $ij=k\ne-k=ji$؛ پس $C(i)\ne Q_8$، و چون $|C(i)|$ بین ۴ و ۸ و عادکننده‌ی ۸ است، $C(i)=\{\pm1,\pm i\}=C(-i)$. به همین ترتیب $C(\pm j)=\{\pm1,\pm j\}$، $C(\pm k)=\{\pm1,\pm k\}$. مرکز: $Z(Q_8)=\{\pm1\}$.</p>
+<p><b>$S_3$:</b> $C(e)=S_3$؛ $C((1\,2\,3))=C((1\,3\,2))=A_3$ (شامل $\langle(1\,2\,3)\rangle$ با مرتبه‌ی ۳ و نه کل $S_3$ چون $(1\,2)(1\,2\,3)=(2\,3)\ne(1\,3)=(1\,2\,3)(1\,2)$)؛ $C((1\,2))=\{e,(1\,2)\}$ و به همین ترتیب برای دو ترانهش دیگر (مرتبه‌ی مرکزساز ۲ یا ۶ است و $(1\,2)$ با $(1\,2\,3)$ جابه‌جا نمی‌شود). $Z(S_3)=\{e\}$، مطابق قضیه ۱ با $n=3$ فرد.</p>
+</div></details>
+</div>
+
+<div class="problem"><div class="pt">تمرین ۲</div>
+ثابت کنید برای هر $\alpha,\beta\in S_n$: $\varepsilon(\alpha^{-1})=\varepsilon(\alpha)$ و $\varepsilon(\beta\alpha\beta^{-1})=\varepsilon(\alpha)$. نتیجه بگیرید مزدوج یک جایگشت زوج، زوج است (راه دیگری برای $A_n\trianglelefteq S_n$).
+<details><summary>راهنما</summary><div class="inner">$\varepsilon$ همریختی به گروه آبلی $\{\pm1\}$ است و $(\pm1)^{-1}=\pm1$.</div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+<p>$\varepsilon(\alpha)\varepsilon(\alpha^{-1})=\varepsilon(\alpha\alpha^{-1})=\varepsilon(e)=1$، پس $\varepsilon(\alpha^{-1})=\varepsilon(\alpha)^{-1}=\varepsilon(\alpha)$ (چون $1^{-1}=1$ و $(-1)^{-1}=-1$).
+<br>$\varepsilon(\beta\alpha\beta^{-1})=\varepsilon(\beta)\varepsilon(\alpha)\varepsilon(\beta^{-1})=\varepsilon(\beta)\varepsilon(\beta)\varepsilon(\alpha)=\varepsilon(\beta)^2\varepsilon(\alpha)=\varepsilon(\alpha)$ (ضرب در $\{\pm1\}$ جابه‌جایی است و $(\pm1)^2=1$).
+<br>پس اگر $\alpha\in A_n$، $\beta\alpha\beta^{-1}\in A_n$ برای هر $\beta\in S_n$؛ یعنی $\beta A_n\beta^{-1}\subseteq A_n$ و $A_n\trianglelefteq S_n$.</p>
+</div></details>
+</div>
+
+<div class="problem"><div class="pt">تمرین ۳</div>
+برای $n\ge2$ بدون استفاده از قضیه‌ی اول یکریختی، با یک تناظر یک‌به‌یک نشان دهید تعداد جایگشت‌های زوج و فرد در $S_n$ برابر است.
+<details><summary>راهنما</summary><div class="inner">نگاشت $f(\alpha)=(1\,2)\alpha$ را از $A_n$ به مجموعه‌ی جایگشت‌های فرد در نظر بگیر.</div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+<p>$O_n$ را مجموعه‌ی جایگشت‌های فرد بگیر. اگر $\alpha\in A_n$، $\varepsilon((1\,2)\alpha)=-1\cdot1=-1$ پس $f(\alpha)=(1\,2)\alpha\in O_n$.
+<b>یک‌به‌یک:</b> $(1\,2)\alpha=(1\,2)\beta\Rightarrow\alpha=\beta$ (حذف از چپ).
+<b>پوشا:</b> اگر $\gamma\in O_n$، $\alpha=(1\,2)\gamma$ زوج است و $f(\alpha)=(1\,2)(1\,2)\gamma=\gamma$.
+پس $|A_n|=|O_n|$ و چون $|A_n|+|O_n|=n!$، $|A_n|=\frac{n!}{2}$. (در واقع $O_n=(1\,2)A_n$ هم‌دسته‌ی دیگر $A_n$ است.)</p>
+</div></details>
+</div>
+
+<div class="problem"><div class="pt">تمرین ۴</div>
+فرض کنید $H\le S_n$ و $H$ دست‌کم یک جایگشت فرد داشته باشد. ثابت کنید دقیقاً نیمی از اعضای $H$ زوج‌اند، یعنی $[H:H\cap A_n]=2$. نتیجه بگیرید هر زیرگروه از مرتبه‌ی فرد در $S_n$ داخل $A_n$ است.
+<details><summary>راهنما</summary><div class="inner">$\varepsilon$ را به $H$ محدود کن: همریختی $\varepsilon|_H:H\to\{\pm1\}$ با هسته‌ی $H\cap A_n$.</div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+<p>$\psi=\varepsilon|_H:H\to\{\pm1\}$ همریختی است (تحدید همریختی). $\ker\psi=\{h\in H:\varepsilon(h)=1\}=H\cap A_n$. چون $H$ یک جایگشت فرد دارد و $\psi(e)=1$، $\psi$ پوشاست. طبق قضیه‌ی اول یکریختی $H/(H\cap A_n)\cong\{\pm1\}$ پس $[H:H\cap A_n]=2$ و $|H\cap A_n|=\frac{|H|}{2}$.
+<br><b>نتیجه:</b> اگر $|H|$ فرد باشد و $H\not\subseteq A_n$، آنگاه $2\mid|H|$؛ تناقض. پس $H\subseteq A_n$.</p>
+</div></details>
+</div>
+
+<div class="problem"><div class="pt">تمرین ۵</div>
+برای $n\ge3$ ثابت کنید هر عضو $A_n$ حاصل‌ضرب دورهای به طول ۳ است.
+<details><summary>راهنما</summary><div class="inner">عضو $A_n$ ضرب تعدادی زوج ترانهش است؛ ترانهش‌ها را دوتا‌دوتا جفت کن و دو حالت را بررسی کن: دو ترانهش با یک عضو مشترک، و دو ترانهش مجزا.</div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+<p>$\alpha\in A_n$ را به صورت $\tau_1\tau_2\cdots\tau_{2k}$ بنویس و آن را $(\tau_1\tau_2)(\tau_3\tau_4)\cdots$ گروه‌بندی کن. کافی است هر حاصل‌ضرب دو ترانهش، ضرب دورهای به طول ۳ باشد:</p>
+<ul>
+<li>اگر یکی باشند: $(a\,b)(a\,b)=e$ (ضرب تهی، یا $e=(1\,2\,3)^3$).</li>
+<li>یک عضو مشترک: $(a\,b)(b\,c)=(a\,b\,c)$ (طبق تمرین کلاس ۲).</li>
+<li>مجزا: $(a\,b)(c\,d)=(a\,b)(b\,c)(b\,c)(c\,d)=(a\,b\,c)(b\,c\,d)$.</li>
+</ul>
+<p>پس $\alpha$ ضرب دورهای به طول ۳ است. (برعکس، هر دور به طول ۳ زوج است، پس $A_n$ دقیقاً زیرگروه تولیدشده توسط دورهای به طول ۳ است.) مثال: $a=(1\,2)(3\,4)=(1\,2\,3)(2\,3\,4)$؛ بررسی: $1\to1\to2$، $2\to3\to1$، $3\to4\to4$، $4\to2\to3$؛ یعنی $(1\,2)(3\,4)$ ✓.</p>
+</div></details>
+</div>
+</section>
+
+<!-- ============ 13 ============ -->
+<section id="s13"><h2><span class="num">۱۳</span> خلاصه</h2>
+<div class="box recap"><div class="bt">📌 آنچه باید در ذهن بماند</div>
+<ul>
+<li><b>مرکز $D_n$ ($n\ge3$):</b> $\{e,\sigma^{n/2}\}$ اگر $n$ زوج، $\{e\}$ اگر $n$ فرد. کلید: $\sigma^i\tau$ با $\sigma$ جابه‌جا نمی‌شود و $\sigma^i\tau=\tau\sigma^i\iff\sigma^{2i}=e$.</li>
+<li><b>نمادگذاری:</b> جزوه $D_n$ (مرتبه‌ی $2n$)، کتاب $D_{2n}$.</li>
+<li><b>ترانهش‌ها:</b> $(a_1\cdots a_m)=(a_1\,a_2)(a_2\,a_3)\cdots(a_{m-1}\,a_m)=(a_1\,a_m)\cdots(a_1\,a_2)$؛ نگارش و تعداد یکتا نیستند.</li>
+<li><b>یکتایی زوجیت:</b> با $P=\prod_{i&lt;j}(x_i-x_j)$: هر ترانهش $P\mapsto-P$، پس $(-1)^rP=(-1)^sP$ و $r\equiv s\pmod2$.</li>
+<li><b>$A_n$:</b> جایگشت‌های زوج $=\ker\varepsilon$؛ $A_n\trianglelefteq S_n$، $[S_n:A_n]=2$، $|A_n|=\frac{n!}{2}$. دور به طول $m$ زوج ⇔ $m$ فرد.</li>
+<li><b>$A_4$:</b> ۱۲ عضو؛ کلاس‌ها با اندازه‌های ۱، ۴، ۴، ۳؛ تنها زیرگروه نرمال سره‌ی نابدیهی $N\cong K_4$.</li>
+<li><b>عکس لاگرانژ غلط است:</b> $A_4$ زیرگروه از مرتبه‌ی ۶ ندارد (شاخص ۲ ⇒ نرمال). برای $d$ اول، کوشی وجود را تضمین می‌کند.</li>
+</ul></div>
+<dl class="vocab">
+<dt>گروه دووجهی</dt><dd>dihedral group $D_n$ — تقارن‌های $n$ضلعی منتظم، $2n$ عضو.</dd>
+<dt>مرکز</dt><dd>center $Z(G)$ — اعضایی که با همه جابه‌جا می‌شوند.</dd>
+<dt>ترانهش</dt><dd>transposition — دور به طول ۲؛ جابه‌جایی دو نقطه.</dd>
+<dt>دور</dt><dd>cycle — $(a_1\,a_2\cdots a_m)$؛ هر $a_t$ به بعدی و آخری به اولی.</dd>
+<dt>جایگشت زوج / فرد</dt><dd>even / odd permutation — ضرب تعداد زوج / فرد ترانهش.</dd>
+<dt>زوجیت</dt><dd>parity — زوج یا فرد بودن؛ برای جایگشت یکتاست.</dd>
+<dt>همریختی علامت</dt><dd>sign homomorphism $\varepsilon$ — $S_n\to\{\pm1\}$.</dd>
+<dt>گروه متناوب</dt><dd>alternating group $A_n$ — جایگشت‌های زوج؛ $\frac{n!}{2}$ عضو.</dd>
+<dt>وارونگی</dt><dd>inversion — جفت $i&lt;j$ با $\alpha(i)&gt;\alpha(j)$.</dd>
+<dt>گروه کلاین</dt><dd>Klein four-group $K_4$ — گروه ۴عضوی که همه‌ی اعضای نابدیهی‌اش مرتبه‌ی ۲ دارند.</dd>
+<dt>کلاس تزویج</dt><dd>conjugacy class — همه‌ی $xax^{-1}$ها.</dd>
+<dt>عکس قضیه‌ی لاگرانژ</dt><dd>converse of Lagrange — در حالت کلی غلط است.</dd>
+</dl>
+</section>
+</main>
+<script>
+window.PAGE_INIT=function(){
+ /* ---------- Z(D_n) widget ---------- */
+ const dn=document.getElementById('dn'),dout=document.getElementById('dnout'),dpoly=document.getElementById('dnpoly');
+ function lab(k,f,n){k=((k%n)+n)%n;let s=k===0?'':(k===1?'σ':'σ^'+k);if(f)s+='τ';return s||'e'}
+ function mulD(a,b,n){return [((a[0]+(a[1]?-b[0]:b[0]))%n+n)%n,(a[1]+b[1])%2]}
+ function showD(){let n=Math.max(3,Math.min(12,parseInt(dn.value)||3));
+  const els=[];for(let f=0;f<2;f++)for(let k=0;k<n;k++)els.push([k,f]);
+  const Z=els.filter(x=>els.every(y=>{const p=mulD(x,y,n),q=mulD(y,x,n);return p[0]===q[0]&&p[1]===q[1]}));
+  let s='|D_'+n+'| = '+(2*n)+'   (n '+(n%2?'odd':'even')+')\n';
+  s+='rotations : '+els.filter(x=>!x[1]).map(x=>lab(x[0],0,n)).join(', ')+'\n';
+  s+='reflections: '+els.filter(x=>x[1]).map(x=>lab(x[0],1,n)).join(', ')+'\n';
+  s+='Z(D_'+n+') = { '+Z.map(x=>lab(x[0],x[1],n)).join(', ')+' }';
+  if(n%2===0)s+='   ← σ^'+(n/2)+' = half-turn';
+  dout.textContent=s;
+  ALG.polygon(dpoly,n,{axis:0,size:180});}
+ dn.addEventListener('input',showD);showD();
+
+ /* ---------- permutation lab ---------- */
+ const pin=document.getElementById('pin'),pout=document.getElementById('pout');
+ function perm(){const a=pin.value.trim().split(/[\s,]+/).map(Number);const n=a.length;
+  const ok=n>=1&&n<=12&&a.every(x=>Number.isInteger(x)&&x>=1&&x<=n)&&new Set(a).size===n;
+  if(!ok){pout.textContent='Enter a permutation of 1..n (n ≤ 12), e.g. 3 5 1 4 2 6';return}
+  const seen=new Array(n+1).fill(false),cycles=[];
+  for(let i=1;i<=n;i++){if(seen[i])continue;const c=[];let j=i;while(!seen[j]){seen[j]=true;c.push(j);j=a[j-1]}if(c.length>1)cycles.push(c)}
+  const trans=[];cycles.forEach(c=>{for(let t=0;t<c.length-1;t++)trans.push('('+c[t]+' '+c[t+1]+')')});
+  let inv=0;const flips=[];for(let i=1;i<=n;i++)for(let j=i+1;j<=n;j++)if(a[i-1]>a[j-1]){inv++;if(flips.length<8)flips.push('(x'+i+'-x'+j+')')}
+  let s='cycles      : '+(cycles.length?cycles.map(c=>'('+c.join(' ')+')').join(''):'e')+'\n';
+  s+='transpositions: '+(trans.length?trans.join(''):'(none: identity)')+'   → r = '+trans.length+'\n';
+  s+='factors of P that flip sign (inversions): '+inv+(flips.length?'   e.g. '+flips.join(' ')+(inv>flips.length?' …':''):'')+'\n';
+  s+='α(P) = '+(inv%2?'-P':'+P')+'   →  ε(α) = '+(trans.length%2?'-1 (odd)':'+1 (even)')+'   [r and inversions have same parity: '+((trans.length-inv)%2===0?'yes':'NO')+']';
+  pout.textContent=s;}
+ document.getElementById('pgo').addEventListener('click',perm);pin.addEventListener('change',perm);perm();
+
+ /* ---------- A4 / S4 conjugacy ---------- */
+ function cyc(p){const n=p.length,seen=new Array(n).fill(false);let s='';for(let i=0;i<n;i++){if(seen[i]||p[i]===i){seen[i]=true;continue}let c=[],j=i;while(!seen[j]){seen[j]=true;c.push(j+1);j=p[j]}s+='('+c.join(' ')+')'}return s||'e'}
+ function sgn(p){let s=1;for(let i=0;i<p.length;i++)for(let j=i+1;j<p.length;j++)if(p[i]>p[j])s=-s;return s}
+ function perms(arr){if(arr.length<=1)return[arr];const r=[];arr.forEach((x,i)=>perms(arr.slice(0,i).concat(arr.slice(i+1))).forEach(q=>r.push([x].concat(q))));return r}
+ const S4=perms([0,1,2,3]),A4=S4.filter(p=>sgn(p)===1);
+ const comp=(x,y)=>y.map(i=>x[i]),inv=p=>{const r=[];p.forEach((v,i)=>r[v]=i);return r};
+ const names={'(1 2 3)':'α','(1 3 4)':'β','(1 4 2)':'γ','(2 4 3)':'δ','(1 3 2)':'α²','(1 4 3)':'β²','(1 2 4)':'γ²','(2 3 4)':'δ²','(1 2)(3 4)':'a','(1 4)(2 3)':'b','(1 3)(2 4)':'c','e':'e'};
+ const nm=p=>{const c=cyc(p);return (names[c]?names[c]+' = ':'')+c};
+ const sel=document.getElementById('a4x'),aout=document.getElementById('a4out');
+ A4.forEach((p,i)=>{const o=document.createElement('option');o.value=i;o.textContent=nm(p);sel.appendChild(o)});
+ function showA(){const x=A4[+sel.value];
+  const cls=G=>{const m=new Map();G.forEach(g=>{const y=comp(comp(g,x),inv(g));m.set(cyc(y),y)});return [...m.values()]};
+  const cA=cls(A4),cS=cls(S4);
+  aout.textContent='x = '+nm(x)+'\nclass in A4 ('+cA.length+'): '+cA.map(nm).join(' , ')+'\nclass in S4 ('+cS.length+'): '+cS.map(p=>cyc(p)).join(' , ')+'\n|C_A4(x)| = 12/'+cA.length+' = '+(12/cA.length);}
+ sel.addEventListener('change',showA);sel.value=String(A4.findIndex(p=>cyc(p)==='(1 2 3)'));showA();
+
+ /* ---------- Cayley table of N ---------- */
+ const L=['e','a','b','c'];ALG.cayley(document.getElementById('ncay'),L,(i,j)=>i===0?j:j===0?i:i===j?0:6-i-j,{e:0,sym:'·'});
+};
+</script>
+</body></html>

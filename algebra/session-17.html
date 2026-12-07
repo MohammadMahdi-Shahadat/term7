@@ -1,0 +1,736 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>جلسه 17 · تجزیه‌ی دوری، تزویج در Sₙ و گروه‌های دووجهی</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css"><link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/katex/katex.min.js"></script><script defer src="assets/katex/auto-render.min.js"></script><script defer src="assets/app.js"></script>
+</head>
+<body data-session="17">
+<main>
+<section class="hero">
+  <div class="kicker">جلسه‌ی ۱۷ کلاس · جزوه‌ی ۱۷</div>
+  <h1>تجزیه‌ی دوری، تزویج در Sₙ و گروه‌های دووجهی</h1>
+  <p class="lead">هر جایگشت، هر قدر هم درهم به نظر برسد، در واقع چند «حلقه‌ی چرخش» جدا از هم است؛ و این تجزیه یکتاست. وقتی این را بدانیم، یک سؤال سخت («کِی دو جایگشت مزدوج‌اند؟») جواب بسیار ساده‌ای پیدا می‌کند: <b>وقتی شکل حلقه‌هایشان یکی باشد</b>. پس تعداد کلاس‌های تزویج $S_n$ همان تعداد راه‌های نوشتن $n$ به صورت جمع است. در نیمه‌ی دوم جلسه به هندسه می‌رویم: «تقارن‌های» یک شکل را گروه می‌کنیم و گروه دووجهی $D_n$، یعنی گروه تقارن‌های $n$ضلعی منتظم، را با دو عضو $\sigma$ (چرخش) و $\tau$ (بازتاب) و سه رابطه‌ی ساده کاملاً می‌شناسیم.</p>
+  <div class="meta"><span>⏱ زمان پیشنهادی: ۱۵۰ دقیقه</span><span>📒 منبع: جزوه‌ی جلسه‌ی ۱۷ کلاس دکتر پورنکی (+ فصل ۲ و ۷ کتاب)</span></div>
+  <div class="goals"><b>بعد از این جلسه باید بتوانی:</b><ul>
+    <li>هر جایگشت را به حاصل‌ضرب دورهای مجزا تجزیه کنی و وجود و یکتایی این تجزیه را ثابت کنی.</li>
+    <li>ساختمان دوری را بنویسی و ثابت کنی دو جایگشت در $S_n$ مزدوج‌اند اگر و تنها اگر ساختمان دوری یکسان داشته باشند؛ و جایگشت $\alpha$ با $\alpha\sigma\alpha^{-1}=\tau$ را واقعاً بسازی.</li>
+    <li>کلاس‌های تزویج $S_n$ را با افرازهای $n$ بشماری.</li>
+    <li>ثابت کنی تقارن‌های یک شکل زیرگروه $S_X$ است و $|D_n|=2n$.</li>
+    <li>با رابطه‌های $\sigma^n=e$، $\tau^2=e$، $\tau\sigma=\sigma^{-1}\tau$ در $D_n$ سریع حساب کنی، مرکز $D_n$ را پیدا کنی و مثال نقض «تعدی‌ناپذیری نرمال بودن» را بسازی.</li>
+  </ul></div>
+  <nav class="toc"></nav>
+</section>
+
+<!-- ============ 1 ============ -->
+<section id="s1"><h2><span class="num">۱</span> شهود: صندلی‌های موزیکال</h2>
+<div class="box story"><div class="bt">🪑 بازی جابه‌جایی صندلی‌ها</div>
+۹ نفر روی ۹ صندلی شماره‌دار نشسته‌اند. معلم کارتی نشان می‌دهد که روی آن نوشته «هر کس روی صندلی $1$ است برود روی صندلی $6$، هر کس روی $2$ است برود روی $7$، …». این کارت یک <b>جایگشت</b> است.
+<br>حالا اگر دنبال یک نفر را بگیری، مثلاً کسی که روی صندلی $1$ است، می‌بینی به $6$ می‌رود؛ کسی که روی $6$ بود به $3$ می‌رود؛ کسی که روی $3$ بود به $1$ برمی‌گردد. یک <b>حلقه</b> بسته شد: $1\to6\to3\to1$. بقیه‌ی آدم‌ها هم در حلقه‌های دیگری می‌چرخند که با این حلقه هیچ کاری ندارند. پس کل کارت در واقع چند حلقه‌ی جدا از هم است که هم‌زمان می‌چرخند.
+<br><br>این دقیقاً حرف اولین قضیه‌ی این جلسه است: <b>هر جایگشت = حاصل‌ضرب چند دور مجزا</b>. و اگر دو کارت «همان شکل حلقه‌ها» را داشته باشند (مثلاً هر دو یک حلقه‌ی سه‌تایی، یک دوتایی و …)، یکی از دیگری فقط با «عوض کردن شماره‌ی صندلی‌ها» به دست می‌آید؛ این همان <b>تزویج</b> است.
+</div>
+<figure class="fig">
+<svg viewBox="0 0 340 170" width="100%" style="max-width:360px" role="img" aria-label="تجزیه‌ی جایگشت مثال به دورها">
+<defs><marker id="m1" viewBox="0 0 10 10" refX="24" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--teal)"/></marker>
+<marker id="m2" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--teal)"/></marker></defs>
+<rect x="246" y="18" width="88" height="120" rx="14" fill="var(--teal)" opacity=".10"/>
+<rect x="178" y="18" width="62" height="120" rx="14" fill="var(--amber)" opacity=".14"/>
+<rect x="84" y="18" width="88" height="120" rx="14" fill="var(--rose)" opacity=".12"/>
+<rect x="18" y="18" width="60" height="120" rx="14" fill="var(--sky)" opacity=".12"/>
+<line x1="290" y1="45" x2="318" y2="110" stroke="var(--teal)" stroke-width="2" marker-end="url(#m1)"/>
+<line x1="318" y1="110" x2="262" y2="110" stroke="var(--teal)" stroke-width="2" marker-end="url(#m1)"/>
+<line x1="262" y1="110" x2="290" y2="45" stroke="var(--teal)" stroke-width="2" marker-end="url(#m1)"/>
+<path d="M199,58 Q186,78 199,98" fill="none" stroke="var(--teal)" stroke-width="2" marker-end="url(#m2)"/>
+<path d="M219,98 Q232,78 219,58" fill="none" stroke="var(--teal)" stroke-width="2" marker-end="url(#m2)"/>
+<line x1="128" y1="45" x2="156" y2="110" stroke="var(--teal)" stroke-width="2" marker-end="url(#m1)"/>
+<line x1="156" y1="110" x2="100" y2="110" stroke="var(--teal)" stroke-width="2" marker-end="url(#m1)"/>
+<line x1="100" y1="110" x2="128" y2="45" stroke="var(--teal)" stroke-width="2" marker-end="url(#m1)"/>
+<path d="M40,66 C22,40 66,40 52,64" fill="none" stroke="var(--teal)" stroke-width="2" marker-end="url(#m2)"/>
+<g font-size="13" text-anchor="middle">
+<circle cx="290" cy="45" r="13" fill="var(--paper)" stroke="var(--accent)" stroke-width="2"/><text x="290" y="50" fill="var(--ink)">1</text>
+<circle cx="318" cy="110" r="13" fill="var(--paper)" stroke="var(--accent)" stroke-width="2"/><text x="318" y="115" fill="var(--ink)">6</text>
+<circle cx="262" cy="110" r="13" fill="var(--paper)" stroke="var(--accent)" stroke-width="2"/><text x="262" y="115" fill="var(--ink)">3</text>
+<circle cx="209" cy="45" r="13" fill="var(--paper)" stroke="var(--accent)" stroke-width="2"/><text x="209" y="50" fill="var(--ink)">2</text>
+<circle cx="209" cy="110" r="13" fill="var(--paper)" stroke="var(--accent)" stroke-width="2"/><text x="209" y="115" fill="var(--ink)">7</text>
+<circle cx="128" cy="45" r="13" fill="var(--paper)" stroke="var(--accent)" stroke-width="2"/><text x="128" y="50" fill="var(--ink)">4</text>
+<circle cx="156" cy="110" r="13" fill="var(--paper)" stroke="var(--accent)" stroke-width="2"/><text x="156" y="115" fill="var(--ink)">5</text>
+<circle cx="100" cy="110" r="13" fill="var(--paper)" stroke="var(--accent)" stroke-width="2"/><text x="100" y="115" fill="var(--ink)">8</text>
+<circle cx="48" cy="80" r="13" fill="var(--paper)" stroke="var(--accent)" stroke-width="2"/><text x="48" y="85" fill="var(--ink)">9</text>
+<text x="290" y="158" fill="var(--teal)">(1 6 3)</text><text x="209" y="158" fill="var(--amber)">(2 7)</text><text x="128" y="158" fill="var(--rose)">(4 5 8)</text><text x="48" y="158" fill="var(--sky)">(9)</text>
+</g>
+</svg>
+<figcaption>شکل ۱ — جایگشت مثال جزوه: هر عدد با یک پیکان به تصویرش وصل شده. نمودار خودبه‌خود به چهار «حلقه»ی جدا از هم می‌شکند؛ این حلقه‌ها همان دورهای تجزیه‌ی دوری‌اند.</figcaption>
+</figure>
+<div class="box idea"><div class="bt">🧭 نقشه‌ی جلسه (به ترتیب جزوه)</div>
+<ol>
+<li><b>قضیه‌ی تجزیه‌ی دوری</b>: وجود (با استقرا) و یکتایی.</li>
+<li><b>ساختمان دوری</b> و قضیه‌ی «مزدوج $\iff$ ساختمان دوری یکسان»؛ نتیجه: تعداد کلاس‌های تزویج $S_n$ = تعداد افرازهای $n$.</li>
+<li><b>تقارن‌ها</b> (طولپاها): $T_X\le S_X$.</li>
+<li><b>گروه دووجهی</b> $D_n$: $|D_n|=2n$، $D_3=S_3$، شناسایی $D_4$ و $D_4\not\cong Q_8$.</li>
+<li>اعضای $D_n$: $n$ دوران و $n$ بازتاب، $\sigma^i\tau_1=\tau_{i+1}$، سه رابطه‌ی مهم و نکته‌ی محاسباتی $\tau\sigma^k=\sigma^{-k}\tau$.</li>
+<li>تمرین‌های جزوه (همه در بخش ۸ کامل حل شده‌اند).</li>
+</ol></div>
+<div class="box warn"><div class="bt">⚠️ دو قرارداد</div>
+<ul>
+<li><b>ترتیب ضرب:</b> مثل جزوه، $\sigma\tau$ یعنی ترکیب تابع‌ها: <b>اول $\tau$ بعد $\sigma$</b>؛ یعنی $(\sigma\tau)(i)=\sigma(\tau(i))$.</li>
+<li><b>نام گروه دووجهی:</b> جزوه گروه تقارن‌های $n$ضلعی را $D_n$ می‌نامد (با $2n$ عضو). کتاب گروه تقارن‌های مربع را $D_8$ نامیده (اندیس = تعداد اعضا). پس «$D_4$ جزوه» همان «$D_8$ کتاب» است. در این صفحه نماد جزوه را به کار می‌بریم.</li>
+</ul></div>
+</section>
+
+<!-- ============ 2 ============ -->
+<section id="s2"><h2><span class="num">۲</span> قضیه‌ی تجزیه‌ی دوری</h2>
+<p>یادآوری از جلسه‌ی قبل: دور $(a_1\,a_2\,\dots\,a_k)$ جایگشتی است که $a_1\mapsto a_2\mapsto\cdots\mapsto a_k\mapsto a_1$ و بقیه‌ی اعداد را ثابت نگه می‌دارد؛ $k$ را <b>طول</b> دور می‌گوییم. دو دور <b>مجزا</b>اند اگر هیچ عدد مشترکی را جابه‌جا نکنند؛ دورهای مجزا با هم <b>جابه‌جا می‌شوند</b>.</p>
+<div class="box thm"><div class="bt">📗 قضیه (تجزیه‌ی دوری)</div>
+هر $\sigma\in S_n$ را می‌توان به صورت حاصل‌ضرب دورهای <b>دوبه‌دو مجزا</b> نوشت؛ و این تجزیه، صرف‌نظر از ترتیب دورها و صرف‌نظر از افزودن یا کاستن دورهای به طول $1$، <b>یکتا</b>ست. (این را <b>تجزیه‌ی دوری</b> $\sigma$ می‌نامیم.)
+</div>
+<p><b>یعنی چه؟</b> «صرف‌نظر از ترتیب» چون دورهای مجزا جابه‌جا می‌شوند، پس $(2\,7)(1\,6\,3)$ و $(1\,6\,3)(2\,7)$ یک چیزند. «صرف‌نظر از دورهای به طول ۱» چون $(9)$ همان همانی است و نوشتن یا ننوشتنش چیزی را عوض نمی‌کند.</p>
+<div class="box ex"><div class="bt">✏️ مثال جزوه</div>
+$$\sigma=\begin{pmatrix}1&2&3&4&5&6&7&8&9\\ 6&7&1&5&8&3&2&4&9\end{pmatrix}=(1\,6\,3)(2\,7)(4\,5\,8)(9).$$
+روش: از کوچک‌ترین عددی که هنوز در دوری نیامده شروع کن و دنبال تصویرها برو تا به عدد اول برگردی: $1\to6\to3\to1$؛ بعد $2\to7\to2$؛ بعد $4\to5\to8\to4$؛ بعد $9\to9$.
+</div>
+
+<div class="box thm"><div class="bt">📗 اثبات قضیه (به روش جزوه)</div>
+<details class="proof"><summary>اثبات وجود (استقرا روی $n$)</summary><div class="inner">
+<p>حکم را با استقرای قوی روی $n$ ثابت می‌کنیم (برای $n=1$ تنها جایگشت، همانی $=(1)$ است). فرض کنیم $\sigma\in S_n$.</p>
+<p><b>قدم ۱.</b> چون $S_n$ متناهی است، $\sigma$ مرتبه‌ی متناهی دارد، پس عددی مثل $m\ge1$ هست که $\sigma^m=e$ و در نتیجه $\sigma^m(1)=1$. فرض کنیم $t$ <b>کوچک‌ترین</b> عدد طبیعی باشد که $\sigma^t(1)=1$.</p>
+<p><b>قدم ۲.</b> اعداد $1,\sigma(1),\sigma^2(1),\dots,\sigma^{t-1}(1)$ دوبه‌دو متمایزند: اگر $\sigma^i(1)=\sigma^j(1)$ با $0\le i<j\le t-1$، با اثر دادن $\sigma^{-i}$ داریم $\sigma^{j-i}(1)=1$ که $0<j-i<t$؛ این با کمینه بودن $t$ تناقض دارد.</p>
+<p><b>قدم ۳.</b> مجموعه‌ی بقیه‌ی اعداد را $A$ می‌گیریم:
+$$A:=\{1,\dots,n\}\setminus\{1,\sigma(1),\dots,\sigma^{t-1}(1)\}.$$
+تحدید $\sigma$ به $A$، یعنی $\sigma|_A:A\to A$، یک دوسویی است (این همان «(؟)» جزوه است؛ اثبات کامل در <b>تمرین کلاس ۱</b>، بخش ۸).</p>
+<p><b>قدم ۴.</b> چون $|A|&lt;n$، طبق فرض استقرا $\sigma|_A$ حاصل‌ضرب دورهای مجزا روی اعضای $A$ است: $\sigma|_A=\gamma_1\cdots\gamma_r$ (اگر $A=\varnothing$ این حاصل‌ضرب خالی است).</p>
+<p><b>قدم ۵.</b> ادعا: $\sigma=(1\ \sigma(1)\ \cdots\ \sigma^{t-1}(1))\,\gamma_1\cdots\gamma_r$. دو طرف را روی هر $x$ مقایسه می‌کنیم:
+اگر $x=\sigma^i(1)$، دورهای $\gamma_j$ به $x$ دست نمی‌زنند و دور اول آن را به $\sigma^{i+1}(1)=\sigma(x)$ می‌برد (برای $i=t-1$ به $1=\sigma^t(1)$).
+اگر $x\in A$، حاصل‌ضرب $\gamma_1\cdots\gamma_r$ آن را به $\sigma|_A(x)=\sigma(x)\in A$ می‌برد و دور اول به آن دست نمی‌زند. پس دو طرف برابرند و دورها مجزا هستند. <span class="qed">∎</span></p>
+</div></details>
+<details class="proof"><summary>اثبات یکتایی</summary><div class="inner">
+<p>فرض کنیم $\sigma=\alpha_1\cdots\alpha_t=\beta_1\cdots\beta_s$ دو تجزیه به دورهای مجزای با طول بزرگ‌تر از ۱ باشند. عددی مثل $x$ را در نظر بگیر که $\alpha_i$ آن را جابه‌جا می‌کند. پس $\sigma(x)\ne x$، و چون $\beta$ها هم حاصل‌ضربشان $\sigma$ است، $x$ دقیقاً در یکی از $\beta_j$ها ظاهر می‌شود.</p>
+<p>ادعا می‌کنیم $\alpha_i=\beta_j$ (این «(؟)» دوم جزوه است؛ اثبات کامل در <b>تمرین کلاس ۲</b>). چون دورهای مجزا جابه‌جا می‌شوند، می‌توانیم $\alpha_i$ و $\beta_j$ را به ابتدای حاصل‌ضرب‌ها ببریم و از چپ حذف کنیم:
+$$\alpha_1\cdots\widehat{\alpha_i}\cdots\alpha_t=\beta_1\cdots\widehat{\beta_j}\cdots\beta_s$$
+(کلاه یعنی «حذف شده»). با تکرار این کار (استقرا روی $t$)، هر $\alpha$ با یک $\beta$ برابر می‌شود و تعدادشان هم برابر است؛ چون حاصل‌ضرب خالی برابر $e$ است و $e$ را نمی‌توان با دورهای نابدیهی مجزا نوشت (هر دور نابدیهی دست‌کم یک عدد را جابه‌جا می‌کند و دورهای دیگر به آن عدد دست نمی‌زنند). <span class="qed">∎</span></p>
+</div></details>
+</div>
+
+<div class="widget"><div class="wt">🔬 تجزیه‌گر جایگشت</div>
+<p>سطر دوم جایگشت را (تصویر $1,2,\dots,n$ به ترتیب، با فاصله) وارد کن.</p>
+<div class="ctl"><input id="pin" style="width:16em;direction:ltr" value="6 7 1 5 8 3 2 4 9"><button class="btn" id="pgo">تجزیه کن</button></div>
+<div class="out" id="pout"></div>
+</div>
+</section>
+
+<!-- ============ 3 ============ -->
+<section id="s3"><h2><span class="num">۳</span> ساختمان دوری و تزویج در $S_n$</h2>
+<div class="box def"><div class="bt">📘 تعریف (ساختمان دوری)</div>
+فرض کنیم $\sigma=\alpha_1\alpha_2\cdots\alpha_t$ یک تجزیه‌ی دوری $\sigma$ باشد به‌طوری که <b>اولاً</b> دورهای به طول ۱ هم نوشته شده‌اند (پس هر یک از $1,\dots,n$ دقیقاً در یک دور هست)، و <b>ثانیاً</b> اگر طول $\alpha_i$ را $n_i$ بنامیم، $n_1\le n_2\le\cdots\le n_t$. آنگاه $n=n_1+\cdots+n_t$ و بردار $(n_1,\dots,n_t)$ را <b>ساختمان دوری</b> $\sigma$ می‌نامیم.
+</div>
+<div class="box ex"><div class="bt">✏️ مثال</div>
+برای مثال قبل، $\sigma=(9)(2\,7)(1\,6\,3)(4\,5\,8)$، پس ساختمان دوری $\sigma$ برابر $(1,2,3,3)$ است و $1+2+3+3=9$.
+<br>در $S_4$: ساختمان دوری $(1\,2)$ برابر $(1,1,2)$ است (چون $(1\,2)=(3)(4)(1\,2)$)، و ساختمان دوری $(1\,3)(2\,4)$ برابر $(2,2)$.
+</div>
+
+<div class="box thm"><div class="bt">📗 قضیه (تزویج در $S_n$)</div>
+دو جایگشت $\sigma,\tau\in S_n$ مزدوج‌اند (یعنی $\alpha\in S_n$ هست که $\tau=\alpha\sigma\alpha^{-1}$) اگر و تنها اگر ساختمان دوری یکسان داشته باشند.
+</div>
+<figure class="fig">
+<svg viewBox="0 0 320 190" width="100%" style="max-width:340px" role="img" aria-label="نمودار تزویج">
+<defs><marker id="m3" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="currentColor"/></marker></defs>
+<g font-size="15" text-anchor="middle" fill="var(--ink)">
+<rect x="226" y="20" width="70" height="36" rx="10" fill="var(--paper)" stroke="var(--accent)" stroke-width="2"/><text x="261" y="44">i</text>
+<rect x="24" y="20" width="70" height="36" rx="10" fill="var(--paper)" stroke="var(--accent)" stroke-width="2"/><text x="59" y="44">j</text>
+<rect x="216" y="130" width="90" height="36" rx="10" fill="var(--paper)" stroke="var(--rose)" stroke-width="2"/><text x="261" y="154">α(i)</text>
+<rect x="14" y="130" width="90" height="36" rx="10" fill="var(--paper)" stroke="var(--rose)" stroke-width="2"/><text x="59" y="154">α(j)</text>
+</g>
+<g style="color:var(--teal)"><line x1="222" y1="38" x2="100" y2="38" stroke="var(--teal)" stroke-width="2.5" marker-end="url(#m3)"/>
+<line x1="212" y1="148" x2="110" y2="148" stroke="var(--teal)" stroke-width="2.5" marker-end="url(#m3)"/></g>
+<g style="color:var(--amber)"><line x1="261" y1="60" x2="261" y2="124" stroke="var(--amber)" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#m3)"/>
+<line x1="59" y1="60" x2="59" y2="124" stroke="var(--amber)" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#m3)"/></g>
+<text x="160" y="30" text-anchor="middle" font-size="15" fill="var(--teal)">σ</text>
+<text x="160" y="140" text-anchor="middle" font-size="15" fill="var(--teal)">τ = ασα⁻¹</text>
+<text x="275" y="97" font-size="15" fill="var(--amber)">α</text><text x="40" y="97" font-size="15" fill="var(--amber)">α</text>
+<text x="160" y="185" text-anchor="middle" font-size="12" fill="var(--ink)">σ(i) = j  ⟹  τ(α(i)) = α(j)</text>
+</svg>
+<figcaption>شکل ۲ — تزویج یعنی «عوض کردن اسم‌ها»: $\alpha$ هر عدد را تغییرنام می‌دهد؛ $\tau=\alpha\sigma\alpha^{-1}$ همان کار $\sigma$ را روی اسم‌های جدید می‌کند. پس دورهای $\tau$ همان دورهای $\sigma$ با اسم‌های عوض‌شده‌اند.</figcaption>
+</figure>
+<details class="proof"><summary>اثبات</summary><div class="inner">
+<p><b>(مزدوج $\Rightarrow$ ساختمان یکسان).</b> فرض کنیم $\alpha\in S_n$ هست که $\tau=\alpha\sigma\alpha^{-1}$، یعنی $\tau\alpha=\alpha\sigma$. حال اگر $\sigma(i)=j$، آنگاه
+$$\tau(\alpha(i))=(\tau\alpha)(i)=(\alpha\sigma)(i)=\alpha(\sigma(i))=\alpha(j).$$
+پس $\tau(\alpha(i))=\alpha(j)$: «هر پیکان $i\to j$ از $\sigma$، به پیکان $\alpha(i)\to\alpha(j)$ از $\tau$ تبدیل می‌شود». بنابراین به ازای هر دور $\sigma_1=(i_1\,\dots\,i_k)$ در ساختمان دوری $\sigma$، دور
+$$\tau_1=(\alpha(i_1)\ \alpha(i_2)\ \dots\ \alpha(i_k))$$
+در ساختمان دوری $\tau$ وجود دارد. دقیق‌تر: اگر $\sigma=\sigma_1\cdots\sigma_r$ تجزیه‌ی دوری کامل $\sigma$ باشد، آنگاه
+$$\tau=\alpha\sigma\alpha^{-1}=(\alpha\sigma_1\alpha^{-1})(\alpha\sigma_2\alpha^{-1})\cdots(\alpha\sigma_r\alpha^{-1})=\tau_1\cdots\tau_r,\qquad \tau_i=\alpha\sigma_i\alpha^{-1},$$
+(چون $\alpha^{-1}\alpha=e$ وسط‌ها حذف می‌شود)، و طبق محاسبه‌ی بالا $\tau_i$ دوری با همان طول $\sigma_i$ است. چون $\alpha$ یک‌به‌یک است، $\tau_i$ها هم مجزا هستند و همه‌ی $n$ عدد را می‌پوشانند. پس $\tau_1\cdots\tau_r$ تجزیه‌ی دوری $\tau$ است (یکتایی!) و ساختمان دوری $\tau$ همان ساختمان دوری $\sigma$ است.</p>
+<p><b>(ساختمان یکسان $\Rightarrow$ مزدوج).</b> فرض کنیم ساختمان دوری هر دو $(p,q,\dots,r)$ است و (با نوشتن دورهای طول ۱)
+$$\sigma=(a_1\cdots a_p)(a_{p+1}\cdots a_{p+q})\cdots(a_{n-r+1}\cdots a_n),$$
+$$\tau=(b_1\cdots b_p)(b_{p+1}\cdots b_{p+q})\cdots(b_{n-r+1}\cdots b_n).$$
+هر عدد $1,\dots,n$ دقیقاً یک‌بار بین $a_i$ها و یک‌بار بین $b_i$ها آمده. تعریف می‌کنیم $\alpha:\{1..n\}\to\{1..n\}$ با $\alpha(a_i)=b_i$ برای هر $i$؛ این یک دوسویی است. حال برای هر $i$، اگر $a_{i+1}$ را «عدد بعدی در همان دور» بفهمیم (برای آخرین عضو یک دور، اولین عضو همان دور)، داریم
+$$\alpha\sigma\alpha^{-1}(b_i)=\alpha(\sigma(\alpha^{-1}(b_i)))=\alpha(\sigma(a_i))=\alpha(a_{i+1})=b_{i+1}=\tau(b_i).$$
+چون $b_i$ها همه‌ی اعداد را می‌پوشانند، $\alpha\sigma\alpha^{-1}=\tau$. <span class="qed">∎</span></p>
+</div></details>
+<div class="box tech"><div class="bt">🛠 دستور عملی: ساختن $\alpha$</div>
+دو جایگشت را با دورهای هم‌طول <b>زیر هم</b> بنویس (دورهای طول ۱ هم) و $\alpha$ را «عدد بالا ↦ عدد پایین» تعریف کن. مثال: $\sigma=(1\,2)(3\,4\,5)$ و $\tau=(2\,5)(1\,4\,3)$ در $S_5$:
+$$\begin{array}{ccccc}1&2&3&4&5\\ \downarrow&\downarrow&\downarrow&\downarrow&\downarrow\\ 2&5&1&4&3\end{array}\qquad\alpha=(1\,2\,5\,3),\quad \alpha\sigma\alpha^{-1}=(\alpha(1)\,\alpha(2))(\alpha(3)\,\alpha(4)\,\alpha(5))=(2\,5)(1\,4\,3)=\tau.$$
+</div>
+
+<div class="box thm"><div class="bt">📗 نتیجه</div>
+تعداد کلاس‌های تزویج $S_n$ برابر است با تعداد <b>افرازهای طبیعی</b> عدد $n$؛ یعنی تعداد راه‌های نوشتن $n$ به صورت $n=n_1+\cdots+n_t$ با $n_i\in\mathbb N$ و $n_1\le\cdots\le n_t$.
+</div>
+<p><b>چرا؟</b> طبق قضیه، هر کلاس تزویج دقیقاً یعنی «همه‌ی جایگشت‌ها با یک ساختمان دوری مشخص». هر ساختمان دوری یک افراز $n$ است، و برعکس هر افراز $(n_1,\dots,n_t)$ ساختمان دوری دست‌کم یک جایگشت است: $(1\cdots n_1)(n_1{+}1\cdots n_1{+}n_2)\cdots$. پس کلاس‌ها با افرازها تناظر یک‌به‌یک دارند.</p>
+<div class="box ex"><div class="bt">✏️ مثال جزوه: $S_4$ دقیقاً ۵ کلاس تزویج دارد</div>
+افرازهای $4$: $\ 1+1+1+1,\ 1+1+2,\ 1+3,\ 2+2,\ 4$. کلاس متناظر با $1+1+1+1$ فقط $\{e\}$ است؛ (در جزوه کنار آن نوشته شده $Z(S_4)$: کلاس‌های تک‌عضوی دقیقاً اعضای مرکزند، و چون این تنها کلاس تک‌عضوی است، $Z(S_4)=\{e\}$).
+</div>
+<figure class="fig">
+<svg viewBox="0 0 340 268" width="100%" style="max-width:360px" role="img" aria-label="افرازهای ۴ و کلاس‌های تزویج S4">
+<g font-size="12" fill="var(--ink)" font-weight="700"><text x="330" y="16" text-anchor="end">افراز</text><text x="165" y="16" text-anchor="middle">نماینده</text><text x="40" y="16" text-anchor="middle">تعداد</text></g>
+<rect x="308" y="30" width="12" height="12" rx="2" fill="var(--sky)" opacity=".85"/>
+<rect x="308" y="43" width="12" height="12" rx="2" fill="var(--sky)" opacity=".85"/>
+<rect x="308" y="56" width="12" height="12" rx="2" fill="var(--sky)" opacity=".85"/>
+<rect x="308" y="69" width="12" height="12" rx="2" fill="var(--sky)" opacity=".85"/>
+<text x="250" y="60.0" text-anchor="end" font-size="12" fill="var(--ink)">1+1+1+1</text>
+<text x="165" y="60.0" text-anchor="middle" font-size="13" fill="var(--ink)">e</text>
+<circle cx="40" cy="56.0" r="13" fill="var(--sky)" opacity=".2"/><text x="40" y="60.0" text-anchor="middle" font-size="13" fill="var(--ink)" font-weight="700">1</text>
+<line x1="14" y1="88" x2="326" y2="88" stroke="var(--line)"/>
+<rect x="308" y="94" width="12" height="12" rx="2" fill="var(--teal)" opacity=".85"/>
+<rect x="295" y="94" width="12" height="12" rx="2" fill="var(--teal)" opacity=".85"/>
+<rect x="308" y="107" width="12" height="12" rx="2" fill="var(--teal)" opacity=".85"/>
+<rect x="308" y="120" width="12" height="12" rx="2" fill="var(--teal)" opacity=".85"/>
+<text x="250" y="117.5" text-anchor="end" font-size="12" fill="var(--ink)">1+1+2</text>
+<text x="165" y="117.5" text-anchor="middle" font-size="13" fill="var(--ink)">(1 2)</text>
+<circle cx="40" cy="113.5" r="13" fill="var(--teal)" opacity=".2"/><text x="40" y="117.5" text-anchor="middle" font-size="13" fill="var(--ink)" font-weight="700">6</text>
+<line x1="14" y1="139" x2="326" y2="139" stroke="var(--line)"/>
+<rect x="308" y="145" width="12" height="12" rx="2" fill="var(--amber)" opacity=".85"/>
+<rect x="295" y="145" width="12" height="12" rx="2" fill="var(--amber)" opacity=".85"/>
+<rect x="282" y="145" width="12" height="12" rx="2" fill="var(--amber)" opacity=".85"/>
+<rect x="308" y="158" width="12" height="12" rx="2" fill="var(--amber)" opacity=".85"/>
+<text x="250" y="162.0" text-anchor="end" font-size="12" fill="var(--ink)">1+3</text>
+<text x="165" y="162.0" text-anchor="middle" font-size="13" fill="var(--ink)">(1 2 3)</text>
+<circle cx="40" cy="158.0" r="13" fill="var(--amber)" opacity=".2"/><text x="40" y="162.0" text-anchor="middle" font-size="13" fill="var(--ink)" font-weight="700">8</text>
+<line x1="14" y1="177" x2="326" y2="177" stroke="var(--line)"/>
+<rect x="308" y="183" width="12" height="12" rx="2" fill="var(--rose)" opacity=".85"/>
+<rect x="295" y="183" width="12" height="12" rx="2" fill="var(--rose)" opacity=".85"/>
+<rect x="308" y="196" width="12" height="12" rx="2" fill="var(--rose)" opacity=".85"/>
+<rect x="295" y="196" width="12" height="12" rx="2" fill="var(--rose)" opacity=".85"/>
+<text x="250" y="200.0" text-anchor="end" font-size="12" fill="var(--ink)">2+2</text>
+<text x="165" y="200.0" text-anchor="middle" font-size="13" fill="var(--ink)">(1 2)(3 4)</text>
+<circle cx="40" cy="196.0" r="13" fill="var(--rose)" opacity=".2"/><text x="40" y="200.0" text-anchor="middle" font-size="13" fill="var(--ink)" font-weight="700">3</text>
+<line x1="14" y1="215" x2="326" y2="215" stroke="var(--line)"/>
+<rect x="308" y="221" width="12" height="12" rx="2" fill="var(--accent)" opacity=".85"/>
+<rect x="295" y="221" width="12" height="12" rx="2" fill="var(--accent)" opacity=".85"/>
+<rect x="282" y="221" width="12" height="12" rx="2" fill="var(--accent)" opacity=".85"/>
+<rect x="269" y="221" width="12" height="12" rx="2" fill="var(--accent)" opacity=".85"/>
+<text x="250" y="231.5" text-anchor="end" font-size="12" fill="var(--ink)">4</text>
+<text x="165" y="231.5" text-anchor="middle" font-size="13" fill="var(--ink)">(1 2 3 4)</text>
+<circle cx="40" cy="227.5" r="13" fill="var(--accent)" opacity=".2"/><text x="40" y="231.5" text-anchor="middle" font-size="13" fill="var(--ink)" font-weight="700">6</text>
+<line x1="14" y1="240" x2="326" y2="240" stroke="var(--line)"/>
+<text x="170" y="258" text-anchor="middle" font-size="12" fill="var(--ink)">1 + 6 + 8 + 3 + 6 = 24 = |S₄|</text>
+</svg>
+<figcaption>شکل ۳ — پنج افراز عدد $4$ (هر سطر بلوک‌ها یک دور است) و پنج کلاس تزویج $S_4$ با یک نماینده و تعداد اعضا. کلاس $\{e\}$ همان مرکز $Z(S_4)$ است.</figcaption>
+</figure>
+<div class="widget"><div class="wt">🔬 کلاس‌های تزویج $S_n$ = افرازهای $n$</div>
+<div class="ctl">$n=$ <input type="number" id="nn" min="1" max="10" value="4"></div>
+<div class="out" id="nout"></div>
+<p style="font-size:.9em">ستون «اندازه» با شمارش ساده به دست آمده: تعداد جایگشت‌هایی که ساختمان دوری داده‌شده را دارند برابر $\dfrac{n!}{\prod_k k^{m_k}\,m_k!}$ است که $m_k$ تعداد دورهای به طول $k$ است (هر دور $k$تایی $k$ نوشتن معادل دارد و دورهای هم‌طول را می‌شود به $m_k!$ ترتیب نوشت). جمع ستون همیشه $n!$ می‌شود.</p>
+</div>
+</section>
+
+<!-- ============ 4 ============ -->
+<section id="s4"><h2><span class="num">۴</span> تقارن‌ها (طولپاها)</h2>
+<div class="box story"><div class="bt">🧩 پازل مقوایی</div>
+یک قطعه‌ی مقوایی به شکل مربع را از جایش در بیاور. به چند طریق می‌توانی آن را برگردانی سر جایش، طوری که دقیقاً قالب را بپوشاند؟ می‌توانی بچرخانی یا پشت‌و‌رو کنی، ولی <b>نمی‌توانی کِش بدهی یا تا کنی</b>. «کِش ندادن» یعنی فاصله‌ی هر دو نقطه عوض نشود. این همان تعریف تقارن است.
+</div>
+<div class="box def"><div class="bt">📘 تعریف (تقارن)</div>
+فرض کنیم $X$ مجموعه‌ای متشکل از نقاطی از صفحه باشد و $d$ فاصله‌ی معمولی صفحه. جایگشت $\sigma:X\to X$ را یک <b>تقارن</b> (طولپا) $X$ می‌نامیم هرگاه
+$$\forall a,b\in X:\quad d(a,b)=d(\sigma(a),\sigma(b)).$$
+مجموعه‌ی همه‌ی تقارن‌های $X$ را با $T_X$ نشان می‌دهیم.
+</div>
+<div class="box thm"><div class="bt">📗 گزاره</div>
+همواره $T_X\le S_X$.
+<details class="proof"><summary>اثبات</summary><div class="inner">
+<p>$T_X\subseteq S_X$ طبق تعریف و $T_X\ne\varnothing$ چون همانی فاصله‌ها را حفظ می‌کند. از محک زیرگروه استفاده می‌کنیم: فرض کنیم $\sigma_1,\sigma_2\in T_X$؛ نشان می‌دهیم $\sigma_1\sigma_2^{-1}\in T_X$.</p>
+<p>فرض کنیم $a,b\in X$. چون $\sigma_1$ تقارن است:
+$$d\big(\sigma_1\sigma_2^{-1}(a),\ \sigma_1\sigma_2^{-1}(b)\big)=d\big(\sigma_2^{-1}(a),\ \sigma_2^{-1}(b)\big).$$
+قرار دهید $x=\sigma_2^{-1}(a)$ و $y=\sigma_2^{-1}(b)$؛ پس $\sigma_2(x)=a$ و $\sigma_2(y)=b$. چون $\sigma_2$ تقارن است:
+$$d(x,y)=d(\sigma_2(x),\sigma_2(y))=d(a,b).$$
+از کنار هم گذاشتن دو تساوی: $d(\sigma_1\sigma_2^{-1}(a),\sigma_1\sigma_2^{-1}(b))=d(a,b)$، یعنی $\sigma_1\sigma_2^{-1}\in T_X$. پس $T_X\le S_X$. <span class="qed">∎</span></p>
+</div></details>
+</div>
+</section>
+
+<!-- ============ 5 ============ -->
+<section id="s5"><h2><span class="num">۵</span> گروه دووجهی $D_n$</h2>
+<div class="box def"><div class="bt">📘 تعریف (گروه دووجهی)</div>
+فرض کنیم یک $n$ضلعی منتظم مانند $P_n$ ($n\ge3$) داریم که رأس‌هایش را به ترتیب $1,2,\dots,n$ شماره‌گذاری کرده‌ایم. گروه تقارن‌های این $n$ضلعی منتظم را <b>گروه دووجهی از مرتبه‌ی $2n$</b> می‌نامیم و با $D_n$ نمایش می‌دهیم.
+</div>
+<p><b>یعنی چه؟</b> هر تقارن، رأس‌ها را به رأس‌ها می‌برد (رأس‌ها دورترین نقطه‌ها از مرکزند، و تقارن فاصله را حفظ می‌کند)، و با دانستن اینکه رأس‌ها کجا رفته‌اند کل حرکت معلوم است. پس هر عضو $D_n$ را می‌توانیم یک جایگشت روی $\{1,\dots,n\}$ ببینیم: <b>$D_n\le S_n$</b>.</p>
+<div class="box thm"><div class="bt">📗 گزاره: $|D_n|=2n$</div>
+<details class="proof"><summary>اثبات (شمارش جزوه)</summary><div class="inner">
+<p>یک تقارن را با جای رأس‌ها می‌سازیم:</p>
+<ul>
+<li>رأس $1$ به هر کدام از $n$ رأس می‌تواند برود: <b>$n$ انتخاب</b>.</li>
+<li>رأس $2$ همسایه‌ی رأس $1$ است (فاصله‌شان برابر طول ضلع، یعنی کمترین فاصله‌ی بین دو رأس)، پس تصویرش باید همسایه‌ی تصویر $1$ باشد: <b>$2$ انتخاب</b> (همسایه‌ی سمت راست یا چپ).</li>
+<li>رأس $3$ همسایه‌ی $2$ است و غیر از $1$؛ پس تصویرش همسایه‌ی دیگر تصویر $2$ است: <b>$1$ انتخاب</b>. به همین ترتیب بقیه‌ی رأس‌ها یکتا معلوم‌اند.</li>
+</ul>
+<p>پس حداکثر $n\cdot2=2n$ تقارن داریم؛ و همه‌ی این $2n$ حالت واقعاً رخ می‌دهند: $n$ دوران (رأس ۱ به هر جا، با حفظ جهت) و $n$ بازتاب (رأس ۱ به هر جا، با برعکس شدن جهت). پس $|D_n|=2n$. <span class="qed">∎</span></p>
+</div></details>
+</div>
+<p>جزوه اضافه می‌کند: $D_n$ها گروه‌هایی <b>از مرتبه‌ی زوج و ناآبلی</b>اند (چرا؟). ناآبلی بودن به‌زودی از رابطه‌ی $\tau\sigma=\sigma^{-1}\tau$ نتیجه می‌شود؛ اثبات کامل: <b>تمرین کلاس ۳</b>.</p>
+<div class="box thm"><div class="bt">📗 نتیجه: $D_3=S_3$</div>
+$D_3\le S_3$ و $|D_3|=6=3!=|S_3|$؛ پس $D_3=S_3$. به زبان ساده: <b>هر</b> جایگشت از سه رأس مثلث متساوی‌الاضلاع، یک تقارن آن است.
+</div>
+<h3>شناسایی $D_4$ (تقارن‌های مربع)</h3>
+<figure class="fig">
+<svg viewBox="0 0 340 255" width="100%" style="max-width:360px" role="img" aria-label="هشت عضو D4">
+<rect x="260" y="24" width="50" height="50" rx="4" fill="var(--paper)" stroke="var(--teal)" stroke-width="2.5"/>
+<text x="251" y="18" text-anchor="middle" font-size="12" font-weight="800" fill="var(--accent)">1</text>
+<text x="319" y="18" text-anchor="middle" font-size="12" fill="var(--ink)">2</text>
+<text x="319" y="88" text-anchor="middle" font-size="12" fill="var(--ink)">3</text>
+<text x="251" y="88" text-anchor="middle" font-size="12" fill="var(--ink)">4</text>
+<text x="285" y="114" text-anchor="middle" font-size="14" fill="var(--teal)" font-weight="700">e</text>
+<rect x="180" y="24" width="50" height="50" rx="4" fill="var(--paper)" stroke="var(--teal)" stroke-width="2.5"/>
+<text x="171" y="18" text-anchor="middle" font-size="12" fill="var(--ink)">4</text>
+<text x="239" y="18" text-anchor="middle" font-size="12" font-weight="800" fill="var(--accent)">1</text>
+<text x="239" y="88" text-anchor="middle" font-size="12" fill="var(--ink)">2</text>
+<text x="171" y="88" text-anchor="middle" font-size="12" fill="var(--ink)">3</text>
+<text x="205" y="114" text-anchor="middle" font-size="14" fill="var(--teal)" font-weight="700">σ</text>
+<rect x="100" y="24" width="50" height="50" rx="4" fill="var(--paper)" stroke="var(--teal)" stroke-width="2.5"/>
+<text x="91" y="18" text-anchor="middle" font-size="12" fill="var(--ink)">3</text>
+<text x="159" y="18" text-anchor="middle" font-size="12" fill="var(--ink)">4</text>
+<text x="159" y="88" text-anchor="middle" font-size="12" font-weight="800" fill="var(--accent)">1</text>
+<text x="91" y="88" text-anchor="middle" font-size="12" fill="var(--ink)">2</text>
+<text x="125" y="114" text-anchor="middle" font-size="14" fill="var(--teal)" font-weight="700">σ²</text>
+<rect x="20" y="24" width="50" height="50" rx="4" fill="var(--paper)" stroke="var(--teal)" stroke-width="2.5"/>
+<text x="11" y="18" text-anchor="middle" font-size="12" fill="var(--ink)">2</text>
+<text x="79" y="18" text-anchor="middle" font-size="12" fill="var(--ink)">3</text>
+<text x="79" y="88" text-anchor="middle" font-size="12" fill="var(--ink)">4</text>
+<text x="11" y="88" text-anchor="middle" font-size="12" font-weight="800" fill="var(--accent)">1</text>
+<text x="45" y="114" text-anchor="middle" font-size="14" fill="var(--teal)" font-weight="700">σ³</text>
+<rect x="260" y="146" width="50" height="50" rx="4" fill="var(--paper)" stroke="var(--rose)" stroke-width="2.5"/>
+<text x="251" y="140" text-anchor="middle" font-size="12" font-weight="800" fill="var(--accent)">1</text>
+<text x="319" y="140" text-anchor="middle" font-size="12" fill="var(--ink)">4</text>
+<text x="319" y="210" text-anchor="middle" font-size="12" fill="var(--ink)">3</text>
+<text x="251" y="210" text-anchor="middle" font-size="12" fill="var(--ink)">2</text>
+<text x="285" y="236" text-anchor="middle" font-size="14" fill="var(--rose)" font-weight="700">τ</text>
+<rect x="180" y="146" width="50" height="50" rx="4" fill="var(--paper)" stroke="var(--rose)" stroke-width="2.5"/>
+<text x="171" y="140" text-anchor="middle" font-size="12" fill="var(--ink)">2</text>
+<text x="239" y="140" text-anchor="middle" font-size="12" font-weight="800" fill="var(--accent)">1</text>
+<text x="239" y="210" text-anchor="middle" font-size="12" fill="var(--ink)">4</text>
+<text x="171" y="210" text-anchor="middle" font-size="12" fill="var(--ink)">3</text>
+<text x="205" y="236" text-anchor="middle" font-size="14" fill="var(--rose)" font-weight="700">στ</text>
+<rect x="100" y="146" width="50" height="50" rx="4" fill="var(--paper)" stroke="var(--rose)" stroke-width="2.5"/>
+<text x="91" y="140" text-anchor="middle" font-size="12" fill="var(--ink)">3</text>
+<text x="159" y="140" text-anchor="middle" font-size="12" fill="var(--ink)">2</text>
+<text x="159" y="210" text-anchor="middle" font-size="12" font-weight="800" fill="var(--accent)">1</text>
+<text x="91" y="210" text-anchor="middle" font-size="12" fill="var(--ink)">4</text>
+<text x="125" y="236" text-anchor="middle" font-size="14" fill="var(--rose)" font-weight="700">σ²τ</text>
+<rect x="20" y="146" width="50" height="50" rx="4" fill="var(--paper)" stroke="var(--rose)" stroke-width="2.5"/>
+<text x="11" y="140" text-anchor="middle" font-size="12" fill="var(--ink)">4</text>
+<text x="79" y="140" text-anchor="middle" font-size="12" fill="var(--ink)">3</text>
+<text x="79" y="210" text-anchor="middle" font-size="12" fill="var(--ink)">2</text>
+<text x="11" y="210" text-anchor="middle" font-size="12" font-weight="800" fill="var(--accent)">1</text>
+<text x="45" y="236" text-anchor="middle" font-size="14" fill="var(--rose)" font-weight="700">σ³τ</text>
+<text x="330" y="12" text-anchor="end" font-size="12" fill="var(--teal)">دوران‌ها</text>
+<text x="330" y="132" text-anchor="end" font-size="12" fill="var(--rose)">بازتاب‌ها</text>
+</svg>
+<figcaption>شکل ۴ — هشت عضو $D_4$. مربع اصلی رأس‌های $1,2,3,4$ را در جهت ساعت دارد (بالا-چپ $=1$). در هر مربع کوچک نوشته‌ایم بعد از حرکت، هر رأس کجا نشسته. سطر بالا: $4$ دوران ($\sigma=(1\,2\,3\,4)$ یک ربع چرخش)، سطر پایین: $4$ بازتاب ($\tau=(2\,4)$ بازتاب نسبت به قطری که از رأس $1$ می‌گذرد).</figcaption>
+</figure>
+<div class="box idea"><div class="bt">🔴 یادداشت قرمز جزوه: $D_4\not\cong Q_8$</div>
+مرتبه‌ی اعضای $D_4$: $e$ مرتبه‌ی ۱؛ $\sigma,\sigma^3$ مرتبه‌ی ۴؛ $\sigma^2$ و هر چهار بازتاب مرتبه‌ی ۲. پس $D_4$ <b>پنج</b> عضو از مرتبه‌ی ۲ دارد، ولی $Q_8$ <b>فقط یک</b> عضو از مرتبه‌ی ۲ دارد ($-1$). چون یکریختی مرتبه‌ی اعضا را حفظ می‌کند، $D_4\not\cong Q_8$ (اثبات کامل: مسئله ۹).
+<br><b>مهم (برای بعد):</b> تنها گروه‌های ناآبلی ۸عضوی (به تقریب یکریختی) $Q_8$ و $D_4$ هستند. این را در ادامه‌ی درس خواهیم دید؛ فعلاً فقط به‌خاطر بسپار.
+</div>
+</section>
+
+<!-- ============ 6 ============ -->
+<section id="s6"><h2><span class="num">۶</span> اعضای $D_n$ و سه رابطه‌ی طلایی</h2>
+<p>فرض کنیم $\sigma=(1\,2\,\cdots\,n)$؛ این همان <b>دوران به اندازه‌ی $\frac{2\pi}{n}$</b> است. حال</p>
+$$\sigma,\ \sigma^2,\ \dots,\ \sigma^{n}=e$$
+<p>$n$ دوران متمایز هستند (چون $o(\sigma)=n$). <b>اعضای متمایز دیگر $D_n$</b> بازتاب‌ها هستند: $n$ بازتاب متمایز داریم. بازتاب $\tau_i$ را بازتابی می‌گیریم که رأس $1$ را به رأس $i$ می‌برد ($1\le i\le n$).</p>
+<div class="box idea"><div class="bt">🧭 حافظ جهت / جهت‌برگردان</div>
+$n$ دوران $\Rightarrow$ <b>حافظ جهت</b> (ترتیب ساعتگرد رأس‌ها را حفظ می‌کنند)؛ $n$ بازتاب $\Rightarrow$ <b>جهت‌برگردان</b>. ترکیب یک حافظ جهت و یک جهت‌برگردان، جهت‌برگردان است (مثل ضرب علامت‌ها: $(+)(-)=(-)$). و یک تقارن جهت‌برگردان با دانستن تصویر رأس $1$ کاملاً معلوم است (در شمارش $|D_n|=2n$ دیدیم: تصویر $1$ و «جهت» همه چیز را تعیین می‌کنند).
+</div>
+<figure class="fig">
+<svg viewBox="0 0 220 230" width="100%" style="max-width:260px" role="img" aria-label="شش‌ضلعی با دوران و محور بازتاب">
+<defs><marker id="m4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--teal)"/></marker></defs>
+<polygon points="110,30 179.3,70 179.3,150 110,190 40.7,150 40.7,70" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+<line x1="110" y1="12" x2="110" y2="208" stroke="var(--rose)" stroke-width="2" stroke-dasharray="6 4"/>
+<path d="M127.4,11.5 A100,100 0 0 1 186.6,45.7" fill="none" stroke="var(--teal)" stroke-width="2.5" marker-end="url(#m4)"/>
+<g font-size="13" text-anchor="middle" fill="var(--ink)">
+<circle cx="110" cy="30" r="13" fill="var(--paper)" stroke="var(--accent)" stroke-width="2"/><text x="110" y="35">1</text>
+<circle cx="179.3" cy="70" r="13" fill="var(--paper)" stroke="var(--accent)" stroke-width="2"/><text x="179.3" y="75">2</text>
+<circle cx="179.3" cy="150" r="13" fill="var(--paper)" stroke="var(--accent)" stroke-width="2"/><text x="179.3" y="155">3</text>
+<circle cx="110" cy="190" r="13" fill="var(--paper)" stroke="var(--accent)" stroke-width="2"/><text x="110" y="195">4</text>
+<circle cx="40.7" cy="150" r="13" fill="var(--paper)" stroke="var(--accent)" stroke-width="2"/><text x="40.7" y="155">5</text>
+<circle cx="40.7" cy="70" r="13" fill="var(--paper)" stroke="var(--accent)" stroke-width="2"/><text x="40.7" y="75">6</text>
+</g>
+<text x="198" y="30" font-size="15" fill="var(--teal)">σ</text>
+<text x="124" y="222" font-size="15" fill="var(--rose)">τ₁</text>
+</svg>
+<figcaption>شکل ۵ — در $D_6$: $\sigma$ چرخش به اندازه‌ی $\frac{2\pi}{6}$ است ($1\to2\to\cdots\to6\to1$)؛ $\tau_1$ بازتاب نسبت به محوری است که از رأس $1$ می‌گذرد: $1$ و $4$ ثابت، $2\leftrightarrow6$، $3\leftrightarrow5$.</figcaption>
+</figure>
+<div class="box thm"><div class="bt">📗 ادعا: $\sigma^i\tau_1=\tau_{i+1}$</div>
+<details class="proof"><summary>اثبات</summary><div class="inner">
+<p>$\sigma^i\tau_1$ ترکیب یک دوران (حافظ جهت) و یک بازتاب (جهت‌برگردان) است، پس <b>جهت‌برگردان</b> است؛ پس یکی از بازتاب‌ها، یعنی یکی از $\tau_j$هاست. از طرفی
+$$\sigma^i\tau_1(1)=\sigma^i(\tau_1(1))=\sigma^i(1)=i+1=\tau_{i+1}(1).$$
+بازتابی که $1$ را به $i+1$ می‌برد یکتاست، پس $\sigma^i\tau_1=\tau_{i+1}$ (اندیس‌ها به پیمانه‌ی $n$). <span class="qed">∎</span></p>
+</div></details>
+</div>
+<p>در واقع با شماره‌گذاری بالا:</p>
+$$\tau:=\tau_1=\begin{pmatrix}1&2&3&\cdots&n-1&n\\ 1&n&n-1&\cdots&3&2\end{pmatrix},$$
+<p>و نتیجه می‌گیریم:</p>
+$$D_n=\{e,\sigma,\sigma^2,\dots,\sigma^{n-1},\ \tau,\sigma\tau,\sigma^2\tau,\dots,\sigma^{n-1}\tau\}.$$
+
+<div class="box thm"><div class="bt">📗 سه رابطه‌ی مهم</div>
+$$\begin{cases}\sigma^n=e\\ \tau^2=e\\ \tau\sigma=\sigma^{-1}\tau\end{cases}$$
+<details class="proof"><summary>اثبات رابطه‌ی سوم (دو راه)</summary><div class="inner">
+<p><b>راه ۱ (مثل اثبات قبل، با جهت و مقدار در $1$):</b> هر دو طرف جهت‌برگردان‌اند (دوران × بازتاب)، پس هر دو بازتاب‌اند. و
+$$\tau\sigma(1)=\tau(2)=n,\qquad \sigma^{-1}\tau(1)=\sigma^{-1}(1)=n.$$
+دو بازتاب که $1$ را به یک جا می‌برند برابرند، پس $\tau\sigma=\sigma^{-1}\tau$.</p>
+<p><b>راه ۲ (محاسبه‌ی مستقیم):</b> رأس‌ها را به پیمانه‌ی $n$ بخوان (یعنی $n\equiv0$). آنگاه $\sigma(k)=k+1$ و $\tau(k)=2-k$. پس
+$$\tau\sigma(k)=\tau(k+1)=1-k,\qquad \sigma^{-1}\tau(k)=(2-k)-1=1-k.$$
+پس برای هر $k$ دو طرف برابرند. <span class="qed">∎</span></p>
+</div></details>
+</div>
+<div class="box thm"><div class="bt">📗 قضیه</div>
+$D_n$ توسط دو عضو $\sigma$ و $\tau$ تولید می‌شود، به‌طوری که $\sigma$ و $\tau$ در سه رابطه‌ی ذکرشده صدق می‌کنند: $D_n=\langle\sigma,\tau\rangle$، و هر حاصل‌ضرب از اعضای $D_n$ را می‌توان فقط با این سه رابطه به شکل $\sigma^i\tau^j$ ($0\le i&lt;n$، $j\in\{0,1\}$) رساند.
+</div>
+<div class="box tech"><div class="bt">🛠 نکته‌ی محاسباتی جزوه</div>
+$$\tau\sigma\tau^{-1}=\sigma^{-1}\ \Longrightarrow\ \tau\sigma^k\tau^{-1}=(\tau\sigma\tau^{-1})^k=\sigma^{-k}\ \Longrightarrow\ \tau\sigma^k=\sigma^{-k}\tau.$$
+یعنی: <b>هر وقت $\tau$ از روی یک توان $\sigma$ رد شود، علامت آن توان عوض می‌شود.</b> (تساوی وسط: مزدوج کردن با $\tau$ یک همریختی است، پس با توان جابه‌جا می‌شود.)
+<br><b>مثال جزوه:</b>
+$$(\sigma^7\tau)(\sigma^6\tau)=\sigma^7(\tau\sigma^6)\tau=\sigma^7\sigma^{-6}\tau\tau=\sigma\,\tau^2=\sigma e=\sigma.$$
+<b>فرمول‌های کلی:</b> $\ \sigma^a\cdot\sigma^b\tau=\sigma^{a+b}\tau,\quad \sigma^a\tau\cdot\sigma^b=\sigma^{a-b}\tau,\quad \sigma^a\tau\cdot\sigma^b\tau=\sigma^{a-b}.$
+</div>
+<div class="widget"><div class="wt">🔬 ماشین‌حساب $D_n$</div>
+<div class="ctl">$n=$ <input type="number" id="dn" min="3" max="12" value="6">
+<span>عضو اول: $\sigma^{a}\tau^{x}$</span> $a=$<input type="number" id="da" value="7" style="width:4em"> $x=$<select id="dx"><option>0</option><option selected>1</option></select>
+<span>عضو دوم: $\sigma^{b}\tau^{y}$</span> $b=$<input type="number" id="db" value="6" style="width:4em"> $y=$<select id="dy"><option>0</option><option selected>1</option></select></div>
+<div class="out" id="dout"></div>
+<div id="dpoly" style="display:flex;justify-content:center"></div>
+<p style="font-size:.9em">شکل: جای رأس‌ها بعد از اثر دادن حاصل‌ضرب (عدد هر رأس = رأسی که به این‌جا آمده).</p>
+</div>
+</section>
+
+<!-- ============ 7 ============ -->
+<section id="s7"><h2><span class="num">۷</span> جعبه‌ابزار اثبات</h2>
+<div class="box tech"><div class="bt">🛠 ۱) نوشتن تجزیه‌ی دوری</div>
+۱) کوچک‌ترین عدد استفاده‌نشده را بردار. ۲) $\sigma$ را پشت‌سرهم اثر بده تا برگردی؛ دور را ببند. ۳) تکرار کن. ۴) جمع طول‌ها باید $n$ شود (اگر دورهای طول ۱ را بنویسی).
+<br><i>جمله‌ی شروع:</i> «فرض کنیم $t$ کوچک‌ترین عدد طبیعی باشد که $\sigma^t(x)=x$. در این صورت $x,\sigma(x),\dots,\sigma^{t-1}(x)$ متمایزند…»
+</div>
+<div class="box tech"><div class="bt">🛠 ۲) مزدوج بودن در $S_n$</div>
+<b>برای نشان دادن مزدوج بودن:</b> ساختمان دوری‌ها را مقایسه کن؛ اگر برابر بود، $\alpha$ را با «زیر هم نوشتن» بساز و یک بار $\alpha\sigma\alpha^{-1}=(\alpha(a_1)\cdots)\cdots$ را بنویس.
+<br><b>برای نشان دادن مزدوج نبودن:</b> فقط بگو ساختمان دوری‌ها فرق دارد.
+<br><b>فرمول طلایی:</b> $\alpha(a_1\,a_2\,\cdots\,a_k)\alpha^{-1}=(\alpha(a_1)\ \alpha(a_2)\ \cdots\ \alpha(a_k))$.
+</div>
+<div class="box tech"><div class="bt">🛠 ۳) زیرگروه بودن مجموعه‌ای از «حرکت‌ها»</div>
+برای $T_X\le S_X$ و مشابه آن: ۱) ناتهی (همانی)؛ ۲) $\sigma_1,\sigma_2$ دلخواه، و $\sigma_1\sigma_2^{-1}$ را بررسی کن؛ ۳) متغیر کمکی $x=\sigma_2^{-1}(a)$ بگذار تا $\sigma_2^{-1}$ از بین برود.
+</div>
+<div class="box tech"><div class="bt">🛠 ۴) محاسبه در $D_n$</div>
+۱) هر عضو را به شکل $\sigma^i$ یا $\sigma^i\tau$ بنویس. ۲) $\tau$ را با قاعده‌ی $\tau\sigma^k=\sigma^{-k}\tau$ به راست ببر. ۳) $\tau^2=e$ و توان‌های $\sigma$ را به پیمانه‌ی $n$ ساده کن.
+<br><b>برای اثبات تساوی دو تقارن:</b> «هر دو جهت‌برگردان (یا هر دو حافظ جهت) هستند و رأس $1$ را به یک جا می‌برند.»
+<br><b>برای اینکه $x$ در مرکز باشد</b> کافی است با مولدها ($\sigma$ و $\tau$) جابه‌جا شود.
+</div>
+<div class="box tech"><div class="bt">🛠 ۵) یکریخت نبودن دو گروه</div>
+یک ویژگی پیدا کن که یکریختی حفظ می‌کند و در دو گروه فرق دارد: تعداد اعضای از مرتبه‌ی $k$، اندازه‌ی مرکز، آبلی بودن، … . <i>جمله‌ی شروع:</i> «فرض کنیم $\varphi:G\to H$ یکریختی باشد. چون $o(\varphi(x))=o(x)$، $\varphi$ اعضای مرتبه‌ی ۲ را یک‌به‌یک به اعضای مرتبه‌ی ۲ می‌برد…»
+</div>
+</section>
+
+<!-- ============ 8 ============ -->
+<section id="s8"><h2><span class="num">۸</span> مسئله‌های حل‌شده</h2>
+<p>اول همه‌ی تمرین‌ها و «(؟)»های جزوه، به همان ترتیب جزوه؛ بعد دو مسئله‌ی امتحانی اضافه.</p>
+
+<div class="problem"><div class="pt">مسئله ۱ · تمرین کلاس ۱ <span class="lvl">ساده</span></div>
+<p>«تحدید $\sigma$ به $A$، دوسویی است (؟)» — یعنی: در اثبات وجود تجزیه‌ی دوری، با $A=\{1,\dots,n\}\setminus\{1,\sigma(1),\dots,\sigma^{t-1}(1)\}$ ثابت کنید $\sigma(A)\subseteq A$ و $\sigma|_A:A\to A$ دوسویی است.</p>
+<p class="hint">💡 ایده: اگر $\sigma(a)$ در «حلقه‌ی ۱» بیفتد، با یک‌به‌یک بودن خود $a$ هم در حلقه است.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step">قرار دهید $B=\{1,\sigma(1),\dots,\sigma^{t-1}(1)\}$. ابتدا $\sigma(B)\subseteq B$: برای $0\le i\le t-2$، $\sigma(\sigma^i(1))=\sigma^{i+1}(1)\in B$ و $\sigma(\sigma^{t-1}(1))=\sigma^t(1)=1\in B$.</div>
+<div class="step">حال $a\in A$ و فرض خلف $\sigma(a)\in B$، مثلاً $\sigma(a)=\sigma^k(1)$. اگر $k\ge1$، آنگاه $\sigma(a)=\sigma(\sigma^{k-1}(1))$ و چون $\sigma$ یک‌به‌یک است $a=\sigma^{k-1}(1)\in B$. اگر $k=0$، $\sigma(a)=1=\sigma(\sigma^{t-1}(1))$ پس $a=\sigma^{t-1}(1)\in B$. در هر دو حالت $a\in B$، که با $a\in A=B^c$ تناقض دارد. پس $\sigma(A)\subseteq A$ و $\sigma|_A:A\to A$ خوش‌تعریف است.</div>
+<div class="step">$\sigma|_A$ یک‌به‌یک است، چون تحدید یک تابع یک‌به‌یک است.</div>
+<div class="step">$\sigma|_A$ پوشاست: تابع یک‌به‌یک از مجموعه‌ی <b>متناهی</b> $A$ به خودش، پوشاست (تصویر $|A|$ عضو متمایز دارد و زیرمجموعه‌ی $A$ است، پس همه‌ی $A$ است). پس $\sigma|_A$ دوسویی است، یعنی $\sigma|_A\in S_A$. <span class="qed">∎</span></div>
+</div></div></details>
+</div>
+
+<div class="problem"><div class="pt">مسئله ۲ · تمرین کلاس ۲ <span class="lvl mid">متوسط</span></div>
+<p>«$\alpha_i=\beta_j$ (؟)» — در اثبات یکتایی: اگر $\sigma=\alpha_1\cdots\alpha_t=\beta_1\cdots\beta_s$ دو تجزیه به دورهای مجزای نابدیهی باشند و عددی مثل $x$ هم توسط $\alpha_i$ و هم توسط $\beta_j$ جابه‌جا شود، ثابت کنید $\alpha_i=\beta_j$.</p>
+<p class="hint">💡 ایده: روی اعضای یک دور، $\sigma$ دقیقاً همان کار آن دور را می‌کند.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step"><b>لم.</b> اگر $y$ توسط $\alpha_i$ جابه‌جا شود (یعنی $y$ در دور $\alpha_i$ باشد)، آنگاه $\sigma(y)=\alpha_i(y)$. زیرا بقیه‌ی $\alpha_k$ها با $\alpha_i$ مجزا هستند و به $y$ و به $\alpha_i(y)$ (که آن هم در دور $\alpha_i$ است) دست نمی‌زنند؛ و چون دورهای مجزا جابه‌جا می‌شوند، $\sigma=\alpha_i\cdot\prod_{k\ne i}\alpha_k$ و $\sigma(y)=\alpha_i(y)$.</div>
+<div class="step">با استقرا روی $m$ از لم: $\sigma^m(x)=\alpha_i^m(x)$ برای هر $m\ge0$ (چون $\alpha_i^{m}(x)$ همیشه در دور $\alpha_i$ می‌ماند). به همین ترتیب $\sigma^m(x)=\beta_j^m(x)$.</div>
+<div class="step">اگر $\alpha_i$ دوری به طول $k$ باشد که $x$ را جابه‌جا می‌کند، آنگاه $\alpha_i=(x\ \alpha_i(x)\ \cdots\ \alpha_i^{k-1}(x))=(x\ \sigma(x)\ \cdots\ \sigma^{k-1}(x))$ و $k$ کوچک‌ترین عدد مثبتی است که $\sigma^k(x)=x$. همین استدلال برای $\beta_j$ نشان می‌دهد $\beta_j=(x\ \sigma(x)\ \cdots\ \sigma^{k'-1}(x))$ با $k'$ = همان کوچک‌ترین عدد. پس $k=k'$.</div>
+<div class="step">دو دور با اعضای یکسان و به همان ترتیب، برابرند: $\alpha_i=\beta_j$. <span class="qed">∎</span></div>
+</div></div></details>
+</div>
+
+<div class="problem"><div class="pt">مسئله ۳ · تمرین کلاس ۳ <span class="lvl">ساده</span></div>
+<p>«$D_n$ها گروه‌هایی از مرتبه‌ی زوج و ناآبلی‌اند (چرا؟)». ثابت کنید برای هر $n\ge3$، $|D_n|$ زوج است و $D_n$ آبلی نیست.</p>
+<p class="hint">💡 ایده: $\tau\sigma=\sigma^{-1}\tau$ و $\sigma^{-1}\ne\sigma$.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step">$|D_n|=2n$ (گزاره‌ی بخش ۵)، پس مرتبه زوج است.</div>
+<div class="step">فرض خلف: $D_n$ آبلی باشد. آنگاه $\tau\sigma=\sigma\tau$. ولی $\tau\sigma=\sigma^{-1}\tau$؛ پس $\sigma\tau=\sigma^{-1}\tau$ و با حذف $\tau$ از راست: $\sigma=\sigma^{-1}$، یعنی $\sigma^2=e$.</div>
+<div class="step">ولی $o(\sigma)=n\ge3$، پس $\sigma^2\ne e$. تناقض. پس $D_n$ ناآبلی است.</div>
+<div class="step">(بررسی مستقیم بدون رابطه: $\sigma\tau(1)=\sigma(1)=2$ ولی $\tau\sigma(1)=\tau(2)=n\ne2$ چون $n\ge3$.) <span class="qed">∎</span></div>
+</div></div></details>
+</div>
+
+<div class="problem"><div class="pt">مسئله ۴ · تمرین کلاس ۴ <span class="lvl mid">متوسط</span></div>
+<p>«مرکز $D_n$ را بیابید.»</p>
+<p class="hint">💡 ایده: عضوی در مرکز است اگر و تنها اگر با هر دو مولد $\sigma$ و $\tau$ جابه‌جا شود. اعضا را دو دسته کن: $\sigma^i$ و $\sigma^i\tau$.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step"><b>کافی است جابه‌جایی با مولدها.</b> اگر $z$ با $\sigma$ و $\tau$ جابه‌جا شود، با هر حاصل‌ضربی از آن‌ها هم جابه‌جاست (مثلاً $z\sigma\tau=\sigma z\tau=\sigma\tau z$). چون $D_n=\langle\sigma,\tau\rangle$، $z\in Z(D_n)$.</div>
+<div class="step"><b>بازتاب‌ها هیچ‌کدام در مرکز نیستند.</b> $(\sigma^i\tau)\sigma=\sigma^i\sigma^{-1}\tau=\sigma^{i-1}\tau$ و $\sigma(\sigma^i\tau)=\sigma^{i+1}\tau$. اگر برابر باشند، $\sigma^{i-1}=\sigma^{i+1}$ یعنی $\sigma^2=e$، که برای $n\ge3$ غلط است.</div>
+<div class="step"><b>دوران‌ها.</b> $\sigma^i$ ($0\le i&lt;n$) با $\sigma$ همیشه جابه‌جاست. با $\tau$: $\tau\sigma^i=\sigma^{-i}\tau$، پس $\sigma^i\tau=\tau\sigma^i\iff\sigma^i=\sigma^{-i}\iff\sigma^{2i}=e\iff n\mid 2i$.</div>
+<div class="step">با $0\le i&lt;n$ داریم $0\le 2i&lt;2n$، پس $n\mid2i$ یعنی $2i=0$ یا $2i=n$. حالت دوم فقط وقتی $n$ زوج است ممکن است و $i=\frac n2$.</div>
+<div class="step"><b>جواب:</b> اگر $n$ فرد باشد $Z(D_n)=\{e\}$، و اگر $n$ زوج باشد $Z(D_n)=\{e,\ \sigma^{n/2}\}$. مثلاً $Z(D_4)=\{e,\sigma^2\}$ (دوران ۱۸۰ درجه) و $Z(D_3)=Z(S_3)=\{e\}$. از نظر هندسی: دوران نیم‌دور فقط در چندضلعی‌های با تعداد رأس زوج وجود دارد و با همه‌ی تقارن‌ها جابه‌جا می‌شود. <span class="qed">∎</span></div>
+</div></div></details>
+</div>
+
+<div class="problem"><div class="pt">مسئله ۵ · تمرین کلاس ۵ <span class="lvl mid">متوسط</span></div>
+<p>«(۱) $\mathrm{Aut}(S_3)$ با چه گروهی یکریخت است؟»</p>
+<p class="hint">💡 ایده: از پایین $\mathrm{Inn}(S_3)\cong S_3/Z(S_3)$ (جلسه‌ی ۱۳) شش عضو می‌دهد؛ از بالا، هر خودریختی با تصویر دو ترانهش مولد معلوم است و حداکثر ۶ انتخاب دارد.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step"><b>جواب: $\mathrm{Aut}(S_3)\cong S_3$.</b></div>
+<div class="step"><b>$Z(S_3)=\{e\}$.</b> با قضیه‌ی این جلسه کلاس‌های تزویج $S_3$ بر حسب افرازهای $3$ عبارت‌اند از: $\{e\}$ (ساختمان $1+1+1$)، سه ترانهش ($1+2$)، دو دور سه‌تایی ($3$). اعضای مرکز دقیقاً اعضای کلاس‌های تک‌عضوی‌اند، پس $Z(S_3)=\{e\}$.</div>
+<div class="step"><b>کران پایین.</b> طبق جلسه‌ی ۱۳، $\mathrm{Inn}(S_3)\cong S_3/Z(S_3)\cong S_3$، پس $\mathrm{Aut}(S_3)$ دست‌کم ۶ عضو (خودریختی‌های داخلی) دارد.</div>
+<div class="step"><b>کران بالا.</b> فرض کنیم $\varphi\in\mathrm{Aut}(S_3)$. یکریختی مرتبه را حفظ می‌کند، پس $\varphi$ مجموعه‌ی $T=\{(1\,2),(1\,3),(2\,3)\}$ (تنها اعضای مرتبه‌ی ۲) را به خودش می‌برد. داریم $S_3=\langle(1\,2),(1\,3)\rangle$ (مثلاً $(1\,3)(1\,2)=(1\,2\,3)$ و زیرگروهی که یک عضو مرتبه‌ی ۲ و یک عضو مرتبه‌ی ۳ دارد مرتبه‌اش بر ۶ بخش‌پذیر است). پس $\varphi$ با $\varphi((1\,2))$ و $\varphi((1\,3))$ کاملاً تعیین می‌شود: برای اولی ۳ انتخاب در $T$ و برای دومی (چون $\varphi$ یک‌به‌یک است) ۲ انتخاب. پس $|\mathrm{Aut}(S_3)|\le6$.</div>
+<div class="step">از دو کران: $|\mathrm{Aut}(S_3)|=6=|\mathrm{Inn}(S_3)|$ و $\mathrm{Inn}(S_3)\subseteq\mathrm{Aut}(S_3)$، پس $\mathrm{Aut}(S_3)=\mathrm{Inn}(S_3)\cong S_3$. <span class="qed">∎</span>
+<br><i>نکته:</i> یعنی هر خودریختی $S_3$ «تزویج با یک عضو» است.</div>
+</div></div></details>
+</div>
+
+<div class="problem"><div class="pt">مسئله ۶ · تمرین کلاس ۶ <span class="lvl mid">متوسط</span></div>
+<p>«(۲) الف) اگر $\alpha$ و $\beta$ دو دور مجزا باشند، ثابت کنید $o(\alpha\beta)=[o(\alpha),o(\beta)]$ (ک.م.م). ب) بیشترین مرتبه‌ی یک عضو در $S_7$ چقدر است؟»</p>
+<p class="hint">💡 ایده: مجزا $\Rightarrow$ جابه‌جا $\Rightarrow (\alpha\beta)^k=\alpha^k\beta^k$؛ و $\alpha^k$ و $\beta^{-k}$ روی مجموعه‌های مجزا کار می‌کنند، پس تنها راه برابری‌شان $e$ بودن است.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step"><b>مرتبه‌ی یک دور.</b> اگر $\alpha=(a_1\cdots a_r)$، آنگاه $\alpha^k(a_i)=a_{i+k}$ (اندیس به پیمانه‌ی $r$)، پس $\alpha^k=e\iff r\mid k$ و $o(\alpha)=r$.</div>
+<div class="step"><b>(الف)</b> فرض کنیم $m=[o(\alpha),o(\beta)]$. چون $\alpha,\beta$ مجزا هستند، $\alpha\beta=\beta\alpha$ و لذا $(\alpha\beta)^k=\alpha^k\beta^k$. چون $o(\alpha)\mid m$ و $o(\beta)\mid m$: $(\alpha\beta)^m=e\cdot e=e$، پس $o(\alpha\beta)\mid m$.</div>
+<div class="step">برعکس، اگر $(\alpha\beta)^k=e$، آنگاه $\alpha^k=\beta^{-k}$. سمت چپ فقط اعداد دور $\alpha$ را ممکن است جابه‌جا کند و سمت راست فقط اعداد دور $\beta$ را. یک جایگشت که هر عدد را جابه‌جا کند هم باید در دور $\alpha$ باشد هم در دور $\beta$ — که چنین عددی نیست. پس $\alpha^k=\beta^{-k}=e$، یعنی $o(\alpha)\mid k$ و $o(\beta)\mid k$، پس $m\mid k$.</div>
+<div class="step">از دو گام: $o(\alpha\beta)=m=[o(\alpha),o(\beta)]$. (به همین روش برای هر تعداد دور مجزا: <b>مرتبه‌ی یک جایگشت = ک.م.م طول دورهای تجزیه‌ی دوری‌اش</b>.)</div>
+<div class="step"><b>(ب)</b> پس مرتبه‌ی هر $\sigma\in S_7$ برابر ک.م.م اجزای ساختمان دوری‌اش است، و ساختمان دوری افرازی از $7$ است. همه‌ی ۱۵ افراز را بررسی می‌کنیم:
+<div class="tablewrap"><table><tr><th>افراز</th><th>ک.م.م</th><th>افراز</th><th>ک.م.م</th></tr>
+<tr><td>$7$</td><td>$7$</td><td>$1+3+3$</td><td>$3$</td></tr>
+<tr><td>$1+6$</td><td>$6$</td><td>$1+2+4$</td><td>$4$</td></tr>
+<tr><td>$2+5$</td><td>$10$</td><td>$1+1+1+4$</td><td>$4$</td></tr>
+<tr><td>$1+1+5$</td><td>$5$</td><td>$1+2+2+2$</td><td>$2$</td></tr>
+<tr><td>$3+4$</td><td>$\mathbf{12}$</td><td>$1+1+1+2+2$</td><td>$2$</td></tr>
+<tr><td>$2+2+3$</td><td>$6$</td><td>$1+1+1+1+1+2$</td><td>$2$</td></tr>
+<tr><td>$1+1+2+3$</td><td>$6$</td><td>$1+\cdots+1$</td><td>$1$</td></tr>
+<tr><td>$1+1+1+1+3$</td><td>$3$</td><td></td><td></td></tr>
+</table></div>
+بیشترین مقدار $12$ است، مثلاً برای $\sigma=(1\,2\,3)(4\,5\,6\,7)$: $o(\sigma)=[3,4]=12$. <b>جواب: ۱۲.</b> <span class="qed">∎</span></div>
+</div></div></details>
+</div>
+
+<div class="problem"><div class="pt">مسئله ۷ · تمرین کلاس ۷ <span class="lvl mid">متوسط</span></div>
+<p>«(۳) ثابت کنید یک دور به طول $r$ را می‌توان به شکل ضرب حداکثر $r-1$ ترانهش نوشت (راهنمایی: نگرش گرافی/استقرا). تعمیم دهید به $t$ تا دور مجزا.»</p>
+<p class="hint">💡 ایده: $(a_1\,a_2\,\cdots\,a_r)=(a_1\,a_r)(a_1\,a_2\,\cdots\,a_{r-1})$؛ هر بار یک ترانهش، طول دور را یکی کم می‌کند.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step"><b>اتحاد کلیدی</b> (یادآوری: ضرب از راست اثر می‌کند). برای $r\ge3$:
+$$(a_1\,a_2\,\cdots\,a_r)=(a_1\,a_r)\,(a_1\,a_2\,\cdots\,a_{r-1}).$$
+بررسی روی هر عدد (سمت راست را حساب می‌کنیم): $a_k$ با $1\le k\le r-2$: دور به $a_{k+1}$ می‌برد و ترانهش $(a_1\,a_r)$ به $a_{k+1}$ دست نمی‌زند $\Rightarrow a_{k+1}$ ✓. $a_{r-1}$: دور به $a_1$، ترانهش به $a_r$ $\Rightarrow a_r$ ✓. $a_r$: دور ثابت، ترانهش به $a_1$ ✓. بقیه‌ی اعداد ثابت ✓.</div>
+<div class="step"><b>استقرا روی $r$.</b> پایه: $r=1$ (همانی = ضرب ۰ ترانهش) و $r=2$ (خود دور یک ترانهش است). گام: اگر دور طول $r-1$ ضرب $r-2$ ترانهش باشد، با اتحاد بالا دور طول $r$ ضرب $(r-2)+1=r-1$ ترانهش است. پس حکم برقرار است، و حتی صریحاً:
+$$(a_1\,a_2\,\cdots\,a_r)=(a_1\,a_r)(a_1\,a_{r-1})\cdots(a_1\,a_3)(a_1\,a_2).$$</div>
+<div class="step"><b>نگرش گرافی (همان ایده):</b> دور $r$تایی را یک حلقه با $r$ رأس ببین؛ هر ترانهش $(a_1\,a_k)$ یک یال را «باز» می‌کند و حلقه‌ی کوچک‌تری می‌ماند؛ بعد از $r-1$ بار، همه‌ی رأس‌ها به حلقه‌های تکی (همانی) رسیده‌اند.</div>
+<div class="step"><b>تعمیم.</b> اگر $\sigma=\alpha_1\cdots\alpha_t$ حاصل‌ضرب $t$ دور مجزا به طول‌های $r_1,\dots,r_t$ باشد، هر $\alpha_i$ را با $r_i-1$ ترانهش می‌نویسیم و پشت‌سرهم می‌گذاریم: $\sigma$ ضرب حداکثر
+$$(r_1-1)+\cdots+(r_t-1)=\Big(\sum r_i\Big)-t$$
+ترانهش است. اگر دورهای طول ۱ را هم بنویسیم ($\sum r_i=n$)، این عدد $n-t$ است: <b>هر جایگشت از $S_n$ که تجزیه‌ی دوری کاملش $t$ دور دارد، ضرب حداکثر $n-t$ ترانهش است.</b> به‌ویژه هر عضو $S_n$ ضرب حداکثر $n-1$ ترانهش است و ترانهش‌ها $S_n$ را تولید می‌کنند. <span class="qed">∎</span></div>
+<div class="step"><b>مثال:</b> $(1\,6\,3)(2\,7)(4\,5\,8)(9)\in S_9$: $t=4$، پس با $9-4=5$ ترانهش: $(1\,3)(1\,6)\,(2\,7)\,(4\,8)(4\,5)$.</div>
+</div></div></details>
+</div>
+
+<div class="problem"><div class="pt">مسئله ۸ · تمرین کلاس ۸ <span class="lvl hard">سخت</span></div>
+<p>«(۴) ثابت کنید $\trianglelefteq$ تعدی‌پذیر نیست (راهنمایی: دووجهی).» یعنی گروه $G$ و زیرگروه‌های $K\le H\le G$ بیابید که $K\trianglelefteq H$ و $H\trianglelefteq G$ ولی $K\ntrianglelefteq G$. (همان مسئله‌ی ۴ فصل ۷ کتاب.)</p>
+<p class="hint">💡 ایده: در $D_4$ زیرگروه‌های با شاخص ۲ همیشه نرمال‌اند؛ زنجیر $\{e,\tau\}\subset\{e,\sigma^2,\tau,\sigma^2\tau\}\subset D_4$ را بگیر.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step">$G=D_4$ ($\sigma^4=e$، $\tau^2=e$، $\tau\sigma=\sigma^{-1}\tau$). قرار دهید $H=\{e,\sigma^2,\tau,\sigma^2\tau\}$ و $K=\{e,\tau\}$.</div>
+<div class="step"><b>$H$ زیرگروه است.</b> ناتهی و متناهی است؛ بسته بودن کافی است. $\sigma^2$ در مرکز است (مسئله ۴)، پس $\sigma^2\tau=\tau\sigma^2$. ضرب‌ها: $\sigma^2\sigma^2=e$، $\sigma^2\cdot\tau=\sigma^2\tau$، $\tau\cdot\sigma^2\tau=\sigma^{-2}\tau^2=\sigma^2$، $(\sigma^2\tau)^2=\sigma^2\sigma^{-2}\tau^2=e$، $\tau^2=e$؛ همه در $H$. $K$ هم چون $\tau^2=e$ زیرگروه است.</div>
+<div class="step"><b>$H\trianglelefteq G$.</b> $[G:H]=8/4=2$ و هر زیرگروه با شاخص ۲ نرمال است (جلسه‌ی ۱۰: هم‌دسته‌ی چپ و راست غیر از $H$ هر دو برابر $G\setminus H$اند).</div>
+<div class="step"><b>$K\trianglelefteq H$.</b> $[H:K]=4/2=2$، پس به همان دلیل نرمال است. (یا: $H$ آبلی است چون همه‌ی ضرب‌های بالا جابه‌جایی‌اند، و هر زیرگروه گروه آبلی نرمال است.)</div>
+<div class="step"><b>$K\ntrianglelefteq G$.</b> $\sigma\tau\sigma^{-1}$ را حساب می‌کنیم. با نکته‌ی محاسباتی $\tau\sigma^{-1}=\sigma\tau$، پس
+$$\sigma\tau\sigma^{-1}=\sigma(\tau\sigma^{-1})=\sigma\sigma\tau=\sigma^2\tau\notin K,$$
+چون $\sigma^2\tau\ne e$ و $\sigma^2\tau\ne\tau$ ($\sigma^2\ne e$). پس $\sigma K\sigma^{-1}\ne K$ و $K$ در $G$ نرمال نیست.</div>
+<div class="step">در نتیجه $K\trianglelefteq H\trianglelefteq G$ ولی $K\ntrianglelefteq G$: رابطه‌ی «نرمال بودن» تعدی‌پذیر نیست. (هندسی: $\tau$ بازتاب حول قطر گذرنده از رأس ۱ است؛ چرخش ربع‌دور آن را به بازتاب حول قطر دیگر می‌برد.) <span class="qed">∎</span></div>
+</div></div></details>
+</div>
+
+<div class="problem"><div class="pt">مسئله ۹ <span class="lvl mid">متوسط</span></div>
+<p>(یادداشت قرمز جزوه) ثابت کنید $D_4\not\cong Q_8$، با اینکه هر دو ۸عضوی و ناآبلی‌اند.</p>
+<p class="hint">💡 ایده: اعضای مرتبه‌ی ۲ را بشمار.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step"><b>در $D_4$:</b> $(\sigma^i\tau)^2=\sigma^i(\tau\sigma^i)\tau=\sigma^i\sigma^{-i}\tau^2=e$ و $\sigma^i\tau\ne e$، پس هر ۴ بازتاب مرتبه‌ی ۲ دارند. همچنین $o(\sigma^2)=2$ و $o(\sigma)=o(\sigma^3)=4$. پس دقیقاً ۵ عضو مرتبه‌ی ۲ دارد.</div>
+<div class="step"><b>در $Q_8=\{\pm1,\pm i,\pm j,\pm k\}$:</b> $(-1)^2=1$ ولی $(\pm i)^2=(\pm j)^2=(\pm k)^2=-1\ne1$؛ پس فقط $-1$ مرتبه‌ی ۲ دارد.</div>
+<div class="step">فرض کنیم $\varphi:D_4\to Q_8$ یکریختی باشد. چون $o(\varphi(x))=o(x)$ و $\varphi$ یک‌به‌یک است، ۵ عضو مرتبه‌ی ۲ از $D_4$ به ۵ عضو متمایز مرتبه‌ی ۲ در $Q_8$ می‌روند؛ ولی $Q_8$ فقط یکی دارد. تناقض. پس $D_4\not\cong Q_8$. <span class="qed">∎</span></div>
+</div></div></details>
+</div>
+
+<div class="problem"><div class="pt">مسئله ۱۰ <span class="lvl">ساده</span></div>
+<p>در $S_5$ آیا $\sigma=(1\,2\,3)(4\,5)$ و $\tau=(2\,4)(1\,3\,5)$ مزدوج‌اند؟ اگر بله، $\alpha$ با $\alpha\sigma\alpha^{-1}=\tau$ را بیابید. آیا $(1\,2)(3\,4)$ و $(1\,2\,3)$ مزدوج‌اند؟</p>
+<p class="hint">💡 ایده: ساختمان دوری‌ها را مقایسه کن و «زیر هم بنویس».</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step">ساختمان دوری هر دو $(2,3)$ است، پس طبق قضیه مزدوج‌اند.</div>
+<div class="step">دورهای هم‌طول را زیر هم می‌نویسیم: $\sigma=(4\,5)(1\,2\,3)$ و $\tau=(2\,4)(1\,3\,5)$:
+$$4\mapsto2,\ 5\mapsto4,\ 1\mapsto1,\ 2\mapsto3,\ 3\mapsto5,\qquad \alpha=\begin{pmatrix}1&2&3&4&5\\1&3&5&2&4\end{pmatrix}=(2\,3\,5\,4).$$</div>
+<div class="step">بررسی با فرمول طلایی: $\alpha\sigma\alpha^{-1}=(\alpha(1)\,\alpha(2)\,\alpha(3))(\alpha(4)\,\alpha(5))=(1\,3\,5)(2\,4)=\tau$ ✓.</div>
+<div class="step">$(1\,2)(3\,4)$ ساختمان $(1,2,2)$ در $S_5$ (یا $(2,2)$ در $S_4$) دارد و $(1\,2\,3)$ ساختمان $(1,1,3)$؛ متفاوت‌اند، پس مزدوج نیستند (حتی مرتبه‌هایشان $2\ne3$ است). <span class="qed">∎</span></div>
+</div></div></details>
+</div>
+</section>
+
+<!-- ============ 9 ============ -->
+<section id="s9"><h2><span class="num">۹</span> دام‌های رایج</h2>
+<div class="box warn"><div class="bt">⚠️ این اشتباه‌ها را نکن</div>
+<ul>
+<li><b>ترتیب ضرب را قاطی نکن.</b> $\sigma\tau$ یعنی اول $\tau$. در $D_n$ معمولاً $\sigma\tau\ne\tau\sigma$، پس اشتباه در ترتیب جواب را عوض می‌کند.</li>
+<li><b>دورهای غیرمجزا را جابه‌جا نکن.</b> $(1\,2)(1\,3)=(1\,3\,2)$ ولی $(1\,3)(1\,2)=(1\,2\,3)$.</li>
+<li><b>مرتبه‌ی جایگشت = ک.م.م طول‌ها، نه حاصل‌ضرب و نه مجموع</b> — و فقط وقتی دورها <b>مجزا</b> باشند. مثلاً $(1\,2)(2\,3)=(1\,2\,3)$ مرتبه‌ی ۳ دارد نه ۲.</li>
+<li><b>در ساختمان دوری دورهای طول ۱ را فراموش نکن</b> وقتی با افراز $n$ کار می‌کنی: در $S_4$، $(1\,2)$ ساختمان $(1,1,2)$ دارد و با $(1\,2)(3\,4)$ از ساختمان $(2,2)$ فرق دارد.</li>
+<li><b>«مزدوج در $S_n$» با «مزدوج در یک زیرگروه» یکی نیست.</b> مثلاً $\sigma$ و $\sigma^{-1}$ در $S_n$ مزدوج‌اند (هم‌ساختمان) و در $D_n$ هم (با $\tau$)، ولی در $\langle\sigma\rangle$ (آبلی) نه، مگر $\sigma=\sigma^{-1}$.</li>
+<li><b>نماد $D$:</b> $D_4$ در جزوه ۸ عضو دارد؛ $D_8$ کتاب هم همان گروه ۸عضوی است. «$D_8$» را با «۱۶ عضو» اشتباه نگیر وقتی از کتاب نقل می‌کنی.</li>
+<li><b>$\tau\sigma^k=\sigma^{-k}\tau$، نه $\sigma^k\tau$.</b> و $\sigma^{-k}=\sigma^{n-k}$؛ توان‌ها را به پیمانه‌ی $n$ ساده کن.</li>
+<li><b>تعدی نرمال بودن را فرض نکن:</b> از $K\trianglelefteq H\trianglelefteq G$ نمی‌توان $K\trianglelefteq G$ را نتیجه گرفت (مسئله ۸).</li>
+</ul></div>
+</section>
+
+<!-- ============ 10 ============ -->
+<section id="s10"><h2><span class="num">۱۰</span> تمرین تشریحی (از مسایل فصل ۲ و ۷ کتاب و تمرین بیشتر)</h2>
+
+<div class="problem"><div class="pt">تمرین ۱ (مسئله‌ی ۳ فصل ۲ کتاب) <span class="lvl">ساده</span></div>
+<p>جدول ضرب گروه تقارن‌های مربع ($D_4$ جزوه = $D_8$ کتاب) را بنویسید.</p>
+<details><summary>راهنما</summary><div class="inner">اعضا را $\sigma^i\tau^j$ بنویس و از قاعده‌ی $(\sigma^a\tau^x)(\sigma^b\tau^y)=\sigma^{a+(-1)^x b}\tau^{x+y}$ استفاده کن.</div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+<p>قاعده از نکته‌ی محاسباتی می‌آید: اگر $x=0$، $\sigma^a\sigma^b\tau^y=\sigma^{a+b}\tau^y$؛ اگر $x=1$، $\sigma^a\tau\sigma^b\tau^y=\sigma^a\sigma^{-b}\tau^{1+y}$. توان $\sigma$ به پیمانه‌ی ۴ و توان $\tau$ به پیمانه‌ی ۲. جدول (سطر × ستون؛ روی خانه‌ها نگه دار تا سطر و ستون روشن شوند):</p>
+<div id="d4tab"></div>
+<p>از جدول: هر سطر و ستون هر عضو را دقیقاً یک بار دارد (گروه)، جدول نسبت به قطر متقارن نیست (ناآبلی)، و $\sigma^2$ تنها عضو غیربدیهی است که سطر و ستونش یکسان است (مرکز). <span class="qed">∎</span></p>
+</div></details>
+</div>
+
+<div class="problem"><div class="pt">تمرین ۲ (مسئله‌ی ۴ فصل ۲ کتاب) <span class="lvl mid">متوسط</span></div>
+<p>در گروه $D_8$ کتاب، عضو $a$ را چنان پیدا کنید که $R_{\pi/2}\,\rho_y\,a\,\rho_x=\rho_{/}$. (نمادهای کتاب، با جایگشت‌های کتاب: $R_{\pi/2}:1\mapsto4,2\mapsto1,3\mapsto2,4\mapsto3$؛ $R_{3\pi/2}=R_{\pi/2}^{-1}:1\mapsto2,2\mapsto3,3\mapsto4,4\mapsto1$؛ $\rho_x:1\leftrightarrow4,\ 2\leftrightarrow3$؛ $\rho_y:1\leftrightarrow2,\ 3\leftrightarrow4$؛ $\rho_{/}:1\leftrightarrow3$، $2,4$ ثابت.)</p>
+<details><summary>راهنما</summary><div class="inner">در گروه معادله را با ضرب وارون‌ها از چپ و راست حل کن: $a=\rho_y^{-1}R_{\pi/2}^{-1}\rho_{/}\rho_x^{-1}$. بازتاب‌ها وارون خودشان‌اند.</div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+<p>از چپ در $(R_{\pi/2}\rho_y)^{-1}=\rho_y^{-1}R_{\pi/2}^{-1}$ و از راست در $\rho_x^{-1}$ ضرب می‌کنیم: $a=\rho_y R_{3\pi/2}\,\rho_{/}\,\rho_x$ (چون $\rho_y^{-1}=\rho_y$، $\rho_x^{-1}=\rho_x$). از راست به چپ اثر می‌دهیم:</p>
+<div class="tablewrap"><table><tr><th>$k$</th><th>$\rho_x(k)$</th><th>$\rho_{/}(\cdot)$</th><th>$R_{3\pi/2}(\cdot)$</th><th>$\rho_y(\cdot)=a(k)$</th></tr>
+<tr><td>1</td><td>4</td><td>4</td><td>1</td><td>2</td></tr>
+<tr><td>2</td><td>3</td><td>1</td><td>2</td><td>1</td></tr>
+<tr><td>3</td><td>2</td><td>2</td><td>3</td><td>4</td></tr>
+<tr><td>4</td><td>1</td><td>3</td><td>4</td><td>3</td></tr></table></div>
+<p>پس $a=(1\,2)(3\,4)=\rho_y$. <b>بررسی:</b> $R_{\pi/2}\rho_y\rho_y\rho_x=R_{\pi/2}\rho_x$: $1\mapsto4\mapsto3$، $2\mapsto3\mapsto2$، $3\mapsto2\mapsto1$، $4\mapsto1\mapsto4$، که همان $\rho_{/}=(1\,3)$ است ✓. جواب یکتاست چون معادله‌ی $uav=w$ در گروه جواب یکتا دارد. <span class="qed">∎</span></p>
+</div></details>
+</div>
+
+<div class="problem"><div class="pt">تمرین ۳ (مسئله‌ی ۱ فصل ۷ کتاب) <span class="lvl">ساده</span></div>
+<p>$G=S_3$ و $H=\{e,(1\,2)\}$. آیا $H\trianglelefteq G$؟</p>
+<details><summary>راهنما</summary><div class="inner">$(1\,2)$ را با $(1\,3)$ مزدوج کن و از فرمول طلایی استفاده کن.</div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+<p>خیر. با $\alpha=(1\,3)$: $\alpha(1\,2)\alpha^{-1}=(\alpha(1)\ \alpha(2))=(3\,2)\notin H$. پس $\alpha H\alpha^{-1}\ne H$ و $H$ نرمال نیست. (به زبان این جلسه: یک زیرگروه نرمال باید اجتماع چند کلاس تزویج باشد، ولی کلاس $(1\,2)$ همه‌ی سه ترانهش است و $H$ فقط یکی را دارد.) <span class="qed">∎</span></p>
+</div></details>
+</div>
+
+<div class="problem"><div class="pt">تمرین ۴ (مسئله‌ی ۲ فصل ۷ کتاب) <span class="lvl">ساده</span></div>
+<p>$G=S_4$ و $H=\{\sigma\in S_4\mid\sigma(4)=4\}$. آیا $H\trianglelefteq G$؟</p>
+<details><summary>راهنما</summary><div class="inner">$(1\,2)\in H$؛ با $(1\,4)$ مزدوجش کن.</div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+<p>خیر. $(1\,2)\in H$ و با $\alpha=(1\,4)$: $\alpha(1\,2)\alpha^{-1}=(4\,2)$، که $4$ را به $2$ می‌برد، پس $\notin H$. لذا $H$ نرمال نیست. <span class="qed">∎</span></p>
+</div></details>
+</div>
+
+<div class="problem"><div class="pt">تمرین ۵ <span class="lvl mid">متوسط</span></div>
+<p>اندازه‌ی هر کلاس تزویج $S_4$ را بیابید و نشان دهید $V=\{e,(1\,2)(3\,4),(1\,3)(2\,4),(1\,4)(2\,3)\}$ زیرگروه نرمال $S_4$ است.</p>
+<details><summary>راهنما</summary><div class="inner">هر ساختمان دوری را جداگانه بشمار؛ برای نرمال بودن نشان بده $V$ اجتماع کلاس‌هاست.</div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+<ul>
+<li>$1+1+1+1$: فقط $e$؛ اندازه ۱.</li>
+<li>$1+1+2$ (ترانهش‌ها): انتخاب ۲ عدد از ۴: $\binom42=6$.</li>
+<li>$1+3$ (دور سه‌تایی): ۳ عدد را از ۴ انتخاب کن ($4$ راه) و روی ۳ عدد $2$ دور سه‌تایی هست ($(a\,b\,c)$ و $(a\,c\,b)$): $8$.</li>
+<li>$2+2$: عدد $1$ با یکی از ۳ عدد دیگر جفت می‌شود و بقیه خودبه‌خود جفت‌اند: $3$.</li>
+<li>$4$ (دور چهارتایی): دور را از $1$ شروع کن؛ بقیه‌ی ۳ عدد را به $3!=6$ ترتیب: $6$.</li>
+</ul>
+<p>جمع: $1+6+8+3+6=24=|S_4|$ ✓.</p>
+<p><b>$V$:</b> زیرگروه است: هر عضو غیرهمانی مرتبه‌ی ۲ دارد و حاصل‌ضرب دو تا از آن‌ها سومی است، مثلاً $(1\,2)(3\,4)\cdot(1\,3)(2\,4)=(1\,4)(2\,3)$ (بررسی: $1\to3\to4$، $4\to2\to1$، $2\to4\to3$، $3\to1\to2$). و $V$ برابر اجتماع کلاس $\{e\}$ و کلاس ساختمان دوری $(2,2)$ است (همان سه عضو شمرده‌شده)، یعنی اجتماع دو کلاس تزویج است، پس برای هر $\alpha\in S_4$: $\alpha V\alpha^{-1}\subseteq V$ (تزویج، ساختمان دوری را حفظ می‌کند). پس $V\trianglelefteq S_4$. <span class="qed">∎</span></p>
+</div></details>
+</div>
+
+<div class="problem"><div class="pt">تمرین ۶ <span class="lvl">ساده</span></div>
+<p>مرتبه‌ی همه‌ی اعضای $D_n$ را تعیین کنید و نشان دهید $D_n$ دوری نیست.</p>
+<details><summary>راهنما</summary><div class="inner">$o(\sigma^i)=\frac{n}{(n,i)}$ (جلسه‌ی ۶) و $(\sigma^i\tau)^2=e$.</div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+<p>دوران‌ها: $o(\sigma^i)=\dfrac{n}{(n,i)}$ (قضیه‌ی جلسه‌ی ۶ با $o(\sigma)=n$). بازتاب‌ها: $(\sigma^i\tau)^2=\sigma^i(\tau\sigma^i)\tau=\sigma^i\sigma^{-i}\tau^2=e$ و $\sigma^i\tau\ne e$ (جهت‌برگردان است)، پس $o(\sigma^i\tau)=2$.</p>
+<p>بزرگ‌ترین مرتبه $n$ است (برای $\sigma$) و $n&lt;2n=|D_n|$، پس هیچ عضوی کل گروه را تولید نمی‌کند: $D_n$ دوری نیست. (راه دیگر: گروه دوری آبلی است ولی $D_n$ ناآبلی است — مسئله ۳.) <span class="qed">∎</span></p>
+</div></details>
+</div>
+</section>
+
+<!-- ============ 11 ============ -->
+<section id="s11"><h2><span class="num">۱۱</span> خلاصه</h2>
+<div class="box recap"><div class="bt">📌 آنچه باید بماند</div>
+<ul>
+<li>هر $\sigma\in S_n$ = حاصل‌ضرب دورهای مجزا، یکتا (تا ترتیب و دورهای طول ۱). اثبات: کوچک‌ترین $t$ با $\sigma^t(1)=1$، سپس استقرا روی بقیه.</li>
+<li><b>ساختمان دوری</b> $(n_1\le\cdots\le n_t)$ با $\sum n_i=n$. فرمول طلایی: $\alpha(a_1\cdots a_k)\alpha^{-1}=(\alpha(a_1)\cdots\alpha(a_k))$.</li>
+<li>$\sigma\sim\tau$ در $S_n$ $\iff$ ساختمان دوری یکسان. تعداد کلاس‌های تزویج $S_n$ = تعداد افرازهای $n$ ($S_4$: ۵ کلاس).</li>
+<li>مرتبه‌ی یک جایگشت = ک.م.م طول دورهای مجزای آن؛ دور طول $r$ = ضرب $r-1$ ترانهش.</li>
+<li>تقارن‌ها $T_X\le S_X$. گروه دووجهی $D_n$: $|D_n|=2n$، $D_n\le S_n$، $D_3=S_3$، $D_4\not\cong Q_8$.</li>
+<li>$D_n=\{\sigma^i,\sigma^i\tau\}$ با $\sigma^n=e,\ \tau^2=e,\ \tau\sigma=\sigma^{-1}\tau$؛ $\tau\sigma^k=\sigma^{-k}\tau$. $Z(D_n)=\{e\}$ یا $\{e,\sigma^{n/2}\}$.</li>
+<li>$\mathrm{Aut}(S_3)\cong S_3$؛ نرمال بودن تعدی‌پذیر نیست (مثال در $D_4$).</li>
+</ul></div>
+<dl class="vocab">
+<dt>تجزیه‌ی دوری</dt><dd>Cycle decomposition — نوشتن جایگشت به صورت حاصل‌ضرب دورهای مجزا.</dd>
+<dt>دورهای مجزا</dt><dd>Disjoint cycles — دورهایی که هیچ عدد مشترکی ندارند؛ با هم جابه‌جا می‌شوند.</dd>
+<dt>ترانهش</dt><dd>Transposition — دور به طول ۲، مثل $(a\,b)$.</dd>
+<dt>ساختمان دوری</dt><dd>Cycle type — بردار مرتب طول دورها در تجزیه‌ی دوری کامل.</dd>
+<dt>افراز عدد</dt><dd>Partition of n — نوشتن $n$ به صورت جمع اعداد طبیعی، بدون توجه به ترتیب.</dd>
+<dt>مزدوج</dt><dd>Conjugate — $\tau=\alpha\sigma\alpha^{-1}$ برای $\alpha$ای از گروه.</dd>
+<dt>تقارن / طولپا</dt><dd>Symmetry / Isometry — جایگشتی که فاصله‌ها را حفظ می‌کند.</dd>
+<dt>گروه دووجهی</dt><dd>Dihedral group $D_n$ — گروه تقارن‌های $n$ضلعی منتظم، با $2n$ عضو.</dd>
+<dt>دوران / بازتاب</dt><dd>Rotation / Reflection — تقارن حافظ جهت / جهت‌برگردان.</dd>
+<dt>حافظ جهت</dt><dd>Orientation-preserving — ترتیب ساعتگرد رأس‌ها را عوض نمی‌کند.</dd>
+<dt>مولد و رابطه</dt><dd>Generators and relations — $D_n=\langle\sigma,\tau\rangle$ با سه رابطه.</dd>
+</dl>
+</section>
+</main>
+<script>
+window.PAGE_INIT=function(){
+ const $=id=>document.getElementById(id);
+ const lcm=(a,b)=>a/ALG.gcd(a,b)*b;
+ /* ---- permutation decomposer ---- */
+ function decomp(){
+  const raw=$('pin').value.trim().split(/[\s,]+/).filter(s=>s).map(Number);const n=raw.length;
+  const ok=n>0&&raw.every(x=>Number.isInteger(x)&&x>=1&&x<=n)&&new Set(raw).size===n;
+  if(!ok){$('pout').textContent='Not a permutation: enter each of 1..n exactly once.';return}
+  const seen=new Array(n+1).fill(false),cyc=[];
+  for(let i=1;i<=n;i++){if(seen[i])continue;const c=[];let j=i;while(!seen[j]){seen[j]=true;c.push(j);j=raw[j-1]}cyc.push(c)}
+  const top='( '+[...Array(n).keys()].map(k=>k+1).join(' ')+' )\n( '+raw.join(' ')+' )';
+  const type=cyc.map(c=>c.length).sort((a,b)=>a-b);
+  const ord=type.reduce(lcm,1);
+  let s=top+'\n\n= '+cyc.map(c=>'('+c.join(' ')+')').join('')+'\n\ncycle type: ('+type.join(', ')+')   sum = '+n;
+  s+='\norder = lcm('+type.join(', ')+') = '+ord;
+  s+='\nproduct of '+(n-cyc.length)+' transpositions:  '+(cyc.filter(c=>c.length>1).map(c=>{const t=[];for(let k=c.length-1;k>=1;k--)t.push('('+c[0]+' '+c[k]+')');return t.join('')}).join('')||'e');
+  $('pout').textContent=s;}
+ $('pgo').onclick=decomp;$('pin').addEventListener('keydown',e=>{if(e.key==='Enter')decomp()});decomp();
+ /* ---- partitions of n ---- */
+ function parts(n,max){if(n===0)return[[]];const r=[];for(let k=Math.min(n,max);k>=1;k--)for(const p of parts(n-k,k))r.push([k,...p]);return r}
+ const fact=k=>k<=1?1:k*fact(k-1);
+ function pshow(){let n=Math.max(1,Math.min(10,+$('nn').value||1));const P=parts(n,n).map(p=>p.slice().reverse());let s='',tot=0;
+  P.forEach(p=>{const m={};p.forEach(k=>m[k]=(m[k]||0)+1);let z=1;for(const k in m)z*=Math.pow(+k,m[k])*fact(m[k]);const size=fact(n)/z;tot+=size;
+   let a=1;const rep=p.filter(k=>k>1).map(k=>{const c=[];for(let i=0;i<k;i++)c.push(a+i);a+=k;return '('+c.join(' ')+')'});
+   p.filter(k=>k===1);
+   s+=p.join('+').padEnd(22)+(rep.join('')||'e').padEnd(24)+'size '+size+'\n'});
+  s='S_'+n+': '+P.length+' conjugacy classes (= partitions of '+n+')\n\n'+s+'\ntotal = '+tot+' = '+n+'!';
+  $('nout').textContent=s;}
+ $('nn').addEventListener('input',pshow);pshow();
+ /* ---- D_n calculator ---- */
+ function dshow(){const n=Math.max(3,Math.min(12,+$('dn').value||3));const M=k=>ALG.mod(k,n);
+  const a=+$('da').value||0,b=+$('db').value||0,x=+$('dx').value,y=+$('dy').value;
+  const i=M(a+(x?-b:b)),j=(x+y)%2;
+  const nm=(p,q)=>(p===0&&q===0)?'e':((p?('σ'+(p===1?'':'^'+p)):'')+(q?'τ':''));
+  // as permutation on 1..n : sigma(k)=k+1, tau(k)=2-k (mod n, 0 read as n)
+  const act=k=>{let v=k;if(j)v=M(2-v);v=M(v+i);return v===0?n:v};
+  const img=[...Array(n).keys()].map(k=>act(k+1));
+  let s='(σ^'+a+(x?'τ':'')+')(σ^'+b+(y?'τ':'')+')';
+  if(x) s+=' = σ^'+a+'·σ^'+(-b)+'·τ'+(y?'τ':'')+'   (τσ^k = σ^-k τ)';
+  s+='\n= '+nm(i,j)+'   in D_'+n+'   ('+(j?'reflection':'rotation')+')';
+  s+='\nas a permutation:  1..'+n+'  ->  '+img.join(' ');
+  $('dout').textContent=s;
+  const lab=new Array(n);img.forEach((v,k)=>lab[v-1]=k+1);ALG.polygon($('dpoly'),n,{labels:lab,size:200});}
+ ['dn','da','db','dx','dy'].forEach(id=>$(id).addEventListener('input',dshow));dshow();
+ /* ---- D4 Cayley table ---- */
+ const L=['e','σ','σ²','σ³','τ','στ','σ²τ','σ³τ'];
+ ALG.cayley($('d4tab'),L,(p,q)=>{const a=p%4,x=p>=4?1:0,b=q%4,y=q>=4?1:0;const i=ALG.mod(a+(x?-b:b),4),j=(x+y)%2;return i+4*j},{e:0,sym:'·'});
+};
+</script>
+</body></html>
