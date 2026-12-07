@@ -1,0 +1,893 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>جلسه 2 · تعریف گروه و نمونه‌های مهم آن</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css"><link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/katex/katex.min.js"></script><script defer src="assets/katex/auto-render.min.js"></script><script defer src="assets/app.js"></script>
+<style>
+.pill{display:inline-block;border-radius:999px;padding:0 10px;margin:2px;background:var(--accent-soft);color:var(--accent);font-size:.9em}
+.pill.no{background:var(--rose-soft);color:var(--rose)}
+.pill.ok{background:var(--teal-soft);color:var(--teal)}
+.figrow{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;align-items:center}
+.figrow>div{max-width:250px}
+.notequote{border-inline-start:3px dashed var(--line);padding-inline-start:10px;color:var(--ink);opacity:.9}
+.widget input[type=range]{width:100%;max-width:280px}
+</style>
+</head>
+<body data-session="2">
+<main>
+<section class="hero">
+  <div class="kicker">جلسه‌ی ۲ کلاس · جزوه‌ی ۲</div>
+  <h1>تعریف گروه و نمونه‌های مهم آن</h1>
+  <p class="lead">در جلسه‌ی قبل با «عمل دوتایی» آشنا شدیم: قاعده‌ای که از دو عضو یک مجموعه، عضو سومی می‌سازد. این جلسه می‌پرسیم یک عمل باید چه چیزهایی داشته باشد تا بتوانیم با آن «راحت حساب کنیم»؛ یعنی پرانتزها مهم نباشند، یک «هیچ‌کار‌نکن» داشته باشیم و هر کاری را بتوانیم «برگردانیم». به چنین ساختاری <b>گروه</b> می‌گوییم. بعد، دقیقاً به ترتیب جزوه، یک باغ‌وحش از گروه‌ها می‌سازیم: گروه‌های عددی، گروه‌های ماتریسی $GL_n(\mathbb{R})$ و $SL_n(\mathbb{R})$، گروه‌های «ساعتی» $\mathbb{Z}_n$ و $U(n)$ (همراه با تابع فی اویلر)، گروه کلاین و گروه‌های تابعی. در پایان یک گزاره‌ی زیبا ثابت می‌کنیم: برای گروه بودن، «همانی چپ» و «وارون چپ» کافی است. همه‌ی تمرین‌های کلاس هم کامل حل شده‌اند.</p>
+  <div class="meta"><span>⏱ زمان پیشنهادی: ۱۵۰ دقیقه</span><span>📒 منبع: جزوه‌ی جلسه‌ی ۲ کلاس دکتر پورنکی (+ فصل ۱ و ۲ کتاب)</span></div>
+  <div class="goals"><b>بعد از این جلسه باید بتوانی:</b><ul>
+    <li>تعریف گروه را با سه شرطش دقیق بنویسی و برای یک ساختار داده‌شده، شرط‌به‌شرط بررسی کنی که گروه است یا نه.</li>
+    <li>مرتبه‌ی گروه و گروه آبلی را تعریف کنی و برای هر حالت مثال و مثال نقض بیاوری.</li>
+    <li>ثابت کنی $GL_n(\mathbb{R})$، $SL_n(\mathbb{R})$، $\mathbb{Z}_n$ و $U(n)$ گروه‌اند و وارون اعضا را (مثلاً با اتحاد بزو) پیدا کنی.</li>
+    <li>با تابع فی اویلر کار کنی، و قضیه‌ی اویلر و قضیه‌ی کوچک فرما را بفهمی و ثابت کنی.</li>
+    <li>جدول کیلی گروه‌های کوچک (مثل گروه کلاین و $U(10)$) را بنویسی و از آن اطلاعات بخوانی.</li>
+    <li>گزاره‌ی «نیم‌گروه + همانی چپ + وارون چپ ⟸ گروه» را کامل اثبات کنی.</li>
+  </ul></div>
+  <nav class="toc"></nav>
+</section>
+
+<!-- ================= 1 ================= -->
+<section id="s1"><h2><span class="num">۱</span> شهود: دکمه‌ی «برگرداندن»</h2>
+<div class="box story"><div class="bt">📖 داستان</div>
+<p>یک مکعب روبیک دستت است. هر «حرکت» (مثلاً چرخاندن وجه بالا) یک کار است. دو حرکت را پشت‌سرهم انجام دادن هم خودش یک حرکت است؛ این همان <b>عمل دوتایی</b> است.</p>
+<p>حالا سه چیز را دقت کن:</p>
+<ol>
+<li><b>پرانتز مهم نیست:</b> اگر سه حرکت $a$، $b$، $c$ را پشت‌سرهم انجام دهی، فرقی ندارد که اول «$a$ و $b$» را یک بسته فرض کنی یا «$b$ و $c$» را. نتیجه روی مکعب یکی است. (این <b>شرکت‌پذیری</b> است.)</li>
+<li><b>یک «هیچ‌کار‌نکن» هست:</b> حرکتی که مکعب را دست نمی‌زند. قبل یا بعد از هر حرکتی بیاید، چیزی عوض نمی‌شود. (این <b>عضو خنثی</b> $e$ است.)</li>
+<li><b>هر حرکت را می‌شود برگرداند:</b> اگر وجه بالا را ساعتگرد چرخاندی، با چرخاندن پادساعتگرد به حالت قبل برمی‌گردی. (این <b>وارون</b> است.)</li>
+</ol>
+<p>هر جا این سه ویژگی با هم باشند، یک <b>گروه</b> داریم. ریاضی‌دان‌ها گروه‌ها را دوست دارند چون در آن‌ها می‌توانیم «معادله حل کنیم»: از $a\cdot x=b$ با ضرب کردن در وارون $a$ نتیجه می‌گیریم $x=a^{-1}\cdot b$؛ درست مثل حل $3x=6$ در اعداد.</p>
+<p>اما ترتیب حرکت‌ها <b>مهم است</b>: «اول بالا بعد راست» با «اول راست بعد بالا» فرق دارد. پس در یک گروه لازم نیست $ab=ba$ باشد. گروه‌هایی که در آن‌ها ترتیب مهم نیست، اسم خاصی دارند: <b>آبلی</b>.</p>
+</div>
+<figure class="fig">
+<svg viewBox="0 0 360 210" width="100%" role="img" aria-label="سه قانون گروه">
+  <defs><marker id="ah1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--accent)"/></marker>
+  <marker id="ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--rose)"/></marker></defs>
+  <!-- associativity -->
+  <rect x="8" y="12" width="108" height="150" rx="14" fill="var(--sky-soft)" stroke="var(--sky)"/>
+  <text x="62" y="34" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">شرکت‌پذیری</text>
+  <text x="62" y="70" text-anchor="middle" font-size="15" fill="var(--ink)" direction="ltr">(a·b)·c</text>
+  <text x="62" y="96" text-anchor="middle" font-size="17" fill="var(--sky)">=</text>
+  <text x="62" y="122" text-anchor="middle" font-size="15" fill="var(--ink)" direction="ltr">a·(b·c)</text>
+  <text x="62" y="150" text-anchor="middle" font-size="11" fill="var(--ink)">پرانتز مهم نیست</text>
+  <!-- identity -->
+  <rect x="126" y="12" width="108" height="150" rx="14" fill="var(--teal-soft)" stroke="var(--teal)"/>
+  <text x="180" y="34" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">عضو خنثی</text>
+  <circle cx="180" cy="85" r="26" fill="var(--paper)" stroke="var(--teal)" stroke-width="2"/>
+  <text x="180" y="92" text-anchor="middle" font-size="20" fill="var(--teal)">e</text>
+  <text x="180" y="130" text-anchor="middle" font-size="14" fill="var(--ink)" direction="ltr">e·a = a·e = a</text>
+  <text x="180" y="150" text-anchor="middle" font-size="11" fill="var(--ink)">«هیچ‌کار‌نکن»</text>
+  <!-- inverse -->
+  <rect x="244" y="12" width="108" height="150" rx="14" fill="var(--rose-soft)" stroke="var(--rose)"/>
+  <text x="298" y="34" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">وارون</text>
+  <path d="M268,70 C285,45 312,45 328,70" fill="none" stroke="var(--accent)" stroke-width="2.5" marker-end="url(#ah1)"/>
+  <path d="M328,92 C312,117 285,117 268,92" fill="none" stroke="var(--rose)" stroke-width="2.5" marker-end="url(#ah2)"/>
+  <text x="298" y="86" text-anchor="middle" font-size="13" fill="var(--accent)">a</text>
+  <text x="298" y="124" text-anchor="middle" font-size="13" fill="var(--rose)" direction="ltr">b = a⁻¹</text>
+  <text x="298" y="150" text-anchor="middle" font-size="11" fill="var(--ink)">دکمه‌ی برگرداندن</text>
+  <text x="180" y="195" text-anchor="middle" font-size="13" font-weight="700" fill="var(--accent)">هر سه با هم ⟸ گروه</text>
+</svg>
+<figcaption>سه ستون گروه: شرکت‌پذیری، عضو خنثی، وارون. اگر یکی بلغزد، دیگر گروه نداریم.</figcaption>
+</figure>
+<figure class="fig">
+<svg viewBox="0 0 340 230" width="100%" role="img" aria-label="سلسله‌مراتب ساختارها">
+  <rect x="10" y="10" width="320" height="210" rx="18" fill="var(--paper)" stroke="var(--line)" stroke-width="2"/>
+  <text x="170" y="32" text-anchor="middle" font-size="13" fill="var(--ink)">ساختار جبری: مجموعه + عمل دوتایی</text>
+  <rect x="35" y="45" width="270" height="165" rx="16" fill="var(--sky-soft)" stroke="var(--sky)"/>
+  <text x="170" y="66" text-anchor="middle" font-size="13" fill="var(--ink)">نیم‌گروه: + شرکت‌پذیری</text>
+  <rect x="60" y="78" width="220" height="122" rx="14" fill="var(--teal-soft)" stroke="var(--teal)"/>
+  <text x="170" y="98" text-anchor="middle" font-size="13" fill="var(--ink)">تکواره: + عضو خنثی</text>
+  <rect x="85" y="110" width="170" height="80" rx="12" fill="var(--accent-soft)" stroke="var(--accent)"/>
+  <text x="170" y="130" text-anchor="middle" font-size="13" font-weight="700" fill="var(--accent)">گروه: + وارون همه‌ی اعضا</text>
+  <rect x="115" y="142" width="110" height="38" rx="10" fill="var(--amber-soft)" stroke="var(--amber)"/>
+  <text x="170" y="166" text-anchor="middle" font-size="12" fill="var(--ink)">آبلی: + جابه‌جایی</text>
+</svg>
+<figcaption>هر لایه یک شرط به لایه‌ی بیرونی اضافه می‌کند. هر گروه، تکواره و نیم‌گروه هم هست، ولی برعکسش لزوماً درست نیست.</figcaption>
+</figure>
+</section>
+
+<!-- ================= 2 ================= -->
+<section id="s2"><h2><span class="num">۲</span> تعریف گروه و مرتبه‌ی گروه</h2>
+<div class="box def"><div class="bt">📘 تعریف (گروه)</div>
+فرض کنیم $(G,\cdot)$ یک عمل باشد (یعنی $G$ مجموعه‌ای ناتهی و $\cdot$ یک عمل دوتایی روی آن). در این صورت $G$ را یک <b>گروه</b> می‌نامیم هرگاه سه شرط زیر برقرار باشد:
+<ol>
+<li>$\forall a,b,c\in G:\ (a\cdot b)\cdot c=a\cdot(b\cdot c)$ &nbsp;(شرکت‌پذیری)</li>
+<li>$\exists e\in G\ \ \forall a\in G:\ e\cdot a=a\cdot e=a$ &nbsp;(وجود عضو خنثی)</li>
+<li>$\forall a\in G\ \ \exists b\in G:\ a\cdot b=b\cdot a=e$ &nbsp;(وجود وارون برای هر عضو)</li>
+</ol>
+</div>
+<div class="box idea"><div class="bt">🔎 یعنی چه؟</div>
+<ul>
+<li>عمل دوتایی بودن خودش یعنی <b>بسته بودن</b>: حاصل $a\cdot b$ باید دوباره در $G$ باشد. در جزوه این را با «عمل بودن ✓» چک می‌کنیم؛ پس در عمل <b>چهار</b> چیز را بررسی می‌کنیم: عمل بودن (بسته بودن)، شرکت‌پذیری، عضو خنثی، وارون.</li>
+<li>در شرط ۲، یک $e$ <b>ثابت</b> برای همه‌ی اعضا کار می‌کند (اول $\exists e$ آمده، بعد $\forall a$).</li>
+<li>در شرط ۳، وارون به $a$ بستگی دارد (اول $\forall a$ آمده، بعد $\exists b$). وارون $a$ را با $a^{-1}$ نشان می‌دهیم؛ اگر عمل را با $+$ نشان دهیم، وارون را <b>قرینه</b> می‌گوییم و با $-a$ نشان می‌دهیم.</li>
+<li>وارون باید از <b>هر دو طرف</b> کار کند: $ab=e$ و $ba=e$. (البته در بخش ۹ می‌بینیم که در یک نیم‌گروه، «از یک طرف» هم کافی است، به شرط اینکه همانی هم از همان طرف باشد.)</li>
+</ul>
+</div>
+<div class="box def"><div class="bt">📘 تعریف (مرتبه‌ی گروه)</div>
+منظور از <b>مرتبه‌ی گروه</b> $G$، تعداد اعضای آن است و آن را با $|G|$ یا $O(G)$ نمایش می‌دهیم. اگر $G$ بی‌نهایت عضو داشته باشد، می‌نویسیم $|G|=\infty$ (گروه نامتناهی)؛ وگرنه گروه را متناهی می‌گوییم.
+</div>
+
+<h3>مثال جزوه: عمل $a\circ b=a+b-ab$ روی $\mathbb{R}$</h3>
+<div class="box ex"><div class="bt">🧪 مثال</div>
+<p>عمل $\circ$ را روی $\mathbb{R}$ به‌صورت $a\circ b=a+b-ab$ تعریف می‌کنیم. آیا $(\mathbb{R},\circ)$ گروه است؟</p>
+<p><b>شرکت‌پذیری:</b>
+$$(a\circ b)\circ c=(a+b-ab)\circ c=a+b-ab+c-(a+b-ab)c=a+b+c-ab-ac-bc+abc,$$
+$$a\circ(b\circ c)=a\circ(b+c-bc)=a+b+c-bc-a(b+c-bc)=a+b+c-ab-ac-bc+abc.$$
+دو طرف برابرند، پس $\circ$ شرکت‌پذیر است ✓.</p>
+<p><b>عضو خنثی:</b> عدد $0$: $\ 0\circ a=0+a-0=a$ و $a\circ 0=a$ ✓.</p>
+<p><b>عضو وارون برای $a$:</b> دنبال $b$ می‌گردیم که $a\circ b=0$:
+$$a+b-ab=0\ \Longrightarrow\ b(1-a)=-a\ \Longrightarrow\ b=\frac{a}{a-1}.$$
+اگر $a=1$ باشد، معادله می‌شود $1+b-b=1=0$ که ممکن نیست؛ یعنی <b>$1$ وارون ندارد</b>. پس همه‌ی اعضا وارون ندارند و $(\mathbb{R},\circ)$ گروه <b>نیست</b> (فقط یک تکواره است).</p>
+<p class="notequote">اما جزوه اضافه می‌کند: «ولی $(\mathbb{R}-\{1\},\circ)$ گروه است.» اثباتش را ببین:</p>
+</div>
+<div class="box thm"><div class="bt">📐 ادعای جزوه</div>
+$(\mathbb{R}-\{1\},\ a\circ b=a+b-ab)$ یک گروه آبلی است.
+<details class="proof"><summary>اثبات</summary><div class="inner">
+<p>کلید کار این اتحاد است:
+$$1-(a\circ b)=1-a-b+ab=(1-a)(1-b).\qquad(\ast)$$</p>
+<p><b>عمل بودن (بسته بودن):</b> اگر $a,b\neq1$، آنگاه $1-a\neq0$ و $1-b\neq0$، پس طبق $(\ast)$، $1-(a\circ b)\neq0$؛ یعنی $a\circ b\neq1$ و $a\circ b\in\mathbb{R}-\{1\}$.</p>
+<p><b>شرکت‌پذیری:</b> بالا روی کل $\mathbb{R}$ ثابت شد، پس روی زیرمجموعه هم برقرار است.</p>
+<p><b>عضو خنثی:</b> $0\neq1$ و $0\circ a=a\circ0=a$.</p>
+<p><b>وارون:</b> برای $a\neq1$ قرار می‌دهیم $b=\dfrac{a}{a-1}$. این عدد $1$ نیست، چون $\dfrac{a}{a-1}=1$ نتیجه می‌دهد $a=a-1$ که ممکن نیست. و
+$$a\circ b=a+\frac{a}{a-1}-\frac{a^2}{a-1}=a+\frac{a(1-a)}{a-1}=a-a=0.$$
+چون عمل جابه‌جایی است ($a+b-ab=b+a-ba$)، $b\circ a=0$ هم برقرار است.</p>
+<p>پس هر سه شرط برقرار است و چون $a\circ b=b\circ a$، گروه آبلی است.<span class="qed">∎</span></p>
+</div></details>
+</div>
+<div class="box idea"><div class="bt">💡 نکته‌ی عمیق‌تر</div>
+اتحاد $(\ast)$ می‌گوید اگر به جای $a$ عدد $1-a$ را نگاه کنیم، عمل عجیب $\circ$ تبدیل می‌شود به ضرب معمولی! و «$a\neq1$» یعنی «$1-a\neq0$». پس $(\mathbb{R}-\{1\},\circ)$ در واقع همان $(\mathbb{R}^*,\times)$ است با لباس مبدل. این ترفند «تغییر متغیر» در حل مسئله‌ها خیلی به کار می‌آید.
+</div>
+</section>
+
+<!-- ================= 3 ================= -->
+<section id="s3"><h2><span class="num">۳</span> گروه آبلی و مثال‌های عددی</h2>
+<div class="box def"><div class="bt">📘 تعریف (عمل جابه‌جایی، گروه آبلی)</div>
+می‌گوییم عمل $(S,\cdot)$ <b>جابه‌جایی</b> یا <b>آبلی</b> است هرگاه
+$$\forall a,b\in S:\quad a\cdot b=b\cdot a.$$
+گروهی که عملش جابه‌جایی باشد، <b>گروه آبلی</b> و در غیر این صورت <b>گروه ناآبلی</b> نامیده می‌شود.
+</div>
+<p>پس گروه‌ها دو دسته‌اند: آبلی و ناآبلی. جزوه این مثال‌ها را «از نوع گروه» می‌آورد و می‌گوید <b>همگی آبلی هم هستند</b>:</p>
+<div class="tablewrap"><table>
+<tr><th>گروه</th><th>عضو خنثی</th><th>وارون $a$</th><th>چرا مجموعه‌ی کامل‌تر گروه نیست؟</th></tr>
+<tr><td>$(\mathbb{Q}^+,\times)$</td><td>$1$</td><td>$1/a$</td><td>—</td></tr>
+<tr><td>$(\mathbb{R}^+,\times)$</td><td>$1$</td><td>$1/a$</td><td>—</td></tr>
+<tr><td>$(\mathbb{Q}^*,\times)$، $\ \mathbb{Q}^*=\mathbb{Q}\setminus\{0\}$</td><td>$1$</td><td>$1/a$</td><td>در $(\mathbb{Q},\times)$ عدد $0$ وارون ندارد</td></tr>
+<tr><td>$(\mathbb{R}^*,\times)$، $\ \mathbb{R}^*=\mathbb{R}\setminus\{0\}$</td><td>$1$</td><td>$1/a$</td><td>در $(\mathbb{R},\times)$ عدد $0$ وارون ندارد</td></tr>
+<tr><td>$(\mathbb{Z},+)$</td><td>$0$</td><td>$-a$</td><td>—</td></tr>
+<tr><td>$(\mathbb{Q},+)$</td><td>$0$</td><td>$-a$</td><td>—</td></tr>
+<tr><td>$(\mathbb{R},+)$</td><td>$0$</td><td>$-a$</td><td>—</td></tr>
+</table></div>
+<p class="notequote">نکته‌ی خوانش: در فهرست جزوه یک سطر شبیه «$(\mathbb{R},\times)$» نوشته شده؛ اما $(\mathbb{R},\times)$ گروه نیست چون $0$ وارون ندارد (همان دلیلی که جزوه برای ستاره‌دار کردن $\mathbb{Q}^*$ و $\mathbb{R}^*$ آورده). منظور، $(\mathbb{R}^+,\times)$ است که مثل $(\mathbb{Q}^+,\times)$ گروه است.</p>
+<div class="box ex"><div class="bt">🚫 نامثال‌ها</div>
+<ul>
+<li>$(\mathbb{Z},\times)$: عضو خنثی $1$ دارد، ولی $2$ وارون ندارد ($1/2\notin\mathbb{Z}$). گروه نیست؛ تکواره است.</li>
+<li>$(\mathbb{Z}^*,\times)$: باز هم $2$ وارون ندارد.</li>
+<li>$(\mathbb{N},+)$: عضو خنثی ندارد (اگر $\mathbb{N}=\{1,2,\dots\}$). فقط نیم‌گروه است.</li>
+<li>$(\mathbb{R},-)$ (تفریق): شرکت‌پذیر نیست: $(1-1)-1=-1$ ولی $1-(1-1)=1$.</li>
+</ul>
+</div>
+</section>
+
+<!-- ================= 4 ================= -->
+<section id="s4"><h2><span class="num">۴</span> گروه‌های ماتریسی: $M_n(\mathbb{R})$، $GL_n(\mathbb{R})$، $SL_n(\mathbb{R})$</h2>
+<p>$M_n(\mathbb{R})$ یعنی مجموعه‌ی <b>ماتریس‌های مربعی $n\times n$</b> که درایه‌هایشان عضو $\mathbb{R}$ هستند.</p>
+<div class="box ex"><div class="bt">🧪 $(M_n(\mathbb{R}),+)$ با جمع ماتریسی، گروه است</div>
+<ul>
+<li>عمل بودن: جمع دو ماتریس $n\times n$، ماتریس $n\times n$ است ✓.</li>
+<li>شرکت‌پذیری: درایه‌به‌درایه از شرکت‌پذیری جمع اعداد حقیقی ✓.</li>
+<li>عضو خنثی: ماتریس صفر $[0]_{n\times n}$.</li>
+<li>وارون $A$: ماتریس $-A$ (همه‌ی درایه‌ها قرینه).</li>
+<li>آبلی هم هست: $A+B=B+A$.</li>
+</ul>
+ولی $(M_n(\mathbb{R}),\times)$ با ضرب ماتریسی گروه نیست: ماتریس صفر (و هر ماتریس با دترمینان صفر) وارون ندارد. برای همین، ماتریس‌های بد را کنار می‌گذاریم:
+</div>
+<div class="box def"><div class="bt">📘 تعریف (گروه خطی عام)</div>
+$$GL_n(\mathbb{R})=\{A\in M_n(\mathbb{R})\ \mid\ |A|\neq0\}$$
+با ضرب ماتریسی. ($G$ از general به معنی «عام» و $L$ از linear به معنی «خطی».) منظور از $|A|$ دترمینان $A$ است.
+</div>
+<div class="box thm"><div class="bt">📐 گزاره</div>
+$GL_n(\mathbb{R})$ با ضرب ماتریسی یک گروه است؛ و برای $n\geq2$ ناآبلی است.
+<details class="proof"><summary>اثبات</summary><div class="inner">
+<p><b>عمل بودن:</b> اگر $A,B\in GL_n(\mathbb{R})$، یعنی $|A|\neq0$ و $|B|\neq0$، آنگاه چون دترمینان ضربی است:
+$$|AB|=|A|\,|B|\neq0\ \Longrightarrow\ AB\in GL_n(\mathbb{R}).$$</p>
+<p><b>شرکت‌پذیری:</b> ضرب ماتریسی شرکت‌پذیر است ✓.</p>
+<p><b>عضو خنثی:</b> ماتریس همانی $I_n$؛ $|I_n|=1\neq0$ پس $I_n\in GL_n(\mathbb{R})$ و $AI_n=I_nA=A$.</p>
+<p><b>وارون:</b> چون $|A|\neq0$، ماتریس $A^{-1}$ حتماً موجود است و $AA^{-1}=A^{-1}A=I_n$. همچنین $|A^{-1}|=\dfrac{1}{|A|}\neq0$، پس $A^{-1}$ هم در $GL_n(\mathbb{R})$ است.</p>
+<p><b>ناآبلی ($n=2$):</b> ضرب ماتریسی جابه‌جایی نیست؛ مثلاً
+$$\begin{bmatrix}1&1\\0&1\end{bmatrix}\begin{bmatrix}1&0\\1&1\end{bmatrix}=\begin{bmatrix}2&1\\1&1\end{bmatrix},\qquad \begin{bmatrix}1&0\\1&1\end{bmatrix}\begin{bmatrix}1&1\\0&1\end{bmatrix}=\begin{bmatrix}1&1\\1&2\end{bmatrix}.$$
+هر دو ماتریس دترمینان $1$ دارند. برای $n$ بزرگ‌تر، همین دو بلوک را در گوشه‌ی بالا-چپ و بقیه‌ی قطر را $1$ می‌گذاریم.<span class="qed">∎</span></p>
+</div></details>
+</div>
+<div class="box def"><div class="bt">📘 تعریف (گروه خطی خاص)</div>
+$$SL_n(\mathbb{R})=\{A\in M_n(\mathbb{R})\ \mid\ |A|=1\}$$
+با ضرب ماتریسی. ($S$ از special به معنی «خاص».)
+</div>
+<div class="box thm"><div class="bt">📐 گزاره</div>
+$SL_n(\mathbb{R})$ با ضرب ماتریسی گروه است.
+<details class="proof"><summary>اثبات</summary><div class="inner">
+<p><b>عمل بودن:</b> $A,B\in SL_n(\mathbb{R})\Rightarrow |A|=1,\ |B|=1\Rightarrow |AB|=|A||B|=1\Rightarrow AB\in SL_n(\mathbb{R})$.</p>
+<p><b>شرکت‌پذیری:</b> ضرب ماتریسی ✓.</p>
+<p><b>عضو خنثی:</b> همان $I_n$، چون $|I_n|=1$.</p>
+<p><b>وارون داشتن:</b> $\det(A)=1\neq0$ پس $A^{-1}$ وجود دارد و
+$$\det(A^{-1})=\frac{1}{\det(A)}=\frac11=1\ \Longrightarrow\ A^{-1}\in SL_n(\mathbb{R}).$$<span class="qed">∎</span></p>
+</div></details>
+</div>
+<figure class="fig">
+<svg viewBox="0 0 340 200" width="100%" role="img" aria-label="ماتریس‌ها">
+  <ellipse cx="170" cy="100" rx="160" ry="90" fill="var(--sky-soft)" stroke="var(--sky)" stroke-width="2"/>
+  <text x="170" y="28" text-anchor="middle" font-size="14" fill="var(--ink)" direction="ltr">Mₙ(ℝ)</text>
+  <ellipse cx="185" cy="110" rx="115" ry="62" fill="var(--teal-soft)" stroke="var(--teal)" stroke-width="2"/>
+  <text x="250" y="82" text-anchor="middle" font-size="14" fill="var(--ink)" direction="ltr">GLₙ(ℝ)</text>
+  <text x="250" y="100" text-anchor="middle" font-size="11" fill="var(--ink)" direction="ltr">|A| ≠ 0</text>
+  <ellipse cx="150" cy="118" rx="55" ry="34" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+  <text x="150" y="115" text-anchor="middle" font-size="14" fill="var(--accent)" direction="ltr">SLₙ(ℝ)</text>
+  <text x="150" y="133" text-anchor="middle" font-size="11" fill="var(--ink)" direction="ltr">|A| = 1</text>
+  <text x="44" y="110" text-anchor="middle" font-size="11" fill="var(--rose)" direction="ltr">|A| = 0</text>
+  <text x="44" y="126" text-anchor="middle" font-size="10" fill="var(--rose)">وارون ندارد</text>
+</svg>
+<figcaption>از بین همه‌ی ماتریس‌های مربعی، فقط آن‌هایی که دترمینان ناصفر دارند برای ضرب گروه می‌سازند ($GL_n$)؛ و آن‌هایی که دترمینانشان دقیقاً $1$ است، گروه کوچک‌تری درون آن ($SL_n$).</figcaption>
+</figure>
+</section>
+
+<!-- ================= 5 ================= -->
+<section id="s5"><h2><span class="num">۵</span> گروه‌های $\mathbb{Z}_n$ و $U(n)$</h2>
+<p>جزوه این بخش را «مثال‌های دیگر از گروه‌ها: اعداد صحیح به پیمانه‌ی $n$» می‌نامد. ایده‌اش ساعت است: ساعت بعد از $12$ دوباره از اول می‌شمارد؛ یعنی فقط <b>باقی‌مانده</b> مهم است.</p>
+<div class="box def"><div class="bt">📘 تعریف ($\mathbb{Z}_n$ با جمع به پیمانه‌ی $n$)</div>
+$$\mathbb{Z}_n=\{0,1,\dots,n-1\}$$
+و عمل، جمع به پیمانه‌ی $n$ است: $a$ و $b$ را جمع می‌کنیم و باقی‌مانده‌ی تقسیم حاصل بر $n$ را برمی‌داریم.
+</div>
+<div class="box ex"><div class="bt">🧪 حالت خاص جزوه: $\mathbb{Z}_3=\{0,1,2\}$</div>
+$$0+0=0,\quad 0+1=1,\quad 0+2=2,\quad 1+2=3\overset{3}{\equiv}0,\quad 2+2=4\overset{3}{\equiv}1.$$
+همه‌ی حاصل‌ها دوباره در $\{0,1,2\}$ افتادند؛ پس «عمل بودن» ✓.
+</div>
+<div class="box thm"><div class="bt">📐 گزاره</div>
+$(\mathbb{Z}_n,+)$ یک گروه آبلی از مرتبه‌ی $n$ است: عضو خنثی $0$ است و وارون $a$ (برای $a\neq0$) عضو $n-a$ است.
+<details class="proof"><summary>اثبات</summary><div class="inner">
+<p>نماد: برای عدد صحیح $x$، باقی‌مانده‌ی تقسیم $x$ بر $n$ را $\bar x$ می‌نویسیم؛ پس $a+_n b=\overline{a+b}$.</p>
+<p><b>عمل بودن:</b> باقی‌مانده همیشه بین $0$ و $n-1$ است ✓.</p>
+<p><b>شرکت‌پذیری:</b> هر دو طرف $(a+_nb)+_nc$ و $a+_n(b+_nc)$ با $a+b+c$ به پیمانه‌ی $n$ هم‌نهشت‌اند و هر دو در $\{0,\dots,n-1\}$ هستند؛ دو عدد در این بازه که به پیمانه‌ی $n$ هم‌نهشت باشند، برابرند ✓.</p>
+<p><b>عضو خنثی:</b> $0+_na=\bar a=a$.</p>
+<p><b>وارون:</b> برای $1\leq a\leq n-1$، عدد $n-a$ هم در $\{1,\dots,n-1\}$ است و $a+(n-a)=n\overset{n}{\equiv}0$. وارون $0$ خودش است.</p>
+<p><b>آبلی:</b> $a+b=b+a$. و <b>مرتبه:</b> $|\mathbb{Z}_n|=n$.<span class="qed">∎</span></p>
+</div></details>
+</div>
+<figure class="fig">
+<div class="figrow"><div id="clk6"></div><div id="clk10"></div></div>
+<figcaption>ساعت $\mathbb{Z}_6$: هر عدد با یک فلش به وارونش ($n-a$) وصل است؛ $0$ و $3$ وارون خودشان‌اند. ساعت $\mathbb{Z}_{10}$: اعداد رنگی همان اعضای $U(10)=\{1,3,7,9\}$ هستند (نسبت به $10$ اول).</figcaption>
+</figure>
+
+<h3>چرا $\mathbb{Z}_n$ با ضرب گروه نیست؟</h3>
+<p>جزوه می‌گوید: «برای عمل ضرب، نمی‌توان $\mathbb{Z}_n$ را استفاده کرد، چون در خاصیت وارون‌پذیری به مشکل برمی‌خوریم.» مثلاً $0$ هیچ وقت وارون ضربی ندارد ($0\cdot b=0\neq1$). یا در $\mathbb{Z}_4$، $2\cdot b\in\{0,2\}$ و هیچ‌گاه $1$ نمی‌شود. چاره: فقط اعضای «خوب» را نگه می‌داریم.</p>
+<div class="box def"><div class="bt">📘 تعریف (گروه $U(n)$ با ضرب به پیمانه‌ی $n$)</div>
+$$U(n)=\{a\in\mathbb{Z}_n\ \mid\ (a,n)=1\}$$
+یعنی اعضایی از $\mathbb{Z}_n$ که با $n$ <b>نسبت به هم اول</b> هستند ($(a,n)$ یعنی ب.م.م). عمل، ضرب به پیمانه‌ی $n$ است. (کتاب همین را $U(\mathbb{Z}_n)$ می‌نویسد.)
+</div>
+<div class="box thm"><div class="bt">📐 گزاره</div>
+$U(n)$ با ضرب به پیمانه‌ی $n$ یک گروه آبلی از مرتبه‌ی $\varphi(n)$ است. عضو خنثی $1$ است، و اگر $ax+ny=1$ آنگاه وارون $a$ برابر $\bar x$ است.
+<details class="proof"><summary>اثبات</summary><div class="inner">
+<p><b>عمل بودن:</b> اگر $(a,n)=1$ و $(b,n)=1$، آنگاه $(ab,n)=1$؛ چون اگر عدد اول $p$ هم $n$ و هم $ab$ را بشمارد، یا $p\mid a$ یا $p\mid b$ که با فرض تناقض دارد. باقی‌مانده‌ی $ab$ بر $n$ هم با $n$ نسبت به هم اول است (چون $(\overline{ab},n)=(ab,n)$). پس $\overline{ab}\in U(n)$.</p>
+<p><b>شرکت‌پذیری:</b> مثل $\mathbb{Z}_n$، هر دو طرف با $abc$ به پیمانه‌ی $n$ هم‌نهشت‌اند ✓.</p>
+<p><b>عضو خنثی:</b> $1$، چون $(1,n)=1$ و $1\cdot a=a$.</p>
+<p><b>عضو وارون:</b> برای $a\in U(n)$ داریم $(a,n)=1$، پس بنا بر اتحاد بزو
+$$\exists x,y\in\mathbb{Z}:\ ax+ny=1\ \Longrightarrow\ ax+ny\overset{n}{\equiv}1\ \Longrightarrow\ ax\overset{n}{\equiv}1\ \Longrightarrow\ a^{-1}=\bar x.$$
+($\bar x$ = باقی‌مانده‌ی تقسیم $x$ بر $n$؛ اگر $x$ منفی بود، $n$ را آن‌قدر اضافه می‌کنیم تا بین $0$ و $n-1$ بیفتد.) از $ax+ny=1$ هم نتیجه می‌شود $(x,n)=1$ (هر مقسوم‌علیه مشترک $x$ و $n$، عدد $1$ را می‌شمارد)؛ پس $\bar x\in U(n)$.</p>
+<p><b>آبلی:</b> $ab=ba$. <b>مرتبه:</b> تعداد اعداد $1\leq a\leq n$ که $(a,n)=1$، که همان $\varphi(n)$ است (بخش بعد).<span class="qed">∎</span></p>
+</div></details>
+</div>
+<div class="box ex"><div class="bt">🧪 حالت خاص جزوه: $U(10)=\{1,3,7,9\}$ و جدول کیلی آن</div>
+<div id="u10"></div>
+<p>از جدول می‌خوانیم: $3^{-1}=7$ (چون $3\cdot7=21\equiv1$)، $9^{-1}=9$، $1^{-1}=1$. جدول نسبت به قطر اصلی متقارن است، پس گروه آبلی است.</p>
+<p>مثال بزو: وارون $3$ در $U(10)$: $\ 3\cdot7+10\cdot(-2)=1$ پس $x=7$ و $3^{-1}=7$ ✓.</p>
+</div>
+<div class="widget"><div class="wt">🔬 آزمایشگاه $\mathbb{Z}_n$ و $U(n)$</div>
+<div class="ctl">$n=$ <input type="number" id="wn" min="2" max="24" value="12">
+<select id="wmode"><option value="u">U(n) با ضرب</option><option value="z">ℤn با جمع</option></select></div>
+<div class="out" id="wout"></div>
+<div id="wtab"></div>
+</div>
+</section>
+
+<!-- ================= 6 ================= -->
+<section id="s6"><h2><span class="num">۶</span> تابع فی اویلر</h2>
+<div class="box def"><div class="bt">📘 تعریف</div>
+$$\varphi(n)=\big|\{x\in\mathbb{Z}\ \mid\ 1\leq x\leq n,\ (x,n)=1\}\big|$$
+یعنی تعداد اعداد از $1$ تا $n$ که با $n$ نسبت به هم اول‌اند. پس $|U(n)|=\varphi(n)$.
+</div>
+<p>مثلاً $\varphi(10)=4$ (اعداد $1,3,7,9$)، $\varphi(7)=6$، $\varphi(12)=4$ (اعداد $1,5,7,11$).</p>
+<div class="box thm"><div class="bt">📐 ویژگی‌های تابع فی (فهرست جزوه)</div>
+<ol>
+<li>$\varphi(1)=\varphi(2)=1$.</li>
+<li>اگر $p$ اول باشد: $\varphi(p)=p-1$ و $\varphi(p^k)=p^k-p^{k-1}$.</li>
+<li>اگر $(m,n)=1$ آنگاه $\varphi(mn)=\varphi(m)\varphi(n)$.</li>
+<li>اگر $n=p_1^{\alpha_1}\cdots p_k^{\alpha_k}$ (تجزیه به اول‌ها) آنگاه
+$$\varphi(n)=p_1^{\alpha_1-1}(p_1-1)\cdots p_k^{\alpha_k-1}(p_k-1)=n\Big(1-\frac1{p_1}\Big)\Big(1-\frac1{p_2}\Big)\cdots\Big(1-\frac1{p_k}\Big).$$</li>
+<li>اگر $n\geq3$ آنگاه $\varphi(n)$ زوج است.</li>
+<li>$\displaystyle\sum_{d\mid n}\varphi(d)=n$.</li>
+<li>(<b>قضیه‌ی اویلر</b>) اگر $(a,n)=1$ آنگاه $a^{\varphi(n)}\overset{n}{\equiv}1$.</li>
+<li>(<b>قضیه‌ی کوچک فرما</b>، حالت $n=p$ اول) اگر $p\nmid a$ آنگاه $a^{p-1}\overset{p}{\equiv}1$.</li>
+</ol>
+</div>
+<p>جزوه این‌ها را بدون اثبات فهرست کرده؛ چون ممکن است در امتحان بخواهند، اثبات همه را می‌آوریم:</p>
+<details class="proof"><summary>اثبات ۱ و ۲: $\varphi(p)$ و $\varphi(p^k)$</summary><div class="inner">
+<p>(۱) برای $n=1$: تنها عدد $x=1$ است و $(1,1)=1$. برای $n=2$: از $1,2$ فقط $1$ با $2$ نسبت به هم اول است.</p>
+<p>(۲) اگر $p$ اول باشد، هر $1\leq x\leq p-1$ با $p$ نسبت به هم اول است (تنها مقسوم‌علیه‌های $p$ عددهای $1$ و $p$ هستند) و $x=p$ نیست. پس $\varphi(p)=p-1$.</p>
+<p>برای $p^k$: عدد $x$ با $p^k$ نسبت به هم اول <b>نیست</b> اگر و فقط اگر $p\mid x$ (تنها عامل اول $p^k$ خود $p$ است). مضرب‌های $p$ بین $1$ و $p^k$ عبارت‌اند از $p,2p,3p,\dots,p^{k-1}\cdot p$، یعنی $p^{k-1}$ عدد. پس
+$$\varphi(p^k)=p^k-p^{k-1}=p^{k-1}(p-1).$$<span class="qed">∎</span></p>
+</div></details>
+<details class="proof"><summary>اثبات ۳ و ۴: ضربی بودن و فرمول کلی</summary><div class="inner">
+<p>(۳) فرض کنید $(m,n)=1$. تابع $f:\mathbb{Z}_{mn}\to\mathbb{Z}_m\times\mathbb{Z}_n$ را با $f(x)=(x \bmod m,\ x\bmod n)$ تعریف می‌کنیم.</p>
+<p><i>یک‌به‌یک:</i> اگر $f(x)=f(y)$، آنگاه $m\mid x-y$ و $n\mid x-y$؛ چون $(m,n)=1$، نتیجه می‌شود $mn\mid x-y$. اما $x,y\in\{0,\dots,mn-1\}$، پس $x=y$.</p>
+<p><i>پوشا:</i> هر دو مجموعه $mn$ عضو دارند و تابع یک‌به‌یک بین دو مجموعه‌ی متناهی هم‌اندازه پوشاست.</p>
+<p>از طرفی $(x,mn)=1$ اگر و فقط اگر $(x,m)=1$ و $(x,n)=1$ (یک عدد اول $mn$ را می‌شمارد اگر و فقط اگر $m$ یا $n$ را بشمارد)، و $(x,m)=(x\bmod m,\ m)$. پس $f$ مجموعه‌ی $U(mn)$ را دقیقاً روی $U(m)\times U(n)$ می‌برد و
+$$\varphi(mn)=|U(mn)|=|U(m)|\cdot|U(n)|=\varphi(m)\varphi(n).$$</p>
+<p>(۴) توان‌های اول متمایز $p_i^{\alpha_i}$ دوبه‌دو نسبت به هم اول‌اند؛ پس با (۳) و (۲):
+$$\varphi(n)=\prod_{i=1}^k\varphi(p_i^{\alpha_i})=\prod_{i=1}^k p_i^{\alpha_i-1}(p_i-1)=\prod_{i=1}^k p_i^{\alpha_i}\Big(1-\frac1{p_i}\Big)=n\prod_{i=1}^k\Big(1-\frac1{p_i}\Big).$$<span class="qed">∎</span></p>
+</div></details>
+<details class="proof"><summary>اثبات ۵: برای $n\geq3$، $\varphi(n)$ زوج است</summary><div class="inner">
+<p>اگر $(x,n)=1$ آنگاه $(n-x,n)=1$ (هر مقسوم‌علیه مشترک $n-x$ و $n$، عدد $x=n-(n-x)$ را هم می‌شمارد). پس اعداد نسبت به هم اول در $\{1,\dots,n-1\}$ را می‌توانیم جفت کنیم: $x\leftrightarrow n-x$. ($x=n$ هیچ‌وقت شمرده نمی‌شود چون $(n,n)=n\geq3$.)</p>
+<p>هیچ عددی با خودش جفت نمی‌شود: اگر $x=n-x$ آنگاه $n=2x$ و $(x,n)=(x,2x)=x$؛ برای اینکه این $1$ شود باید $x=1$ و $n=2$، که با $n\geq3$ نمی‌خواند. پس اعداد دوتا‌دوتا جفت شده‌اند و تعدادشان زوج است.<span class="qed">∎</span></p>
+</div></details>
+<figure class="fig">
+<svg viewBox="0 0 300 230" width="100%" role="img" aria-label="جفت کردن x و n-x">
+  <g font-size="13" text-anchor="middle">
+  <circle cx="150" cy="115" r="88" fill="none" stroke="var(--line)" stroke-width="2"/>
+  <!-- n=12 : positions k at angle -90+30k -->
+  <path d="M194,38.8 Q150,115 106,38.8" fill="none" stroke="var(--teal)" stroke-width="2"/>
+  <path d="M226.2,159 Q150,115 73.8,159" fill="none" stroke="var(--rose)" stroke-width="2"/>
+  <path d="M73.8,71 Q150,115 226.2,71" fill="none" stroke="var(--amber)" stroke-width="2"/>
+  <path d="M106,191.2 Q150,115 194,191.2" fill="none" stroke="var(--accent)" stroke-width="2"/>
+  <circle cx="150" cy="27" r="13" fill="var(--paper)" stroke="var(--line)"/><text x="150" y="32" fill="var(--ink)">0</text>
+  <circle cx="194" cy="38.8" r="13" fill="var(--accent)" stroke="var(--accent)"/><text x="194" y="43.8" fill="#fff">1</text>
+  <circle cx="226.2" cy="71" r="13" fill="var(--paper)" stroke="var(--line)"/><text x="226.2" y="76" fill="var(--ink)">2</text>
+  <circle cx="238" cy="115" r="13" fill="var(--paper)" stroke="var(--line)"/><text x="238" y="120" fill="var(--ink)">3</text>
+  <circle cx="226.2" cy="159" r="13" fill="var(--paper)" stroke="var(--line)"/><text x="226.2" y="164" fill="var(--ink)">4</text>
+  <circle cx="194" cy="191.2" r="13" fill="var(--accent)" stroke="var(--accent)"/><text x="194" y="196.2" fill="#fff">5</text>
+  <circle cx="150" cy="203" r="13" fill="var(--paper)" stroke="var(--line)"/><text x="150" y="208" fill="var(--ink)">6</text>
+  <circle cx="106" cy="191.2" r="13" fill="var(--accent)" stroke="var(--accent)"/><text x="106" y="196.2" fill="#fff">7</text>
+  <circle cx="73.8" cy="159" r="13" fill="var(--paper)" stroke="var(--line)"/><text x="73.8" y="164" fill="var(--ink)">8</text>
+  <circle cx="62" cy="115" r="13" fill="var(--paper)" stroke="var(--line)"/><text x="62" y="120" fill="var(--ink)">9</text>
+  <circle cx="73.8" cy="71" r="13" fill="var(--paper)" stroke="var(--line)"/><text x="73.8" y="76" fill="var(--ink)">10</text>
+  <circle cx="106" cy="38.8" r="13" fill="var(--accent)" stroke="var(--accent)"/><text x="106" y="43.8" fill="#fff">11</text>
+  </g>
+</svg>
+<figcaption>برای $n=12$: اعضای $U(12)=\{1,5,7,11\}$ (رنگی) جفت‌جفت‌اند: $1\leftrightarrow11$ و $5\leftrightarrow7$. (جفت‌های دیگر مثل $2\leftrightarrow10$ هم با هم «بد»اند.) برای همین $\varphi(12)=4$ زوج است.</figcaption>
+</figure>
+<details class="proof"><summary>اثبات ۶: $\sum_{d\mid n}\varphi(d)=n$</summary><div class="inner">
+<p>اعداد $1,2,\dots,n$ را بر اساس $(x,n)$ دسته‌بندی می‌کنیم. $(x,n)$ همیشه یک مقسوم‌علیه $n$ است؛ آن را به شکل $n/d$ می‌نویسیم که $d\mid n$.</p>
+<p><b>ادعا:</b> تعداد $x\in\{1,\dots,n\}$ با $(x,n)=n/d$ برابر $\varphi(d)$ است. چون اگر $(x,n)=n/d$ آنگاه $x=\frac nd\,y$ با $1\leq y\leq d$، و
+$$\Big(\tfrac nd\,y,\ \tfrac nd\,d\Big)=\tfrac nd\,(y,d),$$
+پس شرط $(x,n)=n/d$ معادل $(y,d)=1$ است. تعداد چنین $y$هایی $\varphi(d)$ است.</p>
+<p>هر $x$ دقیقاً در یک دسته است، پس جمع اندازه‌ی دسته‌ها برابر $n$ است: $\sum_{d\mid n}\varphi(d)=n$. (مثال: $n=6$: $\varphi(1)+\varphi(2)+\varphi(3)+\varphi(6)=1+1+2+2=6$ ✓.)<span class="qed">∎</span></p>
+</div></details>
+<details class="proof"><summary>اثبات ۷ و ۸: قضیه‌ی اویلر و قضیه‌ی کوچک فرما</summary><div class="inner">
+<p>(۷) فرض کنید $(a,n)=1$؛ پس $\bar a\in U(n)$. اعضای $U(n)$ را $r_1,\dots,r_k$ بنامید ($k=\varphi(n)$). اعضای $\bar a r_1,\dots,\bar a r_k$ همه در $U(n)$ هستند (عمل بودن) و دوبه‌دو متمایزند، چون اگر $\bar a r_i=\bar a r_j$، با ضرب در $\bar a^{-1}$ (وارون در گروه $U(n)$) نتیجه می‌شود $r_i=r_j$. پس $\{\bar ar_1,\dots,\bar ar_k\}$ همان $U(n)$ است، فقط با ترتیب دیگر. حاصل‌ضرب همه را در دو حالت حساب می‌کنیم (گروه آبلی است، پس ترتیب مهم نیست):
+$$(\bar ar_1)(\bar ar_2)\cdots(\bar ar_k)=r_1r_2\cdots r_k\ \Longrightarrow\ \bar a^{\,k}\,R=R,\qquad R=r_1\cdots r_k.$$
+با ضرب دو طرف در $R^{-1}$: $\bar a^{\,k}=1$ یعنی $a^{\varphi(n)}\overset{n}{\equiv}1$.</p>
+<p>(۸) در حالت $n=p$ اول، $(a,p)=1$ یعنی $p\nmid a$ و $\varphi(p)=p-1$؛ پس $a^{\varphi(p)}\overset{p}{\equiv}1$، یعنی $a^{p-1}\overset{p}{\equiv}1$.<span class="qed">∎</span></p>
+</div></details>
+<div class="box ex"><div class="bt">🧪 استفاده</div>
+$\varphi(360)$: $\ 360=2^3\cdot3^2\cdot5$ پس $\varphi(360)=360\cdot\frac12\cdot\frac23\cdot\frac45=96$.<br>
+رقم یکان $3^{100}$: $(3,10)=1$ و $\varphi(10)=4$، پس $3^4\overset{10}{\equiv}1$ و $3^{100}=(3^4)^{25}\overset{10}{\equiv}1$. رقم یکان $1$ است.
+</div>
+</section>
+
+<!-- ================= 7 ================= -->
+<section id="s7"><h2><span class="num">۷</span> گروه‌های کوچک: ماتریس‌های قطری و گروه کلاین</h2>
+<div class="box ex"><div class="bt">🧪 مثال جزوه: $\{I_2,A,B,C\}$ با ضرب ماتریسی</div>
+$$A=\begin{bmatrix}-1&0\\0&1\end{bmatrix},\qquad B=\begin{bmatrix}1&0\\0&-1\end{bmatrix},\qquad C=\begin{bmatrix}-1&0\\0&-1\end{bmatrix}.$$
+<ul>
+<li><b>عمل بودن ✓:</b> ضرب دو ماتریس قطری، معادل ضرب درایه‌های متناظر روی قطر اصلی است. پس
+$$AB=BA=C,\qquad BC=CB=A,\qquad AC=CA=B,\qquad A^2=B^2=C^2=I_2.$$
+همه‌ی حاصل‌ها در مجموعه‌اند.</li>
+<li><b>شرکت‌پذیری ✓</b> (ضرب ماتریسی).</li>
+<li><b>عضو خنثی:</b> $I_2$.</li>
+<li><b>وارون‌پذیری ✓:</b> $A^{-1}=A$، $B^{-1}=B$، $C^{-1}=C$ (چون مربع هر کدام $I_2$ است).</li>
+<li><b>آبلی ✓.</b> مرتبه $4$.</li>
+</ul>
+</div>
+<div class="box def"><div class="bt">📘 گروه چهارعضوی معروف: گروه کلاین $V$ یا $K_4$</div>
+$K_4=\{e,a,b,c\}$ با جدول کیلی زیر:
+<div id="klein"></div>
+از جدول: مرتبه $4$، آبلی (جدول متقارن است)، عضو خنثی $e$، و <b>وارون هر عضو، خودش است</b> (روی قطر همه $e$ است). همچنین حاصل‌ضرب هر دو عضو غیرخنثیِ متمایز، سومی است.
+</div>
+<p>گروه $\{I_2,A,B,C\}$ بالا دقیقاً همین جدول را دارد (با $e=I_2$). جزوه یک نمونه‌ی ماتریسی دیگر هم از مرتبه‌ی $4$ می‌آورد، با ماتریس‌های قطری $4\times4$:</p>
+<div class="box ex"><div class="bt">🧪 مثال ماتریسی با مرتبه‌ی ۴</div>
+$$\left\{\ I_4=\mathrm{diag}(1,1,1,1),\ \ P=\mathrm{diag}(1,-1,1,-1),\ \ Q=\mathrm{diag}(1,1,-1,-1),\ \ R=\mathrm{diag}(1,-1,-1,1)\ \right\}$$
+($\mathrm{diag}$ یعنی ماتریس قطری با این درایه‌ها.) باز ضرب، درایه‌به‌درایه روی قطر است: $PQ=\mathrm{diag}(1,-1,-1,1)=R$، $QR=P$، $PR=Q$ و $P^2=Q^2=R^2=I_4$. پس این هم یک گروه آبلی از مرتبه‌ی $4$ با همان جدول گروه کلاین است.
+</div>
+<figure class="fig">
+<svg viewBox="0 0 300 222" width="100%" role="img" aria-label="گروه کلاین به شکل مستطیل">
+  <rect x="70" y="60" width="160" height="100" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2.5"/>
+  <text x="150" y="116" text-anchor="middle" font-size="22" fill="var(--accent)">F</text>
+  <line x1="40" y1="110" x2="260" y2="110" stroke="var(--teal)" stroke-dasharray="6 4" stroke-width="2"/>
+  <line x1="150" y1="30" x2="150" y2="190" stroke="var(--rose)" stroke-dasharray="6 4" stroke-width="2"/>
+  <circle cx="150" cy="110" r="5" fill="var(--amber)"/>
+  <text x="268" y="114" font-size="13" fill="var(--teal)">a</text>
+  <text x="150" y="22" text-anchor="middle" font-size="13" fill="var(--rose)">b</text>
+  <text x="170" y="128" font-size="12" fill="var(--amber)">c</text>
+  <text x="150" y="200" text-anchor="middle" font-size="11" fill="var(--ink)">a: قرینه نسبت به محور افقی · b: نسبت به محور عمودی</text><text x="150" y="215" text-anchor="middle" font-size="11" fill="var(--ink)">c: دوران ۱۸۰ درجه حول مرکز</text>
+</svg>
+<figcaption>یک تصویر برای گروه کلاین: تقارن‌های یک مستطیل (که مربع نیست). هر کدام دوبار انجام شود، مستطیل سر جایش برمی‌گردد ($a^2=e$)، و «$a$ بعد $b$» همان دوران $180$ درجه است ($ab=c$).</figcaption>
+</figure>
+</section>
+
+<!-- ================= 8 ================= -->
+<section id="s8"><h2><span class="num">۸</span> گروه‌های تابعی</h2>
+<p>مجموعه‌ی تابع‌های پیوسته را در نظر بگیرید:
+$$T=\{f:\mathbb{R}\to\mathbb{R}\ \mid\ f \text{ continuous}\}$$
+یعنی همه‌ی تابع‌های پیوسته از $\mathbb{R}$ به $\mathbb{R}$. سه عمل مختلف روی $T$ امتحان می‌کنیم:</p>
+<div class="box ex"><div class="bt">🧪 (الف) $(T,\circ)$ با ترکیب توابع: گروه نیست</div>
+<ul>
+<li><b>عمل بودن ✓:</b> ترکیب دو تابع پیوسته، پیوسته است.</li>
+<li><b>شرکت‌پذیری ✓:</b> ترکیب توابع شرکت‌پذیر است: هر دو طرف $\big((f\circ g)\circ h\big)(x)$ و $\big(f\circ(g\circ h)\big)(x)$ برابر $f(g(h(x)))$ هستند.</li>
+<li><b>عضو خنثی ✓:</b> تابع همانی $I(x)=x$؛ $f\circ I=I\circ f=f$.</li>
+<li><b>عضو وارون ✗:</b> برای اینکه $f$ وارون داشته باشد، باید یک‌به‌یک و پوشا باشد (و وارونش هم در $T$ باشد). مثلاً $f(x)=x^2$ وارون ندارد: اگر $g\circ f=I$، آنگاه $g(1)=g(f(1))=1$ و $g(1)=g(f(-1))=-1$، تناقض.</li>
+</ul>
+پس $(T,\circ)$ گروه نیست (فقط تکواره است).
+</div>
+<div class="box ex"><div class="bt">🧪 (ب) $(T,+)$ با جمع توابع: گروه است</div>
+عمل: $(f+g)(x)=f(x)+g(x)$. جمع دو تابع پیوسته پیوسته است ✓؛ شرکت‌پذیری از جمع اعداد (نقطه‌به‌نقطه) ✓؛ عضو خنثی تابع صفر $f(x)=0$؛ وارون $f$ تابع $-f$ (که پیوسته است). آبلی هم هست.
+</div>
+<div class="box ex"><div class="bt">🧪 (ج) با ضرب توابع</div>
+با ضرب نقطه‌به‌نقطه $(fg)(x)=f(x)g(x)$، خود $T$ گروه نیست (تابع صفر وارون ندارد). اما اگر فقط تابع‌های پیوسته‌ی $f:\mathbb{R}\to\mathbb{R}^*$ (یعنی تابع‌هایی که <b>هیچ‌جا صفر نمی‌شوند</b>) را بگیریم، گروه تلقی می‌شود: ضرب دو تابع هیچ‌جاصفر، هیچ‌جاصفر و پیوسته است؛ عضو خنثی تابع ثابت $1$؛ وارون $f$ تابع $\frac1f$ که چون $f\neq0$ پیوسته است.
+</div>
+<figure class="fig">
+<svg viewBox="0 0 340 190" width="100%" role="img" aria-label="تابع x به توان ۲ یک‌به‌یک نیست">
+  <line x1="20" y1="160" x2="320" y2="160" stroke="var(--ink)" stroke-width="1.2"/>
+  <line x1="170" y1="10" x2="170" y2="175" stroke="var(--ink)" stroke-width="1.2"/>
+  <path d="M60,20 Q170,300 280,20" fill="none" stroke="var(--accent)" stroke-width="2.5"/>
+  <line x1="40" y1="120" x2="300" y2="120" stroke="var(--rose)" stroke-dasharray="5 4" stroke-width="1.8"/>
+  <circle cx="117" cy="120" r="5" fill="var(--rose)"/><circle cx="223" cy="120" r="5" fill="var(--rose)"/>
+  <text x="117" y="178" text-anchor="middle" font-size="12" fill="var(--ink)" direction="ltr" unicode-bidi="embed">−1</text>
+  <text x="223" y="178" text-anchor="middle" font-size="12" fill="var(--ink)">1</text>
+  <text x="300" y="112" font-size="12" fill="var(--rose)">y=1</text>
+  <text x="250" y="40" font-size="13" fill="var(--accent)" direction="ltr">f(x)=x²</text>
+</svg>
+<figcaption>یک خط افقی نمودار $x^2$ را در دو نقطه قطع می‌کند: $f$ یک‌به‌یک نیست، پس هیچ «دکمه‌ی برگرداندنی» برای آن وجود ندارد. برای همین $(T,\circ)$ گروه نیست.</figcaption>
+</figure>
+</section>
+
+<!-- ================= 9 ================= -->
+<section id="s9"><h2><span class="num">۹</span> گزاره: همانی چپ + وارون چپ کافی است</h2>
+<div class="box thm"><div class="bt">📐 گزاره (جزوه)</div>
+نیم‌گروه $(G,\cdot)$ یک گروه است اگر و تنها اگر دو شرط زیر برقرار باشد:
+<ol>
+<li>$\exists e\in G\ \ \forall x\in G:\ e\cdot x=x$ &nbsp;(همانی چپ)</li>
+<li>$\forall x\in G\ \ \exists y\in G:\ y\cdot x=e$ &nbsp;(وارون چپ نسبت به همان $e$)</li>
+</ol>
+</div>
+<div class="box idea"><div class="bt">🔎 یعنی چه؟</div>
+در تعریف گروه، عضو خنثی و وارون باید از <b>دو طرف</b> کار کنند. این گزاره می‌گوید اگر شرکت‌پذیری داشته باشیم، کافی است فقط <b>از چپ</b> چک کنیم؛ کار طرف راست خودبه‌خود درست می‌شود. این یعنی نصف کار در اثبات گروه بودن!
+</div>
+<details class="proof" open><summary>اثبات</summary><div class="inner">
+<p><b>($\Leftarrow$ ساده):</b> اگر $G$ گروه باشد، عضو خنثی $e$ به‌خصوص همانی چپ است و وارون $x^{-1}$ به‌خصوص وارون چپ است ✓.</p>
+<p><b>($\Rightarrow$ اصلی):</b> فرض کنید (۱) و (۲) برقرارند. باید نشان دهیم <b>$e$ عضو خنثی است</b> و <b>هر عضو $a$ دارای وارون است</b>.</p>
+<p>عضو دلخواه $a\in G$ را بگیرید. می‌دانیم:</p>
+$$e\cdot a=a\quad(\text{i}),\qquad \exists b\in G:\ b\cdot a=e\quad(\text{ii}),\qquad \exists c\in G:\ c\cdot b=e\quad(\text{iii})$$
+<p>(در (iii) شرط (۲) را برای خود $b$ به کار بردیم.)</p>
+<p><b>گام ۱: $a=c\,e$.</b> دو طرف (ii) را از چپ در $c$ ضرب می‌کنیم: $c(ba)=ce$. با شرکت‌پذیری $(cb)a=ce$، و با (iii) $ea=ce$، و با (i):
+$$a=c\,e.\qquad(\star)$$</p>
+<p><b>گام ۲: $e$ همانی راست هم هست.</b>
+$$a\,e\overset{(\star)}{=}(ce)e=c(ee)=c\,e\overset{(\star)}{=}a.$$
+(از $ee=e$ استفاده کردیم که حالت خاص (i) با $a=e$ است.) چون $a$ دلخواه بود، $ae=ea=a$ برای هر $a$؛ پس $e$ عضو خنثی است.</p>
+<p><b>گام ۳: $b$ وارون راست هم هست.</b>
+$$a\,b\overset{(\star)}{=}(ce)b=c(eb)\overset{(\text{i})}{=}c\,b\overset{(\text{iii})}{=}e.$$
+پس $ab=ba=e$ و $b$ وارون $a$ است.</p>
+<p>بنابراین $G$ شرکت‌پذیر است، عضو خنثی دارد و هر عضوش وارون دارد؛ یعنی گروه است.<span class="qed">∎</span></p>
+<p class="notequote">در جزوه همین اثبات با یک زنجیره‌ی طولانی‌تر نوشته شده (اول $ae=ce$، بعد $a=ce$، پس $ae=a$؛ و بعد $ab=abe=e\,ab\,cb=\dots=e$). ایده دقیقاً همین است: «$e$» را به شکل $cb$ یا $ba$ جایگذاری کن و پرانتزها را جابه‌جا کن.</p>
+</div></details>
+<figure class="fig">
+<svg viewBox="0 0 340 200" width="100%" role="img" aria-label="نقشه‌ی اثبات">
+  <defs><marker id="ah3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--ink)"/></marker></defs>
+  <g font-size="13" text-anchor="middle" direction="ltr">
+  <rect x="10" y="15" width="95" height="34" rx="9" fill="var(--sky-soft)" stroke="var(--sky)"/><text x="57" y="37" fill="var(--ink)">e·a = a</text>
+  <rect x="122" y="15" width="95" height="34" rx="9" fill="var(--sky-soft)" stroke="var(--sky)"/><text x="170" y="37" fill="var(--ink)">b·a = e</text>
+  <rect x="235" y="15" width="95" height="34" rx="9" fill="var(--sky-soft)" stroke="var(--sky)"/><text x="282" y="37" fill="var(--ink)">c·b = e</text>
+  <rect x="115" y="80" width="110" height="36" rx="9" fill="var(--amber-soft)" stroke="var(--amber)"/><text x="170" y="103" fill="var(--ink)">a = c·e  (⋆)</text>
+  <rect x="20" y="148" width="130" height="36" rx="9" fill="var(--teal-soft)" stroke="var(--teal)"/><text x="85" y="171" fill="var(--ink)">a·e = a</text>
+  <rect x="190" y="148" width="130" height="36" rx="9" fill="var(--rose-soft)" stroke="var(--rose)"/><text x="255" y="171" fill="var(--ink)">a·b = e</text>
+  </g>
+  <g stroke="var(--ink)" stroke-width="1.5" fill="none" marker-end="url(#ah3)">
+  <line x1="57" y1="50" x2="140" y2="80"/><line x1="170" y1="50" x2="170" y2="79"/><line x1="282" y1="50" x2="200" y2="80"/>
+  <line x1="150" y1="117" x2="95" y2="147"/><line x1="190" y1="117" x2="245" y2="147"/>
+  </g>
+</svg>
+<figcaption>نقشه‌ی اثبات: سه فرض، یک رابطه‌ی کلیدی $a=ce$ می‌سازند و از آن هر دو نتیجه بیرون می‌آید.</figcaption>
+</figure>
+<div class="box warn"><div class="bt">⚠️ مراقب باش: طرف‌ها باید یکی باشند</div>
+اگر همانی از <b>چپ</b> و وارون از <b>راست</b> باشد، نتیجه درست نیست (مسئله‌ی ۷ را ببین).
+</div>
+</section>
+
+<!-- ================= 10 ================= -->
+<section id="s10"><h2><span class="num">۱۰</span> جعبه‌ابزار اثبات</h2>
+<div class="box tech"><div class="bt">🧰 دستور ۱: نشان دادن اینکه $(G,\ast)$ گروه است</div>
+<ol>
+<li><b>عمل بودن (بسته بودن):</b> «فرض کنیم $a,b\in G$. نشان می‌دهیم $a\ast b\in G$.» (مثلاً با دترمینان، ب.م.م، یا یک اتحاد جبری مثل $1-a\circ b=(1-a)(1-b)$.)</li>
+<li><b>شرکت‌پذیری:</b> «$(a\ast b)\ast c$ و $a\ast(b\ast c)$ را جداگانه باز می‌کنیم» و نشان می‌دهیم به یک عبارت (معمولاً متقارن) می‌رسند. اگر عمل از یک عمل شناخته‌شده (ضرب ماتریس، ترکیب تابع، جمع به پیمانه) ارث برده، به همان استناد کن.</li>
+<li><b>عضو خنثی:</b> معادله‌ی $a\ast e=a$ را برای $e$ حل کن، ببین $e$ به $a$ بستگی ندارد و در $G$ است، و $e\ast a=a$ را هم چک کن.</li>
+<li><b>وارون:</b> معادله‌ی $a\ast b=e$ را برای $b$ حل کن؛ سپس <b>حتماً</b> چک کن $b\in G$ و $b\ast a=e$.</li>
+<li>(اختیاری) <b>آبلی:</b> $a\ast b=b\ast a$.</li>
+</ol>
+جمله‌ی شروع: «برای اینکه نشان دهیم $(G,\ast)$ گروه است، چهار ویژگی را بررسی می‌کنیم: …»
+</div>
+<div class="box tech"><div class="bt">🧰 دستور ۲: نشان دادن اینکه گروه <b>نیست</b></div>
+فقط <b>یک</b> شرط را با <b>یک مثال مشخص</b> رد کن: «عضو $2\in T$ وارون ندارد، زیرا اگر $2b=1$ آنگاه … که تناقض است.» یا «$(1-1)-1\neq1-(1-1)$ پس شرکت‌پذیر نیست.» دلیل کلی لازم نیست؛ یک مثال نقض کافی است.
+</div>
+<div class="box tech"><div class="bt">🧰 دستور ۳: پیدا کردن وارون در $U(n)$</div>
+با الگوریتم اقلیدس $ax+ny=1$ را حل کن؛ وارون $a$، باقی‌مانده‌ی $x$ به پیمانه‌ی $n$ است. مثال: $7^{-1}$ در $U(40)$: $40=5\cdot7+5$، $7=1\cdot5+2$، $5=2\cdot2+1$؛ برگشت: $1=5-2\cdot2=5-2(7-5)=3\cdot5-2\cdot7=3(40-5\cdot7)-2\cdot7=3\cdot40-17\cdot7$. پس $x=-17\equiv23$ و $7\cdot23=161=4\cdot40+1$ ✓.
+</div>
+<div class="box tech"><div class="bt">🧰 دستور ۴: ترفند «جایگذاری $e$» در نیم‌گروه‌ها</div>
+وقتی فقط شرکت‌پذیری و چند رابطه داری (مثل گزاره‌ی بخش ۹ و تمرین کلاس ۳)، عضو $e$ یا یک عبارت را با چیزی برابرش جایگزین کن ($e=cb$، $yx=(xy)^n$) و بعد <b>پرانتزها را جابه‌جا کن</b>. هدف را از دو طرف بساز و وسط به هم برسان.
+</div>
+<div class="box tech"><div class="bt">🧰 دستور ۵: ترفند «تغییر متغیر»</div>
+اگر عمل عجیبی دیدی ($a+b-ab$، $\frac{a+b}{1+ab}$)، دنبال تابعی مثل $u=1-a$ یا $u=\frac{1-a}{1+a}$ بگرد که عمل را به ضرب یا جمع معمولی تبدیل کند. آن‌وقت بسته بودن و شرکت‌پذیری تقریباً مجانی است.
+</div>
+</section>
+
+<!-- ================= 11 ================= -->
+<section id="s11"><h2><span class="num">۱۱</span> مسئله‌های حل‌شده</h2>
+<p>اول همه‌ی تمرین‌های جزوه (همان‌طور که در کلاس داده شد)، بعد چند مسئله‌ی امتحانی دیگر.</p>
+<div class="box story"><div class="bt">📒 تمارین جزوه (عین متن)</div>
+<p>۱- بررسی کنید موارد زیر گروه هستند یا نه؟<br>
+الف) $T=\{a+b\sqrt2\ \mid\ a,b\in\mathbb{Z}\}$ با عمل ضرب.<br>
+ب) عمل $\circ$ روی $(-1,1)$: $\ a\circ b=\dfrac{a+b}{1+ab}$.<br>
+ج) $(P(X),\Delta)$ که در آن $X$ مجموعه‌ای ناتهی است.</p>
+<p>۲- ثابت کنید هر نیم‌گروه متناهی، دارای عنصر خودتوان است. ($\exists x\in G:\ x^2=x$)</p>
+<p>۳- فرض کنیم $(S,\ast)$ یک نیم‌گروه باشد به‌طوری که $\exists n\in\mathbb{N}\ \forall x,y\in S:\ (x\ast y)^n=y\ast x$. ثابت کنید نیم‌گروه خاصیت جابه‌جایی دارد.</p>
+</div>
+
+<div class="problem"><div class="pt">تمرین کلاس ۱ (الف) <span class="lvl">ساده</span></div>
+آیا $T=\{a+b\sqrt2\ \mid\ a,b\in\mathbb{Z}\}$ با عمل ضرب (معمولی) گروه است؟
+<p class="hint">💡 ایده: بسته بودن، شرکت‌پذیری و خنثی برقرارند؛ مشکل در وارون است. عضوی پیدا کن که وارونش در $T$ نیست.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step"><b>عمل بودن:</b> برای $a+b\sqrt2,\ c+d\sqrt2\in T$:
+$$(a+b\sqrt2)(c+d\sqrt2)=(ac+2bd)+(ad+bc)\sqrt2,$$
+و $ac+2bd,\ ad+bc\in\mathbb{Z}$؛ پس حاصل در $T$ است ✓.</div>
+<div class="step"><b>شرکت‌پذیری:</b> ضرب اعداد حقیقی شرکت‌پذیر است و $T\subseteq\mathbb{R}$ ✓. <b>عضو خنثی:</b> $1=1+0\sqrt2\in T$ ✓.</div>
+<div class="step"><b>وارون:</b> عضو $0=0+0\sqrt2\in T$ وارون ندارد، چون برای هر $t$، $0\cdot t=0\neq1$. پس $T$ گروه نیست.</div>
+<div class="step"><b>حتی بدون صفر هم گروه نیست:</b> $2=2+0\sqrt2\in T$. اگر $t=a+b\sqrt2\in T$ وارون آن باشد، $2a+2b\sqrt2=1$. اگر $b\neq0$ آنگاه $\sqrt2=\frac{1-2a}{2b}\in\mathbb{Q}$ که با گنگ بودن $\sqrt2$ تناقض دارد؛ پس $b=0$ و $2a=1$، که برای $a\in\mathbb{Z}$ ممکن نیست. بنابراین $2$ هم در $T$ وارون ندارد.</div>
+<div class="step"><b>نتیجه:</b> $(T,\times)$ گروه نیست؛ فقط یک تکواره‌ی آبلی است. (جالب است که بعضی اعضا وارون دارند: $(1+\sqrt2)(-1+\sqrt2)=2-1=1$.)</div>
+</div></div></details>
+</div>
+
+<div class="problem"><div class="pt">تمرین کلاس ۱ (ب) <span class="lvl mid">متوسط</span></div>
+روی بازه‌ی $(-1,1)$ عمل $a\circ b=\dfrac{a+b}{1+ab}$ را تعریف می‌کنیم. آیا $((-1,1),\circ)$ گروه است؟
+<p class="hint">💡 ایده: برای بسته بودن، $1-a\circ b$ و $1+a\circ b$ را تجزیه کن. برای شرکت‌پذیری هر دو طرف را تا یک کسر متقارن ساده کن.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step"><b>خوش‌تعریفی:</b> برای $a,b\in(-1,1)$ داریم $|ab|=|a||b|&lt;1$، پس $1+ab&gt;0$ و مخرج صفر نمی‌شود.</div>
+<div class="step"><b>عمل بودن (حاصل در $(-1,1)$ است):</b>
+$$1-a\circ b=\frac{1+ab-a-b}{1+ab}=\frac{(1-a)(1-b)}{1+ab}&gt;0,\qquad 1+a\circ b=\frac{1+ab+a+b}{1+ab}=\frac{(1+a)(1+b)}{1+ab}&gt;0,$$
+چون $1\pm a&gt;0$، $1\pm b&gt;0$ و $1+ab&gt;0$. پس $-1&lt;a\circ b&lt;1$ ✓.</div>
+<div class="step"><b>شرکت‌پذیری:</b>
+$$(a\circ b)\circ c=\frac{\frac{a+b}{1+ab}+c}{1+\frac{a+b}{1+ab}\,c}=\frac{a+b+c+abc}{1+ab+ac+bc}.$$
+$$a\circ(b\circ c)=\frac{a+\frac{b+c}{1+bc}}{1+a\frac{b+c}{1+bc}}=\frac{a+abc+b+c}{1+bc+ab+ac}.$$
+دو عبارت برابرند ✓.</div>
+<div class="step"><b>عضو خنثی:</b> $0\in(-1,1)$ و $a\circ0=\frac{a+0}{1+0}=a$، و $0\circ a=a$ ✓.</div>
+<div class="step"><b>وارون:</b> برای $a\in(-1,1)$، عضو $-a\in(-1,1)$ و
+$$a\circ(-a)=\frac{a-a}{1-a^2}=0,$$
+(مخرج $1-a^2&gt;0$)، و به همین ترتیب $(-a)\circ a=0$ ✓.</div>
+<div class="step"><b>آبلی:</b> $\frac{a+b}{1+ab}=\frac{b+a}{1+ba}$. <b>نتیجه:</b> $((-1,1),\circ)$ یک گروه آبلی نامتناهی است.</div>
+<div class="step"><b>نکته‌ی تغییر متغیر:</b> با تقسیم دو تساوی گام ۲: $\ \dfrac{1-a\circ b}{1+a\circ b}=\dfrac{1-a}{1+a}\cdot\dfrac{1-b}{1+b}$. یعنی با $u=\frac{1-a}{1+a}\in(0,\infty)$ عمل $\circ$ همان ضرب در $(\mathbb{R}^+,\times)$ است؛ برای همین گروه شد.</div>
+</div></div></details>
+</div>
+<div class="widget"><div class="wt">🔬 عمل $a\circ b=\frac{a+b}{1+ab}$ هیچ‌وقت از $(-1,1)$ بیرون نمی‌رود</div>
+<div class="ctl">$a$: <input type="range" id="ra" min="-0.99" max="0.99" step="0.01" value="0.8"> &nbsp; $b$: <input type="range" id="rb" min="-0.99" max="0.99" step="0.01" value="0.9"></div>
+<div class="out" id="rout"></div>
+<svg id="rline" viewBox="0 0 320 60" width="100%"></svg>
+</div>
+
+<div class="problem"><div class="pt">تمرین کلاس ۱ (ج) <span class="lvl mid">متوسط</span></div>
+$X$ یک مجموعه، $P(X)$ مجموعه‌ی همه‌ی زیرمجموعه‌های $X$، و $A\,\Delta\,B=(A\setminus B)\cup(B\setminus A)$ (تفاضل متقارن). آیا $(P(X),\Delta)$ گروه است؟
+<p class="hint">💡 ایده: $x\in A\Delta B$ یعنی $x$ «دقیقاً در یکی» از $A,B$ است. با شمردن تعداد مجموعه‌هایی که $x$ در آن‌هاست (زوج/فرد)، شرکت‌پذیری روشن می‌شود.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step"><b>عمل بودن:</b> $A\setminus B$ و $B\setminus A$ زیرمجموعه‌ی $X$ هستند، پس اجتماعشان هم؛ یعنی $A\Delta B\in P(X)$ ✓.</div>
+<div class="step"><b>کلید:</b> برای $x\in X$ تعریف کنید $[x\in A]=1$ اگر $x\in A$ و $0$ وگرنه. آنگاه
+$$x\in A\Delta B\iff x \text{ is in exactly one of } A,B\iff [x\in A]+[x\in B]\ \text{odd}.$$
+یعنی $[x\in A\Delta B]\overset{2}{\equiv}[x\in A]+[x\in B]$.</div>
+<div class="step"><b>شرکت‌پذیری:</b> با دوبار استفاده از گام قبل:
+$$[x\in(A\Delta B)\Delta C]\overset{2}{\equiv}[x\in A]+[x\in B]+[x\in C]\overset{2}{\equiv}[x\in A\Delta(B\Delta C)].$$
+پس یک $x$ در $(A\Delta B)\Delta C$ است اگر و فقط اگر در $A\Delta(B\Delta C)$ باشد (هر دو یعنی «$x$ در تعداد فردی از $A,B,C$ است»). دو مجموعه برابرند ✓.</div>
+<div class="step"><b>عضو خنثی:</b> $\varnothing$: $\ A\Delta\varnothing=(A\setminus\varnothing)\cup(\varnothing\setminus A)=A$ و به همین ترتیب $\varnothing\Delta A=A$ ✓.</div>
+<div class="step"><b>وارون:</b> هر $A$ وارون خودش است: $A\Delta A=(A\setminus A)\cup(A\setminus A)=\varnothing$ ✓.</div>
+<div class="step"><b>آبلی:</b> تعریف نسبت به $A,B$ متقارن است: $A\Delta B=B\Delta A$. <b>نتیجه:</b> $(P(X),\Delta)$ یک گروه آبلی است (اگر $|X|=m$ متناهی باشد، مرتبه‌اش $2^m$ است).</div>
+</div></div></details>
+</div>
+<figure class="fig">
+<svg viewBox="0 0 320 190" width="100%" role="img" aria-label="تفاضل متقارن سه مجموعه">
+  <g fill-rule="evenodd">
+  <circle cx="125" cy="75" r="55" fill="var(--accent)" opacity=".28"/>
+  <circle cx="195" cy="75" r="55" fill="var(--teal)" opacity=".28"/>
+  <circle cx="160" cy="130" r="55" fill="var(--amber)" opacity=".28"/>
+  </g>
+  <circle cx="125" cy="75" r="55" fill="none" stroke="var(--accent)" stroke-width="2"/>
+  <circle cx="195" cy="75" r="55" fill="none" stroke="var(--teal)" stroke-width="2"/>
+  <circle cx="160" cy="130" r="55" fill="none" stroke="var(--amber)" stroke-width="2"/>
+  <g font-size="14" text-anchor="middle" fill="var(--ink)">
+  <text x="92" y="60">1</text><text x="228" y="60">1</text><text x="160" y="172">1</text>
+  <text x="160" y="58">2</text><text x="122" y="122">2</text><text x="198" y="122">2</text>
+  <text x="160" y="100" font-weight="700" fill="var(--rose)">3</text>
+  <text x="70" y="30" fill="var(--accent)">A</text><text x="250" y="30" fill="var(--teal)">B</text><text x="230" y="180" fill="var(--amber)">C</text>
+  </g>
+</svg>
+<figcaption>عدد هر ناحیه = در چند مجموعه از $A,B,C$ است. $A\Delta B\Delta C$ (با هر پرانتزگذاری) دقیقاً ناحیه‌های با عدد فرد ($1$ و $3$) است؛ پس پرانتز مهم نیست.</figcaption>
+</figure>
+
+<div class="problem"><div class="pt">تمرین کلاس ۲ <span class="lvl mid">متوسط</span></div>
+ثابت کنید هر نیم‌گروه متناهی $(G,\cdot)$ دارای عنصر خودتوان است؛ یعنی $\exists x\in G:\ x^2=x$.
+<p class="hint">💡 ایده: توان‌های یک عضو $a$ را بنویس: $a,a^2,a^3,\dots$. چون $G$ متناهی است، بالاخره تکرار می‌شوند. از جایی به بعد توان‌ها «دور» می‌زنند؛ یک توان مناسب را انتخاب کن که مضرب طول دور باشد.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step"><b>توان‌ها خوش‌تعریف‌اند:</b> چون $G$ نیم‌گروه است (شرکت‌پذیر)، $a^m=a\cdot a\cdots a$ ($m$ بار) بدون ابهام پرانتز تعریف می‌شود و $a^ma^k=a^{m+k}$.</div>
+<div class="step"><b>تکرار:</b> $G$ ناتهی است؛ $a\in G$ دلخواه. دنباله‌ی $a,a^2,a^3,\dots$ در مجموعه‌ی متناهی $G$ است، پس دو جمله‌ی آن برابرند: اعداد طبیعی $i$ و $k\geq1$ هست که $a^i=a^{i+k}$.</div>
+<div class="step"><b>گسترش:</b> برای هر $m\geq i$: $\ a^{m+k}=a^{m-i}a^{i+k}=a^{m-i}a^i=a^m$ (اگر $m=i$ همان فرض است). با تکرار این، برای هر $m\geq i$ و هر $t\geq1$: $\ a^{m+tk}=a^m$.</div>
+<div class="step"><b>انتخاب توان مناسب:</b> عدد طبیعی $t$ را چنان بگیر که $tk\geq i$ (مثلاً $t=i$، چون $k\geq1$). قرار بده $x=a^{tk}$. آنگاه با $m=tk\geq i$ در گام قبل:
+$$x^2=a^{tk}a^{tk}=a^{tk+tk}=a^{tk}=x.$$</div>
+<div class="step"><b>نتیجه:</b> $x=a^{tk}$ عنصری خودتوان در $G$ است.<span class="qed">∎</span><br>مثال: در نیم‌گروه $(\mathbb{Z}_{12},\times)$ با $a=2$: $\ 2,4,8,4,8,\dots$؛ $i=2$، $k=2$، $tk=2\geq2$ با $t=1$؛ $x=a^2=4$ و $4\cdot4=16\equiv4$ ✓.</div>
+</div></div></details>
+</div>
+<div class="widget"><div class="wt">🔬 پیدا کردن عنصر خودتوان در نیم‌گروه $(\mathbb{Z}_n,\times)$</div>
+<div class="ctl">$n=$ <input type="number" id="in" min="2" max="60" value="12"> &nbsp; $a=$ <input type="number" id="ia" min="0" max="59" value="2"></div>
+<div class="out" id="iout"></div>
+</div>
+
+<div class="problem"><div class="pt">تمرین کلاس ۳ <span class="lvl hard">سخت</span></div>
+فرض کنیم $(S,\ast)$ یک نیم‌گروه باشد و عدد طبیعی $n$ موجود باشد که
+$$\forall x,y\in S:\quad (x\ast y)^n=y\ast x.$$
+ثابت کنید $\ast$ جابه‌جایی است.
+<p class="hint">💡 ایده: فرض را یک بار روی $x\ast(y\ast z)$ و یک بار روی $(x\ast y)\ast z$ به کار ببر؛ نتیجه می‌گیری حاصل‌ضرب سه عضو با «چرخاندن» عوض نمی‌شود. بعد $y\ast x=(x\ast y)^n$ را به شکل یک حاصل‌ضرب سه‌تایی بنویس و بچرخان.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step"><b>قرارداد:</b> برای راحتی به جای $x\ast y$ می‌نویسیم $xy$. چون $S$ نیم‌گروه است، پرانتزگذاری اهمیتی ندارد و توان‌ها خوش‌تعریف‌اند.</div>
+<div class="step"><b>حالت $n=1$:</b> فرض می‌شود $xy=yx$؛ چیزی برای اثبات نمی‌ماند. پس فرض کنید $n\geq2$.</div>
+<div class="step"><b>لم چرخش:</b> برای هر $u,v,w\in S$: $\ vwu=wuv$.<br>
+فرض را با $x=u$ و $y=vw$ به کار می‌بریم: $\ (u(vw))^n=(vw)u$.<br>
+فرض را با $x=uv$ و $y=w$ به کار می‌بریم: $\ ((uv)w)^n=w(uv)$.<br>
+اما با شرکت‌پذیری $u(vw)=(uv)w$، پس سمت چپ‌ها برابرند و در نتیجه $vwu=wuv$.<br>
+به زبان ساده: <b>برای هر سه عضو $p,q,r$ داریم $pqr=qrp$</b> (کافی است $v=p,\ w=q,\ u=r$).</div>
+<div class="step"><b>نوشتن $xy$ به‌صورت سه‌تایی:</b> فرض را با جای $x$ و $y$ عوض‌شده به کار ببرید: $xy=(yx)^n$. چون $n\geq2$، عضو $r=(yx)^{n-1}$ در $S$ معنی دارد و
+$$xy=(yx)^n=y\cdot x\cdot(yx)^{n-1}=p\,q\,r\qquad(p=y,\ q=x,\ r=(yx)^{n-1}).$$</div>
+<div class="step"><b>چرخاندن:</b> طبق لم چرخش، $pqr=qrp$:
+$$xy=x\cdot(yx)^{n-1}\cdot y=x\,\underbrace{yx\,yx\cdots yx}_{n-1}\,y=\underbrace{xy\,xy\cdots xy}_{n}=(xy)^n.$$</div>
+<div class="step"><b>نتیجه:</b> طبق فرض مسئله $(xy)^n=yx$. پس $xy=yx$ برای هر $x,y\in S$؛ یعنی نیم‌گروه جابه‌جایی است.<span class="qed">∎</span></div>
+</div></div></details>
+</div>
+
+<div class="problem"><div class="pt">مسئله ۶ <span class="lvl">ساده</span></div>
+(ادعای جزوه) ثابت کنید $(\mathbb{R}-\{1\},\circ)$ با $a\circ b=a+b-ab$ گروه است ولی $(\mathbb{R},\circ)$ گروه نیست. وارون $3$ را حساب کنید.
+<p class="hint">💡 ایده: اتحاد $1-a\circ b=(1-a)(1-b)$.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step">$(\mathbb{R},\circ)$: شرکت‌پذیر و با خنثی $0$ (در بخش ۲ حساب شد)؛ اما $1\circ b=1+b-b=1\neq0$ برای هر $b$، پس $1$ وارون ندارد و گروه نیست.</div>
+<div class="step">بسته بودن $\mathbb{R}-\{1\}$: از $1-a\circ b=(1-a)(1-b)$، اگر $a,b\neq1$ آنگاه $a\circ b\neq1$.</div>
+<div class="step">خنثی $0\neq1$؛ وارون $a$ عدد $\frac{a}{a-1}\neq1$؛ شرکت‌پذیری از $\mathbb{R}$ به ارث می‌رسد. پس گروه (آبلی) است.</div>
+<div class="step">وارون $3$: $\ \frac{3}{3-1}=\frac32$. بررسی: $3\circ\frac32=3+\frac32-\frac92=0$ ✓.</div>
+</div></div></details>
+</div>
+
+<div class="problem"><div class="pt">مسئله ۷ <span class="lvl mid">متوسط</span></div>
+نشان دهید در گزاره‌ی بخش ۹ نمی‌توان «وارون چپ» را با «وارون راست» عوض کرد: نیم‌گروهی بسازید که همانی چپ $e$ دارد و هر عضو $x$ عضوی مثل $y$ دارد که $xy=e$، ولی گروه نیست.
+<p class="hint">💡 ایده: عمل «$a\cdot b=b$» (همیشه عضو سمت راست را برگردان) روی یک مجموعه‌ی دوعضوی.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step">$S=\{e,f\}$ با عمل $a\cdot b=b$ برای همه‌ی $a,b$.</div>
+<div class="step"><b>شرکت‌پذیری:</b> $(a\cdot b)\cdot c=c$ و $a\cdot(b\cdot c)=b\cdot c=c$ ✓. پس نیم‌گروه است.</div>
+<div class="step"><b>همانی چپ:</b> $e\cdot x=x$ برای هر $x$ ✓. <b>وارون راست:</b> برای هر $x$، $x\cdot e=e$؛ پس $y=e$ کار می‌کند ✓.</div>
+<div class="step"><b>گروه نیست:</b> اگر گروه بود، عضو خنثی $u$ باید $f\cdot u=f$ را بدهد؛ اما $f\cdot u=u$، پس $u=f$؛ و $e\cdot u=e$ هم لازم است در حالی که $e\cdot f=f\neq e$. پس عضو خنثی (دوطرفه) ندارد و گروه نیست. (در واقع هم $e$ و هم $f$ همانی چپ‌اند؛ در یک گروه، خنثی یکتاست.)</div>
+</div></div></details>
+</div>
+
+<div class="problem"><div class="pt">مسئله ۸ <span class="lvl mid">متوسط</span></div>
+(الف) $\varphi(40)$ را حساب کنید و $U(40)$ را بنویسید. (ب) وارون $7$ در $U(40)$ را با اتحاد بزو پیدا کنید. (ج) باقی‌مانده‌ی $7^{50}$ بر $40$ را بیابید.
+<p class="hint">💡 ایده: فرمول ضربی $\varphi$، الگوریتم اقلیدس، و قضیه‌ی اویلر.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step">(الف) $40=2^3\cdot5$، پس $\varphi(40)=40\cdot\frac12\cdot\frac45=16$. اعداد فرد بین $1$ و $39$ که مضرب $5$ نیستند:
+$$U(40)=\{1,3,7,9,11,13,17,19,21,23,27,29,31,33,37,39\}$$
+که دقیقاً $16$ عضو است ✓.</div>
+<div class="step">(ب) اقلیدس: $40=5\cdot7+5$، $7=1\cdot5+2$، $5=2\cdot2+1$. برگشت:
+$$1=5-2\cdot2=5-2(7-5)=3\cdot5-2\cdot7=3(40-5\cdot7)-2\cdot7=3\cdot40-17\cdot7.$$
+پس $x=-17\overset{40}{\equiv}23$ و $7^{-1}=23$. بررسی: $7\cdot23=161=4\cdot40+1$ ✓.</div>
+<div class="step">(ج) $(7,40)=1$ پس طبق قضیه‌ی اویلر $7^{16}\overset{40}{\equiv}1$. $50=3\cdot16+2$، پس $7^{50}=(7^{16})^3\cdot7^2\overset{40}{\equiv}49\overset{40}{\equiv}9$. باقی‌مانده $9$ است.</div>
+</div></div></details>
+</div>
+
+<div class="problem"><div class="pt">مسئله ۹ <span class="lvl">ساده</span></div>
+نشان دهید مجموعه‌ی $\{I_2,A,B,C\}$ از بخش ۷ با ضرب ماتریسی گروه است و جدول کیلی آن را با جدول گروه کلاین مقایسه کنید. آیا $\{I_2,A,B\}$ (بدون $C$) گروه است؟
+<p class="hint">💡 ایده: ضرب ماتریس‌های قطری = ضرب درایه‌های قطر. برای بخش آخر، بسته بودن را چک کن.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step">قطرها: $I_2\leftrightarrow(1,1)$، $A\leftrightarrow(-1,1)$، $B\leftrightarrow(1,-1)$، $C\leftrightarrow(-1,-1)$. ضرب یعنی ضرب مؤلفه‌به‌مؤلفه، که همیشه یکی از این چهار جفت را می‌دهد؛ پس بسته است.</div>
+<div class="step">جدول: سطر $A$: $A,I_2,C,B$؛ سطر $B$: $B,C,I_2,A$؛ سطر $C$: $C,B,A,I_2$. با جایگذاری $I_2\to e$، $A\to a$، $B\to b$، $C\to c$ دقیقاً جدول گروه کلاین به دست می‌آید.</div>
+<div class="step">شرکت‌پذیری از ضرب ماتریس، خنثی $I_2$، و هر عضو وارون خودش است. پس گروه آبلی از مرتبه‌ی $4$ است.</div>
+<div class="step">$\{I_2,A,B\}$ گروه نیست چون بسته نیست: $AB=C\notin\{I_2,A,B\}$.</div>
+</div></div></details>
+</div>
+</section>
+
+<!-- ================= 12 ================= -->
+<section id="s12"><h2><span class="num">۱۲</span> دام‌های رایج</h2>
+<div class="box warn"><div class="bt">⚠️ اشتباه‌های پرتکرار</div>
+<ul>
+<li><b>فراموش کردن بسته بودن:</b> برای $U(n)$، $SL_n$، $\mathbb{R}-\{1\}$ و $(-1,1)$، اینکه حاصل عمل داخل مجموعه می‌ماند <b>باید ثابت شود</b>؛ بدیهی نیست.</li>
+<li><b>وارونی که بیرون مجموعه است:</b> در $(\mathbb{Z},\times)$، «وارون $2$ همان $\frac12$ است» غلط است؛ وارون باید <b>در خود مجموعه</b> باشد.</li>
+<li><b>خنثی‌ای که به $a$ بستگی دارد:</b> اگر از $a\ast e=a$ به چیزی مثل $e=\frac1a$ رسیدی، عضو خنثی نداری؛ $e$ باید برای همه یکی باشد.</li>
+<li><b>چک کردن فقط یک طرف:</b> در تعریف گروه $ae=ea=a$ و $ab=ba=e$ لازم است. فقط وقتی گزاره‌ی بخش ۹ را صریحاً به کار می‌بری (و هر دو شرط <b>از چپ</b> است) مجازی یک طرف را چک کنی.</li>
+<li><b>فرض جابه‌جایی:</b> در $GL_n(\mathbb{R})$ نوشتن $(AB)^{-1}=A^{-1}B^{-1}$ غلط است (درستش $B^{-1}A^{-1}$ است) چون گروه ناآبلی است.</li>
+<li><b>$\mathbb{Z}_n$ با ضرب:</b> $\mathbb{Z}_n$ با ضرب گروه نیست (حتی بدون صفر، اگر $n$ اول نباشد). گروه ضربی، $U(n)$ است.</li>
+<li><b>$\varphi(mn)=\varphi(m)\varphi(n)$ بدون شرط:</b> فقط وقتی $(m,n)=1$. مثلاً $\varphi(4)=2\neq\varphi(2)\varphi(2)=1$.</li>
+<li><b>شرکت‌پذیری با یک مثال:</b> یک مثال عددی که $(ab)c=a(bc)$ را نشان دهد، شرکت‌پذیری را <b>ثابت نمی‌کند</b>؛ برای رد کردن یک مثال کافی است ولی برای اثبات، حالت کلی لازم است.</li>
+</ul>
+</div>
+</section>
+
+<!-- ================= 13 ================= -->
+<section id="s13"><h2><span class="num">۱۳</span> تمرین تشریحی (از مسائل کتاب)</h2>
+
+<div class="problem"><div class="pt">تمرین ۱ (کتاب، فصل ۱، مسئله‌ی ۲) <span class="lvl">ساده</span></div>
+$E$ مجموعه‌ی اعداد صحیح زوج است و $a\ast b=a+b+4$. ثابت کنید $\ast$ یک عمل دوتایی روی $E$ است. آیا $(E,\ast)$ نیم‌گروه (تکواره، گروه) است؟
+<details><summary>راهنما</summary><div class="inner">زوج + زوج + ۴ زوج است. برای خنثی، $a+e+4=a$ را حل کن.</div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+<p><b>عمل بودن:</b> اگر $a=2k$ و $b=2l$ آنگاه $a+b+4=2(k+l+2)\in E$.</p>
+<p><b>شرکت‌پذیری:</b> $(a\ast b)\ast c=(a+b+4)+c+4=a+b+c+8$ و $a\ast(b\ast c)=a+(b+c+4)+4=a+b+c+8$ ✓. پس نیم‌گروه است.</p>
+<p><b>خنثی:</b> $a+e+4=a\Rightarrow e=-4\in E$؛ و $-4\ast a=a$ ✓. پس تکواره است.</p>
+<p><b>وارون:</b> $a+b+4=-4\Rightarrow b=-a-8$، که زوج است و $b\ast a=-4$ هم برقرار است ✓. پس گروه است؛ و چون $a\ast b=b\ast a$، گروه آبلی است.</p>
+</div></details>
+</div>
+
+<div class="problem"><div class="pt">تمرین ۲ (کتاب، فصل ۱، مسئله‌ی ۳) <span class="lvl">ساده</span></div>
+روی $\mathbb{Q}^+$ (گویاهای مثبت) تعریف می‌کنیم $a\ast b=a+b+3ab$. ثابت کنید $\ast$ عمل دوتایی روی $\mathbb{Q}^+$ است. آیا $(\mathbb{Q}^+,\ast)$ نیم‌گروه (تکواره، گروه) است؟
+<details><summary>راهنما</summary><div class="inner">شرکت‌پذیری را باز کن؛ برای خنثی، $e(1+3a)=0$ به دست می‌آید.</div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+<p><b>عمل بودن:</b> جمع و ضرب گویاهای مثبت، گویای مثبت است، پس $a+b+3ab\in\mathbb{Q}^+$.</p>
+<p><b>شرکت‌پذیری:</b>
+$$(a\ast b)\ast c=(a+b+3ab)+c+3(a+b+3ab)c=a+b+c+3ab+3ac+3bc+9abc,$$
+$$a\ast(b\ast c)=a+(b+c+3bc)+3a(b+c+3bc)=a+b+c+3ab+3ac+3bc+9abc.$$
+برابرند، پس نیم‌گروه (و جابه‌جایی) است.</p>
+<p><b>خنثی:</b> $a+e+3ae=a\Rightarrow e(1+3a)=0\Rightarrow e=0$ (چون $1+3a&gt;0$). اما $0\notin\mathbb{Q}^+$. پس عضو خنثی ندارد؛ <b>تکواره نیست و در نتیجه گروه هم نیست</b>. (با تغییر متغیر $u=1+3a$ عمل به ضرب تبدیل می‌شود: $1+3(a\ast b)=(1+3a)(1+3b)$؛ خنثی باید $u=1$ یعنی $a=0$ باشد که حذف شده است.)</p>
+</div></details>
+</div>
+
+<div class="problem"><div class="pt">تمرین ۳ (کتاب، فصل ۱، مسئله‌ی ۴) <span class="lvl mid">متوسط</span></div>
+روی $\mathbb{Z}\times\mathbb{Z}$ تعریف می‌کنیم $(a,b)\ast(c,d)=(ac,\ bc+d)$. ثابت کنید $\ast$ عمل دوتایی است. آیا $(\mathbb{Z}\times\mathbb{Z},\ast)$ نیم‌گروه (تکواره، گروه) است؟
+<details><summary>راهنما</summary><div class="inner">خنثی را امتحان کن: $(1,0)$. برای وارون، به مؤلفه‌ی اول نگاه کن.</div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+<p><b>عمل بودن:</b> $ac$ و $bc+d$ صحیح‌اند ✓.</p>
+<p><b>شرکت‌پذیری:</b>
+$$((a,b)\ast(c,d))\ast(f,g)=(ac,\ bc+d)\ast(f,g)=(acf,\ bcf+df+g),$$
+$$(a,b)\ast((c,d)\ast(f,g))=(a,b)\ast(cf,\ df+g)=(acf,\ bcf+df+g).$$
+برابرند؛ نیم‌گروه است.</p>
+<p><b>خنثی:</b> $(a,b)\ast(1,0)=(a,\ b+0)=(a,b)$ و $(1,0)\ast(c,d)=(c,\ 0\cdot c+d)=(c,d)$. پس $(1,0)$ خنثی است و تکواره داریم.</p>
+<p><b>وارون:</b> اگر $(2,0)\ast(c,d)=(1,0)$ آنگاه $2c=1$ که در $\mathbb{Z}$ جواب ندارد. پس $(2,0)$ وارون ندارد و <b>گروه نیست</b>.</p>
+<p>(جابه‌جایی هم نیست: $(1,1)\ast(2,0)=(2,2)$ ولی $(2,0)\ast(1,1)=(2,1)$.)</p>
+</div></details>
+</div>
+
+<div class="problem"><div class="pt">تمرین ۴ (کتاب، فصل ۱، مسئله‌ی ۷) <span class="lvl mid">متوسط</span></div>
+$(G,\ast)$ یک گروه و $a\in G$ است. عمل دوتایی $\circ$ را روی $G$ طوری تعریف کنید که $(G,\circ)$ گروهی با عضو خنثی $a$ باشد.
+<details><summary>راهنما</summary><div class="inner">امتحان کن: $x\circ y=x\ast a^{-1}\ast y$. چون $a\circ y$ باید $y$ شود، $a^{-1}$ باید وسط بیاید تا $a$ را خنثی کند.</div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+<p>تعریف: $x\circ y=x\ast a^{-1}\ast y$ (پرانتز لازم نیست چون $\ast$ شرکت‌پذیر است). حاصل در $G$ است ✓.</p>
+<p><b>شرکت‌پذیری:</b> $(x\circ y)\circ z=x\ast a^{-1}\ast y\ast a^{-1}\ast z=x\circ(y\circ z)$ ✓.</p>
+<p><b>خنثی $a$:</b> $a\circ y=a\ast a^{-1}\ast y=y$ و $x\circ a=x\ast a^{-1}\ast a=x$ ✓.</p>
+<p><b>وارون:</b> برای $x$ قرار دهید $x'=a\ast x^{-1}\ast a$. آنگاه
+$$x\circ x'=x\ast a^{-1}\ast a\ast x^{-1}\ast a=x\ast x^{-1}\ast a=a,\qquad x'\circ x=a\ast x^{-1}\ast a\ast a^{-1}\ast x=a\ast x^{-1}\ast x=a.$$
+پس $(G,\circ)$ گروهی با خنثی $a$ است.</p>
+</div></details>
+</div>
+
+<div class="problem"><div class="pt">تمرین ۵ (کتاب، فصل ۲، مسئله‌ی ۵) <span class="lvl">ساده</span></div>
+جدول ضرب گروه $U(12)$ (در کتاب: $U(\mathbb{Z}_{12})$) را بنویسید. وارون هر عضو چیست؟ این جدول شبیه کدام جدول این جلسه است؟
+<details><summary>راهنما</summary><div class="inner">$U(12)=\{1,5,7,11\}$. مربع هر عضو را حساب کن.</div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+<div id="u12"></div>
+<p>حساب‌ها: $5\cdot5=25\equiv1$، $5\cdot7=35\equiv11$، $5\cdot11=55\equiv7$، $7\cdot7=49\equiv1$، $7\cdot11=77\equiv5$، $11\cdot11=121\equiv1$. پس وارون هر عضو خودش است، و حاصل‌ضرب هر دو عضو غیر $1$ متمایز، سومی است؛ این دقیقاً جدول <b>گروه کلاین</b> است (با $e=1$، $a=5$، $b=7$، $c=11$). در مقابل، $U(10)$ این‌طور نیست چون $3^2=9\neq1$.</p>
+</div></details>
+</div>
+
+<div class="problem"><div class="pt">تمرین ۶ (کتاب، فصل ۲، مسئله‌ی ۶) <span class="lvl mid">متوسط</span></div>
+ثابت کنید اگر $\mathbb{Z}_n\setminus\{0\}$ با ضرب به پیمانه‌ی $n$ گروه باشد، آنگاه $n$ عددی اول است.
+<details><summary>راهنما</summary><div class="inner">اگر $n=rs$ با $1&lt;r,s&lt;n$، حاصل $r\cdot s$ چه می‌شود؟</div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+<p>اگر $n=1$، آنگاه $\mathbb{Z}_1\setminus\{0\}=\varnothing$ و مجموعه‌ی تهی گروه نیست (گروه باید عضو خنثی داشته باشد). پس $n\geq2$.</p>
+<p>فرض خلف: $n$ اول نیست؛ پس $n=rs$ با $1&lt;r,s&lt;n$. آنگاه $r,s\in\mathbb{Z}_n\setminus\{0\}$ ولی $r\cdot s=n\overset{n}{\equiv}0\notin\mathbb{Z}_n\setminus\{0\}$. یعنی ضرب روی این مجموعه حتی «عمل» (بسته) هم نیست، که با گروه بودن تناقض دارد. پس $n$ اول است.</p>
+<p>(برعکسش هم درست است: اگر $n=p$ اول باشد، هر $1\leq a\leq p-1$ با $p$ نسبت به هم اول است، پس $\mathbb{Z}_p\setminus\{0\}=U(p)$ که گروه است.)</p>
+</div></details>
+</div>
+</section>
+
+<!-- ================= 14 ================= -->
+<section id="s14"><h2><span class="num">۱۴</span> خلاصه</h2>
+<div class="box recap"><div class="bt">🧾 جمع‌بندی جلسه</div>
+<ul>
+<li><b>گروه</b> = عمل دوتایی (بسته) + شرکت‌پذیری + عضو خنثی + وارون برای هر عضو. <b>مرتبه</b> $|G|=O(G)$ تعداد اعضاست. <b>آبلی</b> یعنی $ab=ba$.</li>
+<li>گروه‌های عددی: $(\mathbb{Z},+)$، $(\mathbb{Q},+)$، $(\mathbb{R},+)$، $(\mathbb{Q}^+,\times)$، $(\mathbb{R}^+,\times)$، $(\mathbb{Q}^*,\times)$، $(\mathbb{R}^*,\times)$ — همه آبلی. $(\mathbb{R}-\{1\},\ a+b-ab)$ هم گروه است.</li>
+<li>ماتریسی: $(M_n(\mathbb{R}),+)$ آبلی؛ $GL_n(\mathbb{R})$ ($|A|\neq0$) و $SL_n(\mathbb{R})$ ($|A|=1$) با ضرب، ناآبلی.</li>
+<li>$\mathbb{Z}_n$ با جمع: خنثی $0$، وارون $n-a$، مرتبه $n$. $U(n)=\{a: (a,n)=1\}$ با ضرب: وارون از بزو، مرتبه $\varphi(n)$.</li>
+<li>$\varphi$: $\varphi(p^k)=p^k-p^{k-1}$، ضربی برای نسبت به هم اول‌ها، $\varphi(n)=n\prod(1-\frac1{p_i})$، زوج برای $n\geq3$، $\sum_{d\mid n}\varphi(d)=n$؛ اویلر $a^{\varphi(n)}\equiv1$ و فرما $a^{p-1}\equiv1$.</li>
+<li>گروه کلاین: چهار عضو، هر عضو وارون خودش؛ نمونه‌های ماتریسی و $U(12)$.</li>
+<li>توابع پیوسته: با ترکیب گروه نیستند، با جمع گروه‌اند، با ضرب (تابع‌های هیچ‌جاصفر) گروه‌اند.</li>
+<li>نیم‌گروه + همانی چپ + وارون چپ ⟸ گروه (کلید: $a=ce$).</li>
+</ul>
+</div>
+<dl class="vocab">
+<dt>گروه — group</dt><dd>مجموعه با عمل شرکت‌پذیر، عضو خنثی و وارون برای همه.</dd>
+<dt>مرتبه‌ی گروه — order of a group</dt><dd>تعداد اعضا، $|G|$ یا $O(G)$.</dd>
+<dt>گروه آبلی (جابه‌جایی) — abelian group</dt><dd>گروهی که در آن $ab=ba$.</dd>
+<dt>نیم‌گروه — semigroup</dt><dd>مجموعه با عمل شرکت‌پذیر.</dd>
+<dt>تکواره — monoid</dt><dd>نیم‌گروهی که عضو خنثی دارد.</dd>
+<dt>عضو خنثی — identity element</dt><dd>$e$ با $ea=ae=a$.</dd>
+<dt>وارون — inverse</dt><dd>$b$ با $ab=ba=e$؛ نماد $a^{-1}$ (در جمع: قرینه $-a$).</dd>
+<dt>عنصر خودتوان — idempotent</dt><dd>$x$ با $x^2=x$.</dd>
+<dt>گروه خطی عام — general linear group</dt><dd>$GL_n(\mathbb{R})$: ماتریس‌های با دترمینان ناصفر.</dd>
+<dt>گروه خطی خاص — special linear group</dt><dd>$SL_n(\mathbb{R})$: ماتریس‌های با دترمینان $1$.</dd>
+<dt>اعداد صحیح به پیمانه‌ی n — integers modulo n</dt><dd>$\mathbb{Z}_n=\{0,\dots,n-1\}$ با جمع به پیمانه‌ی $n$.</dd>
+<dt>گروه یکه‌ها — group of units</dt><dd>$U(n)$: اعضای نسبت به هم اول با $n$، با ضرب.</dd>
+<dt>تابع فی اویلر — Euler's phi function</dt><dd>تعداد $1\leq x\leq n$ با $(x,n)=1$.</dd>
+<dt>گروه کلاین — Klein four-group</dt><dd>گروه چهارعضوی آبلی که هر عضوش وارون خودش است.</dd>
+<dt>جدول کیلی — Cayley table</dt><dd>جدول همه‌ی حاصل‌ضرب‌های اعضای یک گروه متناهی.</dd>
+<dt>تفاضل متقارن — symmetric difference</dt><dd>$A\Delta B=(A\setminus B)\cup(B\setminus A)$.</dd>
+</dl>
+</section>
+</main>
+<script>
+window.PAGE_INIT=function(){
+  const G=ALG.gcd, M=ALG.mod;
+  // clocks
+  const c6=document.getElementById('clk6');
+  if(c6) ALG.clock(c6,6,{arrows:[[1,5],[5,1],[2,4],[4,2]],highlight:[0,3]});
+  const c10=document.getElementById('clk10');
+  if(c10) ALG.clock(c10,10,{highlight:[1,3,7,9]});
+  // static tables
+  const U10=[1,3,7,9];
+  ALG.cayley(document.getElementById('u10'),U10.map(String),(i,j)=>U10.indexOf(U10[i]*U10[j]%10),{e:0,sym:'×'});
+  const K=['e','a','b','c'];
+  ALG.cayley(document.getElementById('klein'),K,(i,j)=>i^j,{e:0,sym:'∗'});
+  const U12=[1,5,7,11];
+  ALG.cayley(document.getElementById('u12'),U12.map(String),(i,j)=>U12.indexOf(U12[i]*U12[j]%12),{e:0,sym:'×'});
+  // Zn / U(n) lab
+  const wn=document.getElementById('wn'),wm=document.getElementById('wmode'),wo=document.getElementById('wout'),wt=document.getElementById('wtab');
+  function inv(a,n){for(let x=1;x<n;x++)if(a*x%n===1)return x;return null}
+  function lab(){
+    let n=Math.max(2,Math.min(24,parseInt(wn.value)||2));
+    if(wm.value==='u'){
+      const U=[];for(let a=1;a<n;a++)if(G(a,n)===1)U.push(a);if(n===2&&!U.length)U.push(1);
+      wo.innerHTML='U('+fa(n)+') = { '+U.map(fa).join('، ')+' } &nbsp;·&nbsp; φ('+fa(n)+') = '+fa(U.length)+'<br>وارون‌ها: '+U.map(a=>'<bdi>'+fa(a)+'⁻¹='+fa(inv(a,n)===null?1:inv(a,n))+'</bdi>').join(' &nbsp; ');
+      ALG.cayley(wt,U.map(a=>fa(a)),(i,j)=>U.indexOf(U[i]*U[j]%n),{e:0,sym:'×'});
+    }else{
+      const Z=[...Array(n).keys()];
+      wo.innerHTML='ℤ'+'<sub>'+fa(n)+'</sub> با جمع: خنثی ۰ · وارون‌ها: '+Z.map(a=>'<bdi>−'+fa(a)+'='+fa((n-a)%n)+'</bdi>').join(' &nbsp; ');
+      ALG.cayley(wt,Z.map(fa),(i,j)=>(i+j)%n,{e:0,sym:'+'});
+    }
+  }
+  wn.addEventListener('input',lab);wm.addEventListener('change',lab);lab();
+  // velocity-addition widget
+  const ra=document.getElementById('ra'),rb=document.getElementById('rb'),ro=document.getElementById('rout'),rl=document.getElementById('rline');
+  function vel(){
+    const a=+ra.value,b=+rb.value,c=(a+b)/(1+a*b);
+    ro.innerHTML='<bdi class="ltr">a = '+a.toFixed(2)+' , b = '+b.toFixed(2)+' , a∘b = '+c.toFixed(4)+' , a+b = '+(a+b).toFixed(2)+'</bdi><br>حاصل همیشه بین −۱ و ۱ است، حتی وقتی a+b از ۱ بزرگ‌تر شود.';
+    const X=v=>20+(v+1)*140;
+    rl.innerHTML='<line x1="20" y1="30" x2="300" y2="30" stroke="var(--line)" stroke-width="3"/>'+
+     '<text x="20" y="52" text-anchor="middle" font-size="11" fill="var(--ink)" direction="ltr" unicode-bidi="embed">−1</text><text x="160" y="52" text-anchor="middle" font-size="11" fill="var(--ink)">0</text><text x="300" y="52" text-anchor="middle" font-size="11" fill="var(--ink)">1</text>'+
+     '<circle cx="'+X(a)+'" cy="30" r="6" fill="var(--accent)"/><text x="'+X(a)+'" y="16" text-anchor="middle" font-size="11" fill="var(--accent)">a</text>'+
+     '<circle cx="'+X(b)+'" cy="30" r="6" fill="var(--teal)"/><text x="'+X(b)+'" y="16" text-anchor="middle" font-size="11" fill="var(--teal)">b</text>'+
+     '<circle cx="'+X(c)+'" cy="30" r="7" fill="none" stroke="var(--rose)" stroke-width="3"/><text x="'+X(c)+'" y="52" text-anchor="middle" font-size="11" fill="var(--rose)">a∘b</text>';
+  }
+  ra.addEventListener('input',vel);rb.addEventListener('input',vel);vel();
+  // idempotent finder
+  const iN=document.getElementById('in'),iA=document.getElementById('ia'),iO=document.getElementById('iout');
+  function idem(){
+    const n=Math.max(2,Math.min(60,parseInt(iN.value)||2));const a=M(parseInt(iA.value)||0,n);
+    const seen={},pw=[];let x=a,m=1;
+    while(!(x in seen)){seen[x]=m;pw.push(x);x=x*a%n;m++;}
+    const i=seen[x],k=m-i;let t=1;while(t*k<i)t++;
+    let e=1;for(let s=0;s<t*k;s++)e=e*a%n;
+    iO.innerHTML='توان‌ها: '+pw.map((v,j)=>'<bdi>'+fa(a)+'<sup>'+fa(j+1)+'</sup>='+fa(v)+'</bdi>').join('، ')+' ، سپس تکرار.<br>'+
+      '<bdi>i = '+fa(i)+' ، k = '+fa(k)+' ، tk = '+fa(t*k)+'</bdi> ⇐ عنصر خودتوان: <b><bdi>x = '+fa(a)+'<sup>'+fa(t*k)+'</sup> = '+fa(e)+'</bdi></b> و <bdi>'+fa(e)+'×'+fa(e)+' ≡ '+fa(e*e%n)+'</bdi> (پیمانه‌ی '+fa(n)+')';
+  }
+  iN.addEventListener('input',idem);iA.addEventListener('input',idem);idem();
+};
+</script>
+</body></html>
