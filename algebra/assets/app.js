@@ -1,17 +1,8 @@
 /* جبر · موتور مشترک صفحه‌ها */
 (function(){
 const FA='۰۱۲۳۴۵۶۷۸۹';window.fa=n=>String(n).replace(/\d/g,d=>FA[d]);
-window.SESSIONS=[
- [1,'گروه چیست؟','عمل دوتایی، ساختار جبری، نیم‌گروه، تکواره و گروه'],
- [2,'مثال‌های مهم گروه','گروه‌های Zn و U(n)، گروه‌های ماتریسی، دووجهی و جایگشت'],
- [3,'خاصیت‌های مقدماتی گروه','یکتایی همانی و وارون، قانون حذف، توان‌ها و مرتبه‌ی عضو'],
- [4,'زیرگروه‌ها','محک زیرگروه، مرکز، مرکزساز، زیرگروه تولیدشده'],
- [5,'گروه‌های دوری','مولد، زیرگروه‌های گروه دوری، شمارش مولدها'],
- [6,'شاخص و قضیه‌ی لاگرانژ','همدسته‌ها، شاخص، لاگرانژ و نتیجه‌هایش'],
- [7,'گروه‌های خارج‌قسمتی','زیرگروه نرمال و ساختن G/N'],
- [8,'همریختی‌ها','همریختی، هسته، یکریختی و قضیه‌های یکریختی'],
- [9,'حاصل‌ضرب مستقیم','حاصل‌ضرب مستقیم خارجی و داخلی، مرتبه‌ی عضو در حاصل‌ضرب']
-];
+/*SESSIONS*/window.SESSIONS=[[1, "جزوه‌ی ۱"], [2, "جزوه‌ی ۲"], [3, "جزوه‌ی ۳"], [4, "جزوه‌ی ۴"], [5, "جزوه‌ی ۵"], [6, "جزوه‌ی ۶"], [7, "جزوه‌ی ۷"], [8, "جزوه‌ی ۸"], [9, "جزوه‌ی ۹"], [10, "جزوه‌ی ۱۰"], [11, "جزوه‌ی ۱۱"], [12, "جزوه‌ی ۱۲"], [13, "جزوه‌ی ۱۳"], [14, "جزوه‌ی ۱۴"], [15, "جزوه‌ی ۱۵"], [16, "جزوه‌ی ۱۶"], [17, "جزوه‌ی ۱۷"], [18, "جزوه‌ی ۱۸"], [19, "جزوه‌ی ۱۹"], [20, "جزوه‌ی ۲۰"]];/*END*/
+window.BOOK=[[1,'گروه چیست؟'],[2,'مثال‌های مهم گروه'],[3,'خاصیت‌های مقدماتی گروه'],[4,'زیرگروه‌ها'],[5,'گروه‌های دوری'],[6,'شاخص و قضیه‌ی لاگرانژ'],[7,'گروه‌های خارج‌قسمتی'],[8,'همریختی‌ها'],[9,'حاصل‌ضرب مستقیم']];
 function render(root){ if(window.renderMathInElement) renderMathInElement(root||document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false,ignoredTags:['script','noscript','style','textarea','pre','code']}); }
 window.ALG={render,
  // Cayley table: els = labels array, op(i,j)->index ; opts.e = identity index
@@ -60,6 +51,8 @@ document.addEventListener('DOMContentLoaded',()=>{
   const d=document.createElement('div');d.className='done-toggle';const k='alg-done-'+sn;const b=document.createElement('button');b.className='btn';const up=()=>b.textContent=localStorage.getItem(k)?'✓ این جلسه را خوانده‌ام':'این جلسه را تمام کردم';up();b.onclick=()=>{localStorage.getItem(k)?localStorage.removeItem(k):localStorage.setItem(k,'1');up()};d.appendChild(b);
   document.querySelector('main').append(d,f);}
  document.querySelectorAll('.sess[data-n]').forEach(a=>{if(localStorage.getItem('alg-done-'+a.dataset.n)){const c=document.createElement('span');c.className='chk';c.textContent='✓';a.appendChild(c)}});
+ const bk=+document.body.dataset.book||0;
+ if(bk){const B=window.BOOK;const top=document.createElement('div');top.className='topbar';top.innerHTML=`<a href="../index.html">🏠 فهرست درس</a><span>درس‌نامه‌ی کتاب · فصل ${fa(bk)} از ${fa(B.length)}</span>`;document.querySelector('main').prepend(top);const f=document.createElement('div');f.className='navfoot';const pv=B[bk-2],nx=B[bk];f.innerHTML=(pv?`<a href="chapter-0${pv[0]}.html">→ فصل ${fa(pv[0])}: ${pv[1]}</a>`:'<span></span>')+(nx?`<a href="chapter-0${nx[0]}.html">فصل ${fa(nx[0])}: ${nx[1]} ←</a>`:'<span></span>');document.querySelector('main').append(f);}
  if(window.PAGE_INIT)try{window.PAGE_INIT()}catch(e){console.error(e)}
  render();
 });
