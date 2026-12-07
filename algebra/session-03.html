@@ -630,7 +630,7 @@ $$x^2ax=c^{-4}c^3c^{-2}=c^{-3}=(c^3)^{-1}=a^{-1}.$$
 <p>فرض کنید $G$ یک نیم‌گروه متناهی باشد. ثابت کنید عضوی مانند $e\in G$ هست که $e^2=e$ (یعنی $G$ عضو خودتوان دارد).</p>
 <p class="hint">💡 ایده: توان‌های یک عضو $a$ نمی‌توانند همه متمایز باشند؛ پس از جایی به بعد دوره‌ای می‌شوند. یک توانِ «مضرب دوره» را بردار.</p>
 <details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
-<div class="step">عضوی مانند $a\in G$ بردارید ($G$ ناتهی است). توان‌های $a,a^2,a^3,\dots$ همه در $G$ هستند و $G$ متناهی است، پس $i<j$ طبیعی هستند که $a^i=a^j$. قرار دهید $p=j-i\ge 1$؛ پس $a^i=a^{i+p}$.</div>
+<div class="step">عضوی مانند $a\in G$ بردارید ($G$ ناتهی است). توان‌های $a,a^2,a^3,\dots$ همه در $G$ هستند و $G$ متناهی است، پس $i\lt j$ طبیعی هستند که $a^i=a^j$. قرار دهید $p=j-i\ge 1$؛ پس $a^i=a^{i+p}$.</div>
 <div class="step">برای هر $m\ge i$: با ضرب دو طرف در $a^{m-i}$ (اگر $m>i$) داریم $a^m=a^{m+p}$. با تکرار، $a^m=a^{m+tp}$ برای هر $t\ge 0$ و هر $m\ge i$.</div>
 <div class="step">قرار دهید $m=ip$. چون $p\ge 1$، $m\ge i$. با $t=i$:
 $$a^{ip}=a^{ip+ip}=a^{2ip}=(a^{ip})^2.$$
@@ -933,7 +933,7 @@ window.PAGE_INIT=function(){
       ALG.cayley(left,renamed?F:L0,opZ,{e:0,sym:renamed?'·':'+'});
       // U(5) in order 1,2,4,3 : element index k represents 2^k mod 5
       ALG.cayley(right,F,(i,j)=>(i+j)%4,{e:0,sym:'·'});
-      tt.textContent=renamed?'Z4 after renaming [k] → 2^k (mod 5)':'Z4 with +';
+      tt.textContent=renamed?'ℤ₄ پس از تغییر نام (هر [k] شد 2^k)':'ℤ₄ با جمع';
       out.textContent=renamed?'f([0])=1, f([1])=2, f([2])=4, f([3])=3 : the two tables are now identical, so Z4 ≅ U(5).':'Press the button to rename every entry [k] as 2^k mod 5.';
     }
     btn.onclick=()=>{renamed=!renamed;draw();};
