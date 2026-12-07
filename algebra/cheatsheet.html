@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>برگه‌ی خلاصه · تعریف‌ها و قضیه‌های جزوه · جبر</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css"><link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/katex/katex.min.js"></script><script defer src="assets/katex/auto-render.min.js"></script><script defer src="assets/app.js"></script>
+<style>
+.cs-sec h2{font-size:1.2em;margin:1.6em 0 .5em}
+.cs-sec h2 .go{margin-inline-start:auto;font-size:.65em;text-decoration:none}
+.cs{background:var(--paper);border-radius:10px;padding:6px 14px;margin:.4em 0;border-inline-start:4px solid var(--line);line-height:1.95;overflow-wrap:anywhere;box-shadow:var(--shadow)}
+.cs.def{border-color:var(--sky)} .cs.def>b{color:var(--sky)}
+.cs.thm{border-color:var(--accent);background:linear-gradient(0deg,var(--paper),var(--accent-soft))} .cs.thm>b{color:var(--accent)}
+.cs.prop{border-color:var(--teal)} .cs.prop>b{color:var(--teal)}
+.cs.cor,.cs.lem{border-color:var(--green)} .cs.cor>b,.cs.lem>b{color:var(--green)}
+.cs.note{border-color:var(--amber)} .cs.note>b{color:var(--amber)}
+.legend{display:flex;flex-wrap:wrap;gap:8px;font-size:.85em}
+.legend span{border-radius:999px;padding:0 10px;background:var(--paper);border-inline-start:4px solid}
+.jump{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}
+.jump a{text-decoration:none;background:var(--paper);border-radius:8px;padding:0 9px;font-size:.85em}
+@media print{body{font-size:12px;background:#fff}.cs{box-shadow:none;break-inside:avoid;padding:2px 8px}.hero{background:none;padding:0}.jump,.topbar,.go{display:none}}
+</style>
+</head>
+<body>
+<main>
+<div class="topbar"><a href="index.html">🏠 فهرست جلسه‌ها</a><span>برگه‌ی خلاصه</span></div>
+<section class="hero">
+  <div class="kicker">مبانی جبر · دکتر پورنکی</div>
+  <h1>برگه‌ی خلاصه: همه‌ی تعریف‌ها و قضیه‌های جزوه</h1>
+  <p class="lead">همه‌ی تعریف‌ها، گزاره‌ها، قضیه‌ها، نتیجه‌ها و لم‌های جزوه‌ی ۲۰ جلسه، به ترتیب کلاس و <b>بدون اثبات</b> (۲۳۰ مورد). هرجا جزوه اشتباه تایپی یا شرط جاافتاده داشت، صورت درست آمده و با «(اصلاح‌شده)» علامت خورده. برای اثبات‌ها، روی «جلسه ←» کنار هر عنوان بزن. برای چاپ: Ctrl+P.</p>
+  <div class="legend"><span style="border-color:var(--sky)">تعریف</span><span style="border-color:var(--accent)">قضیه</span><span style="border-color:var(--teal)">گزاره</span><span style="border-color:var(--green)">نتیجه / لم</span><span style="border-color:var(--amber)">نکته</span></div>
+  <div class="jump">جلسه: <a href="#s1">۱</a><a href="#s2">۲</a><a href="#s3">۳</a><a href="#s4">۴</a><a href="#s5">۵</a><a href="#s6">۶</a><a href="#s7">۷</a><a href="#s8">۸</a><a href="#s9">۹</a><a href="#s10">۱۰</a><a href="#s11">۱۱</a><a href="#s12">۱۲</a><a href="#s13">۱۳</a><a href="#s14">۱۴</a><a href="#s15">۱۵</a><a href="#s16">۱۶</a><a href="#s17">۱۷</a><a href="#s18">۱۸</a><a href="#s19">۱۹</a><a href="#s20">۲۰</a></div>
+</section>
+<section id="s1" class="cs-sec"><h2><span class="num">۱</span> عمل دوتایی، نیم‌گروه، تکوار و وارون <a class="go" href="session-01.html">جلسه ←</a></h2>
+<div class="cs def"><b>تعریف (عمل).</b> اگر $S$ مجموعه‌ای ناتهی باشد، یک عمل (دوتایی) روی $S$ تابعی به صورت $f:S\times S\to S$ است (گوییم $S$ تحت این عمل بسته است). به‌جای $f(a,b)$ می‌نویسیم $a\cdot b$، $a\ast b$ یا $ab$؛ و مجموعه را همراه عملش با $(S,\cdot)$ نشان می‌دهیم.</div>
+<div class="cs def"><b>تعریف (نیم‌گروه).</b> مجموعه‌ی ناتهی $S$ همراه عمل $\cdot$ نیم‌گروه است هرگاه عمل شرکت‌پذیر باشد: $\forall a,b,c\in S:\ (a\cdot b)\cdot c=a\cdot(b\cdot c)$.</div>
+<div class="cs def"><b>تعریف (همانی چپ و راست).</b> در نیم‌گروه $(S,\cdot)$، $e\in S$ همانی چپ (عضو خنثی چپ) است هرگاه $\forall x\in S:\ e\cdot x=x$؛ همانی راست مشابهاً: $\forall x\in S:\ x\cdot f=x$.</div>
+<div class="cs note"><b>نکته.</b> یک نیم‌گروه ممکن است همانی چپ نداشته باشد یا چندین همانی چپ داشته باشد؛ و ممکن است همانی چپ داشته باشد ولی همانی راست نه (و برعکس).</div>
+<div class="cs def"><b>تعریف (عضو خنثی).</b> $e\in S$ عضو خنثی (همانی) است هرگاه هم همانی چپ و هم همانی راست باشد: $\forall x\in S:\ e\cdot x=x\cdot e=x$.</div>
+<div class="cs def"><b>تعریف (تکوار).</b> نیم‌گروه $(S,\cdot)$ تکوار (monoid) است هرگاه عضو خنثی داشته باشد.</div>
+<div class="cs prop"><b>گزاره.</b> عضو خنثیِ یک نیم‌گروه، در صورت وجود، یکتاست.</div>
+<div class="cs def"><b>تعریف (وارون چپ و راست).</b> در تکوار $(S,\cdot)$ با همانی $e$، وارون چپ $a\in S$ عنصری $b\in S$ است با $b\cdot a=e$؛ وارون راست $a$ عنصری $c\in S$ است با $a\cdot c=e$.</div>
+<div class="cs prop"><b>گزاره.</b> در یک تکوار، اگر $b$ وارون چپ و $c$ وارون راست $a$ باشند، آن‌گاه $b=c$.</div>
+<div class="cs def"><b>تعریف (وارون‌پذیر).</b> عنصر $a$ در تکوار $(S,\cdot)$ وارون‌پذیر است هرگاه هم وارون چپ و هم وارون راست داشته باشد. این وارون یکتا را $a^{-1}$ می‌نامیم: $a\cdot a^{-1}=a^{-1}\cdot a=e$ (اگر عمل جمع باشد، $-a$).</div>
+<div class="cs prop"><b>گزاره.</b> در تکوار $(S,\cdot)$ اگر $a,b$ وارون‌پذیر باشند، $a\cdot b$ نیز وارون‌پذیر است و $(a\cdot b)^{-1}=b^{-1}\cdot a^{-1}$.</div>
+<div class="cs prop"><b>گزاره.</b> در یک تکوار، اگر $b$ وارون‌پذیر و $a$ وارون‌ناپذیر باشد، آن‌گاه $a\cdot b$ وارون‌ناپذیر است.</div>
+</section>
+<section id="s2" class="cs-sec"><h2><span class="num">۲</span> تعریف گروه و نمونه‌های مهم آن <a class="go" href="session-02.html">جلسه ←</a></h2>
+<div class="cs def"><b>تعریف (گروه).</b> مجموعه‌ی ناتهی $G$ با عمل $\cdot$ گروه است هرگاه: (۱) $\forall a,b,c\in G:\ (a\cdot b)\cdot c=a\cdot(b\cdot c)$؛ (۲) $\exists e\in G\ \forall a\in G:\ e\cdot a=a\cdot e=a$؛ (۳) $\forall a\in G\ \exists b\in G:\ a\cdot b=b\cdot a=e$.</div>
+<div class="cs def"><b>تعریف (مرتبه‌ی گروه).</b> مرتبه‌ی گروه $G$ تعداد اعضای آن است و با $|G|$ یا $O(G)$ نشان داده می‌شود.</div>
+<div class="cs def"><b>تعریف (آبلی).</b> عمل $(S,\cdot)$ جابه‌جایی یا آبلی است هرگاه $\forall a,b\in S:\ a\cdot b=b\cdot a$. گروه با عمل جابه‌جایی را آبلی و در غیر این صورت ناآبلی می‌نامیم.</div>
+<div class="cs def"><b>تعریف (گروه خطی عام).</b> $GL_n(\mathbb{R})=\{A\in M_n(\mathbb{R})\mid |A|\neq0\}$ با ضرب ماتریسی؛ گروهی ناآبلی (برای $n\geq2$) با همانی $I_n$.</div>
+<div class="cs def"><b>تعریف (گروه خطی خاص).</b> $SL_n(\mathbb{R})=\{A\in M_n(\mathbb{R})\mid |A|=1\}$ با ضرب ماتریسی؛ یک گروه است.</div>
+<div class="cs def"><b>تعریف ($\mathbb{Z}_n$).</b> $\mathbb{Z}_n=\{0,1,\dots,n-1\}$ با جمع به پیمانه‌ی $n$؛ گروهی آبلی از مرتبه‌ی $n$ با خنثی $0$ و وارون $a$ برابر $n-a$.</div>
+<div class="cs def"><b>تعریف ($U(n)$).</b> $U(n)=\{a\in\mathbb{Z}_n\mid (a,n)=1\}$ با ضرب به پیمانه‌ی $n$؛ گروهی آبلی از مرتبه‌ی $\varphi(n)$ با خنثی $1$؛ اگر $ax+ny=1$ آن‌گاه $a^{-1}=\bar x$ (باقی‌مانده‌ی $x$ بر $n$).</div>
+<div class="cs def"><b>تعریف (تابع فی اویلر).</b> $\varphi(n)=\big|\{x\in\mathbb{Z}\mid 1\leq x\leq n,\ (x,n)=1\}\big|$.</div>
+<div class="cs prop"><b>گزاره (ویژگی‌های $\varphi$).</b> (۱) $\varphi(1)=\varphi(2)=1$؛ (۲) برای $p$ اول: $\varphi(p)=p-1$ و $\varphi(p^k)=p^k-p^{k-1}$؛ (۳) اگر $n=p_1^{\alpha_1}\cdots p_k^{\alpha_k}$ آن‌گاه $\varphi(n)=p_1^{\alpha_1-1}(p_1-1)\cdots p_k^{\alpha_k-1}(p_k-1)=n\prod_i\big(1-\frac1{p_i}\big)$؛ (۴) اگر $(m,n)=1$ آن‌گاه $\varphi(mn)=\varphi(m)\varphi(n)$؛ (۵) اگر $n\geq3$، $\varphi(n)$ زوج است؛ (۶) $\sum_{d\mid n}\varphi(d)=n$.</div>
+<div class="cs thm"><b>قضیه (اویلر و فرما).</b> اگر $(a,n)=1$ آن‌گاه $a^{\varphi(n)}\equiv1\pmod n$. به‌ویژه برای $p$ اول و $p\nmid a$: $a^{p-1}\equiv1\pmod p$.</div>
+<div class="cs def"><b>تعریف (گروه کلاین).</b> $K_4=V=\{e,a,b,c\}$ با $a^2=b^2=c^2=e$ و $ab=ba=c$، $bc=cb=a$، $ac=ca=b$؛ گروهی آبلی از مرتبه‌ی $4$ که وارون هر عضو خودش است.</div>
+<div class="cs prop"><b>گزاره.</b> نیم‌گروه $(G,\cdot)$ گروه است اگر و تنها اگر: (۱) $\exists e\in G\ \forall x\in G:\ e\cdot x=x$؛ و (۲) $\forall x\in G\ \exists y\in G:\ y\cdot x=e$.</div>
+</section>
+<section id="s3" class="cs-sec"><h2><span class="num">۳</span> توان در گروه، کواترنیون، گروه جایگشت‌ها، محک‌های گروه بودن و زیرگروه <a class="go" href="session-03.html">جلسه ←</a></h2>
+<div class="cs def"><b>تعریف (ضرب $n$تایی).</b> در نیم‌گروه $S$ برای $a_1,\dots,a_n\in S$: $a_1a_2a_3:=(a_1a_2)a_3$ و برای $n\gt3$: $a_1\cdots a_{n-1}a_n:=(a_1\cdots a_{n-1})a_n$.</div>
+<div class="cs def"><b>تعریف (توان).</b> در گروه $G$ با خنثی $e$ و $a\in G$: برای $n\in\mathbb{N}$، $a^n=a\cdot a\cdots a$ ($n$ بار)؛ $a^0=e$؛ و برای $-n\in\mathbb{N}$، $a^n=a^{-1}\cdots a^{-1}$ ($-n$ بار). در نماد جمعی: $na$.</div>
+<div class="cs prop"><b>گزاره (قوانین توان).</b> برای هر $a\in G$ و $m,n\in\mathbb{Z}$: $a^na^m=a^{n+m}$ و $(a^n)^m=a^{nm}$.</div>
+<div class="cs def"><b>تعریف (گروه کواترنیون).</b> $Q_8=\{\pm1,\pm i,\pm j,\pm k\}$ با $i^2=j^2=k^2=-1$، $1$ خنثی، علامت‌ها مثل اعداد حقیقی ضرب می‌شوند، و $ij=k,\ ji=-k$، $jk=i,\ kj=-i$، $ki=j,\ ik=-j$. (تعریف دقیق: ماتریس‌های $\pm E,\pm I,\pm J,\pm K$ با $E=\begin{bmatrix}1&amp;0\\0&amp;1\end{bmatrix}$، $I=\begin{bmatrix}i&amp;0\\0&amp;-i\end{bmatrix}$، $J=\begin{bmatrix}0&amp;1\\-1&amp;0\end{bmatrix}$، $K=\begin{bmatrix}0&amp;i\\i&amp;0\end{bmatrix}$ با ضرب ماتریسی.) گروهی ناآبلی از مرتبه‌ی $8$.</div>
+<div class="cs def"><b>تعریف (گروه جایگشت‌ها).</b> برای مجموعه‌ی ناتهی $X$: $S(X)=\{f:X\to X\mid f \text{ bijective}\}$ با عمل ترکیب توابع؛ هر عضو آن یک جایگشت $X$ است.</div>
+<div class="cs prop"><b>گزاره.</b> $(S(X),\circ)$ گروه است و اگر $X$ متناهی باشد $|S(X)|=|X|!$. برای $|X|\leq2$ آبلی و برای $|X|\geq3$ ناآبلی است.</div>
+<div class="cs note"><b>نکته.</b> هر گروه $2$ عضوی آبلی است.</div>
+<div class="cs prop"><b>محک ۱.</b> نیم‌گروهی که همانی چپ $e$ دارد و هر عضوش وارون چپ (نسبت به $e$) دارد، گروه است (گزاره‌ی جلسه‌ی ۲؛ همین با «راست» در هر دو شرط نیز درست است).</div>
+<div class="cs thm"><b>قضیه (محک ۲).</b> نیم‌گروه $S$ گروه است اگر و تنها اگر برای هر $a,b\in S$ هر دو معادله‌ی $ax=b$ و $ya=b$ در $S$ جواب داشته باشند.</div>
+<div class="cs note"><b>نکته (قوانین حذف).</b> در هر گروه $G$: $ac=ab\Rightarrow c=b$ و $ca=ba\Rightarrow c=b$.</div>
+<div class="cs thm"><b>قضیه (محک ۳).</b> نیم‌گروه متناهی $S$ گروه است اگر و تنها اگر هر دو قانون حذف (چپ و راست) در $S$ برقرار باشند. (متناهی بودن لازم است: $(\mathbb{N},+)$؛ هر دو قانون حذف هم لازم‌اند.)</div>
+<div class="cs def"><b>تعریف (زیرگروه).</b> اگر $G$ گروه و $H\subseteq G$، $H$ زیرگروه $G$ است ($H\leq G$) هرگاه $H$ با همان عمل $G$ گروه باشد. $H$ سره است ($H\lt G$) هرگاه $H\neq G$؛ و بدیهی است هرگاه $H=G$ یا $H=\{e\}$.</div>
+</section>
+<section id="s4" class="cs-sec"><h2><span class="num">۴</span> محک‌های زیرگروه، اشتراک و اجتماع، و ضرب HK <a class="go" href="session-04.html">جلسه ←</a></h2>
+<div class="cs thm"><b>قضیه (محک زیرگروه).</b> اگر $G$ گروه و $H\subseteq G$، شرایط زیر معادل‌اند: (۱) $H\leq G$؛ (۲) $H\neq\varnothing$ و $\forall a,b\in H:\ ab\in H,\ a^{-1}\in H$؛ (۳) $H\neq\varnothing$ و $\forall a,b\in H:\ ab^{-1}\in H$.</div>
+<div class="cs thm"><b>قضیه (محک متناهی).</b> اگر $G$ گروه و $H$ زیرمجموعه‌ای متناهی از $G$ باشد، $H\leq G$ اگر و تنها اگر $H\neq\varnothing$ و $\forall a,b\in H:\ ab\in H$.</div>
+<div class="cs prop"><b>گزاره.</b> اگر $H,K\leq G$ آن‌گاه $H\cap K\leq G$.</div>
+<div class="cs prop"><b>گزاره.</b> اگر $H,K\leq G$ و $H\cup K\leq G$، آن‌گاه $H\subseteq K$ یا $K\subseteq H$.</div>
+<div class="cs prop"><b>گزاره.</b> اگر $H_1\subseteq H_2\subseteq H_3\subseteq\cdots$ زیرگروه‌های $G$ باشند، آن‌گاه $\bigcup_{i=1}^{\infty}H_i\leq G$.</div>
+<div class="cs def"><b>تعریف (ضرب زیرمجموعه‌ها).</b> برای $A,B\subseteq G$: $AB=\{ab\mid a\in A,\ b\in B\}$؛ و $aB=\{ab\mid b\in B\}$.</div>
+<div class="cs thm"><b>قضیه.</b> اگر $H,K\leq G$، آن‌گاه $HK\leq G$ اگر و تنها اگر $HK=KH$.</div>
+<div class="cs prop"><b>گزاره.</b> اگر $H,K\leq G$ متناهی باشند، $|HK|=|KH|=\dfrac{|H|\,|K|}{|H\cap K|}$. (اصلاح‌شده: فرض متناهی بودن)</div>
+</section>
+<section id="s5" class="cs-sec"><h2><span class="num">۵</span> مرکز، مرکزساز و زیرگروه تولیدشده <a class="go" href="session-05.html">جلسه ←</a></h2>
+<div class="cs def"><b>تعریف (مرکز).</b> مرکز گروه $G$: $Z(G)=\{a\in G\mid \forall x\in G,\ ax=xa\}$.</div>
+<div class="cs def"><b>تعریف (مرکزساز).</b> برای $a\in G$: $C(a)=C_G(a)=\{x\in G\mid ax=xa\}$.</div>
+<div class="cs prop"><b>گزاره.</b> برای هر گروه $G$: (الف) $Z(G)\leq G$؛ (ب) برای هر $a\in G$، $C(a)\leq G$.</div>
+<div class="cs note"><b>نکته.</b> (۱) $G$ آبلی است $\iff Z(G)=G$؛ (۲) $a\in Z(G)\iff C_G(a)=G$؛ (۳) $\bigcap_{a\in G}C(a)=Z(G)$.</div>
+<div class="cs def"><b>تعریف (زیرگروه تولیدشده).</b> برای $S\subseteq G$: $\langle S\rangle=\bigcap_{S\subseteq H\leq G}H$ (اشتراک همه‌ی زیرگروه‌های شامل $S$).</div>
+<div class="cs prop"><b>گزاره.</b> $\langle S\rangle$ کوچک‌ترین زیرگروه $G$ شامل $S$ است: $\langle S\rangle\leq G$، $S\subseteq\langle S\rangle$، و اگر $S\subseteq K\leq G$ آن‌گاه $\langle S\rangle\subseteq K$. همچنین $\langle G\rangle=G$ و $\langle\varnothing\rangle=\{e\}$.</div>
+<div class="cs def"><b>تعریف (مولد، متناهی‌مولد، دوری).</b> اگر $\langle S\rangle=G$، $S$ مجموعه‌ی مولد $G$ است. $G$ متناهی‌مولد (با تولید متناهی) است هرگاه مجموعه‌ی مولد متناهی داشته باشد؛ و دوری است هرگاه مجموعه‌ی مولد تک‌عضوی داشته باشد. برای $S=\{a_1,\dots,a_m\}$ می‌نویسیم $\langle a_1,\dots,a_m\rangle$.</div>
+<div class="cs note"><b>نکته.</b> هر گروه دوری و هر گروه متناهی، متناهی‌مولد است.</div>
+<div class="cs thm"><b>قضیه.</b> اگر $G$ گروه و $\varnothing\neq S\subseteq G$، آن‌گاه $\langle S\rangle=\{a_1a_2\cdots a_n\mid n\in\mathbb{N},\ a_i\in S \text{ or } a_i^{-1}\in S\}$.</div>
+<div class="cs cor"><b>نتیجه.</b> اگر $G$ آبلی باشد: $\langle S\rangle=\{a_1^{n_1}\cdots a_m^{n_m}\mid m\in\mathbb{N},\ a_i\in S,\ n_i\in\mathbb{Z}\}$. در نماد جمعی: $\langle S\rangle=\{a_1+\cdots+a_n\mid a_i\in S \text{ or } -a_i\in S\}$، و اگر جمعی و آبلی باشد: $\langle S\rangle=\{n_1a_1+\cdots+n_ma_m\mid m\in\mathbb{N},\ n_i\in\mathbb{Z},\ a_i\in S\}$.</div>
+<div class="cs note"><b>نکته.</b> $\mathbb{Z}=\langle1\rangle=\langle-1\rangle$ و $\mathbb{Z}_n=\langle1\rangle$ دوری‌اند؛ $(\mathbb{R},+)$ متناهی‌مولد نیست (ناشماراست).</div>
+<div class="cs prop"><b>گزاره.</b> $(\mathbb{Q},+)$ متناهی‌مولد نیست.</div>
+</section>
+<section id="s6" class="cs-sec"><h2><span class="num">۶</span> حاصل‌ضرب مستقیم خارجی و مرتبه‌ی عضو <a class="go" href="session-06.html">جلسه ←</a></h2>
+<div class="cs def"><b>تعریف (حاصل‌ضرب مستقیم خارجی).</b> برای خانواده‌ی ناتهی گروه‌های $\{G_i\}_{i\in I}$، $\prod_{i\in I}G_i$ مجموعه‌ی همه‌ی $\{g_i\}_{i\in I}$ با $g_i\in G_i$ است با عمل مؤلفه‌به‌مؤلفه $\{g_i\}\cdot\{h_i\}=\{g_ih_i\}$؛ این یک گروه است با خنثی $\{e_i\}_{i\in I}$ و $\{g_i\}^{-1}=\{g_i^{-1}\}$. برای $I=\{1,\dots,n\}$ می‌نویسیم $G_1\times\cdots\times G_n$.</div>
+<div class="cs def"><b>تعریف (مرتبه‌ی عضو).</b> برای $a\in G$، $O(a)$ (یا $|a|$) کوچک‌ترین $n\in\mathbb{N}$ با $a^n=e$ است؛ اگر چنین $n$ای نباشد، $O(a)=+\infty$.</div>
+<div class="cs prop"><b>گزاره.</b> برای هر $a,b,x,y\in G$: $O(a^{-1})=O(a)$، $O(aba^{-1})=O(b)$ و $O(yx)=O(xy)$.</div>
+<div class="cs thm"><b>قضیه.</b> اگر $a\in G$: (الف) اگر $O(a)\lt\infty$، برای هر $n\in\mathbb{Z}$: $O(a)\mid n\iff a^n=e$؛ (ب) اگر $O(a)=n$: $a^i=a^j\iff n\mid i-j$، و $\langle a\rangle=\{e,a,\dots,a^{n-1}\}$ با اعضای متمایز؛ (ج) اگر $O(a)=\infty$: $a^i=a^j\iff i=j$، و $\langle a\rangle=\{a^k\mid k\in\mathbb{Z}\}$ با توان‌های متمایز؛ (د) $|\langle a\rangle|=O(a)$.</div>
+<div class="cs thm"><b>قضیه.</b> اگر $O(a)=n$، $k\in\mathbb{Z}$ و $d=(n,k)$، آن‌گاه $\langle a^k\rangle=\langle a^d\rangle$ و $O(a^k)=\dfrac{n}{d}$.</div>
+<div class="cs cor"><b>نتیجه.</b> برای $a\in G$ و $0\neq k\in\mathbb{Z}$: $O(a)\lt\infty\iff O(a^k)\lt\infty$؛ و اگر $O(a)=n$ آن‌گاه $O(a^k)=\dfrac{n}{(k,n)}$. (اصلاح‌شده: $k\neq0$)</div>
+<div class="cs note"><b>نکته.</b> اگر $G$ متناهی باشد، مرتبه‌ی همه‌ی عناصرش متناهی است؛ عکس آن درست نیست: در $\prod_{i\in\mathbb{N}}\mathbb{Z}_2$ همه‌ی مرتبه‌ها متناهی‌اند.</div>
+</section>
+<section id="s7" class="cs-sec"><h2><span class="num">۷</span> همریختی‌ها: هسته، تصویر و ویژگی‌های پایه <a class="go" href="session-07.html">جلسه ←</a></h2>
+<div class="cs def"><b>تعریف (همریختی).</b> اگر $(G,\cdot)$ و $(H,\ast)$ گروه باشند، همریختی نگاشتی $\varphi:G\to H$ است با $\forall a,b\in G:\ \varphi(a\cdot b)=\varphi(a)\ast\varphi(b)$.</div>
+<div class="cs def"><b>تعریف (انواع همریختی).</b> همریختی $\varphi:G\to H$ اگر یک‌به‌یک باشد تک‌ریختی (مونومورفیسم)، اگر پوشا باشد بروریختی (اپی‌مورفیسم)، و اگر یک‌به‌یک و پوشا باشد یک‌ریختی (ایزومورفیسم) است. اگر $G=H$، درون‌ریختی (اندومورفیسم)؛ و اگر $G=H$ و $\varphi$ یک‌به‌یک و پوشا باشد، خودریختی (اتومورفیسم) است.</div>
+<div class="cs def"><b>تعریف (تصویر).</b> برای $S\subseteq G$: $\varphi(S)=\{\varphi(x)\mid x\in S\}$؛ $\varphi(G)$ را تصویر $\varphi$ می‌نامیم و با $\operatorname{Im}\varphi$ نشان می‌دهیم.</div>
+<div class="cs def"><b>تعریف (تصویر وارون، هسته).</b> برای $T\subseteq H$: $\varphi^{-1}(T)=\{x\in G\mid\varphi(x)\in T\}$؛ و $\ker\varphi=\varphi^{-1}(\{e_H\})=\{x\in G\mid\varphi(x)=e_H\}$.</div>
+<div class="cs thm"><b>قضیه (خواص همریختی‌ها).</b> اگر $\varphi:G\to H$ همریختی و $e,e'$ همانی‌های $G,H$ باشند: (الف) $\varphi(e)=e'$؛ (ب) برای هر $a\in G$ و $n\in\mathbb{Z}$: $(\varphi(a))^n=\varphi(a^n)$، به‌ویژه $\varphi(a^{-1})=(\varphi(a))^{-1}$؛ (ج) برای هر $a\in G$ با مرتبه‌ی متناهی: $O(\varphi(a))\mid O(a)$؛ (د) $\varphi(Z(G))\subseteq Z(\varphi(G))$.</div>
+<div class="cs thm"><b>قضیه.</b> اگر $\varphi:G\to H$ همریختی باشد: (الف) $\ker\varphi\leq G$ و $\operatorname{Im}\varphi\leq H$؛ (ب) برای هر $a,b\in G$: $a\ker\varphi=b\ker\varphi\iff\varphi(a)=\varphi(b)$؛ (ج) اگر $\varphi(a)=h$ آن‌گاه $a\ker\varphi=\varphi^{-1}(\{h\})$.</div>
+</section>
+<section id="s8" class="cs-sec"><h2><span class="num">۸</span> یکریختی گروه‌ها و قضیه‌ی اساسی گروه‌های دوری <a class="go" href="session-08.html">جلسه ←</a></h2>
+<div class="cs cor"><b>نتیجه.</b> همریختی $\varphi:G\to H$ تک‌ریختی (یک‌به‌یک) است اگر و تنها اگر $\ker\varphi=\{e\}$.</div>
+<div class="cs note"><b>نکته.</b> اگر $\varphi:G\to H$ یکریختی باشد، $\varphi^{-1}:H\to G$ نیز یکریختی است؛ یکریختی رابطه‌ای هم‌ارزی (بازتابی، تقارنی، متعدی) است.</div>
+<div class="cs thm"><b>قضیه (خواص یکریختی).</b> اگر $\varphi:G\to H$ یکریختی باشد: (الف) برای هر $a\in G$: $O(\varphi(a))=O(a)$؛ (ب) اگر $G$ متناهی باشد، برای هر $k\in\mathbb{N}$ تعداد عناصر از مرتبه‌ی $k$ در $G$ و $H$ برابر است؛ (ج) برای $g\in G$ و $k\in\mathbb{N}$، تعداد جواب‌های $x^k=g$ در $G$ با تعداد جواب‌های $x^k=\varphi(g)$ در $H$ برابر است؛ (د) $\varphi(Z(G))=Z(H)$.</div>
+<div class="cs prop"><b>گزاره.</b> اگر $\varphi$ یکریختی باشد: $ab=ba\iff\varphi(a)\varphi(b)=\varphi(b)\varphi(a)$. (پس گروه یکریخت با گروه آبلی، آبلی است.)</div>
+<div class="cs def"><b>تعریف (یکریخت).</b> اگر یکریختی‌ای از $G$ به $H$ موجود باشد، $G$ با $H$ یکریخت است: $G\cong H$.</div>
+<div class="cs note"><b>نکته.</b> $K_4\not\cong U(10)$؛ $S(X)\not\cong\mathbb{Z}_6$ برای $|X|=3$؛ $(\mathbb{R}^*,\cdot)\not\cong(\mathbb{R},+)$؛ $(\mathbb{R},+)\cong(\mathbb{R}^+,\cdot)$ با $x\mapsto e^x$؛ $(\mathbb{Q},+)\not\cong(\mathbb{Q}^+,\cdot)$ (اصلاح‌شده). هر گروه دوری آبلی است.</div>
+<div class="cs thm"><b>قضیه (اساسی گروه‌های دوری).</b> اگر $G=\langle a\rangle$ دوری باشد: (الف) هر زیرگروه $G$ دوری است؛ (ب) اگر $|G|=n$، برای هر $H\leq G$: $|H|\mid n$؛ (ج) اگر $|G|=n$ و $d\in\mathbb{N}$ با $d\mid n$، زیرگروه یکتای $H\leq G$ با $|H|=d$ وجود دارد و $H=\langle a^{n/d}\rangle$.</div>
+<div class="cs prop"><b>گزاره.</b> اگر $G=\langle a\rangle$ از مرتبه‌ی $n$ باشد، $G=\langle a^j\rangle\iff(j,n)=1$.</div>
+<div class="cs thm"><b>قضیه.</b> اگر $G=\langle a\rangle$ از مرتبه‌ی $n$ باشد و $d\in\mathbb{N}$، $d\mid n$، آن‌گاه $G$ دقیقاً $\varphi(d)$ عضو از مرتبه‌ی $d$ دارد (همان مولدهای $\langle a^{n/d}\rangle$).</div>
+<div class="cs cor"><b>نتیجه.</b> برای هر $n\in\mathbb{N}$: $n=\sum_{d\mid n}\varphi(d)$.</div>
+<div class="cs thm"><b>قضیه (لاگرانژ).</b> اگر $G$ گروهی متناهی و $H\leq G$، آن‌گاه $|H|\,\big|\,|G|$.</div>
+<div class="cs cor"><b>نتیجه.</b> اگر $|G|=n$ متناهی باشد، برای هر $a\in G$: $O(a)\mid n$.</div>
+<div class="cs cor"><b>نتیجه.</b> در هر گروه متناهی، تعداد عناصر از مرتبه‌ی $d$ مضربی از $\varphi(d)$ است. (اصلاح‌شده: فرض متناهی بودن)</div>
+</section>
+<section id="s9" class="cs-sec"><h2><span class="num">۹</span> هم‌دسته‌ها و قضیه‌ی لاگرانژ <a class="go" href="session-09.html">جلسه ←</a></h2>
+<div class="cs thm"><b>قضیه.</b> هر گروه دوری یا با $\mathbb{Z}$ یکریخت است یا با $\mathbb{Z}_n$ (برای یک $n\in\mathbb{N}$): اگر $G=\langle a\rangle$ نامتناهی باشد $G\cong\mathbb{Z}$ (با $i\mapsto a^i$) و اگر $|G|=n$، $G\cong\mathbb{Z}_n$.</div>
+<div class="cs def"><b>تعریف (هم‌دسته‌ی چپ).</b> برای $H\leq G$ و $a\in G$: $aH=\{ah\mid h\in H\}$ هم‌دسته‌ی چپ $H$ در $G$ با نماینده‌ی $a$ است (نماینده لزوماً یکتا نیست)؛ در نماد جمعی $a+H$.</div>
+<div class="cs thm"><b>قضیه (خواص هم‌دسته‌ها).</b> اگر $H\leq G$ و $a,b\in G$: (الف) $a\in H\iff aH=H$؛ (ب) $aH=bH\iff a^{-1}b\in H$؛ (ج) همواره $aH\cap bH=\varnothing$ یا $aH=bH$؛ (د) $|aH|=|bH|$؛ (ه) $a\in H\iff aH\leq G$.</div>
+<div class="cs def"><b>تعریف ($G/H$).</b> $G/H=\{aH\mid a\in G\}$، مجموعه‌ی همه‌ی هم‌دسته‌های چپ $H$ در $G$.</div>
+<div class="cs note"><b>نکته.</b> هم‌دسته‌های چپ $H$، گروه $G$ را افراز می‌کنند ($g\in gH$).</div>
+<div class="cs thm"><b>قضیه (لاگرانژ).</b> اگر $G$ متناهی و $H\leq G$، آن‌گاه $|H|\,\big|\,|G|$ (اگر $G/H=\{a_1H,\dots,a_tH\}$ آن‌گاه $|G|=t|H|$).</div>
+<div class="cs cor"><b>نتیجه.</b> اگر $|G|=n$ و $a\in G$: $O(a)\mid n$ و $a^n=e$.</div>
+<div class="cs cor"><b>نتیجه.</b> اگر $p$ اول و $|G|=p$، آن‌گاه $G$ دوری و لذا آبلی است.</div>
+<div class="cs note"><b>نکته.</b> اگر همه‌ی عناصر $G$ در $x^2=e$ صدق کنند، $G$ آبلی است.</div>
+<div class="cs thm"><b>قضیه.</b> هر گروه از مرتبه‌ی حداکثر $5$ آبلی است.</div>
+<div class="cs def"><b>تعریف (هم‌دسته‌ی راست).</b> برای $H\leq G$ و $a\in G$: $Ha=\{ha\mid h\in H\}$؛ مجموعه‌ی هم‌دسته‌های راست $H$ در $G$ را با $H\backslash G$ نشان می‌دهیم. داریم $Ha=Hb\iff ab^{-1}\in H$.</div>
+<div class="cs note"><b>نکته (قرارداد).</b> منظور از «هم‌دسته»، هم‌دسته‌ی چپ است.</div>
+<div class="cs prop"><b>گزاره.</b> رابطه‌ی $a\sim b\iff a^{-1}b\in H$ یک رابطه‌ی هم‌ارزی روی $G$ است و کلاس هم‌ارزی $[a]$ همان $aH$ است.</div>
+</section>
+<section id="s10" class="cs-sec"><h2><span class="num">۱۰</span> شاخص، قضیه‌ی پوانکاره و زیرگروه‌های نرمال <a class="go" href="session-10.html">جلسه ←</a></h2>
+<div class="cs prop"><b>گزاره.</b> اگر $H\leq G$، تعداد هم‌دسته‌های چپ و راست $H$ در $G$ برابر است: $|G/H|=|H\backslash G|$ (با تناظر $aH\mapsto Ha^{-1}$).</div>
+<div class="cs def"><b>تعریف (شاخص).</b> برای $H\leq G$، شاخص $H$ در $G$، یعنی $[G:H]$، تعداد هم‌دسته‌های چپ (یا راست) $H$ در $G$ است. همواره $|G|=|H|\,[G:H]$؛ و اگر $G$ متناهی باشد $[G:H]=\dfrac{|G|}{|H|}$.</div>
+<div class="cs note"><b>نکته.</b> $[G:G]=1$ و $[G:\{e\}]=|G|$.</div>
+<div class="cs thm"><b>قضیه (برج).</b> اگر $K\leq H\leq G$، آن‌گاه $[G:K]=[G:H]\,[H:K]$.</div>
+<div class="cs thm"><b>قضیه (اویلر).</b> اگر $m,a\in\mathbb{N}$ و $(a,m)=1$، آن‌گاه $a^{\varphi(m)}\equiv1\pmod m$.</div>
+<div class="cs thm"><b>قضیه (کوچک فرما).</b> اگر $p$ اول باشد و $p\nmid a$، آن‌گاه $a^{p-1}\equiv1\pmod p$.</div>
+<div class="cs thm"><b>قضیه.</b> اگر $H,K\leq G$، آن‌گاه $[H:H\cap K]\leq[G:K]$؛ به‌علاوه اگر $[G:K]\lt\infty$، تساوی برقرار است اگر و تنها اگر $G=HK$.</div>
+<div class="cs thm"><b>قضیه (پوانکاره).</b> اگر $H,K\leq G$ با شاخص متناهی باشند، آن‌گاه $[G:H\cap K]\leq[G:H]\,[G:K]$. (اصلاح‌شده: فرض شاخص متناهی)</div>
+<div class="cs note"><b>نکته (مزدوج).</b> اگر $H\leq G$ و $x\in G$، آن‌گاه $xHx^{-1}=\{xhx^{-1}\mid h\in H\}\leq G$ (مزدوج $H$).</div>
+<div class="cs def"><b>تعریف (زیرگروه نرمال).</b> زیرگروه $N$ از $G$ نرمال است ($N\trianglelefteq G$) هرگاه $\forall x\in G:\ xNx^{-1}\subseteq N$.</div>
+<div class="cs note"><b>نکته.</b> زیرگروه‌های بدیهی $\{e\}$ و $G$ نرمال‌اند؛ همواره $Z(G)\trianglelefteq G$؛ و $SL_n(\mathbb{R})\trianglelefteq GL_n(\mathbb{R})$.</div>
+<div class="cs prop"><b>گزاره.</b> اگر $H\leq G$ و $[G:H]=2$، آن‌گاه $H\trianglelefteq G$.</div>
+<div class="cs note"><b>نکته.</b> اگر $G$ آبلی باشد، هر زیرگروه آن نرمال است؛ عکس برقرار نیست: $Q_8$ ناآبلی است ولی همه‌ی زیرگروه‌هایش نرمال‌اند.</div>
+</section>
+
+<section id="s11" class="cs-sec"><h2><span class="num">۱۱</span> گروه خارج‌قسمتی، نرمال‌ساز و کلاس تزویج <a class="go" href="session-11.html">جلسه ←</a></h2>
+<div class="cs thm"><b>قضیه (شرط‌های معادل نرمال بودن).</b> برای $N\le G$ این‌ها معادل‌اند: (الف) $N\trianglelefteq G$؛ (ب) $\forall x\in G:\ xNx^{-1}=N$؛ (ج) $\forall x\in G:\ xN=Nx$؛ (د) $\forall x,y\in G:\ xNyN=xyN$.</div>
+<div class="cs note"><b>نکته.</b> اگر $H\le G$ آنگاه $HH=H$؛ و برای $A\subseteq G$: $AH=H\iff A\subseteq H$.</div>
+<div class="cs def"><b>تعریف ($G/N$).</b> اگر $N\trianglelefteq G$، هم‌مجموعه‌های چپ و راست $N$ یکی‌اند و $G/N=\{xN\mid x\in G\}$.</div>
+<div class="cs note"><b>نکته.</b> اگر $N\trianglelefteq G$ و $H\le G$، آنگاه $NH=HN\le G$.</div>
+<div class="cs note"><b>نکته.</b> اگر $N,N'\trianglelefteq G$، آنگاه $NN'\trianglelefteq G$.</div>
+<div class="cs note"><b>نکته.</b> اگر $N\trianglelefteq G$ و $H\le G$، آنگاه $H\cap N\trianglelefteq H$.</div>
+<div class="cs note"><b>نکته.</b> اگر $N,N'\trianglelefteq G$ و $N\cap N'=\{e\}$، آنگاه $\forall a\in N,\ b\in N':\ ab=ba$.</div>
+<div class="cs thm"><b>قضیه (گروه خارج‌قسمتی).</b> اگر $N\trianglelefteq G$: (الف) $G/N$ با عمل $(xN)(yN)=xyN$ گروه است (<b>گروه خارج‌قسمتی</b>)؛ (ب) $\Phi:G\to G/N$، $\Phi(x)=xN$ همریختی پوشاست و $\ker\Phi=N$ (<b>همریختی طبیعی</b>).</div>
+<div class="cs thm"><b>قضیه.</b> اگر $G/Z(G)$ دوری باشد، آنگاه $G$ آبلی است (و برعکس، اگر $G$ آبلی باشد $G/Z(G)$ بدیهی است).</div>
+<div class="cs prop"><b>گزاره.</b> اگر $N\trianglelefteq G$ و $[G:N]=m$، آنگاه $\forall x\in G:\ x^m\in N$.</div>
+<div class="cs def"><b>تعریف (نرمال‌ساز).</b> برای $\emptyset\ne S\subseteq G$: $N_G(S)=N(S):=\{x\in G\mid xSx^{-1}=S\}$.</div>
+<div class="cs note"><b>نکته.</b> اگر $H\trianglelefteq G$ آنگاه $N(H)=G$.</div>
+<div class="cs thm"><b>قضیه.</b> برای $\emptyset\ne S\subseteq G$: (الف) $N(S)\le G$؛ (ب) اگر $H\le G$، آنگاه $N(H)$ بزرگ‌ترین زیرگروه $G$ است که $H$ در آن نرمال است: $H\trianglelefteq N(H)$ و اگر $H\trianglelefteq K\le G$ آنگاه $K\subseteq N(H)$.</div>
+<div class="cs def"><b>تعریف (مرکزساز).</b> $N(a):=N(\{a\})=C(a)=\{x\in G\mid xa=ax\}$؛ پس $C(a)\le G$.</div>
+<div class="cs def"><b>تعریف (مزدوج).</b> $xax^{-1}$ را یک مزدوج $a$ می‌نامیم.</div>
+<div class="cs prop"><b>گزاره.</b> رابطه‌ی $a\sim b\iff\exists x\in G:\ xax^{-1}=b$ روی $G$ هم‌ارزی است.</div>
+<div class="cs def"><b>تعریف (کلاس تزویج).</b> کلاس هم‌ارزی $a$: $cl(a)=\{xax^{-1}\mid x\in G\}$.</div>
+<div class="cs prop"><b>گزاره.</b> اگر $a\in G$ (و $[G:C(a)]$ متناهی)، آنگاه $|cl(a)|=[G:C(a)]$.</div>
+<div class="cs prop"><b>گزاره (اصلاح‌شده).</b> (۱) $C(a)=G\iff a\in Z(G)$؛ (۲) $cl(a)=\{a\}\iff a\in Z(G)$.</div>
+</section>
+<section id="s12" class="cs-sec"><h2><span class="num">۱۲</span> معادله‌ی رده‌ای، p-گروه‌ها، زیرگروه جابه‌جاگر و قضیه‌ی اول یک‌ریختی <a class="go" href="session-12.html">جلسه ←</a></h2>
+<div class="cs thm"><b>معادله‌ی رده‌ای.</b> اگر $G$ متناهی و $T_0$ شامل دقیقاً یک نماینده از هر کلاس تزویجِ دست‌کم دوعضوی باشد: $|G|=|Z(G)|+\sum_{a\in T_0}[G:C(a)]$.</div>
+<div class="cs thm"><b>قضیه (p-گروه‌ها).</b> اگر $|G|=p^n$، $p$ اول و $n\ge 1$: (الف) $Z(G)\ne\{e\}$؛ (ب) اگر $\{e\}\ne N\trianglelefteq G$ آنگاه $N\cap Z(G)\ne\{e\}$.</div>
+<div class="cs lem"><b>لم.</b> اگر $N\trianglelefteq G$ آنگاه برای هر $a\in G$: یا $N\cap cl(a)=\emptyset$ یا $cl(a)\subseteq N$.</div>
+<div class="cs thm"><b>قضیه.</b> اگر $p$ اول و $|G|=p^2$، آنگاه $G$ آبلی است.</div>
+<div class="cs def"><b>تعریف (جابه‌جاگر).</b> برای $x,y\in G$: $[x,y]:=xyx^{-1}y^{-1}$.</div>
+<div class="cs note"><b>نکته.</b> $[x,y]^{-1}=[y,x]$ و $g[x,y]g^{-1}=[gxg^{-1},gyg^{-1}]$.</div>
+<div class="cs def"><b>تعریف (زیرگروه مشتق).</b> $G'=\langle [x,y]\mid x,y\in G\rangle$؛ هر عضو $G'$ حاصل‌ضرب تعدادی متناهی جابه‌جاگر است.</div>
+<div class="cs prop"><b>گزاره.</b> معادل‌اند: (الف) $G$ آبلی است؛ (ب) $\forall x,y\in G:\ [x,y]=e$؛ (ج) $G'=\{e\}$.</div>
+<div class="cs note"><b>نکته.</b> $(GL_n(\mathbb R))'\subseteq SL_n(\mathbb R)$ (زیرا $\det[A,B]=1$).</div>
+<div class="cs note"><b>نکته.</b> $(G\times H)'=G'\times H'$.</div>
+<div class="cs thm"><b>قضیه.</b> (الف) $G'\trianglelefteq G$؛ (ب) $G/G'$ آبلی است؛ (ج) اگر $H\trianglelefteq G$ و $G/H$ آبلی، آنگاه $G'\le H$؛ (د) اگر $G'\le H\le G$، آنگاه $H\trianglelefteq G$ و $G/H$ آبلی است.</div>
+<div class="cs cor"><b>نتیجه.</b> $G'$ کوچک‌ترین زیرگروه نرمال $G$ است که خارج‌قسمتش آبلی است.</div>
+<div class="cs thm"><b>قضیه (اول یکریختی).</b> اگر $\varphi:G\to H$ همریختی باشد، آنگاه $\ker\varphi\trianglelefteq G$ و $G/\ker\varphi\cong\operatorname{Im}\varphi$؛ به‌ویژه اگر $\varphi$ پوشا باشد، $G/\ker\varphi\cong H$.</div>
+<div class="cs note"><b>نکته.</b> $\operatorname{Im}\varphi$ لزوماً در $H$ نرمال نیست.</div>
+</section>
+<section id="s13" class="cs-sec"><h2><span class="num">۱۳</span> قضیه‌های دوم و سوم یکریختی، خودریختی‌ها و قضیه‌ی کوشی <a class="go" href="session-13.html">جلسه ←</a></h2>
+<div class="cs note"><b>نکته.</b> $GL_n(\mathbb R)/SL_n(\mathbb R)\cong\mathbb R^{*}$ (از $\varphi(A)=\det A$ و قضیه‌ی اول یکریختی).</div>
+<div class="cs thm"><b>قضیه (دوم یکریختی).</b> اگر $H\le G$ و $N\trianglelefteq G$، آنگاه $H\cap N\trianglelefteq H$ و $NH/N\cong H/(H\cap N)$.</div>
+<div class="cs note"><b>نکته.</b> برای $m,n\in\mathbb N$: $(m,n)\mathbb Z/m\mathbb Z\cong n\mathbb Z/[m,n]\mathbb Z$ (با $(m,n)$ ب.م.م و $[m,n]$ ک.م.م).</div>
+<div class="cs thm"><b>قضیه (سوم یکریختی).</b> اگر $H,K\trianglelefteq G$ و $K\subseteq H$، آنگاه $H/K\trianglelefteq G/K$ و $\dfrac{G/K}{H/K}\cong G/H$.</div>
+<div class="cs def"><b>تعریف (خودریختی).</b> یکریختی $\varphi:G\to G$ را خودریختی گوییم؛ خودریختی‌ها با ترکیب، گروه $\operatorname{Aut}(G)$ را می‌سازند (عضو همانی $id$، وارون $\varphi^{-1}$).</div>
+<div class="cs note"><b>نکته.</b> $\operatorname{Aut}(\mathbb Z_3)=\{id,f\}\cong\mathbb Z_2$ با $f(x)=2x$.</div>
+<div class="cs def"><b>تعریف (خودریختی داخلی).</b> برای $a\in G$، $\varphi_a:G\to G$، $\varphi_a(x)=axa^{-1}$ خودریختی است (القاشده توسط $a$)؛ $\operatorname{Inn}(G)=\{\varphi_a\mid a\in G\}$.</div>
+<div class="cs note"><b>نکته.</b> اگر $G$ آبلی باشد، $\varphi_a=id$.</div>
+<div class="cs thm"><b>قضیه.</b> (الف) $\operatorname{Inn}(G)\trianglelefteq\operatorname{Aut}(G)$؛ (ب) $\operatorname{Inn}(G)\cong G/Z(G)$.</div>
+<div class="cs note"><b>نکته.</b> $\varphi_a\varphi_b=\varphi_{ab}$، $\varphi_{a^{-1}}=(\varphi_a)^{-1}$، و برای $f\in\operatorname{Aut}(G)$: $f\varphi_a f^{-1}=\varphi_{f(a)}$.</div>
+<div class="cs lem"><b>لم.</b> اگر $G$ متناهی، $N\trianglelefteq G$ و $G/N$ عضوی از مرتبه‌ی $m$ داشته باشد، آنگاه $G$ هم عضوی از مرتبه‌ی $m$ دارد.</div>
+<div class="cs thm"><b>قضیه (کوشی برای گروه‌های آبلی).</b> اگر $G$ آبلی متناهی و $p$ اول با $p\mid |G|$، آنگاه $G$ عضوی از مرتبه‌ی $p$ دارد.</div>
+</section>
+<section id="s14" class="cs-sec"><h2><span class="num">۱۴</span> قضیه‌ی کوشی، قضیه‌ی تناظر، قضیه‌ی N/C و گروه‌های متقارن <a class="go" href="session-14.html">جلسه ←</a></h2>
+<div class="cs thm"><b>قضیه (کوشی).</b> اگر $G$ متناهی، $p$ اول و $p\mid |G|$، آنگاه $G$ عضوی از مرتبه‌ی $p$ دارد.</div>
+<div class="cs thm"><b>قضیه (تناظر).</b> فرض کنیم $\varphi:G\to H$ همریختی است. (الف) $K\le G\Rightarrow\varphi(K)\le H$؛ (ب) $L\le H\Rightarrow\varphi^{-1}(L)\le G$؛ (ج) اگر $\varphi$ پوشا و $K\trianglelefteq G$، آنگاه $\varphi(K)\trianglelefteq H$؛ (د) $L\trianglelefteq H\Rightarrow\varphi^{-1}(L)\trianglelefteq G$؛ (هـ) اگر $\varphi$ پوشا باشد، $K\mapsto\varphi(K)$ تناظری یک‌به‌یک بین زیرگروه‌های $G$ شامل $\ker\varphi$ و زیرگروه‌های $H$ است (وارونش $L\mapsto\varphi^{-1}(L)$)؛ همچنین بین زیرگروه‌های نرمالِ شامل $\ker\varphi$ و زیرگروه‌های نرمال $H$.</div>
+<div class="cs cor"><b>نتیجه.</b> اگر $G\cong H$، بین زیرگروه‌های $G$ و $H$ تناظر یک‌به‌یک برقرار است.</div>
+<div class="cs cor"><b>نتیجه.</b> اگر $N\trianglelefteq G$ و $K\le G/N$، آنگاه $H\le G$ یکتایی با $N\subseteq H$ و $K=H/N$ وجود دارد؛ به‌ویژه $K\trianglelefteq G/N\iff H\trianglelefteq G$.</div>
+<div class="cs def"><b>تعریف (مرکزساز مجموعه).</b> برای $\emptyset\ne S\subseteq G$: $C(S)=\{x\in G\mid \forall t\in S:\ xt=tx\}$.</div>
+<div class="cs note"><b>نکته (اصلاح‌شده).</b> $C(\{a\})=C(a)=N(a)$، $C(G)=Z(G)$، و $Z(G)\subseteq C(S)$.</div>
+<div class="cs prop"><b>گزاره.</b> برای $\emptyset\ne S\subseteq G$: (الف) $C(S)\le G$؛ (ب) $C(S)\subseteq N(S)$.</div>
+<div class="cs def"><b>تعریف (نشاندن).</b> $A\hookrightarrow B$ یعنی همریختی یک‌به‌یک $f:A\to B$ هست؛ یعنی $A$ با زیرگروهی از $B$ یکریخت است.</div>
+<div class="cs thm"><b>قضیه ($N/C$).</b> اگر $H\le G$، آنگاه $N(H)/C(H)\hookrightarrow\operatorname{Aut}(H)$؛ به‌ویژه اگر $G$ متناهی باشد، $\dfrac{|N(H)|}{|C(H)|}\ \Big|\ |\operatorname{Aut}(H)|$.</div>
+<div class="cs def"><b>تعریف (گروه متقارن).</b> برای مجموعه‌ی ناتهی $X$، جایگشت‌های $X$ (دوسویی‌های $X\to X$) با ترکیب، گروه متقارن $S_X$ را می‌سازند؛ هر زیرگروه $S_X$ یک <b>گروه جایگشتی</b> است.</div>
+<div class="cs thm"><b>قضیه.</b> اگر $X$ و $Y$ هم‌توان باشند ($X\approx Y$)، آنگاه $S_X\cong S_Y$؛ و برعکس.</div>
+</section>
+<section id="s15" class="cs-sec"><h2><span class="num">۱۵</span> جلسه‌ی لغوشده (کلاس تشکیل نشد) <a class="go" href="session-15.html">جلسه ←</a></h2>
+<div class="cs note"><b>نکته.</b> کلاس این جلسه تشکیل نشد؛ مطلب تازه‌ای ندارد.</div>
+</section>
+<section id="s16" class="cs-sec"><h2><span class="num">۱۶</span> جایگشت‌ها، دورها، گروه‌های مرتبه‌ی ۶ و قضیه‌ی کیلی <a class="go" href="session-16.html">جلسه ←</a></h2>
+<div class="cs def"><b>تعریف ($S_n$).</b> $S_X$ برای $X=\{1,\dots,n\}$ را $S_n$ (گروه متقارن درجه‌ی $n$) می‌نامیم؛ هر $\sigma\in S_n$ یک <b>جایگشت</b> است و هر $H\le S_n$ یک گروه جایگشتی. نماد دوسطری: $\sigma=\begin{pmatrix}1&amp;\cdots&amp;n\\ \sigma(1)&amp;\cdots&amp;\sigma(n)\end{pmatrix}$.</div>
+<div class="cs def"><b>تعریف (دور).</b> $\sigma\in S_n$ دوری به طول $k$ است اگر $x_1,\dots,x_k$ متمایز باشند با $\sigma(x_i)=x_{i+1}$ ($i\lt k$)، $\sigma(x_k)=x_1$ و $\sigma(y)=y$ برای سایر $y$؛ نماد $(x_1\ x_2\ \cdots\ x_k)$. دور به طول ۲ را <b>ترانهش</b> می‌نامیم؛ $(i)=e$.</div>
+<div class="cs prop"><b>گزاره.</b> مرتبه‌ی هر دور به طول $k$ در $S_n$ برابر $k$ است؛ و $\sigma^{-1}=\sigma^{k-1}$.</div>
+<div class="cs prop"><b>گزاره.</b> اگر $n\ge 3$، آنگاه $Z(S_n)=\{e\}$.</div>
+<div class="cs note"><b>نکته ($S_3$).</b> $S_3=\langle\sigma,\tau\rangle$ با $\sigma=(1\,2\,3)$، $\tau=(2\,3)$ و روابط $\sigma^3=\tau^2=e$، $\tau\sigma=\sigma^2\tau$؛ $S_3=\{e,\sigma,\sigma^2,\tau,\sigma\tau,\sigma^2\tau\}$.</div>
+<div class="cs thm"><b>قضیه.</b> هر گروه ۶عضوی با $\mathbb Z_6$ یا با $S_3$ یکریخت است.</div>
+<div class="cs thm"><b>قضیه (کیلی).</b> هر گروه $G$ با یک گروه جایگشتی یکریخت است: $G\hookrightarrow S_G$ (از طریق $a\mapsto T_a$، $T_a(x)=ax$).</div>
+<div class="cs def"><b>تعریف (دورهای مجزا).</b> $(a_1\cdots a_m)$ و $(b_1\cdots b_\ell)$ مجزا هستند اگر $\forall i,j:\ a_i\ne b_j$.</div>
+<div class="cs prop"><b>گزاره.</b> دورهای مجزا جابه‌جا می‌شوند: $(a_1\cdots a_m)(b_1\cdots b_\ell)=(b_1\cdots b_\ell)(a_1\cdots a_m)$.</div>
+</section>
+<section id="s17" class="cs-sec"><h2><span class="num">۱۷</span> تجزیه‌ی دوری، تزویج در Sₙ و گروه‌های دووجهی <a class="go" href="session-17.html">جلسه ←</a></h2>
+<div class="cs thm"><b>قضیه (تجزیه‌ی دوری).</b> هر $\sigma\in S_n$ حاصل‌ضرب دورهای دوبه‌دو مجزاست، و این تجزیه صرف‌نظر از ترتیب دورها و افزودن/کاستن دورهای به طول ۱ یکتاست.</div>
+<div class="cs def"><b>تعریف (ساختمان دوری).</b> اگر $\sigma=\alpha_1\cdots\alpha_t$ تجزیه‌ی دوری با دورهای به طول ۱ نیز باشد و طول‌ها $n_1\le\cdots\le n_t$، آنگاه $n=n_1+\cdots+n_t$ و $(n_1,\dots,n_t)$ را ساختمان دوری $\sigma$ می‌نامیم.</div>
+<div class="cs thm"><b>قضیه (تزویج در $S_n$).</b> $\sigma,\tau\in S_n$ مزدوج‌اند ($\exists\alpha\in S_n:\ \tau=\alpha\sigma\alpha^{-1}$) اگر و تنها اگر ساختمان دوری یکسان داشته باشند. (اگر $\sigma=(i_1\cdots i_k)\cdots$ آنگاه $\alpha\sigma\alpha^{-1}=(\alpha(i_1)\cdots\alpha(i_k))\cdots$.)</div>
+<div class="cs cor"><b>نتیجه.</b> تعداد کلاس‌های تزویج $S_n$ برابر تعداد افرازهای طبیعی $n$ است ($n=n_1+\cdots+n_t$، $n_i\in\mathbb N$، $n_1\le\cdots\le n_t$).</div>
+<div class="cs def"><b>تعریف (تقارن).</b> برای مجموعه‌ی $X$ از نقاط صفحه، جایگشت $\sigma:X\to X$ تقارن است اگر $\forall a,b\in X:\ d(a,b)=d(\sigma(a),\sigma(b))$؛ مجموعه‌ی تقارن‌ها $T_X$.</div>
+<div class="cs prop"><b>گزاره.</b> $T_X\le S_X$.</div>
+<div class="cs def"><b>تعریف (گروه دووجهی).</b> گروه تقارن‌های $n$ضلعی منتظم با رأس‌های $1,\dots,n$ ($n\ge 3$) را گروه دووجهی $D_n$ می‌نامیم؛ $D_n\le S_n$.</div>
+<div class="cs prop"><b>گزاره.</b> $|D_n|=2n$؛ $D_n$ گروه‌هایی ناآبلی از مرتبه‌ی زوج‌اند.</div>
+<div class="cs cor"><b>نتیجه.</b> $D_3=S_3$.</div>
+<div class="cs note"><b>نکته.</b> $D_4\not\cong Q_8$؛ $D_4$ و $Q_8$ تنها گروه‌های ناآبلی ۸عضوی‌اند.</div>
+<div class="cs note"><b>نکته (اعضای $D_n$).</b> با $\sigma=(1\,2\,\cdots\,n)$ (دوران $2\pi/n$) و $\tau_i$ = انعکاسی که $1$ را به $i$ می‌برد: $D_n=\{e,\sigma,\dots,\sigma^{n-1},\tau_1,\dots,\tau_n\}$ و $\sigma^i\tau_1=\tau_{i+1}$.</div>
+<div class="cs thm"><b>قضیه.</b> $D_n=\langle\sigma,\tau\rangle$ که $\sigma^n=e$، $\tau^2=e$، $\tau\sigma=\sigma^{-1}\tau$.</div>
+<div class="cs note"><b>نکته.</b> $\tau\sigma^k=\sigma^{-k}\tau$.</div>
+</section>
+<section id="s18" class="cs-sec"><h2><span class="num">۱۸</span> مرکز Dₙ، زوجیت جایگشت‌ها و گروه متناوب Aₙ <a class="go" href="session-18.html">جلسه ←</a></h2>
+<div class="cs thm"><b>قضیه (مرکز $D_n$).</b> برای $n\ge 3$: اگر $n$ زوج باشد $Z(D_n)=\{e,\sigma^{n/2}\}$ و اگر $n$ فرد باشد $Z(D_n)=\{e\}$.</div>
+<div class="cs note"><b>نکته (نمادگذاری).</b> گروه دووجهی $2n$عضوی را در جزوه $D_n$ و در بعضی کتاب‌ها $D_{2n}$ می‌نامند.</div>
+<div class="cs thm"><b>قضیه.</b> هر $\sigma\in S_n$ را می‌توان به صورت حاصل‌ضرب ترانهش‌ها نوشت؛ مثلاً $(a_1\,a_2\cdots a_m)=(a_1\,a_m)(a_1\,a_{m-1})\cdots(a_1\,a_2)$. (این نگارش یکتا نیست و ترانهش‌ها لزوماً مجزا نیستند.)</div>
+<div class="cs thm"><b>قضیه.</b> اگر $\sigma\in S_n$ هم ضرب $r$ ترانهش و هم ضرب $s$ ترانهش باشد، آنگاه $r\equiv s\pmod 2$.</div>
+<div class="cs def"><b>تعریف.</b> $P:=\prod_{i\lt j}(x_i-x_j)$ و برای $\alpha\in S_n$: $\alpha(P)=\prod_{i\lt j}(x_{\alpha(i)}-x_{\alpha(j)})$.</div>
+<div class="cs lem"><b>لم.</b> اگر $\alpha=(k\ l)$ ترانهش باشد ($k\lt l$)، آنگاه $\alpha(P)=-P$.</div>
+<div class="cs def"><b>تعریف (جایگشت زوج و فرد).</b> جایگشت فرد/زوج، جایگشتی است که ضرب تعداد فرد/زوجی ترانهش باشد ($e=(1\,2)(1\,2)$ زوج است).</div>
+<div class="cs note"><b>نکته.</b> دور به طول $k$ زوج است اگر و تنها اگر $k$ فرد باشد.</div>
+<div class="cs def"><b>تعریف (گروه متناوب).</b> جایگشت‌های زوج $S_n$ گروهی می‌سازند به نام گروه متناوب درجه‌ی $n$، $A_n$.</div>
+<div class="cs prop"><b>گزاره.</b> $\varepsilon:S_n\to\{\pm 1\}$ (زوج $\mapsto 1$، فرد $\mapsto -1$) همریختی است، برای $n\ge 2$ پوشاست و $\ker\varepsilon=A_n$.</div>
+<div class="cs cor"><b>نتیجه.</b> $A_n\trianglelefteq S_n$، $S_n/A_n\cong\{\pm1\}$، $[S_n:A_n]=2$ و $|A_n|=\dfrac{n!}{2}$ ($n\ge 2$).</div>
+<div class="cs note"><b>نکته.</b> $S_3\cong D_3$ و $D_2$ همان گروه کلاین است.</div>
+<div class="cs note"><b>نکته.</b> $A_1=A_2=\{e\}$، $A_3=\{e,\sigma,\sigma^2\}\cong\mathbb Z_3$؛ $A_4=\{e,\alpha,\beta,\gamma,\delta,\alpha^2,\beta^2,\gamma^2,\delta^2,a,b,c\}$ با $\alpha=(1\,2\,3)$، $\beta=(1\,3\,4)$، $\gamma=(1\,4\,2)$، $\delta=(2\,4\,3)$، $a=(1\,2)(3\,4)$، $b=(1\,4)(2\,3)$، $c=(1\,3)(2\,4)$.</div>
+<div class="cs prop"><b>گزاره (کلاس‌های تزویج $A_4$).</b> دقیقاً چهار کلاس: $\{e\}$، $\{\alpha,\beta,\gamma,\delta\}$، $\{\alpha^2,\beta^2,\gamma^2,\delta^2\}$، $\{a,b,c\}$.</div>
+<div class="cs note"><b>نکته.</b> هم‌ساختمانی دوری فقط در $S_n$ تزویج را تضمین می‌کند، نه در $A_n$: $\alpha$ و $\alpha^2$ در $S_4$ مزدوج‌اند ولی در $A_4$ نه.</div>
+<div class="cs prop"><b>گزاره.</b> $N=\{e,a,b,c\}\cong K_4$ و تنها زیرگروه نرمال سره‌ی نابدیهی $A_4$ است.</div>
+<div class="cs prop"><b>گزاره.</b> $A_4$ ($|A_4|=12$) زیرگروهی از مرتبه‌ی ۶ ندارد؛ پس عکس قضیه‌ی لاگرانژ در حالت کلی درست نیست (برای $p$ اول، طبق کوشی درست است).</div>
+</section>
+<section id="s19" class="cs-sec"><h2><span class="num">۱۹</span> گروه متناوب Aₙ، گروه‌های ساده و ضرب مستقیم داخلی <a class="go" href="session-19.html">جلسه ←</a></h2>
+<div class="cs note"><b>نکته.</b> نرمال بودن متعدی نیست: $\{e,a\}\trianglelefteq N=\{e,a,b,c\}\trianglelefteq A_4$ ولی $\{e,a\}\ntrianglelefteq A_4$.</div>
+<div class="cs prop"><b>گزاره.</b> برای $n\ge 4$: $Z(A_n)=\{e\}$.</div>
+<div class="cs thm"><b>قضیه.</b> برای $n\ge 3$، $A_n$ توسط ۳-دورها تولید می‌شود: $A_n=\langle (a\,b\,c)\mid a,b,c\in\{1,\dots,n\},\ a\ne b\ne c\ne a\rangle$.</div>
+<div class="cs thm"><b>قضیه.</b> $S_n'=A_n$.</div>
+<div class="cs def"><b>تعریف (گروه ساده).</b> $G$ ساده است اگر زیرگروه نرمال نابدیهی (غیر از $\{e\}$ و $G$) نداشته باشد.</div>
+<div class="cs note"><b>نکته.</b> اگر $G$ ساده باشد: اگر $G$ آبلی باشد آنگاه $G=\{e\}$ یا $G\cong\mathbb Z_p$ ($p$ اول)؛ اگر $G$ متناهیِ ناآبلی باشد، $|G|$ زوج است (فایت–تامپسون، بدون اثبات).</div>
+<div class="cs thm"><b>قضیه (بدون اثبات).</b> برای $n\ge 5$، $A_n$ ساده است.</div>
+<div class="cs thm"><b>قضیه.</b> برای $n\ge 5$: $A_n'=A_n$.</div>
+<div class="cs cor"><b>نتیجه.</b> با $G^{(1)}=G'$ و $G^{(m+1)}=(G^{(m)})'$: برای $n\ge 5$ و هر $m\ge 1$، $S_n^{(m)}=A_n$. (برای $n=4$: $S_4'=A_4$، $S_4''=N$، $S_4^{(3)}=\{e\}$.)</div>
+<div class="cs thm"><b>قضیه (اصلاح‌شده).</b> برای $n\ge 5$، $A_n$ تنها زیرگروه نرمال نابدیهی $S_n$ است: $N\trianglelefteq S_n\Rightarrow N\in\{\{e\},A_n,S_n\}$.</div>
+<div class="cs lem"><b>لم.</b> اگر $N\trianglelefteq G$ و $N\cap G'=\{e\}$، آنگاه $N\subseteq Z(G)$.</div>
+<div class="cs thm"><b>قضیه (معادل‌های ضرب مستقیم داخلی).</b> برای $H_1,\dots,H_n\le G$ و $H:=H_1\cdots H_n$ معادل‌اند: (الف) $\varphi:H_1\times\cdots\times H_n\to H$، $(x_1,\dots,x_n)\mapsto x_1\cdots x_n$ یکریختی است؛ (ب) $\forall i:\ H_i\trianglelefteq H$ و هر $x\in H$ به‌طور یکتا به صورت $x_1\cdots x_n$ ($x_i\in H_i$) نوشته می‌شود؛ (ج) $\forall i:\ H_i\trianglelefteq H$ و از $e=x_1\cdots x_n$ ($x_i\in H_i$) نتیجه شود $\forall i:\ x_i=e$؛ (د) $\forall i:\ H_i\trianglelefteq H$ و $H_i\cap(H_1\cdots H_{i-1}H_{i+1}\cdots H_n)=\{e\}$.</div>
+</section>
+<section id="s20" class="cs-sec"><h2><span class="num">۲۰</span> ضرب مستقیم داخلی و قضیه‌ی اساسی گروه‌های آبلی متناهی‌مولد <a class="go" href="session-20.html">جلسه ←</a></h2>
+<div class="cs thm"><b>قضیه (معادل‌های ضرب مستقیم داخلی).</b> برای $H_1,\dots,H_n\le G$ و $H=H_1\cdots H_n$ معادل‌اند: (الف) $\varphi(x_1,\dots,x_n)=x_1\cdots x_n$ یکریختی $H_1\times\cdots\times H_n\to H$ است؛ (ب) $\forall i:\ H_i\trianglelefteq H$ و نمایش $x=x_1\cdots x_n$ ($x_i\in H_i$) یکتاست؛ (ج) $\forall i:\ H_i\trianglelefteq H$ و $e=x_1\cdots x_n\Rightarrow\forall i:\ x_i=e$؛ (د) $\forall i:\ H_i\trianglelefteq H$ و $H_i\cap(H_1\cdots\widehat{H_i}\cdots H_n)=\{e\}$.</div>
+<div class="cs lem"><b>لم.</b> اگر $H,K\trianglelefteq G$ و $H\cap K=\{e\}$، آنگاه $\forall h\in H,\ k\in K:\ hk=kh$؛ پس $HK=KH$.</div>
+<div class="cs def"><b>تعریف (ضرب مستقیم داخلی).</b> اگر $H_1,\dots,H_n\le G$ در یکی (و لذا همه‌ی) شرط‌های قضیه صدق کنند، $H=H_1\cdots H_n$ را حاصل‌ضرب مستقیم داخلی $H_i$ها می‌نامیم؛ در این صورت $H\cong H_1\times\cdots\times H_n$.</div>
+<div class="cs prop"><b>گزاره.</b> اگر $|G|=pq$ ($p,q$ اول متمایز) و $H,K\trianglelefteq G$ با $|H|=p$، $|K|=q$، آنگاه $G\cong H\times K$ و $G$ دوری است.</div>
+<div class="cs thm"><b>قضیه.</b> برای $m,n\in\mathbb N$: $\mathbb Z_{mn}\cong\mathbb Z_m\times\mathbb Z_n\iff(m,n)=1$.</div>
+<div class="cs thm"><b>قضیه (کلی‌تر).</b> اگر $G$ دوری از مرتبه‌ی $mn$ و $(m,n)=1$، آنگاه زیرگروه‌های $H,K$ با $|H|=m$، $|K|=n$ هستند و $G\cong H\times K$ (ضرب مستقیم داخلی). مثلاً $\mathbb Z_{mn}=m\mathbb Z_{mn}\oplus n\mathbb Z_{mn}$.</div>
+<div class="cs def"><b>تعریف (خالی از مربع).</b> $n$ خالی از مربع است اگر $n=p_1\cdots p_k$ با $p_i$های اول متمایز.</div>
+<div class="cs thm"><b>قضیه.</b> هر گروه آبلی از مرتبه‌ی خالی از مربع $n=p_1\cdots p_k$ دوری است: $G\cong\mathbb Z_{p_1}\times\cdots\times\mathbb Z_{p_k}\cong\mathbb Z_{p_1\cdots p_k}$.</div>
+<div class="cs thm"><b>قضیه (اساسی گروه‌های آبلی با تولید متناهی).</b> اگر $G$ آبلی با تولید متناهی باشد، آنگاه یا $G\cong\mathbb Z^m$ برای یک $m\in\mathbb W$، یا $m_1,\dots,m_r\in\mathbb N$ و $m\in\mathbb W$ با $1\lt m_1\mid m_2\mid\cdots\mid m_r$ هستند که $G\cong\mathbb Z_{m_1}\times\cdots\times\mathbb Z_{m_r}\times\mathbb Z^m$؛ و $m_1,\dots,m_r,m$ یکتا هستند.</div>
+<div class="cs cor"><b>نتیجه.</b> اگر $G$ آبلی و متناهی باشد، $G\cong\mathbb Z_{m_1}\times\cdots\times\mathbb Z_{m_r}$ با $1\lt m_1\mid m_2\mid\cdots\mid m_r$ (یکتا).</div>
+<div class="cs note"><b>نکته.</b> گروه‌های مرتبه‌ی ۴ آبلی‌اند: $G\cong\mathbb Z_4$ یا $G\cong\mathbb Z_2\times\mathbb Z_2$ (کلاین).</div>
+<div class="cs prop"><b>گزاره.</b> تعداد گروه‌های آبلی (تا یکریختی) از مرتبه‌ی $p^n$ ($p$ اول) برابر $p(n)$، تعداد افرازهای طبیعی $n$، است: $G\cong\mathbb Z_{p^{a_1}}\times\cdots\times\mathbb Z_{p^{a_r}}$ با $1\le a_1\le\cdots\le a_r$ و $\sum a_i=n$.</div>
+<div class="cs cor"><b>نتیجه.</b> اگر $n=p_1^{a_1}\cdots p_k^{a_k}$ ($p_i$ اول متمایز)، تعداد گروه‌های آبلی از مرتبه‌ی $n$ برابر $p(a_1)\cdots p(a_k)$ است.</div>
+<div class="cs prop"><b>گزاره.</b> هر زیرگروه یک گروه آبلی با تولید متناهی، با تولید متناهی است (برای گروه‌های ناآبلی درست نیست).</div>
+</section>
+
+</main>
+</body>
+</html>
