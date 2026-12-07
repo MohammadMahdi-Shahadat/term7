@@ -1,0 +1,699 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>جلسه 20 · ضرب مستقیم داخلی و قضیه‌ی اساسی گروه‌های آبلی متناهی‌مولد</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css"><link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/katex/katex.min.js"></script><script defer src="assets/katex/auto-render.min.js"></script><script defer src="assets/app.js"></script>
+</head>
+<body data-session="20">
+<main>
+<section class="hero">
+  <div class="kicker">جلسه‌ی ۲۰ کلاس · جزوه‌ی ۲۰</div>
+  <h1>ضرب مستقیم داخلی و قضیه‌ی اساسی گروه‌های آبلی متناهی‌مولد</h1>
+  <p class="lead">در جلسه‌ی قبل پرسیدیم «یک گروه کِی از چند تکه‌ی مستقل ساخته شده است؟» و چهار شرط معادل نوشتیم. این جلسه اثبات آن قضیه را کامل می‌کنیم و بعد از آن مثل یک «چاقوی جراحی» استفاده می‌کنیم: گروه‌ها را به تکه‌های ساده می‌بُریم. نتیجه‌ها شیرین‌اند: هر گروه از مرتبه‌ی $pq$ که دو زیرگروه نرمال از مرتبه‌های $p$ و $q$ دارد دوری است؛ $\mathbb Z_{mn}\cong\mathbb Z_m\times\mathbb Z_n$ دقیقاً وقتی $(m,n)=1$؛ هر گروه آبلی که مرتبه‌اش «خالی از مربع» است دوری است. و در پایان به یکی از زیباترین قضیه‌های جبر می‌رسیم: هر گروه آبلی متناهی‌مولد از کنار هم گذاشتن چند $\mathbb Z_{m}$ و چند $\mathbb Z$ ساخته می‌شود — مثل اینکه هر عدد را به عامل‌های اول می‌شکنیم. حتی می‌توانیم بشماریم: چند گروه آبلی از مرتبه‌ی $60$ وجود دارد؟ (جواب: دو تا!)</p>
+  <div class="meta"><span>⏱ زمان پیشنهادی: ۱۵۰ دقیقه</span><span>📒 منبع: جزوه‌ی جلسه‌ی ۲۰ کلاس دکتر پورنکی (+ فصل ۹ کتاب)</span></div>
+  <div class="goals"><b>بعد از این جلسه باید بتوانی:</b><ul>
+    <li>چهار شرط معادل ضرب مستقیم داخلی را کامل ثابت کنی (به‌خصوص (ج)⇒(د) و (د)⇒(الف)).</li>
+    <li>ثابت کنی دو زیرگروه نرمال با اشتراک بدیهی، عضو به عضو با هم جابه‌جا می‌شوند.</li>
+    <li>با «اشتراک بدیهی + نرمال + شمارش» نشان دهی یک گروه ضرب مستقیم داخلی است (مثل مرتبه‌ی $pq$).</li>
+    <li>ثابت کنی $\mathbb Z_{mn}\cong\mathbb Z_m\times\mathbb Z_n\iff (m,n)=1$.</li>
+    <li>ثابت کنی هر گروه آبلی از مرتبه‌ی $p_1\cdots p_k$ (اول‌های متمایز) دوری است.</li>
+    <li>قضیه‌ی اساسی گروه‌های آبلی متناهی‌مولد را بیان کنی و با آن همه‌ی گروه‌های آبلی از یک مرتبه‌ی داده‌شده را فهرست کنی و بشماری.</li>
+  </ul></div>
+  <nav class="toc"></nav>
+</section>
+
+<!-- ============ 1 ============ -->
+<section id="s1"><h2><span class="num">۱</span> شهود: یک ساعت که در واقع دو ساعت است</h2>
+<div class="box story"><div class="bt">🕰 دو عقربه‌ی مستقل</div>
+یک ساعت ۶‌تایی را تصور کن (عددهای $0$ تا $5$). حالا به جای آن، دو ساعت کوچک داشته باش: یکی ۲‌تایی (زوج/فرد) و یکی ۳‌تایی. هر بار که ساعت بزرگ یک قدم جلو می‌رود، هر دو ساعت کوچک هم یک قدم جلو می‌روند. نکته‌ی جالب: بعد از ۶ قدم، هر <b>شش</b> ترکیب ممکنِ (عقربه‌ی کوچک اول، عقربه‌ی کوچک دوم) دقیقاً یک بار دیده شده‌اند! یعنی «دانستن عدد روی ساعت ۶‌تایی» همان «دانستن دو عدد روی ساعت‌های ۲ و ۳‌تایی» است. به زبان جبر: $\mathbb Z_6\cong\mathbb Z_2\times\mathbb Z_3$.
+<br>اما با ساعت‌های ۲ و ۴‌تایی این اتفاق نمی‌افتد: بعد از ۴ قدم هر دو عقربه به صفر برمی‌گردند و فقط نصف ترکیب‌ها دیده شده‌اند. پس $\mathbb Z_8\not\cong\mathbb Z_2\times\mathbb Z_4$. راز کار در «نسبت به هم اول بودن» است — موضوع وسط این جلسه.</div>
+<figure class="fig">
+<svg viewBox="0 0 340 200" width="100%" style="max-width:360px" role="img" aria-label="Z6 به صورت جدول دو در سه">
+  <g font-size="12" fill="var(--ink)" text-anchor="middle">
+    <text x="245" y="22">ℤ₂ × ℤ₃ (جدول)</text>
+    <text x="70" y="22">ℤ₆ (ساعت)</text>
+  </g>
+  <g stroke="var(--line)" stroke-width="1.5" fill="var(--paper)">
+    <rect x="180" y="50" width="44" height="44"/><rect x="224" y="50" width="44" height="44"/><rect x="268" y="50" width="44" height="44"/>
+    <rect x="180" y="94" width="44" height="44"/><rect x="224" y="94" width="44" height="44"/><rect x="268" y="94" width="44" height="44"/>
+  </g>
+  <g font-size="10" fill="var(--teal)" text-anchor="middle"><text x="202" y="44">0</text><text x="246" y="44">1</text><text x="290" y="44">2</text></g>
+  <g font-size="10" fill="var(--amber)" text-anchor="middle"><text x="322" y="76">0</text><text x="322" y="120">1</text></g>
+  <g font-size="15" font-weight="700" text-anchor="middle" fill="var(--accent)">
+    <text x="202" y="78">0</text><text x="246" y="78">4</text><text x="290" y="78">2</text>
+    <text x="202" y="122">3</text><text x="246" y="122">1</text><text x="290" y="122">5</text>
+  </g>
+  <text x="246" y="160" text-anchor="middle" font-size="11" fill="var(--ink)">خانه‌ی (k mod 2 , k mod 3)</text>
+  <circle cx="70" cy="100" r="58" fill="none" stroke="var(--line)" stroke-width="2"/>
+  <g font-size="13" text-anchor="middle" fill="var(--ink)">
+    <circle cx="70" cy="42" r="12" fill="var(--paper)" stroke="var(--accent)" stroke-width="2"/><text x="70" y="47">0</text>
+    <circle cx="120" cy="71" r="12" fill="var(--paper)" stroke="var(--accent)" stroke-width="2"/><text x="120" y="76">1</text>
+    <circle cx="120" cy="129" r="12" fill="var(--paper)" stroke="var(--accent)" stroke-width="2"/><text x="120" y="134">2</text>
+    <circle cx="70" cy="158" r="12" fill="var(--paper)" stroke="var(--accent)" stroke-width="2"/><text x="70" y="163">3</text>
+    <circle cx="20" cy="129" r="12" fill="var(--paper)" stroke="var(--accent)" stroke-width="2"/><text x="20" y="134">4</text>
+    <circle cx="20" cy="71" r="12" fill="var(--paper)" stroke="var(--accent)" stroke-width="2"/><text x="20" y="76">5</text>
+  </g>
+  <path d="M135 100 L170 100" stroke="var(--rose)" stroke-width="2.5" marker-end="url(#a1)"/>
+  <defs><marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--rose)"/></marker></defs>
+  <text x="152" y="92" text-anchor="middle" font-size="12" fill="var(--rose)">≅</text>
+  <text x="170" y="190" text-anchor="middle" font-size="11" fill="var(--ink)">هر عدد ۰ تا ۵ دقیقاً یک خانه؛ هر خانه دقیقاً یک عدد.</text>
+</svg>
+<figcaption>هر $k\in\mathbb Z_6$ به خانه‌ی $(k \bmod 2,\ k\bmod 3)$ می‌رود. شش عدد، شش خانه، بی‌تکرار: این یعنی یک‌ریختی $\mathbb Z_6\cong\mathbb Z_2\times\mathbb Z_3$.</figcaption>
+</figure>
+<p>کل این جلسه درباره‌ی همین ایده است: <b>شکستن یک گروه به چند تکه‌ی مستقل</b>. «مستقل» یعنی (۱) هر عضو گروه به‌طور یکتا از تکه‌ها ساخته می‌شود، و (۲) تکه‌ها روی هم اثر نمی‌گذارند (با هم جابه‌جا می‌شوند). ابزار دقیق این کار «ضرب مستقیم داخلی» است.</p>
+</section>
+
+<!-- ============ 2 ============ -->
+<section id="s2"><h2><span class="num">۲</span> ادامه‌ی قضیه‌ی جلسه‌ی قبل: چهار شرط معادل</h2>
+<p>جزوه با «قضیه‌ی آخر جلسه‌ی قبل» شروع می‌شود. آن را دوباره می‌نویسیم.</p>
+<div class="box thm"><div class="bt">قضیه ۱ (معادل‌های ضرب مستقیم داخلی؛ کتاب: گزاره‌ی ۶.۹)</div>
+فرض کنیم $G$ یک گروه است و $H_1,\dots,H_n\le G$. قرار می‌دهیم
+$$H:=H_1\cdots H_n=\{x_1\cdots x_n\mid x_i\in H_i\}$$
+(ضرب عادی زیرگروه‌ها). آن‌گاه شرط‌های زیر معادل‌اند:
+<br><b>الف)</b> نگاشت $\varphi:H_1\times\cdots\times H_n\to H$ با ضابطه‌ی $\varphi(x_1,\dots,x_n)=x_1\cdots x_n$ یک‌ریختی است.
+<br><b>ب)</b> برای هر $i$، $H_i\trianglelefteq H$، و هر $x\in H$ به صورت $x=x_1\cdots x_n$ (با $x_i\in H_i$) و <b>به‌طور یکتا</b> قابل نمایش است.
+<br><b>ج)</b> برای هر $i$، $H_i\trianglelefteq H$، و اگر $e=x_1\cdots x_n$ (با $x_i\in H_i$)، آن‌گاه برای هر $i$: $x_i=e$.
+<br><b>د)</b> برای هر $i$، $H_i\trianglelefteq H$، و برای هر $i$:
+$$H_i\cap(H_1\cdots\widehat{H_i}\cdots H_n)=\{e\}.$$
+(کلاه روی $H_i$ یعنی «$H_i$ را از ضرب حذف کن».)</div>
+<figure class="fig">
+<svg viewBox="0 0 340 200" width="100%" style="max-width:360px" role="img" aria-label="چرخه‌ی اثبات الف ب ج د">
+  <defs><marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--accent)"/></marker></defs>
+  <g font-size="12" text-anchor="middle">
+    <rect x="215" y="20" width="110" height="46" rx="12" fill="var(--paper)" stroke="var(--accent)" stroke-width="2"/>
+    <text x="270" y="40" fill="var(--accent)" font-weight="700">الف</text><text x="270" y="57" fill="var(--ink)" font-size="10.5">φ یک‌ریختی</text>
+    <rect x="15" y="20" width="110" height="46" rx="12" fill="var(--paper)" stroke="var(--teal)" stroke-width="2"/>
+    <text x="70" y="40" fill="var(--teal)" font-weight="700">ب</text><text x="70" y="57" fill="var(--ink)" font-size="10.5">نمایش یکتا</text>
+    <rect x="15" y="130" width="110" height="46" rx="12" fill="var(--paper)" stroke="var(--amber)" stroke-width="2"/>
+    <text x="70" y="150" fill="var(--amber)" font-weight="700">ج</text><text x="70" y="167" fill="var(--ink)" font-size="10.5">یکتایی برای e</text>
+    <rect x="215" y="130" width="110" height="46" rx="12" fill="var(--paper)" stroke="var(--rose)" stroke-width="2"/>
+    <text x="270" y="150" fill="var(--rose)" font-weight="700">د</text><text x="270" y="167" fill="var(--ink)" font-size="10.5">اشتراک‌ها بدیهی</text>
+  </g>
+  <g stroke="var(--accent)" stroke-width="2" fill="none" marker-end="url(#a2)">
+    <path d="M212 43 L130 43"/><path d="M70 70 L70 126"/><path d="M128 153 L210 153"/><path d="M270 127 L270 71"/>
+  </g>
+  <g font-size="10" fill="var(--ink)" text-anchor="middle">
+    <text x="170" y="36">جلسه‌ی ۱۹</text><text x="38" y="102">روشن</text><text x="170" y="146">گزاره‌ی قبلی</text><text x="305" y="102">جابه‌جایی</text>
+  </g>
+</svg>
+<figcaption>نقشه‌ی اثبات: (الف)⇒(ب) جلسه‌ی پیش ثابت شد؛ امروز (ب)⇒(ج)⇒(د)⇒(الف) را کامل می‌کنیم و دایره بسته می‌شود.</figcaption>
+</figure>
+
+<h3>(ب) ⇒ (ج): «روشن»</h3>
+<p>جزوه فقط نوشته «روشن». اثبات یک‌خطی آن را در <a href="#c1">تمرین کلاس ۱</a> نوشته‌ایم: $e=e\cdot e\cdots e$ خودش یک نمایش است، پس طبق یکتایی هر نمایش دیگری از $e$ همین است.</p>
+
+<h3>(ج) ⇒ (د)</h3>
+<p>ابزار اصلی، یک گزاره‌ی قدیمی است که جزوه دوباره یادآوری می‌کند:</p>
+<div class="box thm"><div class="bt">لم ۲ (گزاره‌ی قبلی)</div>
+اگر $H,K\trianglelefteq G$ و $H\cap K=\{e\}$، آن‌گاه برای هر $h\in H$ و $k\in K$: $hk=kh$. در نتیجه $HK=KH$.</div>
+<details class="proof" open><summary>اثبات</summary><div class="inner">
+عضو $c=hkh^{-1}k^{-1}$ (جابه‌جاگر $h$ و $k$) را دو جور گروه‌بندی می‌کنیم:
+$$c=\underbrace{(hkh^{-1})}_{\in K\ (K\trianglelefteq G)}\,k^{-1}\in K,\qquad c=h\,\underbrace{(kh^{-1}k^{-1})}_{\in H\ (H\trianglelefteq G)}\in H .$$
+پس $c\in H\cap K=\{e\}$، یعنی $hkh^{-1}k^{-1}=e$ و در نتیجه $hk=kh$. حالا هر $hk\in HK$ برابر $kh\in KH$ است و برعکس؛ پس $HK=KH$. <span class="qed">∎</span>
+</div></details>
+<figure class="fig">
+<svg viewBox="0 0 340 170" width="100%" style="max-width:360px" role="img" aria-label="دو زیرگروه نرمال با اشتراک بدیهی">
+  <ellipse cx="125" cy="85" rx="95" ry="62" fill="var(--teal)" opacity=".13" stroke="var(--teal)" stroke-width="2"/>
+  <ellipse cx="215" cy="85" rx="95" ry="62" fill="var(--amber)" opacity=".13" stroke="var(--amber)" stroke-width="2"/>
+  <circle cx="170" cy="85" r="9" fill="var(--rose)"/>
+  <text x="170" y="112" text-anchor="middle" font-size="12" fill="var(--rose)">e</text>
+  <text x="80" y="60" text-anchor="middle" font-size="14" fill="var(--teal)">H ⊴ G</text>
+  <text x="262" y="60" text-anchor="middle" font-size="14" fill="var(--amber)">K ⊴ G</text>
+  <text x="80" y="92" text-anchor="middle" font-size="12" fill="var(--ink)">h(kh⁻¹k⁻¹)</text>
+  <text x="262" y="92" text-anchor="middle" font-size="12" fill="var(--ink)">(hkh⁻¹)k⁻¹</text>
+  <text x="170" y="164" text-anchor="middle" font-size="11" fill="var(--ink)">جابه‌جاگر هم در H است هم در K ⇐ برابر e است</text>
+</svg>
+<figcaption>جابه‌جاگر $hkh^{-1}k^{-1}$ هم‌زمان در هر دو «ظرف» می‌افتد؛ تنها جای مشترک $e$ است.</figcaption>
+</figure>
+<details class="proof" open><summary>اثبات (ج) ⇒ (د) (به روش جزوه)</summary><div class="inner">
+<b>ادعا: برای هر $i\ne j$، $H_i\cap H_j=\{e\}$.</b> فرض کنیم $t\in H_i\cap H_j$. قرار دهیم $x_i=t\in H_i$ و $x_j=t\in H_j$. پس $x_ix_j^{-1}=e$. حالا نمایش زیر را برای $e$ می‌سازیم (بقیه‌ی مؤلفه‌ها $e$؛ اگر $i\lt j$):
+$$e=e\cdots e\cdot \underbrace{x_i}_{\text{slot } i}\cdot e\cdots e\cdot\underbrace{x_j^{-1}}_{\text{slot } j}\cdot e\cdots e .$$
+طبق (ج) همه‌ی مؤلفه‌ها $e$اند: $x_i=e$ و $x_j^{-1}=e$. پس $t=e$. (اگر $j\lt i$، جای دو مؤلفه عوض می‌شود و همان استدلال برقرار است، چون $x_j^{-1}x_i=e$ هم درست است.)
+<br><b>نتیجه:</b> طبق لم ۲ (با گروه $H$ به جای $G$؛ همه‌ی $H_i$ در $H$ نرمال‌اند)، اعضای $H_i$ و $H_j$ برای $i\ne j$ با هم جابه‌جا می‌شوند.
+<br><b>حالا خود (د):</b> فرض کنیم $t\in H_i\cap(H_1\cdots H_{i-1}H_{i+1}\cdots H_n)$. پس
+$$x_i:=t=x_1\cdots x_{i-1}x_{i+1}\cdots x_n\qquad(x_j\in H_j).$$
+با ضرب $x_i^{-1}$ از چپ: $e=x_i^{-1}x_1\cdots x_{i-1}x_{i+1}\cdots x_n$. چون $x_i^{-1}\in H_i$ با همه‌ی $x_1,\dots,x_{i-1}$ جابه‌جا می‌شود، آن را تا جای $i$-ام جلو می‌بریم:
+$$e=x_1\cdots x_{i-1}\,x_i^{-1}\,x_{i+1}\cdots x_n .$$
+این یک نمایش از $e$ با مؤلفه‌های $x_j\in H_j$ است؛ طبق (ج) همه $e$اند، به‌خصوص $x_i^{-1}=e$، یعنی $t=e$. <span class="qed">∎</span>
+</div></details>
+
+<h3>(د) ⇒ (الف)</h3>
+<details class="proof" open><summary>اثبات (د) ⇒ (الف)</summary><div class="inner">
+<b>گام ۰ — جابه‌جایی:</b> برای $i\ne j$، $H_j\subseteq H_1\cdots\widehat{H_i}\cdots H_n$ (بقیه‌ی مؤلفه‌ها را $e$ بگذار)، پس
+$$\{e\}\subseteq H_i\cap H_j\subseteq H_i\cap(H_1\cdots\widehat{H_i}\cdots H_n)=\{e\},$$
+یعنی $H_i\cap H_j=\{e\}$؛ و چون $H_i,H_j\trianglelefteq H$، طبق لم ۲ اعضایشان با هم جابه‌جا می‌شوند.
+<br><b>گام ۱ — همریختی:</b> با جابه‌جا کردن هر $y_j$ از روی $x_{j+1},\dots,x_n$:
+$$\varphi\big((x_1,\dots,x_n)(y_1,\dots,y_n)\big)=\varphi(x_1y_1,\dots,x_ny_n)=x_1y_1\,x_2y_2\cdots x_ny_n=x_1\cdots x_n\,y_1\cdots y_n=\varphi(x)\varphi(y).$$
+<b>گام ۲ — پوشا:</b> طبق تعریف $H=H_1\cdots H_n$ هر عضو $H$ به شکل $x_1\cdots x_n=\varphi(x_1,\dots,x_n)$ است. ✓
+<br><b>گام ۳ — یک‌به‌یک (روش جزوه):</b> فرض کنیم $\varphi(x_1,\dots,x_n)=\varphi(y_1,\dots,y_n)$، یعنی $x_1\cdots x_n=y_1\cdots y_n$. با ضرب $y_1^{-1}$ از چپ و $(x_2\cdots x_n)^{-1}=x_n^{-1}\cdots x_2^{-1}$ از راست:
+$$y_1^{-1}x_1=(y_2\cdots y_n)(x_n^{-1}\cdots x_2^{-1})=(y_2x_2^{-1})(y_3x_3^{-1})\cdots(y_nx_n^{-1})\in H_2\cdots H_n$$
+(در تساوی وسط از جابه‌جایی اعضای $H_j$های مختلف استفاده کردیم). از طرفی $y_1^{-1}x_1\in H_1$. پس $y_1^{-1}x_1\in H_1\cap(H_2\cdots H_n)=\{e\}$ و $x_1=y_1$. با حذف $x_1=y_1$ از دو طرف، $x_2\cdots x_n=y_2\cdots y_n$ و با همین روش برای اندیس‌های بعدی (به همین صورت برای بقیه‌ی اندیس‌ها) $x_i=y_i$ برای هر $i$. پس $\varphi$ یک‌ریختی است. <span class="qed">∎</span>
+</div></details>
+</section>
+
+<!-- ============ 3 ============ -->
+<section id="s3"><h2><span class="num">۳</span> تعریف: ضرب مستقیم داخلی</h2>
+<div class="box def"><div class="bt">تعریف ۳</div>
+فرض کنیم $H_1,\dots,H_n\le G$ و یکی (پس همه‌ی) شرط‌های قضیه‌ی ۱ برقرار است. در این صورت می‌گوییم $H=H_1\cdots H_n$ <b>حاصل‌ضرب مستقیم داخلی</b> $H_1,\dots,H_n$ است. تحت این شرایط
+$$H\cong H_1\times\cdots\times H_n,$$
+و (طبق قرارداد کتاب) گاهی مستقیماً می‌نویسیم $H=H_1\times\cdots\times H_n$. در نماد جمعی (گروه‌های آبلی جمعی) می‌گوییم «حاصل‌جمع مستقیم داخلی» و می‌نویسیم $H=H_1\oplus\cdots\oplus H_n$.</div>
+<p><b>یعنی چه؟</b> «خارجی» یعنی گروه را از بیرون با جفت‌ها/$n$-تایی‌ها می‌سازیم؛ «داخلی» یعنی تکه‌ها از قبل <i>درون</i> یک گروه هستند و می‌بینیم که آن گروه دقیقاً همان ساختار جفت‌ها را دارد. قضیه‌ی ۱ می‌گوید این دو دید یکی‌اند.</p>
+<p><b>آزمون عملی برای دو زیرگروه</b> (حالت $n=2$ از (د)): $G=H\times K$ (داخلی) اگر و تنها اگر
+$$H\trianglelefteq G,\quad K\trianglelefteq G,\quad H\cap K=\{e\},\quad HK=G .$$
+اگر $G$ متناهی باشد، شرط آخر را می‌شود با شمارش چک کرد: $|HK|=\dfrac{|H||K|}{|H\cap K|}=|H||K|$، پس $HK=G\iff |H||K|=|G|$.</p>
+<div class="box ex"><div class="bt">📌 مثال و نامثال (کتاب، فصل ۹)</div>
+<b>مثال:</b> در $\mathbb Z_6$ قرار دهید $H=\langle[2]\rangle=\{0,2,4\}$ و $K=\langle[3]\rangle=\{0,3\}$. هر دو نرمال‌اند (گروه آبلی است)، $H\cap K=\{0\}$ و $|H||K|=6$. پس $\mathbb Z_6=H\oplus K$ (داخلی)، و $H\cong\mathbb Z_3$، $K\cong\mathbb Z_2$.
+<br><b>نامثال:</b> در $S_3$، $H=\langle(1\,2\,3)\rangle$ و $K=\langle(1\,2)\rangle$: $H\trianglelefteq S_3$، $H\cap K=\{e\}$ و $HK=S_3$ (چون $3\cdot2=6$)، ولی $K$ نرمال نیست: $(1\,3)(1\,2)(1\,3)=(2\,3)\notin K$. پس $S_3$ ضرب مستقیم داخلی $H$ و $K$ نیست — و واقعاً هم $S_3$ ناآبلی است ولی $H\times K\cong\mathbb Z_3\times\mathbb Z_2$ آبلی است.</div>
+</section>
+
+<!-- ============ 4 ============ -->
+<section id="s4"><h2><span class="num">۴</span> مثال کاربردی: گروه‌های از مرتبه‌ی $pq$</h2>
+<div class="box thm"><div class="bt">گزاره ۴</div>
+فرض کنیم $|G|=pq$ که $p$ و $q$ دو عدد اول (متمایز) هستند، و فرض کنیم $H,K\trianglelefteq G$ با $|H|=p$ و $|K|=q$. آن‌گاه
+$$G\cong H\times K,$$
+و به‌علاوه $G$ دوری است (پس $G\cong\mathbb Z_{pq}$).</div>
+<details class="proof" open><summary>اثبات (روش جزوه)</summary><div class="inner">
+<b>(۱) $H\cap K=\{e\}$.</b> $H\cap K$ زیرگروه $H$ و زیرگروه $K$ است، پس طبق لاگرانژ $|H\cap K|\,\big|\,|H|=p$ و $|H\cap K|\,\big|\,|K|=q$. چون $(p,q)=1$، $|H\cap K|=1$، یعنی $H\cap K=\{e\}$. (این همان «چرا؟» جزوه است — <a href="#c2">تمرین کلاس ۲</a>.)
+<br><b>(۲) $H\times K\cong HK$.</b> $H,K$ نرمال‌اند و اشتراکشان بدیهی؛ طبق قضیه‌ی ۱ (شرط د برای $n=2$؛ $H,K$ در $HK$ هم نرمال‌اند) $HK$ ضرب مستقیم داخلی $H$ و $K$ است.
+<br><b>(۳) $HK=G$.</b> $|HK|=\dfrac{|H||K|}{|H\cap K|}=pq=|G|$ و $HK\subseteq G$، پس $HK=G$. در نتیجه $G\cong H\times K$.
+<br><b>(۴) دوری بودن.</b> طبق (۱) و لم ۲، اعضای $H$ و $K$ با هم جابه‌جا می‌شوند. $|H|=p$ پس (طبق کوشی، یا ساده‌تر چون مرتبه‌ی هر عضو غیرهمانی $H$ مرتبه‌ی $H$ را عاد می‌کند) $H$ عضوی مثل $a$ با $o(a)=p$ دارد؛ به همین ترتیب $b\in K$ با $o(b)=q$. چون $ab=ba$ و $\langle a\rangle\cap\langle b\rangle\subseteq H\cap K=\{e\}$،
+$$o(ab)=[o(a),o(b)]=[p,q]=pq .$$
+پس $\langle ab\rangle$ زیرگروهی با $pq$ عضو است، یعنی $G=\langle ab\rangle$. (جزئیات $o(ab)=pq$ در <a href="#c3">تمرین کلاس ۳</a>.) <span class="qed">∎</span>
+</div></details>
+<figure class="fig">
+<svg viewBox="0 0 340 190" width="100%" style="max-width:360px" role="img" aria-label="گروه از مرتبه pq">
+  <rect x="10" y="10" width="320" height="150" rx="18" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.5"/>
+  <text x="40" y="34" font-size="13" fill="var(--ink)" direction="ltr" text-anchor="start">|G| = pq</text>
+  <g>
+    <circle cx="240" cy="95" r="44" fill="var(--teal)" opacity=".15" stroke="var(--teal)" stroke-width="2"/>
+    <text x="240" y="65" text-anchor="middle" font-size="12" fill="var(--teal)">H, |H|=p</text>
+    <circle cx="240" cy="100" r="6" fill="var(--teal)"/><text x="240" y="122" text-anchor="middle" font-size="12" fill="var(--ink)">a</text>
+    <circle cx="100" cy="95" r="44" fill="var(--amber)" opacity=".15" stroke="var(--amber)" stroke-width="2"/>
+    <text x="100" y="65" text-anchor="middle" font-size="12" fill="var(--amber)">K, |K|=q</text>
+    <circle cx="100" cy="100" r="6" fill="var(--amber)"/><text x="100" y="122" text-anchor="middle" font-size="12" fill="var(--ink)">b</text>
+  </g>
+  <circle cx="170" cy="95" r="5" fill="var(--rose)"/><text x="170" y="86" text-anchor="middle" font-size="11" fill="var(--rose)">e</text>
+  <text x="170" y="182" text-anchor="middle" font-size="12" fill="var(--accent)">ab = ba ، o(ab) = [p,q] = pq ⇒ G = ⟨ab⟩</text>
+</svg>
+<figcaption>دو زیرگروه نرمال با مرتبه‌های نسبت به هم اول فقط در $e$ برخورد می‌کنند؛ مولدهایشان جابه‌جا می‌شوند و حاصل‌ضربشان کل $G$ را تولید می‌کند.</figcaption>
+</figure>
+<div class="box idea"><div class="bt">💡 چرا این مهم است؟</div>
+بعداً (در درس دوم جبر، با قضیه‌های سیلو) می‌بینی که در بسیاری از گروه‌های مرتبه‌ی $pq$ (مثلاً $|G|=15$) این دو زیرگروه نرمال خودبه‌خود وجود دارند، پس هر گروه از مرتبه‌ی $15$ دوری است. اینجا فقط «نیمه‌ی دوم» آن استدلال را داریم: اگر زیرگروه‌های نرمال را داشته باشیم، بقیه‌اش با ضرب مستقیم داخلی تمام است. (توجه: $S_3$ از مرتبه‌ی $6=2\cdot3$ است و دوری نیست؛ زیرا زیرگروه‌های مرتبه‌ی $2$ آن نرمال نیستند.)</div>
+</section>
+
+<!-- ============ 5 ============ -->
+<section id="s5"><h2><span class="num">۵</span> قضیه‌ی $\mathbb Z_{mn}\cong\mathbb Z_m\times\mathbb Z_n\iff(m,n)=1$</h2>
+<div class="box thm"><div class="bt">قضیه ۵</div>
+فرض کنیم $m,n\in\mathbb N$.
+<br><b>(۱)</b> اگر $(m,n)=1$، آن‌گاه $\mathbb Z_{mn}\cong\mathbb Z_m\times\mathbb Z_n$.
+<br><b>(۲) (برعکس حکم)</b> اگر $\mathbb Z_{mn}\cong\mathbb Z_m\times\mathbb Z_n$، آن‌گاه $(m,n)=1$.</div>
+<p>جزوه بخش (۱) را از راه یک «حکم کلی‌تر» ثابت می‌کند:</p>
+<div class="box thm"><div class="bt">حکم کلی‌تر ۵′</div>
+فرض کنیم $G$ دوری از مرتبه‌ی $mn$ باشد و $(m,n)=1$. آن‌گاه زیرگروه‌های $H,K\le G$ با $|H|=m$، $|K|=n$ وجود دارند و $G$ ضرب مستقیم داخلی آن‌هاست: $G\cong H\times K$.</div>
+<details class="proof" open><summary>اثبات (روش جزوه)</summary><div class="inner">
+<b>وجود $H,K$:</b> $m\mid mn=|G|$ و $n\mid mn$. طبق قضیه‌ی اساسی گروه‌های دوری (جلسه‌ی ۸)، $G$ به ازای هر مقسوم‌علیه مرتبه‌اش دقیقاً یک زیرگروه از آن مرتبه دارد که دوری است: $H=\langle h\rangle$ با $o(h)=m$ و $K=\langle k\rangle$ با $o(k)=n$.
+<br><b>نرمال بودن:</b> $G$ دوری است، پس آبلی است؛ پس $H,K\trianglelefteq G$.
+<br><b>اشتراک بدیهی:</b> بنویسیم $G=\langle a\rangle$ با $o(a)=mn$. فرض کنیم $x\in H\cap K$؛ پس $x=a^{l}$ برای یک $0\le l\lt mn$. چون $a^l\in H$، $o(a^l)\mid m$؛ چون $a^l\in K$، $o(a^l)\mid n$. اما
+$$o(a^l)=\frac{mn}{(l,mn)} .$$
+پس $\dfrac{mn}{(l,mn)}$ هم $m$ را عاد می‌کند هم $n$ را، و چون $(m,n)=1$، باید $\dfrac{mn}{(l,mn)}=1$، یعنی $mn=(l,mn)$؛ پس $mn\mid l$. ولی $0\le l\lt mn$، پس $l=0$ و $x=a^0=e$.
+<br><b>$HK=G$:</b> $|HK|=\dfrac{|H||K|}{|H\cap K|}=\dfrac{mn}{1}=mn=|G|$، پس $HK=G$.
+<br>طبق قضیه‌ی ۱ (شرط د)، $G\cong H\times K$. <span class="qed">∎</span>
+</div></details>
+<details class="proof" open><summary>اثبات قضیه‌ی ۵ (۱) از روی ۵′</summary><div class="inner">
+$\mathbb Z_{mn}$ را به‌جای $G$ بگذار. پس $\mathbb Z_{mn}\cong H\times K$ که $H$ دوری از مرتبه‌ی $m$ و $K$ دوری از مرتبه‌ی $n$ است؛ پس $H\cong\mathbb Z_m$ و $K\cong\mathbb Z_n$ (هر دو گروه دوری هم‌مرتبه یک‌ریخت‌اند). از اینجا
+$$\mathbb Z_{mn}\cong H\times K\cong\mathbb Z_m\times\mathbb Z_n .$$
+(قدم آخر: اگر $f:H\to\mathbb Z_m$ و $g:K\to\mathbb Z_n$ یک‌ریختی باشند، $(x,y)\mapsto(f(x),g(y))$ یک‌ریختی $H\times K\to\mathbb Z_m\times\mathbb Z_n$ است.) <span class="qed">∎</span>
+</div></details>
+<div class="box warn"><div class="bt">⚠️ توجه (جزوه)</div>
+در اثبات بالا، اگر $G=\mathbb Z_{mn}$، آن‌گاه $H\ne\mathbb Z_m$ و $K\ne\mathbb Z_n$ — آن‌ها فقط <b>یک‌ریخت</b> با $\mathbb Z_m$ و $\mathbb Z_n$اند، نه برابر (اصلاً $\mathbb Z_m$ زیرمجموعه‌ی $\mathbb Z_{mn}$ نیست!). زیرگروه‌های واقعی این‌ها هستند (نماد جمعی):
+$$\mathbb Z_{mn}=m\mathbb Z_{mn}\oplus n\mathbb Z_{mn},$$
+که $m\mathbb Z_{mn}=\langle[m]\rangle$ از مرتبه‌ی $n$ (پس $\cong\mathbb Z_n$) و $n\mathbb Z_{mn}=\langle[n]\rangle$ از مرتبه‌ی $m$ (پس $\cong\mathbb Z_m$) است. اثبات کامل: <a href="#c5">تمرین کلاس ۵</a>.</div>
+<details class="proof" open><summary>اثبات قضیه‌ی ۵ (۲): برعکس حکم</summary><div class="inner">
+هر عضو $z\in\mathbb Z_m\times\mathbb Z_n$ به شکل $z=(x,y)$ با $x\in\mathbb Z_m$ و $y\in\mathbb Z_n$ است و
+$$o(z)=[o(x),o(y)]\le[m,n]\le mn,$$
+(زیرا $o(x)\mid m$ و $o(y)\mid n$، پس $[o(x),o(y)]\mid[m,n]$.) اگر $[m,n]\lt mn$، آن‌گاه هیچ عضوی از $\mathbb Z_m\times\mathbb Z_n$ مرتبه‌ی $mn$ ندارد. اما $\mathbb Z_{mn}$ عضو $[1]$ از مرتبه‌ی $mn$ دارد و یک‌ریختی مرتبه را حفظ می‌کند — تناقض. پس $[m,n]=mn$، و چون $(m,n)[m,n]=mn$، $(m,n)=1$. <span class="qed">∎</span>
+</div></details>
+<div class="widget"><div class="wt">🔬 قدم‌زدن روی جدول $\mathbb Z_m\times\mathbb Z_n$</div>
+<p>عضو $(1,1)$ را مدام با خودش جمع کن: $k\mapsto(k\bmod m,\ k\bmod n)$. آیا همه‌ی خانه‌ها پر می‌شوند؟</p>
+<div class="ctl">m = <input type="number" id="wm" value="3" min="1" max="12"> n = <input type="number" id="wn" value="4" min="1" max="12"></div>
+<div id="wgrid"></div>
+<div class="out" id="wout"></div>
+</div>
+</section>
+
+<!-- ============ 6 ============ -->
+<section id="s6"><h2><span class="num">۶</span> هر گروه آبلی از مرتبه‌ی «خالی از مربع» دوری است</h2>
+<div class="box def"><div class="bt">تعریف</div>
+عدد طبیعی $n$ را <b>خالی از مربع</b> می‌گوییم هرگاه $n=p_1\cdots p_k$ که $p_i$ها اول‌های <b>متمایز</b>اند (یعنی هیچ $p^2$ای $n$ را عاد نمی‌کند). مثلاً $30=2\cdot3\cdot5$ خالی از مربع است ولی $12=2^2\cdot3$ نه.</div>
+<div class="box thm"><div class="bt">قضیه ۶ (تعمیم بخش قبل)</div>
+هر گروه آبلی $G$ از مرتبه‌ی خالی از مربع $n=p_1\cdots p_k$ دوری است: $G\cong\mathbb Z_{p_1\cdots p_k}$.</div>
+<details class="proof" open><summary>اثبات (روش جزوه، با جزئیات)</summary><div class="inner">
+<b>گام ۱ — تکه‌ها:</b> برای هر $i$، $p_i\mid|G|$؛ طبق قضیه‌ی کوشی (جلسه‌های ۱۳ و ۱۴)، $G$ عضوی از مرتبه‌ی $p_i$ دارد؛ زیرگروه تولیدشده توسط آن را $H_i$ (در جزوه $H_{p_i}$) می‌نامیم: $H_i$ دوری از مرتبه‌ی $p_i$ است، پس $H_i\cong\mathbb Z_{p_i}$. چون $G$ آبلی است، همه‌ی $H_i$ها نرمال‌اند. ✓
+<br><b>گام ۲ — ادعا: $|H_1\cdots H_i|=p_1\cdots p_i$</b> (استقرا روی $i$). برای $i=1$ درست است. فرض کنیم برای $i$ درست باشد. ($H_1\cdots H_i$ زیرگروه است، چون $G$ آبلی است.) داریم
+$$|H_1\cdots H_{i+1}|=\frac{|H_1\cdots H_i|\cdot|H_{i+1}|}{|H_1\cdots H_i\cap H_{i+1}|}=\frac{p_1\cdots p_i\cdot p_{i+1}}{|H_1\cdots H_i\cap H_{i+1}|}.$$
+اگر $x\in H_1\cdots H_i\cap H_{i+1}$، آن‌گاه طبق لاگرانژ $o(x)\mid p_1\cdots p_i$ و $o(x)\mid p_{i+1}$؛ چون $p_j$ها متمایزند، $o(x)=1$ و $x=e$. پس مخرج $1$ است و $|H_1\cdots H_{i+1}|=p_1\cdots p_{i+1}$. ✓
+<br><b>گام ۳ — شرط (د):</b> همین استدلال با «تغییر اندیس‌ها» نشان می‌دهد برای هر $i$: $H_i\cap(H_1\cdots\widehat{H_i}\cdots H_k)=\{e\}$ (جزئیات: <a href="#c6">تمرین کلاس ۶</a>). به‌علاوه طبق گام ۲، $|H_1\cdots H_k|=p_1\cdots p_k=|G|$، پس $H_1\cdots H_k=G$.
+<br><b>گام ۴ — نتیجه:</b> طبق قضیه‌ی ۱،
+$$G\cong H_{p_1}\times H_{p_2}\times\cdots\times H_{p_k}\cong\mathbb Z_{p_1}\times\mathbb Z_{p_2}\times\cdots\times\mathbb Z_{p_k}\cong\mathbb Z_{p_1\cdots p_k},$$
+که یک‌ریختی آخر با به‌کار بردن مکرر قضیه‌ی ۵ به دست می‌آید: $\mathbb Z_{p_1}\times\mathbb Z_{p_2}\cong\mathbb Z_{p_1p_2}$، سپس $\mathbb Z_{p_1p_2}\times\mathbb Z_{p_3}\cong\mathbb Z_{p_1p_2p_3}$، و … (<a href="#c7">تمرین کلاس ۷</a>). <span class="qed">∎</span>
+</div></details>
+<div class="box ex"><div class="bt">📌 مثال</div>
+هر گروه آبلی از مرتبه‌ی $30$ با $\mathbb Z_{30}$ یک‌ریخت است. هر گروه آبلی از مرتبه‌ی $6$ با $\mathbb Z_6$ یک‌ریخت است (و تنها گروه ناآبلی مرتبه‌ی ۶، یعنی $S_3$، از این قضیه بیرون است — شرط «آبلی» لازم است).
+<br><b>نامثال:</b> $\mathbb Z_2\times\mathbb Z_2$ آبلی از مرتبه‌ی $4$ است ولی دوری نیست؛ $4=2^2$ خالی از مربع نیست.</div>
+</section>
+
+<!-- ============ 7 ============ -->
+<section id="s7"><h2><span class="num">۷</span> قضیه‌ی اساسی گروه‌های آبلی با تولید متناهی</h2>
+<div class="box story"><div class="bt">🧩 «تجزیه به عامل‌های اول» برای گروه‌ها</div>
+هر عدد طبیعی به شکل یکتایی حاصل‌ضرب اول‌هاست. قضیه‌ی زیر همین را برای گروه‌های آبلی متناهی‌مولد می‌گوید: هر کدام از آن‌ها، از کنار هم گذاشتن چند «ساعت» $\mathbb Z_{m}$ و چند «خط بی‌انتها» $\mathbb Z$ ساخته شده، و این ترکیب (با یک قرارداد مرتب) یکتاست. یعنی برای شناختن کامل یک گروه آبلی متناهی‌مولد، فقط چند عدد کافی است!</div>
+<div class="box thm"><div class="bt">قضیه ۷ (قضیه‌ی اساسی گروه‌های آبلی با تولید متناهی)</div>
+فرض کنیم $G$ گروهی آبلی با تولید متناهی است. آن‌گاه یا
+$$\exists\, m\in\mathbb W:\quad G\cong\underbrace{\mathbb Z\times\cdots\times\mathbb Z}_{m}$$
+یا
+$$\exists\, m_1,\dots,m_r\in\mathbb N,\ m\in\mathbb W:\quad 1\lt m_1\mid m_2\mid\cdots\mid m_r,\qquad G\cong\mathbb Z_{m_1}\times\mathbb Z_{m_2}\times\cdots\times\mathbb Z_{m_r}\times\underbrace{\mathbb Z\times\cdots\times\mathbb Z}_{m}.$$
+به‌علاوه عددهای $m_1,\dots,m_r$ و $m$ <b>یکتا</b> هستند. به عبارتی:
+$$G\cong\Big(\prod_{i=1}^{r}\mathbb Z_{m_i}\Big)\times\mathbb Z^{m}.$$
+($\mathbb W=\{0,1,2,\dots\}$؛ $\mathbb Z^0$ یعنی گروه بدیهی.)</div>
+<p><b>یعنی چه؟</b> $m$ (رتبه) تعداد «جهت‌های بی‌انتها»ی گروه است؛ $m_1,\dots,m_r$ (عامل‌های پایا) قسمت متناهیِ «چرخشی» را توصیف می‌کنند. شرط $m_1\mid m_2\mid\cdots$ برای یکتایی است: مثلاً $\mathbb Z_2\times\mathbb Z_3\cong\mathbb Z_6$، پس بدون قرارداد یک گروه چند نام داشت؛ شرط بخش‌پذیری از بین دو نام $\mathbb Z_2\times\mathbb Z_3$ و $\mathbb Z_6$ فقط دومی را مجاز می‌کند. اثبات این قضیه در این درس نمی‌آید؛ ما از آن استفاده می‌کنیم.</p>
+<div class="box thm"><div class="bt">نتیجه ۸ (گروه‌های آبلی متناهی)</div>
+اگر $G$ آبلی و متناهی باشد، آن‌گاه $G\cong\mathbb Z_{m_1}\times\cdots\times\mathbb Z_{m_r}$ که $1\lt m_1\mid m_2\mid\cdots\mid m_r$ (و $m_1\cdots m_r=|G|$)، به‌طور یکتا.</div>
+<details class="proof"><summary>چرا از قضیه‌ی ۷ نتیجه می‌شود؟</summary><div class="inner">
+گروه متناهی متناهی‌مولد است (خود $G$ یک مجموعه‌ی مولد متناهی است). در تجزیه‌ی قضیه‌ی ۷ اگر $m\ge1$، گروه شامل یک کپی از $\mathbb Z$ (نامتناهی) بود؛ پس $m=0$. اگر $G$ بدیهی نباشد، شکل اول ($\mathbb Z^0$) هم ممکن نیست؛ پس $G\cong\mathbb Z_{m_1}\times\cdots\times\mathbb Z_{m_r}$، و با شمردن عضوها $|G|=m_1\cdots m_r$. <span class="qed">∎</span>
+</div></details>
+<div class="box ex"><div class="bt">📌 مثال (جزوه): گروه آبلی از مرتبه‌ی ۶۰</div>
+$60=2^2\cdot3\cdot5$. اگر $G$ آبلی و $|G|=60$، آن‌گاه
+$$G\cong\mathbb Z_{60}\qquad\text{or}\qquad G\cong\mathbb Z_2\times\mathbb Z_{30}.$$
+(اثبات اینکه فقط همین دو امکان هست: <a href="#c8">تمرین کلاس ۸</a>.)</div>
+<div class="box ex"><div class="bt">📌 مثال (جزوه): گروه‌های مرتبه‌ی ۴</div>
+گروه‌های مرتبه‌ی ۴ آبلی‌اند، و
+$$G\cong\mathbb Z_4\qquad\text{or}\qquad G\cong\mathbb Z_2\times\mathbb Z_2\ (\text{Klein}).$$
+(اثبات: <a href="#c9">تمرین کلاس ۹</a>.)</div>
+</section>
+
+<!-- ============ 8 ============ -->
+<section id="s8"><h2><span class="num">۸</span> شمردن گروه‌های آبلی: افرازها</h2>
+<div class="box def"><div class="bt">تعریف (افراز یک عدد طبیعی)</div>
+یک <b>افراز</b> عدد $n$ یعنی نوشتن $n$ به صورت جمع عددهای طبیعی بدون توجه به ترتیب: $n=a_1+\cdots+a_r$ با $1\le a_1\le\cdots\le a_r$. تعداد افرازهای $n$ را با $p(n)$ نشان می‌دهیم. مثلاً $3=3=1+2=1+1+1$ پس $p(3)=3$؛ و $p(1)=1,\ p(2)=2,\ p(4)=5,\ p(5)=7$.</div>
+<div class="box thm"><div class="bt">گزاره ۹</div>
+تعداد گروه‌های آبلی (تا حد یک‌ریختی) از مرتبه‌ی $p^n$ ($p$ اول) برابر است با $p(n)$، یعنی تعداد افرازهای طبیعی عدد $n$. دقیق‌تر، هر کدام به‌طور یکتا به شکل
+$$G\cong\mathbb Z_{p^{a_1}}\times\mathbb Z_{p^{a_2}}\times\cdots\times\mathbb Z_{p^{a_r}},\qquad 1\le a_1\le a_2\le\cdots\le a_r,\quad a_1+\cdots+a_r=n$$
+است.</div>
+<figure class="fig">
+<svg viewBox="0 0 340 170" width="100%" style="max-width:360px" role="img" aria-label="افرازهای ۳ و گروه‌های آبلی از مرتبه p به توان ۳">
+  <g stroke="var(--paper)" stroke-width="2">
+    <rect x="250" y="30" width="22" height="22" fill="var(--accent)"/><rect x="272" y="30" width="22" height="22" fill="var(--accent)"/><rect x="294" y="30" width="22" height="22" fill="var(--accent)"/>
+    <rect x="140" y="30" width="22" height="22" fill="var(--teal)"/><rect x="162" y="30" width="22" height="22" fill="var(--teal)"/><rect x="140" y="52" width="22" height="22" fill="var(--teal)"/>
+    <rect x="40" y="30" width="22" height="22" fill="var(--amber)"/><rect x="40" y="52" width="22" height="22" fill="var(--amber)"/><rect x="40" y="74" width="22" height="22" fill="var(--amber)"/>
+  </g>
+  <g font-size="12" text-anchor="middle" fill="var(--ink)">
+    <text x="283" y="118">3</text><text x="162" y="118">2 + 1</text><text x="51" y="118">1 + 1 + 1</text>
+    <text x="283" y="145" fill="var(--accent)">ℤ(p³)</text>
+    <text x="162" y="145" fill="var(--teal)">ℤ(p²) × ℤ(p)</text>
+    <text x="51" y="145" fill="var(--amber)">ℤ(p)×ℤ(p)×ℤ(p)</text>
+  </g>
+  <text x="170" y="16" text-anchor="middle" font-size="11" fill="var(--ink)">هر سطر = یک «ساعت»؛ طول سطر = توان p</text>
+</svg>
+<figcaption>سه افراز عدد ۳ ↔ سه گروه آبلی از مرتبه‌ی $p^3$: $\ \mathbb Z_{p^3},\ \mathbb Z_{p^2}\times\mathbb Z_p,\ \mathbb Z_p\times\mathbb Z_p\times\mathbb Z_p$. (در شکل $\mathbb Z(p^k)$ همان $\mathbb Z_{p^k}$ است.)</figcaption>
+</figure>
+<div class="box thm"><div class="bt">نتیجه ۱۰</div>
+اگر $n=p_1^{a_1}\cdots p_k^{a_k}$ ($p_i$ها اول‌های متمایز)، تعداد گروه‌های آبلی از مرتبه‌ی $n$ برابر است با
+$$p(a_1)\,p(a_2)\cdots p(a_k).$$</div>
+<p><b>طرح اثبات جزوه:</b> «طبق قضیه‌ای (که ما نخواندیم)، چون گروه آبلی است، زیرگروه‌های $H_i$ با $|H_i|=p_i^{a_i}$ موجودند. اشتراک هر کدام با ضرب بقیه $e$ است (اثبات مثل قبل). پس $G\cong H_1\times\cdots\times H_k$ و برای هر $H_i$، طبق گزاره‌ی ۹، $p(a_i)$ حالت داریم؛ پس روی هم $p(a_1)\cdots p(a_k)$ حالت.» اثبات کامل هر دو حکم (بدون استفاده از قضیه‌ی نخوانده) در <a href="#c10">تمرین کلاس ۱۰</a> آمده است.</p>
+<div class="box ex"><div class="bt">📌 مثال</div>
+$|G|=72=2^3\cdot3^2$: تعداد $=p(3)\,p(2)=3\cdot2=6$. مرتبه‌ی $60=2^2\cdot3\cdot5$: تعداد $=p(2)p(1)p(1)=2$ — همان دو گروه بخش قبل. مرتبه‌ی خالی از مربع: همه‌ی توان‌ها $1$اند و تعداد $=1$ — همان قضیه‌ی ۶!</div>
+<div class="widget"><div class="wt">🔬 همه‌ی گروه‌های آبلی از مرتبه‌ی $n$</div>
+<div class="ctl">n = <input type="number" id="an" value="72" min="1" max="1000000"></div>
+<div class="out" id="aout"></div>
+<p style="font-size:.9em">ستون چپ: شکل «توان اول‌ها» (هر عامل $\mathbb Z_{p^a}$)؛ ستون راست: شکل یکتای قضیه‌ی ۷ با $m_1\mid m_2\mid\cdots$.</p>
+</div>
+</section>
+
+<!-- ============ 9 ============ -->
+<section id="s9"><h2><span class="num">۹</span> زیرگروه‌های گروه‌های متناهی‌مولد</h2>
+<div class="box thm"><div class="bt">گزاره ۱۱</div>
+هر زیرگروه یک گروه <b>آبلی</b> با تولید متناهی، با تولید متناهی است.</div>
+<p>(این گزاره در جزوه بدون اثبات آمده و از همان خانواده‌ی قضیه‌ی ۷ است. حالت خیلی خاص آن را قبلاً دیده‌ایم: هر زیرگروه $\mathbb Z$ به شکل $k\mathbb Z=\langle k\rangle$ است، پس دوری است.)</p>
+<div class="box warn"><div class="bt">⚠️ برای گروه‌های ناآبلی این حکم برقرار نیست</div>
+فرض کنیم $G$ گروه همه‌ی «کلمه‌ها»یی باشد که با $x$ و $y$ و توان‌هایشان (مثبت و منفی) ساخته می‌شوند، با ضرب «پشت‌سرهم نوشتن و ساده کردن $xx^{-1}$ و $yy^{-1}$» (این گروه را <b>گروه آزاد</b> روی $x,y$ می‌نامند). $G$ با دو عضو $x,y$ تولید می‌شود. اما زیرگروه
+$$H=\langle x^iyx^{-i}\mid i\in\mathbb N\rangle$$
+را نمی‌توان با تعداد متناهی عضو تولید کرد. شهود: $x^iyx^{-i}$ یعنی «$i$ قدم برو، یک $y$ بگذار، برگرد». با تعداد متناهی کلمه، فقط تا یک عمق محدود $N$ می‌توان $y$ گذاشت؛ $x^{N+1}yx^{-(N+1)}$ دور از دسترس می‌ماند. اثبات دقیق: <a href="#c11">تمرین کلاس ۱۱</a>.</div>
+<figure class="fig">
+<svg viewBox="0 0 340 120" width="100%" style="max-width:360px" role="img" aria-label="مولدهای x^i y x^-i روی خط">
+  <line x1="20" y1="70" x2="320" y2="70" stroke="var(--line)" stroke-width="2"/>
+  <g font-size="11" text-anchor="middle" fill="var(--ink)">
+    <circle cx="300" cy="70" r="5" fill="var(--ink)"/><text x="300" y="92">0</text>
+    <circle cx="250" cy="70" r="5" fill="var(--ink)"/><text x="250" y="92">1</text>
+    <circle cx="200" cy="70" r="5" fill="var(--ink)"/><text x="200" y="92">2</text>
+    <circle cx="150" cy="70" r="5" fill="var(--ink)"/><text x="150" y="92">N</text>
+    <circle cx="100" cy="70" r="5" fill="var(--rose)"/><text x="100" y="92" fill="var(--rose)">N+1</text>
+  </g>
+  <g fill="var(--teal)"><rect x="293" y="40" width="14" height="22" rx="3"/><rect x="243" y="40" width="14" height="22" rx="3"/><rect x="193" y="40" width="14" height="22" rx="3"/><rect x="143" y="40" width="14" height="22" rx="3"/></g>
+  <rect x="93" y="40" width="14" height="22" rx="3" fill="none" stroke="var(--rose)" stroke-dasharray="3 2" stroke-width="2"/>
+  <text x="225" y="25" text-anchor="middle" font-size="11" fill="var(--teal)">y در جای i (مولد x^i y x^-i)</text>
+  <text x="100" y="112" text-anchor="middle" font-size="11" fill="var(--rose)">دست‌نیافتنی</text>
+</svg>
+<figcaption>مولد $x^iyx^{-i}$ مثل یک «چراغ» در جای $i$ یک خط است. چند مولد متناهی فقط چراغ‌های $0,\dots,N$ را روشن/خاموش می‌کنند؛ چراغ $N+1$ هرگز.</figcaption>
+</figure>
+</section>
+
+<!-- ============ 10 ============ -->
+<section id="s10"><h2><span class="num">۱۰</span> جعبه‌ابزار اثبات</h2>
+<div class="box tech"><div class="bt">🛠 برای نشان دادن اینکه $G=H\times K$ (داخلی)</div>
+۱) نشان بده $H\trianglelefteq G$ و $K\trianglelefteq G$ (در گروه آبلی رایگان است).
+<br>۲) نشان بده $H\cap K=\{e\}$. ترفند رایج: «$|H\cap K|$ هم $|H|$ را عاد می‌کند هم $|K|$ را؛ اگر $(|H|,|K|)=1$ پس $|H\cap K|=1$.»
+<br>۳) نشان بده $HK=G$؛ در حالت متناهی: $|HK|=\frac{|H||K|}{|H\cap K|}=|H||K|=|G|$.
+<br><i>جمله‌ی شروع:</i> «طبق قضیه‌ی معادل‌های ضرب مستقیم داخلی (شرط د) کافی است نشان دهیم …»</div>
+<div class="box tech"><div class="bt">🛠 برای $n$ تکه: استقرا روی $|H_1\cdots H_i|$</div>
+در گروه آبلی (یا وقتی تکه‌ها جابه‌جا می‌شوند) $|H_1\cdots H_{i+1}|=\frac{|H_1\cdots H_i||H_{i+1}|}{|H_1\cdots H_i\cap H_{i+1}|}$؛ اشتراک را با «مرتبه‌ی عضو مشترک هر دو عدد نسبت به هم اول را عاد می‌کند» بدیهی کن.</div>
+<div class="box tech"><div class="bt">🛠 جابه‌جایی از نرمال بودن</div>
+اگر $H,K\trianglelefteq G$ و $H\cap K=\{e\}$: جابه‌جاگر $hkh^{-1}k^{-1}$ را یک بار به شکل $(hkh^{-1})k^{-1}\in K$ و یک بار به شکل $h(kh^{-1}k^{-1})\in H$ ببین.</div>
+<div class="box tech"><div class="bt">🛠 برای نشان دادن اینکه دو گروه یک‌ریخت <i>نیستند</i></div>
+یک ویژگی پایا پیدا کن: بیشترین مرتبه‌ی عضوها (مثل $\mathbb Z_{mn}$ عضو مرتبه‌ی $mn$ دارد ولی $\mathbb Z_m\times\mathbb Z_n$ وقتی $(m,n)\gt 1$ ندارد)، تعداد عضوهای مرتبه‌ی ۲، آبلی بودن، دوری بودن. یادت باشد: $o(x,y)=[o(x),o(y)]$.</div>
+<div class="box tech"><div class="bt">🛠 برای فهرست کردن گروه‌های آبلی از مرتبه‌ی $n$</div>
+۱) $n=p_1^{a_1}\cdots p_k^{a_k}$. ۲) برای هر $p_i$ همه‌ی افرازهای $a_i$ را بنویس. ۳) از هر $p_i$ یک افراز بردار و $\mathbb Z_{p_i^{\text{part}}}$ها را کنار هم بگذار. ۴) برای شکل یکتای $m_1\mid\cdots\mid m_r$: بزرگ‌ترین توان هر اول را در هم ضرب کن تا $m_r$ شود، دومین بزرگ‌ترها را تا $m_{r-1}$ شود، و …</div>
+</section>
+
+<!-- ============ 11 ============ -->
+<section id="s11"><h2><span class="num">۱۱</span> مسئله‌های حل‌شده (همه‌ی تمرین‌های جزوه)</h2>
+
+<div class="problem" id="c1"><div class="pt">تمرین کلاس ۱ <span class="lvl">ساده</span></div>
+«ب ⇒ ج: روشن.» — در قضیه‌ی ۱ ثابت کنید (ب) ⇒ (ج).
+<p class="hint">💡 ایده: $e$ یک نمایش «بدیهی» دارد.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step">شرط نرمال بودن ($H_i\trianglelefteq H$ برای هر $i$) در (ب) و (ج) یکسان است؛ پس از (ب) مستقیم به دست می‌آید.</div>
+<div class="step">فرض کنیم $e=x_1\cdots x_n$ با $x_i\in H_i$. از طرف دیگر $e=e\cdot e\cdots e$ و $e\in H_i$ برای هر $i$؛ پس این هم نمایشی از $e\in H$ است.</div>
+<div class="step">طبق (ب) نمایش $e$ یکتاست؛ پس دو نمایش مؤلفه‌به‌مؤلفه برابرند: برای هر $i$، $x_i=e$. این همان (ج) است. <span class="qed">∎</span></div>
+</div></div></details>
+</div>
+
+<div class="problem" id="c2"><div class="pt">تمرین کلاس ۲ <span class="lvl">ساده</span></div>
+«می‌دانیم $H\cap K=\{e\}$. چرا؟» — فرض: $|G|=pq$ ($p\ne q$ اول)، $H,K\le G$، $|H|=p$، $|K|=q$. ثابت کنید $H\cap K=\{e\}$.
+<p class="hint">💡 ایده: لاگرانژ در دو زیرگروه.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step">اشتراک دو زیرگروه زیرگروه است؛ پس $H\cap K\le H$ و $H\cap K\le K$.</div>
+<div class="step">طبق قضیه‌ی لاگرانژ: $|H\cap K|\mid|H|=p$ و $|H\cap K|\mid|K|=q$. پس $|H\cap K|\mid(p,q)$.</div>
+<div class="step">چون $p,q$ اول‌های متمایزند، $(p,q)=1$؛ پس $|H\cap K|=1$ و $H\cap K=\{e\}$. <span class="qed">∎</span>
+<br><i>نکته: نرمال بودن اینجا لازم نشد؛ فقط مرتبه‌ها مهم‌اند.</i></div>
+</div></div></details>
+</div>
+
+<div class="problem" id="c3"><div class="pt">تمرین کلاس ۳ <span class="lvl mid">متوسط</span></div>
+«همچنین ثابت کنید $G$ دوری است.» — با فرض‌های گزاره‌ی ۴ ($|G|=pq$، $H,K\trianglelefteq G$، $|H|=p$، $|K|=q$) ثابت کنید $G$ دوری است.
+<p class="hint">💡 ایده: مولد $H$ و مولد $K$ جابه‌جا می‌شوند؛ مرتبه‌ی حاصل‌ضربشان $pq$ است.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step"><b>جابه‌جایی:</b> طبق تمرین ۲، $H\cap K=\{e\}$؛ و $H,K\trianglelefteq G$. طبق لم ۲، برای هر $h\in H,k\in K$: $hk=kh$.</div>
+<div class="step"><b>عضوهای مرتبه‌ی $p$ و $q$:</b> $|H|=p\gt 1$؛ پس $a\in H$ با $a\ne e$ هست. $o(a)\mid p$ و $o(a)\ne1$، پس $o(a)=p$ (همان چیزی که کوشی هم می‌دهد). به همین ترتیب $b\in K$ با $o(b)=q$.</div>
+<div class="step"><b>$o(ab)=pq$:</b> چون $ab=ba$: $(ab)^{pq}=a^{pq}b^{pq}=(a^p)^q(b^q)^p=e$. پس $o(ab)\mid pq$. حالا فرض کنیم $(ab)^t=e$؛ آن‌گاه $a^tb^t=e$، یعنی $a^t=b^{-t}\in H\cap K=\{e\}$. پس $a^t=e$ و $b^t=e$، در نتیجه $p\mid t$ و $q\mid t$، و چون $(p,q)=1$، $pq\mid t$. پس $o(ab)=pq$ (یعنی $[p,q]$).</div>
+<div class="step"><b>نتیجه:</b> $|\langle ab\rangle|=o(ab)=pq=|G|$ و $\langle ab\rangle\subseteq G$؛ پس $G=\langle ab\rangle$ دوری است و $G\cong\mathbb Z_{pq}$. <span class="qed">∎</span></div>
+</div></div></details>
+</div>
+
+<div class="problem" id="c4"><div class="pt">تمرین کلاس ۴ <span class="lvl mid">متوسط</span></div>
+«برعکس حکم: اگر $\mathbb Z_{mn}\cong\mathbb Z_m\times\mathbb Z_n$ آن‌گاه $(m,n)=1$؟» — ثابت کنید.
+<p class="hint">💡 ایده: بیشترین مرتبه‌ی عضو در $\mathbb Z_m\times\mathbb Z_n$ برابر $[m,n]$ است.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step"><b>مرتبه در ضرب مستقیم:</b> برای $z=(x,y)$: $kz=(kx,ky)=(0,0)$ اگر و تنها اگر $o(x)\mid k$ و $o(y)\mid k$، اگر و تنها اگر $[o(x),o(y)]\mid k$. پس $o(z)=[o(x),o(y)]$.</div>
+<div class="step">$o(x)\mid m$ و $o(y)\mid n$ (لاگرانژ)؛ و $m,n\mid[m,n]$؛ پس $[o(x),o(y)]\mid[m,n]$، به‌خصوص $o(z)\le[m,n]$ برای هر $z$.</div>
+<div class="step">فرض کنیم $f:\mathbb Z_{mn}\to\mathbb Z_m\times\mathbb Z_n$ یک‌ریختی است. $[1]\in\mathbb Z_{mn}$ مرتبه‌ی $mn$ دارد و یک‌ریختی مرتبه را حفظ می‌کند، پس $o(f([1]))=mn$. در نتیجه $mn\le[m,n]$.</div>
+<div class="step">از طرفی همیشه $[m,n]\le mn$ (چون $mn$ مضرب مشترک است). پس $[m,n]=mn$. با فرمول $(m,n)\cdot[m,n]=mn$ داریم $(m,n)=1$. <span class="qed">∎</span>
+<br><i>مثال: $\mathbb Z_8\not\cong\mathbb Z_2\times\mathbb Z_4$ چون در دومی هیچ عضوی مرتبه‌ی بیشتر از $[2,4]=4$ ندارد.</i></div>
+</div></div></details>
+</div>
+
+<div class="problem" id="c5"><div class="pt">تمرین کلاس ۵ <span class="lvl mid">متوسط</span></div>
+«مثلاً $\mathbb Z_{mn}=m\mathbb Z_{mn}\times n\mathbb Z_{mn}$.» — فرض کنید $(m,n)=1$. نشان دهید $\mathbb Z_{mn}$ حاصل‌جمع مستقیم داخلی $m\mathbb Z_{mn}=\{[mk]\}$ و $n\mathbb Z_{mn}=\{[nk]\}$ است، و $m\mathbb Z_{mn}\cong\mathbb Z_n$، $n\mathbb Z_{mn}\cong\mathbb Z_m$.
+<p class="hint">💡 ایده: مرتبه‌ی $[m]$ در $\mathbb Z_{mn}$ برابر $n$ است.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step"><b>زیرگروه دوری بودن:</b> $m\mathbb Z_{mn}=\{k[m]\mid k\in\mathbb Z\}=\langle[m]\rangle$. مرتبه‌ی $[m]$: $k[m]=[0]\iff mn\mid km\iff n\mid k$؛ پس $o([m])=n$ و $|m\mathbb Z_{mn}|=n$، و چون دوری است، $m\mathbb Z_{mn}\cong\mathbb Z_n$. به همین ترتیب $n\mathbb Z_{mn}=\langle[n]\rangle\cong\mathbb Z_m$ با $m$ عضو.</div>
+<div class="step"><b>نرمال:</b> $\mathbb Z_{mn}$ آبلی است؛ همه‌ی زیرگروه‌ها نرمال‌اند.</div>
+<div class="step"><b>اشتراک:</b> $|m\mathbb Z_{mn}\cap n\mathbb Z_{mn}|$ هم $n$ را عاد می‌کند هم $m$ را؛ چون $(m,n)=1$، اشتراک $\{[0]\}$ است.</div>
+<div class="step"><b>جمع:</b> $|m\mathbb Z_{mn}+n\mathbb Z_{mn}|=\frac{n\cdot m}{1}=mn$، پس برابر کل $\mathbb Z_{mn}$ است. طبق قضیه‌ی ۱ (د)، $\mathbb Z_{mn}=m\mathbb Z_{mn}\oplus n\mathbb Z_{mn}$. <span class="qed">∎</span>
+<br><i>مثال: $\mathbb Z_6=\{0,2,4\}\oplus\{0,3\}$ (با $m=2,n=3$). و اگر $(m,n)\ne1$ کار خراب می‌شود: در $\mathbb Z_8$، $2\mathbb Z_8\cap4\mathbb Z_8=\{0,4\}$.</i></div>
+</div></div></details>
+</div>
+
+<div class="problem" id="c6"><div class="pt">تمرین کلاس ۶ <span class="lvl mid">متوسط</span></div>
+«از همین می‌توان نتیجه گرفت (با تغییر اندیس‌ها): $\forall i:\ H_i\cap(H_1\cdots\widehat{H_i}\cdots H_k)=\{e\}$.» — در اثبات قضیه‌ی ۶ ($G$ آبلی، $|H_j|=p_j$، $p_j$ها متمایز)، این را ثابت کنید.
+<p class="hint">💡 ایده: $|H_1\cdots\widehat{H_i}\cdots H_k|=\prod_{j\ne i}p_j$، که نسبت به $p_i$ اول است.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step">چون $G$ آبلی است، ترتیب ضرب زیرگروه‌ها مهم نیست ($H_aH_b=H_bH_a$) و هر ضرب از $H_j$ها زیرگروه است. پس ادعای گام ۲ قضیه‌ی ۶ را می‌توان برای هر فهرستی از اول‌های متمایز به کار برد، مثلاً برای $k-1$ زیرگروه $H_1,\dots,\widehat{H_i},\dots,H_k$ (همان استقرا، با نام‌گذاری دوباره‌ی اندیس‌ها):
+$$|H_1\cdots\widehat{H_i}\cdots H_k|=\prod_{j\ne i}p_j .$$</div>
+<div class="step">فرض کنیم $x\in H_i\cap(H_1\cdots\widehat{H_i}\cdots H_k)$. طبق لاگرانژ، $o(x)\mid|H_i|=p_i$ و $o(x)\mid\prod_{j\ne i}p_j$.</div>
+<div class="step">چون $p_i$ با هیچ $p_j$ ($j\ne i$) برابر نیست، $(p_i,\prod_{j\ne i}p_j)=1$. پس $o(x)=1$ و $x=e$. <span class="qed">∎</span></div>
+</div></div></details>
+</div>
+
+<div class="problem" id="c7"><div class="pt">تمرین کلاس ۷ <span class="lvl mid">متوسط</span></div>
+(زیرنویس جزوه: $\underbrace{\mathbb Z_{p_1}\times\mathbb Z_{p_2}}_{\mathbb Z_{p_1p_2}}\times\cdots$) ثابت کنید اگر $p_1,\dots,p_k$ اول‌های متمایز باشند،
+$$\mathbb Z_{p_1}\times\mathbb Z_{p_2}\times\cdots\times\mathbb Z_{p_k}\cong\mathbb Z_{p_1p_2\cdots p_k}.$$
+<p class="hint">💡 ایده: استقرا روی $k$ و قضیه‌ی ۵ با $m=p_1\cdots p_{k-1}$، $n=p_k$.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step"><b>دو لم کوچک.</b> (الف) اگر $A\cong A'$ با $f$ و $B\cong B'$ با $g$، آن‌گاه $A\times B\cong A'\times B'$ با $(a,b)\mapsto(f(a),g(b))$ (همریختی است چون مؤلفه‌به‌مؤلفه؛ دوسویی چون $f,g$ دوسویی‌اند). (ب) $(A_1\times\cdots\times A_{k-1})\times A_k\cong A_1\times\cdots\times A_k$ با $((a_1,\dots,a_{k-1}),a_k)\mapsto(a_1,\dots,a_k)$ — واضحاً دوسویی و ضرب‌نگه‌دار.</div>
+<div class="step"><b>پایه:</b> $k=1$ بدیهی است.</div>
+<div class="step"><b>گام استقرا:</b> فرض کنیم $\mathbb Z_{p_1}\times\cdots\times\mathbb Z_{p_{k-1}}\cong\mathbb Z_{m}$ که $m=p_1\cdots p_{k-1}$. آن‌گاه طبق (ب) و (الف):
+$$\mathbb Z_{p_1}\times\cdots\times\mathbb Z_{p_k}\cong(\mathbb Z_{p_1}\times\cdots\times\mathbb Z_{p_{k-1}})\times\mathbb Z_{p_k}\cong\mathbb Z_m\times\mathbb Z_{p_k}.$$</div>
+<div class="step">چون $p_k$ هیچ‌کدام از $p_1,\dots,p_{k-1}$ نیست، $(m,p_k)=1$. طبق قضیه‌ی ۵ (۱)، $\mathbb Z_m\times\mathbb Z_{p_k}\cong\mathbb Z_{mp_k}=\mathbb Z_{p_1\cdots p_k}$. <span class="qed">∎</span></div>
+</div></div></details>
+</div>
+
+<div class="problem" id="c8"><div class="pt">تمرین کلاس ۸ <span class="lvl">ساده</span></div>
+«مثال: گروهی از مرتبه‌ی ۶۰ و آبلی: $G\cong\mathbb Z_{60}$ یا $\mathbb Z_2\times\mathbb Z_{30}$.» — ثابت کنید این دو تنها امکان‌اند و با هم یک‌ریخت نیستند.
+<p class="hint">💡 ایده: نتیجه‌ی ۸: زنجیرهای $1\lt m_1\mid\cdots\mid m_r$ با حاصل‌ضرب $60$ را پیدا کن.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step">طبق نتیجه‌ی ۸: $G\cong\mathbb Z_{m_1}\times\cdots\times\mathbb Z_{m_r}$ با $1\lt m_1\mid\cdots\mid m_r$ و $m_1\cdots m_r=60$.</div>
+<div class="step">هر $m_i$ ($i\lt r$) عامل $m_r$ است؛ پس هر اولی که $m_1$ را عاد کند، همه‌ی $m_i$ها را عاد می‌کند و $p^r\mid60$. چون $m_1\gt 1$، اولی مثل $p\mid m_1$ هست و $p^r\mid 60=2^2\cdot3\cdot5$؛ پس $r\le2$، و اگر $r=2$ آن‌گاه $p=2$.</div>
+<div class="step"><b>$r=1$:</b> $m_1=60$، یعنی $G\cong\mathbb Z_{60}$. <b>$r=2$:</b> $2\mid m_1$ و $m_1\mid m_2$ و $m_1m_2=60$؛ $m_1^2\mid m_1m_2=60$ و $m_1$ زوج، پس $m_1=2$ (چون $4^2=16\nmid60$، $6^2\nmid60$ و …) و $m_2=30$. یعنی $G\cong\mathbb Z_2\times\mathbb Z_{30}$.</div>
+<div class="step"><b>متمایزند:</b> $\mathbb Z_{60}$ عضو مرتبه‌ی $60$ دارد، ولی در $\mathbb Z_2\times\mathbb Z_{30}$ هر مرتبه حداکثر $[2,30]=30$ است (یا: یکتایی در قضیه‌ی ۷). <span class="qed">∎</span>
+<br><i>با زبان افرازها: $p(2)p(1)p(1)=2\cdot1\cdot1=2$. شکل «توان اول‌ها»: $\mathbb Z_4\times\mathbb Z_3\times\mathbb Z_5$ و $\mathbb Z_2\times\mathbb Z_2\times\mathbb Z_3\times\mathbb Z_5$.</i></div>
+</div></div></details>
+</div>
+
+<div class="problem" id="c9"><div class="pt">تمرین کلاس ۹ <span class="lvl">ساده</span></div>
+«گروه‌های مرتبه‌ی ۴ آبلی‌اند؛ $G\cong\mathbb Z_4$ یا $\mathbb Z_2\times\mathbb Z_2$ (کلاین).» — ثابت کنید.
+<p class="hint">💡 ایده: اگر عضوی از مرتبه‌ی ۴ نباشد، همه‌ی عضوهای غیرهمانی مرتبه‌ی ۲ دارند.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step">طبق لاگرانژ مرتبه‌ی هر عضو $1$، $2$ یا $4$ است.</div>
+<div class="step"><b>حالت ۱:</b> عضوی مثل $a$ با $o(a)=4$ هست. آن‌گاه $|\langle a\rangle|=4=|G|$، پس $G=\langle a\rangle$ دوری (و آبلی) و $G\cong\mathbb Z_4$.</div>
+<div class="step"><b>حالت ۲:</b> هر $x\ne e$ مرتبه‌ی $2$ دارد، یعنی $x=x^{-1}$ برای هر $x\in G$. آن‌گاه برای هر $a,b$: $ab=(ab)^{-1}=b^{-1}a^{-1}=ba$؛ پس $G$ آبلی است.</div>
+<div class="step">در حالت ۲، $a\ne e$ و $b\notin\{e,a\}$ را بگیر. $H=\langle a\rangle=\{e,a\}$ و $K=\langle b\rangle=\{e,b\}$ نرمال‌اند (آبلی)، $H\cap K=\{e\}$ و $|H||K|=4=|G|$. طبق قضیه‌ی ۱، $G=H\times K\cong\mathbb Z_2\times\mathbb Z_2$.</div>
+<div class="step">دو حالت یک‌ریخت نیستند ($\mathbb Z_4$ عضو مرتبه‌ی ۴ دارد، $\mathbb Z_2\times\mathbb Z_2$ ندارد). (همین نتیجه از نتیجه‌ی ۸ هم می‌آید: زنجیرهای $1\lt m_1\mid m_2$ با حاصل‌ضرب ۴ فقط $(4)$ و $(2,2)$اند — ولی آن فقط گروه‌های <i>آبلی</i> را فهرست می‌کند؛ آبلی بودن را باید جدا، مثل بالا، ثابت کرد.) <span class="qed">∎</span></div>
+</div></div></details>
+</div>
+
+<div class="problem" id="c10"><div class="pt">تمرین کلاس ۱۰ <span class="lvl hard">سخت</span></div>
+(گزاره‌ی ۹ و نتیجه‌ی ۱۰) ثابت کنید: (الف) تعداد گروه‌های آبلی از مرتبه‌ی $p^n$ برابر $p(n)$ است. (ب) اگر $n=p_1^{a_1}\cdots p_k^{a_k}$، تعداد گروه‌های آبلی از مرتبه‌ی $n$ برابر $p(a_1)\cdots p(a_k)$ است.
+<p class="hint">💡 ایده: (الف) از نتیجه‌ی ۸ و یکتایی. (ب) $G$ را به «بخش‌های $p_i$» بشکن: $H_i=\{x\in G\mid x^{p_i^{a_i}}=e\}$.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step"><b>(الف)</b> طبق نتیجه‌ی ۸، $G\cong\mathbb Z_{m_1}\times\cdots\times\mathbb Z_{m_r}$ با $1\lt m_1\mid\cdots\mid m_r$ و $m_1\cdots m_r=p^n$. هر $m_i$ عامل $p^n$ و بزرگ‌تر از $1$ است، پس $m_i=p^{a_i}$ با $a_i\ge1$؛ شرط $m_1\mid\cdots\mid m_r$ یعنی $a_1\le\cdots\le a_r$؛ و $\sum a_i=n$. پس هر گروه یک افراز $n$ می‌دهد. برعکس هر افراز $a_1\le\cdots\le a_r$ زنجیر $p^{a_1}\mid\cdots\mid p^{a_r}$ را می‌دهد، پس یک گروه. طبق یکتایی قضیه‌ی ۷، افرازهای متفاوت گروه‌های نایک‌ریخت می‌دهند. پس تناظر یک‌به‌یک است و تعداد $=p(n)$.</div>
+<div class="step"><b>(ب) — گام ۱: بخش‌ها.</b> $G$ آبلی، $|G|=n$. قرار دهید $q_i=p_i^{a_i}$ و $H_i=\{x\in G\mid x^{q_i}=e\}$. $H_i$ زیرگروه است: $e\in H_i$، و اگر $x,y\in H_i$ آن‌گاه $(xy^{-1})^{q_i}=x^{q_i}(y^{q_i})^{-1}=e$ (آبلی بودن). نرمال هم هست (آبلی).</div>
+<div class="step"><b>گام ۲: $G=H_1\cdots H_k$.</b> قرار دهید $n_i=n/q_i$. چون $(n_1,\dots,n_k)=1$ (هیچ $p_i$ همه‌ی $n_j$ها را عاد نمی‌کند: $p_i\nmid n_i$)، اعداد صحیح $u_i$ با $\sum u_in_i=1$ هستند. برای $x\in G$: $x=x^{\sum u_in_i}=\prod_i x^{u_in_i}$، و $(x^{u_in_i})^{q_i}=(x^n)^{u_i}=e$؛ پس $x^{u_in_i}\in H_i$.</div>
+<div class="step"><b>گام ۳: اشتراک‌ها.</b> اگر $y\in H_i\cap(H_1\cdots\widehat{H_i}\cdots H_k)$، آن‌گاه $y^{q_i}=e$ و $y=\prod_{j\ne i}y_j$ با $y_j^{q_j}=e$؛ با آبلی بودن $y^{n_i}=\prod_{j\ne i}y_j^{n_i}=e$ (چون $q_j\mid n_i$). پس $o(y)$ هم $q_i$ را عاد می‌کند هم $n_i$ را، و $(q_i,n_i)=1$؛ پس $y=e$. طبق قضیه‌ی ۱: $G=H_1\times\cdots\times H_k$ (داخلی).</div>
+<div class="step"><b>گام ۴: $|H_i|=p_i^{a_i}$.</b> اگر اول $q\ne p_i$ مرتبه‌ی $H_i$ را عاد کند، طبق قضیه‌ی کوشی (آبلی) عضو $x\in H_i$ با $o(x)=q$ هست؛ اما $o(x)\mid q_i=p_i^{a_i}$ — تناقض. پس $|H_i|$ توانی از $p_i$ است. از طرفی $\prod|H_i|=|G|=n=\prod p_i^{a_i}$؛ با یکتایی تجزیه به اول‌ها، $|H_i|=p_i^{a_i}$.</div>
+<div class="step"><b>گام ۵: شمارش.</b> به هر $G$ دنباله‌ی $(H_1,\dots,H_k)$ را نسبت بده. (i) اگر $f:G\to G'$ یک‌ریختی باشد، $f(H_i)=H_i'$ (چون $x^{q_i}=e\iff f(x)^{q_i}=e$)؛ پس $H_i\cong H_i'$. (ii) برعکس اگر $H_i\cong H_i'$ برای هر $i$، آن‌گاه $G\cong\prod H_i\cong\prod H_i'\cong G'$. (iii) هر دنباله‌ی $(A_1,\dots,A_k)$ از گروه‌های آبلی با $|A_i|=p_i^{a_i}$ پیش می‌آید: $G=A_1\times\cdots\times A_k$ و در آن، $(x_1,\dots,x_k)^{q_i}=e$ فقط وقتی $x_j=e$ برای $j\ne i$ (چون $q_i$ نسبت به $|A_j|$ اول است)، پس $H_i\cong A_i$. بنابراین کلاس‌های یک‌ریختی گروه‌های آبلی مرتبه‌ی $n$ با دنباله‌های (کلاس‌های یک‌ریختی) $A_i$ در تناظر یک‌به‌یک‌اند، و طبق (الف) برای $A_i$ دقیقاً $p(a_i)$ انتخاب داریم. تعداد $=p(a_1)\cdots p(a_k)$. <span class="qed">∎</span></div>
+</div></div></details>
+</div>
+
+<div class="problem" id="c11"><div class="pt">تمرین کلاس ۱۱ <span class="lvl hard">سخت</span></div>
+«$H=\langle x^iyx^{-i}\mid i\in\mathbb N\rangle$ — می‌توان ثابت کرد که متناهی‌مولد نیست.» — ($G$ گروه آزاد روی $x,y$.) ثابت کنید.
+<p class="hint">💡 ایده: هر مجموعه‌ی متناهی در $H$ داخل $\langle y_0,\dots,y_N\rangle$ است ($y_i=x^iyx^{-i}$). یک همریختی پیدا کن که $y_{N+1}$ را از تصویر آن زیرگروه بیرون بیندازد.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step"><b>ویژگی گروه آزاد:</b> چون عضوهای $G$ کلمه‌هایی بر حسب $x^{\pm1},y^{\pm1}$ هستند و تنها قانون، حذف $xx^{-1}$ و $yy^{-1}$ است، برای هر گروه $M$ و هر دو عضو $X,Y\in M$ نگاشت «$x\mapsto X$، $y\mapsto Y$، کلمه $\mapsto$ حاصل‌ضرب متناظر» یک همریختی خوش‌تعریف $\psi:G\to M$ است (حذف $xx^{-1}$ در $M$ هم $XX^{-1}=e$ است).</div>
+<div class="step"><b>گروه $M$:</b> $t$ را یک متغیر صوری بگیر و $M$ را گروه ماتریس‌های $\begin{pmatrix}t^k&f\\0&1\end{pmatrix}$ ($k\in\mathbb Z$، $f$ یک «چندجمله‌ای لورانی» یعنی جمع متناهی $\sum c_jt^j$ با $c_j\in\mathbb Z$، $j\in\mathbb Z$) با ضرب ماتریسی. (بسته است و وارون $\begin{pmatrix}t^{-k}&-t^{-k}f\\0&1\end{pmatrix}$ است.) قرار بده $X=\begin{pmatrix}t&0\\0&1\end{pmatrix}$ و $Y=\begin{pmatrix}1&1\\0&1\end{pmatrix}$.</div>
+<div class="step"><b>محاسبه:</b> $X^iYX^{-i}=\begin{pmatrix}t^i&0\\0&1\end{pmatrix}\begin{pmatrix}1&1\\0&1\end{pmatrix}\begin{pmatrix}t^{-i}&0\\0&1\end{pmatrix}=\begin{pmatrix}1&t^i\\0&1\end{pmatrix}$. و $\begin{pmatrix}1&f\\0&1\end{pmatrix}\begin{pmatrix}1&g\\0&1\end{pmatrix}=\begin{pmatrix}1&f+g\\0&1\end{pmatrix}$. پس $U_N=\{\begin{pmatrix}1&f\\0&1\end{pmatrix}\mid f=c_0+c_1t+\cdots+c_Nt^N\}$ زیرگروه $M$ است و $\psi(y_i)\in U_N$ برای $0\le i\le N$.</div>
+<div class="step"><b>هر مجموعه‌ی متناهی در یک $\langle y_0,\dots,y_N\rangle$:</b> هر عضو $H$ حاصل‌ضرب متناهی از $y_i^{\pm1}$هاست؛ اگر $S\subseteq H$ متناهی باشد، $N$ را بزرگ‌ترین اندیس $y_i$ به‌کاررفته در نوشتن عضوهای $S$ بگیر؛ آن‌گاه $\langle S\rangle\subseteq\langle y_0,\dots,y_N\rangle$.</div>
+<div class="step"><b>تناقض:</b> اگر $H=\langle S\rangle$ با $S$ متناهی، آن‌گاه $y_{N+1}\in\langle y_0,\dots,y_N\rangle$، پس $\psi(y_{N+1})\in\psi(\langle y_0,\dots,y_N\rangle)\subseteq U_N$ (تصویر یک زیرگروه تولیدشده، داخل زیرگروه تولیدشده توسط تصویرهاست). اما $\psi(y_{N+1})=\begin{pmatrix}1&t^{N+1}\\0&1\end{pmatrix}$ و $t^{N+1}$ ترکیب صحیحی از $1,t,\dots,t^N$ نیست (چندجمله‌ای‌ها برابرند فقط وقتی ضریب‌ها برابرند). تناقض. پس $H$ متناهی‌مولد نیست، هرچند $G=\langle x,y\rangle$ متناهی‌مولد است. <span class="qed">∎</span></div>
+</div></div></details>
+</div>
+</section>
+
+<!-- ============ 12 ============ -->
+<section id="s12"><h2><span class="num">۱۲</span> دام‌های رایج</h2>
+<div class="box warn"><div class="bt">⚠️ اشتباه‌هایی که در امتحان زیاد دیده می‌شود</div>
+<ul>
+<li><b>«$H\cap K=\{e\}$ و $HK=G$ پس $G=H\times K$»</b> — غلط بدون نرمال بودن هر دو. $S_3$ با $H=A_3$ و $K=\langle(1\,2)\rangle$ مثال نقض است.</li>
+<li><b>اشتراک دوبه‌دو برای $n\ge3$ کافی نیست:</b> در $\mathbb Z_2\times\mathbb Z_2$ سه زیرگروه مرتبه‌ی ۲ دوبه‌دو اشتراک بدیهی دارند، ولی $|H_1||H_2||H_3|=8\ne4$. باید هر $H_i$ را با <i>ضرب همه‌ی بقیه</i> مقایسه کرد.</li>
+<li><b>$\mathbb Z_m\times\mathbb Z_n\cong\mathbb Z_{mn}$ همیشه؟</b> نه! فقط وقتی $(m,n)=1$. مثلاً $\mathbb Z_2\times\mathbb Z_2\not\cong\mathbb Z_4$.</li>
+<li><b>«$\mathbb Z_m$ زیرگروه $\mathbb Z_{mn}$ است»</b> — غلط؛ زیرگروهی <i>یک‌ریخت</i> با آن ($n\mathbb Z_{mn}$) هست.</li>
+<li><b>مرتبه در ضرب مستقیم:</b> $o(x,y)=[o(x),o(y)]$ (ک.م.م)، نه $o(x)\,o(y)$ و نه $\max$.</li>
+<li><b>شرط بخش‌پذیری در قضیه‌ی اساسی:</b> $\mathbb Z_2\times\mathbb Z_3$ «شکل یکتا» نیست؛ شکل یکتا $\mathbb Z_6$ است. و $\mathbb Z_4\times\mathbb Z_2$ را باید $\mathbb Z_2\times\mathbb Z_4$ نوشت ($m_1\mid m_2$ با ترتیب صعودی).</li>
+<li><b>شمردن گروه‌های آبلی با شمردن مقسوم‌علیه‌ها:</b> تعداد گروه‌های آبلی مرتبه‌ی $p^n$ برابر $p(n)$ (افرازها) است، نه $n$. مثلاً برای $p^4$: پنج گروه، نه چهار.</li>
+<li><b>قضیه‌ی ۶ برای ناآبلی:</b> «مرتبه‌ی خالی از مربع ⇒ دوری» فقط برای آبلی؛ $S_3$ مثال نقض.</li>
+<li><b>«زیرگروه متناهی‌مولد، متناهی‌مولد است»</b> — فقط برای گروه‌های آبلی تضمین شده؛ در گروه آزاد $\langle x,y\rangle$ غلط است.</li>
+</ul></div>
+</section>
+
+<!-- ============ 13 ============ -->
+<section id="s13"><h2><span class="num">۱۳</span> تمرین تشریحی (از مسائل فصل ۹ کتاب)</h2>
+
+<div class="problem" id="e1"><div class="pt">تمرین ۱ <span class="lvl">ساده</span></div>
+(کتاب، فصل ۹، مسئله‌ی ۱) ثابت کنید $Z(G_1\times\cdots\times G_k)=Z(G_1)\times\cdots\times Z(G_k)$.
+<details><summary>راهنما</summary><div class="inner">برای $\subseteq$، عضو مرکزی را با $(e,\dots,g_i,\dots,e)$ جابه‌جا کن.</div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+<b>$\supseteq$:</b> اگر $a_i\in Z(G_i)$ برای هر $i$، برای هر $(g_1,\dots,g_k)$: $(a_i)(g_i)=(a_ig_i)=(g_ia_i)=(g_i)(a_i)$.
+<br><b>$\subseteq$:</b> فرض کنیم $(a_1,\dots,a_k)$ مرکزی است. برای $i$ ثابت و $g\in G_i$ دلخواه، با $(e,\dots,g,\dots,e)$ (در جای $i$) جابه‌جا می‌شود؛ مقایسه‌ی مؤلفه‌ی $i$-ام: $a_ig=ga_i$. پس $a_i\in Z(G_i)$. <span class="qed">∎</span>
+</div></details>
+</div>
+
+<div class="problem" id="e2"><div class="pt">تمرین ۲ <span class="lvl">ساده</span></div>
+(کتاب، فصل ۹، مسئله‌ی ۳) آیا $\mathbb Z\oplus\mathbb Z$ دوری است؟ چرا؟
+<details><summary>راهنما</summary><div class="inner">اگر $(a,b)$ مولد باشد، $(1,0)$ و $(0,1)$ هر دو مضرب آن‌اند.</div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+خیر. فرض کنیم $\mathbb Z\oplus\mathbb Z=\langle(a,b)\rangle$. پس $k,l\in\mathbb Z$ هستند که $(1,0)=k(a,b)$ و $(0,1)=l(a,b)$. از اولی $ka=1$ (پس $k\ne0$ و $a\ne0$) و $kb=0$، پس $b=0$. آن‌گاه از دومی $lb=0\ne1$ — تناقض. (یا: طبق قضیه‌ی ۷ یکتایی $m$ — رتبه‌ی $\mathbb Z^2$ برابر $2$ است و $\mathbb Z$ رتبه‌ی $1$ دارد.) <span class="qed">∎</span>
+</div></details>
+</div>
+
+<div class="problem" id="e3"><div class="pt">تمرین ۳ <span class="lvl mid">متوسط</span></div>
+(کتاب، فصل ۹، مسئله‌ی ۴) فرض کنید $\Delta=\{(x,x)\mid x\in G\}$. ثابت کنید $\Delta\le G\times G$ و $\Delta\trianglelefteq G\times G$ اگر و تنها اگر $G$ آبلی باشد.
+<details><summary>راهنما</summary><div class="inner">$(g,e)(x,x)(g,e)^{-1}=(gxg^{-1},x)$.</div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+<b>زیرگروه:</b> $(e,e)\in\Delta$ و $(x,x)(y,y)^{-1}=(xy^{-1},xy^{-1})\in\Delta$.
+<br><b>اگر $G$ آبلی:</b> $(g,h)(x,x)(g,h)^{-1}=(gxg^{-1},hxh^{-1})=(x,x)\in\Delta$.
+<br><b>اگر $\Delta$ نرمال:</b> برای هر $g,x\in G$: $(g,e)(x,x)(g^{-1},e)=(gxg^{-1},x)\in\Delta$، پس $gxg^{-1}=x$، یعنی $gx=xg$. پس $G$ آبلی است. <span class="qed">∎</span>
+</div></details>
+</div>
+
+<div class="problem" id="e4"><div class="pt">تمرین ۴ <span class="lvl">ساده</span></div>
+(کتاب، فصل ۹، مسئله‌ی ۵) آیا $\mathbb Z_4\oplus\mathbb Z_8$ زیرگروه نرمالی از شاخص ۱۶ دارد؟ چرا؟
+<details><summary>راهنما</summary><div class="inner">شاخص ۱۶ در گروهی با ۳۲ عضو یعنی زیرگروهی با ۲ عضو.</div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+بله. $|\mathbb Z_4\oplus\mathbb Z_8|=32$، پس زیرگروهی از شاخص ۱۶ یعنی زیرگروهی از مرتبه‌ی $32/16=2$. عضو $([2],[0])$ مرتبه‌ی $2$ دارد، پس $N=\{(0,0),([2],[0])\}$ زیرگروه مرتبه‌ی ۲ است. گروه آبلی است، پس $N$ نرمال است و $[G:N]=32/2=16$. <span class="qed">∎</span>
+</div></details>
+</div>
+
+<div class="problem" id="e5"><div class="pt">تمرین ۵ <span class="lvl mid">متوسط</span></div>
+(کتاب، فصل ۹، مسئله‌ی ۶) فرض کنید $G$ متناهی و نابدیهی است و مرتبه‌ی هر عضو غیرهمانی آن $2$ است. ثابت کنید برای یک $n\in\mathbb N$، $|G|=2^n$ و $G\cong\mathbb Z_2\times\cdots\times\mathbb Z_2$ ($n$ بار).
+<details><summary>راهنما</summary><div class="inner">اول آبلی بودن (مثل تمرین کلاس ۹)، بعد نتیجه‌ی ۸.</div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+<b>آبلی:</b> برای هر $x$، $x^2=e$ پس $x=x^{-1}$. آن‌گاه $ab=(ab)^{-1}=b^{-1}a^{-1}=ba$.
+<br><b>ساختار:</b> طبق نتیجه‌ی ۸، $G\cong\mathbb Z_{m_1}\times\cdots\times\mathbb Z_{m_n}$ با $m_i\gt 1$. عضو $(0,\dots,[1],\dots,0)$ (با $[1]$ در جای $i$) مرتبه‌ی $m_i$ دارد؛ چون غیرهمانی است، مرتبه‌اش $2$ است. پس هر $m_i=2$، $G\cong\mathbb Z_2^n$ و $|G|=2^n$. <span class="qed">∎</span>
+</div></details>
+</div>
+
+<div class="problem" id="e6"><div class="pt">تمرین ۶ <span class="lvl mid">متوسط</span></div>
+(کتاب، فصل ۹، مسئله‌ی ۱۱) نشان دهید گروه جمعی $\mathbb Q$ حاصل‌جمع مستقیم داخلی هیچ دو زیرگروه نابدیهی‌ای از خودش نیست.
+<details><summary>راهنما</summary><div class="inner">نشان بده هر دو زیرگروه نابدیهی $\mathbb Q$ اشتراک نابدیهی دارند.</div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+فرض کنیم $H,K\le\mathbb Q$ نابدیهی‌اند. $\frac ab\in H$ و $\frac cd\in K$ ناصفر ($a,c\ne0$؛ $b,d\gt 0$). چون $H$ زیرگروه است، مضرب صحیح $bc\cdot\frac ab=ac\in H$؛ به همین ترتیب $ad\cdot\frac cd=ac\in K$. پس $0\ne ac\in H\cap K$ و $H\cap K\ne\{0\}$. اما در ضرب (جمع) مستقیم داخلی باید $H\cap K=\{0\}$ باشد. پس $\mathbb Q\ne H\oplus K$. <span class="qed">∎</span>
+</div></details>
+</div>
+
+<div class="problem" id="e7"><div class="pt">تمرین ۷ <span class="lvl mid">متوسط</span></div>
+(کتاب، فصل ۹، مسئله‌ی ۱۲) نشان دهید $D_8$ (گروه تقارن‌های مربع، ۸ عضو، نماد کتاب) ضرب مستقیم داخلی هیچ دو زیرگروه نابدیهی‌ای از خودش نیست.
+<details><summary>راهنما</summary><div class="inner">اگر بود، $D_8\cong H\times K$ با $|H|,|K|\in\{2,4\}$ و هر دو آبلی (تمرین کلاس ۹).</div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+فرض کنیم $D_8=H\times K$ (داخلی) با $H,K$ نابدیهی. آن‌گاه $H\cap K=\{e\}$ و $|H||K|=|HK|=8$، و هر کدام بزرگ‌تر از $1$ و کمتر از $8$ (اگر $|H|=8$ آن‌گاه $|K|=1$). پس $\{|H|,|K|\}=\{2,4\}$. گروه مرتبه‌ی $2$ دوری و آبلی است؛ گروه مرتبه‌ی $4$ طبق تمرین کلاس ۹ آبلی است. پس $D_8\cong H\times K$ آبلی است. اما $D_8$ آبلی نیست (دوران $90^\circ$ و یک بازتاب جابه‌جا نمی‌شوند: $\tau\sigma=\sigma^{-1}\tau\ne\sigma\tau$ چون $\sigma^2\ne e$). تناقض. <span class="qed">∎</span>
+</div></details>
+</div>
+
+<div class="problem" id="e8"><div class="pt">تمرین ۸ <span class="lvl">ساده</span></div>
+(کتاب، فصل ۹، مسئله‌ی ۱۵) نشان دهید گروه ضربی $\mathbb C\setminus\{0\}$ ضرب مستقیم داخلی دو زیرگروه نابدیهی از خودش است.
+<details><summary>راهنما</summary><div class="inner">قطبی بنویس: $z=|z|\cdot\frac{z}{|z|}$.</div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+قرار دهید $H=\mathbb R^{+}=\{r\in\mathbb R\mid r\gt 0\}$ و $K=S^1=\{z\in\mathbb C\mid |z|=1\}$. هر دو زیرگروه‌اند ($|zw^{-1}|=|z|/|w|$) و نابدیهی، و چون گروه آبلی است نرمال‌اند. $H\cap K$: عدد حقیقی مثبت با قدرمطلق $1$ فقط $1$ است. $HK=\mathbb C\setminus\{0\}$: هر $z\ne0$ برابر $|z|\cdot\frac{z}{|z|}$ با $|z|\in H$ و $\frac{z}{|z|}\in K$ است. طبق قضیه‌ی ۱: $\mathbb C\setminus\{0\}=\mathbb R^{+}\times S^1$. <span class="qed">∎</span>
+</div></details>
+</div>
+</section>
+
+<!-- ============ 14 ============ -->
+<section id="s14"><h2><span class="num">۱۴</span> خلاصه</h2>
+<div class="box recap"><div class="bt">📌 آنچه باید در ذهن بماند</div>
+<ul>
+<li>$H_1\cdots H_n$ ضرب مستقیم داخلی است ⇔ نگاشت ضرب یک‌ریختی است ⇔ نمایش یکتا (با نرمال بودن) ⇔ نمایش یکتای $e$ ⇔ $H_i\cap(H_1\cdots\widehat{H_i}\cdots H_n)=\{e\}$.</li>
+<li>دو زیرگروه نرمال با اشتراک بدیهی، عضوبه‌عضو جابه‌جا می‌شوند.</li>
+<li>$|G|=pq$ و دو زیرگروه نرمال از مرتبه‌های $p,q$ ⇒ $G\cong\mathbb Z_{pq}$.</li>
+<li>$\mathbb Z_{mn}\cong\mathbb Z_m\times\mathbb Z_n\iff(m,n)=1$؛ و $\mathbb Z_{mn}=m\mathbb Z_{mn}\oplus n\mathbb Z_{mn}$.</li>
+<li>آبلی + مرتبه‌ی خالی از مربع ⇒ دوری.</li>
+<li>آبلی متناهی‌مولد ⇒ $G\cong\mathbb Z_{m_1}\times\cdots\times\mathbb Z_{m_r}\times\mathbb Z^m$ با $1\lt m_1\mid\cdots\mid m_r$، به‌طور یکتا.</li>
+<li>تعداد گروه‌های آبلی مرتبه‌ی $p_1^{a_1}\cdots p_k^{a_k}$ برابر $p(a_1)\cdots p(a_k)$ است.</li>
+<li>زیرگروه آبلی متناهی‌مولد، متناهی‌مولد است؛ در گروه‌های ناآبلی نه.</li>
+</ul></div>
+<dl class="vocab">
+<dt>ضرب مستقیم داخلی — internal direct product</dt><dd>گروهی که از زیرگروه‌های نرمال مستقل (نمایش یکتا) ساخته شده است.</dd>
+<dt>حاصل‌جمع مستقیم — direct sum ($\oplus$)</dt><dd>همان ضرب مستقیم در نماد جمعی.</dd>
+<dt>خالی از مربع — square-free</dt><dd>عددی که حاصل‌ضرب اول‌های متمایز است.</dd>
+<dt>با تولید متناهی — finitely generated</dt><dd>گروهی که مجموعه‌ی مولد متناهی دارد.</dd>
+<dt>عامل‌های پایا — invariant factors</dt><dd>عددهای $m_1\mid\cdots\mid m_r$ در قضیه‌ی اساسی.</dd>
+<dt>رتبه — rank</dt><dd>تعداد کپی‌های $\mathbb Z$ در قضیه‌ی اساسی.</dd>
+<dt>افراز — partition</dt><dd>نوشتن $n$ به صورت جمع عددهای طبیعی بدون توجه به ترتیب؛ تعدادش $p(n)$.</dd>
+<dt>گروه آزاد — free group</dt><dd>گروه کلمه‌ها در چند حرف که فقط با حذف $xx^{-1}$ ساده می‌شوند.</dd>
+</dl>
+</section>
+
+<!-- ============ 15 ============ -->
+<section id="s15"><h2><span class="num">۱۵</span> نقشه‌ی کل درس</h2>
+<p>این آخرین جزوه‌ی موجود است. نقشه‌ی زیر ۲۰ جلسه‌ی کلاس را به ترتیب نشان می‌دهد؛ رنگ‌ها فصل‌های بزرگ داستان‌اند و روی هر دایره بزنی به همان جلسه می‌روی.</p>
+<figure class="fig"><svg viewBox="0 0 340 365" width="100%" style="max-width:360px" role="img" aria-label="نقشه‌ی ۲۰ جلسه‌ی درس">
+<path d="M306,48 L238,48 L170,48 L102,48 L34,48 L34,126 L102,126 L170,126 L238,126 L306,126 L306,204 L238,204 L170,204 L102,204 L34,204 L34,282 L102,282 L170,282 L238,282 L306,282" fill="none" stroke="var(--line)" stroke-width="3" stroke-linejoin="round"/>
+<a href="session-01.html"><circle cx="306" cy="48" r="16" fill="var(--paper)" stroke="var(--accent)" stroke-width="3"/><text x="306" y="53" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">۱</text><text x="306" y="80" text-anchor="middle" font-size="9" fill="var(--ink)">عمل دوتایی</text></a>
+<a href="session-02.html"><circle cx="238" cy="48" r="16" fill="var(--paper)" stroke="var(--accent)" stroke-width="3"/><text x="238" y="53" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">۲</text><text x="238" y="80" text-anchor="middle" font-size="9" fill="var(--ink)">تعریف گروه</text></a>
+<a href="session-03.html"><circle cx="170" cy="48" r="16" fill="var(--paper)" stroke="var(--accent)" stroke-width="3"/><text x="170" y="53" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">۳</text><text x="170" y="80" text-anchor="middle" font-size="9" fill="var(--ink)">Q₈ و S(X)</text></a>
+<a href="session-04.html"><circle cx="102" cy="48" r="16" fill="var(--paper)" stroke="var(--accent)" stroke-width="3"/><text x="102" y="53" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">۴</text><text x="102" y="80" text-anchor="middle" font-size="9" fill="var(--ink)">محک زیرگروه</text></a>
+<a href="session-05.html"><circle cx="34" cy="48" r="16" fill="var(--paper)" stroke="var(--teal)" stroke-width="3"/><text x="34" y="53" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">۵</text><text x="34" y="80" text-anchor="middle" font-size="9" fill="var(--ink)">مرکز و مولد</text></a>
+<a href="session-06.html"><circle cx="34" cy="126" r="16" fill="var(--paper)" stroke="var(--teal)" stroke-width="3"/><text x="34" y="131" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">۶</text><text x="34" y="158" text-anchor="middle" font-size="9" fill="var(--ink)">مرتبه‌ی عضو</text></a>
+<a href="session-07.html"><circle cx="102" cy="126" r="16" fill="var(--paper)" stroke="var(--teal)" stroke-width="3"/><text x="102" y="131" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">۷</text><text x="102" y="158" text-anchor="middle" font-size="9" fill="var(--ink)">همریختی</text></a>
+<a href="session-08.html"><circle cx="170" cy="126" r="16" fill="var(--paper)" stroke="var(--teal)" stroke-width="3"/><text x="170" y="131" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">۸</text><text x="170" y="158" text-anchor="middle" font-size="9" fill="var(--ink)">گروه دوری</text></a>
+<a href="session-09.html"><circle cx="238" cy="126" r="16" fill="var(--paper)" stroke="var(--amber)" stroke-width="3"/><text x="238" y="131" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">۹</text><text x="238" y="158" text-anchor="middle" font-size="9" fill="var(--ink)">هم‌دسته‌ها</text></a>
+<a href="session-10.html"><circle cx="306" cy="126" r="16" fill="var(--paper)" stroke="var(--amber)" stroke-width="3"/><text x="306" y="131" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">۱۰</text><text x="306" y="158" text-anchor="middle" font-size="9" fill="var(--ink)">شاخص، نرمال</text></a>
+<a href="session-11.html"><circle cx="306" cy="204" r="16" fill="var(--paper)" stroke="var(--amber)" stroke-width="3"/><text x="306" y="209" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">۱۱</text><text x="306" y="236" text-anchor="middle" font-size="9" fill="var(--ink)">خارج‌قسمت</text></a>
+<a href="session-12.html"><circle cx="238" cy="204" r="16" fill="var(--paper)" stroke="var(--amber)" stroke-width="3"/><text x="238" y="209" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">۱۲</text><text x="238" y="236" text-anchor="middle" font-size="9" fill="var(--ink)">معادله‌ی رده‌ای</text></a>
+<a href="session-13.html"><circle cx="170" cy="204" r="16" fill="var(--paper)" stroke="var(--amber)" stroke-width="3"/><text x="170" y="209" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">۱۳</text><text x="170" y="236" text-anchor="middle" font-size="9" fill="var(--ink)">یکریختی ۲ و ۳</text></a>
+<a href="session-14.html"><circle cx="102" cy="204" r="16" fill="var(--paper)" stroke="var(--amber)" stroke-width="3"/><text x="102" y="209" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">۱۴</text><text x="102" y="236" text-anchor="middle" font-size="9" fill="var(--ink)">کوشی، تناظر</text></a>
+<a href="session-15.html"><circle cx="34" cy="204" r="16" fill="var(--paper)" stroke="var(--rose)" stroke-width="3" stroke-dasharray="4 3"/><text x="34" y="209" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">۱۵</text><text x="34" y="236" text-anchor="middle" font-size="9" fill="var(--ink)">(لغو شد)</text></a>
+<a href="session-16.html"><circle cx="34" cy="282" r="16" fill="var(--paper)" stroke="var(--rose)" stroke-width="3"/><text x="34" y="287" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">۱۶</text><text x="34" y="314" text-anchor="middle" font-size="9" fill="var(--ink)">جایگشت، کیلی</text></a>
+<a href="session-17.html"><circle cx="102" cy="282" r="16" fill="var(--paper)" stroke="var(--rose)" stroke-width="3"/><text x="102" y="287" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">۱۷</text><text x="102" y="314" text-anchor="middle" font-size="9" fill="var(--ink)">تزویج در Sₙ</text></a>
+<a href="session-18.html"><circle cx="170" cy="282" r="16" fill="var(--paper)" stroke="var(--rose)" stroke-width="3"/><text x="170" y="287" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">۱۸</text><text x="170" y="314" text-anchor="middle" font-size="9" fill="var(--ink)">زوجیت، Aₙ</text></a>
+<a href="session-19.html"><circle cx="238" cy="282" r="16" fill="var(--paper)" stroke="var(--rose)" stroke-width="3"/><text x="238" y="287" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">۱۹</text><text x="238" y="314" text-anchor="middle" font-size="9" fill="var(--ink)">گروه ساده</text></a>
+<a href="session-20.html"><circle cx="306" cy="282" r="16" fill="var(--sky)" stroke="var(--sky)" stroke-width="3"/><text x="306" y="287" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">۲۰</text><text x="306" y="314" text-anchor="middle" font-size="9" fill="var(--ink)">ضرب مستقیم</text></a>
+<circle cx="325" cy="338" r="5" fill="var(--accent)"/><text x="316" y="342" font-size="10" text-anchor="start" fill="var(--ink)">گروه و زیرگروه</text>
+<circle cx="215" cy="338" r="5" fill="var(--teal)"/><text x="206" y="342" font-size="10" text-anchor="start" fill="var(--ink)">مولد، همریختی، دوری</text>
+<circle cx="105" cy="338" r="5" fill="var(--amber)"/><text x="96" y="342" font-size="10" text-anchor="start" fill="var(--ink)">لاگرانژ تا کوشی</text>
+<circle cx="325" cy="356" r="5" fill="var(--rose)"/><text x="316" y="360" font-size="10" text-anchor="start" fill="var(--ink)">جایگشت‌ها</text>
+<circle cx="215" cy="356" r="5" fill="var(--sky)"/><text x="206" y="360" font-size="10" text-anchor="start" fill="var(--ink)">ضرب مستقیم</text>
+</svg><figcaption>نقشه‌ی ۲۰ جلسه‌ی کلاس (روی هر دایره بزن). مسیر از جلسه‌ی ۱ (بالا راست) مثل مار پایین می‌آید؛ جلسه‌ی ۱۵ لغو شد.</figcaption></figure>
+<details><summary>فهرست کامل عنوان جلسه‌ها</summary><div class="inner"><ol><li><a href="session-01.html">جلسه‌ی ۱: عمل دوتایی، نیم‌گروه، تکوار و وارون</a></li><li><a href="session-02.html">جلسه‌ی ۲: تعریف گروه و نمونه‌های مهم آن</a></li><li><a href="session-03.html">جلسه‌ی ۳: توان در گروه، کواترنیون، گروه جایگشت‌ها، محک‌های گروه بودن و زیرگروه</a></li><li><a href="session-04.html">جلسه‌ی ۴: محک‌های زیرگروه، اشتراک و اجتماع، و ضرب HK</a></li><li><a href="session-05.html">جلسه‌ی ۵: مرکز، مرکزساز و زیرگروه تولیدشده</a></li><li><a href="session-06.html">جلسه‌ی ۶: حاصل‌ضرب مستقیم خارجی و مرتبه‌ی عضو</a></li><li><a href="session-07.html">جلسه‌ی ۷: همریختی‌ها: هسته، تصویر و ویژگی‌های پایه</a></li><li><a href="session-08.html">جلسه‌ی ۸: یکریختی گروه‌ها و قضیه‌ی اساسی گروه‌های دوری</a></li><li><a href="session-09.html">جلسه‌ی ۹: هم‌دسته‌ها و قضیه‌ی لاگرانژ</a></li><li><a href="session-10.html">جلسه‌ی ۱۰: شاخص، قضیه‌ی پوانکاره و زیرگروه‌های نرمال</a></li><li><a href="session-11.html">جلسه‌ی ۱۱: گروه خارج‌قسمتی، نرمال‌ساز و کلاس تزویج</a></li><li><a href="session-12.html">جلسه‌ی ۱۲: معادله‌ی رده‌ای، p-گروه‌ها، زیرگروه جابه‌جاگر و قضیه‌ی اول یک‌ریختی</a></li><li><a href="session-13.html">جلسه‌ی ۱۳: قضیه‌های دوم و سوم یکریختی، خودریختی‌ها و قضیه‌ی کوشی</a></li><li><a href="session-14.html">جلسه‌ی ۱۴: قضیه‌ی کوشی، قضیه‌ی تناظر، قضیه‌ی N/C و گروه‌های متقارن</a></li><li><a href="session-15.html">جلسه‌ی ۱۵: جلسه‌ی لغوشده (کلاس تشکیل نشد)</a></li><li><a href="session-16.html">جلسه‌ی ۱۶: جایگشت‌ها، دورها، گروه‌های مرتبه‌ی ۶ و قضیه‌ی کیلی</a></li><li><a href="session-17.html">جلسه‌ی ۱۷: تجزیه‌ی دوری، تزویج در Sₙ و گروه‌های دووجهی</a></li><li><a href="session-18.html">جلسه‌ی ۱۸: مرکز Dₙ، زوجیت جایگشت‌ها و گروه متناوب Aₙ</a></li><li><a href="session-19.html">جلسه‌ی ۱۹: گروه متناوب Aₙ، گروه‌های ساده و ضرب مستقیم داخلی</a></li><li><a href="session-20.html">جلسه‌ی ۲۰: ضرب مستقیم داخلی و قضیه‌ی اساسی گروه‌های آبلی متناهی‌مولد</a></li></ol></div></details>
+</section>
+</main>
+<script>
+window.PAGE_INIT=function(){
+ const gcd=ALG.gcd, lcm=(a,b)=>a/gcd(a,b)*b;
+ /* ---- widget 1: walk on Z_m x Z_n ---- */
+ const wm=document.getElementById('wm'), wn=document.getElementById('wn'), wg=document.getElementById('wgrid'), wo=document.getElementById('wout');
+ function walk(){
+  let m=Math.max(1,Math.min(12,+wm.value||1)), n=Math.max(1,Math.min(12,+wn.value||1));
+  const L=lcm(m,n), g=gcd(m,n); const cell=Math.min(28,Math.floor(320/n)); const W=n*cell+20, H=m*cell+20;
+  const vis={}; for(let k=0;k<L;k++) vis[(k%m)+','+(k%n)]=k;
+  let s=`<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:${Math.min(360,W)}px">`;
+  for(let i=0;i<m;i++)for(let j=0;j<n;j++){const k=vis[i+','+j];const x=W-10-(j+1)*cell, y=10+i*cell;
+   s+=`<rect x="${x}" y="${y}" width="${cell}" height="${cell}" fill="${k===undefined?'var(--paper)':'var(--accent)'}" opacity="${k===undefined?1:.25+.75*(1-k/L)}" stroke="var(--line)"/>`;
+   if(k!==undefined&&cell>=18) s+=`<text x="${x+cell/2}" y="${y+cell/2+4}" text-anchor="middle" font-size="${cell>=24?11:9}" fill="var(--ink)">${k}</text>`;}
+  wg.innerHTML=s+'</svg>';
+  wo.textContent=`gcd(${m},${n}) = ${g}   lcm = ${L}   |Zm×Zn| = ${m*n}\norder of (1,1) = ${L} ; visited cells = ${L} of ${m*n}\n`+(g===1?`cyclic:  Z${m} × Z${n} ≅ Z${m*n}`:`NOT cyclic: max order = ${L} < ${m*n}`);
+ }
+ wm.addEventListener('input',walk); wn.addEventListener('input',walk); walk();
+ /* ---- widget 2: abelian groups of order n ---- */
+ const an=document.getElementById('an'), ao=document.getElementById('aout');
+ function parts(n,max=n){ if(n===0) return [[]]; const r=[]; for(let k=Math.min(n,max);k>=1;k--) for(const p of parts(n-k,k)) r.push([k,...p]); return r; }
+ function factor(n){const f=[];for(let p=2;p*p<=n;p++){let a=0;while(n%p===0){n/=p;a++}if(a)f.push([p,a])}if(n>1)f.push([n,1]);return f}
+ const sub=s=>String(s).replace(/\d/g,d=>'₀₁₂₃₄₅₆₇₈₉'[d]);
+ function enumAb(){
+  let n=Math.floor(+an.value||1); if(n<1)n=1; if(n>1000000)n=1000000;
+  if(n===1){ao.textContent='n = 1 : only the trivial group {e}';return;}
+  const f=factor(n); const P=f.map(([p,a])=>parts(a));
+  let combos=[[]]; for(const ps of P){const nc=[];for(const c of combos)for(const q of ps)nc.push([...c,q]);combos=nc;}
+  const total=combos.length;
+  let out=`n = ${n} = `+f.map(([p,a])=>a>1?p+'^'+a:p).join('·')+`\ncount = `+f.map(([p,a])=>`p(${a})`).join('·')+` = ${total}\n\n`;
+  combos.slice(0,40).forEach((c,idx)=>{
+   const prim=[]; c.forEach((pt,i)=>pt.slice().reverse().forEach(a=>prim.push('ℤ'+sub(Math.pow(f[i][0],a)))));
+   const L=Math.max(...c.map(pt=>pt.length)); const inv=[];
+   for(let t=0;t<L;t++){let m=1;c.forEach((pt,i)=>{if(t<pt.length)m*=Math.pow(f[i][0],pt[t])});inv.unshift(m);}
+   out+=`${idx+1}) ${prim.join('×')}   ≅   ${inv.map(m=>'ℤ'+sub(m)).join('×')}\n`;
+  });
+  if(total>40) out+=`… (${total-40} more)`;
+  ao.textContent=out;
+ }
+ an.addEventListener('input',enumAb); enumAb();
+};
+</script>
+</body></html>
