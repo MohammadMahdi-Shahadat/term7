@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>جلسه ۲۳ · مرور جامع و امتحان آزمایشی میان‌ترم</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css"><link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/katex/katex.min.js"></script><script defer src="assets/katex/auto-render.min.js"></script><script defer src="assets/app.js"></script>
+<style>
+main{contain:paint}
+.tablewrap{contain:paint}
+.plan td:first-child{white-space:nowrap;font-weight:700}
+.chk li{margin:4px 0}
+</style>
+</head>
+<body data-session="23">
+<main>
+<section class="hero">
+  <div class="kicker">جلسه‌ی ۲۳ از ۲۳ · مرور میان‌ترم</div>
+  <h1>مرور جامع کل درس و امتحان آزمایشی ۱۲۰ دقیقه‌ای</h1>
+  <p class="lead">میان‌ترم <b>یک‌شنبه ۲۲ آذر</b> است (به گفته‌ی دانشجوها در گروه؛ اعلام رسمی استاد تا ۱۳ آذر دیده نشد). محدوده‌ی دقیق هم اعلام نشده، پس این صفحه کل درس را پوشش می‌دهد: یک‌بعدی (۱–۱۱)، دوبعدی گسسته (۱۲–۱۵)، زمان پیوسته (۱۶–۲۲). اول نقشه‌ی کل درس، بعد قضیه‌هایی که باید بتوانی اثبات کنی، بعد دام‌ها، بعد یک امتحان آزمایشی کامل با راه‌حل، و آخر برنامه‌ی شش روز باقی‌مانده.</p>
+  <div class="meta"><span>⏱ ۲ ساعت مرور + ۲ ساعت امتحان آزمایشی</span><span>📚 جلسه‌های ۱ تا ۲۲، کارگاه ۱، دو نقشه‌ی یادگیری کلاس</span></div>
+  <nav class="toc"></nav>
+</section>
+
+<section id="map">
+<h2 data-short="نقشه‌ی کل درس"><span class="num">۱</span> کل درس در یک جدول</h2>
+<div class="tablewrap"><table>
+<tr><th>بخش</th><th>جلسه</th><th>ایده‌ی محوری</th><th>ابزار اصلی</th></tr>
+<tr><td>الف: پایه‌ها</td><td>۱–۵</td><td>مدار، نقطه‌ی ثابت و تناوبی، grand orbit، مزدوجی، جاذب/دافع</td><td>$|f'(p)|\lessgtr1$، ضریب مدار $\mu=\prod f'(f^jp)$، نمای لیاپانوف</td></tr>
+<tr><td>ب: لجستیک</td><td>۶–۱۱</td><td>انشعاب زینی و برگردان، آبشار، شارکوفسکی، خیمه و اولام</td><td>$x^2+c$، نمودار انشعاب، لم‌های پوشش، مزدوجی $h=\sin^2\frac{\pi t}2$</td></tr>
+<tr><td>ج: نگاشت صفحه</td><td>۱۲–۱۵</td><td>رده‌بندی خطی، trace–det، گربه، خطی‌سازی، هنون</td><td>شعاع طیفی، مثلث پایداری، $E^s\oplus E^u$، $DH$</td></tr>
+<tr><td>د: شار</td><td>۱۶–۲۰</td><td>شار و میدان، $e^{tA}$، وجود/یکتایی، هارتمن–گروبمن، $\omega$-لیمیت، پوانکاره–بندیکسون، دیورژانس، لورنتز</td><td>خط فاز، trace–det پیوسته، گرونوال، خم متقاطع، لیوویل، دولاک</td></tr>
+<tr><td>د (ادامه)</td><td>۲۱–۲۲</td><td>تابع لیاپانوف، لاسال، گرادیانی/همیلتونی، انشعاب‌های شار و هوپف</td><td>$\dot V=\nabla V\cdot F$، $\det\operatorname{Hess}H$، $\ell_1$</td></tr>
+</table></div>
+<div class="box note"><div class="bt">یک ایده که همه‌جا تکرار شد</div>
+<b>پایداری را «مشتق در نقطه» تعیین می‌کند، مگر در حالت مرزی.</b> نگاشت ۱بعدی: $|f'(p)|=1$ مرزی است. نگاشت صفحه: شعاع طیفی $DF(p)$ برابر $1$. شار: قسمت حقیقی مقدار ویژه‌ی $DF(p)$ برابر $0$. در حالت مرزی یا جمله‌ی بالاتر را نگاه می‌کنی ($f''$، $f'''$، مشتق شوارتزی، فرم نرمال، $\ell_1$) یا یک تابع لیاپانوف پیدا می‌کنی. و دقیقاً در همین حالت‌های مرزی است که <b>انشعاب</b> رخ می‌دهد.
+</div>
+<div class="tablewrap"><table>
+<tr><th>مفهوم</th><th>نگاشت $x_{n+1}=f(x_n)$</th><th>شار $\dot x=F(x)$</th></tr>
+<tr><td>تعادل</td><td>$f(p)=p$</td><td>$F(p)=0$</td></tr>
+<tr><td>پایداری خطی</td><td>مقادیر ویژه‌ی $Df(p)$ درون دایره‌ی واحد</td><td>مقادیر ویژه‌ی $DF(p)$ در نیم‌صفحه‌ی چپ</td></tr>
+<tr><td>پل بین دو</td><td colspan="2">$\Phi^T$ یک نگاشت است با $D\Phi^T(p)=e^{TDF(p)}$؛ $\lambda\mapsto e^{\lambda T}$ نیم‌صفحه‌ی چپ را به درون دایره می‌برد</td></tr>
+<tr><td>حفظ مساحت</td><td>$|\det Df|=1$</td><td>$\operatorname{div}F=0$</td></tr>
+<tr><td>انشعاب‌ها</td><td>زینی ($\lambda=1$)، برگردان ($\lambda=-1$)، نیمارک–زاکر</td><td>زینی ($\lambda=0$)، هوپف ($\pm i\omega$)؛ برگردان نداریم</td></tr>
+<tr><td>آشوب</td><td>از بعد ۱ (لجستیک، خیمه)</td><td>فقط از بعد ۳ (پوانکاره–بندیکسون؛ لورنتز)</td></tr>
+</table></div>
+</section>
+
+<section id="sheet">
+<h2 data-short="برگه‌ی فرمول"><span class="num">۲</span> برگه‌ی فرمول بخش ج و د</h2>
+<p>برگه‌ی بخش الف و ب در <a href="index.html#cheat">صفحه‌ی اصلی</a> است. این تکمیلش است:</p>
+<div class="tablewrap"><table>
+<tr><th>موضوع</th><th>فرمول / حکم</th><th>جلسه</th></tr>
+<tr><td>نگاشت خطی صفحه</td><td>$A^nx\to0\ \forall x\iff\rho(A)\lt 1$</td><td>۱۲</td></tr>
+<tr><td>مثلث پایداری</td><td>$|\operatorname{tr}A|\lt 1+\det A,\ \ \det A\lt 1$</td><td>۱۳</td></tr>
+<tr><td>گربه</td><td>$|\mathrm{Fix}(C^n)|=|\det(C^n-I)|=\lambda^n+\lambda^{-n}-2$ (برای $C=\begin{pmatrix}2&1\\1&1\end{pmatrix}$: ۱، ۵، ۱۶، ۴۵)</td><td>۱۳</td></tr>
+<tr><td>خطی‌سازی نگاشت</td><td>$\rho(DF(p))\lt 1$ ⇒ جاذب (با نرم سازگار)</td><td>۱۴</td></tr>
+<tr><td>هنون</td><td>$H(x,y)=(1-ax^2+y,\ bx)$، $\det DH=-b$، نقاط ثابت: $ax^2+(1-b)x-1=0,\ y=bx$</td><td>۱۵</td></tr>
+<tr><td>نمایی ماتریسی</td><td>$\lambda_1\ne\lambda_2$ حقیقی: $e^{tA}=\frac{e^{\lambda_1t}(A-\lambda_2I)-e^{\lambda_2t}(A-\lambda_1I)}{\lambda_1-\lambda_2}$؛ $\det e^{tA}=e^{t\operatorname{tr}A}$</td><td>۱۷</td></tr>
+<tr><td>trace–det پیوسته</td><td>$\det\lt 0$ زین؛ $\det\gt 0,\operatorname{tr}\lt 0$ چاه؛ $\operatorname{tr}^2\lt 4\det$ مارپیچ؛ $\operatorname{tr}=0,\det\gt 0$ مرکز</td><td>۱۷</td></tr>
+<tr><td>گرونوال</td><td>$u\le C+L\int_0^tu$ ⇒ $u\le Ce^{Lt}$</td><td>۱۸</td></tr>
+<tr><td>لیوویل</td><td>$\det D\Phi^t(x)=\exp\int_0^t\operatorname{div}F(\Phi^sx)ds$</td><td>۲۰</td></tr>
+<tr><td>پایداری مدار تناوبی</td><td>$P'(p)=\exp\oint_\Gamma\operatorname{div}F\,dt$ (در صفحه)</td><td>۲۰</td></tr>
+<tr><td>دولاک</td><td>$\operatorname{div}(BF)$ هم‌علامت روی ناحیه‌ی همبند ساده ⇒ مدار تناوبی ندارد</td><td>۲۰</td></tr>
+<tr><td>لورنتز</td><td>$\operatorname{div}=-(\sigma+1+\beta)$؛ $C_\pm=(\pm\sqrt{\beta(\rho-1)},\pm\sqrt{\beta(\rho-1)},\rho-1)$</td><td>۲۰</td></tr>
+<tr><td>لیاپانوف</td><td>$V\gt 0,\ \dot V\lt 0$ ⇒ پایدار مجانبی؛ لاسال: $\omega^+\subset$ بزرگ‌ترین ناوردا در $\{\dot V=0\}$</td><td>۲۱</td></tr>
+<tr><td>گرادیانی / همیلتونی</td><td>$P_y=Q_x$ / $P_x+Q_y=0$؛ همیلتونی: $\det DF=\det\operatorname{Hess}H$</td><td>۲۱</td></tr>
+<tr><td>هوپف</td><td>$16\ell_1=f_{xxx}+f_{xyy}+g_{xxy}+g_{yyy}+\frac1\omega[\dots]$؛ دامنه $\approx\sqrt{\alpha/|\ell_1|}$</td><td>۲۲</td></tr>
+</table></div>
+</section>
+
+<section id="proofs">
+<h2 data-short="اثبات‌ها"><span class="num">۳</span> اثبات‌هایی که باید بتوانی بنویسی</h2>
+<p>هر کدام را روی کاغذ، بدون نگاه، در ۵ دقیقه بنویس. اگر گیر کردی، ایده‌ی یک‌خطی را بخوان و دوباره امتحان کن.</p>
+<ol class="chk">
+<li><b>محک مشتق</b> (۴): مقدار میانگین + $|f'|\le k\lt 1$ روی همسایگی ⇒ $|f^n(x)-p|\le k^n|x-p|$.</li>
+<li><b>مزدوجی مدارها را حفظ می‌کند</b> (۳): $h\circ f^n=g^n\circ h$ با استقرا؛ مشتق در نقطه‌ی ثابت با قاعده‌ی زنجیره.</li>
+<li><b>دوره‌ی ۲ لجستیک</b> (۵): $\frac{f^2(x)-x}{f(x)-x}$ و ضریب $\mu=-r^2+2r+4$.</li>
+<li><b>دوره‌ی ۳ ⇒ همه‌ی دوره‌ها</b> (۹): دو لم پوشش ($f(I)\supset J$ ⇒ زیربازه با $f(K)=J$؛ $f(I)\supset I$ ⇒ نقطه‌ی ثابت) و حلقه‌ی $I_1\to I_1\to\cdots\to I_1\to I_0\to I_1$.</li>
+<li><b>$\rho(A)\lt 1$ ⇒ جذب سراسری</b> (۱۲، ۱۴): نرم سازگار با $\|A\|\lt 1$.</li>
+<li><b>مثلث پایداری</b> (۱۳): ریشه‌های $\lambda^2-\tau\lambda+\delta$ درون دایره ⇔ $p(1)\gt 0$، $p(-1)\gt 0$، $\delta\lt 1$.</li>
+<li><b>یکتایی با گرونوال</b> (۱۸).</li>
+<li><b>خواص $\omega^+$</b> (۱۹): بسته، ناوردا؛ کراندار ⇒ ناتهی، فشرده، همبند.</li>
+<li><b>لم یکنوایی و پوانکاره–بندیکسون</b> (۱۹): خم ژوردن «قوس مدار + پاره‌خط».</li>
+<li><b>لیوویل و بندیکسون–دولاک</b> (۲۰): فرمول ژاکوبی $\frac d{dt}\det J=\det J\operatorname{tr}(J^{-1}\dot J)$؛ گرین.</li>
+<li><b>قضیه‌ی لیاپانوف و لاسال</b> (۲۱): کره‌ی $S_\varepsilon$ و $m=\min V$؛ $V$ روی $\omega^+$ ثابت است.</li>
+<li><b>گرادیانی تناوبی ندارد؛ پایستار جاذب ندارد</b> (۲۱).</li>
+<li><b>شرط زینی با تابع ضمنی</b> (۲۲).</li>
+</ol>
+</section>
+
+<section id="traps">
+<h2 data-short="دام‌ها"><span class="num">۴</span> ده دام رایج</h2>
+<div class="box mistake"><div class="bt">مراقب باش</div>
+<ol>
+<li>«$|f'(p)|=1$ ⇒ خنثی». نه: نامعلوم است؛ $x-x^3$ جاذب، $x+x^3$ دافع.</li>
+<li>دوره‌ی کمینه را با «یک دوره» قاطی نکن: $f^6(p)=p$ یعنی دوره‌ی کمینه $1$، $2$، $3$ یا $6$.</li>
+<li>شارکوفسکی فقط برای $f:I\to I$ <b>پیوسته روی بازه</b>. روی دایره (چرخش) درست نیست.</li>
+<li>جهت ترتیب شارکوفسکی: $3$ قوی‌ترین است و $1$ ضعیف‌ترین؛ دوره‌ی $5$ دوره‌ی $3$ را نتیجه <b>نمی‌دهد</b>.</li>
+<li>برای نگاشت‌ها «$\operatorname{tr}\lt 0$» پایداری نمی‌دهد (آن قاعده‌ی شار است). از مثلث استفاده کن.</li>
+<li>برای هنون فرم را بگو ($1-ax^2+y$ یا $a-x^2+by$)؛ پارامترها جابه‌جا می‌شوند.</li>
+<li>$e^{A+B}=e^Ae^B$ فقط وقتی $AB=BA$.</li>
+<li>هارتمن–گروبمن فقط برای تعادل هذلولوی؛ مرکز خطی هیچ نتیجه‌ای نمی‌دهد.</li>
+<li>در پوانکاره–بندیکسون «بدون تعادل در $\omega^+$» را چک کن؛ حلقه‌ی تله‌ای باید تعادل نداشته باشد.</li>
+<li>در لاسال «بزرگ‌ترین <b>ناوردا</b>» را واقعاً پیدا کن، نه فقط $\{\dot V=0\}$.</li>
+</ol></div>
+</section>
+
+<section id="mock">
+<h2 data-short="امتحان آزمایشی"><span class="num">۵</span> امتحان آزمایشی جامع (۱۲۰ دقیقه، بدون جزوه)</h2>
+<div class="box exam"><div class="bt">قانون بازی</div>تایمر بگذار. همه را روی کاغذ بنویس و بعد راه‌حل‌ها را باز کن. بارم‌ها تقریبی‌اند (جمع ۱۰۰). سؤال‌های امتحان آزمایشی جلسه‌ی ۲۰ (فقط زمان پیوسته) و آزمون جامع جلسه‌ی ۱۱ (فقط یک‌بعدی) را هم جداگانه حل کن.</div>
+
+<div class="exercise"><div class="et">سؤال ۱ <span class="lvl">· ۱۵ نمره · یک‌بعدی</span></div>
+<p>$Q(x)=x^2-1$. (آ) نقاط ثابت و نوعشان. (ب) همه‌ی مدارهای دوره‌ی ۲ و نوعشان. (ج) $\omega$-لیمیت $x_0=0.3$ را حدس بزن و دلیلت را بگو.</p>
+<details><summary>راه‌حل</summary>
+<p>(آ) $x^2-x-1=0$ ⇒ $p_\pm=\frac{1\pm\sqrt5}2$. $Q'(p_+)=1+\sqrt5\approx3.24$ و $Q'(p_-)=1-\sqrt5\approx-1.24$: هر دو <b>دافع</b>. (ب) $\frac{Q^2(x)-x}{Q(x)-x}=x^2+x+c+1=x^2+x$ (با $c=-1$) ⇒ $\{0,-1\}$. ضریب $Q'(0)Q'(-1)=0\cdot(-2)=0$: <b>ابرجاذب</b>. (این‌که دوره‌ی ۲ برای $c\lt -\frac34$ وجود دارد و برای $-\frac54\lt c\lt -\frac34$ جاذب است، جلسه‌ی ۷.) (ج) $\{0,-1\}$: مدار ابرجاذب دوره‌ی ۲، و $0.3$ در بازه‌ی $(p_-,p_+)$ است که با شبیه‌سازی (یا تارعنکبوتی) جذب مدار ۲ می‌شود: $0.3\to-0.91\to-0.17\to-0.97\to-0.06\to\dots$.</p>
+</details></div>
+
+<div class="exercise"><div class="et">سؤال ۲ <span class="lvl">· ۱۵ نمره · شارکوفسکی و مزدوجی</span></div>
+<p>(آ) $f:[0,1]\to[0,1]$ پیوسته یک نقطه‌ی دوره‌ی (کمینه) ۶ دارد. کدام دوره‌ها <b>حتماً</b> وجود دارند و کدام لازم نیست؟ (ب) نشان بده اگر $h\circ f=g\circ h$ با $h$ همسان‌ریختی هموار و $f(p)=p$، آن‌گاه $g'(h(p))=f'(p)$ (اگر $h'(p)\ne0$).</p>
+<details><summary>راه‌حل</summary>
+<p>(آ) $6=2\cdot3$. در ترتیب $3\rhd5\rhd7\rhd\cdots\rhd2\cdot3\rhd2\cdot5\rhd\cdots\rhd4\cdot3\rhd\cdots\rhd8\rhd4\rhd2\rhd1$، هر چه بعد از $2\cdot3$ است حتماً هست: $2\cdot5,2\cdot7,\dots$، همه‌ی $4\cdot$فرد، $8\cdot$فرد، ...، و همه‌ی توان‌های ۲ ($1,2,4,8,\dots$). لازم نیست: هیچ دوره‌ی فرد بزرگ‌تر از ۱ ($3,5,7,\dots$). (ب) $h(f(x))=g(h(x))$ را در $p$ مشتق بگیر: $h'(p)f'(p)=g'(h(p))h'(p)$ چون $f(p)=p$. تقسیم بر $h'(p)$.</p>
+</details></div>
+
+<div class="exercise"><div class="et">سؤال ۳ <span class="lvl">· ۱۵ نمره · نگاشت صفحه</span></div>
+<p>(آ) $A=\begin{pmatrix}0.5&1\\0&-0.8\end{pmatrix}$: آیا همه‌ی مدارهای $x\mapsto Ax$ به مبدأ میل می‌کنند؟ با مثلث trace–det هم چک کن. (ب) نقاط ثابت هنون $H(x,y)=(1-1.4x^2+y,\ 0.3x)$ را حساب کن و نوعشان را بگو.</p>
+<details><summary>راه‌حل</summary>
+<p>(آ) بالامثلثی: $\lambda=0.5,-0.8$، $\rho=0.8\lt 1$ ⇒ بله (جاذب؛ با علامت عوض‌کردن در جهت دوم). مثلث: $\tau=-0.3$، $\delta=-0.4$: $|\tau|=0.3\lt 1+\delta=0.6$ ✓ و $\delta\lt 1$ ✓. (ب) $1.4x^2+0.7x-1=0$ ⇒ $x=\frac{-0.7\pm\sqrt{0.49+5.6}}{2.8}$: $x\approx0.6314$ ($y\approx0.1894$) و $x\approx-1.1314$ ($y\approx-0.3394$). $DH=\begin{pmatrix}-2.8x&1\\0.3&0\end{pmatrix}$. اولی: $\tau\approx-1.768$، $\delta=-0.3$ ⇒ $\lambda\approx-1.924,\ 0.156$: <b>زین</b> (همان نقطه‌ای که جاذب هنون از خمینه‌ی ناپایدارش ساخته می‌شود). دومی: $\tau\approx3.168$ ⇒ $\lambda\approx3.260,\ -0.092$: <b>زین</b>. دقت کن: $\lambda_1\lambda_2=-0.3=\det$ ✓.</p>
+</details></div>
+
+<div class="exercise"><div class="et">سؤال ۴ <span class="lvl">· ۱۰ نمره · دستگاه خطی</span></div>
+<p>$\dot x=Ax$ با $A=\begin{pmatrix}1&-2\\1&-1\end{pmatrix}$. نوع مبدأ؟ $e^{tA}$ را حساب کن. مساحت تصویر مربع واحد در زمان $t$ چقدر است؟</p>
+<details><summary>راه‌حل</summary>
+<p>$\operatorname{tr}=0$، $\det=-1+2=1$ ⇒ $\lambda=\pm i$: <b>مرکز</b>. کیلی–همیلتون: $A^2=-I$ ⇒ $e^{tA}=\cos t\,I+\sin t\,A=\begin{pmatrix}\cos t+\sin t&-2\sin t\\\sin t&\cos t-\sin t\end{pmatrix}$ (دوره‌ی $2\pi$). مساحت: $\det e^{tA}=e^{t\operatorname{tr}A}=1$.</p>
+</details></div>
+
+<div class="exercise"><div class="et">سؤال ۵ <span class="lvl">· ۱۵ نمره · لیاپانوف و لاسال</span></div>
+<p>$\ddot x+(1+x^2)\dot x+x^3=0$. (آ) با $y=\dot x$ ژاکوبین مبدأ را بنویس؛ چرا خطی‌سازی کافی نیست؟ (ب) نشان بده هر جواب به $0$ میل می‌کند.</p>
+<details><summary>راه‌حل</summary>
+<p>(آ) $\dot x=y,\ \dot y=-x^3-(1+x^2)y$؛ $DF(0)=\begin{pmatrix}0&1\\0&-1\end{pmatrix}$ با $\lambda=0,-1$: غیرهذلولوی. (ب) $E=\frac12y^2+\frac14x^4$ (سره). $\dot E=y\dot y+x^3y=-(1+x^2)y^2\le0$. $\{\dot E=0\}=\{y=0\}$؛ مدار ماندگار در آن: $\dot y=-x^3=0$ ⇒ $x=0$. لاسال روی $K=\{E\le c\}$: $\omega^+=\{0\}$.</p>
+</details></div>
+
+<div class="exercise"><div class="et">سؤال ۶ <span class="lvl">· ۱۵ نمره · مدار تناوبی</span></div>
+<p>(آ) با تابع دولاک $B=\frac1{xy}$ نشان بده $\dot x=x(2-x-y),\ \dot y=y(3-x-2y)$ در ربع اول باز مدار تناوبی ندارد. (ب) نشان بده $\dot x=x-y-x(x^2+y^2),\ \dot y=x+y-y(x^2+y^2)$ دقیقاً یک مدار تناوبی دارد و پایداری‌اش را با انتگرال دیورژانس تأیید کن.</p>
+<details><summary>راه‌حل</summary>
+<p>(آ) $BF=\big(\frac{2-x-y}y,\ \frac{3-x-2y}x\big)$ ⇒ $\operatorname{div}(BF)=-\frac1y-\frac2x\lt 0$ در ربع اول (همبند ساده). دولاک. (ب) قطبی: $\dot r=r(1-r^2),\ \dot\theta=1$ ⇒ تنها مدار $r=1$ با دوره‌ی $2\pi$. $\operatorname{div}F=2-4(x^2+y^2)$ (مستقیم: $\partial_x[x-y-x r^2]=1-r^2-2x^2$ و $\partial_y[\dots]=1-r^2-2y^2$، جمع $2-4r^2$)؛ روی $r=1$: $-2$ ⇒ $P'=e^{-4\pi}\lt 1$: <b>جاذب</b>.</p>
+</details></div>
+
+<div class="exercise"><div class="et">سؤال ۷ <span class="lvl">· ۱۵ نمره · انشعاب</span></div>
+<p>$\dot x=\mu x-y-x^3,\ \dot y=x$. (آ) ثابت کن در $\mu=0$ هوپف رخ می‌دهد. (ب) فوق‌بحرانی است یا زیربحرانی؟ (ج) دامنه‌ی چرخه را برای $\mu$ کوچک تخمین بزن.</p>
+<details><summary>راه‌حل</summary>
+<p>(آ) $DF(0)=\begin{pmatrix}\mu&-1\\1&0\end{pmatrix}$: $\operatorname{tr}=\mu$، $\det=1$ ⇒ $\lambda=\frac\mu2\pm i\sqrt{1-\mu^2/4}$، $\alpha'(0)=\frac12\ne0$، $\omega=1$. (ب) در $\mu=0$ فرم $\dot x=-y+f,\ \dot y=x+g$ با $f=-x^3$، $g=0$: $16\ell_1=f_{xxx}=-6$ ⇒ $\ell_1=-\frac38\lt 0$: <b>فوق‌بحرانی</b>، چرخه‌ی پایدار برای $\mu\gt 0$. (ج) $r^2\approx\frac{\mu/2}{3/8}=\frac{4\mu}3$ ⇒ دامنه $\approx2\sqrt{\mu/3}$. (شبیه‌سازی با $\mu=0.03$: $0.200$ ✓.) معادل: $\ddot x-(\mu-3x^2)\dot x+x=0$، یک ون‌در‌پل مقیاس‌شده.</p>
+</details></div>
+</section>
+
+<section id="plan">
+<h2 data-short="برنامه‌ی ۶ روزه"><span class="num">۶</span> برنامه‌ی ۱۶ تا ۲۲ آذر</h2>
+<div class="tablewrap"><table class="plan">
+<tr><th>روز</th><th>کار</th></tr>
+<tr><td>دوشنبه ۱۶ آذر</td><td>جلسه‌ی ۲۱ (لیاپانوف، گرادیانی، همیلتونی) + تمرین‌ها</td></tr>
+<tr><td>سه‌شنبه ۱۷ آذر</td><td>جلسه‌ی ۲۲ (انشعاب و هوپف) + تمرین‌ها</td></tr>
+<tr><td>چهارشنبه ۱۸ آذر</td><td>مرور الف و ب: آزمون جامع جلسه‌ی ۱۱، کارگاه ۱، اثبات‌های ۱ تا ۴ بالا</td></tr>
+<tr><td>پنج‌شنبه ۱۹ آذر</td><td>مرور ج: جلسه‌های ۱۲ تا ۱۵، تست‌ها، اثبات‌های ۵ و ۶</td></tr>
+<tr><td>جمعه ۲۰ آذر</td><td>مرور د: امتحان آزمایشی جلسه‌ی ۲۰ (۹۰ دقیقه)، اثبات‌های ۷ تا ۱۰</td></tr>
+<tr><td>شنبه ۲۱ آذر</td><td>روز سمینار MLSD؛ سبک: امتحان آزمایشی همین صفحه (۱۲۰ دقیقه) + دام‌ها + آزمون پایین</td></tr>
+<tr><td>یک‌شنبه ۲۲ آذر</td><td>صبح: فقط برگه‌ی فرمول و فهرست اثبات‌ها. <b>میان‌ترم</b></td></tr>
+</table></div>
+</section>
+
+<section id="quiz">
+<h2 data-short="آزمون"><span class="num">۷</span> آزمون جامع ۱۵ سؤالی</h2>
+<div class="quiz"></div>
+</section>
+</main>
+
+<script>
+const R=String.raw;
+window.QUIZ=[
+ {q:R`نقطه‌ی ثابت $p$ با $f'(p)=-1$:`, o:[R`با محک مشتق نامعلوم است`,R`حتماً جاذب است`,R`حتماً دافع است`,R`حتماً دوره‌ی ۲ می‌سازد`], a:0, e:R`حالت مرزی.`},
+ {q:R`ضریب مدار دوره‌ی $k$:`, o:[R`$\prod_{j=0}^{k-1}f'(f^j p)$`,R`$\sum f'(f^jp)$`,R`$f'(p)^k$`,R`$(f^k)''(p)$`], a:0, e:R`قاعده‌ی زنجیره.`},
+ {q:R`$f$ پیوسته روی بازه دوره‌ی ۵ دارد. کدام لزوماً هست؟`, o:[R`دوره‌ی ۷`,R`دوره‌ی ۳`,R`فقط دوره‌ی ۱`,R`هیچ`], a:0, e:R`$5\rhd7$.`},
+ {q:R`در $x^2+c$ انشعاب برگردان (دوبرابرشدن) در:`, o:[R`$c=-\frac34$`,R`$c=\frac14$`,R`$c=-2$`,R`$c=0$`], a:0, e:R`$f'(p_-)=-1$.`},
+ {q:R`نگاشت خیمه و $f_4$ لجستیک:`, o:[R`با $h=\sin^2\frac{\pi t}2$ مزدوج‌اند`,R`مزدوج نیستند`,R`فقط روی $[0,\frac12]$ مزدوج‌اند`,R`همان نگاشت‌اند`], a:0, e:R`جلسه‌ی ۱۰.`},
+ {q:R`$A$ با $\operatorname{tr}=1.5$ و $\det=0.6$ برای نگاشت $x\mapsto Ax$:`, o:[R`جاذب`,R`زین`,R`دافع`,R`حافظ مساحت`], a:0, e:R`$1.5\lt 1.6$ و $0.6\lt 1$.`},
+ {q:R`$\det DH$ برای $H(x,y)=(1-ax^2+y,bx)$:`, o:[R`$-b$`,R`$b$`,R`$-2ax$`,R`$1$`], a:0, e:R`$\begin{vmatrix}-2ax&1\\b&0\end{vmatrix}$.`},
+ {q:R`تعداد نقاط ثابت $C^2$ برای گربه‌ی $\begin{pmatrix}2&1\\1&1\end{pmatrix}$ روی چنبره:`, o:[R`۵`,R`۴`,R`۳`,R`۱`], a:0, e:R`$|\det(C^2-I)|=5$.`},
+ {q:R`برای شار، $\operatorname{tr}A\lt 0$ و $\det A\gt 0$ یعنی:`, o:[R`چاه`,R`زین`,R`چشمه`,R`مرکز`], a:0, e:R`trace–det پیوسته.`},
+ {q:R`$\dot x=3x^{2/3}, x(0)=0$:`, o:[R`جواب یکتا ندارد`,R`جواب یکتا دارد`,R`جواب ندارد`,R`فرار در زمان متناهی`], a:0, e:R`$0$ و $t^3$؛ لیپشیتس نیست.`},
+ {q:R`کدام در شار صفحه‌ای ممکن نیست؟`, o:[R`جاذب آشوبی`,R`چرخه‌ی حدی`,R`مدار هموکلینیک`,R`مرکز`], a:0, e:R`پوانکاره–بندیکسون.`},
+ {q:R`$\operatorname{div}F\lt 0$ همه‌جا روی صفحه ⇒`, o:[R`مدار تناوبی نیست`,R`تعادل جاذب هست`,R`همه به مبدأ می‌روند`,R`شار حافظ مساحت است`], a:0, e:R`بندیکسون.`},
+ {q:R`لاسال برای $\dot E\le0$ نتیجه می‌دهد $\omega^+$ در:`, o:[R`بزرگ‌ترین ناوردا در $\{\dot E=0\}$`,R`$\{E=0\}$`,R`مرز $K$`,R`یک مدار تناوبی`], a:0, e:R`جلسه‌ی ۲۱.`},
+ {q:R`$\dot x=P,\dot y=Q$ با $P_x+Q_y\equiv0$ روی صفحه:`, o:[R`همیلتونی است`,R`گرادیانی است`,R`چرخه‌ی حدی دارد`,R`تعادل جاذب دارد`], a:0, e:R`div صفر.`},
+ {q:R`$\dot r=\mu r-r^3$ در $\mu=0$ چه انشعابی است؟`, o:[R`هوپف فوق‌بحرانی`,R`هوپف زیربحرانی`,R`زینی`,R`ترابحرانی`], a:0, e:R`$\ell_1=-1$.`},
+];
+window.PAGE_INIT=function(DS){};
+</script>
+</body>
+</html>

@@ -95,7 +95,7 @@ function phasePortrait(el,presets,opts){
     const eq=equilibria(F,P.v,p); let txt=[];
     eq.forEach(q=>{ const c=classify(jac(F,q[0],q[1],p)); P.dot(q[0],q[1],5.5,colorOf(c.kind),css("--paper"));
       const e=c.e; const lam=e.im[0]? fmt(e.re[0],3)+" ± "+fmt(Math.abs(e.im[0]),3)+"i" : fmt(e.re[0],3)+" , "+fmt(e.re[1],3);
-      txt.push("<span class='ltr'>("+fmt(q[0],3)+", "+fmt(q[1],3)+")</span>: "+c.fa+" · <span class='ltr'>λ = "+lam+" ; tr = "+fmt(e.tr,3)+" ; det = "+fmt(e.det,3)+"</span>"); });
+      txt.push("<bdi class='ltr' dir='ltr'>("+fmt(q[0],3)+", "+fmt(q[1],3)+")</bdi>: "+c.fa+" · <bdi class='ltr' dir='ltr'>λ = "+lam+" ; tr = "+fmt(e.tr,3)+" ; det = "+fmt(e.det,3)+"</bdi>"); });
     ro.innerHTML=(cur.tex?"<div>$"+cur.tex+"$</div>":"")+(txt.length?"<b>تعادل‌ها در قاب:</b><br>"+txt.join("<br>"):"در این قاب تعادلی پیدا نشد.");
     if(opts.after){ const extra=opts.after(P,cur,p,css,seeds); if(extra) ro.innerHTML+=extra; }
     if(window.renderMathInElement) window.renderMathInElement(ro,{delimiters:[{left:"$",right:"$",display:false}],throwOnError:false});

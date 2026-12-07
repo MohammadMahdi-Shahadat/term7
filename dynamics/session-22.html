@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>جلسه ۲۲ · انشعاب در شارها: زینی، ترابحرانی، چنگالی و هوپف</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css"><link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/katex/katex.min.js"></script><script defer src="assets/katex/auto-render.min.js"></script><script defer src="assets/flow.js"></script><script defer src="assets/app.js"></script>
+<style>
+main{contain:paint}
+.tablewrap{contain:paint}
+.ptable td,.ptable th{text-align:center}
+.widget canvas{direction:ltr}
+#w-bif .canvases{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#w-bif canvas{aspect-ratio:1/1;width:100%}
+#w-hopf canvas.ph{aspect-ratio:4/3}
+@media (max-width:640px){ #w-bif .canvases{grid-template-columns:1fr} }
+.minibox{border:1px dashed var(--line-2);border-radius:10px;padding:6px 12px;margin:10px 0;font-size:.93em;color:var(--ink-2)}
+</style>
+</head>
+<body data-session="22">
+<main>
+<section class="hero">
+  <div class="kicker">جلسه‌ی ۲۲ از ۲۳ · بخش د: دینامیک زمان پیوسته</div>
+  <h1>انشعاب در شارها: زینی، ترابحرانی، چنگالی و هوپف</h1>
+  <p class="lead">در جلسه‌های ۷ و ۸ دیدیم با تغییر پارامتر $r$ در نگاشت لجستیک، نقاط ثابت ظاهر می‌شوند، پایداری عوض می‌کنند و دوره دوبرابر می‌شود. در شارها هم همین سؤال را می‌پرسیم: <b>تصویر فاز کجا از نظر کیفی عوض می‌شود؟</b> جواب: جایی که یک تعادل <b>غیرهذلولوی</b> می‌شود. یک مقدار ویژه از صفر رد شود ⇒ انشعاب‌های زینی/ترابحرانی/چنگالی؛ یک جفت مختلط از محور موهومی رد شود ⇒ <b>هوپف</b> و تولد یک چرخه‌ی حدی. همین هوپف است که در لورنتز (جلسه‌ی ۲۰) در $\rho\approx24.74$ رخ می‌دهد.</p>
+  <div class="meta"><span>⏱ زمان پیشنهادی: ۳ ساعت</span><span>📚 منبع: مکمل نقشه‌ی یادگیری؛ Strogatz §3.1–3.4، §8.1–8.2؛ Guckenheimer–Holmes §3.4</span></div>
+  <div class="goals"><b>بعد از این جلسه باید بتوانی:</b>
+    <ul>
+      <li>چهار فرم نرمال یک‌بعدی را بشناسی، نمودار انشعابشان را بکشی و پایداری شاخه‌ها را بگویی.</li>
+      <li>شرط‌های انشعاب زینی را بگویی و با قضیه‌ی تابع ضمنی ثابت کنی.</li>
+      <li>نقطه‌ی انشعاب یک خانواده‌ی مشخص را پیدا کنی و نوعش را تعیین کنی.</li>
+      <li>پسماند (hysteresis) را در $\dot x=\mu x+x^3-x^5$ توضیح دهی.</li>
+      <li>شرط‌های قضیه‌ی هوپف را چک کنی و با ضریب لیاپانوف اول، فوق‌بحرانی یا زیربحرانی بودن را تعیین کنی.</li>
+      <li>دامنه و دوره‌ی چرخه‌ی تازه‌متولد را تخمین بزنی.</li>
+    </ul></div>
+  <nav class="toc"></nav>
+</section>
+
+<section id="idea">
+<h2 data-short="ایده"><span class="num">۱</span> انشعاب کجا ممکن است؟ <span class="tag core">هسته‌ی اصلی</span></h2>
+<p>خانواده‌ی $\dot x=F(x,\mu)$ را در نظر بگیر. اگر $p_0$ تعادلی <b>هذلولوی</b> برای $\mu_0$ باشد ($DF$ مقدار ویژه با قسمت حقیقی صفر ندارد)، آن‌گاه:</p>
+<ul>
+<li>با قضیه‌ی تابع ضمنی ($D_xF(p_0,\mu_0)$ وارون‌پذیر است) برای $\mu$ نزدیک $\mu_0$ یک تعادل یکتای $p(\mu)$ نزدیک $p_0$ هست که هموار تغییر می‌کند؛</li>
+<li>مقادیر ویژه پیوسته‌اند، پس رده (چاه/چشمه/زین) عوض نمی‌شود؛ با هارتمن–گروبمن تصویر فاز محلی ثابت می‌ماند.</li>
+</ul>
+<div class="box thm"><div class="bt">نتیجه</div>انشعاب محلی فقط در تعادل‌های غیرهذلولوی رخ می‌دهد: یا (الف) <b>مقدار ویژه‌ی صفر</b> ($\det DF=0$) یا (ب) <b>جفت موهومی محض</b> $\pm i\omega$ ($\operatorname{tr}DF=0,\ \det DF\gt 0$ در صفحه).</div>
+<div class="box note"><div class="bt">مقایسه با نگاشت‌ها (جلسه‌ی ۷)</div>
+نگاشت زمان-$T$ شار، $\Phi^T$، در تعادل مشتق $e^{TDF(p)}$ دارد. مقدار ویژه‌ی $0$ برای $DF$ ↔ ضریب $1$ برای نگاشت (زینی). اما ضریب $-1$ (برگردان/دوبرابرشدن دوره) <b>هیچ‌وقت</b> رخ نمی‌دهد چون $e^{\lambda T}\gt 0$. روی خط هم دلیل ساده‌تر داریم: جواب‌های یک‌بعدی یکنوا هستند و نوسان ندارند. جفت $\pm i\omega$ ↔ دو ضریب مختلط روی دایره‌ی واحد (انشعاب نیمارک–زاکر برای نگاشت‌ها).
+</div>
+</section>
+
+<section id="normal">
+<h2 data-short="فرم‌های نرمال ۱بعدی"><span class="num">۲</span> چهار انشعاب یک‌بعدی <span class="tag core">هسته‌ی اصلی</span></h2>
+<div class="tablewrap"><table class="ptable">
+<tr><th>نام</th><th>فرم نرمال</th><th>تعادل‌ها و پایداری</th><th>تصویر</th></tr>
+<tr><td>زینی<br><span class="ltr">saddle-node</span></td><td>$\dot x=\mu-x^2$</td><td>$\mu\lt 0$: هیچ · $\mu=0$: $x=0$ نیم‌پایدار · $\mu\gt 0$: $+\sqrt\mu$ پایدار، $-\sqrt\mu$ ناپایدار</td><td>دو تعادل به هم می‌خورند و نابود می‌شوند</td></tr>
+<tr><td>ترابحرانی<br><span class="ltr">transcritical</span></td><td>$\dot x=\mu x-x^2$</td><td>$x=0$ ($f'=\mu$) و $x=\mu$ ($f'=-\mu$)</td><td>تعویض پایداری</td></tr>
+<tr><td>چنگالی فوق‌بحرانی</td><td>$\dot x=\mu x-x^3$</td><td>$x=0$ ($f'=\mu$)؛ برای $\mu\gt 0$: $\pm\sqrt\mu$ پایدار ($f'=-2\mu$)</td><td>تقارن $x\mapsto-x$ می‌شکند</td></tr>
+<tr><td>چنگالی زیربحرانی</td><td>$\dot x=\mu x+x^3$</td><td>$x=0$؛ برای $\mu\lt 0$: $\pm\sqrt{-\mu}$ ناپایدار ($f'=-2\mu\gt 0$)</td><td>بعد از $\mu=0$ پرش (فرار)</td></tr>
+</table></div>
+<p>پایداری را همیشه با علامت $f'(x^*)=\partial_xf(x^*,\mu)$ یا با خط فاز (جلسه‌ی ۱۶) بخوان.</p>
+<div class="box thm"><div class="bt">قضیه‌ی ۱ (شرط‌های زینی)</div>
+اگر $f(0,0)=0$، $f_x(0,0)=0$، و
+$$f_\mu(0,0)\ne0,\qquad f_{xx}(0,0)\ne0,$$
+آن‌گاه نزدیک $(0,0)$ مجموعه‌ی تعادل‌ها یک خم $\mu=m(x)$ است با $m(0)=m'(0)=0$ و $m''(0)=-f_{xx}/f_\mu\ne0$: یک سهمی. در یک سمت $\mu_0$ دو تعادل، در سمت دیگر هیچ. دینامیک نزدیک آن معادل $\dot x=\pm(\mu-\mu_0)\pm x^2$ است.
+</div>
+<div class="box proof"><div class="bt">اثبات</div>
+چون $f_\mu(0,0)\ne0$، قضیه‌ی تابع ضمنی تابع هموار $m$ می‌دهد که $f(x,m(x))\equiv0$. مشتق: $f_x+f_\mu m'=0$ ⇒ $m'(0)=-f_x/f_\mu=0$. مشتق دوم در $0$ (با $m'(0)=0$): $f_{xx}+f_\mu m''=0$ ⇒ $m''(0)=-f_{xx}/f_\mu$. پس $m(x)\approx\frac12m''(0)x^2$ و برای هر $\mu$ در سمت علامت $m''(0)$ دو ریشه‌ی $x\approx\pm\sqrt{2\mu/m''(0)}$ داریم و در سمت دیگر هیچ. ∎
+</div>
+<div class="box ex"><div class="bt">مثال ۱</div>
+$\dot x=\mu-x-e^{-x}$. تعادل: $\mu=x+e^{-x}=:g(x)$. $g'(x)=1-e^{-x}=0$ فقط در $x=0$، و $g(0)=1$ کمینه است. پس برای $\mu\lt 1$ تعادلی نیست، برای $\mu\gt 1$ دو تا. چک شرط‌ها در $(x,\mu)=(0,1)$: $f_x=-1+e^{-x}=0$ ✓، $f_\mu=1\ne0$ ✓، $f_{xx}=-e^{-x}=-1\ne0$ ✓ ⇒ <b>زینی</b>. نزدیک آن $\dot x\approx(\mu-1)-\frac12x^2$.
+</div>
+<div class="box warn"><div class="bt">ترابحرانی و چنگالی «عمومی» نیستند</div>
+هر دو به یک ساختار اضافه نیاز دارند: ترابحرانی وقتی $x=0$ برای <b>همه‌ی</b> $\mu$ تعادل است (مثلاً جمعیت صفر)، چنگالی وقتی تقارن $f(-x,\mu)=-f(x,\mu)$ هست. با یک اختلال کوچک (مثلاً $\dot x=h+\mu x-x^3$) چنگالی به یک زینی + یک شاخه‌ی پیوسته تبدیل می‌شود (انشعاب ناقص، سطح «کاسپ»). <span class="tag extra">تکمیلی</span>
+</div>
+</section>
+
+<section id="hyst">
+<h2 data-short="پسماند"><span class="num">۳</span> زیربحرانی و پسماند <span class="tag core">هسته‌ی اصلی</span></h2>
+<p>در $\dot x=\mu x+x^3$ بعد از $\mu=0$ همه‌چیز به بی‌نهایت فرار می‌کند. در مدل‌های واقعی یک جمله‌ی مرتبه‌ی بالاتر آن را مهار می‌کند:</p>
+$$\dot x=\mu x+x^3-x^5 .$$
+<p>تعادل‌ها: $x=0$ و $x^2=\frac{1\pm\sqrt{1+4\mu}}2$. شاخه‌های غیرصفر وقتی $1+4\mu\ge0$ وجود دارند، یعنی $\mu\ge\mu_s=-\frac14$، و در $\mu_s$ با $x^2=\frac12$ دو شاخه به هم می‌رسند (<b>زینی</b>). برای $-\frac14\lt \mu\lt 0$: $x=0$ پایدار، شاخه‌ی بزرگ ($+$) پایدار، شاخه‌ی کوچک ($-$) ناپایدار ⇒ <b>دوپایداری</b>.</p>
+<div class="box ex"><div class="bt">مثال ۲: داستان پسماند</div>
+$\mu$ را آهسته از $-1$ زیاد کن: $x$ روی $0$ می‌ماند تا $\mu=0$؛ آن‌جا $0$ ناپایدار می‌شود و $x$ <b>می‌پرد</b> به شاخه‌ی بزرگ $x\approx\pm1$. حالا $\mu$ را کم کن: $x$ روی شاخه‌ی بزرگ می‌ماند، حتی برای $\mu\lt 0$، تا $\mu=-\frac14$؛ آن‌جا شاخه با زینی ناپدید می‌شود و $x$ به $0$ <b>برمی‌گردد</b>. مسیر رفت و برگشت فرق دارد: پسماند.
+</div>
+</section>
+
+<section id="tool1">
+<h2 data-short="ابزار ۱"><span class="num">۴</span> ابزار تعاملی: خط فاز و نمودار انشعاب</h2>
+<div class="widget" id="w-bif"></div>
+<div class="minibox">راست: نمودار $f(x)=\dot x$ برای $\mu$ فعلی (تعادل‌ها: سبز پایدار، قرمز ناپایدار). چپ: نمودار انشعاب در صفحه‌ی $(\mu,x)$: شاخه‌های پایدار پررنگ، ناپایدار کم‌رنگ؛ خط عمودی $\mu$ فعلی است. با لغزنده ببین تعادل‌ها کجا به هم می‌خورند.</div>
+</section>
+
+<section id="hopf">
+<h2 data-short="هوپف"><span class="num">۵</span> انشعاب هوپف <span class="tag core">هسته‌ی اصلی</span></h2>
+<div class="box ex"><div class="bt">مثال ۳: فرم نرمال</div>
+$$\dot x=\mu x-\omega y+a\,x(x^2+y^2),\qquad \dot y=\omega x+\mu y+a\,y(x^2+y^2).$$
+در مختصات قطبی ($r\dot r=x\dot x+y\dot y$، $r^2\dot\theta=x\dot y-y\dot x$): $\ \dot r=\mu r+ar^3,\ \ \dot\theta=\omega$.
+<ul>
+<li>$a\lt 0$ (<b>فوق‌بحرانی</b>): برای $\mu\lt 0$ مبدأ کانون جاذب؛ برای $\mu\gt 0$ مبدأ کانون دافع و یک <b>چرخه‌ی حدی پایدار</b> $r=\sqrt{\mu/|a|}$. تغییر نرم و برگشت‌پذیر.</li>
+<li>$a\gt 0$ (<b>زیربحرانی</b>): برای $\mu\lt 0$ یک چرخه‌ی <b>ناپایدار</b> $r=\sqrt{-\mu/a}$ دور مبدأ جاذب (مرز حوضه)؛ در $\mu=0$ چرخه به مبدأ می‌چسبد و برای $\mu\gt 0$ مدارها دور می‌شوند (پرش بزرگ).</li>
+</ul>
+در هر دو حالت ژاکوبین مبدأ $\begin{pmatrix}\mu&-\omega\\\omega&\mu\end{pmatrix}$ با مقادیر ویژه‌ی $\mu\pm i\omega$ است. فرق در جمله‌ی مرتبه‌ی سه است که خطی‌سازی نمی‌بیند.
+</div>
+<div class="box thm"><div class="bt">قضیه‌ی ۲ (هوپف، در صفحه)</div>
+فرض کن $\dot z=F(z,\mu)$ هموار است، $F(0,\mu)=0$ و مقادیر ویژه‌ی $D_zF(0,\mu)$ برابر $\alpha(\mu)\pm i\beta(\mu)$ با
+$$\alpha(0)=0,\qquad \beta(0)=\omega\ne0,\qquad \alpha'(0)\ne0\ \ (\text{عبور تراگذر}),$$
+و ضریب لیاپانوف اول $\ell_1\ne0$. آن‌گاه یک خانواده‌ی یکتا از مدارهای تناوبی از مبدأ متولد می‌شود با دامنه‌ی $\approx\sqrt{-\alpha(\mu)/\ell_1}$ و دوره‌ی $\approx2\pi/\omega$. اگر $\ell_1\lt 0$ (فوق‌بحرانی) چرخه پایدار است و در سمتی وجود دارد که مبدأ ناپایدار است؛ اگر $\ell_1\gt 0$ (زیربحرانی) چرخه ناپایدار است و در سمتی که مبدأ پایدار است.
+</div>
+<div class="box tip"><div class="bt">فرمول $\ell_1$ (گوکنهایمر–هولمز)</div>
+سیستم را در $\mu=0$ به شکل $\ \dot x=-\omega y+f(x,y),\ \dot y=\omega x+g(x,y)$ بنویس ($f,g$ مرتبه‌ی $\ge2$). آن‌گاه
+$$16\,\ell_1=f_{xxx}+f_{xyy}+g_{xxy}+g_{yyy}+\frac1\omega\Big[f_{xy}(f_{xx}+f_{yy})-g_{xy}(g_{xx}+g_{yy})-f_{xx}g_{xx}+f_{yy}g_{yy}\Big],$$
+همه در مبدأ. چک با فرم نرمال: $f=ax(x^2+y^2)$، $g=ay(x^2+y^2)$ ⇒ $f_{xxx}=6a,\ f_{xyy}=2a,\ g_{xxy}=2a,\ g_{yyy}=6a$ ⇒ $\ell_1=a$ ✓.
+</div>
+<div class="box ex"><div class="bt">مثال ۴: نوسانگر نوع ون‌در‌پل</div>
+$\ddot x-(\mu-x^2)\dot x+x=0$، یعنی $\dot x=y,\ \dot y=-x+(\mu-x^2)y$.
+<ol>
+<li>ژاکوبین مبدأ $\begin{pmatrix}0&1\\-1&\mu\end{pmatrix}$: $\operatorname{tr}=\mu,\ \det=1$ ⇒ $\lambda=\frac\mu2\pm i\sqrt{1-\mu^2/4}$. پس $\alpha=\mu/2$، $\alpha'(0)=\frac12\ne0$، $\omega=1$.</li>
+<li>برای فرم فرمول، $u=x,\ v=-y$: $\dot u=-v,\ \dot v=u-u^2v$ (در $\mu=0$). پس $f=0,\ g=-u^2v$: $g_{xxy}=-2$ و بقیه صفر ⇒ $\ell_1=-\frac18\lt 0$: <b>فوق‌بحرانی</b>.</li>
+<li>دامنه: $r^2\approx\alpha/|\ell_1|=\frac{\mu/2}{1/8}=4\mu$ ⇒ $r\approx2\sqrt\mu$. شبیه‌سازی با $\mu=0.04$ دامنه‌ی $0.400$ می‌دهد ✓. دوره $\approx2\pi$.</li>
+</ol>
+</div>
+<div class="box mistake"><div class="bt">دام‌های رایج</div>
+<ul>
+<li>«$\operatorname{tr}=0$» به‌تنهایی کافی نیست: باید $\det\gt 0$ باشد (وگرنه زین است و هوپف نیست).</li>
+<li>عبور تراگذر $\alpha'(0)\ne0$ را فراموش نکن.</li>
+<li>در سیستم همیلتونی $\operatorname{tr}\equiv0$ است ولی هوپف نیست (عبوری نیست، کل خانواده مرکز است). در سیستم گرادیانی مقدار ویژه‌ی مختلط وجود ندارد، پس هوپف ممکن نیست.</li>
+<li>جهت محاسبه‌ی $\ell_1$: سیستم باید دقیقاً به فرم $-\omega y,\ \omega x$ در بخش خطی باشد؛ گاهی باید $y\to-y$ یا مقیاس کنی.</li>
+</ul></div>
+</section>
+
+<section id="global">
+<h2 data-short="انشعاب سراسری"><span class="num">۶</span> نگاهی به انشعاب‌های سراسری <span class="tag extra">تکمیلی</span></h2>
+<p>چرخه‌ها از راه‌های غیرمحلی هم متولد یا نابود می‌شوند:</p>
+<ul>
+<li><b>زینی روی دایره (SNIC):</b> $\dot\theta=\omega-\sin\theta$ روی دایره. برای $\omega\lt 1$ دو تعادل (یک چاه، یک زین‌گونه)؛ در $\omega=1$ به هم می‌خورند و برای $\omega\gt 1$ مدار تناوبی با دوره‌ی
+$$T=\int_0^{2\pi}\frac{d\theta}{\omega-\sin\theta}=\frac{2\pi}{\sqrt{\omega^2-1}}\approx\frac{\pi\sqrt2}{\sqrt{\omega-1}}$$
+داریم. دوره با $(\omega-1)^{-1/2}$ به بی‌نهایت می‌رود («شبح» تعادل‌ها مدار را کند می‌کند). شبیه‌سازی $\omega=1.3$: $T=7.5641$ ✓.</li>
+<li><b>هموکلینیک:</b> یک چرخه به زین نزدیک می‌شود تا به مدار هموکلینیک تبدیل شود؛ دوره لگاریتمی به بی‌نهایت می‌رود.</li>
+<li><b>زینی چرخه‌ها:</b> یک چرخه‌ی پایدار و یک ناپایدار به هم می‌خورند و نابود می‌شوند (مثل $\dot r=\mu r+r^3-r^5$ در $\mu=-\frac14$).</li>
+</ul>
+</section>
+
+<section id="tool2">
+<h2 data-short="ابزار ۲"><span class="num">۷</span> ابزار تعاملی: هوپف فوق‌بحرانی و زیربحرانی</h2>
+<div class="widget" id="w-hopf"></div>
+<div class="minibox">$\mu$ را از منفی به مثبت ببر. برای آخرین مدار، شعاع (یا دامنه‌ی $x$) در ۲۵٪ پایانی زمان گزارش می‌شود و با پیش‌بینی نظریه مقایسه می‌شود. در «زیربحرانی با $r^5$» برای $-\frac14\lt \mu\lt 0$ دو شرط اولیه (یکی نزدیک مبدأ، یکی دور) بزن تا دوپایداری را ببینی.</div>
+</section>
+
+<section id="ex">
+<h2 data-short="تمرین‌ها"><span class="num">۸</span> تمرین‌ها</h2>
+<div class="exercise"><div class="et">تمرین ۱ <span class="lvl">· سطح ۱ · ۱۰ دقیقه</span></div>
+  <p>برای $\dot x=\mu x-\ln(1+x)$ نقطه‌ی انشعاب نزدیک $x=0$ را پیدا کن و نوعش را بگو. شاخه‌ی غیرصفر را تقریب بزن.</p>
+  <details><summary>راه‌حل</summary>
+  <p>$x=0$ برای همه‌ی $\mu$ تعادل است و $f_x(0)=\mu-1$، پس انشعاب در $\mu=1$ و از نوع <b>ترابحرانی</b>. با $\ln(1+x)=x-\frac{x^2}2+\dots$: $\dot x\approx(\mu-1)x+\frac12x^2$، شاخه‌ی دیگر $x^*\approx-2(\mu-1)$. برای $\mu\lt 1$: $0$ پایدار، $x^*\gt 0$ ناپایدار؛ برای $\mu\gt 1$ برعکس.</p>
+  </details>
+</div>
+<div class="exercise"><div class="et">تمرین ۲ <span class="lvl">· سطح ۲ · ۱۵ دقیقه</span></div>
+  <p>برای $\dot x=\mu x+x^3-x^5$ همه‌ی تعادل‌ها و پایداری‌شان را برای $\mu\in(-\frac14,0)$ بگو و نمودار انشعاب را بکش.</p>
+  <details><summary>راه‌حل</summary>
+  <p>$x=0$ با $f'(0)=\mu\lt 0$: پایدار. $x^2=s_\pm=\frac{1\pm\sqrt{1+4\mu}}2$ (هر دو مثبت چون $\mu\lt 0$): چهار تعادل $\pm\sqrt{s_+},\pm\sqrt{s_-}$. روی $x\gt 0$ با خط فاز: $f=x(\mu+x^2-x^4)$ و $\mu+s-s^2$ بین $s_-$ و $s_+$ مثبت است، پس $f\lt 0$ در $(0,\sqrt{s_-})$، $f\gt 0$ در $(\sqrt{s_-},\sqrt{s_+})$، $f\lt 0$ بعد از $\sqrt{s_+}$ ⇒ $\sqrt{s_-}$ ناپایدار، $\sqrt{s_+}$ پایدار. نمودار: چنگالی زیربحرانی در $\mu=0$ که شاخه‌هایش در $\mu=-\frac14,\ x=\pm\frac1{\sqrt2}$ با زینی برمی‌گردند.</p>
+  </details>
+</div>
+<div class="exercise"><div class="et">تمرین ۳ <span class="lvl">· سطح ۲ · ۲۰ دقیقه</span></div>
+  <p>$\dot x=\mu x-y+xy^2,\ \dot y=x+\mu y+y^3$. نشان بده در $\mu=0$ هوپف رخ می‌دهد و نوعش را تعیین کن.</p>
+  <details><summary>راه‌حل</summary>
+  <p>ژاکوبین مبدأ $\begin{pmatrix}\mu&-1\\1&\mu\end{pmatrix}$، $\lambda=\mu\pm i$: $\alpha'(0)=1$، $\omega=1$ ✓. $f=xy^2$، $g=y^3$: $f_{xyy}=2$، $g_{yyy}=6$، بقیه‌ی مشتق‌های سوم صفر و جمله‌ی مرتبه‌ی دو نداریم ⇒ $16\ell_1=8$، $\ell_1=\frac12\gt 0$: <b>زیربحرانی</b>. برای $\mu\lt 0$ چرخه‌ی ناپایدار با $r\approx\sqrt{-\mu/\ell_1}=\sqrt{-2\mu}$. (شبیه‌سازی با $\mu=-0.05$: پیش‌بینی $r\approx0.32$؛ از $r_0=0.25$ مدار به مبدأ می‌رود و از $r_0=0.4$ فرار می‌کند ✓.)</p>
+  </details>
+</div>
+<div class="exercise"><div class="et">تمرین ۴ <span class="lvl">· سطح ۲ · ۱۵ دقیقه</span></div>
+  <p>با استفاده از تابع لیاپانوف (جلسه‌ی ۲۱) نشان بده در مثال ۴ ($\dot x=y,\ \dot y=-x+(\mu-x^2)y$) برای $\mu\le0$ مبدأ جاذب سراسری است، حتی در $\mu=0$ که خطی‌سازی مرکز است.</p>
+  <details><summary>راه‌حل</summary>
+  <p>$V=\frac12(x^2+y^2)$: $\dot V=xy+y(-x+(\mu-x^2)y)=(\mu-x^2)y^2\le0$. $\{\dot V=0\}$ برای $\mu\lt 0$ همان $\{y=0\}$ و برای $\mu=0$ برابر $\{y=0\}\cup\{x=0\}$ است. مدار ماندگار در $\{y=0\}$ باید $\dot y=-x=0$ داشته باشد؛ روی $\{x=0\}$ باید $\dot x=y=0$. پس بزرگ‌ترین ناوردا $\{0\}$ است و لاسال (با $K=\{V\le c\}$ برای هر $c$) جذب سراسری می‌دهد. این همان «فوق‌بحرانی» است: در $\mu=0$ مبدأ (ضعیف) جاذب است.</p>
+  </details>
+</div>
+<div class="exercise"><div class="et">تمرین ۵ <span class="lvl">· سطح ۳ · ۲۰ دقیقه</span></div>
+  <p>ثابت کن $\int_0^{2\pi}\frac{d\theta}{\omega-\sin\theta}=\frac{2\pi}{\sqrt{\omega^2-1}}$ برای $\omega\gt 1$.</p>
+  <details><summary>راه‌حل</summary>
+  <p>با $z=e^{i\theta}$، $\sin\theta=\frac{z-z^{-1}}{2i}$، $d\theta=\frac{dz}{iz}$: انتگرال $=\oint_{|z|=1}\frac{2\,dz}{-z^2+2i\omega z+1}=\oint\frac{-2\,dz}{z^2-2i\omega z-1}$. ریشه‌ها $z=i(\omega\pm\sqrt{\omega^2-1})$؛ فقط $z_-=i(\omega-\sqrt{\omega^2-1})$ داخل دایره است. مانده: $\frac{-2}{z_--z_+}=\frac{-2}{-2i\sqrt{\omega^2-1}}=\frac{1}{i\sqrt{\omega^2-1}}$. ضرب در $2\pi i$: $\frac{2\pi}{\sqrt{\omega^2-1}}$ ✓. (همان ابزار ریاضی مهندسی!)</p>
+  </details>
+</div>
+<div class="exercise"><div class="et">تمرین ۶ <span class="lvl">· سطح ۳ · مفهومی · ۱۰ دقیقه</span></div>
+  <p>چرا (الف) در شار یک‌بعدی انشعاب هوپف و دوبرابرشدن دوره نداریم، (ب) در سیستم گرادیانی هوپف نداریم، (ج) در خانواده‌ی همیلتونی $\operatorname{tr}DF$ همیشه صفر است ولی چرخه‌ی حدی متولد نمی‌شود؟</p>
+  <details><summary>راه‌حل</summary>
+  <p>(الف) روی $\mathbb R$ ژاکوبین یک عدد حقیقی است (مقدار ویژه‌ی مختلط نیست) و جواب‌ها یکنوا هستند، پس مدار تناوبی وجود ندارد. (ب) $DF=-\operatorname{Hess}V$ متقارن ⇒ مقادیر ویژه حقیقی ⇒ جفت $\pm i\omega$ ممکن نیست؛ همچنین گرادیانی مدار تناوبی ندارد. (ج) شرط عبور $\alpha'(0)\ne0$ برقرار نیست ($\alpha\equiv0$)، و سیستم پایستار چرخه‌ی حدی (منزوی) ندارد؛ مدارهای تناوبی‌اش خانواده‌های پیوسته‌اند.</p>
+  </details>
+</div>
+</section>
+
+<section id="quiz">
+<h2 data-short="آزمون"><span class="num">۹</span> آزمون ۱۰ سؤالی</h2>
+<div class="quiz"></div>
+</section>
+
+<section id="lf">
+<h2 data-short="فایل یادگیری"><span class="num">۱۰</span> برای فایل یادگیری‌ات</h2>
+<div class="box note"><div class="bt">انشعاب در شارها — سه بخش فایل</div>
+  <div class="lf">
+    <div class="q"><h4>۱) سؤال‌ها و حدس‌ها</h4><ul>
+      <li>آبشار دوبرابرشدن در شارهای سه‌بعدی (مثل رسلر) چطور رخ می‌دهد؟ (دوبرابرشدن مدار تناوبی = برگردان برای نگاشت بازگشت.)</li>
+      <li>در لورنتز، هوپف در $\rho_H\approx24.74$ زیربحرانی است؛ چرا آشوب قبل از آن ($\rho\approx24.06$) ظاهر می‌شود؟</li>
+    </ul></div>
+    <div class="p"><h4>۲) تصویر کلی</h4><ul>
+      <li>هذلولوی ⇒ پایدار ساختاری؛ انشعاب فقط در $\det DF=0$ یا $\operatorname{tr}=0,\det\gt 0$.</li>
+      <li>مقدار ویژه‌ی صفر: زینی (عمومی)، ترابحرانی (با تعادل ثابت)، چنگالی (با تقارن).</li>
+      <li>جفت موهومی: هوپف؛ علامت $\ell_1$ نرم (فوق) یا پرشی (زیر).</li>
+      <li>نگاشت ↔ شار: ضریب $1$ ↔ مقدار ویژه $0$؛ ضریب $-1$ در شار نیست.</li>
+    </ul></div>
+    <div class="s"><h4>۳) به «فهم تثبیت‌شده» منتقل شود</h4><ul>
+      <li>جدول چهار فرم نرمال و پایداری شاخه‌ها.</li>
+      <li>اثبات شرط زینی با تابع ضمنی و مثال $\mu-x-e^{-x}$.</li>
+      <li>پسماند در $\mu x+x^3-x^5$ ($\mu_s=-\frac14$).</li>
+      <li>فرم نرمال قطبی هوپف و فرمول $\ell_1$؛ مثال ون‌در‌پل ($\ell_1=-\frac18$، دامنه $2\sqrt\mu$).</li>
+    </ul></div>
+  </div>
+</div>
+</section>
+
+<section id="gloss">
+<h2 data-short="اصطلاح‌نامه"><span class="num">۱۱</span> اصطلاح‌نامه‌ی فارسی–انگلیسی</h2>
+<div class="lf">
+  <div><h4>انشعاب محلی</h4><ul>
+    <li>انشعاب زینی — <span class="ltr">saddle-node bifurcation</span></li>
+    <li>ترابحرانی — <span class="ltr">transcritical</span></li>
+    <li>چنگالی — <span class="ltr">pitchfork</span></li>
+    <li>فوق‌بحرانی / زیربحرانی — <span class="ltr">supercritical / subcritical</span></li>
+    <li>فرم نرمال — <span class="ltr">normal form</span></li>
+    <li>عبور تراگذر — <span class="ltr">transversality</span></li>
+  </ul></div>
+  <div><h4>هوپف</h4><ul>
+    <li>انشعاب هوپف — <span class="ltr">Hopf (Andronov–Hopf) bifurcation</span></li>
+    <li>ضریب لیاپانوف اول — <span class="ltr">first Lyapunov coefficient</span></li>
+    <li>چرخه‌ی حدی — <span class="ltr">limit cycle</span></li>
+    <li>نیمارک–زاکر — <span class="ltr">Neimark–Sacker</span></li>
+  </ul></div>
+  <div><h4>سراسری و دیگر</h4><ul>
+    <li>پسماند — <span class="ltr">hysteresis</span></li>
+    <li>دوپایداری — <span class="ltr">bistability</span></li>
+    <li>انشعاب ناقص — <span class="ltr">imperfect bifurcation</span></li>
+    <li>زینی روی دایره — <span class="ltr">SNIC / infinite-period</span></li>
+    <li>انشعاب هموکلینیک — <span class="ltr">homoclinic bifurcation</span></li>
+  </ul></div>
+</div>
+</section>
+</main>
+
+<script>
+const R=String.raw;
+window.QUIZ=[
+ {q:R`انشعاب محلی یک تعادل فقط وقتی ممکن است که:`, o:[R`تعادل غیرهذلولوی شود`,R`$\det DF\gt 0$`,R`تعادل زین باشد`,R`$\operatorname{div}F=0$`], a:0, e:R`هذلولوی ⇒ تابع ضمنی + هارتمن–گروبمن.`},
+ {q:R`در $\dot x=\mu-x^2$ برای $\mu\gt 0$ تعادل پایدار کدام است؟`, o:[R`$+\sqrt\mu$`,R`$-\sqrt\mu$`,R`$0$`,R`هیچ‌کدام`], a:0, e:R`$f'(x)=-2x$.`},
+ {q:R`در ترابحرانی $\dot x=\mu x-x^2$ چه رخ می‌دهد؟`, o:[R`دو تعادل پایداری‌شان را عوض می‌کنند`,R`دو تعادل نابود می‌شوند`,R`سه تعادل متولد می‌شوند`,R`چرخه متولد می‌شود`], a:0, e:R`$x=0$ و $x=\mu$ با $f'=\pm\mu$.`},
+ {q:R`$\dot x=\mu-x-e^{-x}$ در کدام $\mu$ انشعاب زینی دارد؟`, o:[R`$1$`,R`$0$`,R`$-1$`,R`$e$`], a:0, e:R`کمینه‌ی $x+e^{-x}$ در $x=0$.`},
+ {q:R`چرا شار ۱بعدی دوبرابرشدن دوره ندارد؟`, o:[R`ضریب نگاشت زمان-$T$ برابر $e^{\lambda T}\gt 0$ است`,R`چون $f$ چندجمله‌ای است`,R`چون انشعاب زینی ندارد`,R`دارد`], a:0, e:R`ضریب $-1$ ممکن نیست.`},
+ {q:R`در $\dot x=\mu x+x^3-x^5$ شاخه‌های بزرگ در کدام $\mu$ با زینی ناپدید می‌شوند؟`, o:[R`$-\frac14$`,R`$0$`,R`$-1$`,R`$\frac14$`], a:0, e:R`$1+4\mu=0$.`},
+ {q:R`هوپف در صفحه یعنی مقادیر ویژه:`, o:[R`یک جفت مختلط از محور موهومی رد می‌شود`,R`یک مقدار ویژه از صفر رد می‌شود`,R`یکی از $-1$ رد می‌شود`,R`هر دو صفرند`], a:0, e:R`$\operatorname{tr}=0,\det\gt 0$.`},
+ {q:R`$\dot r=\mu r-r^3$: برای $\mu\gt 0$`, o:[R`چرخه‌ی پایدار $r=\sqrt\mu$`,R`چرخه‌ی ناپایدار $r=\sqrt\mu$`,R`مبدأ جاذب`,R`فرار به بی‌نهایت`], a:0, e:R`فوق‌بحرانی.`},
+ {q:R`علامت $\ell_1$ مثبت یعنی:`, o:[R`زیربحرانی`,R`فوق‌بحرانی`,R`زینی`,R`ترابحرانی`], a:0, e:R`چرخه‌ی ناپایدار در سمت پایدار.`},
+ {q:R`دامنه‌ی چرخه در $\ddot x-(\mu-x^2)\dot x+x=0$ برای $\mu$ کوچک:`, o:[R`$\approx2\sqrt\mu$`,R`$\approx\sqrt\mu$`,R`$\approx\mu$`,R`$2$`], a:0, e:R`$r^2\approx\alpha/|\ell_1|=4\mu$.`},
+];
+window.PAGE_INIT=function(DS){
+  const h=DS.h, css=DS.css, fmt=DS.fmt;
+  /* ---------- 1D bifurcation widget ---------- */
+  (function(){
+    const el=document.getElementById("w-bif"); if(!el) return;
+    const forms=[
+      {id:"sn",name:"زینی: μ − x²",f:(x,m)=>m-x*x,tex:R`\dot x=\mu-x^2`,mu:[-1,1],x:[-1.5,1.5]},
+      {id:"tc",name:"ترابحرانی: μx − x²",f:(x,m)=>m*x-x*x,tex:R`\dot x=\mu x-x^2`,mu:[-1,1],x:[-1.5,1.5]},
+      {id:"pf",name:"چنگالی فوق: μx − x³",f:(x,m)=>m*x-x*x*x,tex:R`\dot x=\mu x-x^3`,mu:[-1,1],x:[-1.5,1.5]},
+      {id:"pfs",name:"چنگالی زیر: μx + x³",f:(x,m)=>m*x+x*x*x,tex:R`\dot x=\mu x+x^3`,mu:[-1,1],x:[-1.5,1.5]},
+      {id:"hy",name:"پسماند: μx + x³ − x⁵",f:(x,m)=>m*x+x**3-x**5,tex:R`\dot x=\mu x+x^3-x^5`,mu:[-0.5,0.3],x:[-1.4,1.4]},
+      {id:"ex",name:"مثال: μ − x − e^{−x}",f:(x,m)=>m-x-Math.exp(-x),tex:R`\dot x=\mu-x-e^{-x}`,mu:[0.5,2],x:[-2,2.5]},
+    ];
+    let cur=forms[0], mu=0.3;
+    el.innerHTML='<div class="wt">خط فاز و نمودار انشعاب</div><div class="canvases"><canvas class="c1"></canvas><canvas class="c2"></canvas></div><div class="controls"></div><div class="readout fa"></div>';
+    const c1=el.querySelector(".c1"), c2=el.querySelector(".c2"), ctl=el.querySelector(".controls"), ro=el.querySelector(".readout");
+    const P1=new DS.Plot(c1,{xmin:-1.5,xmax:1.5,ymin:-1,ymax:1}), P2=new DS.Plot(c2,{xmin:-1,xmax:1,ymin:-1.5,ymax:1.5});
+    function roots(m){ const [a,b]=cur.x, N=600, out=[]; let xp=a, fp=cur.f(a,m);
+      for(let i=1;i<=N;i++){ const x=a+(b-a)*i/N, fx=cur.f(x,m);
+        if(fp===0) out.push(xp);
+        else if(fp*fx<0){ let lo=xp,hi=x; for(let k=0;k<50;k++){ const md=(lo+hi)/2; if(cur.f(lo,m)*cur.f(md,m)<=0) hi=md; else lo=md; } out.push((lo+hi)/2); }
+        xp=x; fp=fx; }
+      return out.map(x=>{ const e=1e-6, d=(cur.f(x+e,m)-cur.f(x-e,m))/(2*e); return {x,d}; }); }
+    let sl;
+    function build(){ ctl.innerHTML=""; const L=h("label",null,"فرم: "); L.appendChild(DS.select(forms.map(q=>[q.id,q.name]),cur.id,v=>{ cur=forms.find(q=>q.id===v); mu=(cur.mu[0]+cur.mu[1])/2+0.1*(cur.mu[1]-cur.mu[0]); build(); draw(); })); ctl.appendChild(L);
+      sl=DS.slider("μ =",cur.mu[0],cur.mu[1],0.005,mu,v=>{mu=v; draw();}); ctl.appendChild(sl); }
+    function draw(){
+      P1.v={xmin:cur.x[0],xmax:cur.x[1],ymin:-1,ymax:1};
+      let mx=0; for(let i=0;i<=200;i++){ const x=cur.x[0]+(cur.x[1]-cur.x[0])*i/200; mx=Math.max(mx,Math.abs(cur.f(x,mu))); } mx=Math.min(Math.max(mx,0.2),5); P1.v.ymin=-mx; P1.v.ymax=mx;
+      P1.resize(); P1.clear(); P1.axes({xl:"x",yl:"ẋ"}); P1.fn(x=>cur.f(x,mu),css("--plot-c1"),2);
+      const rs=roots(mu);
+      rs.forEach(r=>P1.dot(r.x,0,5,r.d<0?css("--good"):r.d>0?css("--bad"):css("--ink-3"),css("--paper")));
+      P2.v={xmin:cur.mu[0],xmax:cur.mu[1],ymin:cur.x[0],ymax:cur.x[1]};
+      P2.resize(); P2.clear(); P2.axes({xl:"μ",yl:"x*"});
+      const g=P2.ctx; P2.clip(); const N=260;
+      for(let i=0;i<=N;i++){ const m=cur.mu[0]+(cur.mu[1]-cur.mu[0])*i/N; roots(m).forEach(r=>{ g.fillStyle=r.d<0?css("--good"):css("--bad"); g.globalAlpha=r.d<0?1:0.45; g.beginPath(); g.arc(P2.X(m),P2.Y(r.x),r.d<0?1.8:1.3,0,7); g.fill(); }); }
+      g.globalAlpha=1; g.strokeStyle=css("--accent"); g.setLineDash([5,4]); g.beginPath(); g.moveTo(P2.X(mu),P2.pad.t); g.lineTo(P2.X(mu),P2.h-P2.pad.b); g.stroke(); g.setLineDash([]); P2.unclip();
+      ro.innerHTML="<div>$"+cur.tex+"$ · <bdi class='ltr' dir='ltr'>μ = "+fmt(mu,3)+"</bdi></div>"+(rs.length?"<b>تعادل‌ها:</b> "+rs.map(r=>"<bdi class='ltr' dir='ltr'>x* = "+fmt(r.x,4)+", f′ = "+fmt(r.d,3)+"</bdi> ("+(r.d<0?"پایدار":r.d>0?"ناپایدار":"غیرهذلولوی")+")").join(" · "):"در این بازه تعادلی نیست.");
+      if(window.renderMathInElement) window.renderMathInElement(ro,{delimiters:[{left:"$",right:"$",display:false}],throwOnError:false});
+    }
+    build(); DS.onResize(el,draw); draw();
+  })();
+  /* ---------- Hopf phase portrait ---------- */
+  const el=document.getElementById("w-hopf"); if(!el||!window.FLOW) return;
+  const FL=window.FLOW;
+  const polar=(g)=>(x,y,p)=>{ const r2=x*x+y*y, k=g(r2,p); return [k*x-y, k*y+x]; };
+  const presets=[
+   {id:"sup",name:"هوپف فوق‌بحرانی",tex:R`\dot r=\mu r-r^3,\ \dot\theta=1`,F:polar((r2,p)=>p.mu-r2),params:[{k:"mu",label:"μ",min:-0.5,max:1,step:0.01,val:0.25}],view:{xmin:-1.6,xmax:1.6,ymin:-1.2,ymax:1.2},seeds:[[0.05,0],[1.5,0]],T:40,pred:p=>p.mu>0?"r = √μ = "+fmt(Math.sqrt(p.mu),4)+" (پایدار)":"چرخه ندارد؛ مبدأ جاذب",meas:"r"},
+   {id:"sub",name:"زیربحرانی با جمله‌ی r⁵",tex:R`\dot r=\mu r+r^3-r^5,\ \dot\theta=1`,F:polar((r2,p)=>p.mu+r2-r2*r2),params:[{k:"mu",label:"μ",min:-0.4,max:0.3,step:0.01,val:-0.15}],view:{xmin:-1.6,xmax:1.6,ymin:-1.2,ymax:1.2},seeds:[[0.3,0],[0.7,0]],T:60,
+     pred:p=>{ const d=1+4*p.mu; if(d<0) return "چرخه‌ای نیست؛ همه به مبدأ"; const sp=Math.sqrt((1+Math.sqrt(d))/2), sm=(1-Math.sqrt(d))/2; return "چرخه‌ی پایدار r = "+fmt(sp,4)+(sm>0?" · چرخه‌ی ناپایدار r = "+fmt(Math.sqrt(sm),4):""); },meas:"r"},
+   {id:"vdp",name:"نوع ون‌در‌پل",tex:R`\dot x=y,\ \dot y=-x+(\mu-x^2)y`,F:(x,y,p)=>[y,-x+(p.mu-x*x)*y],params:[{k:"mu",label:"μ",min:-0.5,max:1.5,step:0.01,val:0.2}],view:{xmin:-3,xmax:3,ymin:-2.4,ymax:2.4},seeds:[[0.1,0],[2.5,0]],T:80,pred:p=>p.mu>0?"max|x| ≈ 2√μ = "+fmt(2*Math.sqrt(p.mu),4)+" (برای μ کوچک)":"چرخه ندارد؛ مبدأ جاذب",meas:"x"},
+  ];
+  const after=(P,cur,p,css,seeds)=>{
+    let s=""; if(cur.pred) s+="<br><b>پیش‌بینی نظریه:</b> <bdi class='ltr' dir='ltr'>"+cur.pred(p)+"</bdi>";
+    if(!seeds.length) return s;
+    const F=(x,y)=>cur.F(x,y,p); let z=seeds[seeds.length-1].slice(); const dt=0.01, n=Math.round(cur.T*2/dt); let mx=0, esc=false;
+    for(let i=0;i<n;i++){ z=FL.rk4(F,z,dt,p); if(!isFinite(z[0])||Math.hypot(z[0],z[1])>50){esc=true;break;} if(i>0.75*n){ mx=Math.max(mx, cur.meas==="r"?Math.hypot(z[0],z[1]):Math.abs(z[0])); } }
+    return s+"<br><b>مدار آخر در ۲۵٪ پایانی زمان "+fmt(cur.T*2,0)+":</b> "+(esc?"فرار کرد":"<bdi class='ltr' dir='ltr'>"+(cur.meas==="r"?"max r":"max |x|")+" = "+fmt(mx,4)+"</bdi>"+(mx<1e-3?" (به مبدأ رسید)":""));
+  };
+  FL.phasePortrait(el,presets,{title:"هوپف: تولد چرخه‌ی حدی",start:"sup",after});
+};
+</script>
+</body>
+</html>

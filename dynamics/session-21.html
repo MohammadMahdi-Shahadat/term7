@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>جلسه ۲۱ · تابع لیاپانوف، سیستم‌های گرادیانی و پایستار</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css"><link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/katex/katex.min.js"></script><script defer src="assets/katex/auto-render.min.js"></script><script defer src="assets/flow.js"></script><script defer src="assets/app.js"></script>
+<style>
+main{contain:paint}
+.tablewrap{contain:paint}
+.ptable td,.ptable th{text-align:center}
+#w-lyap canvas{direction:ltr}
+#w-lyap canvas.ph{aspect-ratio:4/3}
+.minibox{border:1px dashed var(--line-2);border-radius:10px;padding:6px 12px;margin:10px 0;font-size:.93em;color:var(--ink-2)}
+</style>
+</head>
+<body data-session="21">
+<main>
+<section class="hero">
+  <div class="kicker">جلسه‌ی ۲۱ از ۲۳ · بخش د: دینامیک زمان پیوسته</div>
+  <h1>تابع لیاپانوف، اصل ناوردایی لاسال، سیستم‌های گرادیانی و پایستار</h1>
+  <p class="lead">در جلسه‌ی ۱۸ دیدیم خطی‌سازی وقتی تعادل <b>غیرهذلولوی</b> است (مثلاً مقادیر ویژه‌ی موهومی محض) چیزی نمی‌گوید. ابزار جایگزین یک «تابع انرژی» است: تابعی که در طول مدارها کم می‌شود. همین ایده در جلسه‌های ۱۹ و ۲۰ هم پنهان بود (رد بازگشت، ناحیه‌ی تله‌ای $\{V\le c\}$). این جلسه آن را رسمی می‌کند و دو خانواده‌ی مهم را کامل بررسی می‌کند: سیستم‌های گرادیانی (انرژی همیشه کم می‌شود) و سیستم‌های پایستار/همیلتونی (انرژی ثابت می‌ماند).</p>
+  <div class="meta"><span>⏱ زمان پیشنهادی: ۳ ساعت</span><span>📚 منبع: مکمل نقشه‌ی یادگیری زمان پیوسته؛ Strogatz §6.5–6.8 و §7.2، Hirsch–Smale–Devaney فصل ۹</span></div>
+  <div class="box warn"><div class="bt">⚠ این جلسه از کجا آمده؟</div>نقشه‌ی یادگیری کلاس که تا ۱۳ آذر در گروه آمده، با جلسه‌های ۱۶ تا ۲۰ کامل پوشش داده شده است. این جلسه و جلسه‌ی ۲۲ ادامه‌ی طبیعی همان مسیرند و در خود نقشه هم به‌صورت ابزار به کار رفته‌اند (تابع لیاپانوف در اثبات‌ها، هوپف در لورنتز). اگر استاد بعد از ۱۳ آذر مبحث دیگری گفته باشد، با خواندن گروه به‌روز می‌شود.</div>
+  <div class="goals"><b>بعد از این جلسه باید بتوانی:</b>
+    <ul>
+      <li>قضیه‌ی پایداری لیاپانوف (پایدار و پایدار مجانبی) را بگویی و ثابت کنی.</li>
+      <li>برای یک دستگاه غیرهذلولوی، تابع لیاپانوف درجه‌ی دو $ax^2+by^2$ پیدا کنی.</li>
+      <li>اصل ناوردایی لاسال را ثابت کنی و برای آونگ میرا به کار ببری.</li>
+      <li>تشخیص بدهی یک میدان گرادیانی است یا همیلتونی، و نتیجه بگیری که مدار تناوبی/جاذب ندارد.</li>
+      <li>تعادل‌های یک سیستم همیلتونی را با $\det\operatorname{Hess}H$ رده‌بندی کنی و مرکز غیرخطی را ثابت کنی.</li>
+      <li>کمیت پایستار لوتکا–ولترا را پیدا کنی و میانگین جمعیت روی یک دوره را حساب کنی.</li>
+    </ul></div>
+  <nav class="toc"></nav>
+</section>
+
+<section id="why">
+<h2 data-short="چرا لیاپانوف؟"><span class="num">۱</span> وقتی خطی‌سازی ساکت است <span class="tag core">هسته‌ی اصلی</span></h2>
+<div class="box think"><div class="bt">✋ قبل از خواندن فکر کن</div>
+<p>دو دستگاه زیر را در نظر بگیر:</p>
+$$\text{(الف)}\ \ \dot x=y-x^3,\ \ \dot y=-x-y^3\qquad\qquad \text{(ب)}\ \ \dot x=y+x^3,\ \ \dot y=-x+y^3 .$$
+<p>ژاکوبین هر دو در مبدأ $\begin{pmatrix}0&1\\-1&0\end{pmatrix}$ است، یعنی یک مرکز خطی. قبل از ادامه، $\frac{d}{dt}(x^2+y^2)$ را برای هر دو حساب کن. رفتار مبدأ چه فرقی دارد؟</p>
+</div>
+<div class="box ex"><div class="bt">مثال ۱</div>
+با $V=x^2+y^2$:
+$$\text{(الف)}\ \dot V=2x(y-x^3)+2y(-x-y^3)=-2(x^4+y^4)\lt 0,\qquad \text{(ب)}\ \dot V=+2(x^4+y^4)\gt 0\quad(x,y)\ne0 .$$
+در (الف) فاصله تا مبدأ اکیداً کم می‌شود و مبدأ <b>جاذب سراسری</b> است (مارپیچ آهسته به داخل). در (ب) فاصله زیاد می‌شود و مبدأ <b>دافع</b> است. ژاکوبین یکی بود، رفتار متضاد. پس جمله‌های غیرخطی تعیین‌کننده‌اند و ما ابزاری می‌خواهیم که آن‌ها را ببیند.
+</div>
+<p>نماد: برای میدان $F$ و تابع $C^1$ مثل $V$، <b>مشتق مداری</b> $\ \dot V(x):=\nabla V(x)\cdot F(x)=\frac{d}{dt}\big|_{t=0}V(\Phi^t x)$. نکته‌ی کلیدی: برای حساب کردن $\dot V$ لازم نیست معادله را حل کنی.</p>
+</section>
+
+<section id="lyap">
+<h2 data-short="قضیه‌ی لیاپانوف"><span class="num">۲</span> قضیه‌ی پایداری لیاپانوف <span class="tag core">هسته‌ی اصلی</span></h2>
+<div class="box def"><div class="bt">تعریف ۱ (پایداری برای شار)</div>
+تعادل $p$:
+<ul>
+<li><b>پایدار (لیاپانوف)</b> است اگر برای هر $\varepsilon\gt 0$ یک $\delta\gt 0$ باشد که $|x-p|\lt \delta\Rightarrow|\Phi^t x-p|\lt \varepsilon$ برای همه‌ی $t\ge0$.</li>
+<li><b>پایدار مجانبی</b> است اگر پایدار باشد و علاوه بر آن همسایگی‌ای باشد که از هر نقطه‌اش $\Phi^t x\to p$.</li>
+</ul>
+مرکز خطی پایدار است ولی پایدار مجانبی نیست. توجه: «جذب» به‌تنهایی پایداری را نتیجه نمی‌دهد (مثال‌هایی هست که همه‌ی مدارها به $p$ می‌روند ولی بعضی اول دور بزرگی می‌زنند).
+</div>
+<div class="box def"><div class="bt">تعریف ۲ (تابع لیاپانوف)</div>
+$V:U\to\mathbb R$ از کلاس $C^1$ روی همسایگی $U$ از $p$ با $V(p)=0$ و $V(x)\gt 0$ برای $x\ne p$ (معین مثبت). اگر $\dot V\le0$ روی $U$، $V$ یک <b>تابع لیاپانوف</b> است؛ اگر $\dot V\lt 0$ روی $U\setminus\{p\}$، <b>تابع لیاپانوف اکید</b>.
+</div>
+<div class="box thm"><div class="bt">قضیه‌ی ۱ (لیاپانوف)</div>
+(۱) اگر تابع لیاپانوف وجود داشته باشد، $p$ پایدار است. (۲) اگر تابع لیاپانوف اکید وجود داشته باشد، $p$ پایدار مجانبی است. (۳) اگر $U=\mathbb R^n$، $\dot V\lt 0$ بیرون $p$ و $V(x)\to\infty$ وقتی $|x|\to\infty$ (سره)، آن‌گاه $p$ <b>جاذب سراسری</b> است.
+</div>
+<div class="box proof"><div class="bt">اثبات</div>
+<p><b>(۱)</b> $\varepsilon$ را آن‌قدر کوچک بگیر که $\bar B_\varepsilon(p)\subset U$. کره‌ی $S_\varepsilon=\{|x-p|=\varepsilon\}$ فشرده است و $V\gt 0$ رویش، پس $m=\min_{S_\varepsilon}V\gt 0$. با پیوستگی $V$ و $V(p)=0$، یک $\delta\lt \varepsilon$ هست که روی $B_\delta(p)$ داریم $V\lt m$. اگر $x\in B_\delta$، تا وقتی مدار در $\bar B_\varepsilon$ است $V(\Phi^tx)\le V(x)\lt m$، پس مدار هرگز به $S_\varepsilon$ نمی‌رسد (آن‌جا $V\ge m$). پس برای همیشه در $B_\varepsilon$ می‌ماند (و چون کراندار است، جواب برای همه‌ی $t\ge0$ وجود دارد، جلسه‌ی ۱۸).</p>
+<p><b>(۲)</b> با (۱) مدار $x\in B_\delta$ در $\bar B_\varepsilon$ می‌ماند. $t\mapsto V(\Phi^tx)$ نزولی و $\ge0$ است، پس به $c\ge0$ می‌رود. اگر $c\gt 0$: مدار در مجموعه‌ی فشرده‌ی $K=\{y\in\bar B_\varepsilon: V(y)\ge c\}$ می‌ماند که $p\notin K$، پس $\dot V\le-k\lt 0$ روی $K$ و $V(\Phi^tx)\le V(x)-kt\to-\infty$، تناقض. پس $c=0$. حالا اگر $\Phi^tx\not\to p$، دنباله‌ی $t_n\to\infty$ با $|\Phi^{t_n}x-p|\ge\eta$ و زیردنباله‌ی همگرا به $y\ne p$ داریم و $V(y)=0$، تناقض با معین مثبت بودن.</p>
+<p><b>(۳)</b> مجموعه‌ی $\{V\le V(x)\}$ به‌خاطر سره بودن فشرده و ناوردای پیش‌روست؛ همان استدلال (۲) در آن کار می‌کند. ∎</p>
+</div>
+<div class="box tip"><div class="bt">روش پیدا کردن $V$</div>
+<ol>
+<li>$V=ax^2+by^2$ (یا $ax^2+bxy+cy^2$) با ضرایب مجهول بگیر.</li>
+<li>$\dot V$ را حساب کن و جمله‌های <b>با علامت نامعلوم</b> (مثل $xy$ یا $xy^2$) را با انتخاب $a,b$ حذف کن.</li>
+<li>اگر سیستم از یک معادله‌ی مرتبه‌ی دو $\ddot x+\dots$ آمده، «انرژی» $\frac12\dot x^2+\int g(x)dx$ را امتحان کن.</li>
+</ol></div>
+<div class="box ex"><div class="bt">مثال ۲ (Strogatz)</div>
+$\dot x=-x-2y^2,\ \dot y=xy-y^3$. ژاکوبین در مبدأ $\operatorname{diag}(-1,0)$ است: غیرهذلولوی. با $V=x^2+ay^2$:
+$$\dot V=2x(-x-2y^2)+2ay(xy-y^3)=-2x^2+(2a-4)xy^2-2ay^4 .$$
+با $a=2$ جمله‌ی مختلط‌علامت حذف می‌شود: $\dot V=-2x^2-4y^4\lt 0$. $V=x^2+2y^2$ سره است، پس مبدأ جاذب سراسری است.
+</div>
+<div class="box note"><div class="bt">دو نکته‌ی تکمیلی <span class="tag extra">تکمیلی</span></div>
+<ul>
+<li><b>دستگاه خطی:</b> اگر همه‌ی مقادیر ویژه‌ی $A$ قسمت حقیقی منفی داشته باشند، ماتریس متقارن معین مثبت $P$ با $A^{\mathsf T}P+PA=-I$ هست و $V=x^{\mathsf T}Px$ تابع لیاپانوف اکید است. همین $V$ برای $\dot x=Ax+O(|x|^2)$ هم کار می‌کند؛ این اثبات دیگری از «چاه خطی ⇒ چاه غیرخطی» (جلسه‌ی ۱۸) است.</li>
+<li><b>ناپایداری (چتایف):</b> اگر $V(p)=0$، نزدیک $p$ نقاطی با $V\gt 0$ باشد و روی $\{V\gt 0\}$ داشته باشیم $\dot V\gt 0$، آن‌گاه $p$ ناپایدار است. مثال (ب) بالا.</li>
+</ul></div>
+</section>
+
+<section id="lasalle">
+<h2 data-short="لاسال"><span class="num">۳</span> اصل ناوردایی لاسال <span class="tag core">هسته‌ی اصلی</span></h2>
+<p>خیلی وقت‌ها انرژی طبیعی فقط $\dot V\le0$ می‌دهد، نه اکید. مثلاً در آونگ میرا انرژی وقتی سرعت صفر است کم نمی‌شود. لاسال می‌گوید این کافی است، به شرطی که مدار نتواند روی $\{\dot V=0\}$ «بماند».</p>
+<div class="box thm"><div class="bt">قضیه‌ی ۲ (لاسال)</div>
+$K$ فشرده و ناوردای پیش‌رو، و $V\in C^1$ با $\dot V\le0$ روی $K$. فرض کن $E=\{y\in K:\dot V(y)=0\}$ و $M$ بزرگ‌ترین زیرمجموعه‌ی ناوردای $E$ باشد. آن‌گاه برای هر $x\in K$: $\ \omega^+(x)\subset M$.
+</div>
+<div class="box proof"><div class="bt">اثبات</div>
+$t\mapsto V(\Phi^tx)$ نزولی و روی $K$ کراندار است، پس به حد $c$ می‌رود. اگر $y\in\omega^+(x)$، یعنی $\Phi^{t_n}x\to y$، پس با پیوستگی $V(y)=c$. یعنی $V\equiv c$ روی $\omega^+(x)$. از جلسه‌ی ۱۹: $\omega^+(x)$ ناتهی و ناورداست، پس برای $y\in\omega^+(x)$ کل مدار $y$ در $\omega^+(x)$ است و $V(\Phi^ty)=c$ برای همه‌ی $t$؛ مشتق در $t=0$: $\dot V(y)=0$. پس $\omega^+(x)\subset E$ و چون ناورداست، $\omega^+(x)\subset M$. ∎
+</div>
+<div class="box ex"><div class="bt">مثال ۳: آونگ میرا</div>
+$\dot x=y,\ \dot y=-\sin x-by$ با $b\gt 0$. انرژی $E=\frac12y^2+1-\cos x$:
+$$\dot E=y\dot y+\sin x\,\dot x=y(-\sin x-by)+y\sin x=-by^2\le0 .$$
+$\{\dot E=0\}=\{y=0\}$. اگر مداری کاملاً در $\{y=0\}$ بماند، $\dot y=0$ پس $\sin x=0$، یعنی $x=k\pi$. پس $M$ فقط تعادل‌هاست. نتیجه: هر مدار به یک تعادل $(k\pi,0)$ میل می‌کند (مجموعه‌ی $\{E\le c\}$ در نوار $|x|\le\pi$ برای $c\lt 2$ فشرده و ناورداست). تعادل‌های $(2k\pi,0)$ چاه‌اند و $((2k+1)\pi,0)$ زین. با تابع $E$ به‌تنهایی (که اکید نیست) قضیه‌ی ۱ فقط «پایدار» می‌داد.
+</div>
+<div class="box mistake"><div class="bt">دام رایج</div>
+در لاسال باید ناوردایی را واقعاً چک کنی: «$\{\dot V=0\}$ یک خط است» کافی نیست؛ باید ببینی کدام نقاط آن خط مدارشان در خط می‌ماند. همچنین $K$ باید فشرده و ناوردای پیش‌رو باشد؛ معمولاً $K=\{V\le c\}$ را می‌گیری و باید کراندار بودنش را نشان دهی.
+</div>
+</section>
+
+<section id="grad">
+<h2 data-short="گرادیانی"><span class="num">۴</span> سیستم‌های گرادیانی <span class="tag core">هسته‌ی اصلی</span></h2>
+<div class="box def"><div class="bt">تعریف ۳</div>
+$\dot x=-\nabla V(x)$ برای یک $V\in C^2$ (پتانسیل). مدارها در جهت <b>تندترین کاهش</b> $V$ حرکت می‌کنند و بر خم‌های تراز $V$ عمودند.
+</div>
+<div class="box thm"><div class="bt">قضیه‌ی ۳</div>
+در سیستم گرادیانی: (۱) $\dot V=-|\nabla V|^2\le0$ و برابری فقط در تعادل‌ها. (۲) مدار تناوبی (غیرثابت) وجود ندارد. (۳) ژاکوبین در تعادل $-\operatorname{Hess}V(p)$ است که متقارن است، پس مقادیر ویژه حقیقی‌اند: کانون و مرکز ممکن نیست. (۴) اگر $p$ نقطه‌ی بحرانی ناتبهگن باشد: کمینه‌ی موضعی ⇒ چاه، بیشینه ⇒ چشمه، زینی $V$ ⇒ زین.
+</div>
+<div class="box proof"><div class="bt">اثبات (۲)</div>
+اگر $\Phi^Tx=x$ با $T\gt 0$: $\ 0=V(\Phi^Tx)-V(x)=\int_0^T\dot V\,dt=-\int_0^T|\nabla V(\Phi^tx)|^2dt$. پس $\nabla V=0$ روی کل مدار، یعنی $F(x)=0$ و $x$ تعادل است. ∎ (با لاسال: هر مدار کراندار به مجموعه‌ی تعادل‌ها میل می‌کند.)
+</div>
+<div class="box tip"><div class="bt">آزمون گرادیانی بودن در صفحه</div>
+$\dot x=P(x,y),\ \dot y=Q(x,y)$ روی $\mathbb R^2$ (یا هر ناحیه‌ی همبند ساده) گرادیانی است اگر و فقط اگر $\ P_y=Q_x$. آن‌وقت $V$ را با انتگرال‌گیری از $V_x=-P,\ V_y=-Q$ پیدا کن.
+</div>
+<div class="box ex"><div class="bt">مثال ۴: پتانسیل دوچاهی</div>
+$V(x,y)=\frac14(x^2-1)^2+\frac12y^2$ ⇒ $\dot x=x-x^3,\ \dot y=-y$. تعادل‌ها: $(0,0)$ با $\operatorname{Hess}V=\operatorname{diag}(-1,1)$ پس ژاکوبین $\operatorname{diag}(1,-1)$: <b>زین</b>. $(\pm1,0)$ با ژاکوبین $\operatorname{diag}(-2,-1)$: <b>چاه</b>. خم پایدار زین محور $y$ است و صفحه را به دو حوضه‌ی جذب $\{x\gt 0\}$ و $\{x\lt 0\}$ تقسیم می‌کند.
+</div>
+</section>
+
+<section id="ham">
+<h2 data-short="همیلتونی و پایستار"><span class="num">۵</span> سیستم‌های پایستار و همیلتونی <span class="tag core">هسته‌ی اصلی</span></h2>
+<div class="box def"><div class="bt">تعریف ۴</div>
+تابع پیوسته‌ی $H$ یک <b>کمیت پایستار</b> (انتگرال اول) است اگر روی هیچ مجموعه‌ی باز ثابت نباشد و در طول مدارها ثابت بماند ($\dot H=0$). سیستم <b>همیلتونی</b> در صفحه: $\ \dot x=\dfrac{\partial H}{\partial y},\ \ \dot y=-\dfrac{\partial H}{\partial x}$. آن‌وقت $\dot H=H_xH_y-H_yH_x=0$ و $\operatorname{div}F=H_{yx}-H_{xy}=0$ (حافظ مساحت، جلسه‌ی ۲۰).
+</div>
+<div class="box tip"><div class="bt">آزمون همیلتونی بودن</div>
+$\dot x=P,\ \dot y=Q$ روی ناحیه‌ی همبند ساده همیلتونی است اگر و فقط اگر $\operatorname{div}F=P_x+Q_y=0$. $H$ را از $H_y=P,\ H_x=-Q$ پیدا کن. مقایسه: گرادیانی ⇔ $\operatorname{curl}=0$، همیلتونی ⇔ $\operatorname{div}=0$.
+</div>
+<div class="box thm"><div class="bt">قضیه‌ی ۴</div>
+(۱) سیستم پایستار هیچ تعادل <b>جاذب</b> (پایدار مجانبی) و هیچ چرخه‌ی حدی جاذب ندارد. (۲) در سیستم همیلتونی صفحه‌ای ژاکوبین در تعادل
+$$DF(p)=\begin{pmatrix}H_{xy}&H_{yy}\\-H_{xx}&-H_{xy}\end{pmatrix},\qquad \operatorname{tr}=0,\quad \det=\det\operatorname{Hess}H(p),$$
+پس $\det\operatorname{Hess}H\lt 0$ ⇒ زین و $\det\operatorname{Hess}H\gt 0$ ⇒ مرکز خطی. (۳) <b>مرکز غیرخطی:</b> اگر $p$ کمینه (یا بیشینه)ی موضعی اکید و منزوی $H$ باشد، همه‌ی مدارهای نزدیک $p$ تناوبی‌اند.
+</div>
+<div class="box proof"><div class="bt">اثبات</div>
+<p><b>(۱)</b> اگر $p$ جاذب با حوضه‌ی باز $B(p)$ باشد، برای $x\in B(p)$: $H(x)=H(\Phi^tx)\to H(p)$ پس $H\equiv H(p)$ روی $B(p)$، تناقض با «روی هیچ باز ثابت نیست». برای چرخه‌ی جاذب همین استدلال با حوضه‌ی آن.</p>
+<p><b>(۳)</b> فرض کن $H(p)=0$ و $p$ کمینه‌ی اکید. برای $c\gt 0$ کوچک، مؤلفه‌ی $\{H\le c\}$ شامل $p$ یک قرص کوچک فشرده است که هیچ تعادلی جز $p$ ندارد (منزوی). مدار $x\ne p$ در آن روی خم تراز $\{H=H(x)\}$ می‌ماند؛ این خم یک خم بسته‌ی ساده‌ی بدون تعادل است، و $\omega^+(x)$ زیرمجموعه‌ی آن، ناتهی و بدون تعادل است، پس با پوانکاره–بندیکسون یک مدار تناوبی است و چون مدار $x$ روی همان خم است و آن را پر می‌کند، خود مدار $x$ تناوبی است. ∎ (اثبات کامل این‌که خم تراز نزدیک کمینه یک خم بسته‌ی ساده است از لم مورس می‌آید؛ در امتحان کافی است با فشرده بودن و نبود تعادل استدلال کنی.)</p>
+</div>
+<div class="box ex"><div class="bt">مثال ۵: دافینگ بدون میرایی</div>
+$H=\frac12y^2-\frac12x^2+\frac14x^4$ ⇒ $\dot x=y,\ \dot y=x-x^3$. $\operatorname{Hess}H=\operatorname{diag}(3x^2-1,1)$. در $(0,0)$: $\det=-1$ ⇒ زین. در $(\pm1,0)$: $\det=2$ ⇒ مرکز (غیرخطی، چون کمینه‌ی اکید $H$). تراز $H=0$ از زین می‌گذرد و شکل «هشت» است: دو <b>مدار هموکلینیک</b>. داخل هر حلقه مدارهای تناوبی دور یک مرکز، بیرون هشت مدارهای تناوبی بزرگ که هر سه تعادل را دور می‌زنند.
+</div>
+<div class="box ex"><div class="bt">مثال ۶: لوتکا–ولترا (شکار و شکارچی)</div>
+$\dot x=x(a-by),\ \dot y=y(-c+dx)$ با $a,b,c,d\gt 0$ روی ربع اول. ادعا: $\ H(x,y)=dx-c\ln x+by-a\ln y$ پایستار است:
+$$\dot H=\Big(d-\frac cx\Big)x(a-by)+\Big(b-\frac ay\Big)y(dx-c)=(dx-c)(a-by)+(by-a)(dx-c)=0 .$$
+$H_{xx}=c/x^2\gt 0,\ H_{yy}=a/y^2\gt 0,\ H_{xy}=0$: $H$ اکیداً محدب است با کمینه‌ی یکتا در $(c/d,\,a/b)$، و وقتی به مرز ربع یا بی‌نهایت می‌رویم $H\to\infty$. پس هر خم تراز یک خم بسته است و <b>همه‌ی مدارهای درون ربع اول تناوبی‌اند</b> (دور تعادل). این سیستم به شکل همیلتونی استاندارد نیست، ولی در مختصات $u=\ln x,\ v=\ln y$ همیلتونی می‌شود.
+</div>
+<div class="tablewrap"><table class="ptable">
+<tr><th></th><th>گرادیانی $\dot x=-\nabla V$</th><th>همیلتونی</th><th>با تابع لیاپانوف اکید</th></tr>
+<tr><td>شرط در صفحه</td><td>$P_y=Q_x$</td><td>$P_x+Q_y=0$</td><td>باید پیدایش کنی</td></tr>
+<tr><td>رفتار $V$ یا $H$</td><td>اکیداً کم می‌شود</td><td>ثابت</td><td>اکیداً کم می‌شود</td></tr>
+<tr><td>تعادل‌ها</td><td>چاه، چشمه، زین (بدون مارپیچ)</td><td>زین یا مرکز</td><td>—</td></tr>
+<tr><td>مدار تناوبی</td><td>ندارد</td><td>خانواده‌های پیوسته (نه چرخه‌ی حدی)</td><td>ندارد</td></tr>
+<tr><td>مساحت</td><td>—</td><td>حفظ می‌شود</td><td>—</td></tr>
+</table></div>
+</section>
+
+<section id="tool">
+<h2 data-short="ابزار تعاملی"><span class="num">۶</span> ابزار تعاملی: خم‌های تراز $V$ و مقدارش روی مدار</h2>
+<div class="widget" id="w-lyap"></div>
+<div class="minibox">خم‌های بنفش خط‌چین ترازهای تابع $V$ (یا $H$) هستند. روی صفحه کلیک کن؛ برای <b>آخرین</b> مدار، مقدار $V$ در شروع و پایان و این‌که آیا در طول مدار یکنوا کم شده، نوشته می‌شود. در «گرادیانی» ببین مدارها بر ترازها عمودند؛ در «دافینگ» و «لوتکا–ولترا» مدار روی یک تراز می‌ماند؛ در «آونگ میرا» $b$ را صفر کن تا سیستم پایستار شود.</div>
+</section>
+
+<section id="ex">
+<h2 data-short="تمرین‌ها"><span class="num">۷</span> تمرین‌ها</h2>
+<div class="exercise"><div class="et">تمرین ۱ <span class="lvl">· سطح ۱ · ۱۰ دقیقه</span></div>
+  <p>نشان بده مبدأ برای $\dot x=-y-x^3,\ \dot y=2x-y^3$ جاذب سراسری است. چرا خطی‌سازی کمکی نمی‌کند؟</p>
+  <details><summary>راه‌حل</summary>
+  <p>ژاکوبین $\begin{pmatrix}0&-1\\2&0\end{pmatrix}$: $\operatorname{tr}=0,\det=2$، مرکز خطی (غیرهذلولوی). با $V=ax^2+y^2$: $\dot V=2ax(-y-x^3)+2y(2x-y^3)=(4-2a)xy-2ax^4-2y^4$. با $a=2$: $\dot V=-4x^4-2y^4\lt 0$ بیرون مبدأ، و $V=2x^2+y^2$ سره است. قضیه‌ی ۱ (۳).</p>
+  </details>
+</div>
+<div class="exercise"><div class="et">تمرین ۲ <span class="lvl">· سطح ۲ · ۱۵ دقیقه</span></div>
+  <p>معادله‌ی $\ddot x+\dot x^3+x=0$. با $y=\dot x$ به دستگاه تبدیل کن و با لاسال نشان بده هر جواب به $0$ میل می‌کند.</p>
+  <details><summary>راه‌حل</summary>
+  <p>$\dot x=y,\ \dot y=-x-y^3$. $E=\frac12(x^2+y^2)$، $\dot E=xy+y(-x-y^3)=-y^4\le0$ (اکید نیست). $K=\{E\le c\}$ قرص فشرده و ناوردای پیش‌روست. $E_0=\{y=0\}$. اگر مداری در $\{y=0\}$ بماند، $\dot y=-x=0$ پس $x=0$. بزرگ‌ترین مجموعه‌ی ناوردا $\{(0,0)\}$ است و لاسال: $\omega^+=\{0\}$. (خطی‌سازی: مرکز، بی‌نتیجه.)</p>
+  </details>
+</div>
+<div class="exercise"><div class="et">تمرین ۳ <span class="lvl">· سطح ۲ · ۱۵ دقیقه</span></div>
+  <p>نشان بده $\dot x=-2xy,\ \dot y=-x^2-3y^2$ گرادیانی است، پتانسیل را پیدا کن و ثابت کن مدار تناوبی ندارد. آیا مبدأ پایدار است؟</p>
+  <details><summary>راه‌حل</summary>
+  <p>$P_y=-2x=Q_x$ ✓. $V_x=2xy$ ⇒ $V=x^2y+g(y)$؛ $V_y=x^2+g'(y)=x^2+3y^2$ ⇒ $g=y^3$. پس $V=x^2y+y^3$. با قضیه‌ی ۳ مدار تناوبی نیست. تنها تعادل مبدأ است ($xy=0$ و $x^2+3y^2=0$). مبدأ ناپایدار است: روی محور $y$ (ناوردا، چون $\dot x=0$ وقتی $x=0$) داریم $\dot y=-3y^2$؛ از $y_0\lt 0$ جواب به $-\infty$ می‌رود (حتی در زمان متناهی). مبدأ نقطه‌ی بحرانی تبهگن $V$ است، نه کمینه.</p>
+  </details>
+</div>
+<div class="exercise"><div class="et">تمرین ۴ <span class="lvl">· سطح ۲ · ۲۰ دقیقه</span></div>
+  <p>$\dot x=y,\ \dot y=-x+x^2$. نشان بده همیلتونی است، $H$ را پیدا کن، تعادل‌ها را رده‌بندی کن و مقدار $H$ روی مدار هموکلینیک را بده.</p>
+  <details><summary>راه‌حل</summary>
+  <p>$\operatorname{div}=0+0=0$ ✓. $H_y=y$، $H_x=x-x^2$ ⇒ $H=\frac12y^2+\frac12x^2-\frac13x^3$. $\operatorname{Hess}H=\operatorname{diag}(1-2x,\,1)$. در $(0,0)$: $\det=1\gt 0$ و کمینه‌ی اکید ⇒ مرکز غیرخطی. در $(1,0)$: $\det=-1$ ⇒ زین. مدار هموکلینیک روی تراز زین است: $H=H(1,0)=\frac12-\frac13=\frac16$. حلقه‌ی $\{H=\frac16\}$ دور مبدأ؛ درونش مدارهای تناوبی، و مدارهایی که سمت راست زین‌اند به بی‌نهایت می‌روند.</p>
+  </details>
+</div>
+<div class="exercise"><div class="et">تمرین ۵ <span class="lvl">· سطح ۳ · اثبات · ۱۵ دقیقه</span></div>
+  <p>بدون استفاده از $H$ و فقط با فرمول لیوویل (جلسه‌ی ۲۰) ثابت کن میدانی با $\operatorname{div}F\equiv0$ تعادل جاذب ندارد.</p>
+  <details><summary>راه‌حل</summary>
+  <p>اگر $p$ جاذب باشد، قرص کوچک $D\subset B(p)$ را بگیر که $\bar D$ فشرده در حوضه است. همگرایی $\Phi^t\to p$ روی $\bar D$ یکنواخت است (با پایداری + فشردگی)، پس برای $t$ بزرگ $\Phi^t(D)\subset B_r(p)$ با $r$ دلخواه کوچک و $\operatorname{Area}(\Phi^tD)\le\pi r^2\to0$. اما با لیوویل $\operatorname{Area}(\Phi^tD)=\operatorname{Area}(D)\gt 0$. تناقض.</p>
+  </details>
+</div>
+<div class="exercise"><div class="et">تمرین ۶ <span class="lvl">· سطح ۳ · ۲۰ دقیقه</span></div>
+  <p>در لوتکا–ولترا، اگر $(x(t),y(t))$ با دوره‌ی $T$ تناوبی باشد، ثابت کن $\frac1T\int_0^Tx\,dt=\frac cd$ و $\frac1T\int_0^Ty\,dt=\frac ab$.</p>
+  <details><summary>راه‌حل</summary>
+  <p>$\frac{d}{dt}\ln y=\frac{\dot y}y=-c+dx$. از $0$ تا $T$ انتگرال بگیر: سمت چپ $\ln y(T)-\ln y(0)=0$، پس $0=-cT+d\int_0^Tx\,dt$. مشابه با $\frac{d}{dt}\ln x=a-by$. نکته: میانگین روی هر مدار تناوبی همان تعادل است، مستقل از دامنه‌ی نوسان. (شبیه‌سازی با $a=b=c=d=1$ از $(2,1)$ میانگین $x\approx1.00$ می‌دهد.)</p>
+  </details>
+</div>
+</section>
+
+<section id="quiz">
+<h2 data-short="آزمون"><span class="num">۸</span> آزمون ۱۰ سؤالی</h2>
+<div class="quiz"></div>
+</section>
+
+<section id="lf">
+<h2 data-short="فایل یادگیری"><span class="num">۹</span> برای فایل یادگیری‌ات</h2>
+<div class="box note"><div class="bt">انرژی و پایداری — سه بخش فایل</div>
+  <div class="lf">
+    <div class="q"><h4>۱) سؤال‌ها و حدس‌ها</h4><ul>
+      <li>آیا هر تعادل پایدار مجانبی یک تابع لیاپانوف اکید دارد؟ (بله؛ قضیه‌ی وارون ماسرا–کورزویل.)</li>
+      <li>چرا سیستم گرادیانی حتی در $\mathbb R^3$ آشوب ندارد ولی سیستم همیلتونی در $\mathbb R^4$ می‌تواند داشته باشد؟</li>
+      <li>نگاشت‌ها: آیا «تابع لیاپانوف» برای $x_{n+1}=f(x_n)$ هم معنا دارد؟ ($V(f(x))\lt V(x)$.)</li>
+    </ul></div>
+    <div class="p"><h4>۲) تصویر کلی</h4><ul>
+      <li>خطی‌سازی ساکت ⇐ تابع انرژی. $\dot V=\nabla V\cdot F$ بدون حل معادله.</li>
+      <li>$\dot V\lt 0$ ⇒ جاذب؛ $\dot V\le0$ + لاسال ⇒ به بزرگ‌ترین ناوردا در $\{\dot V=0\}$.</li>
+      <li>گرادیانی: $\operatorname{curl}=0$، انرژی کم، بدون تناوب. همیلتونی: $\operatorname{div}=0$، انرژی ثابت، زین و مرکز.</li>
+    </ul></div>
+    <div class="s"><h4>۳) به «فهم تثبیت‌شده» منتقل شود</h4><ul>
+      <li>اثبات قضیه‌ی ۱ (کره‌ی $S_\varepsilon$ و $m=\min V$).</li>
+      <li>اثبات لاسال و مثال آونگ میرا.</li>
+      <li>نبود مدار تناوبی در گرادیانی (انتگرال $|\nabla V|^2$).</li>
+      <li>$DF$ همیلتونی: $\operatorname{tr}=0$ و $\det=\det\operatorname{Hess}H$.</li>
+      <li>کمیت پایستار و میانگین لوتکا–ولترا.</li>
+    </ul></div>
+  </div>
+</div>
+</section>
+
+<section id="gloss">
+<h2 data-short="اصطلاح‌نامه"><span class="num">۱۰</span> اصطلاح‌نامه‌ی فارسی–انگلیسی</h2>
+<div class="lf">
+  <div><h4>پایداری</h4><ul>
+    <li>پایدار لیاپانوف — <span class="ltr">Lyapunov stable</span></li>
+    <li>پایدار مجانبی — <span class="ltr">asymptotically stable</span></li>
+    <li>تابع لیاپانوف — <span class="ltr">Lyapunov function</span></li>
+    <li>معین مثبت — <span class="ltr">positive definite</span></li>
+    <li>سره (به بی‌نهایت میل‌کننده) — <span class="ltr">proper / radially unbounded</span></li>
+    <li>اصل ناوردایی لاسال — <span class="ltr">LaSalle invariance principle</span></li>
+  </ul></div>
+  <div><h4>خانواده‌ها</h4><ul>
+    <li>سیستم گرادیانی — <span class="ltr">gradient system</span></li>
+    <li>پتانسیل — <span class="ltr">potential</span></li>
+    <li>سیستم پایستار — <span class="ltr">conservative system</span></li>
+    <li>کمیت پایستار، انتگرال اول — <span class="ltr">conserved quantity, first integral</span></li>
+    <li>همیلتونی — <span class="ltr">Hamiltonian</span></li>
+  </ul></div>
+  <div><h4>مثال‌ها</h4><ul>
+    <li>مرکز غیرخطی — <span class="ltr">nonlinear center</span></li>
+    <li>آونگ میرا — <span class="ltr">damped pendulum</span></li>
+    <li>پتانسیل دوچاهی — <span class="ltr">double-well potential</span></li>
+    <li>شکار و شکارچی — <span class="ltr">predator–prey (Lotka–Volterra)</span></li>
+  </ul></div>
+</div>
+</section>
+</main>
+
+<script>
+const R=String.raw;
+window.QUIZ=[
+ {q:R`برای $\dot x=y-x^3,\ \dot y=-x-y^3$ مبدأ:`, o:[R`جاذب سراسری است`,R`مرکز است`,R`دافع است`,R`زین است`], a:0, e:R`$V=x^2+y^2$، $\dot V=-2(x^4+y^4)$.`},
+ {q:R`اگر $V$ معین مثبت و $\dot V\le0$ (نه اکید)، با قضیه‌ی لیاپانوف به‌تنهایی:`, o:[R`$p$ پایدار است`,R`$p$ پایدار مجانبی است`,R`$p$ ناپایدار است`,R`هیچ نتیجه‌ای نمی‌شود`], a:0, e:R`برای مجانبی لاسال یا اکید بودن لازم است.`},
+ {q:R`در آونگ میرا با $E=\frac12y^2+1-\cos x$، $\dot E$ برابر است با:`, o:[R`$-by^2$`,R`$-b\sin x$`,R`$0$`,R`$-bE$`], a:0, e:R`$y(-\sin x-by)+y\sin x$.`},
+ {q:R`لاسال: $\omega^+(x)$ در کدام مجموعه است؟`, o:[R`بزرگ‌ترین مجموعه‌ی ناوردای درون $\{\dot V=0\}$`,R`خود $\{\dot V=0\}$ و نه کوچک‌تر`,R`$\{V=0\}$`,R`مجموعه‌ی تعادل‌ها، همیشه`], a:0, e:R`قضیه‌ی ۲.`},
+ {q:R`$\dot x=P,\dot y=Q$ گرادیانی است اگر:`, o:[R`$P_y=Q_x$`,R`$P_x+Q_y=0$`,R`$P_x=Q_y$`,R`$P_y=-Q_x$`], a:0, e:R`curl صفر.`},
+ {q:R`کدام در سیستم گرادیانی ممکن است؟`, o:[R`زین`,R`کانون جاذب`,R`مرکز`,R`چرخه‌ی حدی`], a:0, e:R`ژاکوبین متقارن ⇒ مقادیر ویژه حقیقی.`},
+ {q:R`برای همیلتونی صفحه‌ای، $\operatorname{tr}DF(p)$:`, o:[R`همیشه $0$`,R`همیشه منفی`,R`$\det\operatorname{Hess}H$`,R`به $p$ بستگی دارد`], a:0, e:R`$H_{xy}-H_{xy}=0$.`},
+ {q:R`تعادل همیلتونی با $\det\operatorname{Hess}H(p)\lt 0$:`, o:[R`زین`,R`مرکز`,R`چاه`,R`چشمه`], a:0, e:R`$\det DF=\det\operatorname{Hess}H$.`},
+ {q:R`میانگین $x$ روی یک مدار تناوبی لوتکا–ولترا:`, o:[R`$c/d$`,R`$a/b$`,R`به دامنه بستگی دارد`,R`$0$`], a:0, e:R`انتگرال $\frac{d}{dt}\ln y$ روی یک دوره.`},
+ {q:R`چرا سیستم پایستار تعادل جاذب ندارد؟`, o:[R`$H$ روی حوضه‌ی باز ثابت می‌شد`,R`چون ژاکوبین صفر است`,R`چون مدار تناوبی دارد`,R`چون خطی است`], a:0, e:R`$H(x)=\lim H(\Phi^tx)=H(p)$.`},
+];
+window.PAGE_INIT=function(DS){
+  const el=document.getElementById("w-lyap"); if(!el||!window.FLOW) return;
+  const FL=window.FLOW, fmt=DS.fmt;
+  const presets=[
+   {id:"a",name:"مرکز خطی، جاذب غیرخطی",tex:R`\dot x=y-x^3,\ \dot y=-x-y^3;\ V=x^2+y^2`,
+    F:(x,y)=>[y-x*x*x,-x-y*y*y], V:(x,y)=>x*x+y*y, params:[], view:{xmin:-2,xmax:2,ymin:-1.6,ymax:1.6}, seeds:[[1.5,0.8]], T:30},
+   {id:"s",name:"مثال Strogatz",tex:R`\dot x=-x-2y^2,\ \dot y=xy-y^3;\ V=x^2+2y^2`,
+    F:(x,y)=>[-x-2*y*y,x*y-y*y*y], V:(x,y)=>x*x+2*y*y, params:[], view:{xmin:-2,xmax:2,ymin:-1.6,ymax:1.6}, seeds:[[1.5,1.2],[-1.2,-1]], T:20},
+   {id:"dp",name:"آونگ میرا",tex:R`\dot x=y,\ \dot y=-\sin x-by;\ E=\tfrac12y^2+1-\cos x`,
+    F:(x,y,p)=>[y,-Math.sin(x)-p.b*y], V:(x,y)=>0.5*y*y+1-Math.cos(x), params:[{k:"b",label:"b",min:0,max:1.5,step:0.05,val:0.3}], view:{xmin:-7,xmax:7,ymin:-3.2,ymax:3.2}, seeds:[[-6,2.6],[0,2.2]], T:40},
+   {id:"g",name:"گرادیانی (دوچاهی)",tex:R`\dot x=x-x^3,\ \dot y=-y;\ V=\tfrac14(x^2-1)^2+\tfrac12y^2`,
+    F:(x,y)=>[x-x*x*x,-y], V:(x,y)=>0.25*(x*x-1)**2+0.5*y*y, params:[], view:{xmin:-2,xmax:2,ymin:-1.6,ymax:1.6}, seeds:[[0.05,1.5],[-0.05,1.5]], T:15},
+   {id:"duf",name:"دافینگ پایستار",tex:R`\dot x=y,\ \dot y=x-x^3;\ H=\tfrac12y^2-\tfrac12x^2+\tfrac14x^4`,
+    F:(x,y)=>[y,x-x*x*x], V:(x,y)=>0.5*y*y-0.5*x*x+0.25*x**4, params:[], view:{xmin:-2,xmax:2,ymin:-1.6,ymax:1.6}, seeds:[[1.2,0],[0,0.9]], T:30},
+   {id:"lv",name:"لوتکا–ولترا (a=b=c=d=1)",tex:R`\dot x=x(1-y),\ \dot y=y(x-1);\ H=x-\ln x+y-\ln y`,
+    F:(x,y)=>[x*(1-y),y*(x-1)], V:(x,y)=>(x>0&&y>0)?x-Math.log(x)+y-Math.log(y):NaN, params:[], view:{xmin:0,xmax:4,ymin:0,ymax:3.2}, seeds:[[2,1],[1.3,1]], T:20},
+  ];
+  function contour(P,V,levels,col){
+    const g=P.ctx,v=P.v,N=70; P.clip(); g.strokeStyle=col; g.lineWidth=1; g.setLineDash([4,3]); g.globalAlpha=0.7;
+    const xs=[],ys=[]; for(let i=0;i<=N;i++){ xs.push(v.xmin+(v.xmax-v.xmin)*i/N); ys.push(v.ymin+(v.ymax-v.ymin)*i/N); }
+    const Z=xs.map(x=>ys.map(y=>V(x,y)));
+    levels.forEach(L=>{ g.beginPath();
+      for(let i=0;i<N;i++) for(let j=0;j<N;j++){
+        const c=[[xs[i],ys[j],Z[i][j]],[xs[i+1],ys[j],Z[i+1][j]],[xs[i+1],ys[j+1],Z[i+1][j+1]],[xs[i],ys[j+1],Z[i][j+1]]];
+        if(c.some(q=>!isFinite(q[2]))) continue;
+        const pts=[]; for(let k=0;k<4;k++){ const a=c[k],b=c[(k+1)%4]; const da=a[2]-L, db=b[2]-L; if((da<0)!==(db<0)){ const s=da/(da-db); pts.push([a[0]+s*(b[0]-a[0]),a[1]+s*(b[1]-a[1])]); } }
+        for(let k=0;k+1<pts.length;k+=2){ g.moveTo(P.X(pts[k][0]),P.Y(pts[k][1])); g.lineTo(P.X(pts[k+1][0]),P.Y(pts[k+1][1])); }
+      }
+      g.stroke(); });
+    g.setLineDash([]); g.globalAlpha=1; P.unclip();
+  }
+  const after=(P,cur,p,css,seeds)=>{
+    const V=cur.V, v=P.v, vals=[];
+    for(let i=0;i<=24;i++) for(let j=0;j<=24;j++){ const z=V(v.xmin+(v.xmax-v.xmin)*i/24, v.ymin+(v.ymax-v.ymin)*j/24); if(isFinite(z)) vals.push(z); }
+    vals.sort((a,b)=>a-b); const lv=[]; for(let k=1;k<=9;k++){ lv.push(vals[Math.floor(vals.length*k*k/110)]); }
+    contour(P,V,lv,css("--think")||"#7b4bb7");
+    if(!seeds.length) return "";
+    const s=seeds[seeds.length-1], F=(x,y)=>cur.F(x,y,p); let z=s.slice(); const dt=0.005; let mono=true, prev=V(z[0],z[1]), v0=prev, maxUp=0;
+    for(let i=0;i<Math.round(cur.T/dt);i++){ const zn=FL.rk4(F,z,dt,p); if(!isFinite(zn[0])||Math.abs(zn[0])>1e3||Math.abs(zn[1])>1e3) break; const vn=V(zn[0],zn[1]); if(vn>prev+1e-9){ mono=false; maxUp=Math.max(maxUp,vn-prev);} prev=vn; z=zn; }
+    const drift=Math.abs(prev-v0);
+    return "<br><b>V روی مدار آخر:</b> شروع <bdi class='ltr' dir='ltr'>"+fmt(v0,5)+"</bdi> · پایان <bdi class='ltr' dir='ltr'>"+fmt(prev,5)+"</bdi><br>"+
+      (drift<1e-4?"V تقریباً ثابت ماند (کمیت پایستار) ✓":(mono?"V در کل مسیر یکنوا کم شد ✓":"⚠ V جایی زیاد شد (این V برای این ناحیه تابع لیاپانوف نیست)"));
+  };
+  FL.phasePortrait(el,presets,{title:"تابع لیاپانوف و خم‌های تراز",start:"a",after});
+};
+</script>
+</body>
+</html>
