@@ -1,0 +1,807 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>جلسه ۲ · مثال‌های مهم گروه</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css"><link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/katex/katex.min.js"></script><script defer src="assets/katex/auto-render.min.js"></script><script defer src="assets/app.js"></script>
+<style>
+.sqbox{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:center}
+.sqbox svg{max-width:220px}
+.pill{display:inline-block;border-radius:999px;padding:0 10px;margin:2px;background:var(--accent-soft);color:var(--accent);font-size:.9em}
+.pill.no{background:var(--rose-soft);color:var(--rose)}
+</style>
+</head>
+<body data-session="2">
+<main>
+<section class="hero">
+  <div class="kicker">جلسه‌ی ۲ · فصل ۲ کتاب</div>
+  <h1>مثال‌های مهم گروه</h1>
+  <p class="lead">در جلسه‌ی پیش فهمیدیم «گروه» چیست، ولی همه‌ی مثال‌هایمان مثل $\mathbb{Z}$ و $\mathbb{R}$ بی‌نهایت بزرگ و «جابه‌جاپذیر» بودند. این جلسه یک جعبه‌ی نمونه پر می‌کنیم: گروه‌های کوچک و جمع‌وجور (کلاین، کواترنیون، تقارن‌های مربع)، گروه جایگشت‌ها، گروه ماتریس‌ها، و گروه‌های ساعتی $\mathbb{Z}_n$ و $U(\mathbb{Z}_n)$. در آخر هم با همین ابزار یک قضیه‌ی زیبای نظریه‌ی اعداد (قضیه‌ی ویلسون) را ثابت می‌کنیم. این مثال‌ها در تمام درس، محک ادعاها و منبع «مثال نقض» خواهند بود.</p>
+  <div class="meta"><span>⏱ زمان پیشنهادی: ۱۵۰ دقیقه</span><span>📚 منبع: فصل ۲ «نخستین درس در مبانی جبر»</span></div>
+  <div class="goals"><b>بعد از این جلسه باید بتوانی:</b><ul>
+    <li>برای هر کدام از چهار حالتِ «متناهی/نامتناهی» و «آبلی/ناآبلی» یک گروه مثال بزنی و دلیلش را بنویسی.</li>
+    <li>با جدول کیلی کار کنی: همانی، وارون‌ها و آبلی بودن را از روی جدول بخوانی و جدول ناقص را کامل کنی.</li>
+    <li>اعضای $D_8$ و $S_n$ را به‌صورت تابع ترکیب کنی و ناجابه‌جایی را با یک مثال مشخص نشان دهی.</li>
+    <li>«خوش‌تعریفی» یک ضرب روی کلاس‌های هم‌ارزی را بفهمی و ثابت کنی.</li>
+    <li>ثابت کنی $[a]$ در $\mathbb{Z}_n$ وارون ضربی دارد اگر و فقط اگر $(a,n)=1$؛ و $U(\mathbb{Z}_n)$ گروه است.</li>
+    <li>قضیه‌ی ویلسون را کامل اثبات و در محاسبه استفاده کنی.</li>
+  </ul></div>
+  <nav class="toc"></nav>
+</section>
+
+<!-- ============ 1 ============ -->
+<section id="s1"><h2><span class="num">۱</span> شهود: یک جعبه‌ی نمونه برای ریاضی‌دان</h2>
+<div class="box story"><div class="bt">📖 داستان</div>
+<p>فرض کن زیست‌شناسی می‌خواهد ادعا کند «همه‌ی پرنده‌ها پرواز می‌کنند». کافی است یک پنگوئن نشانش بدهی تا ادعا فرو بریزد. ریاضی‌دان هم همین کار را می‌کند: برای اینکه بفهمد یک جمله درباره‌ی «همه‌ی گروه‌ها» درست است یا نه، اول آن را روی چند گروهِ آشنا امتحان می‌کند. اگر حتی یک گروه با آن نخواند، جمله غلط است. به آن گروهِ خاص می‌گوییم <b>مثال نقض</b>.</p>
+<p>تا این‌جا گروه‌های ما ($\mathbb{Z}$، $\mathbb{Q}$، $\mathbb{R}$، $\mathbb{C}$ با جمع و …) همه بی‌نهایت عضو داشتند و ترتیب در آن‌ها مهم نبود ($ab=ba$). پس اگر کسی ادعا کند «در هر گروه $ab=ba$» با این مثال‌ها نمی‌توانیم ردّش کنیم! این جلسه «باغ‌وحش» را کامل می‌کنیم تا در هر چهار خانه‌ی شکل زیر حیوانی داشته باشیم.</p>
+<p>یک تصویر دیگر هم کمکت می‌کند: یک قالیچه‌ی مربعی روی زمین را در نظر بگیر. چند جور می‌توانی آن را برداری و دوباره <b>دقیقاً سر جای قبلی‌اش</b> بگذاری؟ بچرخانی، پشت‌ورو کنی… هر کدام از این «حرکت‌ها» یک عضو گروه است و «پشت‌سرهم انجام دادنِ دو حرکت» ضرب گروه است. این، قلب مثال ۳ (گروه $D_8$) است.</p>
+</div>
+<figure class="fig">
+<svg viewBox="0 0 360 260" width="100%" role="img" aria-label="چهار خانه‌ی گروه‌ها">
+  <rect x="70" y="40" width="140" height="100" rx="12" fill="var(--teal-soft)" stroke="var(--teal)"/>
+  <rect x="215" y="40" width="140" height="100" rx="12" fill="var(--rose-soft)" stroke="var(--rose)"/>
+  <rect x="70" y="145" width="140" height="100" rx="12" fill="var(--sky-soft)" stroke="var(--sky)"/>
+  <rect x="215" y="145" width="140" height="100" rx="12" fill="var(--amber-soft)" stroke="var(--amber)"/>
+  <text x="140" y="28" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">آبلی</text>
+  <text x="285" y="28" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">ناآبلی</text>
+  <text x="35" y="95" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">متناهی</text>
+  <text x="35" y="200" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">نامتناهی</text>
+  <g font-size="14" fill="var(--ink)" text-anchor="middle" direction="ltr">
+    <text x="140" y="75">V ، ℤₙ</text><text x="140" y="100">U(ℤₙ)</text><text x="140" y="125" font-size="12" fill="var(--ink-2)">(جدید)</text>
+    <text x="285" y="75">Q₈ ، D₈</text><text x="285" y="100">Sₙ  (n ≥ 3)</text><text x="285" y="125" font-size="12" fill="var(--ink-2)">(جدید)</text>
+    <text x="140" y="180">ℤ ، ℚ ، ℝ ، ℂ</text><text x="140" y="205">ℝ∖{0} ، …</text><text x="140" y="230" font-size="12" fill="var(--ink-2)">(جلسه‌ی ۱)</text>
+    <text x="285" y="180">GLₙ(ℝ)</text><text x="285" y="205">S_Ω  (Ω نامتناهی)</text><text x="285" y="230" font-size="12" fill="var(--ink-2)">(جدید)</text>
+  </g>
+</svg>
+<figcaption>شکل ۱. «باغ‌وحش» گروه‌ها: هر خانه یک نوع. تا جلسه‌ی قبل فقط خانه‌ی آبیِ پایین‌چپ را پر کرده بودیم.</figcaption>
+</figure>
+<div class="box idea"><div class="bt">🔑 دو یادآوری کوچک</div>
+<ul>
+<li><b>«ضرب» یعنی عمل دوتایی.</b> وقتی عمل گروه را با نقطه (·) یا کنار هم نوشتن نشان می‌دهیم، به جای «عمل دوتایی» می‌گوییم «ضرب»؛ حتی اگر ربطی به ضرب معمولی اعداد نداشته باشد (مثلاً ترکیب توابع).</li>
+<li><b>جدول کیلی.</b> جدولی که حاصل‌ضرب هر دو عضو را نشان می‌دهد. قرارداد: خانه‌ی سطرِ $x$ و ستونِ $y$ برابر $xy$ است (اول سطر، بعد ستون).</li>
+<li><b>مرتبه‌ی گروه</b> یعنی تعداد اعضای آن، و آن را با $|G|$ نشان می‌دهیم.</li>
+</ul></div>
+</section>
+
+<!-- ============ 2 ============ -->
+<section id="s2"><h2><span class="num">۲</span> گروه چهارتایی کلاین $V$ (مثال ۱)</h2>
+<p>ساده‌ترین گروهی که از اعداد آشنا ساخته نشده. چهار «نماد» برمی‌داریم و با یک جدول می‌گوییم حاصل‌ضرب هر دو تا چیست. این نمادها «اعضای صوری»اند: یعنی معنای خاصی ندارند، فقط اسم‌اند.</p>
+<div class="box def"><div class="bt">📘 تعریف (گروه کلاین)</div>
+<p>$V=\{1,a,b,c\}$ با ضربی که جدول زیر تعیین می‌کند:</p>
+<div id="tabV"></div>
+</div>
+<p><b>یعنی چه؟</b> قانون جدول را می‌شود در سه جمله گفت: (۱) $1$ کاری نمی‌کند؛ (۲) هر عضو در خودش می‌شود $1$؛ (۳) حاصل‌ضرب دو عضوِ متفاوت از $\{a,b,c\}$ همان سومی است. مثلاً $ab=c$ و $bc=a$.</p>
+<figure class="fig">
+<svg viewBox="0 0 340 225" width="100%" role="img" aria-label="تقارن‌های مستطیل">
+  <rect x="90" y="55" width="160" height="90" rx="4" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2.5"/>
+  <line x1="60" y1="100" x2="280" y2="100" stroke="var(--rose)" stroke-dasharray="6 4" stroke-width="2"/>
+  <line x1="170" y1="25" x2="170" y2="175" stroke="var(--sky)" stroke-dasharray="6 4" stroke-width="2"/>
+  <circle cx="170" cy="100" r="5" fill="var(--amber)"/>
+  <path d="M195,72 A35,35 0 0 1 200,122" fill="none" stroke="var(--amber)" stroke-width="2" marker-end="url(#arA)"/>
+  <defs><marker id="arA" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--amber)"/></marker></defs>
+  <text x="300" y="105" font-size="14" fill="var(--rose)" text-anchor="middle">a</text>
+  <text x="170" y="18" font-size="14" fill="var(--sky)" text-anchor="middle">b</text>
+  <text x="222" y="100" font-size="14" fill="var(--amber)" text-anchor="middle">c</text>
+  <text x="170" y="198" font-size="12" fill="var(--ink-2)" text-anchor="middle">قرمز: قرینه نسبت به محور افقی · آبی: قرینه نسبت به محور عمودی</text><text x="170" y="218" font-size="12" fill="var(--ink-2)" text-anchor="middle">نارنجی: دوران نیم‌دور حول مرکز</text>
+</svg>
+<figcaption>شکل ۲. یک تصویر ذهنی (خارج از متن کتاب): $V$ همان «حرکت‌های» یک مستطیلِ نامربع است. دو بار قرینه کردن نسبت به یک محور یعنی هیچ کار ($a^2=1$)، و قرینه‌ی افقی بعد از قرینه‌ی عمودی یعنی دوران نیم‌دور ($ab=c$).</figcaption>
+</figure>
+<div class="box ex"><div class="bt">✏️ بررسی خاصیت‌های گروه</div>
+<ul>
+<li><b>بسته بودن:</b> همه‌ی خانه‌های جدول از خود $V$ هستند، پس جدول واقعاً یک عمل دوتایی روی $V$ تعریف می‌کند.</li>
+<li><b>شرکت‌پذیری:</b> باید برای هر سه‌تایی $(x,y,z)$ ثابت کنیم $(xy)z=x(yz)$. کتاب یک حالت را نشان می‌دهد: $(ab)c=cc=1$ و $a(bc)=aa=1$. پس $(ab)c=a(bc)$. <br>چند حالت باید بررسی شود؟ هر کدام از $x,y,z$ چهار انتخاب دارد، پس $4^3=64$ حالت. (حالت‌هایی که یکی از آن‌ها $1$ است خودبه‌خود درست‌اند، پس در واقع $3^3=27$ حالتِ واقعی می‌ماند.) کار «طاقت‌فرسا» ولی ممکن است. تصویر شکل ۲ راه کوتاه‌تری می‌دهد: اعضای $V$ «حرکت»اند و پشت‌سرهم انجام دادن حرکت‌ها (ترکیب توابع) همیشه شرکت‌پذیر است.</li>
+<li><b>عضو خنثی:</b> سطر و ستونِ $1$ عیناً سرستون‌ها و سرسطرها را تکرار می‌کنند، پس $1$ عضو خنثی است.</li>
+<li><b>وارون:</b> روی قطر اصلی همه‌جا $1$ است، پس $1^{-1}=1$، $a^{-1}=a$، $b^{-1}=b$، $c^{-1}=c$.</li>
+<li><b>آبلی:</b> جدول نسبت به قطر اصلی متقارن است (خانه‌ی $(x,y)$ با خانه‌ی $(y,x)$ برابر است)، پس $xy=yx$ برای همه.</li>
+</ul>
+<p>نتیجه: $V$ یک گروه <b>متناهی ($4$ عضوی) و آبلی</b> است.</p></div>
+</section>
+
+<!-- ============ 3 ============ -->
+<section id="s3"><h2><span class="num">۳</span> گروه کواترنیون $Q_8$ (مثال ۲)</h2>
+<div class="box def"><div class="bt">📘 تعریف (گروه کواترنیون)</div>
+<p>$Q_8=\{1,-1,i,-i,j,-j,k,-k\}$ (هشت نماد صوری) با ضربی که در جدول زیر آمده است.</p>
+<div id="tabQ"></div>
+</div>
+<p><b>یعنی چه؟ جدول را حفظ نکن، بساز!</b> فقط این‌ها را به خاطر بسپار:</p>
+<div class="cards">
+<div class="card"><b>قانون ۱: علامت‌ها</b> علامت منفی مثل اعداد معمولی رفتار می‌کند: $(-x)y=x(-y)=-(xy)$ و $(-1)(-1)=1$.</div>
+<div class="card"><b>قانون ۲: مربع‌ها</b> $i^2=j^2=k^2=-1$.</div>
+<div class="card"><b>قانون ۳: دایره</b> روی دایره‌ی شکل ۳ در جهت پیکان ضرب کنی علامت $+$ و برخلاف پیکان، علامت $-$.</div>
+</div>
+<figure class="fig">
+<svg viewBox="0 0 300 230" width="100%" role="img" aria-label="دایره‌ی i j k">
+  <defs><marker id="arQ" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--teal)"/></marker></defs>
+  <circle cx="150" cy="115" r="75" fill="none" stroke="var(--line)" stroke-width="2"/>
+  <path d="M175,44 A75,75 0 0 1 222,140" fill="none" stroke="var(--teal)" stroke-width="3" marker-end="url(#arQ)"/>
+  <path d="M195,175 A75,75 0 0 1 105,175" fill="none" stroke="var(--teal)" stroke-width="3" marker-end="url(#arQ)"/>
+  <path d="M78,140 A75,75 0 0 1 125,44" fill="none" stroke="var(--teal)" stroke-width="3" marker-end="url(#arQ)"/>
+  <g font-size="20" font-weight="700" text-anchor="middle">
+   <circle cx="150" cy="40" r="20" fill="var(--paper)" stroke="var(--accent)" stroke-width="2"/><text x="150" y="47" fill="var(--accent)">i</text>
+   <circle cx="215" cy="152" r="20" fill="var(--paper)" stroke="var(--accent)" stroke-width="2"/><text x="215" y="159" fill="var(--accent)">j</text>
+   <circle cx="85" cy="152" r="20" fill="var(--paper)" stroke="var(--accent)" stroke-width="2"/><text x="85" y="159" fill="var(--accent)">k</text>
+  </g>
+  <text x="150" y="112" text-anchor="middle" font-size="13" fill="var(--teal)" direction="ltr">ij = k , jk = i , ki = j</text>
+  <text x="150" y="132" text-anchor="middle" font-size="13" fill="var(--rose)" direction="ltr">ji = −k , kj = −i , ik = −j</text>
+</svg>
+<figcaption>شکل ۳. حافظه‌ی جدول $Q_8$: در جهت پیکان (مثلاً از $i$ به $j$) حاصل‌ضرب، سومی با علامت مثبت است؛ برخلاف پیکان، با علامت منفی.</figcaption>
+</figure>
+<div class="box ex"><div class="bt">✏️ چند حاصل‌ضرب نمونه</div>
+<p>$(-i)(j)=-(ij)=-k$ ، $\quad k(-j)=-(kj)=-(-i)=i$ ، $\quad (-k)(-k)=k^2=-1$.</p>
+<p>بررسیِ یک حالت از شرکت‌پذیری (از کتاب): $(ik)j=(-j)j=-j^2=1$ و $i(kj)=i(-i)=-i^2=1$، پس $(ik)j=i(kj)$. تعداد کل حالت‌ها $8^3=512$ است!</p></div>
+<div class="box thm"><div class="bt">⭐ نتیجه</div>
+<p>$Q_8$ با این ضرب یک گروه <b>متناهی ($8$ عضوی) و ناآبلی</b> است. عضو خنثی $1$ است و وارون‌ها:</p>
+$$1^{-1}=1,\quad (-1)^{-1}=-1,\quad i^{-1}=-i,\quad (-i)^{-1}=i,\quad j^{-1}=-j,\quad (-j)^{-1}=j,\quad k^{-1}=-k,\quad (-k)^{-1}=k.$$
+<details class="proof"><summary>اثبات ناآبلی بودن</summary><div class="inner">
+<p>برای اینکه نشان دهیم گروهی آبلی <b>نیست</b>، کافی است <b>یک</b> جفت عضو پیدا کنیم که جابه‌جا نشوند. از جدول: $ij=k$ ولی $ji=-k$، و $k\neq -k$ (دو نماد متفاوت از هشت نماد $Q_8$اند). پس $ij\neq ji$ و $Q_8$ آبلی نیست. <span class="qed">∎</span></p>
+</div></details>
+<p>یک وارون نمونه را هم چک کنیم: $i(-i)=-(i^2)=-(-1)=1$، پس واقعاً $i^{-1}=-i$.</p>
+</div>
+</section>
+
+<!-- ============ 4 ============ -->
+<section id="s4"><h2><span class="num">۴</span> گروه تقارن‌های مربع $D_8$ (مثال ۳)</h2>
+<p>این‌جا همان قالیچه‌ی مربعی داستان را دقیق می‌کنیم. مربعی در دستگاه مختصات داریم که مرکزش مبدأ است و رأس‌هایش (جایگاه‌ها) را با $1,2,3,4$ شماره زده‌ایم: $1$ بالا‌چپ، $2$ بالا‌راست، $3$ پایین‌راست، $4$ پایین‌چپ.</p>
+<figure class="fig">
+<svg viewBox="0 0 360 200" width="100%" role="img" aria-label="مربع قبل و بعد از دوران">
+  <defs><marker id="arD" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--amber)"/></marker></defs>
+  <!-- before (right) -->
+  <g transform="translate(200,20)">
+   <line x1="-10" y1="80" x2="150" y2="80" stroke="var(--ink-3)" stroke-width="1"/><line x1="70" y1="0" x2="70" y2="160" stroke="var(--ink-3)" stroke-width="1"/>
+   <rect x="25" y="35" width="90" height="90" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2.5"/>
+   <line x1="15" y1="25" x2="125" y2="135" stroke="var(--rose)" stroke-dasharray="4 4" stroke-width="2"/><line x1="125" y1="25" x2="15" y2="135" stroke="var(--sky)" stroke-dasharray="4 4" stroke-width="2"/><line x1="-10" y1="80" x2="150" y2="80" stroke="var(--ink-3)" stroke-width="1" stroke-dasharray="2 3"/><line x1="70" y1="0" x2="70" y2="160" stroke="var(--ink-3)" stroke-width="1" stroke-dasharray="2 3"/>
+   <g font-size="14" text-anchor="middle" fill="var(--ink)"><circle cx="25" cy="35" r="13" fill="var(--paper)" stroke="var(--accent)" stroke-width="2"/><text x="25" y="40">1</text>
+   <circle cx="115" cy="35" r="13" fill="var(--paper)" stroke="var(--accent)" stroke-width="2"/><text x="115" y="40">2</text>
+   <circle cx="115" cy="125" r="13" fill="var(--paper)" stroke="var(--accent)" stroke-width="2"/><text x="115" y="130">3</text>
+   <circle cx="25" cy="125" r="13" fill="var(--paper)" stroke="var(--accent)" stroke-width="2"/><text x="25" y="130">4</text></g>
+   <text x="150" y="76" font-size="12" fill="var(--ink-3)">x</text><text x="76" y="6" font-size="12" fill="var(--ink-3)">y</text>
+   <text x="70" y="178" font-size="13" text-anchor="middle" fill="var(--ink-2)">قبل</text>
+  </g>
+  <path d="M195,100 L165,100" stroke="var(--amber)" stroke-width="3" marker-end="url(#arD)"/>
+  <text x="180" y="88" font-size="11" text-anchor="middle" fill="var(--amber)">°۹۰ ساعتگرد</text>
+  <!-- after (left) -->
+  <g transform="translate(10,20)">
+   <rect x="25" y="35" width="90" height="90" fill="var(--teal-soft)" stroke="var(--teal)" stroke-width="2.5"/>
+   <g font-size="14" text-anchor="middle" fill="var(--ink)"><circle cx="25" cy="35" r="13" fill="var(--paper)" stroke="var(--teal)" stroke-width="2"/><text x="25" y="40">4</text>
+   <circle cx="115" cy="35" r="13" fill="var(--paper)" stroke="var(--teal)" stroke-width="2"/><text x="115" y="40">1</text>
+   <circle cx="115" cy="125" r="13" fill="var(--paper)" stroke="var(--teal)" stroke-width="2"/><text x="115" y="130">2</text>
+   <circle cx="25" cy="125" r="13" fill="var(--paper)" stroke="var(--teal)" stroke-width="2"/><text x="25" y="130">3</text></g>
+   <text x="70" y="178" font-size="13" text-anchor="middle" fill="var(--ink-2)">بعد</text>
+  </g>
+</svg>
+<figcaption>شکل ۴. سمت راست، مربع اولیه با محورهای $x$ و $y$ و دو قطر (قرمز: قطر \ ، آبی: قطر /). سمت چپ، پس از دوران $\pi/2$ ساعتگرد: مربع همان جا را اشغال کرده، ولی حالا در جایگاه $1,2,3,4$ به‌ترتیب برچسب‌های $4,1,2,3$ نشسته‌اند.</figcaption>
+</figure>
+<p><b>هر حرکت = یک تابع.</b> کتاب هر حرکت را با تابعی از $\{1,2,3,4\}$ به خودش ثبت می‌کند: <b>به جایگاه $p$، برچسبی را نسبت می‌دهد که بعد از حرکت در جایگاه $p$ نشسته است.</b> مثلاً از شکل ۴:</p>
+$$R_{\pi/2}:\ 1\mapsto 4,\quad 2\mapsto 1,\quad 3\mapsto 2,\quad 4\mapsto 3.$$
+<p>به همین ترتیب، همه‌ی حرکت‌هایی که مربع را روی جای خودش می‌اندازند (و فقط همین ۸ تا وجود دارند) این‌ها هستند:</p>
+<div class="tablewrap"><table>
+<tr><th>حرکت</th><th>نماد</th><th>$1\mapsto$</th><th>$2\mapsto$</th><th>$3\mapsto$</th><th>$4\mapsto$</th></tr>
+<tr><td>دوران صفر (هیچ کار)</td><td>$R_0$</td><td>$1$</td><td>$2$</td><td>$3$</td><td>$4$</td></tr>
+<tr><td>دوران $\pi/2$ ساعتگرد</td><td>$R_{\pi/2}$</td><td>$4$</td><td>$1$</td><td>$2$</td><td>$3$</td></tr>
+<tr><td>دوران $\pi$</td><td>$R_{\pi}$</td><td>$3$</td><td>$4$</td><td>$1$</td><td>$2$</td></tr>
+<tr><td>دوران $3\pi/2$ ساعتگرد</td><td>$R_{3\pi/2}$</td><td>$2$</td><td>$3$</td><td>$4$</td><td>$1$</td></tr>
+<tr><td>قرینه نسبت به محور $x$</td><td>$\rho_x$</td><td>$4$</td><td>$3$</td><td>$2$</td><td>$1$</td></tr>
+<tr><td>قرینه نسبت به محور $y$</td><td>$\rho_y$</td><td>$2$</td><td>$1$</td><td>$4$</td><td>$3$</td></tr>
+<tr><td>قرینه نسبت به قطر \</td><td>$\rho_\backslash$</td><td>$1$</td><td>$4$</td><td>$3$</td><td>$2$</td></tr>
+<tr><td>قرینه نسبت به قطر /</td><td>$\rho_/$</td><td>$3$</td><td>$2$</td><td>$1$</td><td>$4$</td></tr>
+</table></div>
+<p>(دوران به اندازه‌ی $2\pi$ همان دوران به اندازه‌ی $0$ است.)</p>
+<div class="box def"><div class="bt">📘 تعریف (گروه تقارن‌های مربع)</div>
+<p>$D_8=\{R_0,\,R_{\pi/2},\,R_\pi,\,R_{3\pi/2},\,\rho_x,\,\rho_y,\,\rho_\backslash,\,\rho_/\}$ با ضربِ «ترکیب توابع»: $(fg)(t)=f(g(t))$.</p>
+<p class="hint">نماد: کتاب ما (و خیلی کتاب‌ها) این گروه را $D_8$ می‌نامد، چون <b>۸ عضو</b> دارد. بعضی کتاب‌ها همین را $D_4$ می‌نامند (چون مربع ۴ ضلع دارد). ما از نماد کتاب پیروی می‌کنیم.</p></div>
+<div class="box thm"><div class="bt">⭐ گزاره: $D_8$ گروهی متناهی و ناآبلی است</div>
+<details class="proof"><summary>اثبات</summary><div class="inner">
+<p><b>بسته بودن.</b> ترکیب هر دو عضو $D_8$ دوباره عضوی از $D_8$ است (جدول کیلی زیر یا ابزار تعاملی پایین را ببین؛ از نظر هندسی هم واضح است: دو حرکتی که مربع را سرجایش می‌گذارند، پشت‌سرهم هم مربع را سرجایش می‌گذارند). پس تحدید ترکیب توابع به $D_8\times D_8$ تابعی به $D_8$ است، یعنی یک ضرب روی $D_8$.</p>
+<p><b>شرکت‌پذیری.</b> ترکیب توابع همیشه شرکت‌پذیر است: $\big((fg)h\big)(t)=f(g(h(t)))=\big(f(gh)\big)(t)$.</p>
+<p><b>خنثی.</b> $R_0$ تابع همانی است، پس $R_0f=fR_0=f$.</p>
+<p><b>وارون.</b> $R_0^{-1}=R_0$ ، $R_{\pi/2}^{-1}=R_{3\pi/2}$ ، $R_{3\pi/2}^{-1}=R_{\pi/2}$ ، $R_\pi^{-1}=R_\pi$ و هر قرینه وارون خودش است: $\rho_x^{-1}=\rho_x$، $\rho_y^{-1}=\rho_y$، $\rho_\backslash^{-1}=\rho_\backslash$، $\rho_/^{-1}=\rho_/$. (مثلاً $R_{\pi/2}R_{3\pi/2}$: $1\mapsto 2\mapsto 1$، $2\mapsto3\mapsto2$، … یعنی همانی.)</p>
+<p><b>ناآبلی.</b> $R_{\pi/2}\rho_x$ را حساب می‌کنیم (اول $\rho_x$، بعد $R_{\pi/2}$):
+$1\mapsto 4\mapsto 3$، $2\mapsto 3\mapsto 2$، $3\mapsto 2\mapsto 1$، $4\mapsto 1\mapsto 4$؛ این همان $\rho_/$ است.
+حالا $\rho_xR_{\pi/2}$: $1\mapsto4\mapsto1$، $2\mapsto1\mapsto4$، $3\mapsto2\mapsto3$، $4\mapsto3\mapsto2$؛ این $\rho_\backslash$ است.
+چون $\rho_/\neq\rho_\backslash$ (مثلاً اولی $1$ را به $3$ می‌برد و دومی به $1$)، داریم $R_{\pi/2}\rho_x\neq\rho_xR_{\pi/2}$. <span class="qed">∎</span></p>
+</div></details></div>
+<figure class="fig">
+<div id="tabD8"></div>
+<figcaption>شکل ۵. جدول کیلی $D_8$ (خانه‌ی سطر $f$ و ستون $g$ برابر $fg$ یعنی «اول $g$ بعد $f$»). موس را روی خانه‌ها ببر. ببین: ربع بالا‌چپ (دوران‌ها در دوران‌ها) فقط دوران است و جدول متقارن نیست.</figcaption>
+</figure>
+<div class="widget"><div class="wt">🔬 آزمایشگاه مربع: دو حرکت را ترکیب کن</div>
+<div class="ctl">$f=$ <select id="d8f"></select> $g=$ <select id="d8g"></select> <button class="btn" id="d8swap">جابه‌جا کن</button></div>
+<div class="sqbox" id="d8pics"></div>
+<div class="out" id="d8out"></div>
+<p class="hint">هر شکل نشان می‌دهد بعد از آن حرکت، چه برچسبی در هر جایگاه نشسته است (یعنی مقدار تابع در هر جایگاه). اگر $fg$ و $gf$ متفاوت شدند، یک شاهد ناآبلی بودن پیدا کرده‌ای!</p>
+</div>
+</section>
+
+<!-- ============ 5 ============ -->
+<section id="s5"><h2><span class="num">۵</span> گروه جایگشت‌ها $S_\Omega$ و گروه متقارن $S_n$ (مثال ۴)</h2>
+<p>در $D_8$ فقط ۸ تا از «بُر زدن‌های» $\{1,2,3,4\}$ را برداشتیم (آن‌هایی که از هندسه می‌آیند). حالا <b>همه</b>ی بُر زدن‌ها را برمی‌داریم.</p>
+<div class="box def"><div class="bt">📘 تعریف (گروه جایگشت‌ها)</div>
+<p>فرض کنید $\Omega$ مجموعه‌ای ناتهی باشد. هر تابع یک‌به‌یک و پوشا از $\Omega$ به $\Omega$ را یک <b>جایگشت</b> روی $\Omega$ می‌نامیم و مجموعه‌ی همه‌ی آن‌ها را با $S_\Omega$ نشان می‌دهیم. ضرب روی $S_\Omega$ ترکیب توابع است. اگر $\Omega=\{1,\dots,n\}$، به‌جای $S_\Omega$ می‌نویسیم $S_n$ و آن را <b>گروه متقارن روی $n$ حرف</b> می‌نامیم.</p></div>
+<p><b>یعنی چه؟</b> یک دسته کارت داری؛ یک جایگشت یعنی یک بُر زدن که هیچ کارتی را گم نکند (پوشا) و دو کارت را روی هم نیندازد (یک‌به‌یک). ضرب دو جایگشت یعنی دو بُر زدن پشت‌سرهم.</p>
+<div class="box thm"><div class="bt">⭐ گزاره: $S_\Omega$ گروه است</div>
+<details class="proof"><summary>اثبات</summary><div class="inner">
+<p><b>بسته بودن.</b> ترکیب دو تابع یک‌به‌یک و پوشا از $\Omega$ به $\Omega$، یک‌به‌یک و پوشاست (از جلسه‌ی توابع می‌دانیم). پس اگر $f,g\in S_\Omega$ آنگاه $fg\in S_\Omega$؛ یعنی تحدید ترکیب توابع به $S_\Omega\times S_\Omega$ تابعی به $S_\Omega$ است.</p>
+<p><b>شرکت‌پذیری.</b> ترکیب توابع شرکت‌پذیر است.</p>
+<p><b>خنثی.</b> تابع همانی $1_\Omega:\Omega\to\Omega$ با $1_\Omega(x)=x$ یک‌به‌یک و پوشاست، پس در $S_\Omega$ است و $f1_\Omega=1_\Omega f=f$.</p>
+<p><b>وارون.</b> هر تابع یک‌به‌یک و پوشا وارون‌پذیر است و وارونش $f^{-1}:\Omega\to\Omega$ نیز یک‌به‌یک و پوشاست؛ پس $f^{-1}\in S_\Omega$ و $ff^{-1}=f^{-1}f=1_\Omega$. <span class="qed">∎</span></p>
+</div></details>
+<p>اگر $\Omega$ متناهی باشد، $|S_\Omega|=|\Omega|!$ (تعداد جایگشت‌های $|\Omega|$ شیء)، و اگر $\Omega$ نامتناهی باشد، $S_\Omega$ هم نامتناهی است. به‌خصوص $|S_n|=n!$.</p></div>
+<div class="box thm"><div class="bt">⭐ گزاره: اگر $|\Omega|\ge 3$ آنگاه $S_\Omega$ ناآبلی است</div>
+<p>(و اگر $|\Omega|<3$، $S_\Omega$ آبلی است، چون حداکثر $2$ عضو دارد: همانی و احتمالاً یک جابه‌جاییِ دو عضو.)</p>
+<details class="proof"><summary>اثبات</summary><div class="inner">
+<p>چون $|\Omega|\ge3$، سه عضو متمایز $x_1,x_2,x_3\in\Omega$ انتخاب می‌کنیم و تعریف می‌کنیم:</p>
+$$f(x)=\begin{cases}x_2 & x=x_1\\ x_3 & x=x_2\\ x_1 & x=x_3\\ x & \text{otherwise}\end{cases}\qquad g(x)=\begin{cases}x_3 & x=x_1\\ x_2 & x=x_2\\ x_1 & x=x_3\\ x & \text{otherwise}\end{cases}$$
+<p>($f$ سه عضو را دوری می‌چرخاند و $g$ فقط $x_1,x_3$ را جابه‌جا می‌کند؛ «otherwise» یعنی «در غیر این صورت».) هر دو یک‌به‌یک و پوشا هستند، پس $f,g\in S_\Omega$. حال</p>
+$$(fg)(x_1)=f(g(x_1))=f(x_3)=x_1,\qquad (gf)(x_1)=g(f(x_1))=g(x_2)=x_2.$$
+<p>چون $x_1\neq x_2$، توابع $fg$ و $gf$ در نقطه‌ی $x_1$ مقدار متفاوت دارند، پس $fg\neq gf$ و $S_\Omega$ آبلی نیست. <span class="qed">∎</span></p>
+</div></details></div>
+<h3>نماد دوسطری برای اعضای $S_n$</h3>
+<p>اگر $\sigma(1)=i_1,\dots,\sigma(n)=i_n$، می‌نویسیم $\sigma=\begin{pmatrix}1&\cdots&n\\ i_1&\cdots&i_n\end{pmatrix}$: <b>سطر بالا ورودی، سطر پایین خروجی</b>.</p>
+<figure class="fig">
+<svg viewBox="0 0 300 150" width="100%" role="img" aria-label="نماد دوسطری">
+  <defs><marker id="arP" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--teal)"/></marker></defs>
+  <g font-size="18" text-anchor="middle" fill="var(--ink)">
+  <text x="60" y="35">1</text><text x="120" y="35">2</text><text x="180" y="35">3</text><text x="240" y="35">4</text>
+  <text x="60" y="130">1</text><text x="120" y="130">2</text><text x="180" y="130">3</text><text x="240" y="130">4</text></g>
+  <g stroke="var(--teal)" stroke-width="2.5" marker-end="url(#arP)" fill="none">
+  <line x1="60" y1="45" x2="60" y2="108"/><line x1="122" y1="45" x2="236" y2="108"/><line x1="180" y1="45" x2="180" y2="108"/><line x1="238" y1="45" x2="124" y2="108"/></g>
+  <text x="20" y="35" font-size="12" fill="var(--ink-2)" text-anchor="middle">ورودی</text><text x="20" y="130" font-size="12" fill="var(--ink-2)" text-anchor="middle">خروجی</text>
+</svg>
+<figcaption>شکل ۶. $\sigma=\begin{pmatrix}1&2&3&4\\1&4&3&2\end{pmatrix}$ به‌صورت پیکان: $1$ و $3$ سر جایشان می‌مانند و $2,4$ جابه‌جا می‌شوند.</figcaption>
+</figure>
+<div class="box ex"><div class="bt">✏️ مثال (از کتاب): ترکیب در $S_4$</div>
+<p>$\sigma=\begin{pmatrix}1&2&3&4\\1&4&3&2\end{pmatrix}$ و $\tau=\begin{pmatrix}1&2&3&4\\4&3&2&1\end{pmatrix}$. برای $\sigma\tau$ اول $\tau$ را اثر می‌دهیم:</p>
+<p>$\sigma\tau(1)=\sigma(4)=2$، $\sigma\tau(2)=\sigma(3)=3$، $\sigma\tau(3)=\sigma(2)=4$، $\sigma\tau(4)=\sigma(1)=1$، پس $\sigma\tau=\begin{pmatrix}1&2&3&4\\2&3&4&1\end{pmatrix}$.</p>
+<p>$\tau\sigma(1)=\tau(1)=4$، $\tau\sigma(2)=\tau(4)=1$، $\tau\sigma(3)=\tau(3)=2$، $\tau\sigma(4)=\tau(2)=3$، پس $\tau\sigma=\begin{pmatrix}1&2&3&4\\4&1&2&3\end{pmatrix}$.</p>
+<p>پس $\sigma\tau\neq\tau\sigma$: باز هم ناآبلی.</p></div>
+<div class="widget"><div class="wt">🔬 ترکیب‌گر جایگشت‌ها</div>
+<p class="hint">سطر پایین هر جایگشت را بنویس (مثلاً برای $\sigma$ بالا: 1432). طول دو رشته باید برابر و حداکثر ۹ باشد.</p>
+<div class="ctl">$\sigma$: <input id="ps" value="1432" size="8"> $\tau$: <input id="pt" value="4321" size="8"> <button class="btn" id="pgo">ترکیب کن</button></div>
+<div class="out" id="pout"></div>
+</div>
+</section>
+
+<!-- ============ 6 ============ -->
+<section id="s6"><h2><span class="num">۶</span> گروه خطی عام $GL_n(\mathbb{R})$ (مثال ۵)</h2>
+<div class="box def"><div class="bt">📘 تعریف (گروه خطی عام)</div>
+<p>برای $n\ge2$، $GL_n(\mathbb{R})$ مجموعه‌ی همه‌ی ماتریس‌های مربعی $n\times n$ <b>وارون‌پذیر</b> با درایه‌های حقیقی است، با ضرب معمولی ماتریس‌ها.</p></div>
+<p><b>یعنی چه؟</b> هر ماتریس وارون‌پذیر یک «تبدیل برگشت‌پذیرِ» صفحه (یا فضا) است: کش دادن، چرخاندن، برش دادن… که می‌شود آن را خنثی کرد. ضرب ماتریس‌ها یعنی دو تبدیل پشت‌سرهم.</p>
+<div class="box thm"><div class="bt">⭐ گزاره: $GL_n(\mathbb{R})$ گروهی نامتناهی و ناآبلی است</div>
+<details class="proof"><summary>اثبات</summary><div class="inner">
+<p><b>بسته بودن.</b> اگر $A,B$ وارون‌پذیر باشند، $AB$ هم وارون‌پذیر است، چون $(AB)(B^{-1}A^{-1})=A(BB^{-1})A^{-1}=AA^{-1}=I_n$ و به همین ترتیب $(B^{-1}A^{-1})(AB)=I_n$. (یا: $\det(AB)=\det A\det B\neq0$.)</p>
+<p><b>شرکت‌پذیری.</b> ضرب ماتریس‌ها شرکت‌پذیر است.</p>
+<p><b>خنثی.</b> $I_n$ وارون‌پذیر است و $AI_n=I_nA=A$.</p>
+<p><b>وارون.</b> اگر $A\in GL_n(\mathbb{R})$، $A^{-1}$ وجود دارد و خودش وارون‌پذیر است (وارونش $A$ است)، پس $A^{-1}\in GL_n(\mathbb{R})$.</p>
+<p><b>نامتناهی.</b> برای هر عدد حقیقی ناصفر $t$، ماتریس $tI_n$ وارون‌پذیر است؛ بی‌نهایت $t$ داریم.</p>
+<p><b>ناآبلی ($n=2$).</b> با $A=\begin{pmatrix}1&1\\0&1\end{pmatrix}$ و $B=\begin{pmatrix}1&0\\1&1\end{pmatrix}$ (هر دو با دترمینان $1$):</p>
+$$AB=\begin{pmatrix}2&1\\1&1\end{pmatrix}\neq\begin{pmatrix}1&1\\1&2\end{pmatrix}=BA.$$
+<p>برای $n&gt;2$ همین دو بلوک را در گوشه‌ی بالا‌چپ یک ماتریس همانی می‌گذاریم. <span class="qed">∎</span></p>
+</div></details></div>
+<div class="box warn"><div class="bt">⚠️ چرا فقط «وارون‌پذیر»ها؟</div>
+<p>مجموعه‌ی <b>همه</b>ی ماتریس‌های $2\times2$ با ضرب گروه نیست: ماتریس صفر (یا $\begin{pmatrix}1&0\\0&0\end{pmatrix}$) وارون ندارد. این همان ترفندی است که در $U(\mathbb{Z}_n)$ هم خواهیم دید: «اعضای بی‌وارون را دور بریز، شاید گروه بماند.»</p></div>
+</section>
+
+<!-- ============ 7 ============ -->
+<section id="s7"><h2><span class="num">۷</span> ضرب روی کلاس‌های هم‌ارزی و «خوش‌تعریفی»</h2>
+<div class="box story"><div class="bt">📖 تصویر: کشوها</div>
+<p>یک رابطه‌ی هم‌ارزی $\sim$ روی مجموعه‌ی $G$ اعضا را در <b>کشوها</b> (کلاس‌ها) می‌ریزد. مجموعه‌ی کشوها را $G/{\sim}$ می‌نامیم. حالا می‌خواهیم «کشو را در کشو ضرب کنیم». ساده‌ترین ایده: از هر کشو یک عضو بردار، آن‌ها را در $G$ ضرب کن، و ببین حاصل در کدام کشو افتاد:</p>
+$$[a][b]=[ab].$$
+<p><b>خطر:</b> اگر از همان کشوها عضوهای دیگری برداریم ($a'$ به جای $a$ و $b'$ به جای $b$) و حاصل در کشوی <b>دیگری</b> بیفتد، «جواب» به سلیقه‌ی ما بستگی دارد و این دیگر تابع نیست. می‌گوییم ضرب <b>خوش‌تعریف</b> نیست.</p></div>
+<figure class="fig">
+<svg viewBox="0 0 360 210" width="100%" role="img" aria-label="کلاس‌های همنهشتی به پیمانه ۳">
+  <g font-size="14" text-anchor="middle" direction="ltr">
+  <rect x="10" y="15" width="340" height="44" rx="12" fill="var(--sky-soft)" stroke="var(--sky)"/>
+  <text x="40" y="43" fill="var(--sky)" font-weight="700">[0]</text>
+  <text x="100" y="43" fill="var(--ink)">−6</text><text x="150" y="43" fill="var(--ink)">−3</text><text x="200" y="43" fill="var(--ink)">0</text><text x="250" y="43" fill="var(--ink)">3</text>
+  <circle cx="300" cy="38" r="13" fill="none" stroke="var(--amber)" stroke-width="2.5"/><text x="300" y="43" fill="var(--ink)">6</text><text x="335" y="43" fill="var(--ink-3)">…</text>
+  <rect x="10" y="75" width="340" height="44" rx="12" fill="var(--teal-soft)" stroke="var(--teal)"/>
+  <text x="40" y="103" fill="var(--teal)" font-weight="700">[1]</text>
+  <text x="100" y="103" fill="var(--ink)">−5</text><text x="150" y="103" fill="var(--ink)">−2</text>
+  <circle cx="200" cy="98" r="13" fill="none" stroke="var(--rose)" stroke-width="2.5"/><text x="200" y="103" fill="var(--ink)">1</text>
+  <circle cx="250" cy="98" r="13" fill="none" stroke="var(--amber)" stroke-width="2.5"/><text x="250" y="103" fill="var(--ink)">4</text><text x="300" y="103" fill="var(--ink)">7</text><text x="335" y="103" fill="var(--ink-3)">…</text>
+  <rect x="10" y="135" width="340" height="44" rx="12" fill="var(--rose-soft)" stroke="var(--rose)"/>
+  <text x="40" y="163" fill="var(--rose)" font-weight="700">[2]</text>
+  <text x="100" y="163" fill="var(--ink)">−4</text><text x="150" y="163" fill="var(--ink)">−1</text>
+  <circle cx="200" cy="158" r="13" fill="none" stroke="var(--rose)" stroke-width="2.5"/><text x="200" y="163" fill="var(--ink)">2</text>
+  <text x="250" y="163" fill="var(--ink)">5</text><text x="300" y="163" fill="var(--ink)">8</text><text x="335" y="163" fill="var(--ink-3)">…</text>
+  </g>
+  <g font-size="13" text-anchor="middle" direction="ltr"><text x="95" y="200" fill="var(--rose)">1 + 2 = 3 ∈ [0]</text><text x="265" y="200" fill="var(--amber)">4 + 2 = 6 ∈ [0]</text></g>
+</svg>
+<figcaption>شکل ۷. اعداد صحیح در سه کشو (همنهشتی به پیمانه‌ی $3$). نماینده‌ها را هر طور برداری ($1$ یا $4$ از $[1]$، و $2$ از $[2]$)، جمع همیشه در کشوی $[0]$ می‌افتد: جمع کشوها خوش‌تعریف است.</figcaption>
+</figure>
+<div class="box thm"><div class="bt">⭐ گزاره‌ی ۱.۲ (محک خوش‌تعریفی)</div>
+<p>فرض کنید $G$ مجموعه‌ای ناتهی با یک ضرب، $\sim$ یک رابطه‌ی هم‌ارزی روی $G$ و $G/{\sim}$ مجموعه‌ی کلاس‌های هم‌ارزی باشد. در این صورت $[a][b]=[ab]$ یک ضرب خوش‌تعریف روی $G/{\sim}$ است <b>اگر و فقط اگر</b> برای هر $a,a',b,b'\in G$:</p>
+$$a\sim a'\ \text{ and }\ b\sim b'\ \Longrightarrow\ ab\sim a'b'.$$
+<details class="proof"><summary>اثبات</summary><div class="inner">
+<p>یادآوری: $[x]=[y]$ اگر و فقط اگر $x\sim y$.</p>
+<p><b>(⇐)</b> فرض کنیم شرط برقرار است. دو کلاس $A,B\in G/{\sim}$ را بگیرید و فرض کنید هر کدام دو نمایش دارند: $A=[a]=[a']$ و $B=[b]=[b']$. پس $a\sim a'$ و $b\sim b'$؛ طبق شرط $ab\sim a'b'$، یعنی $[ab]=[a'b']$. پس حاصل $AB$ به انتخاب نماینده‌ها بستگی ندارد و قاعده‌ی $[a][b]=[ab]$ واقعاً تابعی از $G/{\sim}\times G/{\sim}$ به $G/{\sim}$ است.</p>
+<p><b>(⇒)</b> فرض کنیم ضرب خوش‌تعریف است و $a\sim a'$، $b\sim b'$. پس $[a]=[a']$ و $[b]=[b']$؛ این‌ها همان زوج کلاس‌اند، پس حاصل‌ضربشان یکی است: $[ab]=[a][b]=[a'][b']=[a'b']$. در نتیجه $ab\sim a'b'$. <span class="qed">∎</span></p>
+</div></details></div>
+<div class="box thm"><div class="bt">⭐ گزاره‌ی ۲.۲ (گروه کلاس‌ها)</div>
+<p>فرض کنید $G$ یک گروه و $\sim$ رابطه‌ای هم‌ارزی روی $G$ با این خاصیت باشد که برای هر $a,a',b,b'\in G$، از $a\sim a'$ و $b\sim b'$ نتیجه شود $ab\sim a'b'$. آنگاه $G/{\sim}$ با ضرب $[a][b]=[ab]$ یک گروه است. به‌علاوه اگر $G$ آبلی باشد، $G/{\sim}$ هم آبلی است.</p>
+<details class="proof"><summary>اثبات</summary><div class="inner">
+<p>طبق گزاره‌ی ۱.۲، $[a][b]=[ab]$ یک ضرب خوش‌تعریف روی $G/{\sim}$ است.</p>
+<p><b>شرکت‌پذیری.</b> برای هر $[a],[b],[c]\in G/{\sim}$:
+$$([a][b])[c]=[ab][c]=[(ab)c]=[a(bc)]=[a][bc]=[a]([b][c]).$$
+(تساوی وسط از شرکت‌پذیری در $G$ می‌آید.)</p>
+<p><b>خنثی.</b> اگر $1$ همانی $G$ باشد: $[a][1]=[a1]=[a]$ و $[1][a]=[1a]=[a]$. پس $[1]$ عضو خنثی است.</p>
+<p><b>وارون.</b> $[a][a^{-1}]=[aa^{-1}]=[1]$ و $[a^{-1}][a]=[1]$. پس $[a]^{-1}=[a^{-1}]$.</p>
+<p><b>آبلی.</b> اگر $G$ آبلی باشد: $[a][b]=[ab]=[ba]=[b][a]$. <span class="qed">∎</span></p>
+</div></details></div>
+<div class="box idea"><div class="bt">🔑 الگوی کلی</div>
+<p>«هر خاصیتی که در $G$ برقرار است، به کلاس‌ها منتقل می‌شود، به شرط اینکه ضرب کلاس‌ها خوش‌تعریف باشد.» تمام زحمت در اثبات خوش‌تعریفی است؛ بقیه یک خط است. این ایده در جلسه‌ی ۷ (گروه‌های خارج‌قسمتی) دوباره برمی‌گردد.</p></div>
+</section>
+
+<!-- ============ 8 ============ -->
+<section id="s8"><h2><span class="num">۸</span> گروه جمعی $\mathbb{Z}_n$: حساب ساعتی (مثال ۶)</h2>
+<p>در گزاره‌ی ۲.۲ به جای $G$ گروه $(\mathbb{Z},+)$ و به جای $\sim$ همنهشتی به پیمانه‌ی $n$ را می‌گذاریم: $a\overset{n}{\equiv}b$ یعنی $n\mid a-b$. کلاس‌ها:</p>
+$$\mathbb{Z}_n=\{[0],[1],\dots,[n-1]\}.$$
+<div class="box thm"><div class="bt">⭐ گزاره: $\mathbb{Z}_n$ با $[a]+[b]=[a+b]$ گروهی آبلی با $n$ عضو است</div>
+<details class="proof"><summary>اثبات</summary><div class="inner">
+<p>کافی است شرط گزاره‌ی ۲.۲ را چک کنیم. فرض کنید $a\overset{n}{\equiv}a'$ و $b\overset{n}{\equiv}b'$، یعنی $n\mid a-a'$ و $n\mid b-b'$. آنگاه
+$$(a+b)-(a'+b')=(a-a')+(b-b')$$
+مجموع دو مضرب $n$ است، پس $n\mid (a+b)-(a'+b')$، یعنی $a+b\overset{n}{\equiv}a'+b'$. طبق گزاره‌ی ۲.۲ (و آبلی بودن $\mathbb{Z}$)، $\mathbb{Z}_n$ گروهی آبلی است. عضو خنثی $[0]$ و قرینه‌ی $[a]$ برابر $-[a]=[-a]$ است. <span class="qed">∎</span></p>
+</div></details></div>
+<figure class="fig">
+<div id="clock12" style="display:flex;justify-content:center"></div>
+<figcaption>شکل ۸. $\mathbb{Z}_{12}$ مثل صفحه‌ی ساعت: از $[0]$ پنج قدم به $[5]$ و بعد نه قدم دیگر، می‌رسیم به $[2]$. یعنی $[5]+[9]=[14]=[2]$.</figcaption>
+</figure>
+<div class="box ex"><div class="bt">✏️ مثال</div>
+<p>در $\mathbb{Z}_6$: $[4]+[5]=[9]=[3]$، $\ -[2]=[-2]=[4]$ (چون $[2]+[4]=[6]=[0]$).</p></div>
+</section>
+
+<!-- ============ 9 ============ -->
+<section id="s9"><h2><span class="num">۹</span> ضرب در $\mathbb{Z}_n$ و گروه $U(\mathbb{Z}_n)$ (مثال ۷)</h2>
+<p>حالا $\mathbb{Z}$ را با <b>ضرب</b> در نظر می‌گیریم و دوباره همنهشتی به پیمانه‌ی $n$ را. اول باید ببینیم $[a][b]=[ab]$ خوش‌تعریف است.</p>
+<div class="box thm"><div class="bt">⭐ ضرب در $\mathbb{Z}_n$ خوش‌تعریف است</div>
+<details class="proof"><summary>اثبات</summary><div class="inner">
+<p>فرض کنید $n\mid a-a'$ و $n\mid b-b'$. ترفند «اضافه و کم کردن»:
+$$ab-a'b'=ab-ab'+ab'-a'b'=a(b-b')+b'(a-a').$$
+هر دو جمله مضرب $n$اند، پس $n\mid ab-a'b'$، یعنی $ab\overset{n}{\equiv}a'b'$. طبق گزاره‌ی ۱.۲، ضرب خوش‌تعریف است. <span class="qed">∎</span></p>
+</div></details>
+<p>این ضرب شرکت‌پذیر و جابه‌جایی است (از $\mathbb{Z}$ به ارث می‌برد) و $[1]$ عضو خنثی است. <b>اما $(\mathbb{Z}_n,\cdot)$ گروه نیست</b> (برای $n\ge2$): $[0]$ وارون ندارد، چون اگر $[0][b]=[1]$ آنگاه $[0]=[1]$، یعنی $n\mid 1$ که ممکن نیست.</p></div>
+<div class="box warn"><div class="bt">⚠️ فقط $[0]$ مشکل ندارد!</div>
+<p>در $\mathbb{Z}_4$ عضو $[2]$ هم وارون ندارد: اگر $[2][b]=[1]$ آنگاه $4\mid 2b-1$؛ ولی $2b-1$ فرد است و هیچ عدد فردی بر $4$ بخش‌پذیر نیست. (در ابزار پایین با $n=4$ ببین: سطر $[2]$ هیچ $[1]$ای ندارد.)</p></div>
+<div class="box thm"><div class="bt">⭐ قضیه: $[a]$ در $(\mathbb{Z}_n,\cdot)$ وارون دارد $\iff$ $(a,n)=1$</div>
+<details class="proof"><summary>اثبات</summary><div class="inner">
+<p><b>(⇒)</b> فرض کنید $[a]$ وارونی مثل $[b]$ دارد: $[a][b]=[1]$، یعنی $[ab]=[1]$، پس $n\mid ab-1$. عدد صحیح $k$ هست که $ab-1=kn$، یعنی $ab-kn=1$. هر مقسوم‌علیه مشترک $a$ و $n$، سمت چپ را می‌شمارد پس $1$ را هم می‌شمارد. در نتیجه $(a,n)=1$.</p>
+<p><b>(⇐)</b> فرض کنید $(a,n)=1$. طبق قضیه‌ی بزو، اعداد صحیح $r,s$ هستند که $ra+sn=1$. پس $ra-1=-sn$ مضرب $n$ است: $ra\overset{n}{\equiv}1$، یعنی $[r][a]=[ra]=[1]$. چون ضرب جابه‌جایی است، $[a][r]=[1]$ هم برقرار است و $[r]$ وارون $[a]$ است. <span class="qed">∎</span></p>
+<p class="hint">نکته: شرط $(a,n)=1$ به نماینده بستگی ندارد، چون $(a+kn,\,n)=(a,n)$.</p>
+</div></details></div>
+<div class="box def"><div class="bt">📘 تعریف ($U(\mathbb{Z}_n)$ و تابع فی اویلر)</div>
+$$U(\mathbb{Z}_n)=\{[a]\in\mathbb{Z}_n \mid (a,n)=1\}.$$
+<p>(در بسیاری از کتاب‌ها همین را $U(n)$ می‌نویسند.) تابع <b>فی‌ـ‌اویلر</b> $\varphi:\mathbb{N}\to\mathbb{N}$: $\varphi(n)$ تعداد اعداد صحیح $a$ با $1\le a\le n$ و $(a,n)=1$ است. پس $|U(\mathbb{Z}_n)|=\varphi(n)$.</p></div>
+<div class="box ex"><div class="bt">✏️ مثال‌ها</div>
+<p>$U(\mathbb{Z}_8)=\{[1],[3],[5],[7]\}$ و $\varphi(8)=4$. $\quad U(\mathbb{Z}_{12})=\{[1],[5],[7],[11]\}$ و $\varphi(12)=4$. $\quad U(\mathbb{Z}_7)=\{[1],\dots,[6]\}$ و $\varphi(7)=6$.</p>
+<p>وارون $[3]$ در $\mathbb{Z}_{10}$؟ $3\cdot7=21\overset{10}{\equiv}1$، پس $[3]^{-1}=[7]$.</p></div>
+<div class="box thm"><div class="bt">⭐ گزاره: $U(\mathbb{Z}_n)$ با ضرب، گروهی آبلی و متناهی (با $\varphi(n)$ عضو) است</div>
+<details class="proof"><summary>اثبات</summary><div class="inner">
+<p><b>بسته بودن.</b> فرض کنید $[a],[b]\in U(\mathbb{Z}_n)$، یعنی $(a,n)=(b,n)=1$. طبق بزو $ra+sn=1$ و $r'b+s'n=1$. این دو را در هم ضرب کنید:
+$$(rr')(ab)+n\,(ras'+sr'b+ss'n)=1,$$
+پس هر مقسوم‌علیه مشترک $ab$ و $n$، عدد $1$ را می‌شمارد و $(ab,n)=1$. لذا $[a][b]=[ab]\in U(\mathbb{Z}_n)$؛ یعنی ضرب $\mathbb{Z}_n$ روی $U(\mathbb{Z}_n)$ هم یک ضرب است.</p>
+<p><b>شرکت‌پذیری و جابه‌جایی</b> از $\mathbb{Z}_n$ به ارث می‌رسد.</p>
+<p><b>خنثی.</b> $(1,n)=1$، پس $[1]\in U(\mathbb{Z}_n)$.</p>
+<p><b>وارون.</b> اگر $[a]\in U(\mathbb{Z}_n)$، با $ra+sn=1$ وارون $[r]$ را ساختیم. خود $[r]$ هم در $U(\mathbb{Z}_n)$ است، چون از همان رابطه‌ی $ra+sn=1$ نتیجه می‌شود $(r,n)=1$. <span class="qed">∎</span></p>
+</div></details></div>
+<div class="box thm"><div class="bt">⭐ حالت خاص: $p$ اول</div>
+<p>اگر $p$ اول باشد، هر $a$ با $1\le a\le p-1$ نسبت به $p$ اول است، پس $U(\mathbb{Z}_p)=\mathbb{Z}_p\setminus\{[0]\}$ و $\mathbb{Z}_p\setminus\{[0]\}$ با ضرب، گروهی آبلی با $p-1$ عضو است. ($\varphi(p)=p-1$.)</p></div>
+<figure class="fig">
+<div id="clockU" style="display:flex;justify-content:center"></div>
+<figcaption>شکل ۹. روی ساعتِ $\mathbb{Z}_{12}$ اعضای $U(\mathbb{Z}_{12})$ رنگی‌اند: همان ساعت‌هایی که با $12$ عامل مشترک ندارند.</figcaption>
+</figure>
+<div class="widget"><div class="wt">🔬 آزمایشگاه $\mathbb{Z}_n$ و $U(\mathbb{Z}_n)$</div>
+<div class="ctl">$n=$ <input type="number" id="zn" value="12" min="2" max="20"> <select id="zmode"><option value="add">جمع در Zn</option><option value="mul">ضرب در Zn</option><option value="U" selected>ضرب در U(Zn)</option></select></div>
+<div id="ztab"></div>
+<div class="out" id="zout"></div>
+<p class="hint">در حالت «ضرب در Zn» سطرهایی که هیچ ۱ ندارند (رنگ قرمز در فهرست) همان اعضای بی‌وارون‌اند. حالت $n$ اول را امتحان کن!</p>
+</div>
+</section>
+
+<!-- ============ 10 ============ -->
+<section id="s10"><h2><span class="num">۱۰</span> جدول خلاصه‌ی گروه‌هایی که تا حالا می‌شناسیم</h2>
+<div class="tablewrap"><table>
+<tr><th>گروه</th><th>متناهی؟</th><th>آبلی؟</th><th>مرتبه</th><th>عمل</th></tr>
+<tr><td>$\mathbb{C}$، $\mathbb{R}$، $\mathbb{Q}$، $\mathbb{Z}$</td><td>نامتناهی</td><td>آبلی</td><td>$\infty$</td><td>جمع</td></tr>
+<tr><td>$\mathbb{C}\setminus\{0\}$، $\mathbb{R}\setminus\{0\}$، $\mathbb{Q}\setminus\{0\}$</td><td>نامتناهی</td><td>آبلی</td><td>$\infty$</td><td>ضرب</td></tr>
+<tr><td>$V$ (کلاین)</td><td>متناهی</td><td>آبلی</td><td>$4$</td><td>ضرب (جدول)</td></tr>
+<tr><td>$Q_8$ (کواترنیون)</td><td>متناهی</td><td>ناآبلی</td><td>$8$</td><td>ضرب (جدول)</td></tr>
+<tr><td>$D_8$ (تقارن‌های مربع)</td><td>متناهی</td><td>ناآبلی</td><td>$8$</td><td>ترکیب</td></tr>
+<tr><td>$S_\Omega$ (جایگشت‌های $\Omega$)</td><td>اگر $\Omega$ متناهی</td><td>اگر $|\Omega|&lt;3$</td><td>$|\Omega|!$ یا $\infty$</td><td>ترکیب</td></tr>
+<tr><td>$S_n$ (متقارن روی $n$ حرف)</td><td>متناهی</td><td>اگر $n&lt;3$</td><td>$n!$</td><td>ترکیب</td></tr>
+<tr><td>$GL_n(\mathbb{R})$ (خطی عام)</td><td>نامتناهی</td><td>ناآبلی</td><td>$\infty$</td><td>ضرب ماتریس</td></tr>
+<tr><td>$\mathbb{Z}_n$</td><td>متناهی</td><td>آبلی</td><td>$n$</td><td>جمع</td></tr>
+<tr><td>$U(\mathbb{Z}_n)$</td><td>متناهی</td><td>آبلی</td><td>$\varphi(n)$</td><td>ضرب</td></tr>
+<tr><td>$\mathbb{Z}_p\setminus\{[0]\}$ ($p$ اول)</td><td>متناهی</td><td>آبلی</td><td>$p-1$</td><td>ضرب</td></tr>
+</table></div>
+</section>
+
+<!-- ============ 11 ============ -->
+<section id="s11"><h2><span class="num">۱۱</span> جایزه: قضیه‌ی ویلسون</h2>
+<p>با همین گروه $\mathbb{Z}_p\setminus\{[0]\}$ یک قضیه‌ی قدیمی نظریه‌ی اعداد را ثابت می‌کنیم. ایده خیلی ساده است: <b>در یک ضرب بزرگ، هر عضو را کنار وارونش بگذار تا با هم $1$ شوند.</b> فقط آن‌هایی می‌مانند که وارونشان خودشان است.</p>
+<div class="box thm"><div class="bt">⭐ لم: در $\mathbb{Z}_p\setminus\{[0]\}$ فقط $[1]$ و $[p-1]$ وارون خودشان‌اند</div>
+<details class="proof"><summary>اثبات</summary><div class="inner">
+<p>فرض کنید $[a][a]=[1]$. آنگاه $[a^2]=[1]$، یعنی $p\mid a^2-1=(a-1)(a+1)$. چون $p$ اول است (لم اقلیدس)، $p\mid a-1$ یا $p\mid a+1$؛ یعنی $a\overset{p}{\equiv}1$ یا $a\overset{p}{\equiv}-1\overset{p}{\equiv}p-1$. پس $[a]=[1]$ یا $[a]=[p-1]$.</p>
+<p>برعکس، $[1][1]=[1]$ و $[p-1][p-1]=[p^2-2p+1]=[1]$. <span class="qed">∎</span></p>
+</div></details></div>
+<figure class="fig">
+<svg viewBox="0 0 300 320" width="100%" role="img" aria-label="جفت کردن وارون‌ها برای p=11">
+  <circle cx="150" cy="140" r="105" fill="none" stroke="var(--line)" stroke-width="1.5"/>
+  <g stroke-width="3" fill="none">
+   <line x1="211.7" y1="55.1" x2="150" y2="245" stroke="var(--teal)"/>
+   <line x1="249.9" y1="107.6" x2="249.9" y2="172.4" stroke="var(--sky)"/>
+   <line x1="211.7" y1="224.9" x2="50.1" y2="107.6" stroke="var(--accent)"/>
+   <line x1="88.3" y1="224.9" x2="50.1" y2="172.4" stroke="var(--amber)"/>
+  </g>
+  <g font-size="14" text-anchor="middle" fill="var(--ink)">
+   <circle cx="150" cy="35" r="15" fill="var(--rose)" /><text x="150" y="40" fill="#fff">1</text>
+   <circle cx="211.7" cy="55.1" r="15" fill="var(--paper)" stroke="var(--teal)" stroke-width="2"/><text x="211.7" y="60">2</text>
+   <circle cx="249.9" cy="107.6" r="15" fill="var(--paper)" stroke="var(--sky)" stroke-width="2"/><text x="249.9" y="112.6">3</text>
+   <circle cx="249.9" cy="172.4" r="15" fill="var(--paper)" stroke="var(--sky)" stroke-width="2"/><text x="249.9" y="177.4">4</text>
+   <circle cx="211.7" cy="224.9" r="15" fill="var(--paper)" stroke="var(--accent)" stroke-width="2"/><text x="211.7" y="229.9">5</text>
+   <circle cx="150" cy="245" r="15" fill="var(--paper)" stroke="var(--teal)" stroke-width="2"/><text x="150" y="250">6</text>
+   <circle cx="88.3" cy="224.9" r="15" fill="var(--paper)" stroke="var(--amber)" stroke-width="2"/><text x="88.3" y="229.9">7</text>
+   <circle cx="50.1" cy="172.4" r="15" fill="var(--paper)" stroke="var(--amber)" stroke-width="2"/><text x="50.1" y="177.4">8</text>
+   <circle cx="50.1" cy="107.6" r="15" fill="var(--paper)" stroke="var(--accent)" stroke-width="2"/><text x="50.1" y="112.6">9</text>
+   <circle cx="88.3" cy="55.1" r="15" fill="var(--rose)"/><text x="88.3" y="60" fill="#fff">10</text>
+  </g>
+  <text x="150" y="288" text-anchor="middle" font-size="13" fill="var(--ink-2)" direction="ltr">2·6 ≡ 3·4 ≡ 5·9 ≡ 7·8 ≡ 1</text>
+  <text x="150" y="310" text-anchor="middle" font-size="13" fill="var(--rose)" direction="ltr">1·1 ≡ 10·10 ≡ 1   (mod 11)</text>
+</svg>
+<figcaption>شکل ۱۰. برای $p=11$: اعضای $\mathbb{Z}_{11}\setminus\{[0]\}$ با وارونشان جفت شده‌اند. فقط $1$ و $10$ (قرمز) تنها می‌مانند. پس $10!\overset{11}{\equiv}1\cdot10\overset{11}{\equiv}-1$.</figcaption>
+</figure>
+<div class="box thm"><div class="bt">⭐ قضیه‌ی ۳.۲ (ویلسون)</div>
+<p>برای هر عدد اول $p$: $\qquad (p-1)!\overset{p}{\equiv}-1.$</p>
+<details class="proof"><summary>اثبات</summary><div class="inner">
+<p><b>حالت $p=2$:</b> $(2-1)!=1\overset{2}{\equiv}-1$ (چون $2\mid 1-(-1)$). درست است.</p>
+<p><b>حالت $p$ اول فرد.</b> اعضای گروه $\mathbb{Z}_p\setminus\{[0]\}$ این‌ها هستند: $[1],[2],\dots,[p-1]$. هر کدام وارونی یکتا در همین فهرست دارد. طبق لم بالا، فقط $[1]$ و $[p-1]$ وارون خودشان‌اند (و چون $p\ge3$ این دو متمایزند). پس $p-3$ عضو باقی‌مانده دوبه‌دو با وارونشان جفت می‌شوند (اگر $[b]$ وارون $[a]$ باشد، $[a]$ هم وارون $[b]$ است و $[b]\ne[a]$)؛ به همین دلیل $p-3$ زوج است. حال همه را در هم ضرب می‌کنیم (ضرب جابه‌جایی و شرکت‌پذیر است، پس ترتیب را هرطور بخواهیم می‌چینیم): حاصل‌ضرب هر جفت $[1]$ است، پس
+$$[1][2]\cdots[p-1]=[1][p-1]=[p-1]=[-1].$$
+از طرف دیگر $$[1][2]\cdots[p-1]=[1\cdot2\cdots(p-1)]=[(p-1)!].$$ پس $[(p-1)!]=[-1]$، یعنی $(p-1)!\overset{p}{\equiv}-1$. <span class="qed">∎</span></p>
+</div></details></div>
+<div class="box ex"><div class="bt">✏️ امتحان کن</div>
+<p>$p=5$: $4!=24=25-1\overset{5}{\equiv}-1$. $\quad p=7$: $6!=720=721-1=7\cdot103-1\overset{7}{\equiv}-1$.</p></div>
+</section>
+
+<!-- ============ 12 ============ -->
+<section id="s12"><h2><span class="num">۱۲</span> جعبه‌ابزار اثبات</h2>
+<div class="box tech"><div class="bt">🧰 دستور ۱: نشان دادن اینکه «$(G,\ast)$ گروه است»</div>
+<ol>
+<li><b>بسته بودن:</b> «فرض کنید $x,y\in G$. نشان می‌دهیم $x\ast y\in G$.» (یعنی $\ast$ واقعاً عمل دوتایی روی $G$ است.)</li>
+<li><b>شرکت‌پذیری:</b> اگر عمل «ترکیب توابع» یا «ضرب ماتریس» یا از عملی بزرگ‌تر به ارث رسیده، همین را بنویس: «چون ضرب در … شرکت‌پذیر است، روی زیرمجموعه‌ی $G$ هم شرکت‌پذیر است.»</li>
+<li><b>خنثی:</b> نامزد را معرفی کن، ثابت کن <b>در $G$ است</b>، و $e\ast x=x\ast e=x$.</li>
+<li><b>وارون:</b> برای هر $x$ نامزد $x'$ را بساز، ثابت کن <b>در $G$ است</b>، و $x\ast x'=x'\ast x=e$.</li>
+</ol>
+<p class="hint">جمله‌ی آغاز آماده: «باید چهار خاصیت بسته بودن، شرکت‌پذیری، وجود عضو خنثی و وجود وارون را بررسی کنیم.»</p></div>
+<div class="box tech"><div class="bt">🧰 دستور ۲: نشان دادن «ناآبلی است»</div>
+<p>فقط <b>یک</b> جفت مشخص $x,y$ با $xy\neq yx$ کافی است. هر دو حاصل را صریح حساب کن و بگو چرا متفاوت‌اند (برای توابع: <b>یک نقطه</b> پیدا کن که مقدارها فرق دارند).</p>
+<p class="hint">«در $S_3$ با $\sigma=\dots$ و $\tau=\dots$ داریم $\sigma\tau(1)=\dots$ ولی $\tau\sigma(1)=\dots$؛ پس $\sigma\tau\ne\tau\sigma$.»</p></div>
+<div class="box tech"><div class="bt">🧰 دستور ۳: خوش‌تعریفی یک عمل روی کلاس‌ها</div>
+<ol><li>بنویس: «فرض کنید $[a]=[a']$ و $[b]=[b']$؛ یعنی $a\sim a'$ و $b\sim b'$.»</li>
+<li>هدف: $ab\sim a'b'$. در همنهشتی، تفاضل را بنویس و با «اضافه و کم کردن» به مضرب‌های $a-a'$ و $b-b'$ برسان: $ab-a'b'=a(b-b')+b'(a-a')$.</li>
+<li>نتیجه: «پس $[ab]=[a'b']$ و حاصل به نماینده بستگی ندارد (گزاره‌ی ۱.۲).»</li></ol>
+<p class="hint">برای نشان دادن <b>خوش‌تعریف نبودن</b>: دو نماینده‌ی متفاوت از یک کلاس پیدا کن که جواب‌های متفاوت بدهند.</p></div>
+<div class="box tech"><div class="bt">🧰 دستور ۴: وارون در $\mathbb{Z}_n$</div>
+<ol><li>وجود: «چون $(a,n)=1$، طبق بزو $ra+sn=1$، پس $[r][a]=[1]$.»</li>
+<li>محاسبه: الگوریتم اقلیدس را اجرا کن و برگرد، یا برای $n$ کوچک مضرب‌های $a$ را امتحان کن تا به $kn+1$ برسی.</li>
+<li>عدم وجود: «اگر $[a][b]=[1]$ آنگاه $ab-kn=1$، پس $(a,n)=1$.» پس اگر $(a,n)=d&gt;1$، وارون ندارد.</li></ol></div>
+<div class="box tech"><div class="bt">🧰 دستور ۵: کار با جدول کیلی</div>
+<ul><li><b>همانی:</b> سطری که عیناً سرستون‌ها را تکرار می‌کند.</li>
+<li><b>وارون $x$:</b> در سطر $x$ دنبال $e$ بگرد؛ ستونش وارون است.</li>
+<li><b>آبلی:</b> جدول نسبت به قطر اصلی متقارن باشد (با ترتیب یکسان سطر و ستون).</li>
+<li><b>سودوکوی گروه:</b> در جدول گروه هر عضو در هر سطر و هر ستون دقیقاً یک بار می‌آید (چون از $xy=xz$ با ضرب در $x^{-1}$ نتیجه می‌شود $y=z$). برای کامل کردن جدول‌های ناقص طلایی است.</li>
+<li><b>شرکت‌پذیری:</b> جدول به‌تنهایی آن را سریع نشان نمی‌دهد؛ یا همه‌ی $n^3$ حالت، یا جدول را به گروهی آشنا (توابع، $\mathbb{Z}_n$) ربط بده.</li></ul></div>
+<div class="box tech"><div class="bt">🧰 دستور ۶: جفت کردن با وارون (ترفند ویلسون)</div>
+<p>در یک گروه آبلی متناهی، حاصل‌ضرب همه‌ی اعضا برابر حاصل‌ضرب اعضایی است که وارون خودشان‌اند ($x^2=e$)؛ بقیه با وارونشان جفت و حذف می‌شوند.</p></div>
+</section>
+
+<!-- ============ 13 ============ -->
+<section id="s13"><h2><span class="num">۱۳</span> مسئله‌های حل‌شده</h2>
+
+<div class="problem"><div class="pt">مسئله ۱ <span class="lvl mid">متوسط</span> <span class="tag exam">مسئله‌ی ۱ کتاب</span></div>
+<p>جدول زیر بخشی از جدول ضرب یک گروه پنج‌عضوی $G=\{1,a,b,c,d\}$ است. جدول را کامل کنید. نشان دهید جدول کامل‌شده واقعاً جدول ضرب یک گروه است. وارون هر عضو چیست؟ آیا گروه آبلی است؟</p>
+<div class="tablewrap"><table class="cayley">
+<tr><th>·</th><th>1</th><th>a</th><th>b</th><th>c</th><th>d</th></tr>
+<tr><th>1</th><td>1</td><td>–</td><td>–</td><td>–</td><td>–</td></tr>
+<tr><th>a</th><td>–</td><td>b</td><td>–</td><td>–</td><td>1</td></tr>
+<tr><th>b</th><td>–</td><td>c</td><td>d</td><td>1</td><td>–</td></tr>
+<tr><th>c</th><td>–</td><td>d</td><td>–</td><td>a</td><td>b</td></tr>
+<tr><th>d</th><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td></tr>
+</table></div>
+<p class="hint">💡 ایده: اول بفهم همانی کیست؛ بعد ببین همه‌ی اعضا توان‌های $a$اند.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step"><b>همانی کیست؟</b> همانی $e$ در $ee=e$ صدق می‌کند. ولی $aa=b\ne a$، $bb=d\ne b$، $cc=a\ne c$؛ پس $e\notin\{a,b,c\}$. اگر $e=d$ بود باید $ad=a$ می‌شد، ولی $ad=1\ne a$. پس $e=1$.</div>
+<div class="step"><b>همه توان $a$اند.</b> $a^2=aa=b$، $a^3=a^2a=ba=c$، $a^4=a^3a=ca=d$، و $a^5=a\,a^4=ad=1$. (به خاطر شرکت‌پذیری، توان‌ها بدون پرانتز معنا دارند و $a^ma^k=a^{m+k}$.) پس $G=\{1,a,a^2,a^3,a^4\}$ با $a^5=1$.</div>
+<div class="step"><b>قاعده‌ی ضرب.</b> $a^ma^k=a^{m+k}$ و چون $a^5=1$، توان را به پیمانه‌ی $5$ حساب می‌کنیم. جدول کامل:
+<div class="tablewrap"><table class="cayley">
+<tr><th>·</th><th>1</th><th>a</th><th>b</th><th>c</th><th>d</th></tr>
+<tr><th>1</th><td>1</td><td>a</td><td>b</td><td>c</td><td>d</td></tr>
+<tr><th>a</th><td>a</td><td>b</td><td>c</td><td>d</td><td>1</td></tr>
+<tr><th>b</th><td>b</td><td>c</td><td>d</td><td>1</td><td>a</td></tr>
+<tr><th>c</th><td>c</td><td>d</td><td>1</td><td>a</td><td>b</td></tr>
+<tr><th>d</th><td>d</td><td>1</td><td>a</td><td>b</td><td>c</td></tr>
+</table></div>
+چک با داده‌ها: $bb=a^4=d$ ✓، $bc=a^5=1$ ✓، $cc=a^6=a$ ✓، $cd=a^7=a^2=b$ ✓.</div>
+<div class="step"><b>واقعاً گروه است.</b> تناظر $a^m\leftrightarrow[m]$ را با $\mathbb{Z}_5$ در نظر بگیرید: $1\leftrightarrow[0]$، $a\leftrightarrow[1]$، $b\leftrightarrow[2]$، $c\leftrightarrow[3]$، $d\leftrightarrow[4]$. طبق جدول، $a^ma^k=a^{(m+k)\bmod 5}$ دقیقاً متناظر $[m]+[k]=[m+k]$ است؛ یعنی این جدول همان جدول $(\mathbb{Z}_5,+)$ با اسم‌های تازه است. چون $\mathbb{Z}_5$ گروه است (مثال ۶)، همه‌ی خاصیت‌ها، از جمله شرکت‌پذیری، منتقل می‌شوند: مثلاً $(a^ma^k)a^l$ و $a^m(a^ka^l)$ هر دو $a^{(m+k+l)\bmod5}$اند.</div>
+<div class="step"><b>وارون‌ها:</b> در هر سطر $1$ را پیدا کن: $1^{-1}=1$، $a^{-1}=d$، $b^{-1}=c$، $c^{-1}=b$، $d^{-1}=a$.</div>
+<div class="step"><b>آبلی:</b> $a^ma^k=a^{m+k}=a^ka^m$؛ جدول نسبت به قطر متقارن است. پس گروه آبلی است. ∎</div>
+</div></div></details>
+</div>
+
+<div class="problem"><div class="pt">مسئله ۲ <span class="lvl">ساده</span> <span class="tag exam">مسئله‌ی ۵ کتاب</span></div>
+<p>جدول ضرب $U(\mathbb{Z}_{12})$ را بنویسید و وارون هر عضو را مشخص کنید.</p>
+<p class="hint">💡 ایده: اول اعضا را با شرط $(a,12)=1$ پیدا کن؛ بعد هر حاصل‌ضرب را به پیمانه‌ی $12$ کاهش بده.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step">$12=2^2\cdot3$؛ اعداد $1\le a\le 12$ که بر $2$ و $3$ بخش‌پذیر نیستند: $1,5,7,11$. پس $U(\mathbb{Z}_{12})=\{[1],[5],[7],[11]\}$ و $\varphi(12)=4$.</div>
+<div class="step">محاسبه‌ها: $5\cdot5=25=2\cdot12+1$، $5\cdot7=35=2\cdot12+11$، $5\cdot11=55=4\cdot12+7$، $7\cdot7=49=4\cdot12+1$، $7\cdot11=77=6\cdot12+5$، $11\cdot11=121=10\cdot12+1$.</div>
+<div class="step">جدول:
+<div class="tablewrap"><table class="cayley">
+<tr><th>·</th><th>[1]</th><th>[5]</th><th>[7]</th><th>[11]</th></tr>
+<tr><th>[1]</th><td>[1]</td><td>[5]</td><td>[7]</td><td>[11]</td></tr>
+<tr><th>[5]</th><td>[5]</td><td>[1]</td><td>[11]</td><td>[7]</td></tr>
+<tr><th>[7]</th><td>[7]</td><td>[11]</td><td>[1]</td><td>[5]</td></tr>
+<tr><th>[11]</th><td>[11]</td><td>[7]</td><td>[5]</td><td>[1]</td></tr>
+</table></div></div>
+<div class="step">روی قطر همه $[1]$اند، پس هر عضو وارون خودش است. نکته: این جدول، با نام‌گذاری $[1]\to1,[5]\to a,[7]\to b,[11]\to c$، دقیقاً جدول گروه کلاین است! ∎</div>
+</div></div></details>
+</div>
+
+<div class="problem"><div class="pt">مسئله ۳ <span class="lvl mid">متوسط</span> <span class="tag exam">مسئله‌ی ۶ کتاب</span></div>
+<p>ثابت کنید اگر $\mathbb{Z}_n\setminus\{[0]\}$ با ضرب یک گروه باشد، آنگاه $n$ عددی اول است.</p>
+<p class="hint">💡 ایده: برهان خلف. اگر $n=rs$ مرکب باشد، $[r][s]=[0]$ از مجموعه بیرون می‌زند.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step">اگر $n=1$، $\mathbb{Z}_1=\{[0]\}$ و $\mathbb{Z}_1\setminus\{[0]\}=\varnothing$ که گروه نیست (گروه دست‌کم عضو خنثی دارد). پس $n\ge2$.</div>
+<div class="step">برهان خلف: فرض کنید $n$ اول نباشد. پس $n=rs$ با $1&lt;r,s&lt;n$. در نتیجه $[r]\ne[0]$ و $[s]\ne[0]$ (چون $0&lt;r,s&lt;n$، $n\nmid r$ و $n\nmid s$)؛ یعنی $[r],[s]\in\mathbb{Z}_n\setminus\{[0]\}$.</div>
+<div class="step">اما $[r][s]=[rs]=[n]=[0]\notin\mathbb{Z}_n\setminus\{[0]\}$. پس ضرب روی این مجموعه بسته نیست، و این با گروه بودن تناقض دارد.</div>
+<div class="step">(راه دوم: $(r,n)=r&gt;1$، پس طبق قضیه‌ی وارون، $[r]$ وارون ندارد.) در هر حال $n$ اول است. ∎</div>
+</div></div></details>
+</div>
+
+<div class="problem"><div class="pt">مسئله ۴ <span class="lvl mid">متوسط</span> <span class="tag exam">مسئله‌ی ۴ کتاب</span></div>
+<p>در گروه $D_8$ عضو $a$ را چنان بیابید که $R_{\pi/2}\,\rho_y\,a\,\rho_x=\rho_/$.</p>
+<p class="hint">💡 ایده: مثل معادله‌ی معمولی، با ضرب وارون‌ها از چپ و راست $a$ را تنها کن؛ ولی <b>ترتیب</b> را حفظ کن (گروه ناآبلی است).</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step">طرفین را از چپ در $(R_{\pi/2}\rho_y)^{-1}=\rho_y^{-1}R_{\pi/2}^{-1}$ و از راست در $\rho_x^{-1}$ ضرب می‌کنیم:
+$$a=\rho_y^{-1}R_{\pi/2}^{-1}\,\rho_/\,\rho_x^{-1}=\rho_y\,R_{3\pi/2}\,\rho_/\,\rho_x.$$</div>
+<div class="step">قدم‌به‌قدم (از راست به چپ اثر می‌دهیم). $\rho_/\rho_x$: $1\mapsto4\mapsto4$، $2\mapsto3\mapsto1$، $3\mapsto2\mapsto2$، $4\mapsto1\mapsto3$؛ یعنی $1\mapsto4,2\mapsto1,3\mapsto2,4\mapsto3$ که همان $R_{\pi/2}$ است.</div>
+<div class="step">$R_{3\pi/2}R_{\pi/2}=R_0$ (دوران‌ها جمع می‌شوند: $2\pi$). پس $a=\rho_yR_0=\rho_y$.</div>
+<div class="step"><b>چک:</b> $R_{\pi/2}\rho_y$: $1\mapsto2\mapsto1$، $2\mapsto1\mapsto4$، $3\mapsto4\mapsto3$، $4\mapsto3\mapsto2$ یعنی $\rho_\backslash$. پس باید $\rho_\backslash\rho_y\rho_x=\rho_/$. $\rho_y\rho_x$: $1\mapsto4\mapsto3$، $2\mapsto3\mapsto4$، $3\mapsto2\mapsto1$، $4\mapsto1\mapsto2$، یعنی $R_\pi$. و $\rho_\backslash R_\pi$: $1\mapsto3\mapsto3$، $2\mapsto4\mapsto2$، $3\mapsto1\mapsto1$، $4\mapsto2\mapsto4$ که $\rho_/$ است ✓. پس $a=\rho_y$. ∎</div>
+</div></div></details>
+</div>
+
+<div class="problem"><div class="pt">مسئله ۵ <span class="lvl">ساده</span></div>
+<p>نشان دهید $S_3$ ناآبلی است و $|S_3|=6$. همه‌ی اعضای آن را بنویسید.</p>
+<p class="hint">💡 ایده: سطر پایین نماد دوسطری هر ترتیبی از $1,2,3$ است.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step">هر عضو با سطر پایینش مشخص است که یک ترتیب از $1,2,3$ است: $3!=6$ حالت: $123,\,132,\,213,\,231,\,312,\,321$. پس $|S_3|=6$.</div>
+<div class="step">$\sigma=\begin{pmatrix}1&2&3\\2&1&3\end{pmatrix}$ و $\tau=\begin{pmatrix}1&2&3\\1&3&2\end{pmatrix}$ را بگیرید.</div>
+<div class="step">$\sigma\tau(1)=\sigma(1)=2$ ولی $\tau\sigma(1)=\tau(2)=3$. چون $2\ne3$، $\sigma\tau\ne\tau\sigma$ و $S_3$ ناآبلی است. ∎</div>
+</div></div></details>
+</div>
+
+<div class="problem"><div class="pt">مسئله ۶ <span class="lvl mid">متوسط</span></div>
+<p>نشان دهید $SL_2(\mathbb{R})=\{A\in GL_2(\mathbb{R}) \mid \det A=1\}$ با ضرب ماتریس‌ها یک گروه ناآبلی است.</p>
+<p class="hint">💡 ایده: دستور ۱ را با خاصیت $\det(AB)=\det A\det B$ اجرا کن.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step"><b>بسته بودن:</b> اگر $\det A=\det B=1$، آنگاه $\det(AB)=\det A\det B=1$، پس $AB\in SL_2(\mathbb{R})$.</div>
+<div class="step"><b>شرکت‌پذیری:</b> ضرب ماتریس‌ها شرکت‌پذیر است.</div>
+<div class="step"><b>خنثی:</b> $\det I_2=1$، پس $I_2\in SL_2(\mathbb{R})$ و $AI_2=I_2A=A$.</div>
+<div class="step"><b>وارون:</b> اگر $\det A=1$، $A$ وارون‌پذیر است و از $AA^{-1}=I_2$ داریم $\det A\cdot\det A^{-1}=1$، پس $\det A^{-1}=1$ و $A^{-1}\in SL_2(\mathbb{R})$.</div>
+<div class="step"><b>ناآبلی:</b> $A=\begin{pmatrix}1&1\\0&1\end{pmatrix}$ و $B=\begin{pmatrix}1&0\\1&1\end{pmatrix}$ هر دو دترمینان $1$ دارند و $AB=\begin{pmatrix}2&1\\1&1\end{pmatrix}\ne\begin{pmatrix}1&1\\1&2\end{pmatrix}=BA$. ∎</div>
+</div></div></details>
+</div>
+
+<div class="problem"><div class="pt">مسئله ۷ <span class="lvl mid">متوسط</span></div>
+<p>روی $\mathbb{Z}$ رابطه‌ی $a\sim b \iff |a|=|b|$ را در نظر بگیرید. نشان دهید $\sim$ هم‌ارزی است، ولی قاعده‌ی $[a]+[b]=[a+b]$ روی کلاس‌ها خوش‌تعریف نیست. در مقابل، $[a][b]=[ab]$ خوش‌تعریف است.</p>
+<p class="hint">💡 ایده: کلاس‌ها $\{a,-a\}$اند. برای «خوش‌تعریف نیست» یک مثال عددی کافی است.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step"><b>هم‌ارزی:</b> $|a|=|a|$ (بازتابی)؛ اگر $|a|=|b|$ آنگاه $|b|=|a|$ (تقارنی)؛ اگر $|a|=|b|$ و $|b|=|c|$ آنگاه $|a|=|c|$ (ترایایی).</div>
+<div class="step"><b>جمع خوش‌تعریف نیست:</b> $1\sim-1$ (پس $[1]=[-1]$) و $1\sim1$. اما $1+1=2$ و $(-1)+1=0$، و $|2|\ne|0|$، پس $2\not\sim0$. یعنی یک زوج کلاس دو «جواب» $[2]$ و $[0]$ گرفت. طبق گزاره‌ی ۱.۲ جمع خوش‌تعریف نیست.</div>
+<div class="step"><b>ضرب خوش‌تعریف است:</b> اگر $|a|=|a'|$ و $|b|=|b'|$ آنگاه $|ab|=|a||b|=|a'||b'|=|a'b'|$، یعنی $ab\sim a'b'$. طبق گزاره‌ی ۱.۲ تمام. ∎</div>
+</div></div></details>
+</div>
+
+<div class="problem"><div class="pt">مسئله ۸ <span class="lvl">ساده</span></div>
+<p>با قضیه‌ی ویلسون باقی‌مانده‌ی تقسیم $16!$ بر $17$ و باقی‌مانده‌ی تقسیم $15!$ بر $17$ را بیابید.</p>
+<p class="hint">💡 ایده: $16!=16\cdot15!$ و $16\overset{17}{\equiv}-1$.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step">$17$ اول است، پس طبق ویلسون $16!\overset{17}{\equiv}-1\overset{17}{\equiv}16$. باقی‌مانده $16$ است.</div>
+<div class="step">$16!=16\cdot15!\overset{17}{\equiv}(-1)\cdot15!$. پس $-15!\overset{17}{\equiv}-1$، یعنی $15!\overset{17}{\equiv}1$. باقی‌مانده $1$ است. ∎</div>
+</div></div></details>
+</div>
+
+<div class="problem"><div class="pt">مسئله ۹ <span class="lvl hard">سخت</span></div>
+<p>(عکس ویلسون) ثابت کنید اگر $n&gt;1$ و $(n-1)!\overset{n}{\equiv}-1$، آنگاه $n$ اول است.</p>
+<p class="hint">💡 ایده: اگر $n$ مقسوم‌علیهی مثل $d$ با $1&lt;d&lt;n$ داشته باشد، $d$ هم $(n-1)!$ را می‌شمارد و هم $(n-1)!+1$ را.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step">برهان خلف: فرض کنید $n$ اول نیست. پس مقسوم‌علیهی مثل $d$ با $1&lt;d&lt;n$ دارد.</div>
+<div class="step">چون $d\le n-1$، $d$ یکی از عوامل $1\cdot2\cdots(n-1)$ است، پس $d\mid(n-1)!$.</div>
+<div class="step">از فرض، $n\mid(n-1)!+1$ و چون $d\mid n$، $d\mid(n-1)!+1$.</div>
+<div class="step">پس $d$ تفاضل را می‌شمارد: $d\mid\big((n-1)!+1\big)-(n-1)!=1$، که با $d&gt;1$ تناقض دارد. پس $n$ اول است. ∎ <br><span class="hint">نتیجه: «$n$ اول است $\iff (n-1)!\overset{n}{\equiv}-1$».</span></div>
+</div></div></details>
+</div>
+
+<div class="problem"><div class="pt">مسئله ۱۰ <span class="lvl mid">متوسط</span></div>
+<p>(الف) $\varphi(15)$ را حساب کرده و $U(\mathbb{Z}_{15})$ را بنویسید. (ب) برای عدد اول $p$ ثابت کنید $\varphi(p^2)=p^2-p$.</p>
+<p class="hint">💡 ایده: بشمار کدام‌ها نسبت به $n$ اول <b>نیستند</b> و از کل کم کن.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step">(الف) $15=3\cdot5$. از $1$ تا $15$ مضرب‌های $3$: $3,6,9,12,15$ (پنج تا)؛ مضرب‌های $5$: $5,10,15$ (سه تا)؛ $15$ دوبار شمرده شده. پس $5+3-1=7$ عدد با $15$ عامل مشترک دارند و $\varphi(15)=15-7=8$.</div>
+<div class="step">$U(\mathbb{Z}_{15})=\{[1],[2],[4],[7],[8],[11],[13],[14]\}$.</div>
+<div class="step">(ب) یک عدد $a$ با $1\le a\le p^2$ با $p^2$ عامل مشترک بزرگ‌تر از $1$ دارد اگر و فقط اگر $p\mid a$ (چون تنها عامل اول $p^2$ عدد $p$ است).</div>
+<div class="step">مضرب‌های $p$ در این بازه: $p,2p,\dots,p\cdot p$، یعنی $p$ تا. پس $\varphi(p^2)=p^2-p$. ∎</div>
+</div></div></details>
+</div>
+</section>
+
+<!-- ============ 14 ============ -->
+<section id="s14"><h2><span class="num">۱۴</span> دام‌های رایج</h2>
+<div class="box warn"><div class="bt">⚠️ این اشتباه‌ها را نکن</div>
+<ul>
+<li><b>ترتیب ترکیب:</b> $fg$ یعنی «اول $g$، بعد $f$»: $(fg)(x)=f(g(x))$. در $D_8$ و $S_n$ ترتیب مهم است؛ برعکس حساب کردن یعنی جواب غلط.</li>
+<li><b>ناآبلی بودن را با «کلی‌گویی» ثابت نکن.</b> جمله‌ی «چون ضرب ماتریس‌ها جابه‌جایی نیست» اثبات نیست؛ دو عضو <b>مشخص</b> و هر دو حاصل را صریح بنویس.</li>
+<li><b>آبلی بودن را با یک مثال ثابت نکن.</b> $ab=ba$ برای یک جفت کافی نیست؛ برای <b>همه</b> لازم است.</li>
+<li><b>$(\mathbb{Z}_n,\cdot)$ گروه نیست!</b> حتی $\mathbb{Z}_n\setminus\{[0]\}$ هم فقط وقتی $n$ اول است گروه است. گروه ضربی درست، $U(\mathbb{Z}_n)$ است.</li>
+<li><b>فراموش کردن «وارون در مجموعه است».</b> در اثبات گروه بودن $U(\mathbb{Z}_n)$ یا $GL_n(\mathbb{R})$، باید نشان دهی وارون <b>خودش</b> عضو همان مجموعه است، نه فقط اینکه وجود دارد.</li>
+<li><b>خوش‌تعریفی را نادیده گرفتن.</b> هر وقت با کلاس‌ها ($[a]$) تعریف می‌کنی، اول ثابت کن جواب به نماینده بستگی ندارد.</li>
+<li><b>$-1$ در $Q_8$ عدد منفی یک نیست</b>؛ یک نماد است. ولی قوانین علامت را مثل اعداد رعایت کن: $(-i)(-j)=ij=k$.</li>
+<li><b>نماد $D_8$:</b> در این کتاب زیرنویس تعداد اعضاست (۸)، نه تعداد اضلاع. در کتاب دیگری ممکن است همین گروه $D_4$ باشد.</li>
+<li><b>در ویلسون</b> فراموش نکن حالت $p=2$ را جدا بررسی کنی؛ لم «فقط $[1]$ و $[p-1]$» برای $p=2$ این دو را یکی می‌کند.</li>
+</ul></div>
+</section>
+
+<!-- ============ 15 ============ -->
+<section id="s15"><h2><span class="num">۱۵</span> تمرین تشریحی</h2>
+
+<div class="problem"><div class="pt">تمرین ۱ <span class="lvl">ساده</span> <span class="tag exam">مسئله‌ی ۲ کتاب</span></div>
+<p>با استفاده از جدول ضرب یک گروه چگونه می‌توان آبلی بودن یا نبودن آن را تشخیص داد؟ آیا ایده‌ای برای تشخیص شرکت‌پذیری به کمک جدول دارید؟</p>
+<details><summary>راهنما</summary><div class="inner"><p>خانه‌ی $(x,y)$ یعنی $xy$ و خانه‌ی $(y,x)$ یعنی $yx$. اینها کجای جدول نسبت به هم قرار دارند؟</p></div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+<p><b>آبلی:</b> اگر سطرها و ستون‌ها با یک ترتیب نوشته شده باشند، خانه‌ی سطر $x$ و ستون $y$ برابر $xy$ است و قرینه‌ی آن نسبت به قطر اصلی (سطر $y$ و ستون $x$) برابر $yx$. پس گروه آبلی است اگر و فقط اگر جدول نسبت به قطر اصلی (بالا‌چپ به پایین‌راست) <b>متقارن</b> باشد. اگر حتی یک جفت خانه‌ی قرینه نابرابر باشند، همان جفت شاهد ناآبلی بودن است (مثلاً در $Q_8$ خانه‌های $(i,j)=k$ و $(j,i)=-k$).</p>
+<p><b>شرکت‌پذیری:</b> هیچ الگوی تصویری ساده‌ای مثل تقارن وجود ندارد. راه مطمئن: برای هر سه‌تایی $(x,y,z)$ دو بار از جدول بخوان: یکی $xy$ و سپس $(xy)z$، دیگری $yz$ و سپس $x(yz)$؛ در کل $n^3$ حالت (برای $n=4$، $64$ حالت). حالت‌هایی که یکی از سه عضو همانی است خودبه‌خود درست‌اند، پس $(n-1)^3$ حالت می‌ماند. راه بهتر: جدول را با جدول ضربِ چیزی که شرکت‌پذیری‌اش را می‌دانیم (ترکیب توابع، جمع در $\mathbb{Z}_n$) یکی کن، مثل مسئله‌ی ۱ و شکل ۲.</p>
+<p class="hint">(نکته: «هر عضو در هر سطر و ستون دقیقاً یک بار» برای گروه لازم است ولی برای شرکت‌پذیری کافی نیست.)</p>
+</div></details>
+</div>
+
+<div class="problem"><div class="pt">تمرین ۲ <span class="lvl mid">متوسط</span> <span class="tag exam">مسئله‌ی ۳ کتاب</span></div>
+<p>جدول ضرب گروه $D_8$ را بنویسید. برای ضرب اعضا از هندسه کمک بگیرید.</p>
+<details><summary>راهنما</summary><div class="inner"><p>دوران‌ها با هم جمع می‌شوند: $R_\alpha R_\beta=R_{\alpha+\beta}$ (به پیمانه‌ی $2\pi$). هر قرینه در خودش $R_0$ است. برای ضرب قرینه در دوران، دو تابع را با جدول جایگشت‌ها ترکیب کن (اول عامل سمت راست).</p></div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+<p>با ترکیب تابع‌ها از جدول بخش ۴ (خانه‌ی سطر $f$ و ستون $g$ برابر $fg$):</p>
+<div id="tabD8b"></div>
+<p>یک نمونه‌ی محاسبه: $\rho_x\rho_y$: $1\mapsto2\mapsto3$، $2\mapsto1\mapsto4$، $3\mapsto4\mapsto1$، $4\mapsto3\mapsto2$ که همان $R_\pi$ است؛ از نظر هندسی هم قرینه نسبت به دو محور عمود بر هم، نیم‌دور است. مشاهده‌ها: (۱) دوران‌ها بینشان جابه‌جایی‌اند؛ (۲) قرینه × قرینه = دوران؛ (۳) دوران × قرینه = قرینه؛ (۴) جدول متقارن نیست، پس $D_8$ ناآبلی است.</p>
+</div></details>
+</div>
+
+<div class="problem"><div class="pt">تمرین ۳ <span class="lvl">ساده</span></div>
+<p>در گروه کلاین $V$ نشان دهید برای هر $x\in V$ داریم $x^2=1$، و برای هر $x,y\in V$، $xy=yx$. آیا در $Q_8$ هم هر عضو در خودش $1$ می‌شود؟ همه‌ی $x\in Q_8$ با $x^2=-1$ را بیابید.</p>
+<details><summary>راهنما</summary><div class="inner"><p>قطر جدول‌ها را نگاه کن. در $Q_8$ از $(-x)^2=x^2$ استفاده کن.</p></div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+<p>در $V$ قطر اصلی جدول تماماً $1$ است: $1^2=a^2=b^2=c^2=1$. جدول نسبت به قطر متقارن است، پس $xy=yx$ (مثلاً $ab=c=ba$).</p>
+<p>در $Q_8$: $1^2=1$ و $(-1)^2=1$، ولی $i^2=j^2=k^2=-1$ و طبق قانون علامت $(-i)^2=i^2=-1$ و به همین ترتیب برای $\pm j,\pm k$. پس جواب منفی است و اعضای با $x^2=-1$ دقیقاً شش عضو $\pm i,\pm j,\pm k$اند.</p>
+</div></details>
+</div>
+
+<div class="problem"><div class="pt">تمرین ۴ <span class="lvl">ساده</span></div>
+<p>نشان دهید اگر $|\Omega|\le2$ آنگاه $S_\Omega$ آبلی است. چرا برای $|\Omega|\ge3$ مثال $f,g$ در اثبات کتاب، حتماً یک‌به‌یک و پوشا هستند؟</p>
+<details><summary>راهنما</summary><div class="inner"><p>همه‌ی اعضای $S_\Omega$ را وقتی $\Omega=\{x\}$ یا $\{x,y\}$ بنویس.</p></div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+<p>اگر $\Omega=\{x\}$، $S_\Omega=\{1_\Omega\}$ که آبلی است. اگر $\Omega=\{x,y\}$، جایگشت‌ها فقط $1_\Omega$ و $t$ (که $x,y$ را جابه‌جا می‌کند) هستند. هر عضوی با $1_\Omega$ جابه‌جا می‌شود و $t$ با خودش؛ پس هر دو عضو جابه‌جا می‌شوند و $S_\Omega$ آبلی است.</p>
+<p>برای $f$: سه عضو $x_1,x_2,x_3$ را به‌ترتیب به $x_2,x_3,x_1$ می‌برد، یعنی روی $\{x_1,x_2,x_3\}$ یک‌به‌یک و پوشاست، و روی بقیه همانی است. پس روی کل $\Omega$ یک‌به‌یک و پوشاست (وارونش $x_2\mapsto x_1$، $x_3\mapsto x_2$، $x_1\mapsto x_3$ و بقیه ثابت). برای $g$: $x_1,x_3$ را جابه‌جا و بقیه را ثابت نگه می‌دارد؛ $g\circ g=1_\Omega$ پس $g$ وارون خودش است و یک‌به‌یک و پوشاست.</p>
+</div></details>
+</div>
+
+<div class="problem"><div class="pt">تمرین ۵ <span class="lvl mid">متوسط</span></div>
+<p>وارون $[7]$ را در $\mathbb{Z}_{40}$ با الگوریتم اقلیدس بیابید. آیا $[6]$ در $\mathbb{Z}_{40}$ وارون دارد؟ چرا؟</p>
+<details><summary>راهنما</summary><div class="inner"><p>$40=5\cdot7+5$، $7=1\cdot5+2$، … را بنویس و برگرد تا به $r\cdot7+s\cdot40=1$ برسی.</p></div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+<p>$40=5\cdot7+5$، $7=1\cdot5+2$، $5=2\cdot2+1$. برگشت:
+$$1=5-2\cdot2=5-2(7-5)=3\cdot5-2\cdot7=3(40-5\cdot7)-2\cdot7=3\cdot40-17\cdot7.$$
+پس $(-17)\cdot7\overset{40}{\equiv}1$ و $[7]^{-1}=[-17]=[23]$. چک: $7\cdot23=161=4\cdot40+1$ ✓.</p>
+<p>$(6,40)=2\ne1$، پس طبق قضیه‌ی بخش ۹، $[6]$ وارون ندارد. مستقیم: اگر $[6][b]=[1]$ آنگاه $40\mid6b-1$، ولی $6b-1$ فرد و $40$ زوج است؛ تناقض.</p>
+</div></details>
+</div>
+
+<div class="problem"><div class="pt">تمرین ۶ <span class="lvl mid">متوسط</span></div>
+<p>خوش‌تعریفی همیشه خودبه‌خود برقرار نیست؛ آن را در یک مثال ببینید. روی $\mathbb{Z}$ رابطه‌ی $a\sim b\iff a,b$ «هم‌علامت»اند (هر دو مثبت، هر دو منفی، یا هر دو صفر) را در نظر بگیرید. آیا $[a]+[b]=[a+b]$ خوش‌تعریف است؟ $[a][b]=[ab]$ چطور؟</p>
+<details><summary>راهنما</summary><div class="inner"><p>سه کلاس داریم: مثبت‌ها، منفی‌ها، $\{0\}$. برای جمع یک مثبت و یک منفی را با نماینده‌های مختلف امتحان کن.</p></div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+<p><b>جمع:</b> $1\sim2$ و $-2\sim-2$. اما $1+(-2)=-1$ منفی است و $2+(-2)=0$ صفر؛ پس $-1\not\sim0$ و جمع خوش‌تعریف نیست.</p>
+<p><b>ضرب:</b> علامت $ab$ فقط به علامت $a$ و $b$ بستگی دارد (قانون علامت: مثبت × مثبت = مثبت، مثبت × منفی = منفی، منفی × منفی = مثبت، و اگر یکی صفر باشد صفر). پس اگر $a\sim a'$ و $b\sim b'$، آنگاه $ab$ و $a'b'$ هم‌علامت‌اند، یعنی $ab\sim a'b'$. طبق گزاره‌ی ۱.۲ ضرب خوش‌تعریف است. (اما توجه: این ضرب روی کلاس‌ها گروه نمی‌سازد، چون $(\mathbb{Z},\cdot)$ خودش گروه نیست؛ مثلاً کلاس صفر وارون ندارد.)</p>
+</div></details>
+</div>
+
+<div class="problem"><div class="pt">تمرین ۷ <span class="lvl hard">سخت</span></div>
+<p>فرض کنید $p$ عددی اول و فرد باشد. ثابت کنید $2\,(p-3)!\overset{p}{\equiv}-1$.</p>
+<details><summary>راهنما</summary><div class="inner"><p>$(p-1)!=(p-1)(p-2)(p-3)!$ و $p-1\overset{p}{\equiv}-1$، $p-2\overset{p}{\equiv}-2$. ویلسون را به کار ببر.</p></div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+<p>برای $p=3$: $2\cdot0!=2\overset{3}{\equiv}-1$ ✓. برای $p\ge5$: طبق ویلسون $-1\overset{p}{\equiv}(p-1)!=(p-1)(p-2)\,(p-3)!$. چون $p-1\overset{p}{\equiv}-1$ و $p-2\overset{p}{\equiv}-2$ (و همنهشتی با ضرب سازگار است، بخش ۹)، $(p-1)(p-2)\overset{p}{\equiv}(-1)(-2)=2$. پس $-1\overset{p}{\equiv}2\,(p-3)!$. ∎ (در واقع همین استدلال برای $p=3$ هم کار می‌کند.)</p>
+</div></details>
+</div>
+
+<div class="problem"><div class="pt">تمرین ۸ <span class="lvl hard">سخت</span></div>
+<p>ثابت کنید در هر گروه آبلی متناهی $G$ که تنها عضوِ مخالف همانی با خاصیت $x^2=e$، عضو $t$ باشد، حاصل‌ضرب همه‌ی اعضا برابر $t$ است. با استفاده از آن، حاصل‌ضرب همه‌ی اعضای $U(\mathbb{Z}_{10})$ را بیابید.</p>
+<details><summary>راهنما</summary><div class="inner"><p>این دقیقاً استدلال ویلسون است. در $U(\mathbb{Z}_{10})=\{[1],[3],[7],[9]\}$ کدام عضوها مربعشان $[1]$ است؟</p></div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+<p>اعضای $G$ به سه دسته تقسیم می‌شوند: $e$، $t$، و بقیه. برای هر $x$ از «بقیه»، $x^{-1}\ne x$ (چون $x^2\ne e$) و $x^{-1}$ هم در «بقیه» است (چون $(x^{-1})^2=e$ نتیجه می‌دهد $x^2=e$، و $x^{-1}\notin\{e,t\}$ زیرا وارون $e$ و $t$ خودشان‌اند). پس «بقیه» به جفت‌های $\{x,x^{-1}\}$ افراز می‌شود. چون $G$ آبلی است، حاصل‌ضرب را به ترتیب دلخواه می‌چینیم؛ هر جفت $e$ می‌دهد و حاصل‌ضرب کل $e\cdot t=t$ است.</p>
+<p>در $U(\mathbb{Z}_{10})$: $3^2=9$، $7^2=49\overset{10}{\equiv}9$، $9^2=81\overset{10}{\equiv}1$. پس تنها عضو غیرهمانی با مربع $[1]$، $[9]$ است و حاصل‌ضرب همه $[9]$ است. چک مستقیم: $1\cdot3\cdot7\cdot9=189\overset{10}{\equiv}9$ ✓.</p>
+</div></details>
+</div>
+</section>
+
+<!-- ============ 16 ============ -->
+<section id="s16"><h2><span class="num">۱۶</span> خلاصه</h2>
+<div class="box recap"><div class="bt">📌 آنچه یاد گرفتیم</div>
+<ul>
+<li>گروه‌های تازه: $V$ (۴ عضوی، آبلی)، $Q_8$ و $D_8$ (۸ عضوی، ناآبلی)، $S_\Omega$ و $S_n$ (ناآبلی وقتی حداقل ۳ حرف داریم؛ $|S_n|=n!$)، $GL_n(\mathbb{R})$ (نامتناهی ناآبلی)، $\mathbb{Z}_n$ (جمعی، $n$ عضوی)، $U(\mathbb{Z}_n)$ (ضربی، $\varphi(n)$ عضوی).</li>
+<li>برای ناآبلی بودن یک جفت شاهد کافی است: $ij\ne ji$، $R_{\pi/2}\rho_x\ne\rho_xR_{\pi/2}$، $fg(x_1)\ne gf(x_1)$.</li>
+<li>گزاره‌ی ۱.۲: $[a][b]=[ab]$ خوش‌تعریف است $\iff$ ($a\sim a'$، $b\sim b'$ $\Rightarrow$ $ab\sim a'b'$). گزاره‌ی ۲.۲: در این صورت اگر $G$ گروه باشد، $G/{\sim}$ هم گروه است.</li>
+<li>$[a]$ در $(\mathbb{Z}_n,\cdot)$ وارون دارد $\iff (a,n)=1$. $\mathbb{Z}_n\setminus\{[0]\}$ گروه ضربی است $\iff$ $n$ اول.</li>
+<li>قضیه‌ی ویلسون: $(p-1)!\overset{p}{\equiv}-1$؛ با جفت کردن هر عضو با وارونش.</li>
+</ul></div>
+<dl class="vocab">
+<dt>گروه کلاین</dt><dd>Klein four-group — گروه ۴ عضوی آبلی که هر عضوش در خودش همانی می‌شود.</dd>
+<dt>گروه کواترنیون</dt><dd>Quaternion group — گروه ۸ عضوی ناآبلی با $i^2=j^2=k^2=-1$.</dd>
+<dt>گروه تقارن‌های مربع</dt><dd>Dihedral group — حرکت‌هایی که مربع را روی خودش می‌اندازند؛ در این کتاب $D_8$.</dd>
+<dt>جایگشت</dt><dd>Permutation — تابع یک‌به‌یک و پوشا از یک مجموعه به خودش.</dd>
+<dt>گروه متقارن</dt><dd>Symmetric group — $S_n$، همه‌ی جایگشت‌های $n$ حرف، با $n!$ عضو.</dd>
+<dt>گروه خطی عام</dt><dd>General linear group — $GL_n(\mathbb{R})$، ماتریس‌های وارون‌پذیر.</dd>
+<dt>جدول کیلی</dt><dd>Cayley table — جدول حاصل‌ضرب همه‌ی جفت اعضای یک گروه.</dd>
+<dt>خوش‌تعریف</dt><dd>Well-defined — قاعده‌ای که جوابش به انتخاب نماینده بستگی ندارد.</dd>
+<dt>کلاس هم‌ارزی</dt><dd>Equivalence class — «کشو»ی اعضای هم‌ارز.</dd>
+<dt>همنهشتی به پیمانه‌ی n</dt><dd>Congruence mod n — $a\overset{n}{\equiv}b$ یعنی $n\mid a-b$.</dd>
+<dt>تابع فی‌ـ‌اویلر</dt><dd>Euler's phi function — تعداد اعداد ۱ تا $n$ که نسبت به $n$ اول‌اند.</dd>
+<dt>مرتبه‌ی گروه</dt><dd>Order of a group — تعداد اعضای گروه، $|G|$.</dd>
+<dt>مثال نقض</dt><dd>Counterexample — مثالی که یک ادعای کلی را رد می‌کند.</dd>
+<dt>قضیه‌ی ویلسون</dt><dd>Wilson's theorem — برای $p$ اول، $(p-1)!\equiv-1 \pmod p$.</dd>
+</dl>
+</section>
+</main>
+<script>
+window.PAGE_INIT=function(){
+  // Klein
+  const Vl=['1','a','b','c'];
+  ALG.cayley(document.getElementById('tabV'),Vl,(i,j)=>i^j,{e:0,sym:'·'});
+  // Q8: index -> [sign(0:+,1:-), unit 0..3 (1,i,j,k)]
+  const Ql=['1','−1','i','−i','j','−j','k','−k'];
+  const U=[[[0,0],[0,1],[0,2],[0,3]],[[0,1],[1,0],[0,3],[1,2]],[[0,2],[1,3],[1,0],[0,1]],[[0,3],[0,2],[1,1],[1,0]]];
+  const qm=(x,y)=>{const sx=x%2,ux=x>>1,sy=y%2,uy=y>>1;const [s,u]=U[ux][uy];return 2*u+((sx+sy+s)%2)};
+  ALG.cayley(document.getElementById('tabQ'),Ql,qm,{e:0,sym:'·'});
+  // D8
+  const DN=['R<sub>0</sub>','R<sub>π/2</sub>','R<sub>π</sub>','R<sub>3π/2</sub>','ρ<sub>x</sub>','ρ<sub>y</sub>','ρ<sub>\\</sub>','ρ<sub>/</sub>'];
+  const DT=['R0','R π/2','R π','R 3π/2','ρx','ρy','ρ\\','ρ/'];
+  const DF=[[1,2,3,4],[4,1,2,3],[3,4,1,2],[2,3,4,1],[4,3,2,1],[2,1,4,3],[1,4,3,2],[3,2,1,4]];
+  const dc=(f,g)=>{const v=[0,1,2,3].map(x=>DF[f][DF[g][x]-1]);return DF.findIndex(w=>w.join()===v.join())};
+  ALG.cayley(document.getElementById('tabD8'),DN,dc,{e:0,sym:'∘'});
+  ALG.cayley(document.getElementById('tabD8b'),DN,dc,{e:0,sym:'∘'});
+  const sf=document.getElementById('d8f'),sg=document.getElementById('d8g');
+  DT.forEach((t,i)=>{sf.add(new Option(t,i));sg.add(new Option(t,i))});sf.value=1;sg.value=4;
+  const sq=(vals,title,col)=>{const P=[[40,40],[140,40],[140,140],[40,140]];let s=`<figure style="margin:0"><svg viewBox="0 0 180 200" width="150"><rect x="40" y="40" width="100" height="100" fill="var(--${col}-soft)" stroke="var(--${col})" stroke-width="2.5"/>`;
+    P.forEach(([x,y],k)=>{s+=`<text x="${x+(x<90?-22:22)}" y="${y+(y<90?-14:24)}" font-size="10" fill="var(--ink-3)" text-anchor="middle">${fa(k+1)}</text><circle cx="${x}" cy="${y}" r="14" fill="var(--paper)" stroke="var(--${col})" stroke-width="2"/><text x="${x}" y="${y+5}" font-size="14" text-anchor="middle" fill="var(--ink)">${vals[k]}</text>`});
+    return s+`<text x="90" y="192" font-size="13" text-anchor="middle" fill="var(--ink-2)" direction="ltr">${title}</text></svg></figure>`};
+  const d8=()=>{const f=+sf.value,g=+sg.value,fg=dc(f,g),gf=dc(g,f);
+    document.getElementById('d8pics').innerHTML=sq(DF[g],'g = '+DT[g],'sky')+sq(DF[fg],'fg = '+DT[fg],'teal')+sq(DF[gf],'gf = '+DT[gf],'rose');
+    document.getElementById('d8out').innerHTML=`f = ${DT[f]} : ${DF[f].map((v,i)=>(i+1)+'→'+v).join('  ')}\ng = ${DT[g]} : ${DF[g].map((v,i)=>(i+1)+'→'+v).join('  ')}\nfg = f∘g = ${DT[fg]}     gf = g∘f = ${DT[gf]}\n`+(fg===gf?'fg = gf  (commute)':'fg ≠ gf  → non-abelian witness!');};
+  sf.onchange=sg.onchange=d8;document.getElementById('d8swap').onclick=()=>{const t=sf.value;sf.value=sg.value;sg.value=t;d8()};d8();
+  // permutations
+  const pm=(s)=>{const a=s.trim().split('').map(Number);const n=a.length;if(!n||n>9)return null;const ok=[...a].sort().join('')===[...Array(n).keys()].map(k=>k+1).join('');return ok?a:null};
+  const two=(a)=>'\\begin{pmatrix}'+a.map((_,i)=>i+1).join('&')+'\\\\'+a.join('&')+'\\end{pmatrix}';
+  const pgo=()=>{const s=pm(document.getElementById('ps').value),t=pm(document.getElementById('pt').value),o=document.getElementById('pout');
+    if(!s||!t||s.length!==t.length){o.textContent='Input error: each must be a rearrangement of 1..n (same n, n ≤ 9), e.g. 1432';return}
+    const st=t.map(x=>s[x-1]),ts=s.map(x=>t[x-1]);
+    o.innerHTML='$\\sigma='+two(s)+'\\quad \\tau='+two(t)+'$<br>$\\sigma\\tau='+two(st)+'\\qquad \\tau\\sigma='+two(ts)+'$<br>'+(st.join()===ts.join()?'στ = τσ':'στ ≠ τσ');ALG.render(o)};
+  document.getElementById('pgo').onclick=pgo;pgo();
+  // clocks
+  ALG.clock(document.getElementById('clock12'),12,{highlight:[5,2],arrows:[[0,5],[5,2]]});
+  ALG.clock(document.getElementById('clockU'),12,{highlight:[1,5,7,11]});
+  // Zn lab
+  const zn=document.getElementById('zn'),zm=document.getElementById('zmode');
+  const zl=()=>{let n=Math.max(2,Math.min(20,+zn.value||2));const m=zm.value;const units=[...Array(n).keys()].filter(a=>ALG.gcd(a,n)===1);
+    let els=m==='U'?units:[...Array(n).keys()];const lab=els.map(a=>'['+a+']');
+    const op=(i,j)=>{const r=m==='add'?(els[i]+els[j])%n:(els[i]*els[j])%n;return els.indexOf(r)};
+    ALG.cayley(document.getElementById('ztab'),lab,op,{e:els.indexOf(m==='add'?0:1),sym:m==='add'?'+':'·'});
+    const inv=units.map(a=>'['+a+']⁻¹=['+units.find(b=>(a*b)%n===1)+']').join('  ');
+    const non=[...Array(n).keys()].filter(a=>ALG.gcd(a,n)!==1).map(a=>'['+a+']').join(' ');
+    document.getElementById('zout').innerHTML=`U(Z${n}) = {${units.map(a=>'['+a+']').join(', ')}}\nφ(${n}) = ${units.length}\n${m==='add'?'additive: −[a] = [n−a]':'inverses: '+inv}\n`+(m==='add'?'':`no inverse: <span style="color:var(--rose)">${non}</span>\n`)+(units.length===n-1?`${n} is prime → Z${n}∖{[0]} is a group`:`${n} not prime → Z${n}∖{[0]} is NOT a group`);};
+  zn.oninput=zm.onchange=zl;zl();
+};
+</script>
+</body></html>

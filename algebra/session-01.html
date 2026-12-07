@@ -1,0 +1,928 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>جلسه ۱ · گروه چیست؟</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css"><link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/katex/katex.min.js"></script><script defer src="assets/katex/auto-render.min.js"></script><script defer src="assets/app.js"></script>
+</head>
+<body data-session="1">
+<main>
+<section class="hero">
+  <div class="kicker">جلسه‌ی ۱ · فصل ۱ کتاب</div>
+  <h1>گروه چیست؟</h1>
+  <p class="lead">جبر یعنی بازی با «ترکیب کردن». هر روز دو چیز را با هم ترکیب می‌کنیم و یک چیز تازه می‌گیریم: دو عدد را جمع می‌کنیم، دو رنگ را قاطی می‌کنیم، دو حرکت مکعب روبیک را پشت سر هم انجام می‌دهیم. در این جلسه یاد می‌گیریم این «ترکیب کردن» را دقیق تعریف کنیم (عمل دوتایی)، ببینیم چه ویژگی‌هایی آن را «خوش‌رفتار» می‌کند (شرکت‌پذیری، عضو خنثی، وارون، جابه‌جایی) و در آخر به مهم‌ترین شیء این درس برسیم: <b>گروه</b>. هیچ پیش‌زمینه‌ای لازم نیست؛ از «مجموعه» و «تابع» شروع می‌کنیم.</p>
+  <div class="meta"><span>⏱ زمان پیشنهادی: ۱۵۰ دقیقه</span><span>📚 منبع: فصل ۱ «نخستین درس در مبانی جبر»</span></div>
+  <div class="goals"><b>بعد از این جلسه باید بتوانی:</b><ul>
+    <li>بگویی عمل دوتایی روی یک مجموعه چیست و ثابت کنی یک فرمول داده‌شده واقعاً عمل دوتایی است (بسته بودن).</li>
+    <li>شرکت‌پذیری و جابه‌جایی را ثابت یا با یک مثال نقض رد کنی.</li>
+    <li>عضو خنثی و وارون را پیدا کنی و یکتایی‌شان را اثبات کنی.</li>
+    <li>تشخیص بدهی یک ساختار جبری نیم‌گروه، تکوار، گروه یا گروه آبلی است و برای ادعایت برهان کامل بنویسی.</li>
+    <li>مسئله‌های «اتحادی» (از چند قانون داده‌شده یک قانون دیگر را نتیجه بگیر) را با جای‌گذاری هوشمندانه حل کنی.</li>
+  </ul></div>
+  <nav class="toc"></nav>
+</section>
+
+<!-- ===================== 1. شهود ===================== -->
+<section id="s1"><h2><span class="num">۱</span> شهود: دستگاهِ «ترکیب‌کن»</h2>
+<div class="box story"><div class="bt">📖 داستان</div>
+<p>یک دستگاه کوچک را تصور کن که دو ورودی دارد و یک خروجی. هر بار دو چیز از یک «جعبه» (مثلاً جعبه‌ی اعداد) برمی‌داری، از دو سوراخ بالای دستگاه داخلش می‌اندازی و دستگاه دقیقاً <b>یک</b> چیز بیرون می‌دهد که <b>باز هم از همان جعبه</b> است. اسم این دستگاه در ریاضی <b>عمل دوتایی</b> است.</p>
+<p>دستگاه «جمع» دو عدد ۲ و ۳ را می‌گیرد و ۵ می‌دهد. دستگاه «ضرب» همان‌ها را می‌گیرد و ۶ می‌دهد. حالا سؤال‌های جالب این‌هاست:</p>
+<ul>
+<li><b>ترتیب ورودی‌ها مهم است؟</b> اگر جای دو ورودی را عوض کنم، خروجی عوض می‌شود؟ (جابه‌جایی)</li>
+<li><b>اگر سه چیز داشته باشم</b>، فرق می‌کند اول کدام دوتا را ترکیب کنم؟ (شرکت‌پذیری)</li>
+<li><b>آیا دکمه‌ی «هیچ کاری نکن» داریم؟</b> چیزی که با هر چیز ترکیب شود، همان چیز را پس بدهد؟ (عضو خنثی؛ مثل ۰ در جمع)</li>
+<li><b>آیا دکمه‌ی «برگرد» (undo) داریم؟</b> برای هر چیز، چیز دیگری هست که ترکیبشان ما را به «هیچ کاری نکن» برگرداند؟ (وارون؛ مثل ۳− برای ۳)</li>
+</ul>
+<p>اگر جواب سه سؤال آخر «بله» باشد، به یک <b>گروه</b> رسیده‌ایم. گروه یعنی دنیایی که در آن می‌شود ترکیب کرد، ترتیبِ پرانتزها مهم نیست، یک «هیچ‌کاری‌نکن» داریم و هر کاری را می‌شود «برگرداند». مثال روزمره: چرخاندن قفل رمزدار. هر چرخش را با چرخش بعدی ترکیب می‌کنیم، «نچرخاندن» عضو خنثی است و هر چرخش را با چرخش در جهت مخالف می‌شود خنثی کرد.</p>
+</div>
+
+<figure class="fig">
+<svg viewBox="0 0 360 210" width="100%" role="img" aria-label="دستگاه عمل دوتایی">
+  <defs><marker id="m1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--teal)"/></marker></defs>
+  <rect x="8" y="8" width="344" height="194" rx="18" fill="none" stroke="var(--line)" stroke-dasharray="6 5"/>
+  <text x="300" y="30" font-size="12" fill="var(--ink-3)" text-anchor="middle">مجموعه‌ی S</text>
+  <circle cx="70" cy="45" r="22" fill="var(--sky-soft)" stroke="var(--sky)" stroke-width="2"/><text x="70" y="51" text-anchor="middle" font-size="17" fill="var(--ink)" font-style="italic">a</text>
+  <circle cx="290" cy="45" r="22" fill="var(--amber-soft)" stroke="var(--amber)" stroke-width="2"/><text x="290" y="51" text-anchor="middle" font-size="17" fill="var(--ink)" font-style="italic">b</text>
+  <path d="M90,58 C130,80 140,85 160,95" fill="none" stroke="var(--teal)" stroke-width="2.5" marker-end="url(#m1)"/>
+  <path d="M270,58 C230,80 220,85 200,95" fill="none" stroke="var(--teal)" stroke-width="2.5" marker-end="url(#m1)"/>
+  <rect x="140" y="95" width="80" height="52" rx="12" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2.5"/>
+  <text x="180" y="130" text-anchor="middle" font-size="28" fill="var(--accent)">∗</text>
+  <line x1="180" y1="147" x2="180" y2="170" stroke="var(--teal)" stroke-width="2.5" marker-end="url(#m1)"/>
+  <rect x="140" y="171" width="80" height="26" rx="13" fill="var(--teal-soft)" stroke="var(--teal)" stroke-width="2"/>
+  <text x="180" y="189" text-anchor="middle" font-size="15" fill="var(--ink)" font-style="italic" direction="ltr">a ∗ b</text>
+  <text x="70" y="88" text-anchor="middle" font-size="11" fill="var(--ink-2)">ورودی اول</text>
+  <text x="290" y="88" text-anchor="middle" font-size="11" fill="var(--ink-2)">ورودی دوم</text>
+  <text x="290" y="188" text-anchor="middle" font-size="11" fill="var(--ink-2)">خروجی، باز هم در S</text>
+</svg>
+<figcaption>عمل دوتایی مثل یک دستگاه است: دو عضو از $S$ (به ترتیب!) می‌گیرد و دقیقاً یک عضو از همان $S$ پس می‌دهد.</figcaption>
+</figure>
+</section>
+
+<!-- ===================== 2. پیش‌نیاز ===================== -->
+<section id="s2"><h2><span class="num">۲</span> پیش‌نیاز: مجموعه، زوج مرتب، تابع و «اثبات»</h2>
+<p>چون از صفر شروع کرده‌ایم، چهار ابزار کوچک لازم داریم.</p>
+
+<div class="box def"><div class="bt">📘 مجموعه</div>
+<p><b>مجموعه</b> یعنی یک «کیسه» از چیزها که برایش روشن است چه چیزی داخلش هست و چه چیزی نیست. به چیزهای داخل آن <b>عضو</b> می‌گوییم و می‌نویسیم $a\in S$ (یعنی $a$ عضو $S$ است). ترتیب و تکرار در مجموعه مهم نیست: $\{1,2\}=\{2,1\}=\{1,1,2\}$. مجموعه‌ای که هیچ عضوی ندارد <b>تهی</b> است و با $\varnothing$ نشان داده می‌شود؛ «ناتهی» یعنی حداقل یک عضو دارد.</p>
+<p>مجموعه‌های عددی مهم: $\mathbb{N}=\{1,2,3,\dots\}$ (اعداد طبیعی)، $\mathbb{Z}$ (صحیح: $\dots,-2,-1,0,1,2,\dots$)، $\mathbb{Q}$ (گویا: کسرهای $\tfrac mn$)، $\mathbb{R}$ (حقیقی)، $\mathbb{C}$ (مختلط). نماد $\mathbb{Q}^{+}$ یعنی اعداد گویای مثبت و $\mathbb{R}\setminus\{0\}$ یعنی همه‌ی اعداد حقیقی به جز صفر.</p>
+</div>
+
+<div class="box def"><div class="bt">📘 زوج مرتب و حاصل‌ضرب دکارتی</div>
+<p><b>زوج مرتب</b> $(a,b)$ یعنی دو چیز که <b>ترتیبشان مهم است</b>: $(2,3)\neq(3,2)$. اگر $A$ و $B$ دو مجموعه باشند، $A\times B$ مجموعه‌ی همه‌ی زوج‌های مرتب $(a,b)$ است که $a\in A$ و $b\in B$. مثلاً اگر $S=\{p,q,r\}$، آن‌وقت $S\times S$ نُه عضو دارد: $(p,p),(p,q),\dots,(r,r)$. می‌شود آن را مثل یک جدول ۳ در ۳ تصور کرد.</p>
+</div>
+
+<div class="box def"><div class="bt">📘 تابع</div>
+<p><b>تابع</b> $f:X\to Y$ قاعده‌ای است که به <b>هر</b> عضو $X$ <b>دقیقاً یک</b> عضو $Y$ نسبت می‌دهد. دو شرط مهم: «هر» (هیچ ورودی‌ای بی‌جواب نماند) و «دقیقاً یک» (جواب مبهم یا دوتایی نباشد) و یک شرط پنهان: جواب باید <b>داخل $Y$</b> باشد.</p>
+</div>
+
+<figure class="fig">
+<svg viewBox="0 0 360 230" width="100%" role="img" aria-label="S×S به S">
+  <defs><marker id="m2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--accent)"/></marker></defs>
+  <text x="95" y="20" text-anchor="middle" font-size="13" fill="var(--ink-2)" direction="ltr">S × S</text>
+  <g font-size="11" fill="var(--ink)" text-anchor="middle" direction="ltr">
+    <rect x="20" y="30" width="150" height="150" rx="10" fill="var(--sky-soft)" stroke="var(--sky)"/>
+    <text x="45" y="62">(p,p)</text><text x="95" y="62">(p,q)</text><text x="145" y="62">(p,r)</text>
+    <text x="45" y="112">(q,p)</text><text x="95" y="112">(q,q)</text><text x="145" y="112">(q,r)</text>
+    <text x="45" y="162">(r,p)</text><text x="95" y="162">(r,q)</text><text x="145" y="162">(r,r)</text>
+  </g>
+  <ellipse cx="290" cy="105" rx="48" ry="75" fill="var(--amber-soft)" stroke="var(--amber)"/>
+  <text x="290" y="20" text-anchor="middle" font-size="13" fill="var(--ink-2)">S</text>
+  <g font-size="15" fill="var(--ink)" text-anchor="middle" font-style="italic"><text x="290" y="60">p</text><text x="290" y="110">q</text><text x="290" y="160">r</text></g>
+  <path d="M120,58 C190,40 230,50 278,56" fill="none" stroke="var(--accent)" stroke-width="1.8" marker-end="url(#m2)"/>
+  <path d="M170,108 C210,100 240,104 278,106" fill="none" stroke="var(--accent)" stroke-width="1.8" marker-end="url(#m2)"/>
+  <path d="M170,158 C210,170 240,165 278,158" fill="none" stroke="var(--accent)" stroke-width="1.8" marker-end="url(#m2)"/>
+  <path d="M70,110 C120,130 220,150 278,154" fill="none" stroke="var(--accent)" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#m2)"/>
+  <text x="180" y="210" text-anchor="middle" font-size="12" fill="var(--ink-2)">هر خانه‌ی جدول دقیقاً به یک عضو S فرستاده می‌شود</text>
+</svg>
+<figcaption>عمل دوتایی همان تابع $S\times S\to S$ است: به هر خانه‌ی جدولِ زوج‌های مرتب، یک عضو از $S$ می‌دهد. (چند پیکان نمونه کشیده شده.)</figcaption>
+</figure>
+
+<div class="box idea"><div class="bt">💡 «اثبات» یعنی چه؟</div>
+<p>اثبات یک زنجیره از جمله‌هاست که هر حلقه‌اش یک <b>دلیل</b> دارد: یا «طبق فرض»، یا «طبق تعریف»، یا «طبق گزاره‌ای که قبلاً ثابت شده». چند قاعده‌ی طلایی که در کل این درس به کارشان می‌بریم:</p>
+<ul>
+<li><b>ادعای «به‌ازای هر»</b> (مثلاً «به‌ازای هر $a,b$، $a\ast b=b\ast a$»): باید برای عضوهای <b>دلخواه</b> ثابت شود. می‌نویسیم «فرض کنید $a,b\in S$ دلخواه باشند» و بعد استدلال می‌کنیم. امتحان کردن چند عدد اثبات <b>نیست</b>.</li>
+<li><b>رد کردن ادعای «به‌ازای هر»</b>: کافی است <b>یک مثال نقض</b> مشخص بیاوری (با عدد!). مثلاً $(2-6)-5\neq 2-(6-5)$ نشان می‌دهد تفاضل شرکت‌پذیر نیست.</li>
+<li><b>ادعای «وجود دارد»</b>: کافی است آن چیز را <b>بسازی</b> و نشان بدهی کار می‌کند.</li>
+<li><b>ادعای «یکتاست»</b>: فرض کن دو تا از آن داری ($e$ و $e'$) و ثابت کن $e=e'$.</li>
+<li><b>استقرا</b>: برای ادعایی درباره‌ی همه‌ی اعداد طبیعی $n$: اول برای $n$های کوچک نشان بده، بعد نشان بده «اگر برای همه‌ی عددهای کمتر از $n$ درست باشد، برای $n$ هم درست است». مثل دومینو.</li>
+</ul>
+</div>
+</section>
+
+<!-- ===================== 3. عمل دوتایی ===================== -->
+<section id="s3"><h2><span class="num">۳</span> عمل دوتایی و ساختار جبری</h2>
+<p>کتاب با یک مشاهده شروع می‌کند: جمع اعداد حقیقی در واقع یک <b>تابع</b> است. به هر زوج $(a,b)$ از $\mathbb{R}\times\mathbb{R}$ عدد یکتای $a+b$ را نسبت می‌دهد. پس می‌شود نوشت $+:\mathbb{R}\times\mathbb{R}\to\mathbb{R}$ با ضابطه‌ی $+(a,b)=a+b$. ضرب هم همین‌طور: $\cdot(a,b)=ab$. و می‌شود قانون‌های تازه هم ساخت، مثلاً</p>
+$$a\ast b=a+b-8ab .$$
+<p>این هم به هر دو عدد حقیقی دقیقاً یک عدد حقیقی می‌دهد، پس یک «قانون ترکیب» تازه روی $\mathbb{R}$ است. رسم است که به جای $\ast(a,b)$ بنویسیم $a\ast b$.</p>
+
+<div class="box def"><div class="bt">📘 تعریف (عمل دوتایی)</div>
+<p>فرض کنید $S$ یک مجموعه‌ی ناتهی باشد. هر تابع $\ast:S\times S\to S$ را یک <b>عمل دوتایی</b> روی $S$ (یا یک <b>قانون ترکیب</b> روی $S$) می‌نامند. مقدار این تابع در نقطه‌ی $(a,b)$ را با $a\ast b$ نشان می‌دهیم.</p>
+</div>
+
+<div class="box idea"><div class="bt">🤔 یعنی چه؟</div>
+<p>سه چیز در این تعریف پنهان است و در سؤال‌های تشریحی همیشه باید چکشان کنی:</p>
+<ol>
+<li><b>همه‌جا تعریف شده:</b> برای <b>هر</b> دو عضو $a,b\in S$ باید $a\ast b$ معنی داشته باشد (مثلاً تقسیم روی $\mathbb{R}$ مشکل دارد چون $1\div 0$ تعریف نشده).</li>
+<li><b>جواب یکتا:</b> خروجی باید مشخص باشد، نه «یکی از چند جواب».</li>
+<li><b>بسته بودن:</b> خروجی باید <b>داخل همان $S$</b> بیفتد. این مهم‌ترین و پرتکرارترین بخش است.</li>
+</ol>
+<p>نمادهای رایج برای عمل دوتایی: $+,\ \cdot,\ \ast,\ \circ,\ \triangle$ و… . اگر روی $S$ بنویسیم «عمل دوتایی $+$» لزوماً منظورمان جمع معمولی نیست؛ فقط اسمش را «جمع» گذاشته‌ایم.</p>
+</div>
+
+<div class="box def"><div class="bt">📘 تعریف (ساختار جبری)</div>
+<p>وقتی روی مجموعه‌ی ناتهی $S$ یک عمل دوتایی $\ast$ تعریف می‌کنیم، می‌گوییم $S$ با این عمل به یک <b>ساختار جبری</b> تبدیل شده و می‌نویسیم $(S,\ast)$. اگر ابهامی نباشد، فقط می‌گوییم «ساختار جبری $S$».</p>
+</div>
+
+<div class="box ex"><div class="bt">✏️ مثال‌ها</div>
+<ul>
+<li>$(\mathbb{R},+)$، $(\mathbb{R},\cdot)$، $(\mathbb{R},-)$ و $(\mathbb{R},\ast)$ با $a\ast b=a+b-8ab$ همه ساختار جبری‌اند.</li>
+<li>روی $\mathbb{Z}$: $a\ast b=\max(a,b)$ یک عمل دوتایی است.</li>
+<li>روی هر مجموعه‌ی ناتهی $S$: $a\ast b=b$ (همیشه ورودی دوم را پس بده) یک عمل دوتایی است. ساده ولی کاملاً قانونی!</li>
+<li>روی $\mathbb{Q}^{+}$: تقسیم $a\div b$ عمل دوتایی است، چون تقسیم دو گویای مثبت، گویای مثبت است.</li>
+</ul>
+</div>
+
+<div class="box warn"><div class="bt">🚫 نامثال‌ها (عمل دوتایی نیستند)</div>
+<ul>
+<li>تفاضل روی $\mathbb{N}$: $2-5=-3\notin\mathbb{N}$؛ بسته نیست.</li>
+<li>تقسیم روی $\mathbb{R}$: $1\div 0$ تعریف نشده؛ «همه‌جا تعریف‌شده» نیست. (ولی روی $\mathbb{R}\setminus\{0\}$ عمل دوتایی است.)</li>
+<li>میانگین $\tfrac{a+b}{2}$ روی $\mathbb{Z}$: $\tfrac{1+2}{2}=\tfrac32\notin\mathbb{Z}$.</li>
+<li>جمع روی مجموعه‌ی اعداد فرد: $1+3=4$ زوج است؛ بسته نیست.</li>
+</ul>
+</div>
+
+<div class="box idea"><div class="bt">🧮 جدول کیلی: عکسِ یک عمل دوتایی</div>
+<p>وقتی $S$ متناهی است، یک عمل دوتایی را می‌شود کامل در یک جدول نوشت: سطر $a$ و ستون $b$ را پیدا کن؛ داخل خانه‌ی محل برخوردشان $a\ast b$ نوشته شده. به این جدول، <b>جدول کیلی</b> می‌گویند. «بسته بودن» یعنی همه‌ی خانه‌ها با عضوهای خود $S$ پر شده‌اند. در ابزار زیر چند عمل دوتایی روی $\{0,1,\dots,n-1\}$ را ببین؛ موس را روی خانه‌ها ببر تا سطر و ستون روشن شوند. (ویژگی‌هایی را که خروجی گزارش می‌دهد در بخش‌های بعد یاد می‌گیریم.)</p>
+</div>
+
+<div class="widget" id="w-ops"><div class="wt">🔬 آزمایشگاه عمل‌های دوتایی روی $\{0,1,\dots,n-1\}$</div>
+<div class="ctl"><label>اندازه‌ی مجموعه $n$: <input type="number" id="wo-n" min="2" max="7" value="4"></label>
+<label>عمل: <select id="wo-op"></select></label></div>
+<div id="wo-table"></div>
+<div class="out" id="wo-out"></div>
+</div>
+</section>
+
+<!-- ===================== 4. شرکت‌پذیری ===================== -->
+<section id="s4"><h2><span class="num">۴</span> شرکت‌پذیری: «پرانتز مهم نیست»</h2>
+<div class="box def"><div class="bt">📘 تعریف (شرکت‌پذیری)</div>
+<p>فرض کنید $(S,\ast)$ یک ساختار جبری باشد. عمل $\ast$ را <b>شرکت‌پذیر</b> می‌نامند هرگاه به‌ازای هر $a,b,c\in S$:</p>
+$$(a\ast b)\ast c=a\ast(b\ast c).$$
+</div>
+<div class="box idea"><div class="bt">🤔 یعنی چه؟</div>
+<p>وقتی سه چیز را <b>به همین ترتیب</b> پشت سر هم ترکیب می‌کنی، فرقی نمی‌کند اول دوتای چپی را ترکیب کنی یا دوتای راستی را. دقت کن: ترتیب $a,b,c$ عوض <b>نمی‌شود</b>؛ فقط جای پرانتز عوض می‌شود. (عوض کردن ترتیب، موضوع «جابه‌جایی» است.)</p>
+<p>مثال روزمره: «جوراب بپوش، بعد کفش، بعد بند کفش را ببند». اینکه اول «جوراب و کفش» را یک مرحله حساب کنی یا «کفش و بند» را، نتیجه همان است. اما اگر ترتیب را عوض کنی (اول کفش بعد جوراب) نتیجه فرق می‌کند!</p>
+</div>
+
+<div class="box ex"><div class="bt">✏️ مثال و نامثال</div>
+<ul>
+<li>جمع و ضرب معمولی روی $\mathbb{R}$ شرکت‌پذیرند.</li>
+<li><b>تفاضل شرکت‌پذیر نیست</b>: $(2-6)-5=-9$ در حالی که $2-(6-5)=1$.</li>
+<li>$a\ast b=a+b-8ab$ روی $\mathbb{R}$ شرکت‌پذیر است (در مسئله‌ی حل‌شده‌ی ۱ ثابتش می‌کنیم).</li>
+<li>$a\ast b=b$ شرکت‌پذیر است: $(a\ast b)\ast c=c$ و $a\ast(b\ast c)=b\ast c=c$.</li>
+<li>میانگین $a\ast b=\tfrac{a+b}{2}$ روی $\mathbb{R}$ شرکت‌پذیر نیست: $(0\ast0)\ast4=2$ ولی $0\ast(0\ast4)=1$.</li>
+</ul>
+</div>
+
+<h3>پرانتزگذاری با چند عضو: «ترکیب با معنی»</h3>
+<p>با سه عضو $a_1,a_2,a_3$ (به همین ترتیب) فقط دو راه پرانتزگذاری داریم: $(a_1\ast a_2)\ast a_3$ و $a_1\ast(a_2\ast a_3)$. با چهار عضو <b>پنج</b> راه داریم:</p>
+$$((a_1\ast a_2)\ast a_3)\ast a_4,\quad (a_1\ast(a_2\ast a_3))\ast a_4,\quad (a_1\ast a_2)\ast(a_3\ast a_4),$$
+$$a_1\ast((a_2\ast a_3)\ast a_4),\quad a_1\ast(a_2\ast(a_3\ast a_4)).$$
+<p>اگر $\ast$ شرکت‌پذیر باشد، این پنج عبارت با هم برابرند؛ هر بار فقط یک پرانتز را با قانون شرکت‌پذیری جابه‌جا می‌کنیم:</p>
+$$\begin{aligned}(a_1\ast(a_2\ast a_3))\ast a_4&=((a_1\ast a_2)\ast a_3)\ast a_4\\&=(a_1\ast a_2)\ast(a_3\ast a_4)\\&=a_1\ast(a_2\ast(a_3\ast a_4))\\&=a_1\ast((a_2\ast a_3)\ast a_4).\end{aligned}$$
+
+<figure class="fig">
+<svg viewBox="0 0 360 200" width="100%" role="img" aria-label="دو درخت پرانتزگذاری">
+  <g stroke="var(--line)" stroke-width="2" fill="none">
+    <path d="M90,40 L55,85 M90,40 L135,85 M55,85 L30,135 M55,85 L80,135"/>
+    <path d="M270,40 L225,85 M270,40 L305,85 M305,85 L280,135 M305,85 L330,135"/>
+  </g>
+  <g font-size="16" text-anchor="middle">
+    <circle cx="90" cy="40" r="15" fill="var(--accent-soft)" stroke="var(--accent)"/><text x="90" y="46" fill="var(--accent)">∗</text>
+    <circle cx="55" cy="85" r="15" fill="var(--accent-soft)" stroke="var(--accent)"/><text x="55" y="91" fill="var(--accent)">∗</text>
+    <circle cx="270" cy="40" r="15" fill="var(--accent-soft)" stroke="var(--accent)"/><text x="270" y="46" fill="var(--accent)">∗</text>
+    <circle cx="305" cy="85" r="15" fill="var(--accent-soft)" stroke="var(--accent)"/><text x="305" y="91" fill="var(--accent)">∗</text>
+  </g>
+  <g font-size="15" text-anchor="middle" font-style="italic" fill="var(--ink)">
+    <circle cx="30" cy="140" r="14" fill="var(--sky-soft)" stroke="var(--sky)"/><text x="30" y="145">a</text>
+    <circle cx="80" cy="140" r="14" fill="var(--amber-soft)" stroke="var(--amber)"/><text x="80" y="145">b</text>
+    <circle cx="135" cy="90" r="14" fill="var(--rose-soft)" stroke="var(--rose)"/><text x="135" y="95">c</text>
+    <circle cx="225" cy="90" r="14" fill="var(--sky-soft)" stroke="var(--sky)"/><text x="225" y="95">a</text>
+    <circle cx="280" cy="140" r="14" fill="var(--amber-soft)" stroke="var(--amber)"/><text x="280" y="145">b</text>
+    <circle cx="330" cy="140" r="14" fill="var(--rose-soft)" stroke="var(--rose)"/><text x="330" y="145">c</text>
+  </g>
+  <text x="180" y="50" text-anchor="middle" font-size="22" fill="var(--teal)">=</text>
+  <text x="85" y="185" text-anchor="middle" font-size="13" fill="var(--ink-2)" direction="ltr">(a ∗ b) ∗ c</text>
+  <text x="275" y="185" text-anchor="middle" font-size="13" fill="var(--ink-2)" direction="ltr">a ∗ (b ∗ c)</text>
+</svg>
+<figcaption>هر پرانتزگذاری یک «درخت» است. برگ‌ها از چپ به راست همیشه $a,b,c$ هستند؛ فقط شکل درخت فرق می‌کند. شرکت‌پذیری می‌گوید این دو درخت یک جواب می‌دهند.</figcaption>
+</figure>
+
+<div class="box def"><div class="bt">📘 تعریف (ترکیب با معنی و ترکیب استاندارد)</div>
+<p>ترکیب‌های با معنیِ $a_1,\dots,a_n$ (به همین ترتیب) را با استقرا روی $n$ می‌سازیم: برای $n=1$ فقط $a_1$؛ برای $n=2$ فقط $a_1\ast a_2$؛ و برای $n\ge 3$، هر ترکیب با معنی به شکل</p>
+$$B\ast C,\qquad 1\le m&lt; n,$$
+<p>است که در آن $B$ یک ترکیب با معنی از $a_1,\dots,a_m$ و $C$ یک ترکیب با معنی از $a_{m+1},\dots,a_n$ است (هر دو به همین ترتیب). یعنی «آخرین ضربی» که انجام می‌شود، رشته را در جایی (بعد از $a_m$) دو تکه می‌کند. در میان این‌ها یکی را <b>ترکیب استاندارد</b> می‌نامیم: همه‌ی پرانتزها از چپ روی هم.</p>
+$$\mathop{\Large\ast}_{i=1}^{n}a_i=\begin{cases}a_1 & n=1\\[4pt] \Big(\mathop{\Large\ast}_{i=1}^{n-1}a_i\Big)\ast a_n & n>1\end{cases}$$
+<p>یعنی $\mathop{\ast}_{i=1}^{4}a_i=((a_1\ast a_2)\ast a_3)\ast a_4$. به همین شکل $\mathop{\ast}_{i=m+1}^{n}a_i$ ترکیب استاندارد $a_{m+1},\dots,a_n$ است.</p>
+</div>
+
+<div class="box thm"><div class="bt">🏛 گزاره‌ی ۱.۱ (شرکت‌پذیری تعمیم‌یافته)</div>
+<p>فرض کنید $(S,\ast)$ ساختار جبری با عمل شرکت‌پذیر باشد. اگر $a_1,\dots,a_n\in S$ دلخواه باشند، آنگاه <b>همه‌ی</b> ترکیب‌های با معنی از $a_1,\dots,a_n$ (به همین ترتیب) با هم برابرند.</p>
+</div>
+<details class="proof"><summary>اثبات</summary><div class="inner">
+<p><b>ایده:</b> نشان می‌دهیم هر ترکیب با معنی با ترکیب استاندارد $\mathop{\ast}_{i=1}^{n}a_i$ برابر است؛ در این صورت همه با هم برابرند. از استقرای قوی روی $n$ استفاده می‌کنیم.</p>
+<p><b>پایه:</b> برای $n=1,2$ فقط یک ترکیب با معنی داریم. برای $n=3$ دو ترکیب داریم که طبق شرکت‌پذیری برابرند.</p>
+<p><b>گام استقرا:</b> فرض کنید $n\ge4$ و حکم برای هر تعداد کمتر از $n$ عضو درست باشد. فرض کنید $A$ یک ترکیب با معنی دلخواه از $a_1,\dots,a_n$ باشد. طبق تعریف، $1\le m&lt; n$ هست که $A=B\ast C$ که در آن $B$ ترکیبی با معنی از $a_1,\dots,a_m$ و $C$ ترکیبی با معنی از $a_{m+1},\dots,a_n$ است. چون هر دو کمتر از $n$ عضو دارند، طبق فرض استقرا</p>
+$$A=\Big(\mathop{\ast}_{i=1}^{m}a_i\Big)\ast\Big(\mathop{\ast}_{i=m+1}^{n}a_i\Big).$$
+<p><b>حالت اول، $m=n-1$:</b> تکه‌ی دوم فقط $a_n$ است و $A=\big(\mathop{\ast}_{i=1}^{n-1}a_i\big)\ast a_n=\mathop{\ast}_{i=1}^{n}a_i$ طبق تعریف.</p>
+<p><b>حالت دوم، $1\le m\le n-2$:</b> طبق تعریف ترکیب استاندارد، $\mathop{\ast}_{i=m+1}^{n}a_i=\big(\mathop{\ast}_{i=m+1}^{n-1}a_i\big)\ast a_n$. با شرکت‌پذیری (برای سه عضو $X=\mathop{\ast}_{i=1}^{m}a_i$، $Y=\mathop{\ast}_{i=m+1}^{n-1}a_i$ و $a_n$):</p>
+$$A=X\ast(Y\ast a_n)=(X\ast Y)\ast a_n .$$
+<p>اما $X\ast Y$ یک ترکیب با معنی از $n-1$ عضو $a_1,\dots,a_{n-1}$ است، پس طبق فرض استقرا $X\ast Y=\mathop{\ast}_{i=1}^{n-1}a_i$. در نتیجه $A=\big(\mathop{\ast}_{i=1}^{n-1}a_i\big)\ast a_n=\mathop{\ast}_{i=1}^{n}a_i$.</p>
+<p>در هر دو حالت $A$ با ترکیب استاندارد برابر است؛ پس همه‌ی ترکیب‌های با معنی برابرند و حکم طبق استقرا ثابت است. <span class="qed">∎</span></p>
+</div></details>
+
+<p>نتیجه: در یک ساختار شرکت‌پذیر نوشتن $a_1\ast a_2\ast\cdots\ast a_n$ <b>بدون پرانتز</b> مجاز است؛ هر پرانتزگذاری‌ای که دوست داری انتخاب کن، جواب یکی است. در ابزار زیر ببین با تفاضل (شرکت‌پذیر نیست) جواب‌ها چقدر پخش می‌شوند و با جمع همه یکی‌اند. تعداد پرانتزگذاری‌ها $1,1,2,5,14,42,\dots$ است (اعداد کاتالان).</p>
+
+<div class="widget" id="w-br"><div class="wt">🔬 همه‌ی پرانتزگذاری‌ها را ببین</div>
+<div class="ctl"><label>عددها (با کاما): <input id="wb-nums" value="8,4,2,1" style="width:9em;direction:ltr"></label>
+<label>عمل: <select id="wb-op"><option value="sub">تفاضل a−b</option><option value="add">جمع a+b</option><option value="mul">ضرب a·b</option><option value="avg">میانگین (a+b)/2</option><option value="ast">a+b−8ab</option></select></label></div>
+<div class="out" id="wb-out"></div>
+<p id="wb-sum" style="font-weight:700;color:var(--teal)"></p>
+</div>
+</section>
+
+<!-- ===================== 5. توان ===================== -->
+<section id="s5"><h2><span class="num">۵</span> ترکیب مکرر یک عضو: توان و مضرب</h2>
+<p>در ساختار شرکت‌پذیر، برای $a\in S$ و عدد طبیعی $n$، <b>ترکیب مرتبه‌ی $n$ام</b> $a$ یعنی $a$ را $n$ بار با خودش ترکیب کنیم: $\underbrace{a\ast a\ast\cdots\ast a}_{n}$ (بدون پرانتز، چون طبق گزاره‌ی ۱.۱ پرانتز مهم نیست). اگر عمل را با $\cdot$ بنویسیم اسمش <b>توان $n$ام</b> است و می‌نویسیم $a^n$؛ اگر با $+$ بنویسیم اسمش <b>مضرب $n$ام</b> است و می‌نویسیم $na$.</p>
+
+<div class="box thm"><div class="bt">🏛 گزاره‌ی ۱.۲ (قانون‌های توان)</div>
+<p>فرض کنید $(S,\cdot)$ شرکت‌پذیر، $a\in S$ و $m,n$ عدد طبیعی باشند. آنگاه</p>
+$$1)\ \ a^m a^n=a^{m+n},\qquad 2)\ \ (a^m)^n=a^{mn}.$$
+<p>در نماد جمعی: $ma+na=(m+n)a$ و $n(ma)=(nm)a$.</p>
+</div>
+<details class="proof"><summary>اثبات</summary><div class="inner">
+<p>(۱) طبق گزاره‌ی ۱.۱ پرانتزها را می‌شود برداشت:</p>
+$$a^m a^n=(\underbrace{a\cdots a}_{m})(\underbrace{a\cdots a}_{n})=\underbrace{a\cdots a}_{m+n}=a^{m+n}.$$
+<p>(۲) $(a^m)^n$ یعنی $n$ تا بلوک که هر کدام $m$ تا $a$ است. باز طبق گزاره‌ی ۱.۱:</p>
+$$(a^m)^n=\underbrace{(\underbrace{a\cdots a}_{m})\cdots(\underbrace{a\cdots a}_{m})}_{n}=\underbrace{a\cdots a}_{mn}=a^{mn}.$$
+<span class="qed">∎</span>
+</div></details>
+<div class="box warn"><div class="bt">⚠️ توجه</div>
+<p>قانون $(ab)^n=a^nb^n$ در این فهرست <b>نیست</b>! برای آن جابه‌جایی هم لازم است: $(ab)^2=abab$ و برای رسیدن به $aabb$ باید $ba=ab$ باشد. توان‌های منفی ($a^{-1}$ و…) هم فعلاً تعریف نشده‌اند؛ آن‌ها به وارون نیاز دارند (جلسه‌ی ۳).</p>
+</div>
+</section>
+
+<!-- ===================== 6. جابه‌جایی ===================== -->
+<section id="s6"><h2><span class="num">۶</span> جابه‌جایی: «ترتیب مهم نیست»</h2>
+<div class="box def"><div class="bt">📘 تعریف (جابه‌جایی)</div>
+<p>عمل $\ast$ روی $S$ را <b>جابه‌جایی</b> می‌نامند هرگاه به‌ازای هر $a,b\in S$: $a\ast b=b\ast a$.</p>
+</div>
+<div class="box ex"><div class="bt">✏️ مثال و نامثال</div>
+<ul>
+<li>جمع و ضرب روی $\mathbb{R}$ جابه‌جایی‌اند. $a+b-8ab$ هم (چون فرمولش نسبت به $a,b$ متقارن است).</li>
+<li>تفاضل جابه‌جایی نیست: $1-2=-1$ ولی $2-1=1$.</li>
+<li>$a\ast b=b$ جابه‌جایی نیست (اگر $S$ دست‌کم دو عضو $p\neq q$ داشته باشد): $p\ast q=q$ ولی $q\ast p=p$.</li>
+<li>در جدول کیلی: جابه‌جایی یعنی جدول نسبت به قطر اصلی <b>قرینه</b> است.</li>
+</ul>
+</div>
+<div class="box idea"><div class="bt">🤔 دو ویژگی مستقل‌اند</div>
+<p>شرکت‌پذیری و جابه‌جایی ربطی به هم ندارند: تفاضل هیچ‌کدام را ندارد؛ $a\ast b=b$ شرکت‌پذیر است ولی جابه‌جایی نه؛ و میانگین $\tfrac{a+b}{2}$ جابه‌جایی است ولی شرکت‌پذیر نه.</p>
+</div>
+
+<div class="box thm"><div class="bt">🏛 گزاره‌ی ۱.۳ (جابه‌جایی تعمیم‌یافته)</div>
+<p>اگر $\ast$ روی $S$ شرکت‌پذیر و جابه‌جایی باشد، $a_1,\dots,a_n\in S$ و $i_1,\dots,i_n$ یک جایگشت (بازچینی) از $1,\dots,n$ باشد، آنگاه</p>
+$$a_1\ast\cdots\ast a_n=a_{i_1}\ast\cdots\ast a_{i_n}.$$
+<p>یعنی در چنین ساختاری هم پرانتز مهم نیست و هم ترتیب. (کتاب اثبات را به تمرین ۸ واگذار کرده؛ اثبات کامل در بخش تمرین‌ها آمده.)</p>
+</div>
+</section>
+
+<!-- ===================== 7. عضو خنثی ===================== -->
+<section id="s7"><h2><span class="num">۷</span> عضو خنثی: دکمه‌ی «هیچ کاری نکن»</h2>
+<div class="box def"><div class="bt">📘 تعریف (خنثی چپ و راست)</div>
+<p>در ساختار جبری $(S,\ast)$، عضو $e\in S$ یک <b>عضو خنثی چپ</b> است هرگاه به‌ازای هر $a\in S$: $e\ast a=a$. عضو $f\in S$ یک <b>عضو خنثی راست</b> است هرگاه به‌ازای هر $a\in S$: $a\ast f=a$.</p>
+</div>
+<div class="box idea"><div class="bt">🤔 یعنی چه؟</div>
+<p>خنثی چپ: اگر از <b>سمت چپ</b> با هر چیزی ترکیبش کنی، آن چیز دست‌نخورده می‌ماند. «به‌ازای هر» خیلی مهم است: $e$ باید برای <b>همه‌ی</b> اعضا کار کند، نه فقط برای یکی. مثلاً در $(\mathbb{R},\cdot)$ داریم $0\cdot 0=0$ ولی $0$ خنثی نیست، چون $0\cdot 5\ne5$.</p>
+</div>
+<div class="box ex"><div class="bt">✏️ ممکن است نباشد، یکی باشد یا خیلی باشد!</div>
+<ul>
+<li>اعداد طبیعی زوج $E$ با ضرب معمولی: <b>هیچ</b> خنثی چپی ندارد (برای $e\cdot a=a$ باید $e=1$ باشد که زوج نیست).</li>
+<li>$(\mathbb{Z},\cdot)$: <b>دقیقاً یک</b> خنثی چپ دارد: $1$. (اگر $e\cdot a=a$ برای همه‌ی $a$، با $a=1$ داریم $e=1$.)</li>
+<li>$a\ast b=b$ روی مجموعه‌ای با بیش از یک عضو: <b>هر</b> عضو خنثی چپ است، چون $e\ast a=a$ همیشه درست است! ولی خنثی راست ندارد: $a\ast f=f\neq a$ وقتی $a\neq f$.</li>
+<li>$(\mathbb{Q}^{+},\div)$: $1$ خنثی راست است ($a\div1=a$) ولی خنثی چپ نیست ($1\div2\neq2$).</li>
+</ul>
+</div>
+
+<div class="box thm"><div class="bt">🏛 گزاره‌ی ۱.۴</div>
+<p>اگر در ساختار جبری $(S,\ast)$، $e$ یک خنثی چپ و $f$ یک خنثی راست باشد، آنگاه $e=f$.</p>
+</div>
+<details class="proof"><summary>اثبات</summary><div class="inner">
+<p>عبارت $e\ast f$ را به دو روش حساب می‌کنیم:</p>
+$$e\overset{(1)}{=}e\ast f\overset{(2)}{=}f$$
+<p>(۱) چون $f$ خنثی راست است، $e\ast f=e$ (در تعریف خنثی راست، $a$ را $e$ بگیر). (۲) چون $e$ خنثی چپ است، $e\ast f=f$ (در تعریف خنثی چپ، $a$ را $f$ بگیر). پس $e=f$. <span class="qed">∎</span></p>
+</div></details>
+
+<figure class="fig">
+<svg viewBox="0 0 360 150" width="100%" role="img" aria-label="ترفند e∗f">
+  <defs><marker id="m3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--rose)"/></marker>
+  <marker id="m4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--sky)"/></marker></defs>
+  <rect x="130" y="55" width="100" height="40" rx="20" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+  <text x="180" y="81" text-anchor="middle" font-size="18" fill="var(--ink)" font-style="italic" direction="ltr">e ∗ f</text>
+  <circle cx="45" cy="75" r="24" fill="var(--sky-soft)" stroke="var(--sky)" stroke-width="2"/><text x="45" y="81" text-anchor="middle" font-size="18" font-style="italic" fill="var(--ink)">e</text>
+  <circle cx="315" cy="75" r="24" fill="var(--rose-soft)" stroke="var(--rose)" stroke-width="2"/><text x="315" y="81" text-anchor="middle" font-size="18" font-style="italic" fill="var(--ink)">f</text>
+  <line x1="128" y1="75" x2="72" y2="75" stroke="var(--sky)" stroke-width="2.5" marker-end="url(#m4)"/>
+  <line x1="232" y1="75" x2="288" y2="75" stroke="var(--rose)" stroke-width="2.5" marker-end="url(#m3)"/>
+  <text x="100" y="40" text-anchor="middle" font-size="11" fill="var(--sky)">f خنثی راست است</text>
+  <text x="260" y="40" text-anchor="middle" font-size="11" fill="var(--rose)">e خنثی چپ است</text>
+  <text x="180" y="132" text-anchor="middle" font-size="13" fill="var(--ink-2)">یک عبارت، دو نتیجه‌ی ممکن ← پس این دو برابرند</text>
+</svg>
+<figcaption>ترفند «یک چیز را دو جور حساب کن»: $e\ast f$ هم $e$ است و هم $f$. این ترفند در کل جبر بارها تکرار می‌شود.</figcaption>
+</figure>
+
+<p>پس اگر ساختاری هم خنثی چپ داشته باشد هم خنثی راست، این دو یکی‌اند و خنثی چپ یا راستِ دیگری وجود ندارد. این عضو را عضو خنثی می‌نامیم:</p>
+<div class="box def"><div class="bt">📘 تعریف (عضو خنثی)</div>
+<p>عضو $e\in S$ یک <b>عضو خنثی</b> (همانی) $(S,\ast)$ است هرگاه به‌ازای هر $a\in S$: $e\ast a=a\ast e=a$.</p>
+</div>
+<div class="box thm"><div class="bt">🏛 گزاره‌ی ۱.۵ (یکتایی عضو خنثی)</div>
+<p>اگر ساختار جبری $(S,\ast)$ عضو خنثی داشته باشد، این عضو خنثی منحصربه‌فرد است.</p>
+</div>
+<details class="proof"><summary>اثبات</summary><div class="inner">
+<p>فرض کنید $e$ و $e'$ هر دو عضو خنثی باشند. آنگاه $e$ به‌خصوص خنثی چپ است و $e'$ به‌خصوص خنثی راست. طبق گزاره‌ی ۱.۴، $e=e'$. (مستقیم: $e=e\ast e'=e'$.) <span class="qed">∎</span></p>
+</div></details>
+<p>در نماد ضربی عضو خنثی را با $1$ و در نماد جمعی با $0$ نشان می‌دهیم (حتی اگر عدد ۱ یا ۰ معمولی نباشد).</p>
+</section>
+
+<!-- ===================== 8. وارون ===================== -->
+<section id="s8"><h2><span class="num">۸</span> وارون: دکمه‌ی «برگرد»</h2>
+<div class="box def"><div class="bt">📘 تعریف (وارون چپ و راست)</div>
+<p>فرض کنید $(S,\ast)$ یک خنثی چپ یکتا، یا یک خنثی راست یکتا، یا یک عضو خنثی مثل $e$ داشته باشد. می‌گوییم $a\in S$ <b>وارون چپ</b> دارد هرگاه $b\in S$ باشد که $b\ast a=e$؛ و <b>وارون راست</b> دارد هرگاه $c\in S$ باشد که $a\ast c=e$.</p>
+</div>
+<div class="box idea"><div class="bt">🤔 یعنی چه؟</div>
+<p>وارون چپِ $a$ چیزی است که اگر <b>قبل از</b> $a$ بگذاری (سمت چپش)، حاصل «هیچ کاری نکن» شود. وارون یعنی «کار $a$ را خنثی کن». برخلاف عضو خنثی، وارون <b>برای هر عضو جداگانه</b> است: هر $a$ وارون خودش را دارد.</p>
+</div>
+<div class="box ex"><div class="bt">✏️ مثال کتاب: $(\mathbb{Q}^{+},\div)$</div>
+<p>این ساختار خنثی راست یکتای $1$ دارد. چون $a\div a=1$، خود $a$ هم وارون چپ $a$ است (با $b=a$: $b\div a=1$) و هم وارون راستش (با $c=a$: $a\div c=1$).</p>
+</div>
+
+<div class="box thm"><div class="bt">🏛 گزاره‌ی ۱.۶</div>
+<p>فرض کنید $(S,\ast)$ عضو خنثی $e$ دارد و $\ast$ شرکت‌پذیر است. اگر $a\in S$ وارون چپی مثل $b$ و وارون راستی مثل $c$ داشته باشد، آنگاه $b=c$.</p>
+</div>
+<details class="proof"><summary>اثبات</summary><div class="inner">
+<p>داریم $b\ast a=e$ و $a\ast c=e$. عبارت $b\ast a\ast c$ را به دو روش پرانتزگذاری می‌کنیم:</p>
+$$b=b\ast e=b\ast(a\ast c)=(b\ast a)\ast c=e\ast c=c.$$
+<p>دلیل هر تساوی به ترتیب: $e$ خنثی است؛ $a\ast c=e$؛ شرکت‌پذیری؛ $b\ast a=e$؛ $e$ خنثی است. <span class="qed">∎</span></p>
+</div></details>
+
+<figure class="fig">
+<svg viewBox="0 0 360 170" width="100%" role="img" aria-label="b ∗ a ∗ c">
+  <g font-size="20" font-style="italic" text-anchor="middle" fill="var(--ink)">
+    <rect x="70" y="60" width="50" height="44" rx="10" fill="var(--sky-soft)" stroke="var(--sky)" stroke-width="2"/><text x="95" y="89">b</text>
+    <rect x="155" y="60" width="50" height="44" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/><text x="180" y="89">a</text>
+    <rect x="240" y="60" width="50" height="44" rx="10" fill="var(--rose-soft)" stroke="var(--rose)" stroke-width="2"/><text x="265" y="89">c</text>
+  </g>
+  <text x="137" y="88" text-anchor="middle" font-size="16" fill="var(--ink-2)">∗</text><text x="222" y="88" text-anchor="middle" font-size="16" fill="var(--ink-2)">∗</text>
+  <path d="M70,55 Q137,10 205,55" fill="none" stroke="var(--sky)" stroke-width="2"/><text x="137" y="25" text-anchor="middle" font-size="13" fill="var(--sky)" direction="ltr">b ∗ a = e</text>
+  <path d="M155,110 Q222,155 290,110" fill="none" stroke="var(--rose)" stroke-width="2"/><text x="222" y="150" text-anchor="middle" font-size="13" fill="var(--rose)" direction="ltr">a ∗ c = e</text>
+</svg>
+<figcaption>اگر $b\ast a$ را اول بگیری، $b\ast a\ast c=e\ast c=c$؛ اگر $a\ast c$ را اول بگیری، همان عبارت $b\ast e=b$ است. شرکت‌پذیری می‌گوید این دو یکی‌اند.</figcaption>
+</figure>
+
+<div class="box def"><div class="bt">📘 تعریف (وارون‌پذیر)</div>
+<p>فرض کنید $(S,\ast)$ عضو خنثی $e$ دارد. $a\in S$ <b>وارون‌پذیر</b> است (وارون دارد) هرگاه $b\in S$ باشد که $b\ast a=a\ast b=e$. چنین $b$ را <b>وارون</b> $a$ می‌نامند.</p>
+</div>
+<div class="box thm"><div class="bt">🏛 گزاره‌ی ۱.۷ (یکتایی وارون)</div>
+<p>اگر $(S,\ast)$ عضو خنثی داشته باشد و $\ast$ شرکت‌پذیر باشد، وارون هر عضو (در صورت وجود) منحصربه‌فرد است.</p>
+</div>
+<details class="proof"><summary>اثبات</summary><div class="inner">
+<p>فرض کنید $b$ و $b'$ هر دو وارون $a$ باشند. آنگاه $b$ به‌خصوص وارون چپ $a$ و $b'$ به‌خصوص وارون راست $a$ است. طبق گزاره‌ی ۱.۶، $b=b'$. <span class="qed">∎</span></p>
+</div></details>
+<p><b>نمادگذاری:</b> در نماد ضربی وارون یکتای $a$ را با $a^{-1}$ نشان می‌دهیم؛ در نماد جمعی با $-a$ و اسمش را <b>قرینه</b> می‌گذاریم. همچنین $a-b$ یعنی $a+(-b)$.</p>
+<div class="box warn"><div class="bt">⚠️ شرکت‌پذیری را فراموش نکن</div>
+<p>گزاره‌های ۱.۶ و ۱.۷ بدون شرکت‌پذیری درست نیستند. در اثبات دقیقاً یک بار از شرکت‌پذیری استفاده شد. هر جا در امتحان «یکتایی وارون» را به کار می‌بری، مطمئن شو عمل شرکت‌پذیر است.</p>
+</div>
+</section>
+
+<!-- ===================== 9. گروه ===================== -->
+<section id="s9"><h2><span class="num">۹</span> نیم‌گروه، تکوار، گروه و گروه آبلی</h2>
+<p>حالا همه‌ی قطعه‌ها را داریم و می‌توانیم ساختارها را بر اساس «چقدر خوش‌رفتارند» طبقه‌بندی کنیم:</p>
+<div class="box def"><div class="bt">📘 تعریف (نیم‌گروه، تکوار، گروه)</div>
+<ul>
+<li>ساختار جبری $(S,\ast)$ یک <b>نیم‌گروه</b> است هرگاه $\ast$ شرکت‌پذیر باشد.</li>
+<li>نیم‌گروه $(S,\ast)$ یک <b>تکوار</b> (تکواره، monoid) است هرگاه عضو خنثی داشته باشد.</li>
+<li>تکوار $(S,\ast)$ یک <b>گروه</b> است هرگاه <b>هر</b> عضو $S$ وارون‌پذیر باشد.</li>
+</ul>
+<p>اگر $S$ متناهی باشد، نیم‌گروه (تکوار، گروه) <b>متناهی</b> و در غیر این صورت <b>نامتناهی</b> است. تعداد اعضای $S$ را <b>مرتبه</b>‌ی آن می‌نامیم و با $|S|$ نشان می‌دهیم: $|S|<\infty$ یا $|S|=\infty$.</p>
+</div>
+
+<figure class="fig">
+<svg viewBox="0 0 360 300" width="100%" role="img" aria-label="سلسله‌مراتب ساختارها">
+  <rect x="6" y="6" width="348" height="288" rx="22" fill="var(--paper)" stroke="var(--line)" stroke-width="2"/>
+  <rect x="24" y="44" width="312" height="238" rx="20" fill="var(--sky-soft)" stroke="var(--sky)" stroke-width="2"/>
+  <rect x="42" y="84" width="276" height="186" rx="18" fill="var(--teal-soft)" stroke="var(--teal)" stroke-width="2"/>
+  <rect x="60" y="124" width="240" height="134" rx="16" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+  <rect x="78" y="166" width="204" height="80" rx="14" fill="var(--amber-soft)" stroke="var(--amber)" stroke-width="2"/>
+  <g font-size="12.5" font-weight="700" text-anchor="middle">
+    <text x="180" y="28" fill="var(--ink-2)">ساختار جبری: فقط یک عمل دوتایی</text>
+    <text x="180" y="66" fill="var(--sky)">نیم‌گروه: + شرکت‌پذیری</text>
+    <text x="180" y="106" fill="var(--teal)">تکوار: + عضو خنثی</text>
+    <text x="180" y="146" fill="var(--accent)">گروه: + هر عضو وارون دارد</text>
+    <text x="180" y="188" fill="var(--amber)">گروه آبلی: + جابه‌جایی</text>
+  </g>
+  <g font-size="11" text-anchor="middle" fill="var(--ink-2)" direction="ltr">
+    <text x="180" y="212">(ℤ,+)  (ℚ∖{0},·)  (P(X),△)</text>
+    <text x="180" y="232">(ℝ,+)  (ℂ∖{0},·)</text>
+  </g>
+  <text x="300" y="66" font-size="10" fill="var(--ink-2)" text-anchor="middle" direction="ltr">(ℕ,+)</text>
+  <text x="290" y="106" font-size="10" fill="var(--ink-2)" text-anchor="middle" direction="ltr">(ℤ,·)</text>
+  <text x="300" y="28" font-size="10" fill="var(--ink-2)" text-anchor="middle" direction="ltr">(ℝ,−)</text>
+</svg>
+<figcaption>هر لایه یک شرط به لایه‌ی بیرونی اضافه می‌کند. مثال‌های کوچک کنار هر لایه، در آن لایه هستند ولی در لایه‌ی داخلی‌تر نه.</figcaption>
+</figure>
+
+<div class="box tech"><div class="bt">✍️ تذکر نمادی</div>
+<p>از این به بعد عمل نیم‌گروه/تکوار/گروه را با $\cdot$ نشان می‌دهیم و به جای $a\cdot b$ می‌نویسیم $ab$، مگر خلافش گفته شود. گروه‌ها را معمولاً با $G,H,K,\dots$ نام می‌بریم.</p>
+</div>
+
+<div class="box def"><div class="bt">📘 تعریف گروه (به‌صورت مبسوط)</div>
+<p>ساختار جبری $(G,\cdot)$ یک <b>گروه</b> است هرگاه:</p>
+<ol>
+<li><b>شرکت‌پذیری:</b> به‌ازای هر $a,b,c\in G$: $(ab)c=a(bc)$.</li>
+<li><b>عضو خنثی:</b> عضو $1\in G$ موجود باشد که به‌ازای هر $a\in G$: $a1=1a=a$.</li>
+<li><b>وارون:</b> به‌ازای هر $a\in G$ عضو $a^{-1}\in G$ موجود باشد که $aa^{-1}=a^{-1}a=1$.</li>
+</ol>
+<p>(و البته پیش از همه، $\cdot$ باید یک <b>عمل دوتایی</b> روی $G$ باشد: بسته بودن!) طبق گزاره‌ی ۱.۵ عضو خنثی یکتاست و طبق گزاره‌ی ۱.۷ وارون هر عضو یکتاست.</p>
+</div>
+
+<div class="box def"><div class="bt">📘 تعریف (گروه آبلی)</div>
+<p>گروه $G$ را <b>آبلی</b> (جابه‌جایی) می‌نامند هرگاه به‌ازای هر $a,b\in G$: $ab=ba$. گروهی که آبلی نباشد <b>ناآبلی</b> است. (به افتخار ریاضی‌دان نروژی، نیلس هنریک آبل.)</p>
+</div>
+
+<div class="box ex"><div class="bt">✏️ مثال ۱.۱ (مثال پایانی فصل)</div>
+<p>$(\mathbb{C},+)$، $(\mathbb{C}\setminus\{0\},\cdot)$، $(\mathbb{R},+)$، $(\mathbb{R}\setminus\{0\},\cdot)$، $(\mathbb{Q},+)$، $(\mathbb{Q}\setminus\{0\},\cdot)$ و $(\mathbb{Z},+)$ همگی <b>گروه آبلی نامتناهی</b>‌اند. کتاب برای راحتی آن‌ها را «گروه $\mathbb{C}$»، «گروه $\mathbb{C}\setminus\{0\}$» و… می‌نامد.</p>
+<p>اما $(\mathbb{C},\cdot)$، $(\mathbb{R},\cdot)$، $(\mathbb{Q},\cdot)$ و $(\mathbb{Z},\cdot)$ گروه نیستند، چون $0$ وارون ندارد ($0\cdot x=0\neq1$). حتی $(\mathbb{Z}\setminus\{0\},\cdot)$ گروه نیست، چون مثلاً $2$ وارون ندارد ($\tfrac12\notin\mathbb{Z}$). این پنج ساختار همگی <b>تکوار</b> هستند (عضو خنثی $1$).</p>
+<p>$(\mathbb{N},+)$ (با $\mathbb{N}=\{1,2,3,\dots\}$) نه گروه است نه تکوار (عضو خنثی‌ای ندارد چون $0\notin\mathbb{N}$)، ولی نیم‌گروه است. $(\mathbb{N},\cdot)$ و $(\mathbb{N}\setminus\{0\},\cdot)$ گروه نیستند ولی تکوارند.</p>
+</div>
+
+<div class="tablewrap"><table>
+<tr><th>ساختار</th><th>شرکت‌پذیر</th><th>خنثی</th><th>همه وارون‌پذیر</th><th>جابه‌جایی</th><th>نتیجه</th></tr>
+<tr><td>$(\mathbb{Z},+)$</td><td>✓</td><td>$0$</td><td>✓ ($-a$)</td><td>✓</td><td>گروه آبلی</td></tr>
+<tr><td>$(\mathbb{Q}\setminus\{0\},\cdot)$</td><td>✓</td><td>$1$</td><td>✓ ($\tfrac1a$)</td><td>✓</td><td>گروه آبلی</td></tr>
+<tr><td>$(\mathbb{Z},\cdot)$</td><td>✓</td><td>$1$</td><td>✗ (مثلاً $2$)</td><td>✓</td><td>تکوار</td></tr>
+<tr><td>$(\mathbb{N},+)$</td><td>✓</td><td>✗</td><td>—</td><td>✓</td><td>نیم‌گروه</td></tr>
+<tr><td>$(\mathbb{R},-)$</td><td>✗</td><td>✗</td><td>—</td><td>✗</td><td>فقط ساختار جبری</td></tr>
+<tr><td>$(\mathbb{R},a+b-8ab)$</td><td>✓</td><td>$0$</td><td>✗ ($\tfrac18$)</td><td>✓</td><td>تکوار</td></tr>
+</table></div>
+<p>حالا به آزمایشگاه بخش ۳ برگرد و عمل‌های مختلف را امتحان کن؛ برای هر کدام گزارش می‌دهد در کدام لایه‌ی شکل بالا است. مثلاً «جمع به پیمانه‌ی $n$» همیشه گروه آبلی است ولی «ضرب به پیمانه‌ی $n$» فقط تکوار (چون $0$ وارون ندارد). این‌ها را جلسه‌ی بعد مفصل می‌بینیم.</p>
+</section>
+
+<!-- ===================== 10. جعبه‌ابزار ===================== -->
+<section id="s10"><h2><span class="num">۱۰</span> جعبه‌ابزار اثبات</h2>
+
+<div class="box tech"><div class="bt">🧰 دستورالعمل ۱: «ثابت کنید $\ast$ یک عمل دوتایی روی $S$ است»</div>
+<ol>
+<li>«فرض کنید $a,b\in S$ دلخواه باشند.»</li>
+<li>نشان بده فرمول $a\ast b$ تعریف شده و یکتاست (مخرج صفر نمی‌شود و…).</li>
+<li>نشان بده $a\ast b\in S$ (بسته بودن). مثلاً برای اعداد زوج: «$a=2k$ و $b=2l$، پس $a\ast b=2(\dots)$ زوج است.»</li>
+<li>«پس $\ast$ تابعی از $S\times S$ به $S$ و در نتیجه یک عمل دوتایی روی $S$ است.»</li>
+</ol>
+</div>
+
+<div class="box tech"><div class="bt">🧰 دستورالعمل ۲: «آیا نیم‌گروه / تکوار / گروه است؟»</div>
+<ol>
+<li><b>بسته بودن</b> (دستورالعمل ۱).</li>
+<li><b>شرکت‌پذیری:</b> $(a\ast b)\ast c$ و $a\ast(b\ast c)$ را جداگانه <b>تا آخر باز کن</b> و ببین عبارت‌ها یکی‌اند. اگر نه، با عدد مثال نقض بده.</li>
+<li><b>خنثی:</b> معادله‌ی $a\ast e=a$ را برای $e$ حل کن («به‌ازای هر $a$»)؛ بعد $e\ast a=a$ را هم چک کن و حتماً بررسی کن $e\in S$.</li>
+<li><b>وارون:</b> برای $a$ دلخواه، $a\ast b=e$ را برای $b$ حل کن؛ چک کن $b\in S$ و $b\ast a=e$. اگر برای حتی یک عضو جواب نبود، گروه نیست؛ آن عضو را نام ببر.</li>
+<li>نتیجه را با یک جمله‌ی روشن بنویس: «پس $(S,\ast)$ تکوار است ولی گروه نیست، زیرا…».</li>
+</ol>
+<p><b>جمله‌ی شروع:</b> «برای اینکه $(S,\ast)$ گروه باشد، باید بسته، شرکت‌پذیر، دارای عضو خنثی و دارای وارون برای هر عضو باشد. این‌ها را یکی‌یکی بررسی می‌کنیم.»</p>
+</div>
+
+<div class="box tech"><div class="bt">🧰 دستورالعمل ۳: یکتایی</div>
+<p>«فرض کنید $x$ و $x'$ هر دو … باشند. نشان می‌دهیم $x=x'$.» بعد یک عبارت بساز که هم $x$ باشد هم $x'$ (مثل $e\ast e'$ یا $b\ast a\ast c$).</p>
+</div>
+
+<div class="box tech"><div class="bt">🧰 دستورالعمل ۴: اتحادهای مجرد (از قانون‌ها نتیجه بگیر)</div>
+<ol>
+<li>قانون داده‌شده را با <b>حروف تازه</b> بنویس: «به‌ازای هر $x,y$: $(x\ast y)\ast x=y$». حالا $x$ و $y$ را هر چیزی می‌شود گذاشت: عضو خنثی، خود $a$، یا یک ترکیب مثل $b\ast a$.</li>
+<li>از هدف شروع کن و بپرس: «کدام جای‌گذاری، سمت چپ یا راست قانون را شبیه هدف من می‌کند؟»</li>
+<li>هر تساوی را با برچسب بنویس: «(طبق قانون ۲ با $x=a\ast b$ و $y=a$)».</li>
+<li>برای «لزومی ندارد…» یک <b>مثال مشخص</b> بساز که همه‌ی فرض‌ها را دارد ولی حکم را نه.</li>
+</ol>
+</div>
+
+<div class="box tech"><div class="bt">🧰 دستورالعمل ۵: استقرا روی تعداد عضوها</div>
+<p>«حکم را با استقرا روی $n$ ثابت می‌کنیم. برای $n=1$ (و ۲) بدیهی است. فرض کنید حکم برای هر تعداد کمتر از $n$ درست باشد…» سپس عبارت $n$تایی را به دو تکه‌ی کوچک‌تر بشکن و فرض استقرا را روی هر تکه اعمال کن (مثل اثبات گزاره‌ی ۱.۱).</p>
+</div>
+</section>
+
+<!-- ===================== 11. مسئله‌های حل‌شده ===================== -->
+<section id="s11"><h2><span class="num">۱۱</span> مسئله‌های حل‌شده</h2>
+
+<div class="problem"><div class="pt">مسئله ۱ <span class="lvl">ساده</span></div>
+<p>(مثال آغاز فصل) روی $\mathbb{R}$ تعریف کنید $a\ast b=a+b-8ab$. آیا $(\mathbb{R},\ast)$ نیم‌گروه، تکوار یا گروه است؟</p>
+<p class="hint">💡 ایده: اتحاد $1-8(a\ast b)=(1-8a)(1-8b)$ همه‌چیز را لو می‌دهد؛ ولی راه مستقیم را هم بنویس.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step"><b>عمل دوتایی:</b> برای $a,b\in\mathbb{R}$، $a+b-8ab$ یک عدد حقیقی یکتاست؛ پس $\ast$ عمل دوتایی روی $\mathbb{R}$ است.</div>
+<div class="step"><b>شرکت‌پذیری:</b>
+$$(a\ast b)\ast c=(a+b-8ab)+c-8(a+b-8ab)c=a+b+c-8ab-8ac-8bc+64abc.$$
+$$a\ast(b\ast c)=a+(b+c-8bc)-8a(b+c-8bc)=a+b+c-8ab-8ac-8bc+64abc.$$
+دو عبارت یکی‌اند؛ پس $\ast$ شرکت‌پذیر و $(\mathbb{R},\ast)$ نیم‌گروه است.</div>
+<div class="step"><b>عضو خنثی:</b> $a\ast0=a+0-0=a$ و $0\ast a=a$ به‌ازای هر $a$. پس $0$ عضو خنثی است و $(\mathbb{R},\ast)$ تکوار است.</div>
+<div class="step"><b>وارون:</b> برای $a$ دنبال $b$ با $a+b-8ab=0$ هستیم، یعنی $b(1-8a)=-a$. اگر $a\neq\tfrac18$: $b=\dfrac{a}{8a-1}$ و چون عمل جابه‌جایی است $b\ast a=0$ هم برقرار است.</div>
+<div class="step"><b>عضو بی‌وارون:</b> برای $a=\tfrac18$: $\tfrac18\ast b=\tfrac18+b-b=\tfrac18\neq0$ به‌ازای هر $b$. پس $\tfrac18$ وارون ندارد.</div>
+<div class="step"><b>نتیجه:</b> $(\mathbb{R},\ast)$ یک تکوار جابه‌جایی است ولی گروه نیست. (بیشتر بدانیم: چون $1-8(a\ast b)=(1-8a)(1-8b)$، اگر $a,b\neq\tfrac18$ آنگاه $a\ast b\neq\tfrac18$؛ پس $(\mathbb{R}\setminus\{\tfrac18\},\ast)$ یک گروه آبلی است.)</div>
+</div></div></details>
+</div>
+
+<div class="problem"><div class="pt">مسئله ۲ <span class="lvl">ساده</span> (تمرین ۱ کتاب)</div>
+<p>فرض کنید $S$ مجموعه‌ای $n$عضوی باشد. روی $S$ چند عمل دوتایی می‌توان تعریف کرد؟ چندتا از آن‌ها جابه‌جایی‌اند؟</p>
+<p class="hint">💡 ایده: عمل دوتایی = پر کردن جدول کیلی. هر خانه را مستقل پر می‌کنیم.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step">یک عمل دوتایی تابعی از $S\times S$ به $S$ است. $|S\times S|=n^2$، یعنی جدول کیلی $n^2$ خانه دارد.</div>
+<div class="step">هر خانه را می‌شود با هر یک از $n$ عضو $S$ پر کرد و انتخاب‌ها مستقل‌اند (هر پرکردن یک تابع متفاوت است). طبق اصل ضرب، تعداد عمل‌ها $\underbrace{n\cdot n\cdots n}_{n^2}=n^{n^2}$ است.</div>
+<div class="step">عمل جابه‌جایی یعنی خانه‌ی $(a,b)$ با خانه‌ی $(b,a)$ برابر باشد؛ پس کافی است خانه‌های روی قطر و <b>بالای</b> قطر را آزادانه پر کنیم و پایین قطر خودبه‌خود تعیین می‌شود.</div>
+<div class="step">تعداد خانه‌های قطر $n$ و بالای قطر $\binom n2=\tfrac{n(n-1)}{2}$ است؛ جمعاً $n+\tfrac{n(n-1)}2=\tfrac{n(n+1)}2$ خانه‌ی آزاد.</div>
+<div class="step"><b>جواب:</b> $n^{n^2}$ عمل دوتایی، که $n^{n(n+1)/2}$ تای آن‌ها جابه‌جایی‌اند. مثلاً برای $n=2$: $2^4=16$ عمل که $2^3=8$ تایشان جابه‌جایی‌اند.</div>
+</div></div></details>
+</div>
+
+<div class="problem"><div class="pt">مسئله ۳ <span class="lvl">ساده</span> (تمرین ۲ کتاب)</div>
+<p>$E$ مجموعه‌ی اعداد صحیح زوج است و $a\ast b=a+b+4$. ثابت کنید $\ast$ عمل دوتایی روی $E$ است. آیا $(E,\ast)$ نیم‌گروه (تکوار، گروه) است؟</p>
+<p class="hint">💡 ایده: این همان جمع است که «۴ واحد جابه‌جا شده»؛ عضو خنثی دیگر ۰ نیست.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step"><b>عمل دوتایی:</b> فرض کنید $a,b\in E$؛ پس $a=2k$ و $b=2l$ با $k,l\in\mathbb{Z}$. آنگاه $a\ast b=2k+2l+4=2(k+l+2)$ زوج است، یعنی $a\ast b\in E$. مقدار هم یکتاست. پس $\ast:E\times E\to E$ عمل دوتایی است.</div>
+<div class="step"><b>شرکت‌پذیری:</b> $(a\ast b)\ast c=(a+b+4)+c+4=a+b+c+8$ و $a\ast(b\ast c)=a+(b+c+4)+4=a+b+c+8$. برابرند؛ پس نیم‌گروه است.</div>
+<div class="step"><b>خنثی:</b> $a\ast e=a\iff a+e+4=a\iff e=-4$. و $-4\in E$ (زوج است). همچنین $(-4)\ast a=a$. پس $-4$ عضو خنثی است و $(E,\ast)$ تکوار است.</div>
+<div class="step"><b>وارون:</b> برای $a\in E$: $a\ast b=-4\iff a+b+4=-4\iff b=-8-a$. چون $a$ زوج است، $-8-a$ هم زوج است، پس $b\in E$؛ و $b\ast a=-4$ هم برقرار است (عمل جابه‌جایی است: $a+b+4=b+a+4$).</div>
+<div class="step"><b>نتیجه:</b> $(E,\ast)$ یک گروه (و حتی گروه آبلی) است با عضو خنثی $-4$ و وارون $a^{-1}=-8-a$. (دقت کن: «وارون» در این گروه $-a$ نیست!)</div>
+</div></div></details>
+</div>
+
+<div class="problem"><div class="pt">مسئله ۴ <span class="lvl">ساده</span> (تمرین ۳ کتاب)</div>
+<p>$\mathbb{Q}^{+}$ اعداد گویای مثبت و $a\ast b=a+b+3ab$. ثابت کنید $\ast$ عمل دوتایی روی $\mathbb{Q}^{+}$ است. آیا $(\mathbb{Q}^{+},\ast)$ نیم‌گروه (تکوار، گروه) است؟</p>
+<p class="hint">💡 ایده: نامزد عضو خنثی را حساب کن؛ بعد ببین در مجموعه هست یا نه.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step"><b>عمل دوتایی:</b> اگر $a,b\in\mathbb{Q}^{+}$، آنگاه $a+b+3ab$ گویاست (جمع و ضرب گویاها گویاست) و مثبت است (جمع سه عدد مثبت). پس $a\ast b\in\mathbb{Q}^{+}$.</div>
+<div class="step"><b>شرکت‌پذیری:</b> $(a\ast b)\ast c=a+b+3ab+c+3(a+b+3ab)c=a+b+c+3ab+3ac+3bc+9abc$. با همین محاسبه $a\ast(b\ast c)=a+b+c+3bc+3ab+3ac+9abc$. برابرند؛ پس <b>نیم‌گروه</b> است (و جابه‌جایی هم هست).</div>
+<div class="step"><b>خنثی؟</b> اگر $e\in\mathbb{Q}^{+}$ خنثی باشد، به‌خصوص برای $a=1$: $1\ast e=1$، یعنی $1+e+3e=1$، پس $e=0\notin\mathbb{Q}^{+}$. تناقض. پس عضو خنثی ندارد.</div>
+<div class="step"><b>نتیجه:</b> $(\mathbb{Q}^{+},\ast)$ نیم‌گروه است ولی تکوار نیست؛ پس گروه هم نیست (گروه باید تکوار باشد). (دقت: روی $\mathbb{Q}$ کامل، $0$ عضو خنثی می‌بود؛ مشکل فقط این است که $0$ مثبت نیست.)</div>
+</div></div></details>
+</div>
+
+<div class="problem"><div class="pt">مسئله ۵ <span class="lvl mid">متوسط</span> (تمرین ۴ کتاب)</div>
+<p>روی $\mathbb{Z}\times\mathbb{Z}$ تعریف کنید $(a,b)\ast(c,d)=(ac,\ bc+d)$. ثابت کنید $\ast$ عمل دوتایی است. آیا $(\mathbb{Z}\times\mathbb{Z},\ast)$ نیم‌گروه (تکوار، گروه) است؟</p>
+<p class="hint">💡 ایده: عضوها زوج‌اند؛ دو مؤلفه را جدا جدا با دقت باز کن. برای خنثی، $(1,0)$ را حدس بزن.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step"><b>عمل دوتایی:</b> اگر $a,b,c,d\in\mathbb{Z}$ آنگاه $ac$ و $bc+d$ صحیح‌اند؛ پس $(ac,bc+d)\in\mathbb{Z}\times\mathbb{Z}$ و یکتاست.</div>
+<div class="step"><b>شرکت‌پذیری:</b>
+$$\big((a,b)\ast(c,d)\big)\ast(e,f)=(ac,\,bc+d)\ast(e,f)=(ace,\,(bc+d)e+f)=(ace,\,bce+de+f).$$
+$$(a,b)\ast\big((c,d)\ast(e,f)\big)=(a,b)\ast(ce,\,de+f)=(ace,\,bce+de+f).$$
+برابرند؛ پس نیم‌گروه است.</div>
+<div class="step"><b>خنثی:</b> $(a,b)\ast(1,0)=(a\cdot1,\ b\cdot1+0)=(a,b)$ و $(1,0)\ast(c,d)=(c,\ 0\cdot c+d)=(c,d)$. پس $(1,0)$ عضو خنثی و ساختار تکوار است.</div>
+<div class="step"><b>وارون؟</b> اگر $(2,0)$ وارون $(c,d)$ داشته باشد: $(2,0)\ast(c,d)=(2c,d)=(1,0)$، پس $2c=1$ که در $\mathbb{Z}$ جواب ندارد. پس $(2,0)$ وارون ندارد و ساختار گروه نیست.</div>
+<div class="step"><b>نتیجه:</b> تکوار است ولی گروه نیست. (اضافه: جابه‌جایی هم نیست: $(2,0)\ast(1,1)=(2,1)$ ولی $(1,1)\ast(2,0)=(2,2)$.)</div>
+</div></div></details>
+</div>
+
+<div class="problem"><div class="pt">مسئله ۶ <span class="lvl mid">متوسط</span> (تمرین ۵ کتاب)</div>
+<p>$X$ یک مجموعه و $\mathcal{P}(X)$ مجموعه‌ی همه‌ی زیرمجموعه‌های $X$ است. تعریف کنید $A\triangle B=(A\setminus B)\cup(B\setminus A)$ (تفاضل متقارن). ثابت کنید $\triangle$ عمل دوتایی روی $\mathcal{P}(X)$ و $(\mathcal{P}(X),\triangle)$ گروه آبلی است.</p>
+<p class="hint">💡 ایده: $x\in A\triangle B$ یعنی $x$ «دقیقاً در یکی» از $A,B$ است؛ یعنی تعداد مجموعه‌هایی که $x$ را دارند <b>فرد</b> است. با زبان زوج/فرد، شرکت‌پذیری ساده می‌شود.</p>
+<figure class="fig">
+<svg viewBox="0 0 300 170" width="300" role="img" aria-label="تفاضل متقارن">
+  <defs><clipPath id="cA"><circle cx="115" cy="85" r="62"/></clipPath><clipPath id="cB"><circle cx="185" cy="85" r="62"/></clipPath></defs>
+  <circle cx="115" cy="85" r="62" fill="var(--accent)" opacity=".55"/>
+  <circle cx="185" cy="85" r="62" fill="var(--teal)" opacity=".55"/>
+  <circle cx="185" cy="85" r="62" fill="var(--paper)" clip-path="url(#cA)"/>
+  <circle cx="115" cy="85" r="62" fill="none" stroke="var(--accent)" stroke-width="2"/>
+  <circle cx="185" cy="85" r="62" fill="none" stroke="var(--teal)" stroke-width="2"/>
+  <text x="85" y="90" font-size="20" font-style="italic" text-anchor="middle" fill="var(--ink)">A</text>
+  <text x="215" y="90" font-size="20" font-style="italic" text-anchor="middle" fill="var(--ink)">B</text>
+  <text x="150" y="163" font-size="12" text-anchor="middle" fill="var(--ink-2)">ناحیه‌ی رنگی = A△B (وسط سفید است)</text>
+</svg>
+<figcaption>$A\triangle B$: عضوهایی که دقیقاً در یکی از دو مجموعه‌اند.</figcaption>
+</figure>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step"><b>عمل دوتایی:</b> اگر $A,B\subseteq X$ آنگاه $A\setminus B$ و $B\setminus A$ زیرمجموعه‌ی $X$اند، پس اجتماعشان هم؛ یعنی $A\triangle B\in\mathcal{P}(X)$. ($\mathcal{P}(X)$ ناتهی است چون $\varnothing\in\mathcal{P}(X)$.)</div>
+<div class="step"><b>زبان زوج و فرد:</b> برای $x\in X$ و مجموعه‌ی $A$ قرار دهید $[x\in A]=1$ اگر $x\in A$ و $0$ اگر نه. طبق تعریف، $x\in A\triangle B$ دقیقاً وقتی $x$ در یکی از $A,B$ باشد و در دیگری نه؛ یعنی
+$$[x\in A\triangle B]\equiv[x\in A]+[x\in B]\pmod 2 .$$</div>
+<div class="step"><b>شرکت‌پذیری:</b> با دو بار استفاده از گام قبل:
+$$[x\in(A\triangle B)\triangle C]\equiv[x\in A]+[x\in B]+[x\in C]\equiv[x\in A\triangle(B\triangle C)]\pmod2.$$
+پس $x$ در $(A\triangle B)\triangle C$ است اگر و تنها اگر در $A\triangle(B\triangle C)$ باشد (هر دو یعنی: $x$ در تعدادی فرد از سه مجموعه است). دو مجموعه‌ای که عضوهای یکسان دارند برابرند.</div>
+<div class="step"><b>جابه‌جایی:</b> $A\triangle B=(A\setminus B)\cup(B\setminus A)=(B\setminus A)\cup(A\setminus B)=B\triangle A$ چون اجتماع جابه‌جایی است.</div>
+<div class="step"><b>خنثی:</b> $A\triangle\varnothing=(A\setminus\varnothing)\cup(\varnothing\setminus A)=A\cup\varnothing=A$ و با جابه‌جایی $\varnothing\triangle A=A$. پس $\varnothing$ عضو خنثی است.</div>
+<div class="step"><b>وارون:</b> $A\triangle A=(A\setminus A)\cup(A\setminus A)=\varnothing$. پس هر $A$ وارون خودش است.</div>
+<div class="step"><b>نتیجه:</b> $(\mathcal{P}(X),\triangle)$ گروه آبلی است، با خنثی $\varnothing$ و $A^{-1}=A$. <span class="qed">∎</span></div>
+</div></div></details>
+<div class="widget" id="w-sd"><div class="wt">🔬 تفاضل متقارن را امتحان کن ($X=\{1,2,3,4\}$)</div>
+<div class="ctl" id="sd-ctl"></div>
+<div class="out" id="sd-out"></div>
+</div>
+</div>
+
+<div class="problem"><div class="pt">مسئله ۷ <span class="lvl mid">متوسط</span> (تمرین ۷ کتاب)</div>
+<p>$(G,\ast)$ یک گروه و $a\in G$ است. عمل دوتایی $\circ$ را روی $G$ طوری تعریف کنید که $(G,\circ)$ گروهی با عضو خنثی $a$ باشد.</p>
+<p class="hint">💡 ایده: می‌خواهیم $a\circ y=y$. اگر بین $x$ و $y$ یک $a^{-1}$ بگذاریم، $a$ با آن خنثی می‌شود: $x\circ y=x\ast a^{-1}\ast y$.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step"><b>تعریف:</b> $x\circ y=x\ast a^{-1}\ast y$ (چون $\ast$ شرکت‌پذیر است پرانتز لازم نیست). چون $G$ تحت $\ast$ بسته است، $x\circ y\in G$؛ پس $\circ$ عمل دوتایی است.</div>
+<div class="step"><b>شرکت‌پذیری:</b> $(x\circ y)\circ z=(x\ast a^{-1}\ast y)\ast a^{-1}\ast z=x\ast a^{-1}\ast y\ast a^{-1}\ast z$ و $x\circ(y\circ z)=x\ast a^{-1}\ast(y\ast a^{-1}\ast z)$ همان عبارت است (گزاره‌ی ۱.۱).</div>
+<div class="step"><b>خنثی:</b> $a\circ y=a\ast a^{-1}\ast y=y$ و $x\circ a=x\ast a^{-1}\ast a=x$. پس $a$ عضو خنثی $(G,\circ)$ است.</div>
+<div class="step"><b>وارون:</b> برای $x\in G$ قرار دهید $\bar x=a\ast x^{-1}\ast a$. آنگاه
+$$x\circ\bar x=x\ast a^{-1}\ast a\ast x^{-1}\ast a=x\ast x^{-1}\ast a=a,$$
+$$\bar x\circ x=a\ast x^{-1}\ast a\ast a^{-1}\ast x=a\ast x^{-1}\ast x=a.$$
+پس هر عضو نسبت به $\circ$ وارون دارد و $(G,\circ)$ گروهی با خنثی $a$ است. <span class="qed">∎</span></div>
+</div></div></details>
+</div>
+
+<div class="problem"><div class="pt">مسئله ۸ <span class="lvl mid">متوسط</span> (تمرین ۹ کتاب)</div>
+<p>در ساختار جبری $(S,\ast)$ به‌ازای هر $a,b$ داریم $(a\ast b)\ast a=b$. ثابت کنید به‌ازای هر $a,b\in S$: $a\ast(b\ast a)=b$.</p>
+<p class="hint">💡 ایده: قانون را با حروف تازه بنویس: $(x\ast y)\ast x=y$. اول ببین $(b\ast a)\ast b$ چه می‌شود؛ بعد خود $b\ast a$ را جای $x$ بگذار.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step">فرض: به‌ازای هر $x,y\in S$: $(x\ast y)\ast x=y$. فرض کنید $a,b\in S$ دلخواه باشند.</div>
+<div class="step">با $x=b$ و $y=a$: $(b\ast a)\ast b=a$. $\quad(\star)$</div>
+<div class="step">حالا با $x=b\ast a$ و $y=b$: $\big((b\ast a)\ast b\big)\ast(b\ast a)=b$.</div>
+<div class="step">طبق $(\star)$ عبارت داخل پرانتز بزرگ همان $a$ است؛ پس $a\ast(b\ast a)=b$. <span class="qed">∎</span></div>
+</div></div></details>
+</div>
+
+<div class="problem"><div class="pt">مسئله ۹ <span class="lvl hard">سخت</span> (تمرین ۱۰ کتاب)</div>
+<p>در $(S,\ast)$ به‌ازای هر $a,b$: (I) $a\ast(a\ast b)=b$ و (II) $(b\ast a)\ast a=b$. ثابت کنید $\ast$ جابه‌جایی است، ولی لزوماً شرکت‌پذیر نیست.</p>
+<p class="hint">💡 ایده: اول ثابت کن $(a\ast b)\ast a=b$؛ بعد با (II) کار تمام است. برای مثال نقض، $a\ast b=-a-b$ روی $\mathbb{Z}$ را امتحان کن.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step">قانون‌ها با حروف تازه: (I) $x\ast(x\ast y)=y$، (II) $(y\ast x)\ast x=y$. فرض کنید $a,b\in S$ دلخواه و $d=(a\ast b)\ast a$.</div>
+<div class="step">(I) با $x=a\ast b$، $y=a$: $(a\ast b)\ast\big((a\ast b)\ast a\big)=a$، یعنی $(a\ast b)\ast d=a$.</div>
+<div class="step">(II) با $y=a\ast b$، $x=d$: $\big((a\ast b)\ast d\big)\ast d=a\ast b$؛ با گام قبل یعنی $a\ast d=a\ast b$.</div>
+<div class="step">با (I): $d=a\ast(a\ast d)=a\ast(a\ast b)=b$. پس $(a\ast b)\ast a=b$. $\quad(\star)$</div>
+<div class="step">(II) با $y=a\ast b$، $x=a$: $\big((a\ast b)\ast a\big)\ast a=a\ast b$. طبق $(\star)$ سمت چپ $b\ast a$ است؛ پس $b\ast a=a\ast b$. جابه‌جایی ثابت شد.</div>
+<div class="step"><b>مثال نقض برای شرکت‌پذیری:</b> روی $\mathbb{Z}$ قرار دهید $a\ast b=-a-b$ (بسته است). (I): $a\ast(a\ast b)=-a-(-a-b)=b$ ✓. (II): $(b\ast a)\ast a=-(-b-a)-a=b$ ✓. ولی $(0\ast0)\ast1=0\ast1=-1$ در حالی که $0\ast(0\ast1)=0\ast(-1)=1$. پس شرکت‌پذیر نیست. <span class="qed">∎</span></div>
+</div></div></details>
+</div>
+
+<div class="problem"><div class="pt">مسئله ۱۰ <span class="lvl hard">سخت</span> (تمرین ۱۴ کتاب: ترفند اکمن–هیلتون)</div>
+<p>روی $S$ دو عمل $\ast$ و $\circ$ داریم؛ $e$ خنثی $(S,\ast)$ و $e'$ خنثی $(S,\circ)$ است و به‌ازای هر $a,b,c,d$:
+$$(a\ast b)\circ(c\ast d)=(a\circ c)\ast(b\circ d).$$
+ثابت کنید $e=e'$، $\ast=\circ$ و هر دو جابه‌جایی‌اند.</p>
+<p class="hint">💡 ایده: قانون را مثل یک جدول ۲×۲ ببین: «اول سطرها با $\ast$ بعد با $\circ$» = «اول ستون‌ها با $\circ$ بعد با $\ast$». حالا چند خانه را با $e$ و $e'$ پر کن.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step"><b>$e=e'$:</b> در قانون قرار دهید $a=e'$، $b=e$، $c=e$، $d=e'$:
+$$(e'\ast e)\circ(e\ast e')=(e'\circ e)\ast(e\circ e').$$
+سمت چپ: $e'\ast e=e'$ و $e\ast e'=e'$ (چون $e$ خنثی $\ast$ است)، پس سمت چپ $e'\circ e'=e'$. سمت راست: $e'\circ e=e$ و $e\circ e'=e$ (چون $e'$ خنثی $\circ$ است)، پس سمت راست $e\ast e=e$. بنابراین $e'=e$.</div>
+<div class="step"><b>$\ast=\circ$:</b> برای $a,b$ دلخواه، با $b\to e$، $c\to e$:
+$$a\circ b=(a\ast e)\circ(e\ast b)=(a\circ e)\ast(e\circ b)=a\ast b,$$
+که در آخر از $e=e'$ (خنثی $\circ$) استفاده شد.</div>
+<div class="step"><b>جابه‌جایی:</b>
+$$a\circ b=(e\ast a)\circ(b\ast e)=(e\circ b)\ast(a\circ e)=b\ast a=b\circ a.$$
+پس $\circ$ (و چون $\ast=\circ$، $\ast$ هم) جابه‌جایی است. <span class="qed">∎</span></div>
+</div></div></details>
+</div>
+</section>
+
+<!-- ===================== 12. دام‌ها ===================== -->
+<section id="s12"><h2><span class="num">۱۲</span> دام‌های رایج</h2>
+<div class="box warn"><div class="bt">⚠️ اشتباه‌هایی که نمره می‌برند</div>
+<ul>
+<li><b>فراموش کردن بسته بودن.</b> قبل از هر چیز ثابت کن $a\ast b\in S$. مسئله‌ی ۴ را ببین: اگر حواست نباشد، «خنثی $=0$» را قبول می‌کنی در حالی که $0\notin\mathbb{Q}^{+}$.</li>
+<li><b>«چک کردن با چند عدد» به جای اثبات.</b> $(1\ast2)\ast3=1\ast(2\ast3)$ ثابت نمی‌کند $\ast$ شرکت‌پذیر است. برای «به‌ازای هر» عبارت کلی بنویس؛ عدد فقط برای <b>رد</b> کردن به کار می‌آید.</li>
+<li><b>خنثی‌ای که فقط برای یک عضو کار می‌کند.</b> عضو خنثی باید برای <b>همه‌ی</b> اعضا کار کند و همان یک $e$ برای همه.</li>
+<li><b>فقط یک طرف را چک کردن.</b> در عمل غیرجابه‌جایی باید هم $e\ast a=a$ و هم $a\ast e=a$ (و هم $ab=e$ و هم $ba=e$ برای وارون) را چک کنی. مثال: در $(\mathbb{Q}^{+},\div)$ عدد $1$ فقط خنثی راست است.</li>
+<li><b>قاطی کردن شرکت‌پذیری و جابه‌جایی.</b> شرکت‌پذیری: پرانتز عوض می‌شود، ترتیب نه. جابه‌جایی: ترتیب عوض می‌شود.</li>
+<li><b>فرض اینکه وارون همیشه $-a$ یا $\tfrac1a$ است.</b> در $(E,a+b+4)$ وارون $a$ برابر $-8-a$ است. وارون همیشه نسبت به عضو خنثیِ <b>همان</b> ساختار تعریف می‌شود.</li>
+<li><b>استفاده از یکتایی وارون بدون شرکت‌پذیری.</b> گزاره‌ی ۱.۷ به شرکت‌پذیری نیاز دارد.</li>
+<li><b>به‌کار بردن $(ab)^n=a^nb^n$ در گروه دلخواه.</b> فقط در گروه آبلی درست است.</li>
+<li><b>جای‌گذاری نادرست در اتحادها.</b> در قانون $(x\ast y)\ast x=y$ هر دو جای $x$ باید با <b>یک چیز</b> پر شود.</li>
+</ul>
+</div>
+</section>
+
+<!-- ===================== 13. تمرین ===================== -->
+<section id="s13"><h2><span class="num">۱۳</span> تمرین تشریحی</h2>
+<p>این‌ها بقیه‌ی تمرین‌های فصل ۱ کتاب است (تمرین‌های ۱، ۲، ۳، ۴، ۵، ۷، ۹، ۱۰ و ۱۴ در بخش مسئله‌های حل‌شده آمدند). اول خودت تلاش کن، بعد راهنما و در آخر راه‌حل کامل را باز کن.</p>
+
+<div class="problem"><div class="pt">تمرین ۶ کتاب <span class="lvl mid">متوسط</span></div>
+<p>$(S,\ast)$ نیم‌گروه است و $T$ مجموعه‌ی عضوهایی از $S$ است که با همه‌ی اعضا جابه‌جا می‌شوند:</p>
+$$T=\{a\in S\mid a\ast x=x\ast a,\ \ \forall x\in S\}.$$
+<p>ثابت کنید اگر $T$ ناتهی باشد، تحدید $\ast$ به $T\times T$ عمل دوتایی روی $T$ است. آیا $(T,\ast)$ نیم‌گروه است؟ اگر $S$ تکوار باشد، $T$ تکوار است؟ اگر $S$ گروه باشد، $T$ گروه است؟</p>
+<details><summary>راهنما</summary><div class="inner"><p>برای $a,b\in T$ عبارت $(a\ast b)\ast x$ را با شرکت‌پذیری و «جابه‌جا شدن $a$ و $b$ با $x$» قدم‌به‌قدم به $x\ast(a\ast b)$ برسان. برای وارون، تساوی $a\ast x=x\ast a$ را از دو طرف در $a^{-1}$ ضرب کن.</p></div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+<p><b>بسته بودن:</b> فرض کنید $a,b\in T$ و $x\in S$ دلخواه. آنگاه
+$$(a\ast b)\ast x=a\ast(b\ast x)=a\ast(x\ast b)=(a\ast x)\ast b=(x\ast a)\ast b=x\ast(a\ast b).$$
+(به ترتیب: شرکت‌پذیری، $b\in T$، شرکت‌پذیری، $a\in T$، شرکت‌پذیری.) پس $a\ast b\in T$ و تحدید $\ast$ عمل دوتایی روی $T$ است.</p>
+<p><b>نیم‌گروه:</b> بله. شرکت‌پذیری برای همه‌ی اعضای $S$ برقرار است، پس به‌خصوص برای اعضای $T$. (حتی جابه‌جایی است، چون اعضای $T$ با همه، از جمله با هم، جابه‌جا می‌شوند.)</p>
+<p><b>تکوار:</b> بله. اگر $e$ خنثی $S$ باشد، $e\ast x=x=x\ast e$ برای هر $x$، پس $e\in T$ (و در این حالت $T$ خودبه‌خود ناتهی است). $e$ برای همه‌ی اعضای $S$، و لذا اعضای $T$، خنثی است.</p>
+<p><b>گروه:</b> بله. اگر $a\in T$، برای $x\in S$ از $a\ast x=x\ast a$ با ضرب $a^{-1}$ از چپ و راست:
+$$a^{-1}\ast(a\ast x)\ast a^{-1}=a^{-1}\ast(x\ast a)\ast a^{-1}\ \Longrightarrow\ x\ast a^{-1}=a^{-1}\ast x.$$
+پس $a^{-1}\in T$ و هر عضو $T$ در $T$ وارون دارد. $(T,\ast)$ گروه (آبلی) است. (این $T$ همان <b>مرکز</b> است که در جلسه‌ی ۴ می‌بینیم.)</p>
+<p><b>چرا شرط «ناتهی»؟</b> در نیم‌گروه $T$ ممکن است تهی باشد: روی $S=\{p,q\}$ با $a\ast b=a$ (شرکت‌پذیر است). اگر $a\in T$ آنگاه برای $x\neq a$: $a\ast x=a$ ولی $x\ast a=x$، پس $T=\varnothing$. <span class="qed">∎</span></p>
+</div></details>
+</div>
+
+<div class="problem"><div class="pt">تمرین ۸ کتاب <span class="lvl mid">متوسط</span></div>
+<p>گزاره‌ی ۱.۳ را ثابت کنید: اگر $\ast$ شرکت‌پذیر و جابه‌جایی باشد و $i_1,\dots,i_n$ جایگشتی از $1,\dots,n$، آنگاه $a_1\ast\cdots\ast a_n=a_{i_1}\ast\cdots\ast a_{i_n}$.</p>
+<details><summary>راهنما</summary><div class="inner"><p>استقرا روی $n$. در سمت راست، $a_n$ را پیدا کن (جایی که $i_k=n$) و با جابه‌جایی آن را به ته ببر؛ بقیه یک جایگشت از $n-1$ عضو است.</p></div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+<p>طبق گزاره‌ی ۱.۱ همه‌ی ضرب‌ها بی‌پرانتز معنی دارند. استقرا روی $n$: برای $n=1$ تنها جایگشت $i_1=1$ است و حکم بدیهی است.</p>
+<p>فرض کنید $n\ge2$ و حکم برای $n-1$ عضو (و هر جایگشت آن‌ها) درست باشد. $k$ را طوری بگیرید که $i_k=n$. قرار دهید $X=a_{i_1}\ast\cdots\ast a_{i_{k-1}}$ و $Y=a_{i_{k+1}}\ast\cdots\ast a_{i_n}$ (اگر $k=1$ یا $k=n$ یکی از این دو وجود ندارد و همان نقش را حذف می‌کنیم). آنگاه</p>
+$$a_{i_1}\ast\cdots\ast a_{i_n}=X\ast a_n\ast Y=X\ast(a_n\ast Y)=X\ast(Y\ast a_n)=(X\ast Y)\ast a_n,$$
+<p>که در آن از جابه‌جایی $a_n\ast Y=Y\ast a_n$ و شرکت‌پذیری استفاده شد. (اگر $k=n$، $Y$ وجود ندارد و از ابتدا $X\ast a_n$ داریم.) اکنون $X\ast Y=a_{i_1}\ast\cdots\ast a_{i_{k-1}}\ast a_{i_{k+1}}\ast\cdots\ast a_{i_n}$ و اندیس‌های آن یک جایگشت از $1,\dots,n-1$ است؛ طبق فرض استقرا $X\ast Y=a_1\ast\cdots\ast a_{n-1}$. پس</p>
+$$a_{i_1}\ast\cdots\ast a_{i_n}=(a_1\ast\cdots\ast a_{n-1})\ast a_n=a_1\ast\cdots\ast a_n.$$
+<p><span class="qed">∎</span></p>
+</div></details>
+</div>
+
+<div class="problem"><div class="pt">تمرین ۱۱ کتاب <span class="lvl mid">متوسط</span></div>
+<p>در $(S,\ast)$ به‌ازای هر $a,b$: $a\ast(b\ast a)=b$. ثابت کنید به‌ازای هر $a,b\in S$ معادله‌های $a\ast x=b$ و $x\ast a=b$ جواب منحصربه‌فرد در $S$ دارند.</p>
+<details><summary>راهنما</summary><div class="inner"><p>قانون: $y\ast(x\ast y)=x$. برای یکتایی: اگر $x\ast a=b$، قانون را با $y=a$ به کار ببر تا $x=a\ast b$ به دست آید. برای وجود، نشان بده $(a\ast b)\ast a=b$؛ از $b\ast(a\ast b)=a$ کمک بگیر.</p></div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+<p>قانون (H): به‌ازای هر $x,y$: $y\ast(x\ast y)=x$. فرض کنید $a,b\in S$ دلخواه باشند.</p>
+<p><b>معادله‌ی $x\ast a=b$.</b> <i>یکتایی:</i> اگر $x\ast a=b$، با (H) برای $y=a$: $x=a\ast(x\ast a)=a\ast b$. پس تنها جواب ممکن $x=a\ast b$ است. <i>وجود:</i> قرار دهید $c=a\ast b$. از (H) با $y=b$ و $x=a$: $b\ast(a\ast b)=a$، یعنی $b\ast c=a$. حال $c\ast a=c\ast(b\ast c)=b$ طبق (H) با $y=c$، $x=b$. پس $x=a\ast b$ واقعاً جواب است.</p>
+<p><b>معادله‌ی $a\ast x=b$.</b> <i>وجود:</i> $x=b\ast a$ جواب است چون طبق (H)، $a\ast(b\ast a)=b$. <i>یکتایی:</i> اگر $a\ast x=b$، از (H) با $y=x$: $x\ast(a\ast x)=a$، یعنی $x\ast b=a$. سپس از (H) با $y=b$: $b\ast(x\ast b)=x$، یعنی $b\ast a=x$. پس هر جواب برابر $b\ast a$ است.</p>
+<p>بنابراین هر دو معادله جواب یکتا دارند: $x=b\ast a$ برای $a\ast x=b$ و $x=a\ast b$ برای $x\ast a=b$. <span class="qed">∎</span></p>
+</div></details>
+</div>
+
+<div class="problem"><div class="pt">تمرین ۱۲ کتاب <span class="lvl mid">متوسط</span></div>
+<p>در $(S,\ast)$: (الف) عضو $e\in S$ خنثی راست است؛ (ب) به‌ازای هر $a,b,c$: $(a\ast b)\ast c=(c\ast a)\ast b$. ثابت کنید $(S,\ast)$ نیم‌گروه جابه‌جایی است.</p>
+<details><summary>راهنما</summary><div class="inner"><p>در (ب) قرار بده $b=e$ تا جابه‌جایی بیاید. بعد $a\ast(b\ast c)$ را با جابه‌جایی به $(b\ast c)\ast a$ تبدیل کن و دوباره (ب) را به کار ببر.</p></div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+<p><b>جابه‌جایی:</b> برای $a,c\in S$ در (ب) قرار دهید $b=e$: $(a\ast e)\ast c=(c\ast a)\ast e$. چون $e$ خنثی راست است، $a\ast e=a$ و $(c\ast a)\ast e=c\ast a$؛ پس $a\ast c=c\ast a$.</p>
+<p><b>شرکت‌پذیری:</b> برای $a,b,c$ دلخواه:
+$$a\ast(b\ast c)=(b\ast c)\ast a=(a\ast b)\ast c,$$
+تساوی اول با جابه‌جایی و دومی با (ب) به‌ازای سه‌تایی $(b,c,a)$: $(b\ast c)\ast a=(a\ast b)\ast c$. پس $(S,\ast)$ نیم‌گروه جابه‌جایی است. (در واقع $e$ خنثی دوطرفه هم هست و $S$ تکوار است.) <span class="qed">∎</span></p>
+</div></details>
+</div>
+
+<div class="problem"><div class="pt">تمرین ۱۳ کتاب <span class="lvl mid">متوسط</span></div>
+<p>در $(S,\ast)$ به‌ازای هر $a,b,c,d$: $(a\ast b)\ast(c\ast d)=a\ast d$. ثابت کنید اگر $a\ast b=c$، آنگاه $c\ast c=c$ و به‌ازای هر $x\in S$: $a\ast x=c\ast x$.</p>
+<details><summary>راهنما</summary><div class="inner"><p>قانون فقط برای «ضرب دو ضرب» حرف می‌زند؛ پس $x$ را با $x\ast x$ جایگزین کن تا شکل قانون پیدا شود.</p></div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+<p>قانون (L): $(p\ast q)\ast(r\ast s)=p\ast s$ به‌ازای هر $p,q,r,s$. فرض کنید $a\ast b=c$.</p>
+<p><b>$c\ast c=c$:</b> $c\ast c=(a\ast b)\ast(a\ast b)\overset{(L)}{=}a\ast b=c$.</p>
+<p><b>$a\ast x=c\ast x$:</b> برای $x\in S$ دلخواه:
+$$a\ast x\overset{(L)}{=}(a\ast b)\ast(x\ast x)=c\ast(x\ast x)=(c\ast c)\ast(x\ast x)\overset{(L)}{=}c\ast x,$$
+که در تساوی سوم از $c=c\ast c$ استفاده شد. <span class="qed">∎</span></p>
+</div></details>
+</div>
+
+<div class="problem"><div class="pt">تمرین ۱۵ کتاب <span class="lvl hard">سخت</span></div>
+<p>$S$ متناهی با حداقل دو عضو است. ثابت کنید عمل دوتایی $\ast$ روی $S$ هست که (الف) به‌ازای هر $a,b,c$: $a\ast c=b\ast c\Rightarrow a=b$؛ (ب) به‌ازای هر $a,b,c$: $(a\ast b)\ast c\neq a\ast(b\ast c)$.</p>
+<details><summary>راهنما</summary><div class="inner"><p>عملی بساز که ورودی دوم را نادیده بگیرد: $a\ast b=\sigma(a)$ برای یک تابع یک‌به‌یک و پوشای $\sigma:S\to S$ که هیچ عضوی را ثابت نگه ندارد (مثل چرخاندن اعضا دور یک دایره).</p></div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+<p>اعضای $S$ را $s_1,\dots,s_n$ ($n\ge2$) بنامید و $\sigma:S\to S$ را «چرخش» تعریف کنید: $\sigma(s_i)=s_{i+1}$ برای $i&lt; n$ و $\sigma(s_n)=s_1$. این $\sigma$ دوسویی است (وارونش چرخش به عقب است) و هیچ نقطه‌ی ثابتی ندارد ($\sigma(s)\neq s$ برای هر $s$، چون $n\ge2$). تعریف کنید $a\ast b=\sigma(a)$؛ این عمل دوتایی روی $S$ است.</p>
+<p><b>(الف):</b> اگر $a\ast c=b\ast c$ آنگاه $\sigma(a)=\sigma(b)$ و چون $\sigma$ یک‌به‌یک است $a=b$.</p>
+<p><b>(ب):</b> $(a\ast b)\ast c=\sigma(a\ast b)=\sigma(\sigma(a))$ و $a\ast(b\ast c)=\sigma(a)$. اگر برابر بودند، با $y=\sigma(a)$ داشتیم $\sigma(y)=y$، که ممکن نیست. پس به‌ازای هر $a,b,c$: $(a\ast b)\ast c\neq a\ast(b\ast c)$.</p>
+<p>مثال کوچک: $S=\{0,1\}$ و $a\ast b=1-a$؛ مثلاً $(0\ast0)\ast0=0$ ولی $0\ast(0\ast0)=1$. <span class="qed">∎</span></p>
+</div></details>
+</div>
+
+<div class="problem"><div class="pt">تمرین ۱۷ کتاب <span class="lvl hard">سخت</span></div>
+<p>در $(\mathbb{Q},\ast)$ به‌ازای هر $a,b,c$: $a\ast(b+c)=(a\ast b)+(a\ast c)$ و $(a+b)\ast c=(a\ast c)+(b\ast c)$. آیا $\ast$ لزوماً جابه‌جایی است؟</p>
+<details><summary>راهنما</summary><div class="inner"><p>بله. ثابت کن هر تابع جمعی $f:\mathbb{Q}\to\mathbb{Q}$ (یعنی $f(x+y)=f(x)+f(y)$) به شکل $f(x)=x f(1)$ است. سپس آن را یک بار روی متغیر دوم و یک بار روی متغیر اول اعمال کن.</p></div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+<p><b>لم:</b> اگر $f:\mathbb{Q}\to\mathbb{Q}$ و به‌ازای هر $x,y$: $f(x+y)=f(x)+f(y)$، آنگاه $f(x)=xf(1)$.</p>
+<p><i>اثبات لم:</i> $f(0)=f(0+0)=2f(0)$ پس $f(0)=0$. با استقرا $f(nx)=nf(x)$ برای $n\in\mathbb{N}$ (چون $f((n+1)x)=f(nx)+f(x)$). از $0=f(x+(-x))=f(x)+f(-x)$ داریم $f(-x)=-f(x)$؛ پس $f(mx)=mf(x)$ برای هر $m\in\mathbb{Z}$. برای $n\in\mathbb{N}$: $f(1)=f\big(n\cdot\tfrac1n\big)=nf(\tfrac1n)$، پس $f(\tfrac1n)=\tfrac{f(1)}n$ و در نتیجه $f(\tfrac mn)=m f(\tfrac1n)=\tfrac mn f(1)$.</p>
+<p><b>حل:</b> برای $a$ ثابت، $f(b)=a\ast b$ طبق قانون اول جمعی است؛ پس $a\ast b=b\,(a\ast1)$. حالا $g(a)=a\ast1$ طبق قانون دوم جمعی است؛ پس $a\ast1=a\,(1\ast1)$. با $k=1\ast1$:
+$$a\ast b=k\,ab\qquad(\forall a,b\in\mathbb{Q}).$$
+و $kab=kba$؛ پس $a\ast b=b\ast a$. <b>جواب: بله، لزوماً جابه‌جایی است.</b> <span class="qed">∎</span></p>
+</div></details>
+</div>
+
+<div class="problem"><div class="pt">تمرین ۱۶ کتاب <span class="lvl hard">سخت</span></div>
+<p>ثابت کنید عمل دوتایی $\ast$ روی $\mathbb{R}$ هست که جابه‌جایی نیست ولی به‌ازای هر $a,b,c\in\mathbb{R}$: $a\ast(b+c)=(a\ast b)+(a\ast c)$ و $(a+b)\ast c=(a\ast c)+(b\ast c)$.</p>
+<details><summary>راهنما</summary><div class="inner"><p>تمرین ۱۷ نشان می‌دهد روی $\mathbb{Q}$ ممکن نیست؛ پس باید از «اعداد گنگ مستقل» استفاده کنیم. $\mathbb{R}$ را فضای برداری روی $\mathbb{Q}$ ببین و دو «مختص» متفاوت مثل ضریب $1$ و ضریب $\sqrt2$ را در هم ضرب کن.</p></div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+<p><b>یک واقعیت از جبر خطی:</b> $\mathbb{R}$ یک فضای برداری روی $\mathbb{Q}$ است و (با اصل انتخاب) پایه‌ای مثل $B$ دارد که می‌توان آن را شامل $1$ و $\sqrt2$ گرفت (این دو روی $\mathbb{Q}$ مستقل‌اند چون $\sqrt2$ گنگ است). پس هر $x\in\mathbb{R}$ به‌طور یکتا به صورت ترکیب خطی متناهی از اعضای $B$ با ضرایب گویا نوشته می‌شود. فرض کنید $\pi_1(x)$ ضریب $1$ و $\pi_2(x)$ ضریب $\sqrt2$ در این نمایش باشد. این‌ها جمعی‌اند: $\pi_i(x+y)=\pi_i(x)+\pi_i(y)$ (ضرایب جمع می‌شوند). همچنین $\pi_1(1)=1$، $\pi_2(1)=0$، $\pi_1(\sqrt2)=0$، $\pi_2(\sqrt2)=1$.</p>
+<p><b>تعریف:</b> $a\ast b=\pi_1(a)\,\pi_2(b)$. این عددی حقیقی (حتی گویا) و یکتاست؛ پس عمل دوتایی روی $\mathbb{R}$ است.</p>
+<p><b>پخشی‌ها:</b> $a\ast(b+c)=\pi_1(a)\big(\pi_2(b)+\pi_2(c)\big)=a\ast b+a\ast c$ و $(a+b)\ast c=\big(\pi_1(a)+\pi_1(b)\big)\pi_2(c)=a\ast c+b\ast c$.</p>
+<p><b>جابه‌جا نیست:</b> $1\ast\sqrt2=\pi_1(1)\pi_2(\sqrt2)=1$ ولی $\sqrt2\ast1=\pi_1(\sqrt2)\pi_2(1)=0$. <span class="qed">∎</span></p>
+<p class="hint">نکته‌ی جانبی: بدون اصل انتخاب نمی‌توان چنین عملی را «صریح» ساخت؛ هر عمل «پیوسته» با این دو ویژگی به شکل $kab$ و جابه‌جایی است (همان استدلال تمرین ۱۷).</p>
+</div></details>
+</div>
+
+<div class="problem"><div class="pt">تمرین ۱۸ کتاب <span class="lvl mid">متوسط</span></div>
+<p>در $(\mathbb{R},\ast)$ به‌ازای هر $a,b,c$: (I) $(a+b)(a\ast b)=a^2\ast b^2$، (II) $a\ast b=(a+c)\ast(b+c)$، (III) $1\ast0=1$. ثابت کنید $a\ast b=a-b$ برای هر $a,b$.</p>
+<details><summary>راهنما</summary><div class="inner"><p>با (II) و $c=-b$ همه‌چیز به تابع یک‌متغیره‌ی $g(t)=t\ast0$ تبدیل می‌شود: $a\ast b=g(a-b)$. در (I) $a$ و $b$ را طوری انتخاب کن که $a-b=1$ و $a+b=t$.</p></div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+<p>تعریف کنید $g(t)=t\ast0$. طبق (II) با $c=-b$: $a\ast b=(a-b)\ast0=g(a-b)$. $\quad(\star)$</p>
+<p>با $(\star)$، قانون (I) می‌شود $(a+b)\,g(a-b)=g(a^2-b^2)$. برای $t\in\mathbb{R}$ دلخواه قرار دهید $a=\tfrac{t+1}2$ و $b=\tfrac{t-1}2$. آنگاه $a-b=1$، $a+b=t$ و $a^2-b^2=(a-b)(a+b)=t$. پس
+$$t\cdot g(1)=g(t).$$
+طبق (III)، $g(1)=1\ast0=1$؛ پس $g(t)=t$ برای هر $t$. با $(\star)$: $a\ast b=g(a-b)=a-b$. <span class="qed">∎</span></p>
+<p class="hint">(بررسی برعکس: تفاضل هر سه ویژگی را دارد: $(a+b)(a-b)=a^2-b^2$، $(a+c)-(b+c)=a-b$ و $1-0=1$.)</p>
+</div></details>
+</div>
+</section>
+
+<!-- ===================== 14. خلاصه ===================== -->
+<section id="s14"><h2><span class="num">۱۴</span> خلاصه</h2>
+<div class="box recap"><div class="bt">🧾 در یک نگاه</div>
+<ul>
+<li><b>عمل دوتایی</b> روی $S$ = تابع $S\times S\to S$ (همه‌جا تعریف‌شده، یکتا، <b>بسته</b>). $(S,\ast)$ = ساختار جبری.</li>
+<li><b>شرکت‌پذیری</b> $(a\ast b)\ast c=a\ast(b\ast c)$ ⇐ (گزاره‌ی ۱.۱) هیچ پرانتزی مهم نیست ⇐ (گزاره‌ی ۱.۲) $a^ma^n=a^{m+n}$ و $(a^m)^n=a^{mn}$.</li>
+<li><b>جابه‌جایی</b> $a\ast b=b\ast a$ ⇐ (همراه شرکت‌پذیری، گزاره‌ی ۱.۳) ترتیب هم مهم نیست.</li>
+<li><b>خنثی:</b> خنثی چپ = خنثی راست (۱.۴)؛ خنثی یکتاست (۱.۵). ترفند: $e=e\ast f=f$.</li>
+<li><b>وارون:</b> با شرکت‌پذیری، وارون چپ = وارون راست (۱.۶) و وارون یکتاست (۱.۷). ترفند: $b=b(ac)=(ba)c=c$.</li>
+<li>نیم‌گروه ⊂… : <b>نیم‌گروه</b> (شرکت‌پذیر) ⟵ <b>تکوار</b> (+ خنثی) ⟵ <b>گروه</b> (+ همه وارون‌پذیر) ⟵ <b>گروه آبلی</b> (+ جابه‌جایی).</li>
+<li>مثال‌های پایه: $\mathbb{Z},\mathbb{Q},\mathbb{R},\mathbb{C}$ با جمع و $\mathbb{Q}\setminus\{0\},\mathbb{R}\setminus\{0\},\mathbb{C}\setminus\{0\}$ با ضرب، گروه آبلی‌اند؛ $(\mathbb{Z},\cdot)$ فقط تکوار؛ $(\mathbb{N},+)$ فقط نیم‌گروه.</li>
+</ul>
+</div>
+<dl class="vocab">
+<dt>مجموعه</dt><dd>Set — گردایه‌ای از اشیا که عضویت در آن روشن است.</dd>
+<dt>حاصل‌ضرب دکارتی</dt><dd>Cartesian product — مجموعه‌ی زوج‌های مرتب $(a,b)$.</dd>
+<dt>تابع</dt><dd>Function — به هر ورودی دقیقاً یک خروجی نسبت می‌دهد.</dd>
+<dt>عمل دوتایی (قانون ترکیب)</dt><dd>Binary operation — تابعی از $S\times S$ به $S$.</dd>
+<dt>ساختار جبری</dt><dd>Algebraic structure — مجموعه‌ی ناتهی همراه با یک عمل دوتایی.</dd>
+<dt>بسته بودن</dt><dd>Closure — حاصل عمل روی اعضای $S$ باز هم در $S$ است.</dd>
+<dt>شرکت‌پذیر</dt><dd>Associative — پرانتزگذاری حاصل را عوض نمی‌کند.</dd>
+<dt>جابه‌جایی</dt><dd>Commutative — ترتیب دو ورودی حاصل را عوض نمی‌کند.</dd>
+<dt>ترکیب با معنی / استاندارد</dt><dd>Bracketing / standard product — یک پرانتزگذاری کامل / پرانتزگذاری از چپ.</dd>
+<dt>عضو خنثی (همانی)</dt><dd>Identity element — عضوی که ترکیب با آن چیزی را عوض نمی‌کند.</dd>
+<dt>خنثی چپ / راست</dt><dd>Left / right identity — فقط از یک طرف خنثی است.</dd>
+<dt>وارون (قرینه)</dt><dd>Inverse — عضوی که ترکیبش با $a$ عضو خنثی می‌شود.</dd>
+<dt>نیم‌گروه</dt><dd>Semigroup — ساختار جبری با عمل شرکت‌پذیر.</dd>
+<dt>تکوار (تکواره)</dt><dd>Monoid — نیم‌گروه دارای عضو خنثی.</dd>
+<dt>گروه</dt><dd>Group — تکواری که همه‌ی اعضایش وارون‌پذیرند.</dd>
+<dt>گروه آبلی</dt><dd>Abelian group — گروهی با عمل جابه‌جایی.</dd>
+<dt>مرتبه‌ی گروه</dt><dd>Order — تعداد اعضای گروه، $|G|$.</dd>
+<dt>جدول کیلی</dt><dd>Cayley table — جدول کامل یک عمل دوتایی روی مجموعه‌ی متناهی.</dd>
+<dt>تفاضل متقارن</dt><dd>Symmetric difference — $A\triangle B=(A\setminus B)\cup(B\setminus A)$.</dd>
+<dt>استقرا</dt><dd>Induction — اثبات برای همه‌ی $n$ با پایه و گام.</dd>
+</dl>
+</section>
+</main>
+
+<script>
+window.PAGE_INIT=function(){
+  /* ---------- widget 1: operations on {0..n-1} ---------- */
+  const M=ALG.mod;
+  const OPS=[
+    ['جمع پیمانه‌ای (a+b mod n)',(a,b,n)=>M(a+b,n)],
+    ['ضرب پیمانه‌ای (a·b mod n)',(a,b,n)=>M(a*b,n)],
+    ['تفاضل پیمانه‌ای (a−b mod n)',(a,b,n)=>M(a-b,n)],
+    ['بیشینه (max)',(a,b)=>Math.max(a,b)],
+    ['کمینه (min)',(a,b)=>Math.min(a,b)],
+    ['همیشه ورودی دوم (b)',(a,b)=>b],
+    ['همیشه ورودی اول (a)',(a,b)=>a],
+    ['جمع به‌علاوه‌ی یک (a+b+1 mod n)',(a,b,n)=>M(a+b+1,n)],
+    ['فاصله (|a−b|)',(a,b)=>Math.abs(a-b)]
+  ];
+  const sel=document.getElementById('wo-op');
+  OPS.forEach((o,i)=>{const op=document.createElement('option');op.value=i;op.textContent=o[0];sel.appendChild(op)});
+  const nIn=document.getElementById('wo-n');
+  function analyze(){
+    let n=Math.max(2,Math.min(7,parseInt(nIn.value)||4));
+    const f=OPS[+sel.value][1];const op=(a,b)=>f(a,b,n);
+    const L=[...Array(n).keys()].map(fa);
+    // identity
+    const left=[],right=[];
+    for(let e=0;e<n;e++){let l=true,r=true;for(let a=0;a<n;a++){if(op(e,a)!==a)l=false;if(op(a,e)!==a)r=false}if(l)left.push(e);if(r)right.push(e)}
+    const id=left.find(e=>right.includes(e));
+    ALG.cayley(document.getElementById('wo-table'),L,(i,j)=>op(i,j),{e:id,sym:'∗'});
+    let comm=null;for(let a=0;a<n&&!comm;a++)for(let b=0;b<n;b++)if(op(a,b)!==op(b,a)){comm=[a,b];break}
+    let asc=null;outer:for(let a=0;a<n;a++)for(let b=0;b<n;b++)for(let c=0;c<n;c++)if(op(op(a,b),c)!==op(a,op(b,c))){asc=[a,b,c];break outer}
+    const lines=[];
+    lines.push('جابه‌جایی؟ '+(comm?`خیر: ${fa(comm[0])}∗${fa(comm[1])}=${fa(op(comm[0],comm[1]))} ولی ${fa(comm[1])}∗${fa(comm[0])}=${fa(op(comm[1],comm[0]))}`:'بله (جدول نسبت به قطر قرینه است)'));
+    lines.push('شرکت‌پذیر؟ '+(asc?`خیر: (${fa(asc[0])}∗${fa(asc[1])})∗${fa(asc[2])}=${fa(op(op(asc[0],asc[1]),asc[2]))} ولی ${fa(asc[0])}∗(${fa(asc[1])}∗${fa(asc[2])})=${fa(op(asc[0],op(asc[1],asc[2])))}`:'بله (همه‌ی '+fa(n*n*n)+' سه‌تایی بررسی شد)'));
+    lines.push('خنثی‌های چپ: '+(left.length?'{'+left.map(fa).join('، ')+'}':'ندارد')+' | خنثی‌های راست: '+(right.length?'{'+right.map(fa).join('، ')+'}':'ندارد'));
+    let kind;
+    if(id===undefined){lines.push('عضو خنثی (دوطرفه): ندارد');}
+    else{
+      lines.push('عضو خنثی: '+fa(id)+' (خانه‌های رنگی جدول)');
+      const non=[];for(let a=0;a<n;a++){let ok=false;for(let b=0;b<n;b++)if(op(a,b)===id&&op(b,a)===id)ok=true;if(!ok)non.push(a)}
+      lines.push('عضوهای بی‌وارون: '+(non.length?'{'+non.map(fa).join('، ')+'}':'هیچ؛ همه وارون دارند'));
+      if(!asc&&!non.length)kind=comm?'گروه (ناآبلی)':'گروه آبلی';
+    }
+    if(!kind){kind=asc?'فقط ساختار جبری (شرکت‌پذیر نیست)':(id===undefined?'نیم‌گروه (بدون عضو خنثی)':'تکوار، ولی گروه نیست')}
+    lines.push('⟸ نتیجه: '+kind);
+    const out=document.getElementById('wo-out');out.style.direction='rtl';out.style.fontFamily='inherit';out.textContent=lines.join('\n');
+  }
+  sel.onchange=analyze;nIn.oninput=analyze;analyze();
+
+  /* ---------- widget 2: bracketings ---------- */
+  const BOPS={sub:[(a,b)=>a-b,'−'],add:[(a,b)=>a+b,'+'],mul:[(a,b)=>a*b,'·'],avg:[(a,b)=>(a+b)/2,'⊕'],ast:[(a,b)=>a+b-8*a*b,'∗']};
+  function trees(i,j){ if(i===j)return[{s:null,i}]; const r=[]; for(let m=i;m<j;m++)for(const L of trees(i,m))for(const R of trees(m+1,j))r.push({L,R}); return r;}
+  function show(t,x,sym,top){ if(t.L===undefined)return fmt(x[t.i]); const s=show(t.L,x,sym,false)+' '+sym+' '+show(t.R,x,sym,false); return top?s:'('+s+')';}
+  function val(t,x,f){ if(t.L===undefined)return x[t.i]; return f(val(t.L,x,f),val(t.R,x,f));}
+  function fmt(v){ if(Math.abs(v-Math.round(v))<1e-9)return fa(Math.round(v)); return fa(+v.toFixed(4)); }
+  function br(){
+    let x=document.getElementById('wb-nums').value.replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).split(/[,،\s]+/).filter(s=>s!=='').map(Number).filter(v=>!isNaN(v)).slice(0,6);
+    const out=document.getElementById('wb-out');
+    if(x.length<2){out.textContent='حداقل دو عدد وارد کن';return}
+    const [f,sym]=BOPS[document.getElementById('wb-op').value];
+    const T=trees(0,x.length-1);const vals=new Set();const lines=[];
+    T.forEach(t=>{const v=val(t,x,f);vals.add(fmt(v));lines.push(show(t,x,sym,true)+'  =  '+fmt(v))});
+    out.textContent=lines.join('\n');
+    document.getElementById('wb-sum').textContent=`تعداد پرانتزگذاری‌ها: ${fa(T.length)} — تعداد جواب‌های متفاوت: ${fa(vals.size)}`+(vals.size===1?' (همه یکی‌اند!)':'');
+  }
+  document.getElementById('wb-nums').oninput=br;document.getElementById('wb-op').onchange=br;br();
+
+  /* ---------- widget 3: symmetric difference ---------- */
+  const ctl=document.getElementById('sd-ctl');const st={A:new Set([1,2]),B:new Set([2,3]),C:new Set([3,4])};
+  ['A','B','C'].forEach(k=>{const span=document.createElement('span');span.innerHTML=`<b>${k}:</b> `;[1,2,3,4].forEach(v=>{const lb=document.createElement('label');lb.style.marginInlineEnd='6px';const cb=document.createElement('input');cb.type='checkbox';cb.checked=st[k].has(v);cb.onchange=()=>{cb.checked?st[k].add(v):st[k].delete(v);sd()};lb.append(cb,' '+fa(v));span.appendChild(lb)});ctl.appendChild(span)});
+  const D=(X,Y)=>new Set([...X].filter(v=>!Y.has(v)).concat([...Y].filter(v=>!X.has(v))));
+  const S=X=>X.size?'{'+[...X].sort().map(fa).join(', ')+'}':'∅';
+  function sd(){const{A,B,C}=st;document.getElementById('sd-out').textContent=
+   `A △ B = ${S(D(A,B))}\nB △ A = ${S(D(B,A))}\n(A △ B) △ C = ${S(D(D(A,B),C))}\nA △ (B △ C) = ${S(D(A,D(B,C)))}\nA △ ∅ = ${S(D(A,new Set()))}    A △ A = ${S(D(A,A))}`;}
+  sd();
+};
+</script>
+</body></html>

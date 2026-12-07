@@ -1,0 +1,769 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>جلسه ۶ · شاخص و قضیه‌ی لاگرانژ</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css"><link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/katex/katex.min.js"></script><script defer src="assets/katex/auto-render.min.js"></script><script defer src="assets/app.js"></script>
+</head>
+<body data-session="6">
+<main>
+<section class="hero">
+  <div class="kicker">جلسه‌ی ۶ · فصل ۶ کتاب</div>
+  <h1>شاخص و قضیه‌ی لاگرانژ</h1>
+  <p class="lead">یک زیرگروه $H$ را برداریم و آن را در همه‌ی عضوهای گروه «جابه‌جا» کنیم: $Ha$، $Hb$، … . این کپی‌ها که «هم‌دسته» نام دارند، گروه را مثل کاشی‌های هم‌اندازه بی‌هیچ هم‌پوشانی و بی‌هیچ جای خالی می‌پوشانند. همین یک تصویر ساده، مهم‌ترین قضیه‌ی گروه‌های متناهی را می‌دهد: <b>مرتبه‌ی هر زیرگروه، مرتبه‌ی گروه را عاد می‌کند</b> (قضیه‌ی لاگرانژ). تعداد این کاشی‌ها را <b>شاخص</b> می‌نامیم. از همین ایده، قضیه‌های فرما و اویلر در نظریه‌ی اعداد، دوری بودن گروه‌های از مرتبه‌ی اول، رده‌بندی گروه‌های کوچک و فرمول $|HK|$ بیرون می‌آیند.</p>
+  <div class="meta"><span>⏱ زمان پیشنهادی: ۱۸۰ دقیقه (دو نشست)</span><span>📚 منبع: فصل ۶ «نخستین درس در مبانی جبر»</span></div>
+  <div class="goals"><b>بعد از این جلسه باید بتوانی:</b><ul>
+    <li>هم‌دسته‌های راست و چپ یک زیرگروه را حساب کنی و با محک $ab^{-1}\in H$ (یا $a^{-1}b\in H$) برابری دو هم‌دسته را بسنجی؛</li>
+    <li>قضیه‌ی لاگرانژ را کامل اثبات کنی و از آن برای محدود کردن مرتبه‌ی عضوها و زیرگروه‌ها استفاده کنی؛</li>
+    <li>قضیه‌های اویلر و فرما را از لاگرانژ بیرون بکشی و با آن‌ها باقی‌مانده‌ی توان‌های بزرگ را حساب کنی؛</li>
+    <li>ثابت کنی هر گروه از مرتبه‌ی اول دوری است و همه‌ی گروه‌های از مرتبه‌ی حداکثر ۵ را رده‌بندی کنی؛</li>
+    <li>با شاخص $[G:H]$ کار کنی: فرمول برج $[G:K]=[G:H][H:K]$، فرمول $|HK|=\frac{|H||K|}{|H\cap K|}$ و نامساوی پوانکاره؛</li>
+    <li>برای اثبات‌های «شمارشی» یک تابع خوش‌تعریف، یک‌به‌یک و پوشا بسازی.</li>
+  </ul></div>
+  <nav class="toc"></nav>
+</section>
+
+<!-- ============ s1 ============ -->
+<section id="s1"><h2><span class="num">۱</span> شهود: تکه‌کردن یک شکلات</h2>
+<div class="box story"><div class="bt">🍫 داستان</div>
+<p>یک شکلات تخته‌ای با ۱۲ مربع داری. می‌خواهی آن را بین دوستانت تقسیم کنی، به شرطی که <b>همه دقیقاً یک اندازه</b> سهم بگیرند و <b>هیچ مربعی جا نماند</b>. اگر هر سهم ۴ مربع باشد، ۳ سهم داری؛ اگر ۶ باشد، ۲ سهم. ولی سهم‌های ۵ مربعی؟ غیرممکن! چون ۱۲ بر ۵ بخش‌پذیر نیست.</p>
+<p>در گروه هم دقیقاً همین اتفاق می‌افتد. زیرگروه $H$ نقش «یک سهم» را دارد. اگر $H$ را از راست در یک عضو $a$ ضرب کنیم، یک «سهم» جدید به نام $Ha$ ساخته می‌شود که <b>دقیقاً هم‌اندازه‌ی $H$</b> است. این سهم‌ها یا کاملاً یکی‌اند یا اصلاً هم‌پوشانی ندارند و با هم کل گروه را می‌پوشانند. پس اندازه‌ی گروه = (تعداد سهم‌ها) × (اندازه‌ی هر سهم). پس اندازه‌ی سهم، اندازه‌ی کل را عاد می‌کند. این همان <b>قضیه‌ی لاگرانژ</b> است و «تعداد سهم‌ها» همان <b>شاخص</b> است.</p>
+</div>
+<figure class="fig"><svg viewBox="0 0 340 190" width="100%" style="max-width:340px" role="img"><rect x="40" y="18" width="56" height="48" rx="9" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2.5"/><circle cx="68" cy="42" r="5" fill="var(--accent)"/><rect x="102" y="18" width="56" height="48" rx="9" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2.5"/><circle cx="130" cy="42" r="5" fill="var(--accent)"/><rect x="164" y="18" width="56" height="48" rx="9" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2.5"/><circle cx="192" cy="42" r="5" fill="var(--accent)"/><rect x="226" y="18" width="56" height="48" rx="9" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2.5"/><circle cx="254" cy="42" r="5" fill="var(--accent)"/><text x="310" y="48" text-anchor="middle" font-size="16" font-weight="700" fill="var(--accent)">H</text><rect x="40" y="74" width="56" height="48" rx="9" fill="var(--teal-soft)" stroke="var(--teal)" stroke-width="2.5"/><circle cx="68" cy="98" r="5" fill="var(--teal)"/><rect x="102" y="74" width="56" height="48" rx="9" fill="var(--teal-soft)" stroke="var(--teal)" stroke-width="2.5"/><circle cx="130" cy="98" r="5" fill="var(--teal)"/><rect x="164" y="74" width="56" height="48" rx="9" fill="var(--teal-soft)" stroke="var(--teal)" stroke-width="2.5"/><circle cx="192" cy="98" r="5" fill="var(--teal)"/><rect x="226" y="74" width="56" height="48" rx="9" fill="var(--teal-soft)" stroke="var(--teal)" stroke-width="2.5"/><circle cx="254" cy="98" r="5" fill="var(--teal)"/><text x="310" y="104" text-anchor="middle" font-size="16" font-weight="700" fill="var(--teal)">Ha</text><rect x="40" y="130" width="56" height="48" rx="9" fill="var(--amber-soft)" stroke="var(--amber)" stroke-width="2.5"/><circle cx="68" cy="154" r="5" fill="var(--amber)"/><rect x="102" y="130" width="56" height="48" rx="9" fill="var(--amber-soft)" stroke="var(--amber)" stroke-width="2.5"/><circle cx="130" cy="154" r="5" fill="var(--amber)"/><rect x="164" y="130" width="56" height="48" rx="9" fill="var(--amber-soft)" stroke="var(--amber)" stroke-width="2.5"/><circle cx="192" cy="154" r="5" fill="var(--amber)"/><rect x="226" y="130" width="56" height="48" rx="9" fill="var(--amber-soft)" stroke="var(--amber)" stroke-width="2.5"/><circle cx="254" cy="154" r="5" fill="var(--amber)"/><text x="310" y="160" text-anchor="middle" font-size="16" font-weight="700" fill="var(--amber)">Hb</text><text x="20" y="104" text-anchor="middle" font-size="15" font-weight="700" fill="var(--ink)">G</text></svg><figcaption>گروه $G$ با ۱۲ عضو، تکه‌شده به سه هم‌دسته‌ی هم‌اندازه‌ی $H$، $Ha$ و $Hb$ (هر کدام ۴ عضو). پس $12=3\times 4$ و شاخص $H$ برابر ۳ است.</figcaption></figure>
+<p>یک مثال آشنا: ساعت. در $\mathbb{Z}_{12}$ زیرگروه $H=\{0,4,8\}$ را بگیر. اگر به همه‌ی عضوهای $H$ عدد ۱ را اضافه کنی، $\{1,5,9\}$ به دست می‌آید؛ با ۲، $\{2,6,10\}$؛ با ۳، $\{3,7,11\}$. با ۴ دوباره به خود $H$ برمی‌گردی. چهار «رنگ» داریم که هر کدام سه عدد دارد و $12=4\times 3$.</p>
+<figure class="fig"><svg viewBox="0 0 360 200" width="100%" style="max-width:360px" role="img"><circle cx="90" cy="100" r="66" fill="none" stroke="var(--line)" stroke-width="2"/><circle cx="90.0" cy="34.0" r="12" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2.5"/><text x="90.0" y="38.5" text-anchor="middle" font-size="12" fill="var(--ink)">0</text><circle cx="136.7" cy="53.3" r="12" fill="var(--teal-soft)" stroke="var(--teal)" stroke-width="2.5"/><text x="136.7" y="57.8" text-anchor="middle" font-size="12" fill="var(--ink)">1</text><circle cx="156.0" cy="100.0" r="12" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2.5"/><text x="156.0" y="104.5" text-anchor="middle" font-size="12" fill="var(--ink)">2</text><circle cx="136.7" cy="146.7" r="12" fill="var(--teal-soft)" stroke="var(--teal)" stroke-width="2.5"/><text x="136.7" y="151.2" text-anchor="middle" font-size="12" fill="var(--ink)">3</text><circle cx="90.0" cy="166.0" r="12" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2.5"/><text x="90.0" y="170.5" text-anchor="middle" font-size="12" fill="var(--ink)">4</text><circle cx="43.3" cy="146.7" r="12" fill="var(--teal-soft)" stroke="var(--teal)" stroke-width="2.5"/><text x="43.3" y="151.2" text-anchor="middle" font-size="12" fill="var(--ink)">5</text><circle cx="24.0" cy="100.0" r="12" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2.5"/><text x="24.0" y="104.5" text-anchor="middle" font-size="12" fill="var(--ink)">6</text><circle cx="43.3" cy="53.3" r="12" fill="var(--teal-soft)" stroke="var(--teal)" stroke-width="2.5"/><text x="43.3" y="57.8" text-anchor="middle" font-size="12" fill="var(--ink)">7</text><text x="90" y="105" text-anchor="middle" font-size="13" fill="var(--ink-2)">Z₈</text><circle cx="270" cy="100" r="70" fill="none" stroke="var(--line)" stroke-width="2"/><circle cx="270.0" cy="30.0" r="12" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2.5"/><text x="270.0" y="34.5" text-anchor="middle" font-size="12" fill="var(--ink)">0</text><circle cx="305.0" cy="39.4" r="12" fill="var(--teal-soft)" stroke="var(--teal)" stroke-width="2.5"/><text x="305.0" y="43.9" text-anchor="middle" font-size="12" fill="var(--ink)">1</text><circle cx="330.6" cy="65.0" r="12" fill="var(--amber-soft)" stroke="var(--amber)" stroke-width="2.5"/><text x="330.6" y="69.5" text-anchor="middle" font-size="12" fill="var(--ink)">2</text><circle cx="340.0" cy="100.0" r="12" fill="var(--rose-soft)" stroke="var(--rose)" stroke-width="2.5"/><text x="340.0" y="104.5" text-anchor="middle" font-size="12" fill="var(--ink)">3</text><circle cx="330.6" cy="135.0" r="12" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2.5"/><text x="330.6" y="139.5" text-anchor="middle" font-size="12" fill="var(--ink)">4</text><circle cx="305.0" cy="160.6" r="12" fill="var(--teal-soft)" stroke="var(--teal)" stroke-width="2.5"/><text x="305.0" y="165.1" text-anchor="middle" font-size="12" fill="var(--ink)">5</text><circle cx="270.0" cy="170.0" r="12" fill="var(--amber-soft)" stroke="var(--amber)" stroke-width="2.5"/><text x="270.0" y="174.5" text-anchor="middle" font-size="12" fill="var(--ink)">6</text><circle cx="235.0" cy="160.6" r="12" fill="var(--rose-soft)" stroke="var(--rose)" stroke-width="2.5"/><text x="235.0" y="165.1" text-anchor="middle" font-size="12" fill="var(--ink)">7</text><circle cx="209.4" cy="135.0" r="12" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2.5"/><text x="209.4" y="139.5" text-anchor="middle" font-size="12" fill="var(--ink)">8</text><circle cx="200.0" cy="100.0" r="12" fill="var(--teal-soft)" stroke="var(--teal)" stroke-width="2.5"/><text x="200.0" y="104.5" text-anchor="middle" font-size="12" fill="var(--ink)">9</text><circle cx="209.4" cy="65.0" r="12" fill="var(--amber-soft)" stroke="var(--amber)" stroke-width="2.5"/><text x="209.4" y="69.5" text-anchor="middle" font-size="12" fill="var(--ink)">10</text><circle cx="235.0" cy="39.4" r="12" fill="var(--rose-soft)" stroke="var(--rose)" stroke-width="2.5"/><text x="235.0" y="43.9" text-anchor="middle" font-size="12" fill="var(--ink)">11</text><text x="270" y="105" text-anchor="middle" font-size="13" fill="var(--ink-2)">Z₁₂</text></svg><figcaption>چپ: هم‌دسته‌های $H=\{0,2,4,6\}$ در $\mathbb{Z}_8$ (دو رنگ). راست: هم‌دسته‌های $H=\{0,4,8\}$ در $\mathbb{Z}_{12}$ (چهار رنگ). عددهای هم‌رنگ، یک هم‌دسته‌اند.</figcaption></figure>
+<div class="box idea"><div class="bt">🧭 نقشه‌ی راه این جلسه</div>
+<p>۱) رابطه‌ی هم‌ارزی ← هم‌دسته‌ها ← افراز. ۲) هم‌دسته‌ها هم‌اندازه‌اند. ۳) لاگرانژ و نتیجه‌هایش (اویلر، فرما، مرتبه‌ی اول، رده‌بندی گروه‌های کوچک). ۴) عکسِ لاگرانژ برای گروه‌های دوری. ۵) هم‌دسته‌های چپ و تعریف شاخص. ۶) ضرب دو زیرگروه $HK$ و نامساوی پوانکاره.</p></div>
+</section>
+
+<!-- ============ s2 ============ -->
+<section id="s2"><h2><span class="num">۲</span> یک رابطه‌ی هم‌ارزی و هم‌دسته‌های راست</h2>
+<p>همه‌چیز از یک تعریف ساده شروع می‌شود. $G$ یک گروه است و $H\le G$ یک زیرگروه. می‌گوییم دو عضو $a$ و $b$ «از دید $H$ هم‌ارزند» وقتی «تفاوت»شان در $H$ باشد. در گروه، «تفاوت» یعنی $ab^{-1}$.</p>
+<div class="box def"><div class="bt">📘 تعریف (رابطه‌ی ∼)</div>
+<p>برای $a,b\in G$ تعریف می‌کنیم:
+$$a\sim b \iff ab^{-1}\in H.$$
+در نمادگذاری جمعی (مثل $\mathbb{Z}$ یا $\mathbb{Z}_n$) همین تعریف می‌شود: $a\sim b \iff a-b\in H$.</p></div>
+<p><b>یعنی چه؟</b> در $\mathbb{Z}$ با $H=5\mathbb{Z}$ داریم: $a\sim b$ یعنی $a-b$ مضرب ۵ است، یعنی $a\equiv b \pmod 5$. پس رابطه‌ی ∼ تعمیمِ «هم‌نهشتی به پیمانه‌ی $n$» به هر گروه دلخواه است.</p>
+
+<div class="box thm"><div class="bt">📐 گزاره‌ی ۱.۶</div>
+<p>اگر $G$ گروه و $H\le G$، آن‌گاه ∼ یک رابطه‌ی هم‌ارزی روی $G$ است.</p></div>
+<details class="proof"><summary>اثبات</summary><div class="inner">
+<p>باید سه ویژگی بازتابی، تقارنی و تعدی را نشان دهیم. در هر سه، فقط از سه خاصیت زیرگروه استفاده می‌کنیم: $1\in H$، بسته بودن نسبت به وارون، و بسته بودن نسبت به ضرب.</p>
+<p><b>بازتابی:</b> برای هر $a\in G$ داریم $aa^{-1}=1\in H$، پس $a\sim a$.</p>
+<p><b>تقارنی:</b> فرض کنید $a\sim b$، یعنی $ab^{-1}\in H$. چون $H$ زیرگروه است، وارون آن هم در $H$ است: $(ab^{-1})^{-1}=ba^{-1}\in H$. پس $b\sim a$.</p>
+<p><b>تعدی:</b> فرض کنید $a\sim b$ و $b\sim c$، یعنی $ab^{-1}\in H$ و $bc^{-1}\in H$. چون $H$ نسبت به ضرب بسته است:
+$$(ab^{-1})(bc^{-1})=a(b^{-1}b)c^{-1}=ac^{-1}\in H,$$
+پس $a\sim c$. در نتیجه ∼ یک رابطه‌ی هم‌ارزی است. <span class="qed">∎</span></p>
+</div></details>
+
+<p>حالا کلاس هم‌ارزی یک عضو $a$ را حساب می‌کنیم:
+$$[a]=\{x\in G\mid xa^{-1}\in H\}=\{x\in G\mid xa^{-1}=h,\ h\in H\}=\{x\in G\mid x=ha,\ h\in H\}=\{ha\mid h\in H\}.$$
+</p>
+<div class="box def"><div class="bt">📘 تعریف (هم‌دسته‌ی راست)</div>
+<p>برای $a\in G$ مجموعه‌ی
+$$Ha=\{ha\mid h\in H\}$$
+را یک <b>هم‌دسته‌ی راست</b> (right coset) $H$ در $G$ می‌نامیم. در نمادگذاری جمعی می‌نویسیم $H+a=\{h+a\mid h\in H\}$. پس $[a]=Ha$: هم‌دسته‌های راست همان کلاس‌های هم‌ارزی ∼ هستند.</p></div>
+<p><b>یعنی چه؟</b> $Ha$ یعنی «همه‌ی عضوهای $H$ را بردار و هر کدام را از راست در $a$ ضرب کن». مثل این است که کل $H$ را با $a$ «جابه‌جا» کنیم. عضو $a$ خودش همیشه در $Ha$ است، چون $a=1\cdot a$. کلمه‌ی «راست» یعنی $a$ در سمت راست نوشته می‌شود.</p>
+
+<div class="box ex"><div class="bt">✏️ مثال</div>
+<p>در $\mathbb{Z}$ با $H=3\mathbb{Z}=\{\dots,-3,0,3,6,\dots\}$:
+$H+0=3\mathbb{Z}$، $H+1=\{\dots,-2,1,4,7,\dots\}$، $H+2=\{\dots,-1,2,5,8,\dots\}$ و $H+3=H$. پس دقیقاً سه هم‌دسته‌ی متمایز داریم: همان سه کلاس باقی‌مانده به پیمانه‌ی ۳.</p></div>
+
+<div class="box thm"><div class="bt">📐 گزاره‌ی ۲.۶</div>
+<p>اگر $G$ گروه و $H\le G$، آن‌گاه:</p>
+<ol>
+<li>برای هر $a,b\in G$: $Ha=Hb \iff ab^{-1}\in H$؛</li>
+<li>برای هر $a\in G$: $Ha\neq\varnothing$؛</li>
+<li>برای هر $a,b\in G$: یا $Ha\cap Hb=\varnothing$ یا $Ha=Hb$؛</li>
+<li>$G=\bigcup_{a\in G}Ha$.</li>
+</ol></div>
+<details class="proof"><summary>اثبات</summary><div class="inner">
+<p>این‌ها خاصیت‌های عمومی کلاس‌های هم‌ارزی‌اند، ولی برای تمرین مستقیم ثابتشان می‌کنیم.</p>
+<p><b>(۱)</b> اگر $Ha=Hb$، چون $a=1a\in Ha=Hb$، عضوی $h\in H$ هست که $a=hb$؛ پس $ab^{-1}=h\in H$. برعکس، اگر $ab^{-1}=h\in H$، آن‌گاه $a=hb$ و $b=h^{-1}a$. برای هر $h'\in H$: $h'a=(h'h)b\in Hb$، پس $Ha\subseteq Hb$؛ و $h'b=(h'h^{-1})a\in Ha$، پس $Hb\subseteq Ha$. لذا $Ha=Hb$.</p>
+<p><b>(۲)</b> $a=1a\in Ha$.</p>
+<p><b>(۳)</b> فرض کنید $Ha\cap Hb\ne\varnothing$ و $x$ در اشتراک باشد. پس $x=h_1a=h_2b$ برای $h_1,h_2\in H$. در نتیجه $ab^{-1}=h_1^{-1}h_2\in H$ و طبق (۱)، $Ha=Hb$.</p>
+<p><b>(۴)</b> هر $Ha$ زیرمجموعه‌ی $G$ است؛ و هر $a\in G$ در $Ha$ قرار دارد. پس اجتماع همه‌ی $Ha$ها دقیقاً $G$ است. <span class="qed">∎</span></p>
+</div></details>
+
+<div class="box idea"><div class="bt">🧩 نتیجه: افراز</div>
+<p>از (۲)، (۳) و (۴): می‌توان عضوهایی $\{a_i\mid i\in I\}$ از $G$ انتخاب کرد (از هر هم‌دسته یک «نماینده») طوری که $Ha_i$ها دوبه‌دو مجزا باشند و
+$$G=\bigcup_{i\in I}Ha_i.$$
+یعنی $\{Ha_i\mid i\in I\}$ یک <b>افراز</b> $G$ است: کاشی‌هایی بدون هم‌پوشانی که همه‌جا را می‌پوشانند.</p></div>
+
+<div class="box warn"><div class="bt">🚫 نامثال: اگر $H$ زیرگروه نباشد</div>
+<p>در $\mathbb{Z}_4$ مجموعه‌ی $S=\{0,1\}$ زیرگروه نیست. «انتقال»های آن، $S+0=\{0,1\}$ و $S+1=\{1,2\}$، نه برابرند و نه مجزا (عدد ۱ در هر دو است). پس بدون زیرگروه بودن، افراز به دست نمی‌آید.</p>
+<figure class="fig" style="box-shadow:none"><svg viewBox="0 0 340 120" width="100%" style="max-width:340px" role="img"><circle cx="50" cy="60" r="16" fill="var(--paper)" stroke="var(--ink-3)" stroke-width="2"/><text x="50" y="65" text-anchor="middle" font-size="14" fill="var(--ink)">0</text><circle cx="125" cy="60" r="16" fill="var(--paper)" stroke="var(--ink-3)" stroke-width="2"/><text x="125" y="65" text-anchor="middle" font-size="14" fill="var(--ink)">1</text><circle cx="200" cy="60" r="16" fill="var(--paper)" stroke="var(--ink-3)" stroke-width="2"/><text x="200" y="65" text-anchor="middle" font-size="14" fill="var(--ink)">2</text><circle cx="275" cy="60" r="16" fill="var(--paper)" stroke="var(--ink-3)" stroke-width="2"/><text x="275" y="65" text-anchor="middle" font-size="14" fill="var(--ink)">3</text><rect x="26" y="34" width="122" height="52" rx="26" fill="none" stroke="var(--accent)" stroke-width="2.5"/><rect x="100" y="28" width="124" height="64" rx="30" fill="none" stroke="var(--rose)" stroke-width="2.5" stroke-dasharray="6 4"/><text x="87" y="22" text-anchor="middle" font-size="12" fill="var(--accent)">S={0,1}</text><text x="162" y="110" text-anchor="middle" font-size="12" fill="var(--rose)">S+1={1,2}</text></svg><figcaption>انتقال‌های یک زیرمجموعه‌ی غیرزیرگروه هم‌پوشانی جزئی دارند.</figcaption></figure>
+</div>
+<div class="box warn"><div class="bt">⚠️ هم‌دسته معمولاً زیرگروه نیست</div>
+<p>$Ha$ شامل $1$ است اگر و تنها اگر $1=ha$ برای یک $h\in H$، یعنی $a=h^{-1}\in H$. پس فقط هم‌دسته‌ی $H$ (یعنی $Ha$ با $a\in H$) زیرگروه است؛ بقیه حتی عضو همانی ندارند.</p></div>
+</section>
+
+<!-- ============ s3 ============ -->
+<section id="s3"><h2><span class="num">۳</span> همه‌ی هم‌دسته‌ها هم‌اندازه‌اند</h2>
+<p>برای این‌که «سهم‌ها مساوی‌اند» را ثابت کنیم، بین $H$ و $Ha$ یک تناظر یک‌به‌یک می‌سازیم: هر $h$ را به $ha$ می‌فرستیم.</p>
+<div class="box thm"><div class="bt">📐 گزاره‌ی ۳.۶</div>
+<p>اگر $G$ گروه و $H\le G$، آن‌گاه برای هر $a\in G$: $|Ha|=|H|$.</p></div>
+<figure class="fig"><svg viewBox="0 0 340 200" width="100%" style="max-width:340px" role="img"><defs><marker id="ab6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--teal)"/></marker></defs><ellipse cx="80" cy="105" rx="55" ry="80" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/><ellipse cx="260" cy="105" rx="55" ry="80" fill="var(--amber-soft)" stroke="var(--amber)" stroke-width="2"/><text x="80" y="18" text-anchor="middle" font-size="15" font-weight="700" fill="var(--accent)">H</text><text x="260" y="18" text-anchor="middle" font-size="15" font-weight="700" fill="var(--amber)">Ha</text><circle cx="80" cy="50" r="4" fill="var(--accent)"/><text x="62" y="55" text-anchor="middle" font-size="13" fill="var(--ink)">h1</text><circle cx="260" cy="50" r="4" fill="var(--amber)"/><text x="288" y="55" text-anchor="middle" font-size="13" fill="var(--ink)">h1a</text><line x1="88" y1="50" x2="250" y2="50" stroke="var(--teal)" stroke-width="2" marker-end="url(#ab6)"/><circle cx="80" cy="87" r="4" fill="var(--accent)"/><text x="62" y="92" text-anchor="middle" font-size="13" fill="var(--ink)">h2</text><circle cx="260" cy="87" r="4" fill="var(--amber)"/><text x="288" y="92" text-anchor="middle" font-size="13" fill="var(--ink)">h2a</text><line x1="88" y1="87" x2="250" y2="87" stroke="var(--teal)" stroke-width="2" marker-end="url(#ab6)"/><circle cx="80" cy="124" r="4" fill="var(--accent)"/><text x="62" y="129" text-anchor="middle" font-size="13" fill="var(--ink)">h3</text><circle cx="260" cy="124" r="4" fill="var(--amber)"/><text x="288" y="129" text-anchor="middle" font-size="13" fill="var(--ink)">h3a</text><line x1="88" y1="124" x2="250" y2="124" stroke="var(--teal)" stroke-width="2" marker-end="url(#ab6)"/><circle cx="80" cy="161" r="4" fill="var(--accent)"/><text x="62" y="166" text-anchor="middle" font-size="13" fill="var(--ink)">h4</text><circle cx="260" cy="161" r="4" fill="var(--amber)"/><text x="288" y="166" text-anchor="middle" font-size="13" fill="var(--ink)">h4a</text><line x1="88" y1="161" x2="250" y2="161" stroke="var(--teal)" stroke-width="2" marker-end="url(#ab6)"/><text x="170" y="196" text-anchor="middle" font-size="13" fill="var(--teal)">f(h) = ha</text></svg><figcaption>تابع $f(h)=ha$ هر عضو $H$ را به یک عضو $Ha$ می‌فرستد. قانون حذف تضمین می‌کند دو فلش به یک نقطه نمی‌رسند.</figcaption></figure>
+<details class="proof"><summary>اثبات</summary><div class="inner">
+<p>تابع $f:H\to Ha$ با ضابطه‌ی $f(h)=ha$ را در نظر می‌گیریم.</p>
+<p><b>یک‌به‌یک:</b> برای $h_1,h_2\in H$:
+$$f(h_1)=f(h_2)\implies h_1a=h_2a\implies h_1=h_2$$
+(با ضرب کردن دو طرف از راست در $a^{-1}$، یعنی قانون حذف).</p>
+<p><b>پوشا:</b> هر عضو $Ha$ به شکل $ha$ با $h\in H$ است و $f(h)=ha$.</p>
+<p>پس $f$ دوسویی است و $|Ha|=|H|$. (این استدلال برای $H$ نامتناهی هم درست است: «هم‌اندازه» یعنی وجود یک دوسویی.) <span class="qed">∎</span></p>
+</div></details>
+</section>
+
+<!-- ============ s4 ============ -->
+<section id="s4"><h2><span class="num">۴</span> قضیه‌ی لاگرانژ</h2>
+<div class="box thm"><div class="bt">📐 قضیه‌ی ۴.۶ (قضیه‌ی لاگرانژ)</div>
+<p>اگر $G$ گروهی متناهی و $H\le G$، آن‌گاه $|H|\,\big|\,|G|$.</p></div>
+<details class="proof"><summary>اثبات</summary><div class="inner">
+<p>چون $H\le G$، طبق گزاره‌ی ۲.۶ عضوهایی $a_1,\dots,a_k\in G$ وجود دارند که $Ha_1,\dots,Ha_k$ دوبه‌دو مجزا هستند و $G=\bigcup_{i=1}^k Ha_i$. (چون $G$ متناهی است، تعداد هم‌دسته‌ها متناهی است؛ آن را $k$ نامیدیم.)</p>
+<p>اندازه‌ی اجتماعی از مجموعه‌های دوبه‌دو مجزا، برابر مجموع اندازه‌هاست. پس با گزاره‌ی ۳.۶:
+$$|G|=\Big|\bigcup_{i=1}^k Ha_i\Big|=\sum_{i=1}^k|Ha_i|=\sum_{i=1}^k|H|=k\,|H|.$$
+پس $|H|$ عدد $|G|$ را عاد می‌کند. <span class="qed">∎</span></p>
+</div></details>
+<p><b>یعنی چه؟</b> لاگرانژ یک «فیلتر» است: در گروهی با ۱۲ عضو، زیرگروه‌ها فقط می‌توانند ۱، ۲، ۳، ۴، ۶ یا ۱۲ عضو داشته باشند. زیرگروه ۵ عضوی یا ۸ عضوی <b>محال</b> است. ولی دقت کن که لاگرانژ نمی‌گوید برای هر مقسوم‌علیه حتماً زیرگروه هست؛ فقط می‌گوید غیرمقسوم‌علیه‌ها ممنوع‌اند.</p>
+<div class="box ex"><div class="bt">✏️ مثال</div>
+<p>در $S_3$ (۶ عضو) زیرگروه‌ها ۱، ۲، ۳ یا ۶ عضو دارند. واقعاً هم همین‌طور است: $\{e\}$؛ سه زیرگروه دوعضوی $\langle(1\,2)\rangle$، $\langle(1\,3)\rangle$، $\langle(2\,3)\rangle$؛ زیرگروه سه‌عضوی $\langle(1\,2\,3)\rangle$؛ و خود $S_3$. هیچ زیرگروه ۴ یا ۵ عضوی ندارد.</p></div>
+<div class="box warn"><div class="bt">⚠️ عکس لاگرانژ در حالت کلی غلط است</div>
+<p>اگر $d\mid |G|$، لزوماً زیرگروهی از مرتبه‌ی $d$ وجود ندارد. مثال معروف: گروه $A_4$ (جایگشت‌های زوج روی ۴ حرف، با ۱۲ عضو) هیچ زیرگروهی از مرتبه‌ی ۶ ندارد (در فصل‌های بعد می‌بینی). ولی برای گروه‌های <b>دوری</b> عکس لاگرانژ درست است (بخش ۷).</p></div>
+</section>
+<!-- ============ s5 ============ -->
+<section id="s5"><h2><span class="num">۵</span> نتیجه‌های لاگرانژ: از مرتبه‌ی عضو تا فرما و اویلر</h2>
+<p>قضیه‌ی لاگرانژ مثل یک کلید است که درهای زیادی را باز می‌کند. هر نتیجه را با اثباتش ببین؛ این‌ها سؤال‌های کلاسیک امتحان‌اند.</p>
+
+<div class="box thm"><div class="bt">📐 نتیجه‌ی ۱ (مرتبه‌ی عضو)</div>
+<p>اگر $G$ متناهی و $a\in G$، آن‌گاه $o(a)\mid |G|$.</p></div>
+<details class="proof"><summary>اثبات</summary><div class="inner">
+<p>$\langle a\rangle$ زیرگروهی از $G$ است، پس طبق لاگرانژ $|\langle a\rangle|\mid|G|$. از جلسه‌ی ۵ می‌دانیم $|\langle a\rangle|=o(a)$. پس $o(a)\mid|G|$. <span class="qed">∎</span></p>
+</div></details>
+
+<div class="box thm"><div class="bt">📐 نتیجه‌ی ۲</div>
+<p>اگر $G$ متناهی و $a\in G$، آن‌گاه $a^{|G|}=1$.</p></div>
+<details class="proof"><summary>اثبات</summary><div class="inner">
+<p>طبق نتیجه‌ی ۱، $|G|=k\,o(a)$ برای یک $k\in\mathbb{Z}$. پس
+$$a^{|G|}=a^{k\,o(a)}=\big(a^{o(a)}\big)^k=1^k=1.$$ <span class="qed">∎</span></p>
+</div></details>
+
+<div class="box ex"><div class="bt">✏️ مثال</div>
+<p>در $U(10)=\{1,3,7,9\}$ (با ضرب به پیمانه‌ی ۱۰) داریم $|U(10)|=4$. پس برای هر عضو $x^4\equiv1$: مثلاً $3^4=81\equiv1\pmod{10}$ و $7^4=2401\equiv 1\pmod{10}$. مرتبه‌ی ۹ برابر ۲ است و $2\mid 4$.</p></div>
+
+<p>حالا این دو نتیجه را روی گروه $U(\mathbb{Z}_n)$ (یا $U(n)$) پیاده می‌کنیم. یادآوری: $U(\mathbb{Z}_n)=\{[a]\mid \gcd(a,n)=1\}$ با ضرب به پیمانه‌ی $n$ یک گروه است و $|U(\mathbb{Z}_n)|=\varphi(n)$ (تعداد عددهای $1\le a\le n$ که نسبت به $n$ اول‌اند).</p>
+
+<div class="box thm"><div class="bt">📐 نتیجه‌ی ۳ (قضیه‌ی اویلر)</div>
+<p>اگر $a\in\mathbb{Z}$، $n\in\mathbb{N}$ و $(a,n)=1$، آن‌گاه $a^{\varphi(n)}\equiv 1\pmod n$.</p></div>
+<details class="proof"><summary>اثبات</summary><div class="inner">
+<p>چون $(a,n)=1$، داریم $[a]\in U(\mathbb{Z}_n)$. این گروه $\varphi(n)$ عضو دارد، پس طبق نتیجه‌ی ۲:
+$[a]^{\varphi(n)}=[1]$، یعنی $[a^{\varphi(n)}]=[1]$، یعنی $a^{\varphi(n)}\equiv1\pmod n$. <span class="qed">∎</span></p>
+</div></details>
+
+<div class="box thm"><div class="bt">📐 نتیجه‌ی ۴ (قضیه‌ی کوچک فرما)</div>
+<p>اگر $p$ اول و $(a,p)=1$، آن‌گاه $a^{p-1}\equiv1\pmod p$.</p></div>
+<details class="proof"><summary>اثبات</summary><div class="inner">
+<p>طبق اویلر $a^{\varphi(p)}\equiv1\pmod p$. چون $p$ اول است، همه‌ی عددهای $1,2,\dots,p-1$ نسبت به $p$ اول‌اند، پس $\varphi(p)=p-1$ و $a^{p-1}\equiv1\pmod p$. <span class="qed">∎</span></p>
+</div></details>
+
+<div class="box thm"><div class="bt">📐 نتیجه‌ی ۵</div>
+<p>اگر $p$ اول و $a\in\mathbb{Z}$ دلخواه، آن‌گاه $a^p\equiv a\pmod p$.</p></div>
+<details class="proof"><summary>اثبات</summary><div class="inner">
+<p>دو حالت داریم. <b>حالت ۱:</b> $(a,p)=1$. طبق فرما $a^{p-1}\equiv1$؛ دو طرف را در $a$ ضرب می‌کنیم: $a^p\equiv a\pmod p$.</p>
+<p><b>حالت ۲:</b> $(a,p)\ne1$. چون تنها مقسوم‌علیه‌های مثبت $p$ عددهای ۱ و $p$ هستند، $(a,p)=p$ و لذا $p\mid a$. پس $a\equiv0$ و $a^p\equiv0\equiv a\pmod p$. <span class="qed">∎</span></p>
+</div></details>
+
+<div class="box ex"><div class="bt">✏️ مثال (کاربرد محاسباتی)</div>
+<p>باقی‌مانده‌ی $3^{100}$ بر ۷؟ طبق فرما $3^6\equiv1\pmod7$. چون $100=6\cdot16+4$:
+$$3^{100}=(3^6)^{16}\cdot3^4\equiv 1\cdot 81\equiv 4\pmod 7.$$</p></div>
+
+<div class="widget" id="w-euler"><div class="wt">🔬 آزمایشگاه اویلر و فرما</div>
+<p>یک $n$ و یک $a$ انتخاب کن. توان‌های $a$ به پیمانه‌ی $n$ را می‌بینی تا وقتی به ۱ برسد (این همان مرتبه‌ی $a$ در $U(n)$ است) و می‌بینی که این مرتبه همیشه $\varphi(n)$ را عاد می‌کند.</p>
+<div class="ctl">$n=$ <input type="number" id="eu-n" value="15" min="2" max="200"> $a=$ <input type="number" id="eu-a" value="2" min="1" max="999"></div>
+<div class="out" id="eu-out"></div>
+</div>
+
+<div class="box thm"><div class="bt">📐 نتیجه‌ی ۶ (مرتبه‌های نسبت به هم اول)</div>
+<p>اگر $H$ و $K$ دو زیرگروه متناهی $G$ باشند و $(|H|,|K|)=1$، آن‌گاه $H\cap K=1$ (یعنی $\{1\}$).</p></div>
+<details class="proof"><summary>اثبات</summary><div class="inner">
+<p>$H\cap K$ هم زیرگروه $H$ است و هم زیرگروه $K$. طبق لاگرانژ $|H\cap K|\mid|H|$ و $|H\cap K|\mid|K|$. پس $|H\cap K|$ مقسوم‌علیه مشترک $|H|$ و $|K|$ است و چون این دو نسبت به هم اول‌اند، $|H\cap K|=1$. چون $1\in H\cap K$، داریم $H\cap K=\{1\}$. <span class="qed">∎</span></p>
+</div></details>
+
+<div class="box thm"><div class="bt">📐 نتیجه‌ی ۷ (گروه از مرتبه‌ی اول)</div>
+<p>اگر $|G|=p$ که $p$ عددی اول است، آن‌گاه $G$ دوری است و $G\cong\mathbb{Z}_p$. در واقع <b>هر</b> عضو غیرهمانی، $G$ را تولید می‌کند.</p></div>
+<details class="proof"><summary>اثبات</summary><div class="inner">
+<p>چون $p\ge2$، گروه $G$ عضوی مثل $a\ne1$ دارد؛ پس $o(a)\ne1$. طبق نتیجه‌ی ۱، $o(a)\mid|G|=p$. چون $p$ اول است، $o(a)\in\{1,p\}$ و چون $o(a)\ne1$، داریم $o(a)=p=|G|$.</p>
+<p>پس $|\langle a\rangle|=p=|G|$ و چون $\langle a\rangle\subseteq G$ و هر دو متناهی و هم‌اندازه‌اند، $G=\langle a\rangle$ (این همان قسمت دوم گزاره‌ی ۳.۵ است). پس $G$ دوری است و طبق گزاره‌ی ۶.۵ (هر گروه دوری از مرتبه‌ی $n$ با $\mathbb{Z}_n$ یکریخت است)، $G\cong\mathbb{Z}_p$. <span class="qed">∎</span></p>
+</div></details>
+
+<div class="box thm"><div class="bt">📐 نتیجه‌ی ۸ (گروه بدون زیرگروه غیربدیهی)</div>
+<p>اگر $G\ne1$ گروهی باشد که هیچ زیرگروه غیربدیهی (یعنی غیر از $\{1\}$ و $G$) ندارد، آن‌گاه $G\cong\mathbb{Z}_p$ برای یک عدد اول $p$.</p></div>
+<details class="proof"><summary>اثبات</summary><div class="inner">
+<p><b>گام ۱ (دوری است):</b> چون $G\ne1$، عضوی $a\ne1$ هست؛ پس $\langle a\rangle\ne1$. چون $\langle a\rangle$ زیرگروه است و $G$ زیرگروه غیربدیهی ندارد، $G=\langle a\rangle$.</p>
+<p><b>گام ۲ (متناهی است):</b> طبق قسمت اول گزاره‌ی ۱۰.۵، گروه دوری نامتناهی بی‌نهایت زیرگروه دارد (مثلاً در $\mathbb{Z}$: $2\mathbb{Z},3\mathbb{Z},\dots$). پس $G$ دوری متناهی است.</p>
+<p><b>گام ۳ (مرتبه اول است):</b> طبق قسمت دوم گزاره‌ی ۱۰.۵، برای هر مقسوم‌علیه مثبت $d$ از $|G|$ دقیقاً یک زیرگروه از مرتبه‌ی $d$ وجود دارد. چون فقط دو زیرگروه داریم ($1$ و $G$)، $|G|$ فقط دو مقسوم‌علیه مثبت دارد؛ یعنی $|G|=p$ اول است. حالا گزاره‌ی ۶.۵ می‌دهد $G\cong\mathbb{Z}_p$. <span class="qed">∎</span></p>
+</div></details>
+</section>
+
+<!-- ============ s6 ============ -->
+<section id="s6"><h2><span class="num">۶</span> رده‌بندی همه‌ی گروه‌های از مرتبه‌ی حداکثر ۵</h2>
+<p>«رده‌بندی تا حد یکریختی» یعنی فهرست کردن همه‌ی گروه‌های ممکن، به‌طوری که هر گروهی از آن مرتبه دقیقاً با یکی از آن‌ها یکریخت باشد.</p>
+<ul>
+<li>مرتبه‌ی ۱: فقط گروه بدیهی $G=1$.</li>
+<li>مرتبه‌های ۲، ۳ و ۵ (اول‌اند): طبق نتیجه‌ی ۷، فقط $\mathbb{Z}_2$، $\mathbb{Z}_3$ و $\mathbb{Z}_5$.</li>
+<li>مرتبه‌ی ۴: طبق نتیجه‌ی ۱، مرتبه‌ی هر عضو غیرهمانی ۲ یا ۴ است.
+ <ul><li>اگر عضوی از مرتبه‌ی ۴ باشد، $G$ دوری و $G\cong\mathbb{Z}_4$.</li>
+ <li>وگرنه هر سه عضو غیرهمانی مرتبه‌ی ۲ دارند و $G$ با <b>گروه چهارتایی کلاین</b> $V$ یکریخت است (اثبات کامل در مسئله‌ی ۶ از بخش مسئله‌های حل‌شده).</li></ul></li>
+</ul>
+<p>چون $\mathbb{Z}_4$ عضوی از مرتبه‌ی ۴ دارد ولی $V$ ندارد، $V\not\cong\mathbb{Z}_4$. پس دقیقاً دو گروه غیریکریخت از مرتبه‌ی ۴ داریم.</p>
+<div class="tablewrap"><table>
+<tr><th>$|G|$</th><th>گروه‌ها (تا حد یکریختی)</th><th>دلیل</th></tr>
+<tr><td>۱</td><td>$1$</td><td>بدیهی</td></tr>
+<tr><td>۲</td><td>$\mathbb{Z}_2$</td><td>مرتبه‌ی اول</td></tr>
+<tr><td>۳</td><td>$\mathbb{Z}_3$</td><td>مرتبه‌ی اول</td></tr>
+<tr><td>۴</td><td>$\mathbb{Z}_4,\ V$</td><td>مرتبه‌ی عضوها ۲ یا ۴</td></tr>
+<tr><td>۵</td><td>$\mathbb{Z}_5$</td><td>مرتبه‌ی اول</td></tr>
+</table></div>
+<div id="cay-v"></div>
+<p class="hint" style="text-align:center">جدول کیلی گروه کلاین $V=\{e,a,b,c\}$: هر عضو وارون خودش است و حاصل‌ضرب هر دو عضو غیرهمانی متمایز، سومی است. (ماوس را روی خانه‌ها ببر.)</p>
+<div class="box idea"><div class="bt">💡 نکته</div><p>نتیجه: کوچک‌ترین گروه غیرآبلی حداقل ۶ عضو دارد (و $S_3$ با ۶ عضو غیرآبلی است)؛ چون همه‌ی گروه‌های بالا آبلی‌اند.</p></div>
+</section>
+
+<!-- ============ s7 ============ -->
+<section id="s7"><h2><span class="num">۷</span> عکسِ لاگرانژ برای گروه‌های دوری</h2>
+<p>در جلسه‌ی ۵ دیدیم (گزاره‌ی ۱۰.۵) که گروه دوری از مرتبه‌ی $n$، برای هر $d\mid n$ <b>دقیقاً یک</b> زیرگروه از مرتبه‌ی $d$ دارد. حالا عکس آن را ثابت می‌کنیم: اگر برای هر $d$ <b>حداکثر یک</b> زیرگروه از مرتبه‌ی $d$ باشد، گروه دوری است.</p>
+<figure class="fig"><svg viewBox="0 0 360 240" width="100%" style="max-width:360px" role="img"><line x1="170" y1="28" x2="80" y2="92" stroke="var(--line)" stroke-width="2.5"/><line x1="170" y1="28" x2="220" y2="92" stroke="var(--line)" stroke-width="2.5"/><line x1="80" y1="92" x2="130" y2="156" stroke="var(--line)" stroke-width="2.5"/><line x1="220" y1="92" x2="130" y2="156" stroke="var(--line)" stroke-width="2.5"/><line x1="220" y1="92" x2="290" y2="156" stroke="var(--line)" stroke-width="2.5"/><line x1="130" y1="156" x2="200" y2="215" stroke="var(--line)" stroke-width="2.5"/><line x1="290" y1="156" x2="200" y2="215" stroke="var(--line)" stroke-width="2.5"/><rect x="126" y="13" width="88" height="30" rx="15" fill="var(--paper)" stroke="var(--accent)" stroke-width="2"/><text x="170" y="33" text-anchor="middle" font-size="12" fill="var(--ink)">⟨1⟩=Z₁₂</text><circle cx="214" cy="15" r="10" fill="var(--teal)"/><text x="214" y="19" text-anchor="middle" font-size="11" fill="#fff">12</text><rect x="36" y="77" width="88" height="30" rx="15" fill="var(--paper)" stroke="var(--accent)" stroke-width="2"/><text x="80" y="97" text-anchor="middle" font-size="12" fill="var(--ink)">⟨3⟩</text><circle cx="124" cy="79" r="10" fill="var(--teal)"/><text x="124" y="83" text-anchor="middle" font-size="11" fill="#fff">4</text><rect x="176" y="77" width="88" height="30" rx="15" fill="var(--paper)" stroke="var(--accent)" stroke-width="2"/><text x="220" y="97" text-anchor="middle" font-size="12" fill="var(--ink)">⟨2⟩</text><circle cx="264" cy="79" r="10" fill="var(--teal)"/><text x="264" y="83" text-anchor="middle" font-size="11" fill="#fff">6</text><rect x="86" y="141" width="88" height="30" rx="15" fill="var(--paper)" stroke="var(--accent)" stroke-width="2"/><text x="130" y="161" text-anchor="middle" font-size="12" fill="var(--ink)">⟨6⟩</text><circle cx="174" cy="143" r="10" fill="var(--teal)"/><text x="174" y="147" text-anchor="middle" font-size="11" fill="#fff">2</text><rect x="246" y="141" width="88" height="30" rx="15" fill="var(--paper)" stroke="var(--accent)" stroke-width="2"/><text x="290" y="161" text-anchor="middle" font-size="12" fill="var(--ink)">⟨4⟩</text><circle cx="334" cy="143" r="10" fill="var(--teal)"/><text x="334" y="147" text-anchor="middle" font-size="11" fill="#fff">3</text><rect x="156" y="200" width="88" height="30" rx="15" fill="var(--paper)" stroke="var(--accent)" stroke-width="2"/><text x="200" y="220" text-anchor="middle" font-size="12" fill="var(--ink)">{0}</text><circle cx="244" cy="202" r="10" fill="var(--teal)"/><text x="244" y="206" text-anchor="middle" font-size="11" fill="#fff">1</text></svg><figcaption>نمودار زیرگروه‌های $\mathbb{Z}_{12}$: برای هر مقسوم‌علیه ۱۲ (عدد داخل دایره‌ی سبز) دقیقاً یک زیرگروه. خط یعنی «زیرگروهِ» (پایینی درون بالایی است).</figcaption></figure>
+
+<div class="box thm"><div class="bt">📐 گزاره‌ی ۵.۶</div>
+<p>فرض کنید $G$ گروهی متناهی از مرتبه‌ی $n$ باشد و برای هر عدد طبیعی $d$ با $d\mid n$، $G$ حداکثر یک زیرگروه از مرتبه‌ی $d$ داشته باشد. آن‌گاه $G$ دوری است.</p></div>
+<details class="proof"><summary>اثبات</summary><div class="inner">
+<p><b>ایده:</b> عضوهای $G$ را بر اساس مرتبه‌شان در «سطل‌ها» می‌ریزیم و می‌شماریم. نشان می‌دهیم سطل «مرتبه‌ی $n$» خالی نیست.</p>
+<p>برای هر $d\mid n$ قرار دهید $A_d=\{x\in G\mid o(x)=d\}$. <b>ادعا:</b> اگر $A_d\neq\varnothing$ آن‌گاه $|A_d|=\varphi(d)$، و اگر $A_d=\varnothing$ آن‌گاه $|A_d|=0$. در هر حال $|A_d|\le\varphi(d)$.</p>
+<p><b>اثبات ادعا:</b> حالت تهی روشن است. فرض کنید $a\in A_d$. پس $\langle a\rangle$ زیرگروهی از مرتبه‌ی $d$ است. اگر $b\in A_d$ دلخواه باشد، $\langle b\rangle$ هم زیرگروهی از مرتبه‌ی $d$ است و طبق فرض (حداکثر یک زیرگروه از مرتبه‌ی $d$)، $\langle b\rangle=\langle a\rangle$. پس $b$ مولدی از $\langle a\rangle$ است. برعکس، هر مولد $\langle a\rangle$ مرتبه‌ی $d$ دارد و در $A_d$ است. پس $A_d$ دقیقاً مجموعه‌ی مولدهای $\langle a\rangle$ است که طبق گزاره‌ی ۷.۵ تعدادشان $\varphi(d)$ است.</p>
+<p><b>شمارش:</b> طبق نتیجه‌ی ۱ لاگرانژ، مرتبه‌ی هر عضو $n$ را عاد می‌کند؛ پس هر عضو در یکی از $A_d$ها با $d\mid n$ است: $G=\bigcup_{d\mid n}A_d$. این $A_d$ها دوبه‌دو مجزا هستند (هر عضو فقط یک مرتبه دارد). پس
+$$n=|G|=\sum_{d\mid n}|A_d|.$$
+از طرف دیگر طبق گزاره‌ی ۱۲.۵، $\sum_{d\mid n}\varphi(d)=n$. پس
+$$\sum_{d\mid n}|A_d|=\sum_{d\mid n}\varphi(d).$$
+چون هر جمله‌ی سمت چپ کوچک‌تر یا مساوی جمله‌ی متناظر سمت راست است و مجموع‌ها برابرند، باید برای هر $d\mid n$ داشته باشیم $|A_d|=\varphi(d)$. به‌خصوص $|A_n|=\varphi(n)>0$، یعنی $G$ عضوی از مرتبه‌ی $n$ دارد و (طبق قسمت دوم گزاره‌ی ۳.۵) $G$ دوری است. <span class="qed">∎</span></p>
+</div></details>
+
+<div class="box ex"><div class="bt">✏️ واقعیت: معادله‌ی $x^d=1$ در گروه دوری</div>
+<p>اگر $G=\langle a\rangle$ از مرتبه‌ی $n$ و $d\mid n$، معادله‌ی $x^d=1$ در $G$ <b>دقیقاً $d$ جواب</b> دارد:
+$$1,\ a^{n/d},\ a^{2n/d},\ \dots,\ a^{(d-1)n/d}.$$</p>
+<p><b>چرا؟</b> هر عضو $G$ به شکل یکتای $a^k$ با $0\le k\le n-1$ است. داریم $(a^k)^d=1\iff n\mid kd\iff \frac{n}{d}\mid k$ (دو طرف را بر $d$ تقسیم کن). مضرب‌های $\frac nd$ در بازه‌ی $0\le k\le n-1$ دقیقاً $0,\frac nd,\dots,(d-1)\frac nd$ هستند، یعنی $d$ عدد.</p></div>
+
+<div class="box thm"><div class="bt">📐 نتیجه (محک معادله‌ای دوری بودن)</div>
+<p>اگر $G$ متناهی از مرتبه‌ی $n$ باشد و برای هر $d\mid n$ معادله‌ی $x^d=1$ <b>حداکثر</b> $d$ جواب در $G$ داشته باشد، آن‌گاه $G$ دوری است.</p></div>
+<details class="proof"><summary>اثبات</summary><div class="inner">
+<p>نشان می‌دهیم برای هر $d\mid n$، $G$ حداکثر یک زیرگروه از مرتبه‌ی $d$ دارد؛ آن‌گاه گزاره‌ی ۵.۶ کار را تمام می‌کند.</p>
+<p>اگر زیرگروهی از مرتبه‌ی $d$ نباشد، حرفی نیست. فرض کنید $H$ زیرگروهی از مرتبه‌ی $d$ باشد. برای هر $a\in H$ طبق نتیجه‌ی ۲ لاگرانژ (در گروه $H$): $a^{d}=a^{|H|}=1$. پس هر یک از $d$ عضو $H$ جواب $x^d=1$ است. چون این معادله حداکثر $d$ جواب دارد، مجموعه‌ی جواب‌ها دقیقاً $H$ است:
+$$H=\{x\in G\mid x^d=1\}.$$
+همین استدلال برای هر زیرگروه دیگر $K$ از مرتبه‌ی $d$ می‌دهد $K=\{x\in G\mid x^d=1\}=H$. پس حداکثر یک زیرگروه از مرتبه‌ی $d$ هست. <span class="qed">∎</span></p>
+</div></details>
+
+<div class="box thm"><div class="bt">📐 گزاره‌ی ۶.۶ (پنج شرط معادل)</div>
+<p>برای گروه متناهی $G$ شرایط زیر معادل‌اند:</p>
+<ol>
+<li>برای هر $d\mid|G|$، $G$ <b>دقیقاً</b> یک زیرگروه از مرتبه‌ی $d$ دارد؛</li>
+<li>برای هر $d\mid|G|$، $G$ <b>حداکثر</b> یک زیرگروه از مرتبه‌ی $d$ دارد؛</li>
+<li>$G$ دوری است؛</li>
+<li>برای هر $d\mid|G|$، معادله‌ی $x^d=1$ <b>دقیقاً</b> $d$ جواب در $G$ دارد؛</li>
+<li>برای هر $d\mid|G|$، معادله‌ی $x^d=1$ <b>حداکثر</b> $d$ جواب در $G$ دارد.</li>
+</ol></div>
+<details class="proof"><summary>اثبات</summary><div class="inner">
+<p>زنجیره‌ی استلزام‌ها: $(1)\Rightarrow(2)$ بدیهی. $(2)\Rightarrow(3)$ گزاره‌ی ۵.۶. $(3)\Rightarrow(4)$ واقعیت بالا درباره‌ی $x^d=1$. $(4)\Rightarrow(5)$ بدیهی. $(5)\Rightarrow(3)$ نتیجه‌ی قبل. $(3)\Rightarrow(1)$ قسمت دوم گزاره‌ی ۱۰.۵. پس همه با (۳) و در نتیجه با هم معادل‌اند. <span class="qed">∎</span></p>
+</div></details>
+<div class="box ex"><div class="bt">✏️ کاربرد سریع</div>
+<p>$V$ (گروه کلاین) دوری نیست، چون معادله‌ی $x^2=1$ در آن ۴ جواب دارد و $4>2$. همین‌طور $U(8)=\{1,3,5,7\}$ دوری نیست: $1^2\equiv3^2\equiv5^2\equiv7^2\equiv1\pmod 8$.</p></div>
+</section>
+<!-- ============ s8 ============ -->
+<section id="s8"><h2><span class="num">۸</span> هم‌دسته‌های چپ؛ تعداد راست‌ها = تعداد چپ‌ها</h2>
+<p>اگر به‌جای $ab^{-1}$ از $a^{-1}b$ استفاده کنیم، تصویر آینه‌ای همه‌چیز به دست می‌آید.</p>
+<div class="box def"><div class="bt">📘 تعریف (هم‌دسته‌ی چپ)</div>
+<p>رابطه‌ی $a\approx b\iff a^{-1}b\in H$ (در نماد جمعی: $-a+b\in H$) هم یک رابطه‌ی هم‌ارزی روی $G$ است و کلاس $a$ برابر است با
+$$aH=\{ah\mid h\in H\},$$
+که آن را <b>هم‌دسته‌ی چپ</b> (left coset) $H$ در $G$ می‌نامیم. در نماد جمعی: $a+H$.</p></div>
+<div class="box thm"><div class="bt">📐 گزاره‌ی ۷.۶</div>
+<p>اگر $H\le G$، آن‌گاه: (۱) $aH=bH\iff a^{-1}b\in H$؛ (۲) $aH\ne\varnothing$؛ (۳) یا $aH\cap bH=\varnothing$ یا $aH=bH$؛ (۴) $G=\bigcup_{a\in G}aH$. پس هم‌دسته‌های چپ هم یک افراز $G$ می‌سازند و هر کدام $|H|$ عضو دارند (با تابع $h\mapsto ah$).</p></div>
+<details class="proof"><summary>اثبات</summary><div class="inner">
+<p>عیناً مثل گزاره‌ی ۲.۶ با جای چپ و راست عوض‌شده. مثلاً برای (۱): اگر $aH=bH$، چون $b=b1\in bH=aH$، $b=ah$ و $a^{-1}b=h\in H$. برعکس اگر $a^{-1}b=h\in H$، آن‌گاه $b=ah$ و $a=bh^{-1}$؛ پس $bh'=a(hh')\in aH$ و $ah'=b(h^{-1}h')\in bH$، یعنی $aH=bH$. (۲) تا (۴) مانند قبل. <span class="qed">∎</span></p>
+</div></details>
+<div class="box warn"><div class="bt">⚠️ دقت در محک‌ها</div>
+<p>راست: $Ha=Hb\iff ab^{-1}\in H$. چپ: $aH=bH\iff a^{-1}b\in H$. جای وارون را اشتباه نگیر! یک راه حفظ کردن: در هم‌دسته‌ی راست، $a$ و $b$ سمت راست‌اند، پس «$b$ را از راست حذف کن»: $ab^{-1}$. در هم‌دسته‌ی چپ «$a$ را از چپ حذف کن»: $a^{-1}b$.</p></div>
+
+<p><b>آیا $aH=Ha$؟</b> در گروه آبلی همیشه بله. ولی در گروه غیرآبلی لزوماً نه. در $S_3$ قرارداد ما این است که $\sigma\tau$ یعنی «اول $\tau$ بعد $\sigma$» (مثل ترکیب تابع‌ها، همان قرارداد کتاب). نماد $(1\,2)$ یعنی ۱ و ۲ جابه‌جا شوند و $(1\,2\,3)$ یعنی $1\to2\to3\to1$.</p>
+<figure class="fig"><svg viewBox="0 0 360 170" width="100%" style="max-width:360px" role="img"><text x="180" y="20" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink-2)">هم‌دسته‌های راست  Ha</text><rect x="12" y="30" width="50" height="34" rx="8" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/><text x="37" y="52" text-anchor="middle" font-size="13" fill="var(--ink)">e</text><rect x="69" y="30" width="50" height="34" rx="8" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/><text x="94" y="52" text-anchor="middle" font-size="13" fill="var(--ink)">(12)</text><rect x="126" y="30" width="50" height="34" rx="8" fill="var(--teal-soft)" stroke="var(--teal)" stroke-width="2"/><text x="151" y="52" text-anchor="middle" font-size="13" fill="var(--ink)">(13)</text><rect x="183" y="30" width="50" height="34" rx="8" fill="var(--teal-soft)" stroke="var(--teal)" stroke-width="2"/><text x="208" y="52" text-anchor="middle" font-size="13" fill="var(--ink)">(132)</text><rect x="240" y="30" width="50" height="34" rx="8" fill="var(--amber-soft)" stroke="var(--amber)" stroke-width="2"/><text x="265" y="52" text-anchor="middle" font-size="13" fill="var(--ink)">(23)</text><rect x="297" y="30" width="50" height="34" rx="8" fill="var(--amber-soft)" stroke="var(--amber)" stroke-width="2"/><text x="322" y="52" text-anchor="middle" font-size="13" fill="var(--ink)">(123)</text><text x="180" y="102" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink-2)">هم‌دسته‌های چپ  aH</text><rect x="12" y="112" width="50" height="34" rx="8" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/><text x="37" y="134" text-anchor="middle" font-size="13" fill="var(--ink)">e</text><rect x="69" y="112" width="50" height="34" rx="8" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/><text x="94" y="134" text-anchor="middle" font-size="13" fill="var(--ink)">(12)</text><rect x="126" y="112" width="50" height="34" rx="8" fill="var(--teal-soft)" stroke="var(--teal)" stroke-width="2"/><text x="151" y="134" text-anchor="middle" font-size="13" fill="var(--ink)">(13)</text><rect x="183" y="112" width="50" height="34" rx="8" fill="var(--teal-soft)" stroke="var(--teal)" stroke-width="2"/><text x="208" y="134" text-anchor="middle" font-size="13" fill="var(--ink)">(123)</text><rect x="240" y="112" width="50" height="34" rx="8" fill="var(--amber-soft)" stroke="var(--amber)" stroke-width="2"/><text x="265" y="134" text-anchor="middle" font-size="13" fill="var(--ink)">(23)</text><rect x="297" y="112" width="50" height="34" rx="8" fill="var(--amber-soft)" stroke="var(--amber)" stroke-width="2"/><text x="322" y="134" text-anchor="middle" font-size="13" fill="var(--ink)">(132)</text></svg><figcaption>زیرگروه $H=\{e,(1\,2)\}$ در $S_3$. هم‌رنگ‌ها در یک هم‌دسته‌اند. هم‌دسته‌ی راست $H(1\,3)=\{(1\,3),(1\,3\,2)\}$ است ولی هم‌دسته‌ی چپ $(1\,3)H=\{(1\,3),(1\,2\,3)\}$. افرازها فرق دارند، ولی <b>تعداد</b> کاشی‌ها در هر دو ۳ است.</figcaption></figure>
+
+<div class="widget" id="w-s3"><div class="wt">🔬 هم‌دسته‌های چپ و راست در $S_3$</div>
+<div class="ctl">زیرگروه $H$: <select id="s3-sel"></select></div>
+<div id="s3-out"></div>
+</div>
+
+<div class="box thm"><div class="bt">📐 گزاره‌ی ۸.۶</div>
+<p>فرض کنید $R$ مجموعه‌ی همه‌ی هم‌دسته‌های راست (متمایز) $H$ در $G$ و $L$ مجموعه‌ی همه‌ی هم‌دسته‌های چپ (متمایز) $H$ در $G$ باشد. آن‌گاه $|R|=|L|$.</p></div>
+<details class="proof"><summary>اثبات</summary><div class="inner">
+<p>$R=\{Ha\mid a\in G\}$ و $L=\{aH\mid a\in G\}$. تابع
+$$f:R\to L,\qquad f(Ha)=a^{-1}H$$
+را در نظر می‌گیریم. <b>(توجه: $f(Ha)=aH$ کار نمی‌کند! چون ممکن است $Ha=Hb$ ولی $aH\ne bH$.)</b></p>
+<p><b>خوش‌تعریفی:</b> چون یک هم‌دسته ممکن است با نماینده‌های مختلف نوشته شود، باید نشان دهیم خروجی به نماینده بستگی ندارد: اگر $Ha=Hb$ آن‌گاه $a^{-1}H=b^{-1}H$. داریم
+$$Ha=Hb\implies ab^{-1}\in H\implies (a^{-1})^{-1}b^{-1}\in H\implies a^{-1}H=b^{-1}H.$$
+(آخرین گام، محک هم‌دسته‌ی چپ برای $a^{-1}$ و $b^{-1}$ است.)</p>
+<p><b>یک‌به‌یک:</b> مسیر بالا را برعکس می‌رویم:
+$$f(Ha)=f(Hb)\implies a^{-1}H=b^{-1}H\implies (a^{-1})^{-1}b^{-1}\in H\implies ab^{-1}\in H\implies Ha=Hb.$$</p>
+<p><b>پوشا:</b> برای هر $bH\in L$، عضو $Hb^{-1}\in R$ را بگیر: $f(Hb^{-1})=(b^{-1})^{-1}H=bH$.</p>
+<p>پس $f$ دوسویی است و $|R|=|L|$. <span class="qed">∎</span></p>
+</div></details>
+</section>
+
+<!-- ============ s9 ============ -->
+<section id="s9"><h2><span class="num">۹</span> شاخص یک زیرگروه</h2>
+<div class="box def"><div class="bt">📘 تعریف (شاخص)</div>
+<p>اگر $H\le G$، $R=\{Ha\mid a\in G\}$ و $L=\{aH\mid a\in G\}$، <b>شاخص</b> (index) $H$ در $G$ عبارت است از
+$$[G:H]=|R|=|L|,$$
+یعنی تعداد هم‌دسته‌های راست متمایز (= تعداد هم‌دسته‌های چپ متمایز). شاخص ممکن است بی‌نهایت باشد.</p></div>
+<p><b>یعنی چه؟</b> شاخص یعنی «چند تا کاشی». در شکل شکلات ابتدای جلسه، $[G:H]=3$.</p>
+
+<div class="box ex"><div class="bt">✏️ مثال ۱: $[G:1]=|G|$</div>
+<p>اینجا $1$ یعنی زیرگروه $\{1\}$. برای هر $a$، $\{1\}a=\{a\}$؛ پس هم‌دسته‌ها تک‌عضوی‌اند و دقیقاً $|G|$ تا هستند: $[G:1]=|G|$.</p></div>
+<div class="box ex"><div class="bt">✏️ مثال ۲: $[G:G]=1$</div>
+<p>برای هر $a\in G$: $Ga=\{ga\mid g\in G\}=G$ (هر $x\in G$ برابر $(xa^{-1})a$ است). پس فقط یک هم‌دسته داریم: $[G:G]=1$.</p></div>
+<div class="box ex"><div class="bt">✏️ مثال ۳: $[\mathbb{Z}:n\mathbb{Z}]=n$</div>
+<p>برای $n\ge1$، هم‌دسته‌های متمایز $n\mathbb{Z}$ در $\mathbb{Z}$ عبارت‌اند از
+$$n\mathbb{Z},\ n\mathbb{Z}+1,\ n\mathbb{Z}+2,\ \dots,\ n\mathbb{Z}+(n-1)$$
+(کلاس‌های باقی‌مانده به پیمانه‌ی $n$). پس $[\mathbb{Z}:n\mathbb{Z}]=n$. (کتاب $n\ge0$ نوشته است؛ برای $n=0$ زیرگروه $\{0\}$ است و شاخص بی‌نهایت، که با مثال ۱ سازگار است.) جالب است: $\mathbb{Z}$ و $n\mathbb{Z}$ هر دو نامتناهی‌اند ولی شاخص متناهی است.</p></div>
+<div class="box ex"><div class="bt">✏️ مثال ۴</div>
+<p>$G=\langle a\rangle$ از مرتبه‌ی ۸ و $H=\langle a^2\rangle$. داریم $G=\{1,a,\dots,a^7\}$ و $H=\{1,a^2,a^4,a^6\}$. آن‌گاه
+$$H=Ha^2=Ha^4=Ha^6=\{1,a^2,a^4,a^6\},\qquad Ha=Ha^3=Ha^5=Ha^7=\{a,a^3,a^5,a^7\}.$$
+پس $[G:H]=2$. (همان شکل ساعت چپ در بخش ۱.)</p></div>
+
+<div class="widget" id="w-coset"><div class="wt">🔬 هم‌دسته‌ساز در $\mathbb{Z}_n$</div>
+<p>$n$ و $k$ را انتخاب کن تا هم‌دسته‌های $H=\langle k\rangle$ در $\mathbb{Z}_n$ را با رنگ‌ها ببینی.</p>
+<div class="ctl">$n=$ <input type="number" id="cs-n" value="12" min="2" max="24"> $k=$ <input type="number" id="cs-k" value="4" min="0" max="40"></div>
+<div id="cs-fig" style="text-align:center"></div>
+<div class="out" id="cs-out"></div>
+</div>
+
+<div class="box thm"><div class="bt">📐 گزاره‌ی ۹.۶ (قانون برج)</div>
+<p>اگر $K\le H\le G$، آن‌گاه $[G:K]=[G:H]\,[H:K]$.</p></div>
+<figure class="fig"><svg viewBox="0 0 340 190" width="100%" style="max-width:340px" role="img"><rect x="20" y="30" width="96" height="120" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2.5"/><line x1="68" y1="36" x2="68" y2="144" stroke="var(--accent)" stroke-dasharray="4 4" stroke-width="1.6"/><text x="68" y="22" text-anchor="middle" font-size="14" font-weight="700" fill="var(--accent)">H</text><text x="44" y="95" text-anchor="middle" font-size="11" fill="var(--ink)">K·</text><text x="92" y="95" text-anchor="middle" font-size="11" fill="var(--ink)">K·</text><rect x="122" y="30" width="96" height="120" rx="10" fill="var(--teal-soft)" stroke="var(--teal)" stroke-width="2.5"/><line x1="170" y1="36" x2="170" y2="144" stroke="var(--teal)" stroke-dasharray="4 4" stroke-width="1.6"/><text x="170" y="22" text-anchor="middle" font-size="14" font-weight="700" fill="var(--teal)">Ha1</text><text x="146" y="95" text-anchor="middle" font-size="11" fill="var(--ink)">K·</text><text x="194" y="95" text-anchor="middle" font-size="11" fill="var(--ink)">K·</text><rect x="224" y="30" width="96" height="120" rx="10" fill="var(--amber-soft)" stroke="var(--amber)" stroke-width="2.5"/><line x1="272" y1="36" x2="272" y2="144" stroke="var(--amber)" stroke-dasharray="4 4" stroke-width="1.6"/><text x="272" y="22" text-anchor="middle" font-size="14" font-weight="700" fill="var(--amber)">Ha2</text><text x="248" y="95" text-anchor="middle" font-size="11" fill="var(--ink)">K·</text><text x="296" y="95" text-anchor="middle" font-size="11" fill="var(--ink)">K·</text><text x="170" y="175" text-anchor="middle" font-size="13" fill="var(--ink-2)">[G:H]=3 ، [H:K]=2 ⇒ [G:K]=6</text></svg><figcaption>هر هم‌دسته‌ی $H$ (ستون‌های رنگی) خودش به هم‌دسته‌های $K$ تکه می‌شود. تعداد کل تکه‌های کوچک = (تعداد ستون‌ها) × (تکه در هر ستون).</figcaption></figure>
+<details class="proof"><summary>اثبات</summary><div class="inner">
+<p>چون $H\le G$، عضوهایی $\{a_i\mid i\in I\}$ هست که $Ha_i$ها دوبه‌دو مجزا و $G=\bigcup_{i\in I}Ha_i$؛ پس $[G:H]=|I|$. چون $K\le H$، عضوهایی $\{h_j\mid j\in J\}$ از $H$ هست که $Kh_j$ها دوبه‌دو مجزا و $H=\bigcup_{j\in J}Kh_j$؛ پس $[H:K]=|J|$.</p>
+<p>با ضرب کردن تساوی $H=\bigcup_j Kh_j$ از راست در $a_i$: $Ha_i=\bigcup_{j\in J}Kh_ja_i$. پس
+$$G=\bigcup_{i\in I}\bigcup_{j\in J}Kh_ja_i=\bigcup_{(i,j)\in I\times J}Kh_ja_i.$$
+هر $Kh_ja_i$ یک هم‌دسته‌ی راست $K$ است. اگر نشان دهیم این‌ها دوبه‌دو متمایز (مجزا)اند، آن‌گاه $[G:K]=|I\times J|=|I||J|=[G:H][H:K]$.</p>
+<p><b>مجزا بودن:</b> فرض کنید $Kh_ja_i=Kh_{j'}a_{i'}$. چون $Kh_ja_i\subseteq Ha_i$ و $Kh_{j'}a_{i'}\subseteq Ha_{i'}$ و این مجموعه‌ی ناتهی در هر دو هست، $Ha_i\cap Ha_{i'}\ne\varnothing$. پس $Ha_i=Ha_{i'}$ و چون نماینده‌ها از هم‌دسته‌های مجزا انتخاب شده‌اند، $i=i'$. حالا با ضرب از راست در $a_i^{-1}$: $Kh_j=Kh_{j'}$، و به همان دلیل $j=j'$. <span class="qed">∎</span></p>
+</div></details>
+
+<div class="box thm"><div class="bt">📐 نتیجه (لاگرانژ کلی)</div>
+<p>برای هر گروه $G$ و $H\le G$: $|G|=[G:H]\,|H|$. به‌خصوص اگر $G$ متناهی باشد، $[G:H]=\dfrac{|G|}{|H|}$ و $|H|\mid|G|$.</p></div>
+<details class="proof"><summary>اثبات</summary><div class="inner">
+<p>چون $1\le H\le G$، گزاره‌ی ۹.۶ می‌دهد $[G:1]=[G:H][H:1]$. طبق مثال ۱، $[G:1]=|G|$ و $[H:1]=|H|$. پس $|G|=[G:H]|H|$. اگر $G$ متناهی باشد، $[G:H]=|G|/|H|$ و چون شاخص عددی صحیح است، $|H|\mid|G|$. <span class="qed">∎</span></p>
+</div></details>
+<div class="box ex"><div class="bt">✏️ مثال</div><p>$[S_3:\langle(1\,2)\rangle]=6/2=3$ و $[S_3:\langle(1\,2\,3)\rangle]=6/3=2$. در $\mathbb{Z}_{12}$: $[\mathbb{Z}_{12}:\langle4\rangle]=12/3=4$ (چهار رنگ ساعت راست در بخش ۱).</p></div>
+</section>
+
+<!-- ============ s10 ============ -->
+<section id="s10"><h2><span class="num">۱۰</span> ضرب دو زیرگروه: $HK$</h2>
+<div class="box def"><div class="bt">📘 تعریف</div>
+<p>برای زیرگروه‌های $H,K$ از $G$:
+$$HK=\{hk\mid h\in H,\ k\in K\}.$$
+(در نماد جمعی: $H+K$.)</p></div>
+<p><b>یعنی چه؟</b> هر عضوی از $H$ را در هر عضوی از $K$ ضرب کن و همه‌ی نتیجه‌ها را جمع کن. روشن است $H\subseteq HK$ (با $k=1$) و $K\subseteq HK$. همچنین $HK=H\iff K\subseteq H$ و $HK=K\iff H\subseteq K$.</p>
+<div class="box warn"><div class="bt">🚫 نامثال: $HK$ همیشه زیرگروه نیست</div>
+<p>در $S_3$، $H=\{e,(1\,2)\}$ و $K=\{e,(1\,3)\}$. حاصل‌ضرب‌ها: $e$، $(1\,3)$، $(1\,2)$ و $(1\,2)(1\,3)=(1\,3\,2)$. پس $|HK|=4$، که ۶ را عاد نمی‌کند؛ طبق لاگرانژ $HK$ زیرگروه نیست.</p></div>
+
+<div class="box thm"><div class="bt">📐 گزاره‌ی ۱۰.۶</div>
+<p>$HK$ زیرگروه $G$ است اگر و تنها اگر $HK=KH$.</p></div>
+<details class="proof"><summary>اثبات</summary><div class="inner">
+<p><b>(⇐ فرض: $HK$ زیرگروه)</b> فرض کنید $a\in HK$. چون $HK$ زیرگروه است، $a^{-1}\in HK$، پس $a^{-1}=hk$ با $h\in H,k\in K$. پس $a=(hk)^{-1}=k^{-1}h^{-1}\in KH$. لذا $HK\subseteq KH$. برعکس، اگر $a\in KH$، $a=kh$ و $a^{-1}=h^{-1}k^{-1}\in HK$؛ چون $HK$ زیرگروه است، $a=(a^{-1})^{-1}\in HK$. لذا $KH\subseteq HK$ و $HK=KH$.</p>
+<p><b>(⇒ فرض: $HK=KH$)</b> روشن است $1=1\cdot1\in HK$ پس ناتهی است. فرض کنید $a=h_1k_1$ و $b=h_2k_2$ در $HK$. آن‌گاه
+$$ab^{-1}=h_1k_1k_2^{-1}h_2^{-1}.$$
+عضو $k_1k_2^{-1}h_2^{-1}$ در $KH=HK$ است، پس $k_1k_2^{-1}h_2^{-1}=h_3k_3$ برای $h_3\in H$، $k_3\in K$. بنابراین
+$$ab^{-1}=h_1h_3k_3\in HK.$$
+طبق محک فشرده‌ی زیرگروه، $HK\le G$. <span class="qed">∎</span></p>
+</div></details>
+<div class="box idea"><div class="bt">💡 نتیجه‌ی فوری</div><p>اگر $G$ آبلی باشد، $HK=KH$ و لذا $HK$ همیشه زیرگروه است. ($HK=KH$ یعنی «به‌عنوان مجموعه» برابرند، نه این‌که هر $h$ با هر $k$ جابه‌جا شود.)</p></div>
+
+<div class="box thm"><div class="bt">📐 گزاره‌ی ۱۱.۶ (فرمول تعداد اعضای $HK$)</div>
+<p>اگر $H,K$ زیرگروه‌های متناهی $G$ باشند،
+$$|HK|=\frac{|H|\,|K|}{|H\cap K|}.$$
+(این فرمول چه $HK$ زیرگروه باشد چه نباشد درست است.)</p></div>
+<figure class="fig"><svg viewBox="0 0 300 230" width="100%" style="max-width:300px" role="img"><text x="40" y="22" text-anchor="middle" font-size="13" fill="var(--ink-2)">+</text><text x="95.0" y="24" text-anchor="middle" font-size="13" font-weight="700" fill="var(--teal)">0</text><text x="145.0" y="24" text-anchor="middle" font-size="13" font-weight="700" fill="var(--teal)">3</text><text x="195.0" y="24" text-anchor="middle" font-size="13" font-weight="700" fill="var(--teal)">6</text><text x="245.0" y="24" text-anchor="middle" font-size="13" font-weight="700" fill="var(--teal)">9</text><text x="40" y="52" text-anchor="middle" font-size="13" font-weight="700" fill="var(--accent)">0</text><rect x="72" y="36" width="46" height="22" rx="5" fill="var(--rose-soft)" stroke="var(--rose)" stroke-width="1.5"/><text x="95.0" y="52" text-anchor="middle" font-size="12" fill="var(--ink)">0</text><rect x="122" y="36" width="46" height="22" rx="5" fill="var(--paper)" stroke="var(--line)" stroke-width="1.5"/><text x="145.0" y="52" text-anchor="middle" font-size="12" fill="var(--ink)">3</text><rect x="172" y="36" width="46" height="22" rx="5" fill="var(--paper)" stroke="var(--line)" stroke-width="1.5"/><text x="195.0" y="52" text-anchor="middle" font-size="12" fill="var(--ink)">6</text><rect x="222" y="36" width="46" height="22" rx="5" fill="var(--paper)" stroke="var(--line)" stroke-width="1.5"/><text x="245.0" y="52" text-anchor="middle" font-size="12" fill="var(--ink)">9</text><text x="40" y="78" text-anchor="middle" font-size="13" font-weight="700" fill="var(--accent)">2</text><rect x="72" y="62" width="46" height="22" rx="5" fill="var(--paper)" stroke="var(--line)" stroke-width="1.5"/><text x="95.0" y="78" text-anchor="middle" font-size="12" fill="var(--ink)">2</text><rect x="122" y="62" width="46" height="22" rx="5" fill="var(--sky-soft)" stroke="var(--sky)" stroke-width="1.5"/><text x="145.0" y="78" text-anchor="middle" font-size="12" fill="var(--ink)">5</text><rect x="172" y="62" width="46" height="22" rx="5" fill="var(--paper)" stroke="var(--line)" stroke-width="1.5"/><text x="195.0" y="78" text-anchor="middle" font-size="12" fill="var(--ink)">8</text><rect x="222" y="62" width="46" height="22" rx="5" fill="var(--paper)" stroke="var(--line)" stroke-width="1.5"/><text x="245.0" y="78" text-anchor="middle" font-size="12" fill="var(--ink)">11</text><text x="40" y="104" text-anchor="middle" font-size="13" font-weight="700" fill="var(--accent)">4</text><rect x="72" y="88" width="46" height="22" rx="5" fill="var(--paper)" stroke="var(--line)" stroke-width="1.5"/><text x="95.0" y="104" text-anchor="middle" font-size="12" fill="var(--ink)">4</text><rect x="122" y="88" width="46" height="22" rx="5" fill="var(--paper)" stroke="var(--line)" stroke-width="1.5"/><text x="145.0" y="104" text-anchor="middle" font-size="12" fill="var(--ink)">7</text><rect x="172" y="88" width="46" height="22" rx="5" fill="var(--paper)" stroke="var(--line)" stroke-width="1.5"/><text x="195.0" y="104" text-anchor="middle" font-size="12" fill="var(--ink)">10</text><rect x="222" y="88" width="46" height="22" rx="5" fill="var(--paper)" stroke="var(--line)" stroke-width="1.5"/><text x="245.0" y="104" text-anchor="middle" font-size="12" fill="var(--ink)">1</text><text x="40" y="130" text-anchor="middle" font-size="13" font-weight="700" fill="var(--accent)">6</text><rect x="72" y="114" width="46" height="22" rx="5" fill="var(--paper)" stroke="var(--line)" stroke-width="1.5"/><text x="95.0" y="130" text-anchor="middle" font-size="12" fill="var(--ink)">6</text><rect x="122" y="114" width="46" height="22" rx="5" fill="var(--paper)" stroke="var(--line)" stroke-width="1.5"/><text x="145.0" y="130" text-anchor="middle" font-size="12" fill="var(--ink)">9</text><rect x="172" y="114" width="46" height="22" rx="5" fill="var(--rose-soft)" stroke="var(--rose)" stroke-width="1.5"/><text x="195.0" y="130" text-anchor="middle" font-size="12" fill="var(--ink)">0</text><rect x="222" y="114" width="46" height="22" rx="5" fill="var(--paper)" stroke="var(--line)" stroke-width="1.5"/><text x="245.0" y="130" text-anchor="middle" font-size="12" fill="var(--ink)">3</text><text x="40" y="156" text-anchor="middle" font-size="13" font-weight="700" fill="var(--accent)">8</text><rect x="72" y="140" width="46" height="22" rx="5" fill="var(--paper)" stroke="var(--line)" stroke-width="1.5"/><text x="95.0" y="156" text-anchor="middle" font-size="12" fill="var(--ink)">8</text><rect x="122" y="140" width="46" height="22" rx="5" fill="var(--paper)" stroke="var(--line)" stroke-width="1.5"/><text x="145.0" y="156" text-anchor="middle" font-size="12" fill="var(--ink)">11</text><rect x="172" y="140" width="46" height="22" rx="5" fill="var(--paper)" stroke="var(--line)" stroke-width="1.5"/><text x="195.0" y="156" text-anchor="middle" font-size="12" fill="var(--ink)">2</text><rect x="222" y="140" width="46" height="22" rx="5" fill="var(--sky-soft)" stroke="var(--sky)" stroke-width="1.5"/><text x="245.0" y="156" text-anchor="middle" font-size="12" fill="var(--ink)">5</text><text x="40" y="182" text-anchor="middle" font-size="13" font-weight="700" fill="var(--accent)">10</text><rect x="72" y="166" width="46" height="22" rx="5" fill="var(--paper)" stroke="var(--line)" stroke-width="1.5"/><text x="95.0" y="182" text-anchor="middle" font-size="12" fill="var(--ink)">10</text><rect x="122" y="166" width="46" height="22" rx="5" fill="var(--paper)" stroke="var(--line)" stroke-width="1.5"/><text x="145.0" y="182" text-anchor="middle" font-size="12" fill="var(--ink)">1</text><rect x="172" y="166" width="46" height="22" rx="5" fill="var(--paper)" stroke="var(--line)" stroke-width="1.5"/><text x="195.0" y="182" text-anchor="middle" font-size="12" fill="var(--ink)">4</text><rect x="222" y="166" width="46" height="22" rx="5" fill="var(--paper)" stroke="var(--line)" stroke-width="1.5"/><text x="245.0" y="182" text-anchor="middle" font-size="12" fill="var(--ink)">7</text><text x="150" y="216" text-anchor="middle" font-size="12" fill="var(--ink-2)">H=⟨2⟩ , K=⟨3⟩ in Z₁₂</text></svg><figcaption>جدول $h+k$ برای $H=\{0,2,4,6,8,10\}$ و $K=\{0,3,6,9\}$ در $\mathbb{Z}_{12}$. ۲۴ خانه داریم ولی هر عدد دقیقاً $|H\cap K|=|\{0,6\}|=2$ بار تکرار شده (مثلاً ۰ صورتی و ۵ آبی)؛ پس $|H+K|=24/2=12$.</figcaption></figure>
+<details class="proof"><summary>اثبات</summary><div class="inner">
+<p>چون $H\cap K\le K$، عضوهایی $k_1,\dots,k_n\in K$ هست که $(H\cap K)k_i$ها دوبه‌دو مجزا و $K=\bigcup_{i=1}^n(H\cap K)k_i$؛ پس $n=[K:H\cap K]=|K|/|H\cap K|$.</p>
+<p><b>ادعا:</b> $HK=\bigcup_{i=1}^n Hk_i$ و $Hk_i$ها دوبه‌دو مجزا هستند.</p>
+<p><i>تساوی:</i> جزئیت $\supseteq$ روشن است ($Hk_i\subseteq HK$). برای $\subseteq$: اگر $a=hk\in HK$، اندیسی $i$ هست که $k\in(H\cap K)k_i$، یعنی $k=bk_i$ با $b\in H\cap K$. پس $a=hbk_i\in Hk_i$ (چون $hb\in H$).</p>
+<p><i>مجزا بودن:</i> اگر $Hk_i=Hk_{i'}$، آن‌گاه $k_ik_{i'}^{-1}\in H$. از طرفی $k_ik_{i'}^{-1}\in K$. پس $k_ik_{i'}^{-1}\in H\cap K$، یعنی $(H\cap K)k_i=(H\cap K)k_{i'}$ و $i=i'$.</p>
+<p>حالا با گزاره‌ی ۳.۶:
+$$|HK|=\sum_{i=1}^n|Hk_i|=n|H|=\frac{|H||K|}{|H\cap K|}.$$ <span class="qed">∎</span></p>
+</div></details>
+<div class="box ex"><div class="bt">✏️ مثال</div><p>در $S_3$ با $H=\langle(1\,2)\rangle$ و $K=\langle(1\,3)\rangle$: $|HK|=\frac{2\cdot2}{1}=4$ (همان که بالا شمردیم). با $H=\langle(1\,2)\rangle$ و $K=\langle(1\,2\,3)\rangle$: $|HK|=\frac{2\cdot3}{1}=6$ پس $HK=S_3$.</p></div>
+</section>
+
+<!-- ============ s11 ============ -->
+<section id="s11"><h2><span class="num">۱۱</span> مقایسه‌ی شاخص‌ها و نامساوی پوانکاره</h2>
+<div class="box thm"><div class="bt">📐 گزاره‌ی ۱۲.۶</div>
+<p>اگر $H,K\le G$، آن‌گاه $[H:H\cap K]\le[G:K]$. به‌علاوه: اگر $G=HK$ تساوی برقرار است؛ و برعکس، اگر تساوی برقرار باشد و $[G:K]<\infty$، آن‌گاه $G=HK$.</p></div>
+<p><b>یعنی چه؟</b> هم‌دسته‌های $H\cap K$ داخل $H$ را می‌توان به‌صورت یک‌به‌یک در هم‌دسته‌های $K$ داخل $G$ «جا داد» ($(H\cap K)h\mapsto Kh$). پس اولی‌ها کم‌ترند. وقتی $HK$ کل $G$ را بپوشاند، این نگاشت پوشا هم می‌شود.</p>
+<details class="proof"><summary>اثبات</summary><div class="inner">
+<p>قرار دهید $R_1=\{(H\cap K)h\mid h\in H\}$ و $R_2=\{Ka\mid a\in G\}$؛ پس $|R_1|=[H:H\cap K]$ و $|R_2|=[G:K]$. تابع
+$$f:R_1\to R_2,\qquad f\big((H\cap K)h\big)=Kh$$
+را تعریف می‌کنیم.</p>
+<p><b>خوش‌تعریفی و یک‌به‌یکی</b> (هر دو در یک زنجیره‌ی دوطرفه؛ برای $h,h'\in H$ عضو $hh'^{-1}$ همیشه در $H$ است):
+$$(H\cap K)h=(H\cap K)h'\iff hh'^{-1}\in H\cap K\iff hh'^{-1}\in K\iff Kh=Kh'.$$
+جهت $\Rightarrow$ خوش‌تعریفی و جهت $\Leftarrow$ یک‌به‌یکی است. پس $|R_1|\le|R_2|$، یعنی $[H:H\cap K]\le[G:K]$.</p>
+<p><b>اگر $G=HK$:</b> نشان می‌دهیم $f$ پوشاست. فرض کنید $Ka\in R_2$. چون $HK=G$ زیرگروه است، طبق گزاره‌ی ۱۰.۶، $G=HK=KH$. پس $a=kh$ با $k\in K,h\in H$ و
+$$f\big((H\cap K)h\big)=Kh=K(kh)=Ka$$
+(چون $Kk=K$). پس $f$ دوسویی و تساوی برقرار است.</p>
+<p><b>عکس:</b> فرض کنید تساوی برقرار و $[G:K]<\infty$. پس $|R_1|=|R_2|<\infty$ و تابع یک‌به‌یک بین دو مجموعه‌ی متناهی هم‌اندازه، پوشاست. حالا $a\in G$ دلخواه را بگیرید. $Ka^{-1}\in R_2$، پس $h\in H$ هست که $Kh=Ka^{-1}$؛ یعنی $ha\in K$ (محک: $h(a^{-1})^{-1}\in K$). پس $ha=k$ و $a=h^{-1}k\in HK$. لذا $G\subseteq HK$ و چون $HK\subseteq G$، داریم $G=HK$. <span class="qed">∎</span></p>
+</div></details>
+
+<div class="box thm"><div class="bt">📐 نتیجه (نامساوی پوانکاره)</div>
+<p>اگر $H,K\le G$ شاخص متناهی داشته باشند، $H\cap K$ هم شاخص متناهی دارد و
+$$[G:H\cap K]\le[G:H]\,[G:K],$$
+و تساوی برقرار است اگر و تنها اگر $G=HK$.</p></div>
+<details class="proof"><summary>اثبات</summary><div class="inner">
+<p>چون $H\cap K\le H\le G$، با گزاره‌های ۹.۶ و ۱۲.۶:
+$$[G:H\cap K]=[G:H]\,[H:H\cap K]\le[G:H]\,[G:K]<\infty.$$
+تساوی در این نامساوی معادل تساوی $[H:H\cap K]=[G:K]$ است (چون $[G:H]$ عددی مثبت و متناهی است) و طبق گزاره‌ی ۱۲.۶ (با $[G:K]<\infty$) این معادل $G=HK$ است. <span class="qed">∎</span></p>
+</div></details>
+<div class="box ex"><div class="bt">✏️ مثال</div><p>در $\mathbb{Z}$ با $H=4\mathbb{Z}$ و $K=6\mathbb{Z}$: $H\cap K=12\mathbb{Z}$ پس $[\mathbb{Z}:H\cap K]=12<4\cdot6=24$. تساوی برقرار نیست، چون $H+K=2\mathbb{Z}\ne\mathbb{Z}$. ولی با $H=4\mathbb{Z}$ و $K=3\mathbb{Z}$: $H\cap K=12\mathbb{Z}$ و $12=4\cdot3$؛ و واقعاً $4\mathbb{Z}+3\mathbb{Z}=\mathbb{Z}$.</p></div>
+</section>
+<!-- ============ s12 ============ -->
+<section id="s12"><h2><span class="num">۱۲</span> جعبه‌ابزار اثبات</h2>
+<div class="box tech"><div class="bt">🛠 ابزار ۱: نوشتن همه‌ی هم‌دسته‌ها</div>
+<p>۱) $H$ را کامل بنویس. ۲) عضوی $a\notin H$ بردار و $Ha$ را حساب کن (هر عضو $H$ را از راست در $a$ ضرب کن). ۳) عضوی بردار که در هیچ‌کدام از هم‌دسته‌های تاکنون نیست و تکرار کن. ۴) وقتی تعداد عضوهای نوشته‌شده $|G|$ شد تمام است؛ تعداد هم‌دسته‌ها باید $|G|/|H|$ باشد (کنترل!).</p>
+<p><i>جمله‌ی آغاز:</i> «چون $|G|=\dots$ و $|H|=\dots$، طبق لاگرانژ $[G:H]=\dots$ هم‌دسته‌ی راست متمایز داریم که عبارت‌اند از …»</p></div>
+<div class="box tech"><div class="bt">🛠 ابزار ۲: برابری دو هم‌دسته</div>
+<p>هرگز دو هم‌دسته را با «شکل ظاهری» مقایسه نکن؛ از محک استفاده کن: $Ha=Hb\iff ab^{-1}\in H$ و $aH=bH\iff a^{-1}b\in H$. حالت خاص مفید: $Ha=H\iff a\in H$. و: $b\in Ha\iff Hb=Ha$.</p>
+<p><i>جمله‌ی آغاز:</i> «طبق گزاره‌ی ۲.۶، $Ha=Hb$ اگر و تنها اگر $ab^{-1}\in H$. داریم …»</p></div>
+<div class="box tech"><div class="bt">🛠 ابزار ۳: فیلتر لاگرانژ برای مرتبه‌ها</div>
+<p>برای محدود کردن حالت‌ها: «مرتبه‌ی هر زیرگروه/عضو، $|G|$ را عاد می‌کند». الگوهای پرکاربرد:
+۱) $|G|=p$ اول ⇒ هر عضو غیرهمانی مولد است.
+۲) $H\cap K$ زیرگروه هر دو است ⇒ $|H\cap K|$ مقسوم‌علیه مشترک $|H|$ و $|K|$ است.
+۳) اگر $o(x)\mid m$ و $o(x)\mid|G|$ و $\gcd(m,|G|)=1$ ⇒ $x=1$.</p>
+<p><i>جمله‌ی آغاز:</i> «چون $\langle a\rangle\le G$، طبق قضیه‌ی لاگرانژ $o(a)=|\langle a\rangle|$ عدد $|G|$ را عاد می‌کند …»</p></div>
+<div class="box tech"><div class="bt">🛠 ابزار ۴: محاسبه‌ی توان‌های بزرگ به پیمانه‌ی $n$</div>
+<p>۱) بررسی کن $(a,n)=1$. ۲) $\varphi(n)$ را حساب کن ($p$ اول: $p-1$). ۳) نما را بر $\varphi(n)$ تقسیم کن: $N=q\varphi(n)+r$. ۴) $a^N\equiv a^r\pmod n$. اگر $p$ اول و $p\mid a$، جواب ۰ است.</p></div>
+<div class="box tech"><div class="bt">🛠 ابزار ۵: اثبات تساوی تعداد با یک دوسویی</div>
+<p>برای $|X|=|Y|$ که $X,Y$ مجموعه‌ای از هم‌دسته‌ها هستند: ۱) ضابطه را با <b>نماینده</b> تعریف کن (مثلاً $Ha\mapsto a^{-1}H$). ۲) <b>خوش‌تعریفی</b>: اگر $Ha=Hb$ آن‌گاه تصویرها برابرند. ۳) یک‌به‌یک. ۴) پوشا. نکته: معمولاً خوش‌تعریفی و یک‌به‌یکی یک زنجیره‌ی «اگر و تنها اگر» هستند؛ یک‌بار بنویس و دو جهتش را استفاده کن. اگر فقط نامساوی لازم است ($|X|\le|Y|$)، یک‌به‌یکی کافی است.</p>
+<p><i>جمله‌ی آغاز:</i> «تابع $f:R\to L$ با ضابطه‌ی $f(Ha)=a^{-1}H$ را در نظر می‌گیریم. ابتدا نشان می‌دهیم $f$ خوش‌تعریف است …»</p></div>
+<div class="box tech"><div class="bt">🛠 ابزار ۶: تناقض با شمارش ($|HK|$)</div>
+<p>برای نشان دادن «حداکثر یک زیرگروه از مرتبه‌ی …» یا «$HK$ زیرگروه نیست»: فرض خلف کن، $|HK|=\frac{|H||K|}{|H\cap K|}$ را حساب کن و نشان بده یا از $|G|$ بزرگ‌تر است یا (اگر زیرگروه بود) $|G|$ را عاد نمی‌کند.</p></div>
+<div class="box tech"><div class="bt">🛠 ابزار ۷: نگاشت توان وقتی $\gcd(n,|G|)=1$</div>
+<p>اگر $\gcd(n,|G|)=1$ و $x^n=1$ آن‌گاه $o(x)\mid n$ و $o(x)\mid|G|$، پس $x=1$. اگر نگاشت $x\mapsto x^n$ همریختی باشد (یعنی $(ab)^n=a^nb^n$)، این یعنی یک‌به‌یک، و چون $G$ متناهی است، <b>پوشا</b>: هر عضو یک توان $n$ام است. این ابزار در تمرین‌های ۷ و ۸ کتاب کلیدی است.</p></div>
+<div class="box tech"><div class="bt">🛠 ابزار ۸: زیرگروه با شاخص ۲</div>
+<p>اگر $[G:H]=2$، دو هم‌دسته‌ی راست داریم: $H$ و $G\setminus H$؛ دو هم‌دسته‌ی چپ هم $H$ و $G\setminus H$. پس برای $a\notin H$: $Ha=aH=G\setminus H$. و ضرب دو عضو بیرون $H$، داخل $H$ می‌افتد.</p></div>
+</section>
+
+<!-- ============ s13 ============ -->
+<section id="s13"><h2><span class="num">۱۳</span> مسئله‌های حل‌شده</h2>
+
+<div class="problem"><div class="pt">مسئله ۱ <span class="lvl">ساده</span> <span class="tag">تمرین ۱ کتاب</span></div>
+<p>(الف) در $G=S_3$ با $H=\{\sigma\in S_3\mid\sigma(1)=1\}$ همه‌ی هم‌دسته‌های راست $H$ را بنویسید. (ب) همین کار را برای $G=\langle a\rangle$ از مرتبه‌ی ۱۰ و $H=\langle a^5\rangle$ انجام دهید.</p>
+<p class="hint">💡 ایده: اول $H$ را پیدا کن، بعد با لاگرانژ تعداد هم‌دسته‌ها را بدان و یکی‌یکی بساز.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step">(الف) جایگشت‌هایی که ۱ را ثابت نگه می‌دارند: $e$ و $(2\,3)$. پس $H=\{e,(2\,3)\}$ و $|H|=2$. طبق لاگرانژ $[S_3:H]=6/2=3$ هم‌دسته‌ی راست داریم.</div>
+<div class="step">$H(1\,2)=\{(1\,2),\ (2\,3)(1\,2)\}$. محاسبه (اول $(1\,2)$ بعد $(2\,3)$): $1\to2\to3$، $2\to1\to1$، $3\to3\to2$؛ پس $(2\,3)(1\,2)=(1\,3\,2)$. لذا $H(1\,2)=\{(1\,2),(1\,3\,2)\}$.</div>
+<div class="step">$H(1\,3)=\{(1\,3),\ (2\,3)(1\,3)\}$: $1\to3\to2$، $3\to1\to1$، $2\to2\to3$؛ پس $(2\,3)(1\,3)=(1\,2\,3)$. لذا $H(1\,3)=\{(1\,3),(1\,2\,3)\}$.</div>
+<div class="step">کنترل: $H\cup H(1\,2)\cup H(1\,3)$ هر ۶ عضو $S_3$ را دقیقاً یک‌بار دارد. ✓ (تعبیر جالب: $H\sigma$ مجموعه‌ی جایگشت‌هایی است که $\sigma^{-1}(1)$ را به ۱ می‌برند؛ مثلاً اعضای $H(1\,2)$ هر دو ۲ را به ۱ می‌برند.)</div>
+<div class="step">(ب) $H=\langle a^5\rangle=\{1,a^5\}$ و $[G:H]=10/2=5$. هم‌دسته‌ها: $Ha^i=\{a^i,a^{i+5}\}$ برای $i=0,1,2,3,4$:
+$$\{1,a^5\},\ \{a,a^6\},\ \{a^2,a^7\},\ \{a^3,a^8\},\ \{a^4,a^9\}.$$
+این‌ها مجزا و اجتماعشان $G$ است. (چون $G$ آبلی است، هم‌دسته‌های چپ همین‌ها هستند.)</div>
+</div></div></details></div>
+
+<div class="problem"><div class="pt">مسئله ۲ <span class="lvl">ساده</span> <span class="tag">تمرین ۵ کتاب</span></div>
+<p>$p$ اول و $G$ متناهی است. ثابت کنید اگر $H$ و $K$ دو زیرگروه <b>متمایز</b> $G$ از مرتبه‌ی $p$ باشند، $H\cap K=1$.</p>
+<p class="hint">💡 ایده: $H\cap K$ زیرگروه $H$ است؛ لاگرانژ فقط ۱ یا $p$ را اجازه می‌دهد.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step">$H\cap K$ زیرگروهی از $H$ است (اشتراک دو زیرگروه، زیرگروه است). طبق لاگرانژ $|H\cap K|\mid|H|=p$، پس $|H\cap K|\in\{1,p\}$.</div>
+<div class="step">فرض کنید $|H\cap K|=p$. چون $H\cap K\subseteq H$ و هر دو $p$ عضو دارند، $H\cap K=H$. به همین دلیل $H\cap K=K$. پس $H=K$، که با متمایز بودن تناقض دارد.</div>
+<div class="step">پس $|H\cap K|=1$ و چون $1\in H\cap K$، داریم $H\cap K=\{1\}$. ∎</div>
+</div></div></details></div>
+
+<div class="problem"><div class="pt">مسئله ۳ <span class="lvl">ساده</span> <span class="tag exam">امتحانی</span></div>
+<p>باقی‌مانده‌ی تقسیم (الف) $3^{100}$ بر ۷ و (ب) $2^{2026}$ بر ۱۵ را بیابید. (ج) ثابت کنید برای هر عدد صحیح $a$، $a^{7}-a$ بر ۷ بخش‌پذیر است.</p>
+<p class="hint">💡 ایده: ابزار ۴ (فرما/اویلر) و نتیجه‌ی ۵.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step">(الف) $(3,7)=1$ و ۷ اول است؛ طبق فرما $3^6\equiv1\pmod7$. چون $100=6\cdot16+4$: $3^{100}=(3^6)^{16}3^4\equiv81\equiv4\pmod7$ (چون $81=77+4$). جواب: ۴.</div>
+<div class="step">(ب) $(2,15)=1$ و $\varphi(15)=\varphi(3)\varphi(5)=2\cdot4=8$ (عددهای ۱، ۲، ۴، ۷، ۸، ۱۱، ۱۳، ۱۴). طبق اویلر $2^8\equiv1\pmod{15}$. چون $2026=8\cdot253+2$: $2^{2026}\equiv2^2=4\pmod{15}$. جواب: ۴.</div>
+<div class="step">(ج) طبق نتیجه‌ی ۵ با $p=7$: $a^7\equiv a\pmod 7$ برای هر $a\in\mathbb{Z}$ (چه $7\mid a$ چه نه)، یعنی $7\mid a^7-a$. ∎</div>
+</div></div></details></div>
+
+<div class="problem"><div class="pt">مسئله ۴ <span class="lvl mid">متوسط</span> <span class="tag">تمرین ۱۰ کتاب</span></div>
+<p>$H$ زیرگروهی از $G$ با $[G:H]=2$ است. ثابت کنید برای هر $a\in G$، $a^2\in H$.</p>
+<p class="hint">💡 ایده: فقط دو هم‌دسته‌ی راست هست: $H$ و $Ha$. اگر $a^2$ در $Ha$ بیفتد، $a$ باید در $H$ باشد.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step">اگر $a\in H$، چون $H$ زیرگروه است $a^2=aa\in H$ و تمام است. پس فرض کنید $a\notin H$.</div>
+<div class="step">چون $a\notin H$، $Ha\ne H$ (محک: $Ha=H\iff a\in H$). چون فقط دو هم‌دسته‌ی راست داریم و هم‌دسته‌ها افراز $G$ هستند، $G=H\cup Ha$ (اجتماع مجزا).</div>
+<div class="step">برهان خلف: فرض کنید $a^2\notin H$. پس $a^2\in Ha$، لذا $Ha^2=Ha$ (یک عضو در هم‌دسته، آن را تعیین می‌کند).</div>
+<div class="step">طبق گزاره‌ی ۲.۶: $Ha^2=Ha\iff a^2a^{-1}\in H\iff a\in H$. این با $a\notin H$ تناقض دارد. پس $a^2\in H$. ∎</div>
+</div></div></details></div>
+
+<div class="problem"><div class="pt">مسئله ۵ <span class="lvl mid">متوسط</span> <span class="tag">تمرین ۶ کتاب</span></div>
+<p>$G$ گروهی متناهی از مرتبه‌ی $2n$ است. (الف) ثابت کنید $G$ عضوی از مرتبه‌ی ۲ دارد. (ب) ثابت کنید اگر $n$ فرد و $G$ آبلی باشد، $G$ <b>دقیقاً</b> یک عضو از مرتبه‌ی ۲ دارد.</p>
+<p class="hint">💡 ایده: (الف) جفت کردن هر عضو با وارونش. (ب) دو عضو از مرتبه‌ی ۲ یک زیرگروه ۴ عضوی می‌سازند؛ لاگرانژ!</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step">(الف) قرار دهید $S=\{x\in G\mid x\ne x^{-1}\}$. هر $x\in S$ با $x^{-1}\in S$ یک جفت دوعضوی متمایز می‌سازد و این جفت‌ها $S$ را افراز می‌کنند؛ پس $|S|$ زوج است.</div>
+<div class="step">$T=G\setminus S=\{x\mid x=x^{-1}\}=\{x\mid x^2=1\}$. چون $|G|=2n$ و $|S|$ زوج‌اند، $|T|$ زوج است. $1\in T$، پس $|T|\ge2$ و عضوی $a\ne1$ با $a^2=1$ هست؛ یعنی $o(a)=2$.</div>
+<div class="step">(ب) وجود از (الف). برای یکتایی، برهان خلف: فرض کنید $a\ne b$ هر دو مرتبه‌ی ۲ داشته باشند. قرار دهید $H=\{1,a,b,ab\}$.</div>
+<div class="step">این چهار عضو متمایزند: $ab\ne1$ (وگرنه $b=a^{-1}=a$)، $ab\ne a$ (وگرنه $b=1$)، $ab\ne b$ (وگرنه $a=1$).</div>
+<div class="step">$H$ زیرگروه است: متناهی و ناتهی است، پس کافی است بسته بودن ضرب را ببینیم. با آبلی بودن و $a^2=b^2=1$: $a\cdot ab=b$، $b\cdot ab=a$، $ab\cdot ab=a^2b^2=1$، $ab=ba$ و بقیه روشن‌اند.</div>
+<div class="step">طبق لاگرانژ $4\mid 2n$، پس $2\mid n$؛ تناقض با فرد بودن $n$. پس دقیقاً یک عضو از مرتبه‌ی ۲ هست. ∎</div>
+</div></div></details></div>
+
+<div class="problem"><div class="pt">مسئله ۶ <span class="lvl mid">متوسط</span> <span class="tag exam">امتحانی</span></div>
+<p>ثابت کنید هر گروه از مرتبه‌ی ۴ با $\mathbb{Z}_4$ یا با گروه کلاین $V$ یکریخت است، و $\mathbb{Z}_4\not\cong V$.</p>
+<p class="hint">💡 ایده: مرتبه‌ی عضوها فقط ۱، ۲ یا ۴ است. اگر ۴ نباشد، جدول ضرب اجباری است.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step">طبق نتیجه‌ی ۱ لاگرانژ، مرتبه‌ی هر عضو $|G|=4$ را عاد می‌کند. پس مرتبه‌ی هر عضو غیرهمانی ۲ یا ۴ است.</div>
+<div class="step"><b>حالت ۱:</b> عضوی $g$ با $o(g)=4$ وجود دارد. آن‌گاه $|\langle g\rangle|=4=|G|$ پس $G=\langle g\rangle$ دوری و $G\cong\mathbb{Z}_4$ (گزاره‌ی ۶.۵).</div>
+<div class="step"><b>حالت ۲:</b> هر عضو غیرهمانی مرتبه‌ی ۲ دارد. بنویسید $G=\{1,a,b,c\}$. پس $a^2=b^2=c^2=1$.</div>
+<div class="step">$ab$ چیست؟ $ab\ne1$ (وگرنه $b=a^{-1}=a$)، $ab\ne a$ (وگرنه $b=1$)، $ab\ne b$ (وگرنه $a=1$). پس $ab=c$. به همین ترتیب $ba=c$، $ac=ca=b$، $bc=cb=a$.</div>
+<div class="step">پس جدول ضرب $G$ کاملاً تعیین شده و همان جدول $V$ است؛ یعنی تابع $1\mapsto e$، $a\mapsto a$، $b\mapsto b$، $c\mapsto c$ یک یکریختی است: $G\cong V$.</div>
+<div class="step">$\mathbb{Z}_4$ عضو ۱ از مرتبه‌ی ۴ دارد ولی $V$ عضوی از مرتبه‌ی ۴ ندارد. چون یکریختی مرتبه‌ی عضوها را حفظ می‌کند، $\mathbb{Z}_4\not\cong V$. ∎</div>
+</div></div></details></div>
+
+<div class="problem"><div class="pt">مسئله ۷ <span class="lvl mid">متوسط</span> <span class="tag">تمرین ۹ کتاب</span></div>
+<p>$n$ و $a>1$ دو عدد طبیعی‌اند. ثابت کنید $n\mid\varphi(a^n-1)$.</p>
+<p class="hint">💡 ایده: در گروه $U(\mathbb{Z}_{a^n-1})$ مرتبه‌ی $[a]$ دقیقاً $n$ است. لاگرانژ!</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step">اگر $n=1$، حکم بدیهی است. فرض کنید $n\ge2$ و قرار دهید $m=a^n-1\ge3$.</div>
+<div class="step">$(a,m)=1$: هر مقسوم‌علیه مشترک $a$ و $a^n-1$، عدد $a^n-(a^n-1)=1$ را عاد می‌کند. پس $[a]\in U(\mathbb{Z}_m)$، گروهی از مرتبه‌ی $\varphi(m)$.</div>
+<div class="step">مرتبه‌ی $[a]$: $a^n=m+1\equiv1\pmod m$. برای $1\le k\lt n$: $1\le a-1\le a^k-1\lt a^n-1=m$، پس $0\lt a^k-1\lt m$ و $m\nmid a^k-1$، یعنی $a^k\not\equiv1$. پس $o([a])=n$.</div>
+<div class="step">طبق نتیجه‌ی ۱ لاگرانژ، $o([a])\mid|U(\mathbb{Z}_m)|$، یعنی $n\mid\varphi(a^n-1)$. ∎</div>
+</div></div></details></div>
+
+<div class="problem"><div class="pt">مسئله ۸ <span class="lvl mid">متوسط</span> <span class="tag">تمرین ۱۲ کتاب</span></div>
+<p>$p>q$ دو عدد اول‌اند و $|G|=pq$. ثابت کنید $G$ حداکثر یک زیرگروه از مرتبه‌ی $p$ دارد.</p>
+<p class="hint">💡 ایده: ابزار ۶. دو زیرگروه متمایز از مرتبه‌ی $p$ یک $HK$ با $p^2$ عضو می‌سازند که در $G$ جا نمی‌شود.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step">برهان خلف: فرض کنید $H\ne K$ دو زیرگروه از مرتبه‌ی $p$ باشند.</div>
+<div class="step">طبق مسئله‌ی ۲، $H\cap K=1$.</div>
+<div class="step">طبق گزاره‌ی ۱۱.۶: $|HK|=\frac{|H||K|}{|H\cap K|}=\frac{p\cdot p}{1}=p^2$.</div>
+<div class="step">ولی $HK\subseteq G$ پس $p^2=|HK|\le|G|=pq$، یعنی $p\le q$؛ تناقض با $p>q$. ∎ (توجه: لازم نیست $HK$ زیرگروه باشد؛ فقط زیرمجموعه بودنش کافی است.)</div>
+</div></div></details></div>
+
+<div class="problem"><div class="pt">مسئله ۹ <span class="lvl hard">سخت</span> <span class="tag">تمرین ۷ کتاب</span></div>
+<p>$G$ گروهی متناهی است که $3\nmid|G|$ و برای هر $a,b\in G$: $(ab)^3=a^3b^3$. ثابت کنید $G$ آبلی است.</p>
+<p class="hint">💡 ایده: (۱) نگاشت $x\mapsto x^3$ دوسویی است (ابزار ۷). (۲) از شرط، با حذف، $(ba)^2=a^2b^2$ و سپس $a^2$ با همه‌ی مکعب‌ها جابه‌جا می‌شود.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step"><b>هر عضو یک مکعب است.</b> $f(x)=x^3$. اگر $f(x)=f(y)$، آن‌گاه با شرط مسئله $(xy^{-1})^3=x^3(y^{-1})^3=x^3(y^3)^{-1}=1$. پس $o(xy^{-1})\mid3$؛ و طبق لاگرانژ $o(xy^{-1})\mid|G|$. چون $3\nmid|G|$ و ۳ اول است، $\gcd(3,|G|)=1$ پس $o(xy^{-1})=1$ و $x=y$. پس $f$ یک‌به‌یک و چون $G$ متناهی است، پوشا.</div>
+<div class="step"><b>یک اتحاد:</b> $ababab=aaabbb$. با حذف $a$ از چپ و $b$ از راست: $baba=aabb$، یعنی $(ba)^2=a^2b^2$ برای همه‌ی $a,b$. با عوض کردن نام‌ها: $(ab)^2=b^2a^2$.</div>
+<div class="step"><b>$a^2$ با مکعب‌ها جابه‌جا می‌شود:</b> $(ab)^3=(ab)(ab)^2=ab\,b^2a^2=ab^3a^2$. از طرفی $(ab)^3=a^3b^3$. پس $ab^3a^2=a^3b^3$ و با حذف $a$ از چپ: $b^3a^2=a^2b^3$.</div>
+<div class="step">چون هر عضو $g$ به شکل $b^3$ است (گام ۱)، $ga^2=a^2g$ برای همه‌ی $g$. پس $a^2\in Z(G)$ برای هر $a\in G$.</div>
+<div class="step"><b>نتیجه:</b> $abab=(ab)^2=b^2a^2=a^2b^2=aabb$ (تساوی سوم چون $a^2$ مرکزی است). با حذف $a$ از چپ و $b$ از راست: $ba=ab$. پس $G$ آبلی است. ∎</div>
+</div></div></details></div>
+
+<div class="problem"><div class="pt">مسئله ۱۰ <span class="lvl hard">سخت</span> <span class="tag">تمرین ۱۶ کتاب</span></div>
+<p>$H,K\le G$ شاخص متناهی دارند و $[G:H]$ و $[G:K]$ نسبت به هم اول‌اند. ثابت کنید $G=HK$.</p>
+<p class="hint">💡 ایده: $[G:H\cap K]$ را از دو مسیر با قانون برج بنویس؛ بخش‌پذیری + نامساوی ۱۲.۶ تساوی می‌دهد.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step">طبق پوانکاره $N:=[G:H\cap K]<\infty$. با قانون برج (۹.۶) از دو مسیر:
+$$N=[G:H]\,[H:H\cap K]=[G:K]\,[K:H\cap K],$$
+و همه‌ی این شاخص‌ها عددهای طبیعی‌اند.</div>
+<div class="step">پس $[G:K]\mid[G:H]\,[H:H\cap K]$. چون $\gcd([G:K],[G:H])=1$، نتیجه می‌شود $[G:K]\mid[H:H\cap K]$؛ در نتیجه $[G:K]\le[H:H\cap K]$.</div>
+<div class="step">از طرفی طبق گزاره‌ی ۱۲.۶: $[H:H\cap K]\le[G:K]$. پس $[H:H\cap K]=[G:K]$.</div>
+<div class="step">چون $[G:K]<\infty$، قسمت عکس گزاره‌ی ۱۲.۶ می‌دهد $G=HK$. ∎</div>
+</div></div></details></div>
+</section>
+
+<!-- ============ s14 ============ -->
+<section id="s14"><h2><span class="num">۱۴</span> دام‌های رایج</h2>
+<div class="box warn"><div class="bt">⚠️ اشتباه‌هایی که نمره می‌گیرند</div>
+<ul>
+<li><b>عکس لاگرانژ:</b> «چون $6\mid12$ پس گروه ۱۲ عضوی زیرگروه ۶ عضوی دارد» غلط است ($A_4$). فقط برای گروه‌های دوری درست است.</li>
+<li><b>محک وارون‌دار:</b> $Ha=Hb\iff ab^{-1}\in H$ (نه $a^{-1}b$). برای هم‌دسته‌ی چپ برعکس.</li>
+<li><b>$aH=Ha$ را فرض نکن:</b> در گروه غیرآبلی ممکن است برقرار نباشد (مثال $S_3$).</li>
+<li><b>هم‌دسته زیرگروه نیست:</b> فقط $H$ خودش زیرگروه است؛ $Ha$ با $a\notin H$ حتی $1$ ندارد.</li>
+<li><b>خوش‌تعریفی را فراموش نکن:</b> هر تابعی که روی هم‌دسته‌ها با نماینده تعریف شود، اول باید خوش‌تعریفی‌اش ثابت شود. $Ha\mapsto aH$ خوش‌تعریف نیست!</li>
+<li><b>$HK$ لزوماً زیرگروه نیست</b> و فرمول $|HK|=\frac{|H||K|}{|H\cap K|}$ بدون زیرگروه بودن هم درست است؛ ولی «$|HK|$ مرتبه‌ی $G$ را عاد می‌کند» فقط وقتی $HK$ زیرگروه است.</li>
+<li><b>فرما بدون شرط:</b> $a^{p-1}\equiv1\pmod p$ فقط وقتی $p\nmid a$. نسخه‌ی بی‌شرط $a^p\equiv a$ است.</li>
+<li><b>اویلر با $p-1$ اشتباه نشود:</b> برای $n$ مرکب از $\varphi(n)$ استفاده کن، نه $n-1$.</li>
+<li><b>$a^{|G|}=1$ یعنی $o(a)\mid|G|$،</b> نه $o(a)=|G|$.</li>
+<li><b>شاخص بی‌نهایت:</b> فرمول $[G:H]=|G|/|H|$ فقط برای $G$ متناهی معنی دارد؛ $[\mathbb{Z}:3\mathbb{Z}]=3$ با این‌که هر دو نامتناهی‌اند.</li>
+</ul></div>
+</section>
+<!-- ============ s15 ============ -->
+<section id="s15"><h2><span class="num">۱۵</span> تمرین تشریحی</h2>
+<p>اول خودت تلاش کن؛ بعد راهنما و در آخر راه‌حل کامل را باز کن.</p>
+
+<div class="problem"><div class="pt">تمرین ۱ <span class="lvl">ساده</span> <span class="tag">تمرین ۲ کتاب</span></div>
+<p>در $G=S_3$ زیرگروه‌های $H=\left\langle\begin{pmatrix}1&2&3\\2&1&3\end{pmatrix}\right\rangle=\langle(1\,2)\rangle$ و $K=\left\langle\begin{pmatrix}1&2&3\\2&3&1\end{pmatrix}\right\rangle=\langle(1\,2\,3)\rangle$ را در نظر بگیرید. نشان دهید هیچ هم‌دسته‌ی راست $H$ (به‌جز خود $H$) یک هم‌دسته‌ی چپ $H$ نیست. همچنین نشان دهید هر هم‌دسته‌ی راست $K$ یک هم‌دسته‌ی چپ $K$ هم هست.</p>
+<details><summary>راهنما</summary><div class="inner"><p>همه‌ی هم‌دسته‌های چپ و راست $H$ را صریح حساب کن (شکل بخش ۸ و ویجت $S_3$). برای $K$ از ابزار ۸ (شاخص ۲) استفاده کن.</p></div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+<p><b>زیرگروه $H=\{e,(1\,2)\}$.</b> با قرارداد «$\sigma\tau$: اول $\tau$»: $(1\,2)(1\,3)=(1\,3\,2)$، $(1\,2)(2\,3)=(1\,2\,3)$، $(1\,3)(1\,2)=(1\,2\,3)$، $(2\,3)(1\,2)=(1\,3\,2)$. پس</p>
+<p>راست: $H$، $H(1\,3)=\{(1\,3),(1\,3\,2)\}$، $H(2\,3)=\{(2\,3),(1\,2\,3)\}$.<br>
+چپ: $H$، $(1\,3)H=\{(1\,3),(1\,2\,3)\}$، $(2\,3)H=\{(2\,3),(1\,3\,2)\}$.</p>
+<p>هم‌دسته‌ی راست $H(1\,3)$ با هیچ‌یک از سه هم‌دسته‌ی چپ برابر نیست: با $H$ نه (چون $e\notin H(1\,3)$)، با $(1\,3)H$ نه (چون $(1\,3\,2)\notin(1\,3)H$)، با $(2\,3)H$ نه (چون $(1\,3)\notin(2\,3)H$). به همین ترتیب $H(2\,3)$ با هیچ هم‌دسته‌ی چپ برابر نیست. (خود $H$ هم راست است هم چپ.)</p>
+<p><b>زیرگروه $K=\{e,(1\,2\,3),(1\,3\,2)\}$.</b> $[S_3:K]=6/3=2$. هم‌دسته‌های راست: $K$ و یک هم‌دسته‌ی دیگر که چون افراز است باید $S_3\setminus K$ باشد. هم‌دسته‌های چپ هم $K$ و $S_3\setminus K$ هستند. پس هر هم‌دسته‌ی راست $K$ ($K$ یا $S_3\setminus K=\{(1\,2),(1\,3),(2\,3)\}$) یک هم‌دسته‌ی چپ هم هست. ∎</p>
+</div></details></div>
+
+<div class="problem"><div class="pt">تمرین ۲ <span class="lvl">ساده</span> <span class="tag">تمرین ۳ کتاب</span></div>
+<p>$H$ زیرگروه سره‌ی $G$ است. ثابت کنید اگر $G\setminus H$ متناهی باشد، $G$ متناهی است.</p>
+<details><summary>راهنما</summary><div class="inner"><p>$a\notin H$ بگیر. نشان بده $Ha\subseteq G\setminus H$ و از $|Ha|=|H|$ استفاده کن.</p></div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+<p>چون $H$ سره است، عضوی $a\in G\setminus H$ وجود دارد. ادعا: $Ha\subseteq G\setminus H$. اگر برای یک $h\in H$ داشته باشیم $ha\in H$، آن‌گاه $a=h^{-1}(ha)\in H$؛ تناقض. پس $Ha\cap H=\varnothing$.</p>
+<p>طبق گزاره‌ی ۳.۶، $|H|=|Ha|\le|G\setminus H|<\infty$. پس $H$ متناهی است و $G=H\cup(G\setminus H)$ اجتماع دو مجموعه‌ی متناهی است، لذا متناهی. ∎</p>
+</div></details></div>
+
+<div class="problem"><div class="pt">تمرین ۳ <span class="lvl mid">متوسط</span> <span class="tag">تمرین ۴ کتاب</span></div>
+<p>$G$ متناهی از مرتبه‌ی $n$ است و $d$ کمترین تعداد عضوهایی از $G$ است که $G$ را تولید می‌کنند. ثابت کنید $d\le\lfloor\log_2 n\rfloor$.</p>
+<details><summary>راهنما</summary><div class="inner"><p>اگر $g_1,\dots,g_d$ مولدها باشند، زنجیره‌ی $H_i=\langle g_1,\dots,g_i\rangle$ را بساز. هر گام اکیداً بزرگ‌تر می‌شود پس شاخص هر گام حداقل ۲ است. قانون برج.</p></div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+<p>فرض کنید $G=\langle g_1,\dots,g_d\rangle$ با $d$ کمینه. قرار دهید $H_0=1$ و $H_i=\langle g_1,\dots,g_i\rangle$ برای $1\le i\le d$؛ پس $1=H_0\le H_1\le\dots\le H_d=G$.</p>
+<p><b>هر گام اکید است:</b> اگر برای یک $i$، $H_{i-1}=H_i$، آن‌گاه $g_i\in H_{i-1}=\langle g_1,\dots,g_{i-1}\rangle$؛ پس $G$ با $d-1$ عضو $g_1,\dots,g_{i-1},g_{i+1},\dots,g_d$ تولید می‌شود که با کمینه بودن $d$ تناقض دارد.</p>
+<p>پس $H_{i-1}\lneq H_i$ و $[H_i:H_{i-1}]\ge2$ (شاخص ۱ یعنی برابری). با قانون برج (۹.۶) چند بار:
+$$n=|G|=[H_d:H_0]=\prod_{i=1}^d[H_i:H_{i-1}]\ge2^d.$$
+پس $d\le\log_2n$ و چون $d$ صحیح است، $d\le\lfloor\log_2n\rfloor$. (برای $n=1$: $d=0$، چون گروه بدیهی با مجموعه‌ی تهی تولید می‌شود.) ∎</p>
+</div></details></div>
+
+<div class="problem"><div class="pt">تمرین ۴ <span class="lvl hard">سخت</span> <span class="tag">تمرین ۸ کتاب</span></div>
+<p>$n\ge3$ و $G$ متناهی است و برای هر $a,b\in G$: $(ab)^n=a^nb^n$.<br>
+(الف) ثابت کنید اگر $(|G|,n)=1$، هر $a\in G$ به شکل $a=x^n$ (با $x\in G$) نوشته می‌شود؛ سپس نتیجه بگیرید برای هر $a$، $a^{n-1}\in Z(G)$، و برای هر $a,b$: $(ab)^{n-1}=a^{n-1}b^{n-1}$.<br>
+(ب) ثابت کنید اگر $|G|$ نسبت به $n$ و $n-1$ اول باشد، $G$ آبلی است.</p>
+<details><summary>راهنما</summary><div class="inner"><p>(الف) ابزار ۷ برای $x\mapsto x^n$. بعد $(ba)^n$ را به شکل $b(ab)^{n-1}a$ بنویس تا $(ab)^{n-1}=b^{n-1}a^{n-1}$ به دست آید، و $(ab)^n=(ab)^{n-1}ab$ را با $a^nb^n$ مقایسه کن. (ب) همین استدلال برای $x\mapsto x^{n-1}$.</p></div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+<p><b>(الف) گام ۱:</b> $f(x)=x^n$. اگر $x^n=y^n$، با شرط $(xy^{-1})^n=x^n(y^{-1})^n=x^n(y^n)^{-1}=1$. پس $o(xy^{-1})$ هم $n$ و هم (لاگرانژ) $|G|$ را عاد می‌کند؛ چون $(|G|,n)=1$، $xy^{-1}=1$. پس $f$ یک‌به‌یک، و چون $G$ متناهی است، پوشا: هر $a=x^n$.</p>
+<p><b>گام ۲:</b> $(ba)^n=b\,(ab)^{n-1}a$ (بازنویسی $baba\cdots ba$). از طرفی $(ba)^n=b^na^n$. پس $b(ab)^{n-1}a=b^na^n$ و با حذف $b$ از چپ و $a$ از راست:
+$$(ab)^{n-1}=b^{n-1}a^{n-1}\quad(*)$$</p>
+<p><b>گام ۳:</b> $a^nb^n=(ab)^n=(ab)^{n-1}(ab)\overset{(*)}{=}b^{n-1}a^{n-1}ab=b^{n-1}a^nb$. با حذف $b$ از راست: $a^nb^{n-1}=b^{n-1}a^n$. یعنی $b^{n-1}$ با هر توان $n$ام جابه‌جا می‌شود و طبق گام ۱ هر عضو توان $n$ام است؛ پس $b^{n-1}\in Z(G)$ برای هر $b$.</p>
+<p><b>گام ۴:</b> از $(*)$ و مرکزی بودن: $(ab)^{n-1}=b^{n-1}a^{n-1}=a^{n-1}b^{n-1}$.</p>
+<p><b>(ب)</b> طبق (الف)، $g(x)=x^{n-1}$ در $g(ab)=g(a)g(b)$ صدق می‌کند. اگر $x^{n-1}=y^{n-1}$، مثل گام ۱: $(xy^{-1})^{n-1}=1$ و چون $(|G|,n-1)=1$، $x=y$. پس $g$ یک‌به‌یک و پوشاست: هر عضو $G$ به شکل $c^{n-1}$ است. ولی طبق (الف) هر $c^{n-1}$ در $Z(G)$ است. پس $G=Z(G)$، یعنی $G$ آبلی است. ∎</p>
+</div></details></div>
+
+<div class="problem"><div class="pt">تمرین ۵ <span class="lvl mid">متوسط</span> <span class="tag">تمرین ۱۱ کتاب</span></div>
+<p>$H,K\le G$. ثابت کنید $[K:H\cap K]\le[\langle H\cup K\rangle:H]$.</p>
+<details><summary>راهنما</summary><div class="inner"><p>گزاره‌ی ۱۲.۶ را در گروه $L=\langle H\cup K\rangle$ به‌کار ببر، با جای $H$ و $K$ عوض‌شده.</p></div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+<p>قرار دهید $L=\langle H\cup K\rangle$ (کوچک‌ترین زیرگروه شامل $H$ و $K$). پس $H\le L$ و $K\le L$. گزاره‌ی ۱۲.۶ برای گروه $L$ و زیرگروه‌های $K$ و $H$ (به ترتیب در نقش «$H$» و «$K$» گزاره) می‌گوید
+$$[K:K\cap H]\le[L:H].$$
+چون $K\cap H=H\cap K$، حکم ثابت است. ∎ (اگر بخواهی مستقیم: $f\big((H\cap K)k\big)=Hk$ از هم‌دسته‌های $H\cap K$ در $K$ به هم‌دسته‌های $H$ در $L$ خوش‌تعریف و یک‌به‌یک است، چون $kk'^{-1}\in H\cap K\iff kk'^{-1}\in H$.)</p>
+</div></details></div>
+
+<div class="problem"><div class="pt">تمرین ۶ <span class="lvl hard">سخت</span> <span class="tag">تمرین ۱۳ کتاب</span></div>
+<p>$|G|=p^km$ که $p$ اول و $(p,m)=1$. فرض کنید $|H|=p^k$، $|K|=p^d$ با $1\le d\le k$ و $K\not\subseteq H$. ثابت کنید $HK$ زیرگروه $G$ نیست.</p>
+<details><summary>راهنما</summary><div class="inner"><p>$|H\cap K|=p^e$ با $e\lt d$. فرمول $|HK|$ توانی از $p$ بزرگ‌تر از $p^k$ می‌دهد که $|G|$ را عاد نمی‌کند.</p></div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+<p>$H\cap K\le K$، پس طبق لاگرانژ $|H\cap K|\mid p^d$ و لذا $|H\cap K|=p^e$ با $0\le e\le d$. اگر $e=d$، آن‌گاه $H\cap K=K$ (زیرمجموعه‌ی هم‌اندازه) و $K\subseteq H$؛ تناقض. پس $e\lt d$.</p>
+<p>طبق ۱۱.۶: $|HK|=\dfrac{p^kp^d}{p^e}=p^{k+d-e}$ با $k+d-e\ge k+1$.</p>
+<p>اگر $HK$ زیرگروه بود، طبق لاگرانژ $p^{k+1}\mid p^{k+d-e}\mid p^km$، پس $p\mid m$؛ تناقض با $(p,m)=1$. پس $HK$ زیرگروه نیست. ∎</p>
+</div></details></div>
+
+<div class="problem"><div class="pt">تمرین ۷ <span class="lvl mid">متوسط</span> <span class="tag">تمرین ۱۴ کتاب</span></div>
+<p>$H,K,L\le G$ و $H\subseteq K$. ثابت کنید اگر $H\cap L=K\cap L$ و $HL=KL$، آن‌گاه $H=K$.</p>
+<details><summary>راهنما</summary><div class="inner"><p>$k\in K$ را در $KL=HL$ بنویس: $k=hl$. نشان بده $l\in K\cap L$.</p></div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+<p>$H\subseteq K$ فرض است؛ کافی است $K\subseteq H$. فرض کنید $k\in K$. پس $k=k\cdot1\in KL=HL$ و لذا $k=hl$ با $h\in H$، $l\in L$.</p>
+<p>آن‌گاه $l=h^{-1}k$. چون $h\in H\subseteq K$ و $k\in K$، داریم $l\in K$. پس $l\in K\cap L=H\cap L\subseteq H$.</p>
+<p>در نتیجه $k=hl\in H$ (حاصل‌ضرب دو عضو $H$). پس $K\subseteq H$ و $H=K$. ∎</p>
+</div></details></div>
+
+<div class="problem"><div class="pt">تمرین ۸ <span class="lvl mid">متوسط</span> <span class="tag">تمرین ۱۵ کتاب</span></div>
+<p>$H,K,L\le G$ و $K\subseteq L$. ثابت کنید $HK\cap L=(H\cap L)K$ (قانون مدولار ددکیند).</p>
+<details><summary>راهنما</summary><div class="inner"><p>دو جزئیت. برای $\subseteq$: اگر $x=hk\in L$ آن‌گاه $h=xk^{-1}\in L$.</p></div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+<p><b>$\supseteq$:</b> فرض کنید $x=hk$ با $h\in H\cap L$ و $k\in K$. چون $h\in H$، $x\in HK$. چون $h\in L$ و $k\in K\subseteq L$ و $L$ زیرگروه است، $x=hk\in L$. پس $x\in HK\cap L$.</p>
+<p><b>$\subseteq$:</b> فرض کنید $x\in HK\cap L$؛ پس $x=hk$ با $h\in H,k\in K$ و $x\in L$. آن‌گاه $h=xk^{-1}$؛ چون $x\in L$ و $k^{-1}\in K\subseteq L$، داریم $h\in L$. پس $h\in H\cap L$ و $x=hk\in(H\cap L)K$. ∎</p>
+</div></details></div>
+</section>
+
+<!-- ============ s16 ============ -->
+<section id="s16"><h2><span class="num">۱۶</span> خلاصه</h2>
+<div class="box recap"><div class="bt">📌 آنچه باید در ذهنت بماند</div>
+<ul>
+<li>$a\sim b\iff ab^{-1}\in H$ هم‌ارزی است؛ کلاس‌ها هم‌دسته‌های راست $Ha$ هستند و $G$ را افراز می‌کنند (۱.۶، ۲.۶).</li>
+<li>$|Ha|=|H|$ با دوسویی $h\mapsto ha$ (۳.۶).</li>
+<li><b>لاگرانژ:</b> $|G|=[G:H]\,|H|$ و در حالت متناهی $|H|\mid|G|$ (۴.۶).</li>
+<li>نتیجه‌ها: $o(a)\mid|G|$؛ $a^{|G|}=1$؛ اویلر $a^{\varphi(n)}\equiv1$؛ فرما $a^{p-1}\equiv1$ و $a^p\equiv a$؛ $(|H|,|K|)=1\Rightarrow H\cap K=1$؛ $|G|=p\Rightarrow G\cong\mathbb{Z}_p$.</li>
+<li>گروه‌های از مرتبه‌ی حداکثر ۵: $1,\mathbb{Z}_2,\mathbb{Z}_3,\mathbb{Z}_4,V,\mathbb{Z}_5$.</li>
+<li>دوری بودن ⇔ حداکثر یک زیرگروه از هر مرتبه ⇔ $x^d=1$ حداکثر $d$ جواب (۵.۶، ۶.۶).</li>
+<li>تعداد هم‌دسته‌های راست = تعداد چپ، با $Ha\mapsto a^{-1}H$ (۸.۶)؛ این عدد شاخص $[G:H]$ است.</li>
+<li>قانون برج $[G:K]=[G:H][H:K]$ (۹.۶).</li>
+<li>$HK\le G\iff HK=KH$ (۱۰.۶)؛ $|HK|=\frac{|H||K|}{|H\cap K|}$ (۱۱.۶).</li>
+<li>$[H:H\cap K]\le[G:K]$ با تساوی ⇔ $G=HK$ (۱۲.۶)؛ پوانکاره: $[G:H\cap K]\le[G:H][G:K]$.</li>
+</ul></div>
+<dl class="vocab">
+<dt>هم‌دسته‌ی راست</dt><dd>right coset — مجموعه‌ی $Ha=\{ha\mid h\in H\}$.</dd>
+<dt>هم‌دسته‌ی چپ</dt><dd>left coset — مجموعه‌ی $aH=\{ah\mid h\in H\}$.</dd>
+<dt>افراز</dt><dd>partition — تکه‌کردن مجموعه به زیرمجموعه‌های ناتهیِ دوبه‌دو مجزا که اجتماعشان کل است.</dd>
+<dt>رابطه‌ی هم‌ارزی</dt><dd>equivalence relation — بازتابی، تقارنی و متعدی.</dd>
+<dt>نماینده</dt><dd>representative — عضوی که با آن یک هم‌دسته را می‌نویسیم ($a$ در $Ha$).</dd>
+<dt>شاخص</dt><dd>index — تعداد هم‌دسته‌های متمایز، $[G:H]$.</dd>
+<dt>قضیه‌ی لاگرانژ</dt><dd>Lagrange's theorem — مرتبه‌ی زیرگروه، مرتبه‌ی گروه متناهی را عاد می‌کند.</dd>
+<dt>تابع فی اویلر</dt><dd>Euler's totient — $\varphi(n)$ تعداد عددهای $1..n$ نسبت به $n$ اول.</dd>
+<dt>قضیه‌ی کوچک فرما</dt><dd>Fermat's little theorem — $a^{p-1}\equiv1\pmod p$ برای $p\nmid a$.</dd>
+<dt>گروه چهارتایی کلاین</dt><dd>Klein four-group — گروه ۴ عضوی که همه‌ی اعضای غیرهمانی‌اش مرتبه‌ی ۲ دارند.</dd>
+<dt>قانون برج</dt><dd>tower law — $[G:K]=[G:H][H:K]$.</dd>
+<dt>خوش‌تعریفی</dt><dd>well-definedness — مستقل بودن مقدار تابع از انتخاب نماینده.</dd>
+<dt>نامساوی پوانکاره</dt><dd>Poincaré's inequality — $[G:H\cap K]\le[G:H][G:K]$.</dd>
+<dt>قانون مدولار</dt><dd>Dedekind modular law — $HK\cap L=(H\cap L)K$ وقتی $K\subseteq L$.</dd>
+</dl>
+</section>
+</main>
+<script>
+window.PAGE_INIT=function(){
+ const F=window.fa, G=ALG.gcd;
+ const COL=['var(--accent)','var(--teal)','var(--amber)','var(--rose)','var(--sky)','var(--green)'];
+ const SOFT=['var(--accent-soft)','var(--teal-soft)','var(--amber-soft)','var(--rose-soft)','var(--sky-soft)','var(--green-soft)'];
+ // Klein V cayley
+ const cv=document.getElementById('cay-v');
+ if(cv) ALG.cayley(cv,['e','a','b','c'],(i,j)=>i^j,{e:0,sym:'·'});
+ // ---- Euler widget
+ const en=document.getElementById('eu-n'), ea=document.getElementById('eu-a'), eo=document.getElementById('eu-out');
+ function euler(){
+  let n=Math.max(2,Math.min(200,parseInt(en.value)||2)), a=Math.max(1,parseInt(ea.value)||1);
+  const U=[];for(let k=1;k<=n;k++) if(G(k,n)===1) U.push(k);
+  const phi=U.length; let s='U('+n+') = {'+(U.length>24?U.slice(0,24).join(', ')+', …':U.join(', '))+'}\nφ('+n+') = |U('+n+')| = '+phi+'\n';
+  if(G(a,n)!==1){ s+='gcd('+a+', '+n+') = '+G(a,n)+' ≠ 1  →  ['+a+'] is not in U('+n+'); Euler does not apply.'; eo.textContent=s; return; }
+  const r=a%n; let x=r, pw=[], k=1;
+  while(true){ pw.push(a+'^'+k+' ≡ '+x); if(x===1%n) break; x=(x*r)%n; k++; if(k>500) break; }
+  s+=pw.join('\n')+'\n';
+  s+='order of '+a+' in U('+n+') = '+k+'   and   '+phi+' / '+k+' = '+(phi/k)+'  ✓ (Lagrange)\n';
+  let y=1; for(let i=0;i<phi;i++) y=(y*r)%n;
+  s+=a+'^φ('+n+') = '+a+'^'+phi+' ≡ '+y+' (mod '+n+')  ✓ Euler';
+  eo.textContent=s;
+ }
+ en.oninput=ea.oninput=euler; euler();
+ // ---- coset widget Z_n
+ const cn=document.getElementById('cs-n'), ck=document.getElementById('cs-k'), cf=document.getElementById('cs-fig'), co=document.getElementById('cs-out');
+ const PAL=[...COL,'var(--ink-3)'];
+ function cosets(){
+  let n=Math.max(2,Math.min(24,parseInt(cn.value)||2)), k=Math.max(0,parseInt(ck.value)||0)%n;
+  const g=G(k,n)||n; // <k> = <gcd(k,n)>, with <0>={0} => g=n
+  const m=n/g; // |H|
+  const R=92,c=120; let s='<svg viewBox="0 0 240 240" width="240" role="img"><circle cx="120" cy="120" r="92" fill="none" stroke="var(--line)" stroke-width="2"/>';
+  for(let t=0;t<n;t++){const a=-Math.PI/2+2*Math.PI*t/n,x=c+R*Math.cos(a),y=c+R*Math.sin(a),ci=t%g;
+   const col=ci<6?COL[ci]:'var(--ink-3)', sf=ci<6?SOFT[ci]:'var(--paper)';
+   s+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="13" fill="${sf}" stroke="${col}" stroke-width="2.5"/><text x="${x.toFixed(1)}" y="${(y+4.5).toFixed(1)}" text-anchor="middle" font-size="12" fill="var(--ink)">${t}</text>`;}
+  s+=`<text x="120" y="116" text-anchor="middle" font-size="13" fill="var(--ink-2)">H = ⟨${k}⟩</text><text x="120" y="136" text-anchor="middle" font-size="13" fill="var(--ink-2)">[G:H] = ${g}</text></svg>`;
+  cf.innerHTML=s;
+  let o='H = ⟨'+k+'⟩ = {'+[...Array(m).keys()].map(i=>i*g).join(', ')+'},  |H| = '+m+'\n';
+  for(let r=0;r<g;r++) o+='H + '+r+' = {'+[...Array(m).keys()].map(i=>(i*g+r)).join(', ')+'}\n';
+  o+='number of cosets = [Z'+n+' : H] = '+g+' = '+n+' / '+m+'   (Lagrange: '+n+' = '+g+' × '+m+')';
+  if(g>6) o+='\n(only the first 6 cosets are coloured)';
+  co.textContent=o;
+ }
+ cn.oninput=ck.oninput=cosets; cosets();
+ // ---- S3 widget
+ const P={e:[0,1,2],'(1 2)':[1,0,2],'(1 3)':[2,1,0],'(2 3)':[0,2,1],'(1 2 3)':[1,2,0],'(1 3 2)':[2,0,1]};
+ const names=Object.keys(P); const key=p=>names.find(nm=>P[nm].join()===p.join());
+ const mul=(s,t)=>key([0,1,2].map(x=>P[s][P[t][x]])); // s∘t : first t then s
+ const subs={'{e}':['e'],'⟨(1 2)⟩':['e','(1 2)'],'⟨(1 3)⟩':['e','(1 3)'],'⟨(2 3)⟩':['e','(2 3)'],'⟨(1 2 3)⟩':['e','(1 2 3)','(1 3 2)'],'S3':names};
+ const sel=document.getElementById('s3-sel'), so=document.getElementById('s3-out');
+ Object.keys(subs).forEach(k=>{const o=document.createElement('option');o.value=k;o.textContent=k;sel.appendChild(o)}); sel.value='⟨(1 2)⟩';
+ function part(H,side){const seen=new Set(),out=[];names.forEach(a=>{if(seen.has(a))return;const C=H.map(h=>side==='R'?mul(h,a):mul(a,h));C.forEach(x=>seen.add(x));out.push({a,C})});return out}
+ function s3(){
+  const H=subs[sel.value], R=part(H,'R'), L=part(H,'L');
+  const setEq=(A,B)=>A.length===B.length&&A.every(x=>B.includes(x));
+  const chip=(x,i)=>`<span style="display:inline-block;direction:ltr;margin:2px;padding:0 8px;border-radius:8px;border:2px solid ${COL[i%6]};background:${SOFT[i%6]};font-family:monospace">${x}</span>`;
+  let h='<div class="tablewrap"><table><tr><th>هم‌دسته‌ی راست</th><th>هم‌دسته‌ی چپ؟</th></tr>';
+  R.forEach((r,i)=>{const ok=L.some(l=>setEq(l.C,r.C));h+=`<tr><td style="direction:ltr">H${r.a==='e'?'':r.a} = {${r.C.map(x=>chip(x,i)).join('')}}</td><td>${ok?'✓ بله، چپ هم هست':'✗ نه'}</td></tr>`});
+  h+='</table></div><p>هم‌دسته‌های چپ: '+L.map((l,i)=>'<span style="direction:ltr;display:inline-block">'+(l.a==='e'?'':l.a)+'H = {'+l.C.join(', ')+'}</span>').join('، ')+'</p>';
+  h+=`<p>تعداد راست‌ها = ${F(R.length)} ، تعداد چپ‌ها = ${F(L.length)} ، و $[S_3:H]=${6/H.length}$.</p>`;
+  so.innerHTML=h; ALG.render(so);
+ }
+ sel.onchange=s3; s3();
+};
+</script>
+</body></html>

@@ -1,0 +1,910 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>جلسه ۸ · همریختی‌ها</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css"><link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/katex/katex.min.js"></script><script defer src="assets/katex/auto-render.min.js"></script><script defer src="assets/app.js"></script>
+</head>
+<body data-session="8">
+<main>
+<section class="hero">
+  <div class="kicker">جلسه‌ی ۸ · فصل ۸ کتاب</div>
+  <h1>همریختی‌ها</h1>
+  <p class="lead">تا حالا گروه‌ها را یکی‌یکی و جدا از هم نگاه می‌کردیم. حالا می‌خواهیم «پل» بین دو گروه بزنیم: نگاشتی که ضرب را خراب نکند. چنین پلی را <b>همریختی</b> می‌گوییم. همریختی مثل یک مترجم است که شاید بعضی جزئیات را جا بیندازد، ولی دستور زبان را هرگز خراب نمی‌کند. چیزهایی که مترجم «جا می‌اندازد» (یعنی به همانی می‌فرستد) <b>هسته</b> نام دارد و چیزهایی که در زبان مقصد تولید می‌کند <b>تصویر</b>. قلب این جلسه یک جمله است: «اگر هسته را خارج‌قسمت کنی، دقیقاً تصویر به دست می‌آید» — قضیه‌ی اول یکریختی؛ که از آن قضیه‌ی دوم و سوم و کلی نتیجه‌ی زیبا بیرون می‌آید.</p>
+  <div class="meta"><span>⏱ زمان پیشنهادی: ۱۸۰ دقیقه (دو نشست)</span><span>📚 منبع: فصل ۸ «نخستین درس در مبانی جبر»</span></div>
+  <div class="goals"><b>بعد از این جلسه باید بتوانی:</b><ul>
+    <li>تشخیص بدهی یک تابع همریختی هست یا نه، و خاصیت‌های $f(1)=1$ و $f(a^{-1})=f(a)^{-1}$ را به کار ببری؛</li>
+    <li>هسته و تصویر یک همریختی را حساب کنی و ثابت کنی هسته نرمال است و تصویر زیرگروه؛</li>
+    <li>با محک «$f$ یک‌به‌یک است اگر و فقط اگر $\operatorname{Ker} f=1$» یک‌به‌یک بودن را ثابت کنی؛</li>
+    <li>قضیه‌ی تناظر و سه قضیه‌ی یکریختی را بیان و ثابت کنی و از قضیه‌ی اول برای ثابت کردن یکریختی‌هایی مثل $\mathbb{R}/\mathbb{Z}\cong T$ استفاده کنی؛</li>
+    <li>گروه خودریختی‌ها $\operatorname{Aut}(G)$ و خودریختی‌های داخلی $\operatorname{Inn}(G)$ را بشناسی و $\operatorname{Aut}$ گروه دوری را حساب کنی.</li>
+  </ul></div>
+  <nav class="toc"></nav>
+</section>
+
+<!-- ============ 1 ============ -->
+<section id="s1"><h2><span class="num">۱</span> شهود: مترجمی که دستور زبان را خراب نمی‌کند</h2>
+<div class="box story"><div class="bt">📖 قصه</div>
+فرض کن دو کشور داریم. در کشور اول (گروه $G$) مردم چیزها را با هم «ترکیب» می‌کنند و در کشور دوم (گروه $H$) هم. یک مترجم (تابع $f$) هر کلمه‌ی کشور اول را به یک کلمه‌ی کشور دوم برمی‌گرداند. مترجم خوب کسی است که این دو کار <b>یک نتیجه</b> بدهند:
+<ul>
+<li>اول در کشور اول دو کلمه‌ی $a$ و $b$ را ترکیب کنی و بعد حاصل $ab$ را ترجمه کنی؛</li>
+<li>اول $a$ و $b$ را جداگانه ترجمه کنی و بعد در کشور دوم ترکیب کنی: $f(a)f(b)$.</li>
+</ul>
+اگر همیشه $f(ab)=f(a)f(b)$، مترجم «دستور زبان» را نگه داشته است. ممکن است تنبل باشد و چند کلمه‌ی مختلف را به یک کلمه ترجمه کند (یک‌به‌یک نباشد) یا بعضی کلمه‌های کشور دوم را هیچ‌وقت به کار نبرد (پوشا نباشد)؛ اما ساختار را خراب نمی‌کند.
+<br>یک مثال روزمره: ساعت دیواری. اگر بپرسی «از الان ۳۰ ساعت بعد، عقربه کجاست؟» لازم نیست ۳۰ ساعت صبر کنی؛ فقط باقی‌مانده‌ی تقسیم بر ۱۲ را نگاه می‌کنی. تابع «باقی‌مانده بر ۱۲» از $\mathbb{Z}$ به $\mathbb{Z}_{12}$ جمع را حفظ می‌کند: باقی‌مانده‌ی مجموع، همان مجموعِ باقی‌مانده‌هاست. این یک همریختی است، و هسته‌اش (عددهایی که به ۰ می‌روند) یعنی مضرب‌های ۱۲.
+</div>
+
+<figure class="fig">
+<svg viewBox="0 0 360 210" width="100%" role="img" aria-label="همریختی به صورت دو جهان">
+  <defs><marker id="m1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--accent)"/></marker>
+  <marker id="m1b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--teal)"/></marker></defs>
+  <ellipse cx="75" cy="110" rx="62" ry="86" fill="var(--sky-soft)" stroke="var(--sky)" stroke-width="2"/>
+  <ellipse cx="285" cy="110" rx="62" ry="86" fill="var(--amber-soft)" stroke="var(--amber)" stroke-width="2"/>
+  <text x="75" y="18" text-anchor="middle" font-size="15" fill="var(--sky)" font-weight="700">G</text>
+  <text x="285" y="18" text-anchor="middle" font-size="15" fill="var(--amber)" font-weight="700">H</text>
+  <circle cx="60" cy="65" r="5" fill="var(--sky)"/><text x="60" y="55" text-anchor="middle" font-size="13" fill="var(--ink)">a</text>
+  <circle cx="92" cy="105" r="5" fill="var(--sky)"/><text x="92" y="95" text-anchor="middle" font-size="13" fill="var(--ink)">b</text>
+  <circle cx="72" cy="160" r="6" fill="var(--accent)"/><text x="72" y="182" text-anchor="middle" font-size="13" fill="var(--ink)">ab</text>
+  <circle cx="270" cy="65" r="5" fill="var(--amber)"/><text x="270" y="55" text-anchor="middle" font-size="12" fill="var(--ink)">f(a)</text>
+  <circle cx="300" cy="105" r="5" fill="var(--amber)"/><text x="300" y="95" text-anchor="middle" font-size="12" fill="var(--ink)">f(b)</text>
+  <circle cx="283" cy="160" r="6" fill="var(--accent)"/><text x="283" y="182" text-anchor="middle" font-size="12" fill="var(--ink)">f(ab) = f(a)f(b)</text>
+  <path d="M68,65 C150,40 200,40 262,63" fill="none" stroke="var(--teal)" stroke-width="1.8" marker-end="url(#m1b)"/>
+  <path d="M100,105 C170,90 210,90 292,104" fill="none" stroke="var(--teal)" stroke-width="1.8" marker-end="url(#m1b)"/>
+  <path d="M80,160 L274,160" fill="none" stroke="var(--accent)" stroke-width="2.4" marker-end="url(#m1)"/>
+  <text x="180" y="152" text-anchor="middle" font-size="14" fill="var(--accent)" font-weight="700">f</text>
+  <path d="M62,72 L70,150" stroke="var(--ink-3)" stroke-dasharray="3 3"/><path d="M90,112 L75,150" stroke="var(--ink-3)" stroke-dasharray="3 3"/>
+  <path d="M272,72 L281,150" stroke="var(--ink-3)" stroke-dasharray="3 3"/><path d="M298,112 L286,150" stroke="var(--ink-3)" stroke-dasharray="3 3"/>
+</svg>
+<figcaption>دو راه به یک مقصد: «ضرب کن بعد ببر» با «ببر بعد ضرب کن» برابر است. این تمام معنای همریختی است.</figcaption>
+</figure>
+
+<div class="box idea"><div class="bt">💡 نقشه‌ی راه این جلسه</div>
+در فصل ۳ دیدیم $G$ و $H$ <b>یکریخت</b>اند اگر تابعی یک‌به‌یک و پوشا مثل $f$ با $f(ab)=f(a)f(b)$ وجود داشته باشد. «یک‌به‌یک و پوشا» فقط تضمین می‌کند تعداد اعضا یکی است؛ این تساوی $f(ab)=f(a)f(b)$ است که «یکسانی ساختار» را می‌سازد. پس در این فصل فقط همین تساوی را نگه می‌داریم و یک‌به‌یک و پوشا بودن را کنار می‌گذاریم؛ نتیجه: مفهوم کلی‌تر <b>همریختی</b>.
+</div>
+</section>
+
+<!-- ============ 2 ============ -->
+<section id="s2"><h2><span class="num">۲</span> همریختی چیست؟</h2>
+<div class="box def"><div class="bt">📘 تعریف (همریختی)</div>
+فرض کنید $G$ و $H$ دو گروه باشند. تابع $f:G\to H$ را یک <b>همریختی</b> از $G$ به $H$ می‌نامند هرگاه به‌ازای هر $a,b\in G$:
+$$f(ab)=f(a)f(b).$$
+</div>
+<p><b>یعنی چه؟</b> در سمت چپ، ضرب $ab$ در گروه $G$ انجام می‌شود (با عمل $G$)؛ در سمت راست، ضرب $f(a)f(b)$ در گروه $H$ (با عمل $H$). ممکن است این دو عمل کاملاً متفاوت باشند: مثلاً در $G$ جمع و در $H$ ضرب. به همین دلیل برای $f:(\mathbb{R},+)\to(\mathbb{R}^{+},\cdot)$ شرط همریختی این شکل را دارد: $f(x+y)=f(x)\,f(y)$.</p>
+<p>وقتی می‌گوییم «فرض کنید $f:G\to H$ یک همریختی است»، یعنی $G$ و $H$ دو گروه‌اند و $f$ همریختی است.</p>
+
+<div class="box ex"><div class="bt">🧪 پنج همریختی که همیشه وجود دارند</div>
+<ol>
+<li><b>همریختی بدیهی:</b> $f:G\to H$ با $f(x)=1$. چون $f(ab)=1=1\cdot1=f(a)f(b)$. اگر $G$ نابدیهی باشد $f$ یک‌به‌یک نیست و اگر $H$ نابدیهی باشد پوشا هم نیست.</li>
+<li><b>همریختی همانی:</b> $1_G:G\to G$ با $1_G(x)=x$؛ هم یک‌به‌یک است و هم پوشا.</li>
+<li><b>همریختی جزئیت (شمول):</b> اگر $A\le G$، تابع $j:A\to G$ با $j(x)=x$. یک‌به‌یک است، ولی اگر $A\ne G$ پوشا نیست.</li>
+<li><b>همریختی طبیعی خارج‌قسمتی:</b> اگر $K\trianglelefteq G$، تابع $\pi:G\to G/K$ با $\pi(x)=Kx$. همریختی است چون $\pi(xy)=Kxy=(Kx)(Ky)=\pi(x)\pi(y)$ (تعریف ضرب در $G/K$). پوشاست، ولی اگر $K$ نابدیهی باشد یک‌به‌یک نیست (همه‌ی اعضای $K$ به $K$ می‌روند).</li>
+<li><b>باقی‌مانده:</b> $\mathbb{Z}\to\mathbb{Z}_n$ با $x\mapsto[x]$ — همان حالت خاص قبلی با $G=\mathbb{Z}$ و $K=n\mathbb{Z}$.</li>
+</ol></div>
+
+<div class="box ex"><div class="bt">🧪 مثال ۱ (گروه آبلی)</div>
+فرض کنید $G$ آبلی باشد. آن‌گاه
+<ul>
+<li>$f:G\to G$ با $f(x)=x^{-1}$ یک همریختی یک‌به‌یک و پوشاست: $f(ab)=(ab)^{-1}=b^{-1}a^{-1}=a^{-1}b^{-1}=f(a)f(b)$ (تساوی سوم به‌خاطر آبلی بودن). یک‌به‌یک و پوشاست چون $f\circ f=1_G$.</li>
+<li>$f:G\to G$ با $f(x)=x^2$ همریختی است: $f(ab)=(ab)^2=abab=aabb=a^2b^2$.</li>
+</ul>
+<b>نکته:</b> در گروه ناآبلی این‌ها لزوماً همریختی نیستند. مثلاً در $S_3$ اگر $f(x)=x^{-1}$ همریختی بود، از $(ab)^{-1}=a^{-1}b^{-1}$ نتیجه می‌شد $b^{-1}a^{-1}=a^{-1}b^{-1}$، یعنی $ab=ba$ برای همه؛ که غلط است.
+</div>
+
+<div class="box warn"><div class="bt">🚫 چند «نا-مثال»</div>
+<ul>
+<li>$f:(\mathbb{Z},+)\to(\mathbb{Z},+)$ با $f(x)=x+1$: همریختی نیست، چون $f(0+0)=1$ ولی $f(0)+f(0)=2$.</li>
+<li>$f:(\mathbb{R},+)\to(\mathbb{R},+)$ با $f(x)=x^2$: همریختی نیست، چون $f(1+1)=4\ne 2=f(1)+f(1)$.</li>
+<li>در عوض $f:(\mathbb{R},+)\to(\mathbb{R}^{+},\cdot)$ با $f(x)=e^{x}$ همریختی است: $e^{x+y}=e^xe^y$. (حتی یکریختی است؛ وارونش $\ln$ است.)</li>
+</ul></div>
+
+<p><b>اسم‌های رایج.</b> کتاب فقط از «یکریختی» و «خودریختی» استفاده می‌کند، ولی بقیه را هم بشناس:</p>
+<div class="tablewrap"><table>
+<tr><th>اسم</th><th>شرط روی همریختی $f$</th><th>در این کتاب؟</th></tr>
+<tr><td>تک‌ریختی (monomorphism)</td><td>$f:G\to H$ یک‌به‌یک</td><td>به کار نمی‌رود</td></tr>
+<tr><td>بروریختی (epimorphism)</td><td>$f:G\to H$ پوشا</td><td>به کار نمی‌رود</td></tr>
+<tr><td><b>یکریختی</b> (isomorphism)</td><td>$f:G\to H$ یک‌به‌یک و پوشا</td><td>✓</td></tr>
+<tr><td>درون‌ریختی (endomorphism)</td><td>$f:G\to G$</td><td>به کار نمی‌رود</td></tr>
+<tr><td><b>خودریختی</b> (automorphism)</td><td>$f:G\to G$ یک‌به‌یک و پوشا</td><td>✓</td></tr>
+</table></div>
+</section>
+
+<!-- ============ 3 ============ -->
+<section id="s3"><h2><span class="num">۳</span> سه خاصیت اولیه: همانی به همانی، وارون به وارون</h2>
+<p>یک مترجم خوب «هیچ» را به «هیچ» ترجمه می‌کند و «برعکسِ» یک کار را به «برعکسِ» ترجمه‌ی آن. همین را برای همریختی ثابت می‌کنیم.</p>
+<div class="box thm"><div class="bt">⭐ گزاره‌ی ۸.۱</div>
+فرض کنید $f:G\to H$ یک همریختی است. در این صورت
+<ol>
+<li>$f(1)=1$ (همانیِ $G$ به همانیِ $H$ می‌رود)؛</li>
+<li>به‌ازای هر $a\in G$: $f(a^{-1})=f(a)^{-1}$؛</li>
+<li>به‌ازای هر $a\in G$ و هر $n\in\mathbb{Z}$: $f(a^n)=f(a)^n$.</li>
+</ol></div>
+<details class="proof"><summary>اثبات</summary><div class="inner">
+<p><b>(۱)</b> داریم $f(1)=f(1\cdot1)=f(1)f(1)$. حالا در گروه $H$ دو طرف را از چپ در $f(1)^{-1}$ ضرب می‌کنیم (قانون حذف): $1=f(1)$.</p>
+<p><b>(۲)</b> به‌ازای هر $a\in G$، بنابر (۱):
+$$f(a)f(a^{-1})=f(aa^{-1})=f(1)=1,\qquad f(a^{-1})f(a)=f(a^{-1}a)=f(1)=1.$$
+پس $f(a^{-1})$ وارون $f(a)$ است و چون وارون یکتاست، $f(a)^{-1}=f(a^{-1})$.</p>
+<p><b>(۳)</b> برای $n\ge1$ با استقرا: $f(a^{n+1})=f(a^na)=f(a^n)f(a)=f(a)^nf(a)=f(a)^{n+1}$. برای $n=0$ همان (۱) است: $f(a^0)=f(1)=1=f(a)^0$. برای $n=-m$ با $m\ge1$:
+$$f(a^{-m})=f\big((a^{-1})^m\big)=f(a^{-1})^m=\big(f(a)^{-1}\big)^m=f(a)^{-m}.$$
+<span class="qed">∎</span></p>
+</div></details>
+<div class="box ex"><div class="bt">🧪 کاربرد فوری</div>
+آیا همریختی $f:\mathbb{Z}_4\to\mathbb{Z}_6$ با $f([1])=[1]$ وجود دارد؟ اگر وجود داشت، بنابر قسمت (۳) (به زبان جمعی: $f(n a)=n f(a)$) باید $f([0])=f(4\cdot[1])=4\cdot[1]=[4]\ne[0]$، که با قسمت (۱) تناقض دارد. پس <b>وجود ندارد</b>.
+</div>
+</section>
+
+<!-- ============ 4 ============ -->
+<section id="s4"><h2><span class="num">۴</span> تصویر، تصویر وارون و هسته</h2>
+<div class="box def"><div class="bt">📘 تعریف (تصویر و تصویر وارون)</div>
+فرض کنید $f:G\to H$ همریختی باشد. برای هر زیرمجموعه‌ی $A\subseteq G$ و هر زیرمجموعه‌ی $B\subseteq H$:
+$$f(A)=\{f(x)\mid x\in A\},\qquad f^{-1}(B)=\{x\in G\mid f(x)\in B\}.$$
+به $f(A)$ <b>تصویر $A$ تحت $f$</b> و به $f^{-1}(B)$ <b>تصویر وارون $B$ تحت $f$</b> می‌گویند. تصویرِ کل $G$ را <b>تصویر $f$</b> می‌نامند:
+$$\operatorname{Im} f=f(G)=\{f(x)\mid x\in G\}.$$
+</div>
+<div class="box def"><div class="bt">📘 تعریف (هسته)</div>
+تصویر وارونِ $\{1\}$ را <b>هسته‌ی $f$</b> می‌نامند:
+$$\operatorname{Ker} f=f^{-1}(\{1\})=\{x\in G\mid f(x)=1\}.$$
+</div>
+<p><b>یعنی چه؟</b> هسته «آن‌هایی است که مترجم جا می‌اندازد»: اعضایی از $G$ که به همانیِ $H$ (یعنی «هیچ») ترجمه می‌شوند. تصویر «آن کلمه‌هایی از $H$ است که مترجم واقعاً به کار می‌برد». هسته داخل $G$ است، تصویر داخل $H$.</p>
+<div class="box warn"><div class="bt">⚠️ مراقب باش</div>
+نماد $f^{-1}(B)$ به معنی «وارون تابع» <b>نیست</b>؛ $f$ ممکن است اصلاً وارون نداشته باشد، ولی $f^{-1}(B)$ همیشه تعریف شده است (شاید تهی). بعضی کتاب‌ها برای این‌که اشتباه نشود آن را $f^{\leftarrow}(B)$ می‌نویسند.
+</div>
+
+<figure class="fig">
+<svg viewBox="0 0 360 220" width="100%" role="img" aria-label="هسته و تصویر">
+  <defs><marker id="m2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--rose)"/></marker>
+  <marker id="m2b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--teal)"/></marker></defs>
+  <ellipse cx="80" cy="115" rx="68" ry="92" fill="var(--sky-soft)" stroke="var(--sky)" stroke-width="2"/>
+  <ellipse cx="280" cy="115" rx="70" ry="92" fill="var(--amber-soft)" stroke="var(--amber)" stroke-width="2"/>
+  <text x="80" y="16" text-anchor="middle" font-size="15" font-weight="700" fill="var(--sky)">G</text>
+  <text x="280" y="16" text-anchor="middle" font-size="15" font-weight="700" fill="var(--amber)">H</text>
+  <ellipse cx="80" cy="155" rx="40" ry="32" fill="var(--rose-soft)" stroke="var(--rose)" stroke-width="2"/>
+  <text x="80" y="200" text-anchor="middle" font-size="12" fill="var(--rose)" font-weight="700">Ker f</text>
+  <circle cx="65" cy="145" r="4" fill="var(--rose)"/><circle cx="92" cy="140" r="4" fill="var(--rose)"/><circle cx="80" cy="168" r="4" fill="var(--rose)"/>
+  <ellipse cx="272" cy="125" rx="45" ry="60" fill="var(--teal-soft)" stroke="var(--teal)" stroke-width="2"/>
+  <text x="272" y="78" text-anchor="middle" font-size="12" fill="var(--teal)" font-weight="700">Im f</text>
+  <circle cx="272" cy="155" r="6" fill="var(--rose)"/><text x="290" y="160" font-size="13" fill="var(--ink)">1</text>
+  <path d="M69,145 C150,140 200,150 265,155" fill="none" stroke="var(--rose)" stroke-width="1.6" marker-end="url(#m2)"/>
+  <path d="M96,140 C160,130 210,140 265,153" fill="none" stroke="var(--rose)" stroke-width="1.6" marker-end="url(#m2)"/>
+  <path d="M84,168 C160,175 210,168 265,158" fill="none" stroke="var(--rose)" stroke-width="1.6" marker-end="url(#m2)"/>
+  <circle cx="60" cy="70" r="4" fill="var(--sky)"/><circle cx="105" cy="85" r="4" fill="var(--sky)"/>
+  <circle cx="262" cy="100" r="4" fill="var(--teal)"/>
+  <path d="M64,70 C150,60 200,80 256,99" fill="none" stroke="var(--teal)" stroke-width="1.6" marker-end="url(#m2b)"/>
+  <path d="M109,85 C170,90 210,95 256,101" fill="none" stroke="var(--teal)" stroke-width="1.6" marker-end="url(#m2b)"/>
+  <circle cx="322" cy="70" r="4" fill="var(--amber)"/><text x="322" y="60" text-anchor="middle" font-size="10" fill="var(--ink-2)">تصویر نشده</text>
+</svg>
+<figcaption>هسته (صورتی) کاملاً روی همانیِ $H$ می‌خوابد. تصویر (سبزآبی) معمولاً فقط بخشی از $H$ است.</figcaption>
+</figure>
+
+<div class="box ex"><div class="bt">🧪 مثال‌های کوچک</div>
+<ul>
+<li>$f:\mathbb{Z}\to\mathbb{Z}_{12}$ (باقی‌مانده): $\operatorname{Ker} f=12\mathbb{Z}$ و $\operatorname{Im} f=\mathbb{Z}_{12}$.</li>
+<li>$\det:GL_n(\mathbb{R})\to\mathbb{R}\setminus\{0\}$: هسته $=\{A\mid \det A=1\}=SL_n(\mathbb{R})$.</li>
+<li>$f:\mathbb{Z}_6\to\mathbb{Z}_6$ با $f(x)=2x$: $\operatorname{Ker} f=\{0,3\}$ و $\operatorname{Im} f=\{0,2,4\}$. (به $|\mathbb{Z}_6|/|\operatorname{Ker} f|=6/2=3=|\operatorname{Im} f|$ دقت کن؛ بعداً دلیلش را می‌فهمیم!)</li>
+</ul></div>
+
+<div class="box thm"><div class="bt">⭐ گزاره‌ی ۸.۲</div>
+فرض کنید $f:G\to H$ یک همریختی است. در این صورت
+<ol>
+<li>اگر $A\le G$، آن‌گاه $f(A)\le H$. بالاخص $\operatorname{Im} f\le H$.</li>
+<li>اگر $f$ <b>پوشا</b> باشد و $A\trianglelefteq G$، آن‌گاه $f(A)\trianglelefteq H$.</li>
+<li>اگر $B\le H$، آن‌گاه $f^{-1}(B)\le G$.</li>
+<li>اگر $B\trianglelefteq H$، آن‌گاه $f^{-1}(B)\trianglelefteq G$. بالاخص $\operatorname{Ker} f\trianglelefteq G$.</li>
+</ol></div>
+<details class="proof"><summary>اثبات</summary><div class="inner">
+<p>در همه‌ی قسمت‌ها از <b>محک فشرده</b> استفاده می‌کنیم: زیرمجموعه‌ی ناتهیِ $S$ زیرگروه است اگر از $x,y\in S$ نتیجه شود $xy^{-1}\in S$.</p>
+<p><b>(۱)</b> چون $A$ ناتهی است، $f(A)\ne\varnothing$؛ و واضح است $f(A)\subseteq H$. فرض کنید $f(a_1),f(a_2)\in f(A)$ دلخواه باشند ($a_1,a_2\in A$). بنابر گزاره‌ی ۸.۱:
+$$f(a_1)f(a_2)^{-1}=f(a_1)f(a_2^{-1})=f(a_1a_2^{-1}).$$
+چون $A\le G$، $a_1a_2^{-1}\in A$؛ پس $f(a_1)f(a_2)^{-1}\in f(A)$ و بنابر محک فشرده $f(A)\le H$. با $A=G$: $\operatorname{Im} f\le H$.</p>
+<p><b>(۲)</b> بنابر (۱)، $f(A)\le H$. فرض کنید $h\in H$ و $f(a)\in f(A)$ دلخواه باشند. چون $f$ پوشاست، $x\in G$ هست با $h=f(x)$. پس
+$$hf(a)h^{-1}=f(x)f(a)f(x)^{-1}=f(x)f(a)f(x^{-1})=f(xax^{-1}).$$
+چون $A\trianglelefteq G$، $xax^{-1}\in A$؛ پس $hf(a)h^{-1}\in f(A)$ و $f(A)\trianglelefteq H$.</p>
+<p><b>(۳)</b> چون $B\le H$، $1\in B$؛ و $f(1)=1\in B$ پس $1\in f^{-1}(B)$ و ناتهی است. اگر $x,y\in f^{-1}(B)$، آن‌گاه $f(x),f(y)\in B$ و
+$$f(xy^{-1})=f(x)f(y^{-1})=f(x)f(y)^{-1}\in B,$$
+یعنی $xy^{-1}\in f^{-1}(B)$. پس $f^{-1}(B)\le G$.</p>
+<p><b>(۴)</b> بنابر (۳)، $f^{-1}(B)\le G$. فرض کنید $g\in G$ و $x\in f^{-1}(B)$. پس $f(x)\in B$ و چون $B\trianglelefteq H$:
+$$f(gxg^{-1})=f(g)f(x)f(g)^{-1}\in B.$$
+پس $gxg^{-1}\in f^{-1}(B)$ و $f^{-1}(B)\trianglelefteq G$. با $B=\{1\}$ (که در $H$ نرمال است): $\operatorname{Ker} f\trianglelefteq G$. <span class="qed">∎</span></p>
+</div></details>
+<div class="box warn"><div class="bt">⚠️ شرط «پوشا» در قسمت (۲) لازم است</div>
+بدون پوشایی، تصویر یک زیرگروه نرمال ممکن است نرمال نباشد؛ حتی خودِ $\operatorname{Im} f$ ممکن است در $H$ نرمال نباشد. مثال: همریختی جزئیت $j:\langle(1\,2)\rangle\to S_3$. تصویرش $\{e,(1\,2)\}$ است که در $S_3$ نرمال نیست. (تمرین‌های ۱ و ۲.) در مقابل، <b>تصویر وارون</b> همیشه نرمال بودن را حفظ می‌کند.
+</div>
+</section>
+
+<!-- ============ 5 ============ -->
+<section id="s5"><h2><span class="num">۵</span> هسته و یک‌به‌یک بودن</h2>
+<p>مترجمی که فقط «هیچ» را به «هیچ» ترجمه کند (یعنی هیچ کلمه‌ی واقعی را جا نیندازد) هیچ دو کلمه‌ی متفاوتی را هم یکی نمی‌کند. این ایده‌ی گزاره‌ی بعد است: برای یک‌به‌یک بودن کافی است فقط به همانی نگاه کنی!</p>
+<div class="box thm"><div class="bt">⭐ گزاره‌ی ۸.۳</div>
+همریختی $f:G\to H$ یک‌به‌یک است اگر و فقط اگر $\operatorname{Ker} f=1$ (یعنی $\operatorname{Ker} f=\{1\}$).
+</div>
+<details class="proof"><summary>اثبات</summary><div class="inner">
+<p><b>(⇐ یک‌به‌یک بودن ⇒ هسته بدیهی)</b> فرض کنید $x\in\operatorname{Ker} f$ دلخواه باشد. پس $f(x)=1=f(1)$ (گزاره‌ی ۸.۱). یک‌به‌یک بودن $f$ نتیجه می‌دهد $x=1$. پس $\operatorname{Ker} f\subseteq\{1\}$ و چون $1\in\operatorname{Ker} f$، $\operatorname{Ker} f=1$.</p>
+<p><b>(⇒ هسته بدیهی ⇒ یک‌به‌یک بودن)</b> فرض کنید $x,y\in G$ و $f(x)=f(y)$. پس $f(x)f(y)^{-1}=1$ و بنابر گزاره‌ی ۸.۱، $f(xy^{-1})=1$. یعنی $xy^{-1}\in\operatorname{Ker} f=\{1\}$، پس $xy^{-1}=1$ یا $x=y$. بنابراین $f$ یک‌به‌یک است. <span class="qed">∎</span></p>
+</div></details>
+
+<div class="box ex"><div class="bt">🧪 هسته‌ی همریختی طبیعی</div>
+برای $K\trianglelefteq G$ و $\pi:G\to G/K$:
+$$\operatorname{Ker}\pi=\{x\in G\mid \pi(x)=1_{G/K}\}=\{x\in G\mid Kx=K\}=\{x\in G\mid x\in K\}=K.$$
+پس $\pi$ یک‌به‌یک است اگر و فقط اگر $K=1$. <b>نتیجه‌ی مهم:</b> هر زیرگروه نرمالِ هر گروه، هسته‌ی یک همریختی است (همان $\pi$). همراه با گزاره‌ی ۸.۲ (۴):
+<b>«زیرگروه‌های نرمال» دقیقاً همان «هسته‌ها» هستند.</b>
+</div>
+
+<div class="box thm"><div class="bt">⭐ گزاره‌ی ۸.۴</div>
+اگر $f:G\to H$ همریختیِ <b>یک‌به‌یک</b> باشد، آن‌گاه به‌ازای هر $a\in G$: $o(f(a))=o(a)$.
+</div>
+<details class="proof"><summary>اثبات</summary><div class="inner">
+<p><b>ادعا:</b> اگر به‌ازای عدد طبیعی $t$، $f(a)^t=1$، آن‌گاه $a^t=1$. زیرا $f(a)^t=1$ یعنی $f(a^t)=1$ (گزاره‌ی ۸.۱)، پس $a^t\in\operatorname{Ker} f$. چون $f$ یک‌به‌یک است، بنابر گزاره‌ی ۸.۳ $\operatorname{Ker} f=1$، پس $a^t=1$.</p>
+<p>اگر $o(a)=\infty$: اگر $o(f(a))$ متناهی، مثلاً $t$ بود، طبق ادعا $a^t=1$ که تناقض است. پس $o(f(a))=\infty=o(a)$.</p>
+<p>اگر $o(a)=n$ (طبیعی): $f(a)^n=f(a^n)=f(1)=1$. و اگر $1\le t\lt n$ با $f(a)^t=1$ وجود داشت، طبق ادعا $a^t=1$، که با کوچک‌ترین بودن $n$ تناقض دارد. پس $o(f(a))=n=o(a)$. <span class="qed">∎</span></p>
+</div></details>
+<div class="box idea"><div class="bt">💡 بدون یک‌به‌یک بودن چه؟</div>
+همیشه (برای هر همریختی) اگر $o(a)=n$ متناهی، آن‌گاه $f(a)^n=f(a^n)=1$، پس $o(f(a))\mid o(a)$. یک‌به‌یک بودن این «عاد کردن» را به «تساوی» تبدیل می‌کند. این جمله در یافتن همریختی‌ها خیلی به کار می‌آید.
+</div>
+
+<div class="box ex"><div class="bt">🧪 مثال ۲ (همریختی توان‌رسانی) — در ادامه کلیدی است</div>
+فرض کنید $G$ آبلی و $k\in\mathbb{Z}$. تابع $f:G\to G$ با $f(x)=x^k$ همریختی است، زیرا $f(ab)=(ab)^k=a^kb^k=f(a)f(b)$ (آبلی).
+<p><b>الف) $G=\langle a\rangle$ دوری و نامتناهی:</b> $f$ یک‌به‌یک است ⇔ $k\ne0$.</p>
+<p>اگر $f$ یک‌به‌یک باشد، بنابر ۸.۴: $o(a^k)=o(f(a))=o(a)=\infty$، پس $k\ne0$ (چون $a^0=1$ مرتبه‌ی ۱ دارد). برعکس اگر $k\ne0$ و $x\in\operatorname{Ker} f$، آن‌گاه $x^k=1$؛ ولی در گروه دوری نامتناهی هر عضو غیرهمانی مرتبه‌ی نامتناهی دارد، پس $x=1$. یعنی $\operatorname{Ker} f=1$ و $f$ یک‌به‌یک است.</p>
+<p><b>ب) $G=\langle a\rangle$ دوری از مرتبه‌ی $n$:</b> $f$ یک‌به‌یک است ⇔ $(k,n)=1$.</p>
+<p>اگر $f$ یک‌به‌یک باشد: $o(a^k)=o(a)=n$. اما $o(a^k)=n/(k,n)$، پس $(k,n)=1$. برعکس، اگر $(k,n)=1$، اعداد صحیح $r,s$ هستند با $rk+sn=1$. اگر $x\in\operatorname{Ker} f$، $x^k=1$، پس $x^{rk}=1$ و چون $x^n=1$ (لاگرانژ)، $x=x^{rk+sn}=x^{rk}(x^n)^s=1$. پس $\operatorname{Ker} f=1$ و $f$ یک‌به‌یک است.</p>
+</div>
+</section>
+
+<!-- ============ 6 ============ -->
+<section id="s6"><h2><span class="num">۶</span> قضیه‌ی تناظر: نقشه‌ی زیرگروه‌ها منتقل می‌شود</h2>
+<p><b>تصویر ذهنی.</b> همریختی پوشای $f$ کل $H$ را «می‌پوشاند»، ولی هسته را له می‌کند. پس هر زیرگروهی از $G$ که هسته را در بر دارد، دقیقاً با یک زیرگروه $H$ جفت می‌شود؛ انگار نقشه‌ی زیرگروه‌های $G$ را «از بالای هسته» برداشته‌ای و روی $H$ کپی کرده‌ای.</p>
+<div class="box thm"><div class="bt">⭐ قضیه‌ی ۸.۵ (قضیه‌ی تناظر)</div>
+فرض کنید $f:G\to H$ یک همریختی <b>پوشا</b> است. قرار دهید
+$$\mathcal{A}=\{A\mid A\le G,\ \operatorname{Ker} f\subseteq A\},\qquad \mathcal{B}=\{B\mid B\le H\}.$$
+آن‌گاه $\widehat f(A)=f(A)$ تابعی یک‌به‌یک و پوشا از $\mathcal{A}$ به $\mathcal{B}$ است. همین حکم با «زیرگروه نرمال» به‌جای «زیرگروه» (در هر دو مجموعه) هم برقرار است.
+</div>
+<details class="proof"><summary>اثبات</summary><div class="inner">
+<p><b>خوش‌تعریفی.</b> اگر $A\in\mathcal{A}$، بنابر گزاره‌ی ۸.۲، $f(A)\le H$ (و اگر $A\trianglelefteq G$، چون $f$ پوشاست، $f(A)\trianglelefteq H$). پس $\widehat f(A)\in\mathcal{B}$.</p>
+<p><b>یک‌به‌یک.</b> فرض کنید $A_1,A_2\in\mathcal{A}$ و $f(A_1)=f(A_2)$. فرض کنید $x\in A_1$ دلخواه. پس $f(x)\in f(A_1)=f(A_2)$، یعنی $a_2\in A_2$ هست با $f(x)=f(a_2)$. پس $f(xa_2^{-1})=f(x)f(a_2)^{-1}=1$، یعنی $xa_2^{-1}\in\operatorname{Ker} f\subseteq A_2$. پس $xa_2^{-1}=a_2'$ برای یک $a_2'\in A_2$ و $x=a_2'a_2\in A_2$. بنابراین $A_1\subseteq A_2$؛ به‌طور مشابه $A_2\subseteq A_1$ و $A_1=A_2$.</p>
+<p><b>پوشا.</b> فرض کنید $B\in\mathcal{B}$. قرار دهید $A=f^{-1}(B)$. بنابر گزاره‌ی ۸.۲، $A\le G$ (و اگر $B$ نرمال باشد، $A$ نرمال است). اگر $x\in\operatorname{Ker} f$، $f(x)=1\in B$ پس $x\in A$؛ یعنی $\operatorname{Ker} f\subseteq A$ و $A\in\mathcal{A}$. حال $f(f^{-1}(B))=B$:</p>
+<ul>
+<li>اگر $y\in f(f^{-1}(B))$، $y=f(x)$ با $x\in f^{-1}(B)$، پس $y=f(x)\in B$.</li>
+<li>اگر $y\in B$، چون $f$ پوشاست $x\in G$ هست با $y=f(x)$؛ پس $f(x)\in B$، یعنی $x\in f^{-1}(B)$ و $y=f(x)\in f(f^{-1}(B))$.</li>
+</ul>
+<p>پس $\widehat f(A)=B$ و $\widehat f$ پوشاست. <span class="qed">∎</span></p>
+</div></details>
+
+<figure class="fig">
+<svg viewBox="0 0 360 215" width="100%" role="img" aria-label="تناظر زیرگروه‌ها">
+  <g stroke="var(--line)" stroke-width="2.2">
+    <line x1="85" y1="28" x2="45" y2="78"/><line x1="85" y1="28" x2="125" y2="78"/>
+    <line x1="45" y1="78" x2="25" y2="128"/><line x1="45" y1="78" x2="105" y2="128"/><line x1="125" y1="78" x2="105" y2="128"/>
+    <line x1="25" y1="128" x2="65" y2="178"/><line x1="105" y1="128" x2="65" y2="178"/>
+    <line x1="275" y1="28" x2="235" y2="78"/><line x1="275" y1="28" x2="315" y2="78"/>
+    <line x1="235" y1="78" x2="215" y2="128"/><line x1="235" y1="78" x2="295" y2="128"/><line x1="315" y1="78" x2="295" y2="128"/>
+    <line x1="215" y1="128" x2="255" y2="178"/><line x1="295" y1="128" x2="255" y2="178"/>
+  </g>
+  <g font-size="12" text-anchor="middle" direction="ltr">
+    <g fill="var(--sky-soft)" stroke="var(--sky)" stroke-width="1.6">
+      <rect x="63" y="16" width="44" height="22" rx="10"/><rect x="23" y="66" width="44" height="22" rx="10"/><rect x="103" y="66" width="44" height="22" rx="10"/>
+      <rect x="3" y="116" width="44" height="22" rx="10"/><rect x="83" y="116" width="44" height="22" rx="10"/>
+      <rect x="40" y="166" width="50" height="22" rx="10" fill="var(--rose-soft)" stroke="var(--rose)"/>
+    </g>
+    <text x="85" y="32" fill="var(--ink)">ℤ</text><text x="45" y="82" fill="var(--ink)">2ℤ</text><text x="125" y="82" fill="var(--ink)">3ℤ</text>
+    <text x="25" y="132" fill="var(--ink)">4ℤ</text><text x="105" y="132" fill="var(--ink)">6ℤ</text><text x="65" y="182" fill="var(--rose)">12ℤ</text>
+    <g fill="var(--amber-soft)" stroke="var(--amber)" stroke-width="1.6">
+      <rect x="251" y="16" width="48" height="22" rx="10"/><rect x="213" y="66" width="44" height="22" rx="10"/><rect x="293" y="66" width="44" height="22" rx="10"/>
+      <rect x="193" y="116" width="44" height="22" rx="10"/><rect x="273" y="116" width="44" height="22" rx="10"/><rect x="233" y="166" width="44" height="22" rx="10"/>
+    </g>
+    <text x="275" y="32" fill="var(--ink)">ℤ₁₂</text><text x="235" y="82" fill="var(--ink)">⟨2⟩</text><text x="315" y="82" fill="var(--ink)">⟨3⟩</text>
+    <text x="215" y="132" fill="var(--ink)">⟨4⟩</text><text x="295" y="132" fill="var(--ink)">⟨6⟩</text><text x="255" y="182" fill="var(--ink)">{0}</text>
+  </g>
+  <path d="M150,105 L200,105" stroke="var(--accent)" stroke-width="2.4"/><path d="M193,99 L203,105 L193,111" fill="none" stroke="var(--accent)" stroke-width="2.4"/><path d="M157,99 L147,105 L157,111" fill="none" stroke="var(--accent)" stroke-width="2.4"/>
+  <text x="175" y="98" text-anchor="middle" font-size="11" fill="var(--accent)">π</text>
+  <text x="85" y="208" text-anchor="middle" font-size="11" fill="var(--ink-2)">زیرگروه‌های ℤ شامل 12ℤ</text>
+  <text x="275" y="208" text-anchor="middle" font-size="11" fill="var(--ink-2)">زیرگروه‌های ℤ₁₂</text>
+</svg>
+<figcaption>همریختی $\pi:\mathbb{Z}\to\mathbb{Z}_{12}$ با هسته‌ی $12\mathbb{Z}$: نمودار زیرگروه‌های بالای هسته (چپ) دقیقاً همان نمودار زیرگروه‌های $\mathbb{Z}_{12}$ است (راست). مثلاً $4\mathbb{Z}\leftrightarrow\langle 4\rangle=4\mathbb{Z}/12\mathbb{Z}$.</figcaption>
+</figure>
+
+<p>قضیه‌ی تناظر دو نتیجه‌ی مهم دارد:</p>
+<div class="box thm"><div class="bt">⭐ نتیجه (گروه‌های یکریخت)</div>
+اگر $G\cong H$، یک تناظر دوسویی بین زیرگروه‌های (زیرگروه‌های نرمال) $G$ و زیرگروه‌های (زیرگروه‌های نرمال) $H$ وجود دارد.
+</div>
+<details class="proof"><summary>اثبات</summary><div class="inner">یکریختی $f:G\to H$ را بگیرید. یک‌به‌یک بودن (گزاره‌ی ۸.۳) یعنی $\operatorname{Ker} f=1$، پس <b>همه‌ی</b> زیرگروه‌های (نرمال) $G$ شامل هسته‌اند. چون $f$ پوشاست، قضیه‌ی تناظر حکم را می‌دهد. <span class="qed">∎</span></div></details>
+
+<div class="box thm"><div class="bt">⭐ نتیجه (زیرگروه‌های گروه خارج‌قسمتی)</div>
+اگر $H\trianglelefteq G$، یک تناظر دوسویی بین زیرگروه‌های (زیرگروه‌های نرمال) $G$ که شامل $H$اند و زیرگروه‌های (زیرگروه‌های نرمال) $G/H$ وجود دارد. بالاخص <b>هر زیرگروه (نرمال) $G/H$ به شکل $A/H$ است</b> که $A$ زیرگروه (نرمال) $G$ و شامل $H$ است.
+</div>
+<details class="proof"><summary>اثبات</summary><div class="inner">$\pi:G\to G/H$ پوشاست و $\operatorname{Ker}\pi=H$. بنابر قضیه‌ی تناظر، $\widehat\pi(A)=\pi(A)$ تناظر دوسویی مطلوب است. اگر $B$ زیرگروه (نرمال) $G/H$ باشد، $A\in\mathcal{A}$ هست با $B=\pi(A)=\{Ha\mid a\in A\}=A/H$. <span class="qed">∎</span></div></details>
+</section>
+
+<!-- ============ 7 ============ -->
+<section id="s7"><h2><span class="num">۷</span> قضیه‌ی اول یکریختی: هسته را خارج‌قسمت کن، تصویر بگیر</h2>
+<p><b>تصویر ذهنی.</b> همریختی $f$ اعضای $G$ را دسته‌دسته می‌کند: همه‌ی اعضایی که به یک نقطه‌ی $H$ می‌روند، یک دسته‌اند. کدام دسته‌ها؟ $f(x)=f(y)\iff xy^{-1}\in\operatorname{Ker} f\iff Kx=Ky$. یعنی دسته‌ها دقیقاً <b>همدسته‌های هسته</b> هستند! هر همدسته به یک نقطه از $\operatorname{Im} f$ می‌رود و همدسته‌های متفاوت به نقطه‌های متفاوت. پس «گروه همدسته‌ها» $G/\operatorname{Ker} f$ همان $\operatorname{Im} f$ است با اسم‌های دیگر.</p>
+
+<figure class="fig">
+<svg viewBox="0 0 360 200" width="100%" role="img" aria-label="همدسته‌های هسته به نقطه‌های تصویر می‌روند">
+  <defs><marker id="m3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--ink-2)"/></marker></defs>
+  <text x="90" y="18" text-anchor="middle" font-size="14" font-weight="700" fill="var(--sky)">G</text>
+  <rect x="20" y="28" width="35" height="150" rx="8" fill="var(--rose-soft)" stroke="var(--rose)" stroke-width="2"/>
+  <rect x="55" y="28" width="35" height="150" rx="0" fill="var(--sky-soft)" stroke="var(--sky)" stroke-width="2"/>
+  <rect x="90" y="28" width="35" height="150" rx="0" fill="var(--teal-soft)" stroke="var(--teal)" stroke-width="2"/>
+  <rect x="125" y="28" width="35" height="150" rx="8" fill="var(--amber-soft)" stroke="var(--amber)" stroke-width="2"/>
+  <text x="37" y="195" text-anchor="middle" font-size="12" fill="var(--rose)">K</text>
+  <text x="72" y="195" text-anchor="middle" font-size="12" fill="var(--sky)">Kx</text>
+  <text x="107" y="195" text-anchor="middle" font-size="12" fill="var(--teal)">Ky</text>
+  <text x="142" y="195" text-anchor="middle" font-size="12" fill="var(--amber)">Kz</text>
+  <g fill="var(--ink-3)"><circle cx="37" cy="60" r="3"/><circle cx="37" cy="100" r="3"/><circle cx="37" cy="140" r="3"/><circle cx="72" cy="60" r="3"/><circle cx="72" cy="100" r="3"/><circle cx="72" cy="140" r="3"/><circle cx="107" cy="60" r="3"/><circle cx="107" cy="100" r="3"/><circle cx="107" cy="140" r="3"/><circle cx="142" cy="60" r="3"/><circle cx="142" cy="100" r="3"/><circle cx="142" cy="140" r="3"/></g>
+  <rect x="255" y="28" width="80" height="150" rx="14" fill="var(--paper)" stroke="var(--amber)" stroke-width="2"/>
+  <text x="295" y="18" text-anchor="middle" font-size="13" font-weight="700" fill="var(--amber)">Im f ⊆ H</text>
+  <circle cx="295" cy="50" r="7" fill="var(--rose)"/><text x="315" y="55" font-size="12" fill="var(--ink)">1</text>
+  <circle cx="295" cy="90" r="7" fill="var(--sky)"/><text x="315" y="95" font-size="11" fill="var(--ink)">f(x)</text>
+  <circle cx="295" cy="130" r="7" fill="var(--teal)"/><text x="315" y="135" font-size="11" fill="var(--ink)">f(y)</text>
+  <circle cx="295" cy="165" r="7" fill="var(--amber)"/><text x="315" y="170" font-size="11" fill="var(--ink)">f(z)</text>
+  <path d="M162,60 C210,52 240,50 284,50" fill="none" stroke="var(--rose)" stroke-width="1.8" marker-end="url(#m3)"/>
+  <path d="M162,90 C210,88 240,90 284,90" fill="none" stroke="var(--sky)" stroke-width="1.8" marker-end="url(#m3)"/>
+  <path d="M162,118 C210,122 240,128 284,130" fill="none" stroke="var(--teal)" stroke-width="1.8" marker-end="url(#m3)"/>
+  <path d="M162,150 C210,158 240,164 284,165" fill="none" stroke="var(--amber)" stroke-width="1.8" marker-end="url(#m3)"/>
+  <text x="215" y="110" text-anchor="middle" font-size="11" fill="var(--ink-2)">هر نوار ← یک نقطه</text>
+</svg>
+<figcaption>$G$ به نوارهای هم‌اندازه (همدسته‌های $K=\operatorname{Ker} f$) بریده می‌شود؛ $f$ هر نوار را روی یک نقطه می‌خواباند. نتیجه: $G/K\cong\operatorname{Im} f$.</figcaption>
+</figure>
+
+<div class="box thm"><div class="bt">⭐ قضیه‌ی ۸.۶ (قضیه‌ی اول یکریختی)</div>
+فرض کنید $f:G\to H$ یک همریختی باشد. در این صورت
+$$G/\operatorname{Ker} f\cong\operatorname{Im} f.$$
+بالاخص اگر $f$ پوشا باشد، $G/\operatorname{Ker} f\cong H$.
+</div>
+<details class="proof"><summary>اثبات</summary><div class="inner">
+<p>قرار دهید $K=\operatorname{Ker} f$ (که بنابر ۸.۲ نرمال است، پس $G/K$ معنا دارد). تابع
+$$\widehat f:G/K\to\operatorname{Im} f,\qquad \widehat f(Kx)=f(x)$$
+را در نظر بگیرید.</p>
+<p><b>خوش‌تعریفی</b> (نتیجه نباید به انتخاب نماینده بستگی داشته باشد): به‌ازای $x,y\in G$،
+$$Kx=Ky\Rightarrow xy^{-1}\in K\Rightarrow f(xy^{-1})=1\Rightarrow f(x)f(y)^{-1}=1\Rightarrow f(x)=f(y).$$</p>
+<p><b>همریختی:</b> $\widehat f\big((Kx)(Ky)\big)=\widehat f(Kxy)=f(xy)=f(x)f(y)=\widehat f(Kx)\widehat f(Ky)$.</p>
+<p><b>یک‌به‌یک</b> (همان زنجیر برعکس):
+$$\widehat f(Kx)=\widehat f(Ky)\Rightarrow f(x)=f(y)\Rightarrow f(xy^{-1})=1\Rightarrow xy^{-1}\in K\Rightarrow Kx=Ky.$$</p>
+<p><b>پوشا:</b> اگر $y\in\operatorname{Im} f$، $x\in G$ هست با $y=f(x)$؛ پس $Kx\in G/K$ و $\widehat f(Kx)=f(x)=y$.</p>
+<p>پس $\widehat f$ یکریختی است و $G/K\cong\operatorname{Im} f$. اگر $f$ پوشا باشد $\operatorname{Im} f=H$ و $G/K\cong H$. <span class="qed">∎</span></p>
+</div></details>
+<div class="box idea"><div class="bt">💡 نتیجه‌ی شمارشی (خیلی پرکاربرد)</div>
+اگر $G$ متناهی باشد: $\dfrac{|G|}{|\operatorname{Ker} f|}=|\operatorname{Im} f|$. پس $|\operatorname{Im} f|$ هم $|G|$ را عاد می‌کند و (لاگرانژ در $H$) هم $|H|$ را.
+</div>
+
+<div class="widget" id="w-hom"><div class="wt">🔬 آزمایشگاه همریختی $\mathbb{Z}_n\to\mathbb{Z}_m$</div>
+<p>تابع $f(x)=kx \bmod m$ را از $\mathbb{Z}_n$ به $\mathbb{Z}_m$ بساز. این تابع فقط وقتی خوش‌تعریف است که $m\mid kn$. هسته (چپ) و تصویر (راست) را ببین و قضیه‌ی اول یکریختی را با شمردن چک کن.</p>
+<div class="ctl"><span dir="ltr">n = <input type="number" id="hn" value="12" min="1" max="24"></span><span dir="ltr">m = <input type="number" id="hm" value="8" min="1" max="24"></span><span dir="ltr">k = <input type="number" id="hk" value="2" min="0" max="40"></span></div>
+<div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;text-align:center"><div style="width:200px"><div id="hc1"></div><small>دامنه $\mathbb{Z}_n$؛ پررنگ‌ها = هسته</small></div><div style="width:200px"><div id="hc2"></div><small>هم‌دامنه $\mathbb{Z}_m$؛ پررنگ‌ها = تصویر</small></div></div>
+<div class="out" id="hout"></div>
+</div>
+
+<div class="box ex"><div class="bt">🧪 مثال ۳: $\mathbb{R}/\mathbb{Z}\cong T$</div>
+<p>$T=\{z\in\mathbb{C}\mid |z|=1\}$ (دایره‌ی واحد) زیرگروه $\mathbb{C}\setminus\{0\}$ با ضرب است. تابع $f:\mathbb{R}\to T$ با $f(x)=e^{2\pi ix}$:</p>
+<ul>
+<li><b>همریختی:</b> $f(x+y)=e^{2\pi i(x+y)}=e^{2\pi ix}e^{2\pi iy}=f(x)f(y)$.</li>
+<li><b>پوشا:</b> اگر $z\in T$، $|z|=1$ پس $z=e^{it}$ برای یک $t\in\mathbb{R}$؛ و $f(t/2\pi)=e^{it}=z$.</li>
+<li><b>هسته:</b> $\operatorname{Ker} f=\{x\mid e^{2\pi ix}=1\}=\{x\mid 2\pi x=2k\pi,\ k\in\mathbb{Z}\}=\mathbb{Z}$.</li>
+</ul>
+<p>بنابر قضیه‌ی اول یکریختی: $\mathbb{R}/\mathbb{Z}\cong T$. یعنی «اعداد حقیقی وقتی فقط قسمت اعشاری مهم باشد» همان «دور زدن روی دایره» است.</p>
+</div>
+<figure class="fig">
+<svg viewBox="0 0 360 200" width="100%" role="img" aria-label="پیچاندن خط حقیقی روی دایره">
+  <defs><marker id="m4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--rose)"/></marker></defs>
+  <circle cx="180" cy="65" r="45" fill="var(--teal-soft)" stroke="var(--teal)" stroke-width="2.5"/>
+  <text x="240" y="40" font-size="13" fill="var(--teal)" font-weight="700">T</text>
+  <circle cx="225" cy="65" r="6" fill="var(--rose)"/><text x="238" y="70" font-size="12" fill="var(--ink)">1</text>
+  <circle cx="180" cy="20" r="4" fill="var(--sky)"/><text x="180" y="13" text-anchor="middle" font-size="11" fill="var(--ink)">i</text>
+  <line x1="20" y1="170" x2="340" y2="170" stroke="var(--ink-2)" stroke-width="2"/>
+  <g font-size="12" text-anchor="middle" fill="var(--ink)">
+   <circle cx="60" cy="170" r="5" fill="var(--rose)"/><text x="60" y="190">-1</text>
+   <circle cx="140" cy="170" r="5" fill="var(--rose)"/><text x="140" y="190">0</text>
+   <circle cx="220" cy="170" r="5" fill="var(--rose)"/><text x="220" y="190">1</text>
+   <circle cx="300" cy="170" r="5" fill="var(--rose)"/><text x="300" y="190">2</text>
+   <circle cx="160" cy="170" r="4" fill="var(--sky)"/><text x="162" y="160">¼</text>
+   <circle cx="240" cy="170" r="4" fill="var(--sky)"/><text x="244" y="160">1¼</text>
+  </g>
+  <g stroke="var(--rose)" stroke-width="1.4" stroke-dasharray="4 3" fill="none">
+   <path d="M60,163 C90,110 170,95 218,70" marker-end="url(#m4)"/><path d="M140,163 C160,120 200,95 219,72" marker-end="url(#m4)"/>
+   <path d="M220,163 C232,120 230,95 225,75" marker-end="url(#m4)"/><path d="M300,163 C290,110 260,85 231,70" marker-end="url(#m4)"/>
+  </g>
+  <path d="M160,165 C165,90 175,40 180,26" stroke="var(--sky)" stroke-width="1.2" fill="none" stroke-dasharray="2 3"/>
+  <path d="M240,165 C220,90 195,40 183,24" stroke="var(--sky)" stroke-width="1.2" fill="none" stroke-dasharray="2 3"/>
+</svg>
+<figcaption>خط $\mathbb{R}$ دور دایره پیچیده می‌شود: همه‌ی عددهای صحیح (هسته) روی نقطه‌ی $1$ می‌افتند و $\tfrac14$ و $1\tfrac14$ (که در یک همدسته‌ی $\mathbb{Z}$اند) روی یک نقطه ($i$).</figcaption>
+</figure>
+
+<div class="box ex"><div class="bt">🧪 مثال ۴: $GL_n(\mathbb{R})/SL_n(\mathbb{R})\cong\mathbb{R}\setminus\{0\}$</div>
+<p>$f:GL_n(\mathbb{R})\to\mathbb{R}\setminus\{0\}$ با $f(A)=\det A$. همریختی است چون $\det(AB)=\det A\det B$. پوشاست: برای $a\ne0$ ماتریس قطری $\operatorname{diag}(a,1,\dots,1)$ وارون‌پذیر است و دترمینانش $a$. هسته: $\{A\mid\det A=1\}=SL_n(\mathbb{R})$. پس بنابر قضیه‌ی اول یکریختی
+$$GL_n(\mathbb{R})/SL_n(\mathbb{R})\cong\mathbb{R}\setminus\{0\}.$$
+(و به‌عنوان جایزه: $SL_n(\mathbb{R})\trianglelefteq GL_n(\mathbb{R})$، چون هسته است.)</p>
+</div>
+
+<div class="box def"><div class="bt">📘 نشاندن (embedding)</div>
+اگر $f:G\to H$ یک‌به‌یک باشد، $\operatorname{Ker} f=1$ و قضیه‌ی اول یکریختی می‌دهد $G\cong G/1\cong\operatorname{Im} f\le H$. پس $G$ با زیرگروهی از $H$ یکریخت است. می‌گوییم <b>$G$ در $H$ می‌نشیند</b> و می‌نویسیم $G\hookrightarrow H$؛ و $f$ را یک نشاندن می‌گوییم. مثلاً $\mathbb{R}\hookrightarrow\mathbb{C}$ با $f(x)=(x,0)$، و با همین نشاندن $\mathbb{R}\setminus\{0\}\hookrightarrow\mathbb{C}\setminus\{0\}$.
+</div>
+</section>
+
+<!-- ============ 8 ============ -->
+<section id="s8"><h2><span class="num">۸</span> قضیه‌های دوم و سوم یکریختی</h2>
+<p>هر دو قضیه با یک نقشه‌ی واحد ثابت می‌شوند: <b>یک همریختی پوشا بساز که هسته‌اش همان چیزی باشد که می‌خواهی، بعد قضیه‌ی اول را بزن.</b></p>
+
+<div class="box thm"><div class="bt">⭐ قضیه‌ی ۸.۷ (قضیه‌ی دوم یکریختی، «قضیه‌ی الماس»)</div>
+فرض کنید $H,K\le G$ و $H\trianglelefteq G$. آن‌گاه $HK$ یک گروه است، $H\trianglelefteq HK$، $H\cap K\trianglelefteq K$ و
+$$HK/H\cong K/(H\cap K).$$
+</div>
+<figure class="fig">
+<svg viewBox="0 0 300 210" width="100%" style="max-width:320px" role="img" aria-label="الماس قضیه دوم">
+  <line x1="150" y1="30" x2="60" y2="105" stroke="var(--accent)" stroke-width="4"/>
+  <line x1="150" y1="30" x2="240" y2="105" stroke="var(--line)" stroke-width="2.5"/>
+  <line x1="60" y1="105" x2="150" y2="180" stroke="var(--line)" stroke-width="2.5"/>
+  <line x1="240" y1="105" x2="150" y2="180" stroke="var(--accent)" stroke-width="4"/>
+  <g font-size="14" text-anchor="middle" direction="ltr">
+  <rect x="122" y="15" width="56" height="28" rx="12" fill="var(--paper)" stroke="var(--ink-2)"/><text x="150" y="34" fill="var(--ink)">HK</text>
+  <rect x="32" y="91" width="56" height="28" rx="12" fill="var(--rose-soft)" stroke="var(--rose)"/><text x="60" y="110" fill="var(--ink)">H ⊴ G</text>
+  <rect x="212" y="91" width="56" height="28" rx="12" fill="var(--sky-soft)" stroke="var(--sky)"/><text x="240" y="110" fill="var(--ink)">K</text>
+  <rect x="115" y="166" width="70" height="28" rx="12" fill="var(--paper)" stroke="var(--ink-2)"/><text x="150" y="185" fill="var(--ink)">H ∩ K</text>
+  </g>
+  <text x="88" y="60" font-size="12" fill="var(--accent)" text-anchor="middle" direction="ltr">HK/H</text>
+  <text x="215" y="160" font-size="12" fill="var(--accent)" text-anchor="middle" direction="ltr">K/(H∩K)</text>
+  <text x="150" y="112" font-size="20" fill="var(--accent)" text-anchor="middle">≅</text>
+</svg>
+<figcaption>دو ضلعِ موازیِ پررنگ الماس، خارج‌قسمت‌های یکریخت‌اند. در حالت متناهی: $\dfrac{|HK|}{|H|}=\dfrac{|K|}{|H\cap K|}$.</figcaption>
+</figure>
+<details class="proof"><summary>اثبات</summary><div class="inner">
+<p>چون $H\trianglelefteq G$، به‌ازای هر $a\in G$، $Ha=aH$؛ بالاخص به‌ازای هر $k\in K$، $Hk=kH$ و در نتیجه $HK=KH$. پس بنابر گزاره‌ی ۱۰.۶، $HK\le G$ و خودش گروه است. همچنین $H\trianglelefteq G$ و $H\subseteq HK\le G$ به‌وضوح نتیجه می‌دهد $H\trianglelefteq HK$، پس $HK/H$ معنا دارد.</p>
+<p>تابع $f:K\to HK/H$ با $f(k)=Hk$ را در نظر بگیرید.</p>
+<p><b>همریختی:</b> $f(k_1k_2)=Hk_1k_2=(Hk_1)(Hk_2)=f(k_1)f(k_2)$.</p>
+<p><b>پوشا:</b> فرض کنید $Ha\in HK/H$. پس $a\in HK$، یعنی $a=hk$ با $h\in H$، $k\in K$. آن‌گاه $f(k)=Hk=Hhk=Ha$ (چون $Hh=H$).</p>
+<p><b>هسته:</b> $\operatorname{Ker} f=\{k\in K\mid Hk=H\}=\{k\in K\mid k\in H\}=H\cap K$.</p>
+<p>پس $H\cap K\trianglelefteq K$ (هسته نرمال است) و بنابر قضیه‌ی اول یکریختی $K/(H\cap K)\cong HK/H$. <span class="qed">∎</span></p>
+</div></details>
+
+<div class="box thm"><div class="bt">⭐ قضیه‌ی ۸.۸ (قضیه‌ی سوم یکریختی، «ساده کردن کسر»)</div>
+فرض کنید $H,K\trianglelefteq G$ و $K\subseteq H$. آن‌گاه $K\trianglelefteq H$، $H/K\trianglelefteq G/K$ و
+$$\frac{G/K}{H/K}\cong G/H.$$
+</div>
+<figure class="fig">
+<svg viewBox="0 0 340 170" width="100%" role="img" aria-label="سه گروه تودرتو">
+  <rect x="10" y="10" width="200" height="150" rx="18" fill="var(--sky-soft)" stroke="var(--sky)" stroke-width="2"/>
+  <rect x="30" y="40" width="140" height="105" rx="16" fill="var(--amber-soft)" stroke="var(--amber)" stroke-width="2"/>
+  <rect x="50" y="75" width="80" height="55" rx="14" fill="var(--rose-soft)" stroke="var(--rose)" stroke-width="2"/>
+  <text x="195" y="30" font-size="14" font-weight="700" fill="var(--sky)" text-anchor="middle">G</text>
+  <text x="155" y="60" font-size="14" font-weight="700" fill="var(--amber)" text-anchor="middle">H</text>
+  <text x="90" y="108" font-size="14" font-weight="700" fill="var(--rose)" text-anchor="middle">K</text>
+  <g font-size="12" fill="var(--ink-2)" text-anchor="middle">
+   <text x="275" y="45">اول K را</text><text x="275" y="62">«یک نقطه» کن،</text><text x="275" y="90">بعد H/K را؛</text><text x="275" y="118">انگار از اول</text><text x="275" y="135">H را یک نقطه</text><text x="275" y="152">کرده بودی.</text>
+  </g>
+</svg>
+<figcaption>مثال عددی: $G=\mathbb{Z}$، $H=3\mathbb{Z}$، $K=12\mathbb{Z}$: $\ \dfrac{\mathbb{Z}/12\mathbb{Z}}{3\mathbb{Z}/12\mathbb{Z}}\cong\mathbb{Z}/3\mathbb{Z}$، یعنی $\mathbb{Z}_{12}/\langle 3\rangle\cong\mathbb{Z}_3$ (۱۲ تقسیم بر ۴ مساوی ۳).</figcaption>
+</figure>
+<details class="proof"><summary>اثبات</summary><div class="inner">
+<p>چون $K\trianglelefteq G$ و $K\subseteq H\le G$، به‌وضوح $K\trianglelefteq H$ (شرط $hKh^{-1}\subseteq K$ برای همه‌ی $h\in G$ برقرار است، پس برای $h\in H$ هم). تابع
+$$f:G/K\to G/H,\qquad f(Ka)=Ha$$
+را در نظر بگیرید.</p>
+<p><b>خوش‌تعریفی:</b> $Ka=Kb\Rightarrow ab^{-1}\in K\Rightarrow ab^{-1}\in H\Rightarrow Ha=Hb$ (این‌جا از $K\subseteq H$ استفاده شد).</p>
+<p><b>همریختی:</b> $f\big((Ka)(Kb)\big)=f(Kab)=Hab=(Ha)(Hb)=f(Ka)f(Kb)$.</p>
+<p><b>پوشا:</b> هر $Ha\in G/H$ برابر $f(Ka)$ است.</p>
+<p><b>هسته:</b> $\operatorname{Ker} f=\{Ka\in G/K\mid Ha=H\}=\{Ka\mid a\in H\}=H/K$.</p>
+<p>پس $H/K\trianglelefteq G/K$ و بنابر قضیه‌ی اول یکریختی $\dfrac{G/K}{H/K}\cong G/H$. <span class="qed">∎</span></p>
+</div></details>
+</section>
+
+<!-- ============ 9 ============ -->
+<section id="s9"><h2><span class="num">۹</span> خودریختی‌ها: تقارن‌های یک گروه</h2>
+<p><b>شهود.</b> یک خودریختی روی $G$ یعنی «اسم‌گذاری دوباره‌ی اعضای $G$ با خودِ اعضای $G$» طوری که جدول ضرب سالم بماند. مثل این‌که روی کلیدهای یک پیانو برچسب‌ها را جابه‌جا کنی ولی هر آکورد هنوز آکورد باشد. همه‌ی این بازچینی‌ها با هم یک گروه می‌سازند.</p>
+<div class="box def"><div class="bt">📘 تعریف</div>
+هر همریختی یک‌به‌یک و پوشای $f:G\to G$ یک <b>خودریختی</b> روی $G$ است. مجموعه‌ی همه‌ی خودریختی‌ها را $\operatorname{Aut}(G)$ می‌نامیم. چون $1_G\in\operatorname{Aut}(G)$، این مجموعه ناتهی است.
+</div>
+<div class="box thm"><div class="bt">⭐ گزاره‌ی ۸.۹</div>
+$\operatorname{Aut}(G)$ با عمل ترکیب توابع یک گروه است (گروه خودریختی‌های $G$).
+</div>
+<details class="proof"><summary>اثبات</summary><div class="inner">
+$\operatorname{Aut}(G)$ زیرمجموعه‌ی ناتهی $S_G$ (گروه همه‌ی تابع‌های یک‌به‌یک و پوشای $G\to G$) است. پس کافی است نشان دهیم زیرگروه $S_G$ است. فرض کنید $f,g\in\operatorname{Aut}(G)$. بنابر گزاره‌ی ۵.۳، وارون یک خودریختی و ترکیب دو خودریختی، خودریختی است؛ پس $fg^{-1}\in\operatorname{Aut}(G)$ و بنابر محک فشرده $\operatorname{Aut}(G)\le S_G$. <span class="qed">∎</span>
+<p class="hint">(برای کامل بودن: اگر $g$ همریختی دوسویی باشد، $g^{-1}(xy)=g^{-1}(x)g^{-1}(y)$؛ چون $g$ هر دو طرف را به $xy$ می‌برد و یک‌به‌یک است.)</p>
+</div></details>
+
+<h3>$\operatorname{Aut}$ یک گروه دوری</h3>
+<p>فرض کنید $G=\langle a\rangle$ و $f:G\to G$ همریختی دلخواه. چون $f(a)\in G$، $f(a)=a^k$ برای یک $k\in\mathbb{Z}$. برای هر $x=a^l\in G$:
+$$f(x)=f(a^l)=f(a)^l=(a^k)^l=(a^l)^k=x^k.$$
+برعکس، بنابر مثال ۲ هر $f_k(x)=x^k$ همریختی است. پس
+<b>همه‌ی همریختی‌های $G\to G$ دقیقاً $\{f_k\mid k\in\mathbb{Z}\}$ هستند</b>، و خودریختی‌ها را باید بین این‌ها پیدا کنیم.</p>
+<ul>
+<li><b>$G$ نامتناهی:</b> $f_k$ یک‌به‌یک ⇔ $k\ne0$ (مثال ۲). از بین این‌ها فقط $f_1$ و $f_{-1}$ پوشا هستند. <i>چرا؟</i> $\operatorname{Im} f_k=\langle a^k\rangle$؛ اگر پوشا باشد $a\in\langle a^k\rangle$ یعنی $a=a^{kl}$، پس $a^{kl-1}=1$ و چون $o(a)=\infty$، $kl=1$، یعنی $k=\pm1$. بنابراین
+$$\operatorname{Aut}(G)=\{f_1,f_{-1}\}\cong\mathbb{Z}_2,$$ و بالاخص $\operatorname{Aut}(\mathbb{Z})\cong\mathbb{Z}_2$.</li>
+<li><b>$G$ از مرتبه‌ی $n$:</b> $f_k$ یک‌به‌یک ⇔ $(k,n)=1$؛ و هر تابع یک‌به‌یک از مجموعه‌ی متناهی به خودش پوشاست. همچنین $f_k=f_{k'}\iff a^k=a^{k'}\iff k\equiv k'\pmod n$، پس فقط $1\le k\le n$ تابع‌های متمایز می‌دهند:
+$$\operatorname{Aut}(G)=\{f_k\mid 1\le k\le n,\ (k,n)=1\}.$$</li>
+</ul>
+<div class="box thm"><div class="bt">⭐ نتیجه</div>
+اگر $G$ دوری از مرتبه‌ی $n$ باشد، $\operatorname{Aut}(G)\cong U(\mathbb{Z}_n)$ (همان $U(n)$). بالاخص $\operatorname{Aut}(\mathbb{Z}_n)\cong U(\mathbb{Z}_n)$ و $|\operatorname{Aut}(\mathbb{Z}_n)|=\varphi(n)$.
+</div>
+<details class="proof"><summary>اثبات</summary><div class="inner">
+$F:U(\mathbb{Z}_n)\to\operatorname{Aut}(G)$ با $F([k])=f_k$. <b>خوش‌تعریف:</b> اگر $[k]=[k']$ آن‌گاه $k\equiv k'$ و $f_k=f_{k'}$؛ و $(k,n)=1$ پس $f_k\in\operatorname{Aut}(G)$. <b>همریختی:</b> $(f_k\circ f_l)(x)=(x^l)^k=x^{kl}=f_{kl}(x)$، پس $F([k][l])=F([kl])=f_{kl}=f_k\circ f_l=F([k])F([l])$. <b>یک‌به‌یک:</b> $f_k=f_{k'}\Rightarrow k\equiv k'$. <b>پوشا:</b> طبق فهرست بالا. <span class="qed">∎</span>
+</div></details>
+
+<div class="widget" id="w-aut"><div class="wt">🔬 گروه $\operatorname{Aut}(\mathbb{Z}_n)$ را ببین</div>
+<p>هر خودریختی $\mathbb{Z}_n$ با این‌که $1$ را کجا می‌برد تعیین می‌شود: $f_k(x)=kx$. فقط $k$هایی که نسبت به $n$ اول‌اند مجازند. جدول ترکیب $f_k\circ f_l=f_{kl}$ را ببین (روی خانه‌ها برو).</p>
+<div class="ctl"><span dir="ltr">n = <input type="number" id="an" value="8" min="2" max="20"></span></div>
+<div class="out" id="aout"></div>
+<div id="atab"></div>
+</div>
+
+<h3>خودریختی‌های داخلی</h3>
+<p>برای $a\in G$ تابع $\sigma_a:G\to G$ با $\sigma_a(x)=axa^{-1}$ (مزدوج‌گیری با $a$) خودریختی است: یک‌به‌یک و پوشاست (وارونش $\sigma_{a^{-1}}$ است) و
+$$\sigma_a(xy)=axya^{-1}=(axa^{-1})(aya^{-1})=\sigma_a(x)\sigma_a(y).$$
+<b>شهود:</b> $\sigma_a$ یعنی «از دید $a$ نگاه کردن»: $a$ را جلو بگذار، کار را بکن، $a$ را بردار. در گروه آبلی این کار هیچ تغییری نمی‌دهد ($\sigma_a=1_G$).</p>
+<div class="box def"><div class="bt">📘 تعریف (خودریختی داخلی)</div>
+$\sigma_a$ را <b>خودریختی داخلی القاشده توسط $a$</b> می‌نامند و $\operatorname{Inn}(G)=\{\sigma_a\mid a\in G\}$.
+</div>
+<p>دو تساوی کلیدی: برای هر $x$، $\sigma_a\sigma_b(x)=a(bxb^{-1})a^{-1}=(ab)x(ab)^{-1}=\sigma_{ab}(x)$؛ پس
+$$\sigma_a\sigma_b=\sigma_{ab},\qquad (\sigma_a)^{-1}=\sigma_{a^{-1}}$$
+(دومی از $\sigma_a\sigma_{a^{-1}}=\sigma_1=1_G=\sigma_{a^{-1}}\sigma_a$).</p>
+<div class="box thm"><div class="bt">⭐ گزاره‌ی ۸.۱۰</div>
+$\operatorname{Inn}(G)\trianglelefteq\operatorname{Aut}(G)$.
+</div>
+<details class="proof"><summary>اثبات</summary><div class="inner">
+<p>$\operatorname{Inn}(G)$ زیرمجموعه‌ی ناتهی $\operatorname{Aut}(G)$ است. اگر $\sigma_a,\sigma_b\in\operatorname{Inn}(G)$، $\sigma_a(\sigma_b)^{-1}=\sigma_a\sigma_{b^{-1}}=\sigma_{ab^{-1}}\in\operatorname{Inn}(G)$؛ پس با محک فشرده $\operatorname{Inn}(G)\le\operatorname{Aut}(G)$.</p>
+<p>حال $f\in\operatorname{Aut}(G)$ و $\sigma_a\in\operatorname{Inn}(G)$ دلخواه. برای هر $x\in G$:
+$$f\sigma_af^{-1}(x)=f\big(af^{-1}(x)a^{-1}\big)=f(a)\,f(f^{-1}(x))\,f(a^{-1})=f(a)\,x\,f(a)^{-1}=\sigma_{f(a)}(x).$$
+پس $f\sigma_af^{-1}=\sigma_{f(a)}\in\operatorname{Inn}(G)$ و $\operatorname{Inn}(G)\trianglelefteq\operatorname{Aut}(G)$. <span class="qed">∎</span></p>
+</div></details>
+<div class="box def"><div class="bt">📘 گروه خودریختی‌های خارجی</div>
+$\operatorname{Out}(G)=\operatorname{Aut}(G)/\operatorname{Inn}(G)$. (معنا دارد چون $\operatorname{Inn}(G)$ نرمال است.)
+</div>
+
+<div class="box thm"><div class="bt">⭐ گزاره‌ی ۸.۱۱</div>
+$G/Z(G)\cong\operatorname{Inn}(G)$.
+</div>
+<details class="proof"><summary>اثبات</summary><div class="inner">
+<p>$f:G\to\operatorname{Inn}(G)$ با $f(a)=\sigma_a$. پوشاست (بنابر تعریف $\operatorname{Inn}(G)$) و همریختی است: $f(ab)=\sigma_{ab}=\sigma_a\sigma_b=f(a)f(b)$. هسته:
+$$\operatorname{Ker} f=\{a\mid\sigma_a=1_G\}=\{a\mid axa^{-1}=x\ \ \forall x\in G\}=\{a\mid ax=xa\ \ \forall x\in G\}=Z(G).$$
+پس بنابر قضیه‌ی اول یکریختی $G/Z(G)\cong\operatorname{Inn}(G)$. <span class="qed">∎</span></p>
+</div></details>
+
+<div class="box ex"><div class="bt">🧪 مثال ۵: $\operatorname{Inn}(Q_8)\cong V$</div>
+<p><b>راه مستقیم.</b> چون $-1$ با همه جابه‌جا می‌شود، $\sigma_{-a}=\sigma_{-1}\sigma_a=\sigma_a$؛ پس $\sigma_1=\sigma_{-1}$، $\sigma_i=\sigma_{-i}$، $\sigma_j=\sigma_{-j}$، $\sigma_k=\sigma_{-k}$. این چهارتا متمایزند: مثلاً $\sigma_i(j)=iji^{-1}=ij(-i)=k(-i)=-ki=-j$ در حالی که $\sigma_j(j)=j$؛ پس $\sigma_i\ne\sigma_j$ (بقیه مشابه). و $\sigma_i^2=\sigma_{i^2}=\sigma_{-1}=1$ (همین‌طور $j,k$). یک گروه ۴ عضوی که همه‌ی اعضای غیرهمانی‌اش مرتبه‌ی ۲ دارند، گروه چهارتایی کلاین $V$ است.</p>
+<p><b>راه گزاره‌ی ۸.۱۱.</b> $Z(Q_8)=\{\pm1\}$، پس $\operatorname{Inn}(Q_8)\cong Q_8/\{\pm1\}$ که ۴ عضو دارد و مربع هر عضوِ $Q_8$ در $\{\pm1\}$ است؛ پس هر عضو خارج‌قسمت مرتبه‌ی ۱ یا ۲ دارد و $\cong V$.</p>
+</div>
+
+<div class="box thm"><div class="bt">⭐ نتیجه</div>
+اگر $\operatorname{Aut}(G)$ دوری باشد، $G$ آبلی است.
+</div>
+<details class="proof"><summary>اثبات</summary><div class="inner">$\operatorname{Inn}(G)\le\operatorname{Aut}(G)$ و هر زیرگروه گروه دوری، دوری است؛ پس $\operatorname{Inn}(G)$ دوری است. بنابر ۸.۱۱، $G/Z(G)$ دوری است و گزاره‌ی ۵.۷ (اگر $G/Z(G)$ دوری باشد $G$ آبلی است) نتیجه می‌دهد $G$ آبلی است. <span class="qed">∎</span></div></details>
+</section>
+
+<!-- ============ 10 ============ -->
+<section id="s10"><h2><span class="num">۱۰</span> جعبه‌ابزار اثبات</h2>
+<div class="box tech"><div class="bt">🛠 ۱) نشان دادن این‌که $f$ همریختی است</div>
+۱) دو عضو دلخواه بردار: «فرض کنید $a,b\in G$ دلخواه باشند.» ۲) $f(ab)$ را با ضابطه بنویس. ۳) با عمل‌های $G$ و $H$ آن را به $f(a)f(b)$ برسان. ۴) <b>مراقب عمل‌ها باش:</b> اگر $G$ جمعی و $H$ ضربی است، باید $f(a+b)=f(a)f(b)$ را نشان دهی.
+<br><i>شروع نمونه:</i> «به‌ازای هر $a,b\in G$ داریم $f(ab)=\dots=f(a)f(b)$؛ پس $f$ همریختی است.»
+</div>
+<div class="box tech"><div class="bt">🛠 ۲) نشان دادن این‌که $f$ همریختی <b>نیست</b></div>
+سریع‌ترین راه: بررسی کن $f(1)=1$ هست یا نه. اگر نیست، تمام! وگرنه یک جفت مشخص $a,b$ پیدا کن که $f(ab)\ne f(a)f(b)$، یا از $o(f(a))\mid o(a)$ تناقض بگیر.
+</div>
+<div class="box tech"><div class="bt">🛠 ۳) یک‌به‌یک بودن یک همریختی</div>
+فقط هسته را حساب کن: «فرض کنید $x\in\operatorname{Ker} f$. پس $f(x)=1$ … در نتیجه $x=1$. پس $\operatorname{Ker} f=1$ و بنابر گزاره‌ی ۸.۳ $f$ یک‌به‌یک است.» در گروه متناهی، اگر $f:G\to G$ یک‌به‌یک باشد خودبه‌خود پوشا هم هست.
+</div>
+<div class="box tech"><div class="bt">🛠 ۴) ثابت کردن $G/N\cong Q$ (مهم‌ترین تکنیک فصل)</div>
+<b>هرگز</b> مستقیم تابعی روی $G/N$ تعریف نکن (باید خوش‌تعریفی را جدا ثابت کنی). به‌جایش:
+<br>۱) یک همریختی $f:G\to Q$ پیدا کن (معمولاً یک ضابطه‌ی طبیعی: دترمینان، قدرمطلق، باقی‌مانده، $e^{2\pi ix}$، …).
+<br>۲) نشان بده همریختی است. ۳) نشان بده پوشاست. ۴) نشان بده $\operatorname{Ker} f=N$ (دو طرفه، یا با زنجیر «اگر و فقط اگر»).
+<br>۵) جمع‌بندی: «بنابر قضیه‌ی اول یکریختی، $G/N=G/\operatorname{Ker} f\cong\operatorname{Im} f=Q$.» (و جایزه: $N\trianglelefteq G$ خودبه‌خود ثابت شد!)
+</div>
+<div class="box tech"><div class="bt">🛠 ۵) نشان دادن نرمال بودن یک زیرگروه</div>
+گاهی آسان‌تر است بگویی «$N$ هسته‌ی همریختی $f$ است، پس نرمال است» تا این‌که $gng^{-1}\in N$ را مستقیم چک کنی. مثلاً $SL_n(\mathbb{R})=\operatorname{Ker}\det$.
+</div>
+<div class="box tech"><div class="bt">🛠 ۶) پیدا کردن همه‌ی همریختی‌ها از یک گروه دوری</div>
+اگر $G=\langle a\rangle$، همریختی $f$ با $f(a)$ کاملاً تعیین می‌شود: $f(a^l)=f(a)^l$. اگر $o(a)=n$، شرط لازم و کافی برای این‌که $f(a)=c$ یک همریختی خوش‌تعریف بدهد: $c^n=1$ (یعنی $o(c)\mid n$). مثلاً برای $\mathbb{Z}_n\to\mathbb{Z}_m$ با $f(1)=c$: باید $nc\equiv0\pmod m$.
+</div>
+<div class="box tech"><div class="bt">🛠 ۷) استفاده از شمارش</div>
+$|G|=|\operatorname{Ker} f|\cdot|\operatorname{Im} f|$ (گروه متناهی). از این‌جا: $|\operatorname{Im} f|$ هم $|G|$ و هم $|H|$ را عاد می‌کند. اگر $(|G|,|H|)=1$، فقط همریختی بدیهی وجود دارد.
+</div>
+</section>
+
+<!-- ============ 11 ============ -->
+<section id="s11"><h2><span class="num">۱۱</span> مسئله‌های حل‌شده</h2>
+
+<div class="problem"><div class="pt">مسئله ۱ <span class="lvl">ساده</span> <span class="tag">تمرین ۶ کتاب</span></div>
+فرض کنید $G$ و $H$ دو گروه متناهی‌اند و $(|G|,|H|)=1$. همه‌ی همریختی‌های $G\to H$ را مشخص کنید.
+<p class="hint">💡 ایده: اندازه‌ی تصویر را از دو طرف محدود کن.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step">فرض کنید $f:G\to H$ همریختی دلخواه باشد. بنابر قضیه‌ی اول یکریختی، $G/\operatorname{Ker} f\cong\operatorname{Im} f$، پس $|\operatorname{Im} f|=|G|/|\operatorname{Ker} f|$ و در نتیجه $|\operatorname{Im} f|\ \big|\ |G|$.</div>
+<div class="step">از طرف دیگر $\operatorname{Im} f\le H$ (گزاره‌ی ۸.۲)، پس بنابر لاگرانژ $|\operatorname{Im} f|\ \big|\ |H|$.</div>
+<div class="step">پس $|\operatorname{Im} f|$ مقسوم‌علیه مشترک $|G|$ و $|H|$ است و چون $(|G|,|H|)=1$، $|\operatorname{Im} f|=1$؛ یعنی $\operatorname{Im} f=\{1\}$.</div>
+<div class="step">بنابراین $f(x)=1$ برای هر $x$: <b>تنها همریختی، همریختی بدیهی است</b> (که همیشه یک همریختی است). ∎</div>
+</div></div></details>
+</div>
+
+<div class="problem"><div class="pt">مسئله ۲ <span class="lvl mid">متوسط</span> <span class="tag exam">سؤال رایج امتحان</span></div>
+همه‌ی همریختی‌های $f:\mathbb{Z}_{12}\to\mathbb{Z}_8$ را پیدا کنید و برای هرکدام هسته و تصویر را بنویسید.
+<p class="hint">💡 ایده: $\mathbb{Z}_{12}$ دوری است و $1$ مولدش؛ همه‌چیز به $f(1)$ بستگی دارد (جعبه‌ابزار ۶).</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step"><b>هر همریختی با $c=f(1)$ تعیین می‌شود:</b> بنابر گزاره‌ی ۸.۱ (۳) به زبان جمعی، $f(x)=f(x\cdot1)=x\,f(1)=xc$ در $\mathbb{Z}_8$.</div>
+<div class="step"><b>شرط لازم:</b> $0=f(0)=f(12\cdot1)=12c$ در $\mathbb{Z}_8$، یعنی $8\mid12c$، یعنی $2\mid3c$، یعنی $c$ زوج: $c\in\{0,2,4,6\}$.</div>
+<div class="step"><b>شرط کافی است:</b> برای $c$ زوج تعریف کنید $f([x]_{12})=[xc]_8$. خوش‌تعریف است: اگر $x\equiv y\pmod{12}$، $x-y=12t$ و $(x-y)c=12tc$ بر ۸ بخش‌پذیر است (چون $8\mid 12c$). همریختی است: $f([x]+[y])=[(x+y)c]=[xc]+[yc]$.</div>
+<div class="step"><b>فهرست</b> (و چک قضیه‌ی اول یکریختی $12=|\operatorname{Ker}|\cdot|\operatorname{Im}|$):
+<div class="tablewrap"><table><tr><th>$c$</th><th>$\operatorname{Ker} f$</th><th>$\operatorname{Im} f$</th></tr>
+<tr><td>$0$</td><td>$\mathbb{Z}_{12}$</td><td>$\{0\}$</td></tr>
+<tr><td>$2$</td><td>$\{0,4,8\}$</td><td>$\{0,2,4,6\}$</td></tr>
+<tr><td>$4$</td><td>$\{0,2,4,6,8,10\}$</td><td>$\{0,4\}$</td></tr>
+<tr><td>$6$</td><td>$\{0,4,8\}$</td><td>$\{0,2,4,6\}$</td></tr></table></div>
+مثلاً برای $c=6$: $6x\equiv0\pmod8\iff 4\mid3x\iff4\mid x$. پس دقیقاً <b>۴ همریختی</b> وجود دارد. ∎</div>
+</div></div></details>
+</div>
+
+<div class="problem"><div class="pt">مسئله ۳ <span class="lvl mid">متوسط</span> <span class="tag">تمرین ۳ کتاب</span></div>
+فرض کنید $f:G\to H$ همریختی با هسته‌ی $K$ و $A\le G$. ثابت کنید $f^{-1}(f(A))=AK$ و نتیجه بگیرید $f^{-1}(f(A))=A$ اگر و فقط اگر $K\subseteq A$.
+<p class="hint">💡 ایده: $f(x)=f(a)\iff a^{-1}x\in K$. تساوی مجموعه‌ها = دو شمول.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step"><b>$AK\subseteq f^{-1}(f(A))$:</b> اگر $x=ak$ با $a\in A$، $k\in K$، آن‌گاه $f(x)=f(a)f(k)=f(a)\cdot1=f(a)\in f(A)$؛ پس $x\in f^{-1}(f(A))$.</div>
+<div class="step"><b>$f^{-1}(f(A))\subseteq AK$:</b> اگر $x\in f^{-1}(f(A))$، $f(x)\in f(A)$، پس $a\in A$ هست با $f(x)=f(a)$. آن‌گاه $f(a^{-1}x)=f(a)^{-1}f(x)=1$، یعنی $k:=a^{-1}x\in K$ و $x=ak\in AK$.</div>
+<div class="step">پس $f^{-1}(f(A))=AK$. (توجه: چون $K\trianglelefteq G$، $AK=KA$ زیرگروه است.)</div>
+<div class="step"><b>نتیجه:</b> اگر $K\subseteq A$، $AK=A$ (چون $A$ زیرگروه است و $AK\supseteq A\cdot1=A$). برعکس اگر $AK=A$، آن‌گاه $K=1\cdot K\subseteq AK=A$. پس $f^{-1}(f(A))=A\iff AK=A\iff K\subseteq A$. ∎</div>
+</div></div></details>
+</div>
+
+<div class="problem"><div class="pt">مسئله ۴ <span class="lvl mid">متوسط</span> <span class="tag">تمرین ۷ کتاب</span></div>
+برای $a,b\in\mathbb{R}$ با $a\ne0$ قرار دهید $f_{ab}(x)=ax+b$. ثابت کنید $G=\{f_{ab}\mid a\ne0\}$ با ترکیب توابع گروه است، $H=\{f_{1b}\mid b\in\mathbb{R}\}\trianglelefteq G$ و $G/H\cong\mathbb{R}\setminus\{0\}$.
+<p class="hint">💡 ایده: ضریب $x$ را بردار؛ این یک همریختی پوشا به $\mathbb{R}\setminus\{0\}$ با هسته‌ی $H$ است.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step"><b>بسته بودن:</b> $f_{ab}\circ f_{cd}(x)=a(cx+d)+b=(ac)x+(ad+b)$، پس $f_{ab}\circ f_{cd}=f_{ac,\,ad+b}$ و $ac\ne0$؛ این عضو $G$ است.</div>
+<div class="step"><b>اصول گروه:</b> ترکیب توابع شرکت‌پذیر است. همانی: $f_{10}(x)=x$. وارون: $f_{ab}^{-1}=f_{a^{-1},\,-a^{-1}b}$، چون $f_{ab}\circ f_{a^{-1},-a^{-1}b}(x)=a(a^{-1}x-a^{-1}b)+b=x$ و به همین ترتیب از طرف دیگر. پس $G$ گروه است.</div>
+<div class="step"><b>تعریف همریختی:</b> $\varphi:G\to\mathbb{R}\setminus\{0\}$ با $\varphi(f_{ab})=a$. خوش‌تعریف است، چون $a$ از روی تابع تعیین می‌شود: $a=f_{ab}(1)-f_{ab}(0)$. همریختی است: $\varphi(f_{ab}\circ f_{cd})=\varphi(f_{ac,ad+b})=ac=\varphi(f_{ab})\varphi(f_{cd})$.</div>
+<div class="step"><b>پوشا:</b> برای $a\ne0$، $\varphi(f_{a0})=a$. <b>هسته:</b> $\operatorname{Ker}\varphi=\{f_{ab}\mid a=1\}=H$.</div>
+<div class="step">پس $H$ (هسته) در $G$ نرمال است و بنابر قضیه‌ی اول یکریختی $G/H\cong\mathbb{R}\setminus\{0\}$. ∎</div>
+</div></div></details>
+</div>
+
+<div class="problem"><div class="pt">مسئله ۵ <span class="lvl mid">متوسط</span> <span class="tag">تمرین ۱۰ کتاب</span></div>
+با به کار بردن قضیه‌ی دوم یکریختی برای زیرگروه‌های $m\mathbb{Z}$ و $n\mathbb{Z}$ از $\mathbb{Z}$ نشان دهید $[m,n]=\dfrac{mn}{(m,n)}$.
+<p class="hint">💡 ایده: $m\mathbb{Z}+n\mathbb{Z}=d\mathbb{Z}$ و $m\mathbb{Z}\cap n\mathbb{Z}=l\mathbb{Z}$ که $d=(m,n)$ و $l=[m,n]$. بعد مرتبه‌ی دو طرف را بشمار.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step"><b>یادآوری دو واقعیت.</b> هر زیرگروه $\mathbb{Z}$ به شکل $t\mathbb{Z}$ است. (الف) $m\mathbb{Z}+n\mathbb{Z}=d\mathbb{Z}$ با $d=(m,n)$: این مجموعه شامل $m,n$ است و هر عضوش $mr+ns$ مضرب $d$ است؛ و طبق بزو $d=mr_0+ns_0$ در آن است. (ب) $m\mathbb{Z}\cap n\mathbb{Z}=l\mathbb{Z}$ با $l=[m,n]$: اعضایش دقیقاً مضرب‌های مشترک $m$ و $n$اند که همان مضرب‌های $[m,n]$ هستند.</div>
+<div class="step"><b>قضیه‌ی دوم</b> (به زبان جمعی) با $H=m\mathbb{Z}$ (در $\mathbb{Z}$ آبلی، نرمال است) و $K=n\mathbb{Z}$:
+$$\frac{m\mathbb{Z}+n\mathbb{Z}}{m\mathbb{Z}}\cong\frac{n\mathbb{Z}}{m\mathbb{Z}\cap n\mathbb{Z}},$$ یعنی $$\frac{d\mathbb{Z}}{m\mathbb{Z}}\cong\frac{n\mathbb{Z}}{l\mathbb{Z}}.$$</div>
+<div class="step"><b>شمردن.</b> چون $d\mid m$، همدسته‌های $m\mathbb{Z}$ در $d\mathbb{Z}$ عبارت‌اند از $0,d,2d,\dots,(\tfrac md-1)d$ به‌علاوه‌ی $m\mathbb{Z}$؛ پس $|d\mathbb{Z}/m\mathbb{Z}|=m/d$. به همین ترتیب چون $n\mid l$، $|n\mathbb{Z}/l\mathbb{Z}|=l/n$.</div>
+<div class="step">گروه‌های یکریخت هم‌مرتبه‌اند، پس $\dfrac md=\dfrac ln$ و در نتیجه $l=\dfrac{mn}{d}$، یعنی $[m,n]=\dfrac{mn}{(m,n)}$. ∎</div>
+</div></div></details>
+</div>
+
+<div class="problem"><div class="pt">مسئله ۶ <span class="lvl">ساده</span> <span class="tag">تمرین ۱۱ کتاب</span></div>
+فرض کنید $G$ آبلی متناهی و $n\in\mathbb{Z}$ با $(n,|G|)=1$. ثابت کنید $f(x)=x^n$ خودریختی $G$ است.
+<p class="hint">💡 ایده: همریختی (آبلی) + هسته‌ی بدیهی (مرتبه‌ها) + متناهی بودن.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step"><b>همریختی:</b> چون $G$ آبلی است، $f(ab)=(ab)^n=a^nb^n=f(a)f(b)$ (مثال ۲).</div>
+<div class="step"><b>هسته:</b> اگر $x\in\operatorname{Ker} f$، $x^n=1$ پس $o(x)\mid n$. از طرفی بنابر لاگرانژ $o(x)\mid|G|$. پس $o(x)\mid(n,|G|)=1$، یعنی $x=1$. پس $\operatorname{Ker} f=1$ و $f$ یک‌به‌یک است (۸.۳).</div>
+<div class="step"><b>پوشا:</b> تابع یک‌به‌یک از مجموعه‌ی متناهی $G$ به خودش پوشاست. پس $f\in\operatorname{Aut}(G)$. ∎</div>
+</div></div></details>
+</div>
+
+<div class="problem"><div class="pt">مسئله ۷ <span class="lvl hard">سخت</span> <span class="tag">تمرین ۱۲ کتاب</span></div>
+فرض کنید $G$ متناهی و $f\in\operatorname{Aut}(G)$ طوری که $f(x)=x\iff x=1$. ثابت کنید هر $a\in G$ به شکل $a=x^{-1}f(x)$ با $x\in G$ نوشته می‌شود. بالاخص اگر $f^2=1_G$، آن‌گاه $G$ آبلی است.
+<p class="hint">💡 ایده: تابع $x\mapsto x^{-1}f(x)$ یک‌به‌یک است، پس روی مجموعه‌ی متناهی پوشاست. بعد $f(a)$ را حساب کن.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step">تابع $\theta:G\to G$ با $\theta(x)=x^{-1}f(x)$ را بگیرید (توجه: لزوماً همریختی نیست، فقط تابع است).</div>
+<div class="step"><b>یک‌به‌یک:</b> اگر $x^{-1}f(x)=y^{-1}f(y)$، با ضرب از چپ در $y$ و از راست در $f(x)^{-1}$: $yx^{-1}=f(y)f(x)^{-1}=f(yx^{-1})$. پس $yx^{-1}$ نقطه‌ی ثابت $f$ است و طبق فرض $yx^{-1}=1$، یعنی $x=y$.</div>
+<div class="step"><b>پوشا:</b> چون $G$ متناهی است، $\theta$ پوشاست؛ یعنی هر $a\in G$ به شکل $a=x^{-1}f(x)$ است.</div>
+<div class="step"><b>حالت $f^2=1_G$:</b> برای $a=x^{-1}f(x)$:
+$$f(a)=f(x)^{-1}f(f(x))=f(x)^{-1}x=\big(x^{-1}f(x)\big)^{-1}=a^{-1}.$$
+پس $f(a)=a^{-1}$ برای <b>همه‌ی</b> $a\in G$.</div>
+<div class="step">حال برای $a,b\in G$: $(ab)^{-1}=f(ab)=f(a)f(b)=a^{-1}b^{-1}=(ba)^{-1}$؛ پس $ab=ba$ و $G$ آبلی است. ∎</div>
+</div></div></details>
+</div>
+
+<div class="problem"><div class="pt">مسئله ۸ <span class="lvl hard">سخت</span> <span class="tag">تمرین ۱۶ کتاب</span></div>
+ثابت کنید $\operatorname{Aut}(V)\cong\operatorname{Aut}(S_3)\cong\operatorname{Inn}(S_3)\cong S_3$.
+<p class="hint">💡 ایده: $\operatorname{Inn}(S_3)$ با ۸.۱۱. برای $\operatorname{Aut}(S_3)$: خودریختی سه ترانهش (اعضای مرتبه‌ی ۲) را جابه‌جا می‌کند و با همین کار تعیین می‌شود، پس حداکثر ۶ خودریختی هست. برای $V$: هر جایگشت سه عضو غیرهمانی خودریختی است.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step"><b>$\operatorname{Inn}(S_3)\cong S_3$:</b> $Z(S_3)=1$ (هر عضو غیرهمانی با یک ترانهش جابه‌جا نمی‌شود). بنابر ۸.۱۱: $\operatorname{Inn}(S_3)\cong S_3/Z(S_3)=S_3/1\cong S_3$. بالاخص $|\operatorname{Inn}(S_3)|=6$.</div>
+<div class="step"><b>$|\operatorname{Aut}(S_3)|\le6$:</b> فرض کنید $T=\{(1\,2),(1\,3),(2\,3)\}$، مجموعه‌ی همه‌ی اعضای مرتبه‌ی ۲ در $S_3$. هر $f\in\operatorname{Aut}(S_3)$ مرتبه را حفظ می‌کند (۸.۴)، پس $f(T)\subseteq T$ و چون $f$ یک‌به‌یک است، $f|_T$ جایگشتی از $T$ است. تابع $\Phi:\operatorname{Aut}(S_3)\to S_T$ با $\Phi(f)=f|_T$ همریختی است ($(f\circ g)|_T=f|_T\circ g|_T$). یک‌به‌یک است: اگر $f|_T=\mathrm{id}$، $f$ روی ترانهش‌ها همانی است و چون ترانهش‌ها $S_3$ را تولید می‌کنند ($(1\,2\,3)=(1\,3)(1\,2)$ و …)، $f=1$. پس $|\operatorname{Aut}(S_3)|\le|S_T|=6$.</div>
+<div class="step"><b>$\operatorname{Aut}(S_3)=\operatorname{Inn}(S_3)$:</b> $\operatorname{Inn}(S_3)\le\operatorname{Aut}(S_3)$ و $6=|\operatorname{Inn}(S_3)|\le|\operatorname{Aut}(S_3)|\le6$. پس برابرند و $\operatorname{Aut}(S_3)\cong S_3$.</div>
+<div class="step"><b>$\operatorname{Aut}(V)\cong S_3$:</b> $V=\{e,a,b,c\}$ با $x^2=e$ و ضرب دو عضو متمایز غیرهمانی برابر سومی است. هر خودریختی $e$ را ثابت نگه می‌دارد و $\{a,b,c\}$ را جایگشت می‌دهد؛ همریختی $\Psi:\operatorname{Aut}(V)\to S_{\{a,b,c\}}$ (تحدید) یک‌به‌یک است. پوشا: برای هر جایگشت $\pi$ از $\{a,b,c\}$، $f=\pi$ روی $\{a,b,c\}$ و $f(e)=e$ همریختی است: اگر یکی از $x,y$ برابر $e$ باشد واضح است؛ اگر $x=y\ne e$: $f(xy)=f(e)=e=f(x)^2$؛ اگر $x\ne y$ هر دو غیرهمانی: $xy=z$ (سومی) و $f(x),f(y)$ دو عضو متمایز غیرهمانی‌اند که ضربشان سومی، یعنی $\pi(z)=f(z)$ است. پس $\operatorname{Aut}(V)\cong S_3$. ∎</div>
+</div></div></details>
+</div>
+
+<div class="problem"><div class="pt">مسئله ۹ <span class="lvl mid">متوسط</span> <span class="tag">تمرین ۱۸ کتاب</span></div>
+$H\le G$ را <b>مشخصه</b> ($H\ \mathrm{char}\ G$) گوییم هرگاه به‌ازای هر $f\in\operatorname{Aut}(G)$: $f(H)\subseteq H$. ثابت کنید
+(الف) $Z(G)\ \mathrm{char}\ G$؛ (ب) $G'\ \mathrm{char}\ G$؛ (ج) اگر $H\ \mathrm{char}\ G$ آن‌گاه $H\trianglelefteq G$؛ (د) عکس (ج) لزوماً درست نیست؛ (هـ) اگر $H\ \mathrm{char}\ K\trianglelefteq G$ آن‌گاه $H\trianglelefteq G$.
+<p class="hint">💡 ایده: نرمال بودن یعنی پایداری تحت خودریختی‌های <b>داخلی</b>؛ مشخصه یعنی پایداری تحت <b>همه‌ی</b> خودریختی‌ها.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step"><b>(الف)</b> $f\in\operatorname{Aut}(G)$ و $z\in Z(G)$. برای $y\in G$ دلخواه، چون $f$ پوشاست $y=f(x)$. پس $f(z)y=f(z)f(x)=f(zx)=f(xz)=f(x)f(z)=yf(z)$. پس $f(z)\in Z(G)$.</div>
+<div class="step"><b>(ب)</b> $G'$ زیرگروه تولیدشده توسط جابه‌جاگرها $[x,y]=xyx^{-1}y^{-1}$ است و هر عضوش حاصل‌ضرب متناهی جابه‌جاگرهاست (وارون جابه‌جاگر هم جابه‌جاگر است: $[x,y]^{-1}=[y,x]$). داریم $f([x,y])=f(x)f(y)f(x)^{-1}f(y)^{-1}=[f(x),f(y)]\in G'$، پس $f(c_1\cdots c_r)=f(c_1)\cdots f(c_r)\in G'$. (با قرارداد $x^{-1}y^{-1}xy$ هم همین‌طور.)</div>
+<div class="step"><b>(ج)</b> برای هر $a\in G$، $\sigma_a\in\operatorname{Aut}(G)$؛ پس $aHa^{-1}=\sigma_a(H)\subseteq H$. یعنی $H\trianglelefteq G$.</div>
+<div class="step"><b>(د)</b> $G=V=\{e,a,b,c\}$ و $H=\{e,a\}$. $H\trianglelefteq V$ (چون $V$ آبلی است). ولی خودریختی‌ای که $a\leftrightarrow b$ و $c\mapsto c$ (مسئله‌ی ۸) $H$ را به $\{e,b\}\not\subseteq H$ می‌برد. پس $H$ مشخصه نیست.</div>
+<div class="step"><b>(هـ)</b> $a\in G$ دلخواه. چون $K\trianglelefteq G$، $aKa^{-1}=K$؛ پس تحدید $\sigma_a$ به $K$ تابعی از $K$ به $K$ است، همریختی، یک‌به‌یک، و پوشا (چون $aKa^{-1}=K$)؛ یعنی $\sigma_a|_K\in\operatorname{Aut}(K)$. چون $H\ \mathrm{char}\ K$: $aHa^{-1}=\sigma_a|_K(H)\subseteq H$. پس $H\trianglelefteq G$. ∎</div>
+</div></div></details>
+</div>
+
+<div class="problem"><div class="pt">مسئله ۱۰ <span class="lvl">ساده</span> <span class="tag exam">سؤال رایج امتحان</span></div>
+ثابت کنید $\big(\mathbb{C}\setminus\{0\}\big)/T\cong\mathbb{R}^{+}$ که $T=\{z\mid|z|=1\}$ و $\mathbb{R}^{+}$ اعداد حقیقی مثبت با ضرب است.
+<p class="hint">💡 ایده: قدرمطلق!</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step">$f:\mathbb{C}\setminus\{0\}\to\mathbb{R}^{+}$ با $f(z)=|z|$. خوش‌تعریف: $z\ne0\Rightarrow|z|\gt0$.</div>
+<div class="step"><b>همریختی:</b> $f(zw)=|zw|=|z|\,|w|=f(z)f(w)$.</div>
+<div class="step"><b>پوشا:</b> برای $r\gt0$، $f(r)=r$. <b>هسته:</b> $\{z\mid |z|=1\}=T$.</div>
+<div class="step">بنابر قضیه‌ی اول یکریختی $(\mathbb{C}\setminus\{0\})/T\cong\mathbb{R}^{+}$. ∎</div>
+</div></div></details>
+</div>
+</section>
+
+<!-- ============ 12 ============ -->
+<section id="s12"><h2><span class="num">۱۲</span> دام‌های رایج</h2>
+<div class="box warn"><div class="bt">⚠️ اشتباه‌هایی که نمره می‌برند</div>
+<ul>
+<li><b>قاطی کردن عمل‌ها:</b> برای $f:(\mathbb{R},+)\to(\mathbb{R}^{+},\cdot)$ نوشتن $f(x+y)=f(x)+f(y)$ غلط است؛ شرط درست $f(x+y)=f(x)f(y)$ است.</li>
+<li><b>فراموش کردن خوش‌تعریفی:</b> هر وقت تابعی روی $G/N$ (یا $\mathbb{Z}_n$) با نماینده تعریف می‌کنی، باید ثابت کنی جواب به نماینده بستگی ندارد. بهترین راه فرار: تابع را روی $G$ تعریف کن و قضیه‌ی اول را بزن.</li>
+<li><b>$f^{-1}(B)$ را با تابع وارون یکی گرفتن.</b> تصویر وارون همیشه معنا دارد، حتی وقتی $f$ وارون‌پذیر نیست.</li>
+<li><b>ادعای «تصویر زیرگروه نرمال، نرمال است» بدون پوشایی.</b> غلط است (مثال $\langle(1\,2)\rangle\hookrightarrow S_3$).</li>
+<li><b>«$G/K\cong H$» بدون پوشایی:</b> قضیه‌ی اول فقط $G/\operatorname{Ker} f\cong\operatorname{Im} f$ را می‌دهد؛ اگر $f$ پوشا نیست، $H$ را ننویس.</li>
+<li><b>یک‌به‌یک را با «$f(x)=1\Rightarrow x=1$» ثابت کردن برای تابعی که همریختی نیست.</b> گزاره‌ی ۸.۳ فقط برای همریختی‌هاست (در مسئله‌ی ۷، $\theta$ همریختی نیست و یک‌به‌یک بودنش را مستقیم ثابت کردیم).</li>
+<li><b>$x\mapsto x^{-1}$ یا $x\mapsto x^2$ را در گروه ناآبلی همریختی فرض کردن.</b></li>
+<li><b>در قضیه‌ی دوم فراموش کردن این‌که فقط $H$ باید نرمال باشد</b> و نتیجه گرفتن $K\trianglelefteq G$ — درست نیست؛ فقط $H\cap K\trianglelefteq K$ نتیجه می‌شود.</li>
+<li><b>شمارش اشتباه $\operatorname{Aut}(\mathbb{Z}_n)$:</b> تعدادش $\varphi(n)$ است، نه $n$؛ $f_k$ با $(k,n)\ne1$ یک‌به‌یک نیست.</li>
+</ul></div>
+</section>
+
+<!-- ============ 13 ============ -->
+<section id="s13"><h2><span class="num">۱۳</span> تمرین تشریحی</h2>
+<p>تمرین‌های ۳، ۶، ۷، ۱۰، ۱۱، ۱۲، ۱۶ و ۱۸ کتاب در بخش قبل حل شدند. بقیه این‌جا هستند. اول خودت امتحان کن، بعد راهنما و در آخر راه‌حل را باز کن.</p>
+
+<div class="problem"><div class="pt">تمرین ۱ کتاب <span class="lvl">ساده</span></div>
+مثالی از همریختی $f:G\to H$ بزنید که $\operatorname{Im} f$ در $H$ نرمال نباشد.
+<details><summary>راهنما</summary><div class="inner">همریختی جزئیت یک زیرگروه غیرنرمال.</div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">$G=\langle(1\,2)\rangle=\{e,(1\,2)\}\le S_3$ و $j:G\to S_3$ با $j(x)=x$. $\operatorname{Im} j=\{e,(1\,2)\}$. اما $(1\,3)(1\,2)(1\,3)^{-1}=(2\,3)\notin\operatorname{Im} j$؛ پس $\operatorname{Im} j$ در $S_3$ نرمال نیست. <span class="qed">∎</span></div></details>
+</div>
+
+<div class="problem"><div class="pt">تمرین ۲ کتاب <span class="lvl">ساده</span></div>
+مثالی از همریختی $f:G\to H$ و زیرگروه نرمال <b>سره</b>ی $A$ از $G$ بزنید که $f(A)$ در $H$ نرمال نباشد.
+<details><summary>راهنما</summary><div class="inner">$G$ را آبلی با یک زیرگروه سره‌ی نابدیهی بگیر (همه‌ی زیرگروه‌هایش نرمال‌اند) و آن زیرگروه را روی $\langle(1\,2)\rangle\le S_3$ بفرست.</div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">$G=\mathbb{Z}_2\times\mathbb{Z}_2$ و $f:G\to S_3$ با $f(x,y)=(1\,2)^x$. همریختی است: $f((x,y)+(x',y'))=(1\,2)^{x+x'}=(1\,2)^x(1\,2)^{x'}$ (توان‌ها به پیمانه‌ی ۲ معتبرند چون $(1\,2)^2=e$). $A=\mathbb{Z}_2\times\{0\}$ سره است و چون $G$ آبلی است، $A\trianglelefteq G$. ولی $f(A)=\{e,(1\,2)\}$ در $S_3$ نرمال نیست (تمرین ۱). (این نشان می‌دهد شرط پوشایی در گزاره‌ی ۸.۲ (۲) لازم است.) <span class="qed">∎</span></div></details>
+</div>
+
+<div class="problem"><div class="pt">تمرین ۴ کتاب <span class="lvl">ساده</span></div>
+فرض کنید $f:G\to H$ همریختی است. ثابت کنید اگر $A_1\trianglelefteq A_2\le G$، آن‌گاه $f(A_1)\trianglelefteq f(A_2)\le H$.
+<details><summary>راهنما</summary><div class="inner">$f$ را به $A_2$ محدود کن و هم‌دامنه را $f(A_2)$ بگیر؛ حالا پوشاست و گزاره‌ی ۸.۲ (۲) را بزن.</div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">بنابر ۸.۲ (۱)، $f(A_2)\le H$. تابع $g:A_2\to f(A_2)$ با $g(x)=f(x)$ همریختی است (تحدید همریختی) و پوشاست (طبق تعریف $f(A_2)$). چون $A_1\trianglelefteq A_2$، بنابر ۸.۲ (۲) برای $g$: $g(A_1)=f(A_1)\trianglelefteq f(A_2)$. <span class="qed">∎</span></div></details>
+</div>
+
+<div class="problem"><div class="pt">تمرین ۵ کتاب <span class="lvl">ساده</span></div>
+فرض کنید $f:G\to H$ همریختی است. ثابت کنید اگر $G$ آبلی (دوری) باشد، $\operatorname{Im} f$ هم آبلی (دوری) است. («تصویر همریخت آبلی‌ها (دوری‌ها)، آبلی (دوری) است.»)
+<details><summary>راهنما</summary><div class="inner">دو عضو $\operatorname{Im} f$ را به شکل $f(a),f(b)$ بنویس. برای دوری: $\operatorname{Im} f=\langle f(a)\rangle$.</div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner"><p><b>آبلی:</b> اگر $u,v\in\operatorname{Im} f$، $u=f(a)$ و $v=f(b)$. پس $uv=f(a)f(b)=f(ab)=f(ba)=f(b)f(a)=vu$.</p><p><b>دوری:</b> اگر $G=\langle a\rangle$، هر عضو $\operatorname{Im} f$ به شکل $f(a^n)=f(a)^n$ (گزاره‌ی ۸.۱) است؛ پس $\operatorname{Im} f\subseteq\langle f(a)\rangle$؛ و برعکس $f(a)^n=f(a^n)\in\operatorname{Im} f$. پس $\operatorname{Im} f=\langle f(a)\rangle$ دوری است. <span class="qed">∎</span></p></div></details>
+</div>
+
+<div class="problem"><div class="pt">تمرین ۸ کتاب <span class="lvl mid">متوسط</span></div>
+فرض کنید $H_1\le G_1$، $H_2\trianglelefteq G_2$ و $f:G_1\to G_2$ همریختی پوشا با این ویژگی که به‌ازای هر $x$: $x\in H_1\iff f(x)\in H_2$. ثابت کنید $H_1\trianglelefteq G_1$ و $G_1/H_1\cong G_2/H_2$.
+<details><summary>راهنما</summary><div class="inner">ترکیب $\pi\circ f:G_1\to G_2/H_2$ را بگیر؛ هسته‌اش را حساب کن.</div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">$\pi:G_2\to G_2/H_2$ همریختی طبیعی است و $g=\pi\circ f:G_1\to G_2/H_2$، $g(x)=H_2f(x)$. ترکیب دو همریختی، همریختی است: $g(xy)=\pi(f(x)f(y))=\pi(f(x))\pi(f(y))$. ترکیب دو تابع پوشا پوشاست. هسته:
+$$\operatorname{Ker} g=\{x\in G_1\mid H_2f(x)=H_2\}=\{x\mid f(x)\in H_2\}=H_1$$
+(تساوی آخر طبق فرض). پس $H_1\trianglelefteq G_1$ و بنابر قضیه‌ی اول یکریختی $G_1/H_1\cong G_2/H_2$. <span class="qed">∎</span></div></details>
+</div>
+
+<div class="problem"><div class="pt">تمرین ۹ کتاب <span class="lvl hard">سخت</span></div>
+فرض کنید $H\le G$. ثابت کنید $C_G(H)\trianglelefteq N_G(H)$ و $N_G(H)/C_G(H)$ با زیرگروهی از $\operatorname{Aut}(H)$ یکریخت است. این مسئله تعمیم کدام گزاره‌ی این فصل است؟
+<details><summary>راهنما</summary><div class="inner">برای $a\in N_G(H)$، مزدوج‌گیری $\sigma_a$ را به $H$ محدود کن؛ همریختی $N_G(H)\to\operatorname{Aut}(H)$ بساز و هسته‌اش را حساب کن.</div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+<p>یادآوری: $N_G(H)=\{a\mid aHa^{-1}=H\}$ و $C_G(H)=\{a\mid ah=ha\ \forall h\in H\}$. اگر $a\in C_G(H)$، $aha^{-1}=h$ برای هر $h$ پس $aHa^{-1}=H$؛ یعنی $C_G(H)\subseteq N_G(H)$.</p>
+<p>برای $a\in N_G(H)$ قرار دهید $\tau_a:H\to H$، $\tau_a(h)=aha^{-1}$. چون $aHa^{-1}=H$، $\tau_a$ واقعاً به $H$ می‌رود و پوشاست؛ یک‌به‌یک است (قانون حذف) و همریختی است: $\tau_a(hk)=ahka^{-1}=(aha^{-1})(aka^{-1})$. پس $\tau_a\in\operatorname{Aut}(H)$.</p>
+<p>$\Phi:N_G(H)\to\operatorname{Aut}(H)$ با $\Phi(a)=\tau_a$ همریختی است: $\tau_{ab}(h)=abh(ab)^{-1}=a(bhb^{-1})a^{-1}=\tau_a\tau_b(h)$. هسته: $\{a\in N_G(H)\mid aha^{-1}=h\ \forall h\in H\}=C_G(H)$.</p>
+<p>پس $C_G(H)\trianglelefteq N_G(H)$ و بنابر قضیه‌ی اول یکریختی $N_G(H)/C_G(H)\cong\operatorname{Im}\Phi\le\operatorname{Aut}(H)$.</p>
+<p><b>تعمیم:</b> گزاره‌ی ۸.۱۱. با $H=G$: $N_G(G)=G$، $C_G(G)=Z(G)$ و $\operatorname{Im}\Phi=\{\sigma_a\}=\operatorname{Inn}(G)$؛ پس دقیقاً $G/Z(G)\cong\operatorname{Inn}(G)$ به دست می‌آید. <span class="qed">∎</span></p>
+</div></details>
+</div>
+
+<div class="problem"><div class="pt">تمرین ۱۳ کتاب <span class="lvl hard">سخت</span></div>
+فرض کنید $G$ متناهی و $f\in\operatorname{Aut}(G)$ بیش از $\tfrac34$ اعضای $G$ را به وارونشان می‌نگارد: $|\{x\in G\mid f(x)=x^{-1}\}|\gt\tfrac34|G|$. ثابت کنید $G$ آبلی است.
+<details><summary>راهنما</summary><div class="inner">$S=\{x\mid f(x)=x^{-1}\}$. اگر $x,y\in S$ و $xy\in S$، آن‌گاه $x$ و $y$ جابه‌جا می‌شوند. برای $x\in S$، $S\cap x^{-1}S$ بیش از نصف $G$ است و داخل $C_G(x)$ است.</div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+<p><b>گام ۱.</b> اگر $x,y\in S$ و $xy\in S$ آن‌گاه $xy=yx$: از یک طرف $f(xy)=(xy)^{-1}=y^{-1}x^{-1}$ و از طرف دیگر $f(xy)=f(x)f(y)=x^{-1}y^{-1}$. پس $y^{-1}x^{-1}=x^{-1}y^{-1}$؛ با وارون گرفتن $xy=yx$.</p>
+<p><b>گام ۲.</b> $x\in S$ را ثابت بگیر. $x^{-1}S=\{x^{-1}s\mid s\in S\}$ هم $|S|$ عضو دارد و $y\in S\cap x^{-1}S$ یعنی $y\in S$ و $xy\in S$. بنابر گام ۱، $S\cap x^{-1}S\subseteq C_G(x)$. از طرفی
+$$|S\cap x^{-1}S|\ge|S|+|x^{-1}S|-|G|\gt\tfrac34|G|+\tfrac34|G|-|G|=\tfrac12|G|.$$</p>
+<p><b>گام ۳.</b> پس $|C_G(x)|\gt\tfrac12|G|$. اما $C_G(x)\le G$ و بنابر لاگرانژ $|C_G(x)|$ مقسوم‌علیه $|G|$ است؛ تنها مقسوم‌علیه بزرگ‌تر از نصف، خود $|G|$ است. پس $C_G(x)=G$ و $x\in Z(G)$.</p>
+<p><b>گام ۴.</b> پس $S\subseteq Z(G)$ و $|Z(G)|\gt\tfrac34|G|$؛ باز با لاگرانژ $Z(G)=G$، یعنی $G$ آبلی است. <span class="qed">∎</span></p>
+</div></details>
+</div>
+
+<div class="problem"><div class="pt">تمرین ۱۴ کتاب <span class="lvl mid">متوسط</span></div>
+مثالی از گروه ناآبلی $G$ و خودریختی $f$ روی آن بزنید که دقیقاً $\tfrac34$ اعضای $G$ را به وارونشان بنگارد. (پس عدد $\tfrac34$ در تمرین ۱۳ بهترین است.)
+<details><summary>راهنما</summary><div class="inner">در گروه دووجهی مربع ($D_8$ با نماد کتاب، ۸ عضو)، ۶ عضو با وارون خود برابرند.</div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+<p>$D_8=\{1,r,r^2,r^3,s,sr,sr^2,sr^3\}$ با $r^4=1$، $s^2=1$، $srs^{-1}=r^{-1}$؛ ناآبلی است چون $sr=r^{-1}s\ne rs$.</p>
+<p><b>جواب ۱:</b> $f=1_{D_8}$. $f(x)=x^{-1}$ یعنی $x^2=1$: اعضای $1,r^2,s,sr,sr^2,sr^3$ (۶ عضو)؛ و $r,r^3$ مرتبه‌ی ۴ دارند. $6/8=\tfrac34$.</p>
+<p><b>جواب ۲ (نابدیهی):</b> $f=\sigma_s$. روی دوران‌ها $\sigma_s(r^k)=sr^ks^{-1}=r^{-k}$: هر ۴ دوران وارون می‌شوند. روی بازتاب‌ها $\sigma_s(sr^k)=s(sr^k)s=r^ks=sr^{-k}$، و چون $(sr^k)^{-1}=sr^k$، شرط $sr^{-k}=sr^k$ یعنی $r^{2k}=1$، یعنی $k\in\{0,2\}$: ۲ بازتاب. جمعاً $4+2=6$ عضو، یعنی دقیقاً $\tfrac34$. <span class="qed">∎</span></p>
+</div></details>
+</div>
+
+<div class="problem"><div class="pt">تمرین ۱۵ کتاب <span class="lvl mid">متوسط</span></div>
+ثابت کنید $\operatorname{Aut}(\mathbb{Q})\cong\mathbb{Q}\setminus\{0\}$ (با $\mathbb{Q}$ جمعی و $\mathbb{Q}\setminus\{0\}$ ضربی).
+<details><summary>راهنما</summary><div class="inner">هر همریختی $\mathbb{Q}\to\mathbb{Q}$ با $c=f(1)$ تعیین می‌شود و $f(x)=cx$. نشان بده $c\mapsto f_c$ یکریختی است.</div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+<p><b>گام ۱.</b> فرض کنید $f\in\operatorname{Aut}(\mathbb{Q})$ و $c=f(1)$. بنابر ۸.۱ (۳) به زبان جمعی، $f(n)=nc$ برای هر $n\in\mathbb{Z}$. برای $m\in\mathbb{N}$: $m\,f(\tfrac nm)=f(m\cdot\tfrac nm)=f(n)=nc$، پس $f(\tfrac nm)=\tfrac nm c$. یعنی $f(x)=cx$ برای همه‌ی $x\in\mathbb{Q}$. چون $f$ یک‌به‌یک است، $c\ne0$.</p>
+<p><b>گام ۲.</b> برعکس، برای $c\in\mathbb{Q}\setminus\{0\}$، $f_c(x)=cx$ همریختی است ($c(x+y)=cx+cy$) و دوسویی (وارونش $f_{1/c}$). پس $\operatorname{Aut}(\mathbb{Q})=\{f_c\mid c\ne0\}$.</p>
+<p><b>گام ۳.</b> $F:\mathbb{Q}\setminus\{0\}\to\operatorname{Aut}(\mathbb{Q})$، $F(c)=f_c$. همریختی: $f_c\circ f_d(x)=cdx=f_{cd}(x)$. پوشا: گام ۲. یک‌به‌یک: $f_c=f_d\Rightarrow c=f_c(1)=f_d(1)=d$. پس $\operatorname{Aut}(\mathbb{Q})\cong\mathbb{Q}\setminus\{0\}$. <span class="qed">∎</span></p>
+</div></details>
+</div>
+
+<div class="problem"><div class="pt">تمرین ۱۷ کتاب <span class="lvl hard">سخت</span></div>
+ثابت کنید $\operatorname{Aut}(G)=1$ اگر و فقط اگر $|G|\le2$.
+<details><summary>راهنما</summary><div class="inner">(⇐) خودریختی همانی را ثابت نگه می‌دارد. (⇒) اول $\operatorname{Inn}(G)=1$ پس $G$ آبلی؛ بعد $x\mapsto x^{-1}$ خودریختی است، پس $x^2=1$؛ حالا $G$ فضای برداری روی $\mathbb{Z}_2$ است و اگر بیش از ۲ عضو داشته باشد، جابه‌جا کردن دو بردار پایه خودریختی نابدیهی می‌دهد.</div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+<p><b>(⇐)</b> اگر $|G|=1$ تنها تابع $G\to G$ همانی است. اگر $G=\{1,a\}$، هر خودریختی $1\mapsto1$ (۸.۱) و چون یک‌به‌یک است $a\mapsto a$؛ پس فقط همانی.</p>
+<p><b>(⇒)</b> فرض کنید $\operatorname{Aut}(G)=1$.</p>
+<p>۱) $\operatorname{Inn}(G)\le\operatorname{Aut}(G)=1$، پس بنابر ۸.۱۱، $G/Z(G)\cong1$، یعنی $G=Z(G)$ آبلی است.</p>
+<p>۲) چون $G$ آبلی است، $x\mapsto x^{-1}$ خودریختی است (مثال ۱)، پس با همانی برابر است: $x^{-1}=x$، یعنی $x^2=1$ برای هر $x\in G$.</p>
+<p>۳) پس $G$ (با نماد جمعی) فضای برداری روی میدان $\mathbb{Z}_2$ است: $0\cdot x=1$ و $1\cdot x=x$؛ اصول فضای برداری از آبلی بودن و $x^2=1$ نتیجه می‌شوند، و هر همریختی گروهی، نگاشت خطی است (و برعکس).</p>
+<p>۴) اگر $|G|\gt2$، دو عضو غیرهمانی متمایز $u,v$ هست؛ این دو روی $\mathbb{Z}_2$ مستقل خطی‌اند (چون تنها ضرایب ۰ و ۱اند و $u\ne v$، $u+v\ne0$). پایه‌ای از $G$ شامل $u,v$ می‌گیریم (در حالت متناهی بدیهی؛ در حالت کلی با لم زرن). نگاشت خطی‌ای که $u\leftrightarrow v$ و بقیه‌ی بردارهای پایه را ثابت نگه می‌دارد، وارون‌پذیر است و همانی نیست، یعنی خودریختی نابدیهی است. تناقض با $\operatorname{Aut}(G)=1$. پس $|G|\le2$. <span class="qed">∎</span></p>
+</div></details>
+</div>
+</section>
+
+<!-- ============ 14 ============ -->
+<section id="s14"><h2><span class="num">۱۴</span> خلاصه</h2>
+<div class="box recap"><div class="bt">🧾 همه‌ی جلسه در یک نگاه</div>
+<ul>
+<li><b>همریختی:</b> $f(ab)=f(a)f(b)$. نتیجه: $f(1)=1$، $f(a^{-1})=f(a)^{-1}$، $f(a^n)=f(a)^n$.</li>
+<li><b>تصویر</b> $\operatorname{Im} f\le H$؛ <b>هسته</b> $\operatorname{Ker} f\trianglelefteq G$. تصویر وارون زیرگروه (نرمال) زیرگروه (نرمال) است؛ تصویر نرمال فقط با پوشایی نرمال می‌ماند.</li>
+<li>$f$ یک‌به‌یک ⇔ $\operatorname{Ker} f=1$. همریختی یک‌به‌یک مرتبه را حفظ می‌کند؛ در حالت کلی $o(f(a))\mid o(a)$.</li>
+<li><b>نرمال‌ها = هسته‌ها</b> ($K=\operatorname{Ker}\pi$).</li>
+<li><b>قضیه‌ی تناظر:</b> برای $f$ پوشا، زیرگروه‌های $G$ شامل هسته ↔ زیرگروه‌های $H$. بالاخص زیرگروه‌های $G/N$ همه به شکل $A/N$ هستند.</li>
+<li><b>قضیه‌ی اول:</b> $G/\operatorname{Ker} f\cong\operatorname{Im} f$. <b>دوم:</b> $HK/H\cong K/(H\cap K)$ ($H\trianglelefteq G$). <b>سوم:</b> $(G/K)/(H/K)\cong G/H$.</li>
+<li>$\operatorname{Aut}(G)$ گروه است؛ $\operatorname{Aut}(\mathbb{Z})\cong\mathbb{Z}_2$، $\operatorname{Aut}(\mathbb{Z}_n)\cong U(\mathbb{Z}_n)$.</li>
+<li>$\operatorname{Inn}(G)\trianglelefteq\operatorname{Aut}(G)$، $\operatorname{Inn}(G)\cong G/Z(G)$، $\operatorname{Out}(G)=\operatorname{Aut}(G)/\operatorname{Inn}(G)$؛ $\operatorname{Aut}(G)$ دوری ⇒ $G$ آبلی.</li>
+</ul></div>
+<dl class="vocab">
+<dt>همریختی</dt><dd>homomorphism — تابعی که $f(ab)=f(a)f(b)$.</dd>
+<dt>یکریختی</dt><dd>isomorphism — همریختی یک‌به‌یک و پوشا.</dd>
+<dt>خودریختی</dt><dd>automorphism — یکریختی از $G$ به خودش.</dd>
+<dt>تک‌ریختی / بروریختی</dt><dd>monomorphism / epimorphism — همریختی یک‌به‌یک / پوشا.</dd>
+<dt>درون‌ریختی</dt><dd>endomorphism — همریختی از $G$ به خودش.</dd>
+<dt>هسته</dt><dd>kernel — اعضایی که به همانی می‌روند: $\operatorname{Ker} f$.</dd>
+<dt>تصویر</dt><dd>image — $\operatorname{Im} f=f(G)$.</dd>
+<dt>تصویر وارون</dt><dd>preimage (inverse image) — $f^{-1}(B)=\{x\mid f(x)\in B\}$.</dd>
+<dt>همریختی طبیعی</dt><dd>natural (canonical) homomorphism — $\pi(x)=Kx$ از $G$ به $G/K$.</dd>
+<dt>همریختی جزئیت</dt><dd>inclusion — $j(x)=x$ از $A\le G$ به $G$.</dd>
+<dt>نشاندن</dt><dd>embedding — همریختی یک‌به‌یک؛ $G\hookrightarrow H$.</dd>
+<dt>قضیه‌ی تناظر</dt><dd>correspondence theorem — تناظر زیرگروه‌های بالای هسته با زیرگروه‌های تصویر.</dd>
+<dt>قضیه‌های یکریختی</dt><dd>isomorphism theorems — سه قضیه‌ی اول، دوم و سوم.</dd>
+<dt>خودریختی داخلی</dt><dd>inner automorphism — $\sigma_a(x)=axa^{-1}$؛ $\operatorname{Inn}(G)$.</dd>
+<dt>خودریختی خارجی</dt><dd>outer automorphism group — $\operatorname{Out}(G)=\operatorname{Aut}(G)/\operatorname{Inn}(G)$.</dd>
+<dt>زیرگروه مشخصه</dt><dd>characteristic subgroup — پایدار تحت همه‌ی خودریختی‌ها.</dd>
+<dt>خوش‌تعریف</dt><dd>well-defined — مقدار تابع به انتخاب نماینده بستگی ندارد.</dd>
+</dl>
+</section>
+</main>
+
+<script>
+window.PAGE_INIT=function(){
+  const g=ALG.gcd, md=ALG.mod;
+  // ---- widget 1: Z_n -> Z_m, x -> kx
+  const hn=document.getElementById('hn'),hm=document.getElementById('hm'),hk=document.getElementById('hk');
+  function upd1(){
+    let n=Math.max(1,Math.min(24,+hn.value||1)),m=Math.max(1,Math.min(24,+hm.value||1)),k=Math.max(0,+hk.value||0);
+    const out=document.getElementById('hout'),c1=document.getElementById('hc1'),c2=document.getElementById('hc2');
+    if((k*n)%m!==0){
+      out.textContent='f(x) = '+k+'x mod '+m+'  is NOT well-defined on Z_'+n+':  f(0)=0 but f('+n+') = '+(k*n%m)+' ≠ 0  (need m | k·n).\nتابع خوش‌تعریف نیست: باید '+fa(m)+' عدد '+fa(k*n)+' را بشمارد.';
+      ALG.clock(c1,n,{size:200});ALG.clock(c2,m,{size:200});return;
+    }
+    const ker=[],im=new Set();
+    for(let x=0;x<n;x++){const y=md(k*x,m);im.add(y);if(y===0)ker.push(x);}
+    const ims=[...im].sort((a,b)=>a-b);
+    ALG.clock(c1,n,{highlight:ker,size:200});
+    ALG.clock(c2,m,{highlight:ims,size:200});
+    out.textContent='Ker f = {'+ker.join(', ')+'}   |Ker f| = '+ker.length+'\n'+
+      'Im f  = {'+ims.join(', ')+'}   |Im f| = '+ims.length+'\n'+
+      '|Z_'+n+'| / |Ker f| = '+n+' / '+ker.length+' = '+(n/ker.length)+'  =  |Im f|  ✓ (first isomorphism theorem)\n'+
+      (ker.length===1?'Ker f = {0}  ⇒  f is one-to-one':'')+(ims.length===m?(ker.length===1?' and onto: isomorphism!':'f is onto'):'');
+  }
+  [hn,hm,hk].forEach(e=>e.addEventListener('input',upd1));upd1();
+  // ---- widget 2: Aut(Z_n)
+  const an=document.getElementById('an');
+  function upd2(){
+    let n=Math.max(2,Math.min(20,+an.value||2));
+    const U=[];for(let k=1;k<=n;k++)if(g(k,n)===1)U.push(k);
+    const bad=[];for(let k=0;k<n;k++)if(g(k,n)!==1)bad.push(k);
+    document.getElementById('aout').textContent=
+      'Aut(Z_'+n+') = { f_k : gcd(k,'+n+')=1 } , k ∈ {'+U.join(', ')+'}\n|Aut(Z_'+n+')| = φ('+n+') = '+U.length+'\n'+
+      'not automorphisms (not one-to-one): k ∈ {'+bad.join(', ')+'}\n'+
+      U.map(k=>'f_'+k+': 1 ↦ '+k).join('   ');
+    const el=document.getElementById('atab');
+    ALG.cayley(el,U.map(k=>'$f_{'+k+'}$'),(i,j)=>U.indexOf(md(U[i]*U[j],n)),{e:0,sym:'∘'});
+    ALG.render(el);
+  }
+  an.addEventListener('input',upd2);upd2();
+};
+</script>
+</body></html>

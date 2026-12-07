@@ -1,0 +1,1001 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>جلسه ۴ · زیرگروه‌ها</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css"><link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/katex/katex.min.js"></script><script defer src="assets/katex/auto-render.min.js"></script><script defer src="assets/app.js"></script>
+</head>
+<body data-session="4">
+<main>
+<section class="hero">
+  <div class="kicker">جلسه‌ی ۴ · فصل ۴ کتاب</div>
+  <h1>زیرگروه‌ها</h1>
+  <p class="lead">یک گروه مثل یک شهر بزرگ است با یک قانون رفت‌وآمد (عمل دوتایی). گاهی داخل این شهر یک «محله» پیدا می‌شود که اگر فقط با همان قانون شهر در آن رفت‌وآمد کنی، هیچ‌وقت از محله بیرون نمی‌زنی، خانه‌ی اصلی (عضو خنثی) هم داخل محله است و راه برگشت هر مسیر (وارون) هم داخل محله است. چنین محله‌ای خودش یک گروه کامل است: یک <b>زیرگروه</b>. در این جلسه یاد می‌گیریم چطور با یک آزمون کوتاه (محک فشرده) زیرگروه بودن را ثابت کنیم، مرکز و مرکزساز را بشناسیم، و ببینیم «کوچک‌ترین زیرگروهِ شاملِ چند عضو» یعنی چه.</p>
+  <div class="meta"><span>⏱ زمان پیشنهادی: ۱۵۰ دقیقه</span><span>📚 منبع: فصل ۴ «نخستین درس در مبانی جبر»</span></div>
+  <div class="goals"><b>بعد از این جلسه باید بتوانی:</b><ul>
+    <li>تعریف زیرگروه، زیرگروه بدیهی و سره را دقیق بنویسی و مثال و نامثال بزنی؛</li>
+    <li>با <b>محک فشرده</b> ($ab^{-1}\in H$) و نسخه‌ی متناهی آن ($ab\in H$) زیرگروه بودن را در چند خط ثابت کنی؛</li>
+    <li>ثابت کنی اشتراک زیرگروه‌ها زیرگروه است ولی اجتماع معمولاً نه (و دقیقاً کی هست)؛</li>
+    <li>مرکزساز $C_G(x)$ و مرکز $Z(G)$ را تعریف و برای $Q_8$، $D_8$ و $S_3$ حساب کنی؛</li>
+    <li>زیرگروه تولیدشده $\langle X\rangle$ را بشناسی، اعضایش را بنویسی و شبکه‌ی زیرگروه‌ها را رسم کنی؛</li>
+    <li>مفهوم مجموعه‌ی مولد، گروه متناهی‌مولد و گروه دوری را بدانی و ثابت کنی $\mathbb{Q}$ متناهی‌مولد نیست.</li>
+  </ul></div>
+  <nav class="toc"></nav>
+</section>
+
+<!-- ============ 1 ============ -->
+<section id="s1"><h2><span class="num">۱</span> شهود: گروهی درون گروه</h2>
+<div class="box story"><div class="bt">📖 قصه‌ی باشگاه</div>
+<p>یک مدرسه را تصور کن که در آن یک «بازی» تعریف شده: هر دو نفر که کنار هم قرار بگیرند، طبق یک قانون ثابت، نفر سومی را معرفی می‌کنند. حالا فرض کن داخل مدرسه یک باشگاه شطرنج هست. سؤال: آیا باشگاه شطرنج می‌تواند <b>به‌تنهایی</b> همان بازی را اجرا کند؟</p>
+<p>برای اینکه بتواند، سه چیز لازم است:</p>
+<ul>
+<li><b>بسته بودن:</b> اگر دو عضو باشگاه بازی کنند، نتیجه هم عضو باشگاه باشد (از باشگاه بیرون نزنیم).</li>
+<li><b>خانه:</b> آن «آدم بی‌اثر» (عضو خنثی) هم عضو باشگاه باشد.</li>
+<li><b>راه برگشت:</b> برای هر عضو باشگاه، «خنثی‌کننده‌ی» او (وارونش) هم عضو باشگاه باشد.</li>
+</ul>
+<p>شرکت‌پذیری را لازم نیست دوباره چک کنیم: قانون بازی همان قانون مدرسه است و در کل مدرسه شرکت‌پذیر است، پس در باشگاه هم هست. چنین باشگاهی یک <b>زیرگروه</b> است.</p>
+<p>اگر یکی از این سه شرط خراب شود، باشگاه «گروهِ مستقل» نیست؛ مثل دسته‌ای که وقتی دو عضوش بازی می‌کنند نتیجه آدمی بیرون از دسته است.</p>
+</div>
+
+<figure class="fig">
+<svg viewBox="0 0 360 200" width="100%" style="max-width:360px" role="img">
+  <defs><marker id="m1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--teal)"/></marker>
+  <marker id="m2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--rose)"/></marker></defs>
+  <!-- left: subgroup -->
+  <rect x="6" y="18" width="168" height="170" rx="26" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+  <text x="26" y="42" fill="var(--accent)" font-size="16" font-weight="700">G</text>
+  <ellipse cx="96" cy="112" rx="60" ry="50" fill="var(--teal-soft)" stroke="var(--teal)" stroke-width="2"/>
+  <text x="140" y="80" fill="var(--teal)" font-size="15" font-weight="700">H</text>
+  <circle cx="70" cy="100" r="4" fill="var(--ink)"/><text x="62" y="96" font-size="12" fill="var(--ink)">a</text>
+  <circle cx="74" cy="136" r="4" fill="var(--ink)"/><text x="64" y="148" font-size="12" fill="var(--ink)">b</text>
+  <circle cx="124" cy="118" r="5" fill="var(--teal)"/><text x="118" y="140" font-size="12" fill="var(--teal)">ab</text>
+  <path d="M74,100 Q100,96 118,114" fill="none" stroke="var(--teal)" stroke-width="2" marker-end="url(#m1)"/>
+  <path d="M78,134 Q102,134 119,121" fill="none" stroke="var(--teal)" stroke-width="2" marker-end="url(#m1)"/>
+  <circle cx="96" cy="84" r="4" fill="var(--rose)"/><text x="100" y="80" font-size="12" fill="var(--rose)">1</text>
+  <text x="90" y="182" text-anchor="middle" font-size="12" fill="var(--ink-2)">زیرگروه: نتیجه داخل می‌ماند</text>
+  <!-- right: not subgroup -->
+  <rect x="186" y="18" width="168" height="170" rx="26" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+  <text x="206" y="42" fill="var(--accent)" font-size="16" font-weight="700">G</text>
+  <ellipse cx="256" cy="112" rx="46" ry="44" fill="var(--amber-soft)" stroke="var(--amber)" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="226" y="80" fill="var(--amber)" font-size="15" font-weight="700">S</text>
+  <circle cx="246" cy="102" r="4" fill="var(--ink)"/><text x="236" y="98" font-size="12" fill="var(--ink)">a</text>
+  <circle cx="250" cy="134" r="4" fill="var(--ink)"/><text x="240" y="148" font-size="12" fill="var(--ink)">b</text>
+  <circle cx="330" cy="116" r="5" fill="var(--rose)"/><text x="326" y="138" font-size="12" fill="var(--rose)">ab</text>
+  <path d="M250,102 Q290,96 323,113" fill="none" stroke="var(--rose)" stroke-width="2" marker-end="url(#m2)"/>
+  <path d="M254,133 Q292,132 323,119" fill="none" stroke="var(--rose)" stroke-width="2" marker-end="url(#m2)"/>
+  <text x="270" y="182" text-anchor="middle" font-size="12" fill="var(--ink-2)">نازیرگروه: نتیجه بیرون می‌زند</text>
+</svg>
+<figcaption>چپ: زیرگروه $H$؛ حاصل‌ضرب دو عضوش داخل $H$ می‌ماند و $1$ هم داخل است. راست: زیرمجموعه‌ی $S$ که حاصل‌ضرب دو عضوش بیرون می‌افتد، پس زیرگروه نیست.</figcaption>
+</figure>
+
+<div class="box idea"><div class="bt">💡 نکته‌ی کلیدی کل جلسه</div>
+<p>زیرگروه «زیرمجموعه‌ای است که با <b>همان</b> عمل گروه بزرگ، خودش گروه است». هیچ عمل تازه‌ای تعریف نمی‌کنیم. پس سؤال همیشه این است: «آیا عمل گروه، روی این زیرمجموعه بسته است و خنثی و وارون‌ها داخلش هستند؟»</p>
+</div>
+</section>
+
+<!-- ============ 2 ============ -->
+<section id="s2"><h2><span class="num">۲</span> تعریف زیرگروه</h2>
+<p>کتاب با یک مثال شروع می‌کند. گروه تقارن‌های مربع</p>
+$$D_8=\{R_0,\;R_{\pi/2},\;R_\pi,\;R_{3\pi/2},\;\rho_x,\;\rho_y,\;\rho_{\backslash},\;\rho_{/}\}$$
+<p>را در نظر بگیر (کتاب گروه تقارن‌های مربع را $D_8$ می‌نامد، چون ۸ عضو دارد؛ ما هم از نماد کتاب پیروی می‌کنیم). هر عضو $D_8$ یک تابع یک‌به‌یک و پوشا از $\{1,2,3,4\}$ به خودش است، یعنی یک جایگشت؛ پس $D_8\subseteq S_4$. مثلاً</p>
+$$R_{\pi/2}=\begin{pmatrix}1&2&3&4\\4&1&2&3\end{pmatrix},\quad \rho_x=\begin{pmatrix}1&2&3&4\\4&3&2&1\end{pmatrix},\quad \rho_{\backslash}=\begin{pmatrix}1&2&3&4\\1&4&3&2\end{pmatrix}.$$
+<p>عمل $D_8$ هم «ترکیب توابع» است؛ دقیقاً همان عمل $S_4$. پس $D_8$ زیرمجموعه‌ای از $S_4$ است که با عمل خود $S_4$ یک گروه است. این یعنی زیرگروه.</p>
+
+<div class="box def"><div class="bt">📘 تعریف (زیرگروه)</div>
+<p>فرض کنید $G$ یک گروه و $H$ یک زیرمجموعه‌ی <b>ناتهی</b> از $G$ باشد. می‌گوییم $H$ <b>زیرگروه</b> $G$ است و می‌نویسیم $H\le G$، هرگاه</p>
+<ol>
+<li>تحدید عمل دوتایی $G$ به $H\times H$ یک عمل دوتایی روی $H$ باشد (یعنی به‌ازای هر $a,b\in H$ داشته باشیم $ab\in H$)، و</li>
+<li>$H$ با همین عمل، خودش یک گروه باشد.</li>
+</ol>
+</div>
+
+<h3>یعنی چه؟</h3>
+<p>«تحدید» یعنی همان قانون ضرب $G$ را فقط برای جفت‌هایی به کار ببریم که هر دو مؤلفه‌شان در $H$ باشند. شرط ۱ می‌گوید جواب از $H$ بیرون نمی‌زند. شرط ۲ می‌گوید در $H$ خنثی و وارون وجود دارد (شرکت‌پذیری خودبه‌خود از $G$ به ارث می‌رسد).</p>
+
+<div class="box thm"><div class="bt">🔷 نکته (تعدی زیرگروه بودن)</div>
+<p>اگر $K\le H\le G$، آنگاه $K\le G$.</p>
+<details class="proof"><summary>اثبات (جواب «چرا؟» کتاب)</summary><div class="inner">
+<p>$K\subseteq H\subseteq G$ پس $K$ زیرمجموعه‌ی ناتهی $G$ است. عمل $H$ تحدید عمل $G$ است و عمل $K$ تحدید عمل $H$؛ پس عمل $K$ همان تحدید عمل $G$ به $K\times K$ است. چون $K\le H$، $K$ با این عمل بسته است و یک گروه است. پس طبق تعریف $K\le G$. <span class="qed">∎</span></p>
+</div></details>
+</div>
+
+<div class="box ex"><div class="bt">✏️ مثال ۱</div>
+<ul>
+<li>$D_8\le S_4$ (توضیح بالا).</li>
+<li>با عمل جمع: $\mathbb{Z}\le\mathbb{Q}\le\mathbb{R}\le\mathbb{C}$.</li>
+<li>با عمل ضرب: $\mathbb{Q}\setminus\{0\}\le\mathbb{R}\setminus\{0\}\le\mathbb{C}\setminus\{0\}$.</li>
+</ul>
+</div>
+
+<div class="box def"><div class="bt">📘 تعریف (بدیهی، غیربدیهی، سره)</div>
+<p>برای هر گروه $G$ همیشه $\{1\}\le G$ و $G\le G$. این دو را <b>زیرگروه‌های بدیهی</b> $G$ می‌نامند. زیرگروه $\{1\}$ را برای راحتی با $1$ نشان می‌دهیم (در نماد جمعی، $\{0\}$ را با $0$).</p>
+<ul>
+<li>$H$ <b>غیربدیهی</b> است اگر $H\ne 1$ و $H\ne G$.</li>
+<li>$H$ <b>سره</b> است اگر $H\ne G$؛ در این حالت می‌نویسیم $H\lneq G$ (مثلاً $D_8\lneq S_4$).</li>
+</ul>
+</div>
+
+<div class="box warn"><div class="bt">🚫 نامثال‌ها</div>
+<ul>
+<li>$\mathbb{N}=\{1,2,3,\dots\}$ در $(\mathbb{Z},+)$ زیرگروه نیست: با جمع بسته است ولی $0\notin\mathbb{N}$ و قرینه‌ی $1$ در آن نیست.</li>
+<li>$\mathbb{Z}\setminus\{0\}$ زیرمجموعه‌ی $\mathbb{Q}\setminus\{0\}$ است ولی زیرگروه (ضربی) نیست: وارون $2$، یعنی $\tfrac12$، در آن نیست.</li>
+<li>$\mathbb{Q}\setminus\{0\}$ زیرمجموعه‌ی $\mathbb{R}$ است ولی زیرگروه $(\mathbb{R},+)$ <b>نیست</b>؛ عمل‌ها فرق دارند (ضرب در برابر جمع) و تازه با جمع هم بسته نیست: $1+(-1)=0\notin\mathbb{Q}\setminus\{0\}$. زیرگروه بودن همیشه نسبت به <b>عمل گروه بزرگ</b> است.</li>
+<li>$\{1,-1,i\}$ در $Q_8$ زیرگروه نیست: $i\cdot i=-1$ داخل است ولی $i\cdot(-1)=-i$ بیرون است.</li>
+</ul>
+</div>
+</section>
+
+<!-- ============ 3 ============ -->
+<section id="s3"><h2><span class="num">۳</span> پیدا کردن همه‌ی زیرگروه‌ها و شبکه‌ی زیرگروه‌ها</h2>
+<p>یادآوری: $Q_8=\{1,-1,i,-i,j,-j,k,-k\}$ با قواعد $i^2=j^2=k^2=-1$، $ij=k=-ji$، $jk=i=-kj$، $ki=j=-ik$.</p>
+
+<div class="box ex"><div class="bt">✏️ مثال ۲ (همه‌ی زیرگروه‌های $Q_8$)</div>
+<p>زیرگروه‌های بدیهی: $1$ و $Q_8$. حالا فرض کن $1\lneq H\lneq Q_8$.</p>
+<p><b>گام ۱.</b> اعضای $\pm i$ را «نوع A»، $\pm j$ را «نوع B» و $\pm k$ را «نوع C» بنامیم. $H$ نمی‌تواند هم‌زمان عضوی از دو نوع مختلف داشته باشد. مثلاً اگر $\pm i$ و $\pm j$ هر دو در $H$ باشند، حاصل‌ضربشان $\pm k$ در $H$ است و با وارون‌گیری و ضرب در خودشان همه‌ی $\pm1,\pm i,\pm j,\pm k$ در $H$ می‌افتند، یعنی $H=Q_8$؛ تناقض.</p>
+<p><b>گام ۲.</b> اگر $i\in H$ (یا $-i\in H$) آنگاه $i^2=-1\in H$ و $i^3=-i\in H$ و $i^4=1$؛ پس $\{1,-1,i,-i\}\subseteq H$ و چون عضو دیگری از نوع B یا C ندارد، $H=\{1,-1,i,-i\}$. به همین ترتیب برای $j$ و $k$.</p>
+<p><b>گام ۳.</b> اگر هیچ‌یک از $\pm i,\pm j,\pm k$ در $H$ نباشد، $H\subseteq\{1,-1\}$ و چون $H\ne 1$، $H=\{1,-1\}$.</p>
+<p>پس $Q_8$ دقیقاً <b>شش</b> زیرگروه دارد:</p>
+$$1,\quad\{1,-1\},\quad\{\pm1,\pm i\},\quad\{\pm1,\pm j\},\quad\{\pm1,\pm k\},\quad Q_8.$$
+</div>
+
+<figure class="fig">
+<svg viewBox="0 0 360 230" width="100%" style="max-width:360px" role="img">
+  <g stroke="var(--line)" stroke-width="2.2">
+    <line x1="180" y1="34" x2="62" y2="92"/><line x1="180" y1="34" x2="180" y2="92"/><line x1="180" y1="34" x2="298" y2="92"/>
+    <line x1="62" y1="110" x2="180" y2="158"/><line x1="180" y1="110" x2="180" y2="158"/><line x1="298" y1="110" x2="180" y2="158"/>
+    <line x1="180" y1="176" x2="180" y2="206"/>
+  </g>
+  <g font-size="13" text-anchor="middle">
+    <rect x="148" y="12" width="64" height="26" rx="13" fill="var(--accent)"/><text x="180" y="30" fill="#fff">Q₈</text>
+    <rect x="18" y="88" width="88" height="26" rx="13" fill="var(--teal-soft)" stroke="var(--teal)"/><text x="62" y="106" fill="var(--ink)">{±1, ±i}</text>
+    <rect x="136" y="88" width="88" height="26" rx="13" fill="var(--teal-soft)" stroke="var(--teal)"/><text x="180" y="106" fill="var(--ink)">{±1, ±j}</text>
+    <rect x="254" y="88" width="88" height="26" rx="13" fill="var(--teal-soft)" stroke="var(--teal)"/><text x="298" y="106" fill="var(--ink)">{±1, ±k}</text>
+    <rect x="146" y="154" width="68" height="26" rx="13" fill="var(--amber-soft)" stroke="var(--amber)"/><text x="180" y="172" fill="var(--ink)">{1, −1}</text>
+    <rect x="160" y="202" width="40" height="24" rx="12" fill="var(--paper)" stroke="var(--ink-3)"/><text x="180" y="219" fill="var(--ink)">1</text>
+  </g>
+</svg>
+<figcaption>شبکه‌ی زیرگروه‌های $Q_8$. خط بین دو زیرگروه یعنی پایینی زیرگروه بالایی است (و بین آن‌ها زیرگروه دیگری نیست).</figcaption>
+</figure>
+
+<div class="box def"><div class="bt">📘 تعریف (شبکه‌ی زیرگروه‌ها)</div>
+<p>نموداری که همه‌ی زیرگروه‌های یک گروه را نشان می‌دهد و هر زیرگروه را با خط به زیرگروه‌های «درست بالای» خودش وصل می‌کند (زیرگروه کوچک‌تر پایین‌تر)، <b>شبکه‌ی زیرگروه‌ها</b>ی آن گروه نام دارد.</p>
+</div>
+
+<div class="box ex"><div class="bt">✏️ مثال ۳ ($\mathbb{Z}_p$ فقط زیرگروه بدیهی دارد)</div>
+<p>فرض کنید $p$ اول است. نشان می‌دهیم $(\mathbb{Z}_p,+)$ فقط زیرگروه‌های $0$ و $\mathbb{Z}_p$ را دارد.</p>
+<details class="proof" open><summary>اثبات</summary><div class="inner">
+<p>فرض کنیم $H\ne 0$ زیرگروهی از $\mathbb{Z}_p$ باشد. پس عضوی مثل $[a]\in H$ با $[a]\ne[0]$ هست. از $[a]\ne[0]$ داریم $a\not\equiv 0\pmod p$، یعنی $p\nmid a$، و چون $p$ اول است $(a,p)=1$. پس اعداد صحیح $r,s$ با $ra+sp=1$ وجود دارند.</p>
+<p>حال $[b]\in\mathbb{Z}_p$ دلخواه باشد. دو طرف را در $b$ ضرب می‌کنیم: $rba+sbp=b$، پس $rba\equiv b\pmod p$، یعنی $[b]=[rba]=rb\,[a]$ (یعنی $[a]$ را $rb$ بار با خودش جمع کرده‌ایم، یا اگر $rb$ منفی است قرینه‌اش را).</p>
+<p>چون $[a]\in H$ و $H$ زیرگروه است (نسبت به جمع و قرینه بسته است)، هر مضرب صحیح $[a]$ در $H$ است؛ پس $[b]\in H$. بنابراین $H=\mathbb{Z}_p$. <span class="qed">∎</span></p>
+</div></details>
+<p>شبکه‌ی زیرگروه‌های $\mathbb{Z}_p$ فقط دو گره دارد: $\mathbb{Z}_p$ در بالا و $0$ در پایین.</p>
+</div>
+</section>
+
+<!-- ============ 4 ============ -->
+<section id="s4"><h2><span class="num">۴</span> محک فشرده: آزمون یک‌خطی زیرگروه</h2>
+<p>چک کردن همه‌ی شرایط تعریف (بسته بودن، خنثی، وارون) خسته‌کننده است. کتاب همه را در <b>یک</b> شرط جمع می‌کند.</p>
+
+<div class="box thm"><div class="bt">🔷 گزاره‌ی ۱.۴ (محک فشرده)</div>
+<p>فرض کنید $G$ گروه و $H$ زیرمجموعه‌ی <b>ناتهی</b> $G$ باشد. اگر به‌ازای هر $a,b\in H$ داشته باشیم $ab^{-1}\in H$، آنگاه $H\le G$.</p>
+<details class="proof"><summary>اثبات</summary><div class="inner">
+<p><b>خنثی داخل است.</b> چون $H$ ناتهی است، عضوی مثل $a\in H$ برمی‌داریم. طبق فرض با $b=a$: $aa^{-1}=1\in H$.</p>
+<p><b>وارون‌ها داخل‌اند.</b> برای $b\in H$ دلخواه، فرض را روی جفت $(1,b)$ به کار می‌بریم (هر دو در $H$اند): $1\cdot b^{-1}=b^{-1}\in H$.</p>
+<p><b>بسته بودن.</b> برای $a,b\in H$ دیدیم $b^{-1}\in H$. فرض را روی جفت $(a,b^{-1})$ به کار می‌بریم: $a(b^{-1})^{-1}=ab\in H$. پس تحدید عمل $G$ به $H\times H$ تابعی از $H\times H$ به $H$ است، یعنی یک عمل دوتایی روی $H$.</p>
+<p><b>گروه بودن.</b> شرکت‌پذیری از $G$ به ارث می‌رسد؛ $1\in H$ و $a1=1a=a$ پس خنثی دارد؛ برای هر $a\in H$، $a^{-1}\in H$ و $aa^{-1}=a^{-1}a=1$. پس $H$ گروه است و $H\le G$. <span class="qed">∎</span></p>
+</div></details>
+</div>
+
+<h3>یعنی چه؟</h3>
+<p>$ab^{-1}$ را مثل «تفاضل» دو عضو ببین. محک می‌گوید: اگر «تفاضل» هر دو عضو داخل بماند، همه چیز درست است. چرا این یک شرط کافی است؟ چون با انتخاب زیرکانه‌ی $a$ و $b$ از آن، هم خنثی ($a=b$)، هم وارون ($a=1$) و هم بسته بودن (جایگذاری $b^{-1}$) بیرون می‌آید. عکس گزاره هم واضحاً درست است (در هر زیرگروه $ab^{-1}\in H$) ولی کاربرد ندارد.</p>
+
+<div class="box thm"><div class="bt">🔷 محک فشرده در نماد جمعی</div>
+<p>اگر $G$ گروه جمعی و $H$ زیرمجموعه‌ی ناتهی $G$ باشد و به‌ازای هر $a,b\in H$، $a-b\in H$، آنگاه $H\le G$.</p>
+</div>
+
+<div class="box ex"><div class="bt">✏️ مثال ۴ ($n\mathbb{Z}\le\mathbb{Z}$)</div>
+<p>برای عدد صحیح $n$ قرار دهید $n\mathbb{Z}=\{nk\mid k\in\mathbb{Z}\}$ (همه‌ی مضرب‌های $n$). $0=n\cdot0\in n\mathbb{Z}$ پس ناتهی است. برای $nk,nk'\in n\mathbb{Z}$:</p>
+$$nk-nk'=n(k-k')\in n\mathbb{Z}.$$
+<p>پس بنابر محک فشرده $n\mathbb{Z}\le\mathbb{Z}$. (در فصل بعد می‌بینیم که <b>هر</b> زیرگروه $\mathbb{Z}$ به این شکل است.)</p>
+</div>
+
+<div class="box ex"><div class="bt">✏️ مثال ۵ (دایره‌ی واحد)</div>
+<p>$T=\{z\in\mathbb{C}\mid |z|=1\}$. چون $|1|=1$، $T$ زیرمجموعه‌ی ناتهی $\mathbb{C}\setminus\{0\}$ است. برای $z,w\in T$:</p>
+$$|zw^{-1}|=\frac{|z|}{|w|}=\frac11=1,$$
+<p>پس $zw^{-1}\in T$ و بنابر محک فشرده $T\le\mathbb{C}\setminus\{0\}$ (با ضرب).</p>
+</div>
+
+<figure class="fig">
+<svg viewBox="0 0 360 220" width="100%" style="max-width:360px" role="img">
+  <defs><marker id="m3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--ink-3)"/></marker></defs>
+  <line x1="40" y1="110" x2="320" y2="110" stroke="var(--ink-3)" stroke-width="1.2" marker-end="url(#m3)"/>
+  <line x1="180" y1="205" x2="180" y2="12" stroke="var(--ink-3)" stroke-width="1.2" marker-end="url(#m3)"/>
+  <circle cx="180" cy="110" r="80" fill="none" stroke="var(--teal)" stroke-width="3"/>
+  <text x="270" y="40" font-size="14" fill="var(--teal)" font-weight="700">T</text>
+  <!-- z at 60deg, w at 20deg, z/w at 40deg -->
+  <circle cx="220" cy="40.7" r="5" fill="var(--accent)"/><text x="228" y="36" font-size="13" fill="var(--accent)">z</text>
+  <circle cx="255.2" cy="82.6" r="5" fill="var(--amber)"/><text x="264" y="80" font-size="13" fill="var(--amber)">w</text>
+  <circle cx="241.3" cy="58.6" r="5" fill="var(--rose)"/><text x="250" y="58" font-size="13" fill="var(--rose)">zw⁻¹</text>
+  <line x1="180" y1="110" x2="220" y2="40.7" stroke="var(--accent)" stroke-dasharray="4 3"/>
+  <line x1="180" y1="110" x2="255.2" y2="82.6" stroke="var(--amber)" stroke-dasharray="4 3"/>
+  <line x1="180" y1="110" x2="241.3" y2="58.6" stroke="var(--rose)" stroke-dasharray="4 3"/>
+  <circle cx="260" cy="110" r="4" fill="var(--ink)"/><text x="262" y="126" font-size="12" fill="var(--ink)">1</text>
+  <text x="80" y="196" font-size="12" fill="var(--ink-2)" text-anchor="middle">طول‌ها ضرب و تقسیم می‌شوند</text>
+</svg>
+<figcaption>روی دایره‌ی واحد همه‌ی اعداد طول ۱ دارند؛ تقسیم دو عدد روی دایره، طول $1/1=1$ دارد و روی دایره می‌ماند (زاویه‌ها از هم کم می‌شوند).</figcaption>
+</figure>
+
+<div class="box ex"><div class="bt">✏️ مثال ۶ (جایگشت‌هایی که $n$ را ثابت نگه می‌دارند)</div>
+<p>$H=\{\sigma\in S_n\mid \sigma(n)=n\}$. همانی $n$ را ثابت نگه می‌دارد، پس $H$ ناتهی است. برای $\sigma,\tau\in H$: $\sigma(n)=n$ و $\tau(n)=n$. از دومی (با اعمال $\tau^{-1}$ به دو طرف) $\tau^{-1}(n)=n$؛ پس</p>
+$$\sigma\tau^{-1}(n)=\sigma(\tau^{-1}(n))=\sigma(n)=n,$$
+<p>یعنی $\sigma\tau^{-1}\in H$ و بنابر محک فشرده $H\le S_n$.</p>
+<p><b>نکته‌ی جانبی:</b> برای $n\ge2$، $H\cong S_{n-1}$: کافی است از سطر آخر جایگشت (که $n\mapsto n$ است) صرف‌نظر کنیم. تابع</p>
+$$f:\begin{pmatrix}1&\cdots&n-1&n\\ i_1&\cdots&i_{n-1}&n\end{pmatrix}\longmapsto\begin{pmatrix}1&\cdots&n-1\\ i_1&\cdots&i_{n-1}\end{pmatrix}$$
+<p>یک یک‌ریختی است. به همین دلیل معمولاً می‌نویسیم $S_{n-1}\le S_n$: هر جایگشت از $\{1,\dots,n-1\}$ را جایگشتی از $\{1,\dots,n\}$ می‌بینیم که $n$ را ثابت نگه می‌دارد؛ درست مثل اینکه عدد حقیقی $x$ را همان $(x,0)$ در $\mathbb{C}$ می‌بینیم و می‌گوییم $\mathbb{R}\le\mathbb{C}$.</p>
+</div>
+
+<div class="box ex"><div class="bt">✏️ ترفند: اثبات گروه بودن با محک فشرده ($\mathrm{SL}_n(\mathbb{R})$)</div>
+<p>گاهی برای اینکه ثابت کنیم مجموعه‌ای با یک عمل <b>گروه</b> است، کافی است آن را زیرگروه یک گروه آشنا ببینیم. مثلاً</p>
+$$\mathrm{SL}_n(\mathbb{R})=\{A\in\mathrm{GL}_n(\mathbb{R})\mid \det A=1\}.$$
+<p>به‌جای چک کردن بسته بودن، شرکت‌پذیری، خنثی و وارون، می‌گوییم: $I\in\mathrm{SL}_n(\mathbb{R})$ پس ناتهی است، و برای $A,B\in\mathrm{SL}_n(\mathbb{R})$</p>
+$$\det(AB^{-1})=\det(A)\det(B^{-1})=\det(A)\det(B)^{-1}=1\cdot1=1.$$
+<p>پس $AB^{-1}\in\mathrm{SL}_n(\mathbb{R})$، و بنابر محک فشرده $\mathrm{SL}_n(\mathbb{R})\le\mathrm{GL}_n(\mathbb{R})$؛ بنابراین $\mathrm{SL}_n(\mathbb{R})$ با ضرب ماتریس‌ها خودش یک گروه است. این گروه را <b>گروه خطی خاص</b> می‌نامند.</p>
+</div>
+</section>
+
+<!-- ============ 5 ============ -->
+<section id="s5"><h2><span class="num">۵</span> محک فشرده‌ی متناهی: برای مجموعه‌های متناهی فقط بسته بودن کافی است</h2>
+<div class="box thm"><div class="bt">🔷 گزاره‌ی ۲.۴ (محک فشرده‌ی متناهی)</div>
+<p>فرض کنید $G$ گروه و $H$ زیرمجموعه‌ی <b>متناهی و ناتهی</b> $G$ باشد. اگر به‌ازای هر $a,b\in H$، $ab\in H$، آنگاه $H\le G$.</p>
+<details class="proof"><summary>اثبات</summary><div class="inner">
+<p>$H$ ناتهی است؛ عضوی مثل $r\in H$ برمی‌داریم و فهرست توان‌ها $r,r^2,r^3,\dots$ را نگاه می‌کنیم. طبق فرض (ضرب مکرر) همه‌ی این‌ها در $H$اند. چون $H$ متناهی است، این فهرست بی‌پایان نمی‌تواند همه متمایز باشد؛ پس $n&lt;m$ با $r^n=r^m$ وجود دارد. با ضرب در $r^{-n}$: $r^{m-n}=1$. چون $m-n&gt;0$، $r^{m-n}$ یکی از اعضای فهرست است، پس $1\in H$.</p>
+<p>حال $s\in H$ دلخواه. با همان استدلال $k&gt;0$ با $s^k=1$ وجود دارد. اگر $k=1$ آنگاه $s=1$ و $s^{-1}=1\in H$. اگر $k\ge2$، آنگاه $s\,s^{k-1}=s^{k-1}s=1$ پس $s^{-1}=s^{k-1}$ که حاصل‌ضرب اعضای $H$ و در نتیجه عضو $H$ است. پس هر عضو $H$ وارونش را در $H$ دارد.</p>
+<p>بالاخره برای $a,b\in H$: $b^{-1}\in H$ پس طبق فرض $ab^{-1}\in H$؛ و بنابر محک فشرده $H\le G$. <span class="qed">∎</span></p>
+</div></details>
+</div>
+
+<h3>یعنی چه؟</h3>
+<p>در یک مجموعه‌ی <b>متناهی</b>، اگر مدام در یک عضو ضرب کنی، دیر یا زود تکرار پیش می‌آید و تکرار یعنی «برگشتن به خانه» ($r^{m-n}=1$). پس خنثی و وارون رایگان به دست می‌آیند. مثل چرخیدن روی یک ساعت: با جلو رفتن مکرر، بالاخره به همان نقطه برمی‌گردی.</p>
+
+<figure class="fig">
+<div id="clk1" style="display:flex;justify-content:center"></div>
+<figcaption>در $\mathbb{Z}_{12}$ (جمعی) از $[3]$ شروع کن و پشت سر هم $[3]$ اضافه کن: $3,6,9,0,3,\dots$. تکرار ناگزیر است و صفر (خنثی) خودش ظاهر می‌شود. مجموعه‌ی $\{0,3,6,9\}$ با جمع بسته است، پس طبق محک متناهی زیرگروه است.</figcaption>
+</figure>
+
+<div class="box warn"><div class="bt">🚫 «متناهی» را جا نینداز!</div>
+<p>$\mathbb{N}=\{1,2,3,\dots\}$ در $(\mathbb{Z},+)$ با جمع بسته است و ناتهی است، ولی زیرگروه نیست (صفر ندارد). علت: $\mathbb{N}$ نامتناهی است؛ توان‌ها (مضرب‌ها) $1,2,3,\dots$ هیچ‌وقت تکرار نمی‌شوند. پس برای مجموعه‌های نامتناهی فقط محک فشرده‌ی اصلی ($ab^{-1}$) مجاز است.</p>
+</div>
+</section>
+
+<!-- ============ 6 ============ -->
+<section id="s6"><h2><span class="num">۶</span> اشتراک و اجتماع زیرگروه‌ها</h2>
+<p>دو زیرگروه داریم. آیا اجتماعشان زیرگروه است؟ اشتراکشان چطور؟</p>
+
+<div class="box ex"><div class="bt">✏️ اجتماع معمولاً زیرگروه نیست</div>
+<p>$2\mathbb{Z}$ و $3\mathbb{Z}$ هر دو زیرگروه $\mathbb{Z}$اند. ولی $2,3\in 2\mathbb{Z}\cup3\mathbb{Z}$ در حالی که $2+3=5\notin 2\mathbb{Z}\cup3\mathbb{Z}$ (۵ نه زوج است نه مضرب ۳). پس اجتماع با جمع بسته نیست.</p>
+</div>
+
+<figure class="fig">
+<svg viewBox="0 0 360 110" width="100%" style="max-width:360px" role="img">
+  <line x1="14" y1="56" x2="346" y2="56" stroke="var(--ink-3)" stroke-width="1.5"/>
+  <g font-size="12" text-anchor="middle" fill="var(--ink)">
+    <!-- x = 30 + 40*k for k=0..7 -->
+    <circle cx="30" cy="56" r="9" fill="var(--accent)"/><text x="30" y="88">0</text>
+    <circle cx="70" cy="56" r="7" fill="var(--paper)" stroke="var(--ink-3)"/><text x="70" y="88">1</text>
+    <circle cx="110" cy="56" r="9" fill="var(--teal)"/><text x="110" y="88">2</text>
+    <circle cx="150" cy="56" r="9" fill="var(--amber)"/><text x="150" y="88">3</text>
+    <circle cx="190" cy="56" r="9" fill="var(--teal)"/><text x="190" y="88">4</text>
+    <circle cx="230" cy="56" r="10" fill="var(--rose-soft)" stroke="var(--rose)" stroke-width="2.5"/><text x="230" y="88" fill="var(--rose)" font-weight="700">5</text>
+    <circle cx="270" cy="56" r="9" fill="var(--accent)"/><text x="270" y="88">6</text>
+    <circle cx="310" cy="56" r="7" fill="var(--paper)" stroke="var(--ink-3)"/><text x="310" y="88">7</text>
+  </g>
+  <path d="M110,40 Q170,4 230,40" fill="none" stroke="var(--rose)" stroke-width="2" stroke-dasharray="5 3"/>
+  <text x="170" y="18" font-size="12" text-anchor="middle" fill="var(--rose)">2 + 3 = 5 ؟</text>
+  <g font-size="11"><circle cx="20" cy="104" r="5" fill="var(--teal)"/><text x="30" y="108" fill="var(--ink-2)">2ℤ</text>
+  <circle cx="70" cy="104" r="5" fill="var(--amber)"/><text x="80" y="108" fill="var(--ink-2)">3ℤ</text>
+  <circle cx="120" cy="104" r="5" fill="var(--accent)"/><text x="130" y="108" fill="var(--ink-2)">هر دو</text></g>
+</svg>
+<figcaption>نقاط رنگی اعضای $2\mathbb{Z}\cup3\mathbb{Z}$اند. جمع ۲ (سبز‌آبی) و ۳ (کهربایی) به ۵ می‌رسد که بی‌رنگ است: اجتماع بسته نیست.</figcaption>
+</figure>
+
+<div class="box thm"><div class="bt">🔷 گزاره‌ی ۳.۴ (اشتراک زیرگروه‌ها)</div>
+<p>فرض کنید $G$ گروه و $\{H_i\}_{i\in\Lambda}$ خانواده‌ای ناتهی از زیرگروه‌های $G$ باشد. آنگاه $\displaystyle\bigcap_{i\in\Lambda}H_i\le G$.</p>
+<details class="proof"><summary>اثبات</summary><div class="inner">
+<p>برای هر $i\in\Lambda$، چون $H_i\le G$، داریم $1\in H_i$؛ پس $1\in\bigcap_{i}H_i$ و این اشتراک (که زیرمجموعه‌ی $G$ است) ناتهی است.</p>
+<p>فرض کنیم $a,b\in\bigcap_i H_i$ دلخواه باشند. پس برای <b>هر</b> $i\in\Lambda$، $a,b\in H_i$ و چون $H_i$ زیرگروه است، $ab^{-1}\in H_i$. این برای همه‌ی $i$ برقرار است، پس $ab^{-1}\in\bigcap_i H_i$. بنابر محک فشرده $\bigcap_i H_i\le G$. <span class="qed">∎</span></p>
+</div></details>
+</div>
+
+<figure class="fig">
+<svg viewBox="0 0 360 180" width="100%" style="max-width:360px" role="img">
+  <rect x="6" y="6" width="348" height="168" rx="22" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/>
+  <text x="24" y="30" font-size="15" fill="var(--accent)" font-weight="700">G</text>
+  <circle cx="145" cy="95" r="62" fill="var(--teal)" fill-opacity=".18" stroke="var(--teal)" stroke-width="2"/>
+  <circle cx="215" cy="95" r="62" fill="var(--amber)" fill-opacity=".18" stroke="var(--amber)" stroke-width="2"/>
+  <text x="100" y="60" font-size="15" fill="var(--teal)" font-weight="700">H</text>
+  <text x="255" y="60" font-size="15" fill="var(--amber)" font-weight="700">K</text>
+  <circle cx="180" cy="100" r="5" fill="var(--rose)"/><text x="180" y="122" font-size="13" text-anchor="middle" fill="var(--rose)">1</text>
+  <text x="180" y="80" font-size="12" text-anchor="middle" fill="var(--ink)">H∩K</text>
+  <text x="110" y="110" font-size="12" fill="var(--ink-2)">h</text><circle cx="120" cy="106" r="3" fill="var(--ink)"/>
+  <text x="248" y="110" font-size="12" fill="var(--ink-2)">k</text><circle cx="240" cy="106" r="3" fill="var(--ink)"/>
+</svg>
+<figcaption>اشتراک دو زیرگروه حتماً $1$ را دارد و «تفاضل» هر دو عضوش در هر دو دایره می‌ماند، پس زیرگروه است. ولی $hk$ برای $h\in H\setminus K$ و $k\in K\setminus H$ ممکن است از هر دو دایره بیرون بزند.</figcaption>
+</figure>
+
+<div class="box idea"><div class="bt">💡 پس اجتماع کی زیرگروه است؟</div>
+<p>جواب دقیق (مسئله‌ی ۱۰ کتاب، در بخش مسئله‌های حل‌شده): $H\cup K\le G$ اگر و فقط اگر یکی دیگری را در بر بگیرد. و برای یک «زنجیر» از زیرگروه‌ها، اجتماع زیرگروه است (مسئله‌ی ۱۲).</p>
+</div>
+</section>
+
+<!-- ============ 7 ============ -->
+<section id="s7"><h2><span class="num">۷</span> مرکزساز و مرکز</h2>
+<div class="box story"><div class="bt">📖 «کنار آمدن»</div>
+<p>در یک گروه ناآبلی، ترتیب مهم است: $ax$ لزوماً با $xa$ برابر نیست. حالا یک عضو $x$ را در نظر بگیر و بپرس: «چه کسانی با $x$ کنار می‌آیند، یعنی ترتیب‌شان با $x$ مهم نیست؟» مجموعه‌ی این‌ها مرکزساز $x$ است. و آن‌هایی که با <b>همه</b> کنار می‌آیند، «مرکز» گروه‌اند؛ مثل آدم‌های خوش‌اخلاقی که با هر کسی جابه‌جا شوند فرقی نمی‌کند.</p>
+</div>
+
+<div class="box def"><div class="bt">📘 تعریف (مرکزساز یک عضو)</div>
+<p>برای $x\in G$:</p>
+$$C_G(x)=\{a\in G\mid ax=xa\}$$
+<p>را <b>مرکزساز</b> $x$ در $G$ می‌نامند.</p>
+</div>
+
+<div class="box thm"><div class="bt">🔷 قضیه: $C_G(x)\le G$</div>
+<details class="proof"><summary>اثبات</summary><div class="inner">
+<p>$1x=x=x1$ پس $1\in C_G(x)$ و $C_G(x)$ ناتهی است. فرض کنیم $a,b\in C_G(x)$؛ پس $ax=xa$ و $bx=xb$.</p>
+<p>از تساوی دوم، با ضرب از چپ و راست در $b^{-1}$: $b^{-1}(bx)b^{-1}=b^{-1}(xb)b^{-1}$ یعنی $xb^{-1}=b^{-1}x$. حالا</p>
+$$(ab^{-1})x=a(b^{-1}x)=a(xb^{-1})=(ax)b^{-1}=(xa)b^{-1}=x(ab^{-1}).$$
+<p>پس $ab^{-1}\in C_G(x)$ و بنابر محک فشرده $C_G(x)\le G$. <span class="qed">∎</span></p>
+</div></details>
+</div>
+
+<div class="box def"><div class="bt">📘 تعریف (مرکزساز یک مجموعه، مرکز)</div>
+<p>برای زیرمجموعه‌ی ناتهی $X\subseteq G$:</p>
+$$C_G(X)=\{a\in G\mid ax=xa\ \text{for all}\ x\in X\}=\bigcap_{x\in X}C_G(x).$$
+<p>(یعنی $a$ با <b>همه‌ی</b> اعضای $X$ جابه‌جا شود.) چون اشتراکی از زیرگروه‌هاست، بنابر گزاره‌ی ۳.۴، $C_G(X)\le G$. (در متن کتاب زیر اشتراک به اشتباه $x\in G$ چاپ شده؛ درستش $x\in X$ است.)</p>
+<p><b>مرکز</b> $G$ همان مرکزساز کل $G$ است:</p>
+$$Z(G)=C_G(G)=\{a\in G\mid ax=xa\ \text{for all}\ x\in G\}\le G.$$
+<p>اگر $Z(G)=1$، گروه را <b>خالی از مرکز</b> (centerless) می‌گویند.</p>
+</div>
+
+<div class="box thm"><div class="bt">🔷 نکته: $G$ آبلی است $\iff$ $Z(G)=G$</div>
+<details class="proof"><summary>اثبات</summary><div class="inner">
+<p>اگر $G$ آبلی باشد، هر $a\in G$ با هر $x\in G$ جابه‌جا می‌شود، پس $a\in Z(G)$؛ یعنی $G\subseteq Z(G)\subseteq G$. برعکس، اگر $Z(G)=G$، هر $a\in G$ در مرکز است، پس با هر $x$ جابه‌جا می‌شود؛ یعنی $G$ آبلی است. <span class="qed">∎</span></p>
+</div></details>
+</div>
+
+<div class="box ex"><div class="bt">✏️ مثال‌ها</div>
+<ul>
+<li>در هر گروه $1\in Z(G)$ و $C_G(x)\ni x$ (هر عضو با خودش جابه‌جا می‌شود)؛ همچنین $C_G(1)=G$.</li>
+<li>$Z(Q_8)=\{1,-1\}$ و $C_{Q_8}(i)=\{\pm1,\pm i\}$.</li>
+<li>$Z(D_8)=\{R_0,R_\pi\}$: چرخش نیم‌دور با هر تقارن مربع جابه‌جا می‌شود.</li>
+<li>$Z(S_3)=1$: $S_3$ خالی از مرکز است.</li>
+</ul>
+<p>(اثبات کامل این‌ها در مسئله‌ی حل‌شده‌ی ۷.)</p>
+</div>
+
+<figure class="fig">
+<svg viewBox="0 0 360 230" width="100%" style="max-width:360px" role="img">
+  <defs><marker id="m4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--accent)"/></marker></defs>
+  <rect x="100" y="45" width="140" height="140" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2.5"/>
+  <line x1="78" y1="115" x2="262" y2="115" stroke="var(--teal)" stroke-width="2" stroke-dasharray="6 4"/>
+  <line x1="170" y1="22" x2="170" y2="208" stroke="var(--sky)" stroke-width="2" stroke-dasharray="6 4"/>
+  <line x1="84" y1="29" x2="256" y2="201" stroke="var(--rose)" stroke-width="2" stroke-dasharray="3 4"/>
+  <line x1="256" y1="29" x2="84" y2="201" stroke="var(--amber)" stroke-width="2" stroke-dasharray="3 4"/>
+  <g font-size="13" text-anchor="middle">
+    <circle cx="100" cy="45" r="13" fill="var(--paper)" stroke="var(--accent)" stroke-width="2"/><text x="100" y="50" fill="var(--ink)">1</text>
+    <circle cx="240" cy="45" r="13" fill="var(--paper)" stroke="var(--accent)" stroke-width="2"/><text x="240" y="50" fill="var(--ink)">2</text>
+    <circle cx="240" cy="185" r="13" fill="var(--paper)" stroke="var(--accent)" stroke-width="2"/><text x="240" y="190" fill="var(--ink)">3</text>
+    <circle cx="100" cy="185" r="13" fill="var(--paper)" stroke="var(--accent)" stroke-width="2"/><text x="100" y="190" fill="var(--ink)">4</text>
+  </g>
+  <g font-size="12">
+    <text x="268" y="119" fill="var(--teal)">ρx</text>
+    <text x="176" y="20" fill="var(--sky)">ρy</text>
+    <text x="262" y="214" fill="var(--rose)">ρ\</text>
+    <text x="60" y="214" fill="var(--amber)">ρ/</text>
+  </g>
+  <path d="M196,115 A26,26 0 1,1 170,89" fill="none" stroke="var(--accent)" stroke-width="2.2" marker-end="url(#m4)"/>
+  <text x="203" y="98" font-size="12" fill="var(--accent)">Rπ</text>
+</svg>
+<figcaption>مربع با رأس‌های ۱ تا ۴ (مطابق کتاب: $\rho_x$ رأس ۱ را با ۴ عوض می‌کند، $\rho_{\backslash}$ رأس‌های ۱ و ۳ را ثابت نگه می‌دارد). چرخش نیم‌دور $R_\pi$ «با همه کنار می‌آید»: نیم‌دور چرخاندن قبل یا بعد از هر قرینه‌سازی فرقی نمی‌کند؛ پس $R_\pi\in Z(D_8)$. اما $R_{\pi/2}\rho_x\ne\rho_x R_{\pi/2}$.</figcaption>
+</figure>
+
+<div class="box idea"><div class="bt">💡 ترفند جدول کیلی</div>
+<p>در جدول ضرب (جدول کیلی) $x$ با $y$ جابه‌جا می‌شود اگر و فقط اگر خانه‌ی (سطر $x$، ستون $y$) با خانه‌ی (سطر $y$، ستون $x$) برابر باشد. پس $C_G(x)$ یعنی ستون‌هایی که در آن‌ها «سطر $x$» با «ستون $x$» یکی است، و $Z(G)$ یعنی اعضایی که سطرشان دقیقاً با ستونشان یکی است. گروه آبلی یعنی جدول نسبت به قطر قرینه است.</p>
+</div>
+
+<div class="widget"><div class="wt">🔬 کاوشگر مرکزساز و مرکز</div>
+<div class="ctl"><label>گروه: <select id="czG"><option value="D8">D₈ (تقارن‌های مربع)</option><option value="Q8">Q₈</option><option value="S3">S₃</option><option value="V">V (کلاین)</option></select></label></div>
+<p style="margin:.2em 0">روی یک عضو بزن تا مرکزسازش رنگی شود:</p>
+<div id="czBtns" class="ctl"></div>
+<div id="czOut"></div>
+<div id="czTab"></div>
+</div>
+</section>
+
+<!-- ============ 8 ============ -->
+<section id="s8"><h2><span class="num">۸</span> زیرگروه تولیدشده توسط یک مجموعه</h2>
+<div class="box story"><div class="bt">📖 «کوچک‌ترین ظرف»</div>
+<p>چند عضو $X$ از گروه در دست داری و می‌خواهی کوچک‌ترین زیرگروهی را پیدا کنی که آن‌ها را در خود دارد. دو راه برای فکر کردن هست: (۱) «از بالا»: همه‌ی زیرگروه‌هایی که $X$ را دارند روی هم بگذار و اشتراک بگیر، مثل لایه‌های پیاز؛ (۲) «از پایین»: با اعضای $X$ و وارون‌هایشان هر حاصل‌ضربی که می‌شود بساز. گزاره‌ی ۴.۴ می‌گوید هر دو راه یک جواب می‌دهند.</p>
+</div>
+
+<figure class="fig">
+<svg viewBox="0 0 360 200" width="100%" style="max-width:360px" role="img">
+  <ellipse cx="180" cy="104" rx="170" ry="92" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+  <ellipse cx="168" cy="110" rx="128" ry="72" fill="var(--sky-soft)" stroke="var(--sky)" stroke-width="2"/>
+  <ellipse cx="196" cy="114" rx="122" ry="62" fill="none" stroke="var(--amber)" stroke-width="2" stroke-dasharray="6 4"/>
+  <ellipse cx="180" cy="116" rx="74" ry="44" fill="var(--teal-soft)" stroke="var(--teal)" stroke-width="2.5"/>
+  <text x="30" y="70" font-size="14" fill="var(--accent)" font-weight="700">G</text>
+  <text x="66" y="92" font-size="13" fill="var(--sky)">H₁</text>
+  <text x="300" y="100" font-size="13" fill="var(--amber)">H₂</text>
+  <text x="180" y="96" font-size="13" text-anchor="middle" fill="var(--teal)" font-weight="700">⟨X⟩</text>
+  <circle cx="160" cy="120" r="4.5" fill="var(--rose)"/><circle cx="190" cy="128" r="4.5" fill="var(--rose)"/><circle cx="208" cy="112" r="4.5" fill="var(--rose)"/>
+  <text x="180" y="150" font-size="12" text-anchor="middle" fill="var(--rose)">X</text>
+</svg>
+<figcaption>همه‌ی زیرگروه‌هایی که $X$ را دارند ($G$، $H_1$، $H_2$، …) ؛ اشتراکشان کوچک‌ترین آن‌ها، یعنی $\langle X\rangle$ است.</figcaption>
+</figure>
+
+<div class="box def"><div class="bt">📘 تعریف (زیرگروه تولیدشده)</div>
+<p>فرض کنید $X$ زیرمجموعه‌ی ناتهی گروه $G$ باشد. قرار می‌دهیم</p>
+$$\langle X\rangle=\bigcap_{X\subseteq H\le G}H,$$
+<p>یعنی اشتراک همه‌ی زیرگروه‌هایی از $G$ که $X$ را در بر دارند. $\langle X\rangle$ را <b>زیرگروه تولیدشده توسط $X$</b> می‌نامند. اگر $X=\{a_1,\dots,a_m\}$، به‌جای $\langle\{a_1,\dots,a_m\}\rangle$ می‌نویسیم $\langle a_1,\dots,a_m\rangle$.</p>
+</div>
+
+<div class="box thm"><div class="bt">🔷 قضیه: $\langle X\rangle$ کوچک‌ترین زیرگروه شامل $X$ است</div>
+<p>(الف) $\langle X\rangle\le G$؛ (ب) $X\subseteq\langle X\rangle$؛ (ج) اگر $X\subseteq K\le G$ آنگاه $\langle X\rangle\subseteq K$.</p>
+<details class="proof"><summary>اثبات</summary><div class="inner">
+<p>خانواده‌ی $\{H\}_{X\subseteq H\le G}$ ناتهی است، چون خود $G$ عضو آن است. پس بنابر گزاره‌ی ۳.۴ اشتراکش، یعنی $\langle X\rangle$، زیرگروه $G$ است: (الف).</p>
+<p>هر عضو خانواده شامل $X$ است، پس اشتراک هم شامل $X$ است: (ب).</p>
+<p>اگر $X\subseteq K\le G$، آنگاه $K$ خودش عضو خانواده است و اشتراک هر خانواده زیرمجموعه‌ی هر عضو آن است؛ پس $\langle X\rangle\subseteq K$: (ج). <span class="qed">∎</span></p>
+</div></details>
+</div>
+
+<div class="box thm"><div class="bt">🔷 گزاره‌ی ۴.۴ (اعضای $\langle X\rangle$)</div>
+<p>اعضای $\langle X\rangle$ دقیقاً همه‌ی حاصل‌ضرب‌های متناهی از اعضای $X$ با توان‌های صحیح‌اند:</p>
+$$\langle X\rangle=\{x_1^{n_1}x_2^{n_2}\cdots x_k^{n_k}\mid k\ge1,\ x_i\in X,\ n_i\in\mathbb{Z}\}.$$
+<p>(تکرار مجاز است: $x_i$ها لازم نیست متمایز باشند.)</p>
+<details class="proof"><summary>اثبات</summary><div class="inner">
+<p>طرف راست را $H$ بنامیم. نشان می‌دهیم $H$ کوچک‌ترین زیرگروه شامل $X$ است.</p>
+<p><b>(۱) $H\le G$.</b> چون $X$ ناتهی است، $x\in X$ هست و $x=x^1\in H$؛ پس $H$ ناتهی است. اگر $a,b\in H$، آنگاه $a=x_1^{n_1}\cdots x_k^{n_k}$ و $b=y_1^{m_1}\cdots y_l^{m_l}$ با $x_i,y_j\in X$ و $n_i,m_j\in\mathbb{Z}$. با قاعده‌ی وارون حاصل‌ضرب $(uv)^{-1}=v^{-1}u^{-1}$:</p>
+$$ab^{-1}=x_1^{n_1}\cdots x_k^{n_k}\,y_l^{-m_l}\cdots y_1^{-m_1},$$
+<p>که باز حاصل‌ضربی متناهی از اعضای $X$ با توان‌های صحیح است؛ پس $ab^{-1}\in H$ و بنابر محک فشرده $H\le G$.</p>
+<p><b>(۲) $X\subseteq H$.</b> هر $x\in X$ برابر $x^1\in H$ است.</p>
+<p><b>(۳) کوچک‌ترین بودن.</b> اگر $X\subseteq K\le G$ و $a=x_1^{n_1}\cdots x_k^{n_k}\in H$، آنگاه $x_i\in K$؛ چون $K$ زیرگروه است، نسبت به وارون و ضرب بسته است، پس $x_i^{n_i}\in K$ و حاصل‌ضربشان $a\in K$. پس $H\subseteq K$.</p>
+<p>حالا $\langle X\rangle\le G$ و شامل $X$ است، پس بنابر (۳) $H\subseteq\langle X\rangle$. از طرف دیگر $H\le G$ و شامل $X$ است، پس بنابر قسمت (ج) قضیه‌ی قبل $\langle X\rangle\subseteq H$. در نتیجه $\langle X\rangle=H$. <span class="qed">∎</span></p>
+</div></details>
+</div>
+
+<h3>حالت‌های خاص مهم</h3>
+<ul>
+<li><b>یک مولد:</b> $\langle a\rangle=\{a^n\mid n\in\mathbb{Z}\}$ (همه‌ی توان‌های $a$؛ چون $a^{n_1}\cdots a^{n_k}=a^{n_1+\dots+n_k}$).</li>
+<li><b>دو مولد:</b> $\langle a,b\rangle=\{x_1^{n_1}\cdots x_k^{n_k}\mid x_i\in\{a,b\}\}$. <b>نمی‌توانیم</b> بنویسیم $\{a^nb^m\}$؛ مثلاً $a^2b^3aba^2$ عضو چپ است ولی (در گروه ناآبلی) لزوماً به شکل $a^nb^m$ نیست.</li>
+<li><b>اگر $ab=ba$:</b> آنگاه $\langle a,b\rangle=\{a^nb^m\mid n,m\in\mathbb{Z}\}$؛ و کلی‌تر اگر $a_1,\dots,a_m$ دوبه‌دو جابه‌جا شوند، $\langle a_1,\dots,a_m\rangle=\{a_1^{n_1}\cdots a_m^{n_m}\mid n_i\in\mathbb{Z}\}$ (توان‌های هر حرف را کنار هم جمع می‌کنیم).</li>
+</ul>
+
+<div class="box thm"><div class="bt">🔷 گزاره‌ی ۴.۴ در نماد جمعی</div>
+$$\langle X\rangle=\{n_1x_1+\cdots+n_kx_k\mid k\ge1,\ x_i\in X,\ n_i\in\mathbb{Z}\}$$
+<p>یعنی همه‌ی «ترکیب‌های خطی با ضرایب صحیح» از اعضای $X$.</p>
+</div>
+
+<div class="box ex"><div class="bt">✏️ مثال ۷ (یک گالری از زیرگروه‌های تولیدشده)</div>
+<p><b>در $\mathbb{Z}$:</b> $\langle1\rangle=\mathbb{Z}$، $\langle2\rangle=2\mathbb{Z}$، $\langle3\rangle=3\mathbb{Z}$، و</p>
+$$\langle2,3\rangle=\{2n+3m\mid n,m\in\mathbb{Z}\}=\mathbb{Z}\quad(\text{since }1=2\cdot(-1)+3\cdot1).$$
+<p><b>در $(\mathbb{Q},+)$:</b></p>
+$$\Big\langle\tfrac12,\tfrac13\Big\rangle=\Big\{\tfrac n2+\tfrac m3\Big\}=\Big\{\tfrac{3n+2m}{6}\Big\}=\Big\{\tfrac k6\mid k\in\mathbb{Z}\Big\}=\Big\langle\tfrac16\Big\rangle,$$
+<p>چون $3n+2m$ هر عدد صحیح $k$ را می‌سازد ($n=k,\ m=-k$).</p>
+<p><b>در $(\mathbb{Q}\setminus\{0\},\cdot)$:</b> چون ضرب جابه‌جایی است،</p>
+$$\Big\langle\tfrac12,\tfrac13\Big\rangle=\Big\{\big(\tfrac12\big)^n\big(\tfrac13\big)^m\Big\}=\{2^{-n}3^{-m}\mid n,m\in\mathbb{Z}\}=\langle2,3\rangle.$$
+<p><b>در گروه کلاین $V=\{1,a,b,c\}$:</b> $\langle a\rangle=\{1,a\}$، $\langle b\rangle=\{1,b\}$، $\langle c\rangle=\{1,c\}$ و $\langle a,b\rangle=\langle a,c\rangle=\langle b,c\rangle=V$.</p>
+<p><b>در $Q_8$:</b> $\langle i\rangle=\{\pm1,\pm i\}$، $\langle j\rangle=\{\pm1,\pm j\}$، $\langle k\rangle=\{\pm1,\pm k\}$ و $\langle i,j\rangle=\langle i,k\rangle=\langle j,k\rangle=Q_8$.</p>
+<p><b>در $D_8$:</b> $\langle R_{\pi/2}\rangle=\{R_0,R_{\pi/2},R_\pi,R_{3\pi/2}\}$، $\langle R_\pi\rangle=\{R_0,R_\pi\}$، $\langle\rho_x\rangle=\{R_0,\rho_x\}$.</p>
+<p><b>در $\mathbb{Z}_n$:</b> $\langle[1]\rangle=\{k[1]\mid k\in\mathbb{Z}\}=\{[k]\mid k\in\mathbb{Z}\}=\mathbb{Z}_n$.</p>
+</div>
+
+<div class="widget"><div class="wt">🔬 سازنده‌ی $\langle X\rangle$: چند عضو انتخاب کن و ببین چه زیرگروهی می‌سازند</div>
+<div class="ctl"><label>گروه: <select id="gnG"><option value="Zn">ℤₙ (جمعی)</option><option value="Un">U(ℤₙ) (ضربی)</option><option value="D8">D₈</option><option value="Q8">Q₈</option><option value="S3">S₃</option><option value="V">V</option></select></label>
+<label id="gnNL">n = <input id="gnN" type="number" min="2" max="30" value="12"></label></div>
+<div id="gnBtns" class="ctl"></div>
+<div id="gnOut"></div>
+<p class="hint">روش کار: از $X$ شروع می‌کنیم و هر بار حاصل‌ضرب اعضای به‌دست‌آمده در اعضای $X$ را اضافه می‌کنیم تا چیز تازه‌ای پیدا نشود. چون گروه متناهی است، طبق محک فشرده‌ی متناهی همین بسته بودن نسبت به ضرب کافی است و وارون‌ها خودشان ظاهر می‌شوند.</p>
+</div>
+</section>
+
+<!-- ============ 9 ============ -->
+<section id="s9"><h2><span class="num">۹</span> مجموعه‌ی مولد، گروه متناهی‌مولد و گروه دوری</h2>
+<div class="box def"><div class="bt">📘 تعریف</div>
+<p>فرض کنید $G$ گروه باشد.</p>
+<ul>
+<li>زیرمجموعه‌ی ناتهی $X$ از $G$ را یک <b>مجموعه‌ی مولد</b> $G$ می‌نامند هرگاه $G=\langle X\rangle$.</li>
+<li>اگر $G$ یک مجموعه‌ی مولد متناهی داشته باشد، یعنی $G=\langle a_1,\dots,a_n\rangle$ برای اعضایی از $G$، آن را <b>متناهی‌مولد</b> می‌نامند.</li>
+<li>اگر $G$ یک مجموعه‌ی مولد تک‌عضوی داشته باشد، یعنی $G=\langle a\rangle$ برای عضوی $a\in G$، آن را <b>دوری</b> می‌نامند.</li>
+</ul>
+</div>
+
+<div class="box ex"><div class="bt">✏️ مثال‌ها</div>
+<ul>
+<li>$\mathbb{Z}=\langle1\rangle$ و $\mathbb{Z}_n=\langle[1]\rangle$ دوری‌اند (مثال ۷).</li>
+<li>زیرگروه $\langle\tfrac12,\tfrac13\rangle$ از $\mathbb{Q}$ دوری است، چون برابر $\langle\tfrac16\rangle$ است. (در فصل بعد: هر زیرگروه متناهی‌مولد $\mathbb{Q}$ دوری است.)</li>
+<li>هر گروه $G$ مولد خودش است: $G=\langle G\rangle$. پس <b>هر گروه متناهی، متناهی‌مولد است</b>.</li>
+<li>$V$، $Q_8$ و $D_8$ متناهی‌مولدند ولی دوری نیستند (هیچ تک‌عضوی کل گروه را نمی‌سازد؛ مثلاً در $V$ هر $\langle x\rangle$ حداکثر دو عضو دارد).</li>
+</ul>
+</div>
+
+<div class="box thm"><div class="bt">🔷 قضیه: $(\mathbb{Q},+)$ متناهی‌مولد نیست</div>
+<details class="proof"><summary>اثبات (به همراه جواب «چرا؟» کتاب)</summary><div class="inner">
+<p>برهان خلف. فرض کنیم $\mathbb{Q}=\langle \frac{a_1}{b_1},\dots,\frac{a_k}{b_k}\rangle$ که در آن $a_i,b_i\in\mathbb{Z}$ و (با جابه‌جا کردن علامت) $b_i&gt;0$. بنابر نسخه‌ی جمعی گزاره‌ی ۴.۴</p>
+$$\mathbb{Q}=\Big\{n_1\frac{a_1}{b_1}+\cdots+n_k\frac{a_k}{b_k}\ \Big|\ n_i\in\mathbb{Z}\Big\}.$$
+<p>با مخرج مشترک گرفتن، هر عضو طرف راست به شکل $\dfrac{m}{b_1b_2\cdots b_k}$ با $m\in\mathbb{Z}$ است. حالا عدد اول $p$ را بزرگ‌تر از $b_1\cdots b_k$ بگیر (اعداد اول بی‌نهایت‌اند). $\frac1p\in\mathbb{Q}$ پس باید $m$ ای باشد که</p>
+$$\frac1p=\frac{m}{b_1\cdots b_k}\ \Longrightarrow\ b_1\cdots b_k=pm.$$
+<p>چون $b_1\cdots b_k&gt;0$ پس $m\ge1$ و در نتیجه $b_1\cdots b_k\ge p$؛ که با $p&gt;b_1\cdots b_k$ تناقض دارد. پس $\mathbb{Q}$ متناهی‌مولد نیست. <span class="qed">∎</span></p>
+</div></details>
+</div>
+
+<div class="box idea"><div class="bt">💡 تصویر بزرگ</div>
+<p>گروه‌ها از نظر «تعداد مولد لازم»: دوری (یک مولد) ⊂ متناهی‌مولد (چند مولد) ⊂ همه‌ی گروه‌ها. گروه‌های متناهی همه متناهی‌مولدند؛ گروه نامتناهی ممکن است متناهی‌مولد باشد ($\mathbb{Z}$، که حتی دوری است) یا نباشد ($\mathbb{Q}$). در فصل بعد گروه‌های دوری را کامل بررسی می‌کنیم.</p>
+</div>
+</section>
+
+<!-- ============ 10 ============ -->
+<section id="s10"><h2><span class="num">۱۰</span> جعبه‌ابزار اثبات</h2>
+
+<div class="box tech"><div class="bt">🧰 دستور ۱: ثابت کن $H\le G$ (محک فشرده)</div>
+<ol>
+<li><b>زیرمجموعه بودن:</b> نشان بده هر عضو $H$ در $G$ است (اغلب واضح است؛ مثلاً $\det\ne0$ برای ماتریس‌ها).</li>
+<li><b>ناتهی:</b> یک عضو مشخص پیدا کن؛ معمولاً $1\in H$ (یا $0$، یا $I$).</li>
+<li><b>شرط:</b> «فرض کنیم $a,b\in H$ دلخواه باشند…» تعریف $H$ را برای $a$ و $b$ بنویس، سپس نشان بده $ab^{-1}$ همان خاصیت را دارد.</li>
+<li><b>نتیجه:</b> «پس $ab^{-1}\in H$ و بنابر محک فشرده $H\le G$.»</li>
+</ol>
+<p><b>جمله‌ی آغاز آماده:</b> «واضح است که $H\subseteq G$. چون … ، داریم $1\in H$ و لذا $H$ ناتهی است. فرض کنیم $a,b\in H$ دلخواه باشند. پس … و … . در نتیجه …، یعنی $ab^{-1}\in H$. بنابر محک فشرده $H\le G$.»</p>
+</div>
+
+<div class="box tech"><div class="bt">🧰 دستور ۲: $H$ متناهی است؟ فقط بسته بودن ضرب</div>
+<p>اگر $H$ متناهی است (مثلاً زیرمجموعه‌ی یک گروه متناهی)، کافی است: ناتهی بودن + «برای هر $a,b\in H$، $ab\in H$». حتماً بنویس «چون $H$ متناهی است، بنابر محک فشرده‌ی متناهی…». برای مجموعه‌ی نامتناهی این دستور را استفاده نکن.</p>
+</div>
+
+<div class="box tech"><div class="bt">🧰 دستور ۳: ثابت کن $H$ زیرگروه <b>نیست</b></div>
+<p>کافی است <b>یک</b> نقض پیدا کنی، به ترتیب از ساده‌ترین:</p>
+<ol>
+<li>$1\notin H$؟ (سریع‌ترین راه)</li>
+<li>عضوی که وارونش در $H$ نیست؟</li>
+<li>دو عضو $a,b\in H$ با $ab\notin H$؟ (با اعداد مشخص بنویس.)</li>
+</ol>
+<p><b>جمله‌ی آماده:</b> «$H$ زیرگروه نیست، زیرا $a=\dots$ و $b=\dots$ در $H$اند ولی $ab=\dots\notin H$.»</p>
+</div>
+
+<div class="box tech"><div class="bt">🧰 دستور ۴: مجموعه را به‌شکل چیز آشنا بنویس</div>
+<p>اگر بتوانی $H$ را به‌صورت اشتراک چند زیرگروه، یا مرکزساز یک عضو ($C_G(c)$)، یا $\langle X\rangle$ بنویسی، زیرگروه بودنش رایگان است. مثال: $\{x\mid axb=bxa\}=C_G(a^{-1}b)$ وقتی $ab=ba$ (مسئله‌ی ۲).</p>
+</div>
+
+<div class="box tech"><div class="bt">🧰 دستور ۵: ثابت کن $\langle X\rangle=K$</div>
+<ol>
+<li>$\langle X\rangle\subseteq K$: نشان بده $K\le G$ و $X\subseteq K$ (آنگاه از کوچک‌ترین بودن).</li>
+<li>$K\subseteq\langle X\rangle$: نشان بده هر عضو $K$ حاصل‌ضربی از اعضای $X$ و وارون‌هایشان است.</li>
+</ol>
+</div>
+
+<div class="box tech"><div class="bt">🧰 دستور ۶: اجتماع و اشتراک</div>
+<ul>
+<li>اشتراک: همیشه زیرگروه (گزاره‌ی ۳.۴).</li>
+<li>اجتماع: برای رد کردن، $h\in H\setminus K$ و $k\in K\setminus H$ بگیر و نشان بده $hk$ در هیچ‌کدام نیست ($hk\in H\Rightarrow k=h^{-1}(hk)\in H$).</li>
+</ul>
+</div>
+
+<div class="box tech"><div class="bt">🧰 دستور ۷: آبلی بودن $\langle X\rangle$</div>
+<p><b>لم:</b> اگر اعضای $X$ دوبه‌دو جابه‌جا شوند، $\langle X\rangle$ آبلی است. <b>اثبات دو خطی:</b> $X\subseteq C_G(X)$ و $C_G(X)\le G$، پس $\langle X\rangle\subseteq C_G(X)$: هر $g\in\langle X\rangle$ با همه‌ی $X$ جابه‌جا می‌شود، پس $X\subseteq C_G(g)$ و لذا $\langle X\rangle\subseteq C_G(g)$؛ یعنی هر دو عضو $\langle X\rangle$ جابه‌جا می‌شوند.</p>
+</div>
+</section>
+
+<!-- ============ 11 ============ -->
+<section id="s11"><h2><span class="num">۱۱</span> مسئله‌های حل‌شده</h2>
+
+<div class="problem"><div class="pt">مسئله ۱ <span class="lvl">ساده</span> <span class="tag">مسئله‌ی ۴ کتاب</span></div>
+<p>ثابت کنید $H=\left\{\begin{pmatrix}a&b\\0&a\end{pmatrix}\ \middle|\ a,b\in\mathbb{R},\ a\ne0\right\}$ زیرگروهی از $\mathrm{GL}_2(\mathbb{R})$ است.</p>
+<p class="hint">💡 ایده: محک فشرده. وارون ماتریس بالامثلثی را صریح حساب کن.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step"><b>زیرمجموعه بودن:</b> برای $A=\begin{pmatrix}a&b\\0&a\end{pmatrix}\in H$، $\det A=a^2\ne0$ چون $a\ne0$؛ پس $A\in\mathrm{GL}_2(\mathbb{R})$ و $H\subseteq\mathrm{GL}_2(\mathbb{R})$.</div>
+<div class="step"><b>ناتهی:</b> با $a=1,b=0$: $I\in H$.</div>
+<div class="step"><b>وارون:</b> فرض کنیم $A=\begin{pmatrix}a&b\\0&a\end{pmatrix}$ و $B=\begin{pmatrix}c&d\\0&c\end{pmatrix}$ در $H$ باشند ($a,c\ne0$). داریم $B^{-1}=\dfrac{1}{c^2}\begin{pmatrix}c&-d\\0&c\end{pmatrix}=\begin{pmatrix}\frac1c&-\frac{d}{c^2}\\0&\frac1c\end{pmatrix}$.</div>
+<div class="step"><b>ضرب:</b> $AB^{-1}=\begin{pmatrix}a&b\\0&a\end{pmatrix}\begin{pmatrix}\frac1c&-\frac{d}{c^2}\\0&\frac1c\end{pmatrix}=\begin{pmatrix}\frac ac&\frac{bc-ad}{c^2}\\0&\frac ac\end{pmatrix}$.</div>
+<div class="step"><b>نتیجه:</b> دو درایه‌ی قطری برابر $\frac ac\ne0$ و درایه‌ی پایین‌چپ صفر است؛ پس $AB^{-1}\in H$ و بنابر محک فشرده $H\le\mathrm{GL}_2(\mathbb{R})$. ∎</div>
+</div></div></details>
+</div>
+
+<div class="problem"><div class="pt">مسئله ۲ <span class="lvl mid">متوسط</span> <span class="tag">مسئله‌ی ۶ کتاب</span></div>
+<p>فرض کنید $G$ گروه و $a,b\in G$ با $ab=ba$. ثابت کنید $H=\{x\in G\mid axb=bxa\}$ زیرگروه $G$ است.</p>
+<p class="hint">💡 ایده: شرط $axb=bxa$ را «باز کن» تا به $x$ جابه‌جا با یک عضو ثابت برسی؛ یعنی $H$ یک مرکزساز است.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step">قرار دهید $c=a^{-1}b$. ابتدا از $ab=ba$ نتیجه می‌گیریم $ab^{-1}=b^{-1}a$: دو طرف $ab=ba$ را از چپ و راست در $b^{-1}$ ضرب کن: $b^{-1}(ab)b^{-1}=b^{-1}(ba)b^{-1}$ یعنی $b^{-1}a=ab^{-1}$. پس $c^{-1}=b^{-1}a=ab^{-1}$.</div>
+<div class="step">برای هر $x\in G$:
+$$axb=bxa\iff xb=a^{-1}bxa\iff x=a^{-1}bxab^{-1}=cxc^{-1}\iff xc=cx.$$
+(در هر گام دو طرف را از چپ یا راست در یک عضو وارون‌پذیر ضرب کرده‌ایم، پس هم‌ارزی برقرار است.)</div>
+<div class="step">پس $H=\{x\in G\mid xc=cx\}=C_G(c)=C_G(a^{-1}b)$.</div>
+<div class="step">مرکزساز هر عضو زیرگروه است، پس $H\le G$. ∎</div>
+<div class="step"><b>راه مستقیم (اگر نخواهی از مرکزساز استفاده کنی):</b> $1\in H$ چون $a1b=ab=ba=b1a$. برای $x,y\in H$، طبق گام ۲، $x$ و $y$ با $c$ جابه‌جا می‌شوند؛ پس $y^{-1}c=cy^{-1}$ و $(xy^{-1})c=x c y^{-1}=c(xy^{-1})$؛ دوباره طبق گام ۲، $xy^{-1}\in H$. بنابر محک فشرده $H\le G$.</div>
+</div></div></details>
+</div>
+
+<div class="problem"><div class="pt">مسئله ۳ <span class="lvl mid">متوسط</span> <span class="tag">مسئله‌ی ۷ کتاب</span></div>
+<p>فرض کنید $G$ گروه آبلی و $n\in\mathbb{Z}$. ثابت کنید $H=\{x\in G\mid x^n=1\}$ و $K=\{x^n\mid x\in G\}$ زیرگروه‌های $G$اند. آیا شرط آبلی بودن را می‌توان حذف کرد؟</p>
+<p class="hint">💡 ایده: در گروه آبلی $(xy)^n=x^ny^n$. برای قسمت دوم در $S_3$ دنبال نقض بگرد.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step"><b>ابزار:</b> در گروه آبلی برای هر $x,y$ و $n\in\mathbb{Z}$: $(xy^{-1})^n=x^n(y^{-1})^n=x^n(y^n)^{-1}$ (با جابه‌جا کردن عامل‌ها).</div>
+<div class="step"><b>$H$:</b> $1^n=1$ پس $1\in H$. اگر $x,y\in H$ آنگاه $(xy^{-1})^n=x^n(y^n)^{-1}=1\cdot1^{-1}=1$؛ پس $xy^{-1}\in H$ و $H\le G$.</div>
+<div class="step"><b>$K$:</b> $1=1^n\in K$. اگر $u=x^n$ و $v=y^n$ در $K$ باشند، $uv^{-1}=x^n(y^n)^{-1}=(xy^{-1})^n\in K$. پس $K\le G$.</div>
+<div class="step"><b>حذف شرط آبلی؟ نه.</b> در $S_3$ نام‌ها را چنین می‌گذاریم: $\varepsilon$ همانی، $\sigma=\begin{pmatrix}1&2&3\\2&3&1\end{pmatrix}$، $\sigma^2=\begin{pmatrix}1&2&3\\3&1&2\end{pmatrix}$، و $\tau_1=\begin{pmatrix}1&2&3\\1&3&2\end{pmatrix}$، $\tau_2=\begin{pmatrix}1&2&3\\3&2&1\end{pmatrix}$، $\tau_3=\begin{pmatrix}1&2&3\\2&1&3\end{pmatrix}$ ($\tau_i$ عدد $i$ را ثابت نگه می‌دارد).</div>
+<div class="step"><b>نقض برای $H$ با $n=2$:</b> $H=\{x\mid x^2=\varepsilon\}=\{\varepsilon,\tau_1,\tau_2,\tau_3\}$ (چون $\sigma^2\ne\varepsilon$ و $(\sigma^2)^2=\sigma\ne\varepsilon$). ولی $\tau_3\tau_2$: $1\overset{\tau_2}{\mapsto}3\overset{\tau_3}{\mapsto}3$، $2\mapsto2\mapsto1$، $3\mapsto1\mapsto2$؛ یعنی $\tau_3\tau_2=\sigma^2\notin H$. پس $H$ زیرگروه نیست.</div>
+<div class="step"><b>نقض برای $K$ با $n=3$:</b> $\varepsilon^3=\varepsilon$، $\sigma^3=(\sigma^2)^3=\varepsilon$ و $\tau_i^3=\tau_i^2\tau_i=\tau_i$. پس $K=\{x^3\}=\{\varepsilon,\tau_1,\tau_2,\tau_3\}$ که همان مجموعه‌ی قبلی است و زیرگروه نیست. پس شرط آبلی بودن را نمی‌توان حذف کرد. ∎</div>
+</div></div></details>
+</div>
+
+<div class="problem"><div class="pt">مسئله ۴ <span class="lvl mid">متوسط</span> <span class="tag">مسئله‌ی ۱۰ کتاب</span> <span class="tag exam">پرتکرار امتحانی</span></div>
+<p>فرض کنید $H,K\le G$. ثابت کنید $H\cup K\le G$ اگر و فقط اگر $H\subseteq K$ یا $K\subseteq H$.</p>
+<p class="hint">💡 ایده: جهت «اگر» واضح است. برای «فقط اگر» برهان خلف: یک عضو از هر طرف که در دیگری نیست بگیر و حاصل‌ضربشان را نگاه کن.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step"><b>(⇐)</b> اگر $H\subseteq K$ آنگاه $H\cup K=K\le G$؛ اگر $K\subseteq H$ آنگاه $H\cup K=H\le G$.</div>
+<div class="step"><b>(⇒)</b> فرض کنیم $H\cup K\le G$ و به برهان خلف فرض کنیم $H\not\subseteq K$ و $K\not\subseteq H$. پس $h\in H$ با $h\notin K$ و $k\in K$ با $k\notin H$ وجود دارند.</div>
+<div class="step">$h,k\in H\cup K$ و $H\cup K$ زیرگروه است، پس $hk\in H\cup K$؛ یعنی $hk\in H$ یا $hk\in K$.</div>
+<div class="step">اگر $hk\in H$: چون $h^{-1}\in H$، $k=h^{-1}(hk)\in H$؛ تناقض با $k\notin H$.</div>
+<div class="step">اگر $hk\in K$: چون $k^{-1}\in K$، $h=(hk)k^{-1}\in K$؛ تناقض با $h\notin K$.</div>
+<div class="step">هر دو حالت به تناقض رسید؛ پس $H\subseteq K$ یا $K\subseteq H$. ∎</div>
+</div></div></details>
+</div>
+
+<div class="problem"><div class="pt">مسئله ۵ <span class="lvl hard">سخت</span> <span class="tag">مسئله‌ی ۱۱ کتاب</span></div>
+<p>آیا یک گروه می‌تواند اجتماع دو زیرگروه سره‌ی خودش باشد؟ آیا گروهی هست که اجتماع سه زیرگروه سره‌ی خودش باشد؟</p>
+<p class="hint">💡 ایده: از مسئله‌ی ۴ استفاده کن. برای سه زیرگروه به $V$ یا $Q_8$ نگاه کن.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step"><b>دو زیرگروه: هرگز.</b> فرض کنیم $G=H\cup K$ با $H,K\lneq G$. چون $G\le G$، $H\cup K$ زیرگروه است؛ پس بنابر مسئله‌ی ۴، $H\subseteq K$ یا $K\subseteq H$.</div>
+<div class="step">اگر $H\subseteq K$ آنگاه $G=H\cup K=K$، که با سره بودن $K$ تناقض دارد. اگر $K\subseteq H$، به همین ترتیب $G=H$؛ تناقض. پس هیچ گروهی اجتماع دو زیرگروه سره‌اش نیست.</div>
+<div class="step"><b>سه زیرگروه: بله.</b> در گروه کلاین $V=\{1,a,b,c\}$ (با $a^2=b^2=c^2=1$ و $ab=c$، $bc=a$، $ca=b$) سه زیرگروه سره‌ی $\langle a\rangle=\{1,a\}$، $\langle b\rangle=\{1,b\}$، $\langle c\rangle=\{1,c\}$ داریم و</div>
+<div class="step">$$\langle a\rangle\cup\langle b\rangle\cup\langle c\rangle=\{1,a,b,c\}=V.$$
+مثال دیگر: $Q_8=\langle i\rangle\cup\langle j\rangle\cup\langle k\rangle$، چون این سه زیرگروه با هم همه‌ی $\pm1,\pm i,\pm j,\pm k$ را می‌پوشانند. ∎</div>
+</div></div></details>
+</div>
+
+<div class="problem"><div class="pt">مسئله ۶ <span class="lvl">ساده</span> <span class="tag">مسئله‌ی ۳ کتاب</span></div>
+<p>$n$ عدد طبیعی و $k$ مقسوم‌علیه مثبت $n$ است. ثابت کنید $H=\{[a]\in U(\mathbb{Z}_n)\mid a\equiv1\pmod k\}$ زیرگروه $U(\mathbb{Z}_n)$ است.</p>
+<p class="hint">💡 ایده: $U(\mathbb{Z}_n)$ متناهی است، پس محک فشرده‌ی متناهی کافی است. فقط مراقب «خوش‌تعریفی» باش.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step"><b>خوش‌تعریفی:</b> شرط به نماینده بستگی ندارد: اگر $[a]=[a']$ آنگاه $n\mid a-a'$ و چون $k\mid n$، $k\mid a-a'$؛ پس $a\equiv1\pmod k\iff a'\equiv1\pmod k$.</div>
+<div class="step"><b>ناتهی:</b> $[1]\in U(\mathbb{Z}_n)$ و $1\equiv1\pmod k$؛ پس $[1]\in H$.</div>
+<div class="step"><b>بسته بودن:</b> اگر $[a],[b]\in H$ آنگاه $[a][b]=[ab]\in U(\mathbb{Z}_n)$ (چون $U(\mathbb{Z}_n)$ گروه است) و $ab\equiv1\cdot1=1\pmod k$؛ پس $[a][b]\in H$.</div>
+<div class="step"><b>نتیجه:</b> $H$ زیرمجموعه‌ی متناهی و ناتهی $U(\mathbb{Z}_n)$ و بسته نسبت به ضرب است؛ بنابر محک فشرده‌ی متناهی $H\le U(\mathbb{Z}_n)$. ∎<br>مثال: $n=12,k=4$: $U(\mathbb{Z}_{12})=\{[1],[5],[7],[11]\}$ و $H=\{[1],[5]\}$ (چون $5\equiv1$ و $7,11\equiv3\pmod 4$).</div>
+</div></div></details>
+</div>
+
+<div class="problem"><div class="pt">مسئله ۷ <span class="lvl mid">متوسط</span> <span class="tag">مسئله‌ی ۱۳ کتاب</span></div>
+<p>مرکزساز همه‌ی اعضا و مرکز گروه‌های $Q_8$، $D_8$ و $S_3$ را به‌دست آورید.</p>
+<p class="hint">💡 ایده: $C_G(x)$ زیرگروهی است که $\langle x\rangle$ را دارد. با یک ناجابه‌جایی نشان بده $C_G(x)\ne G$، بعد از شبکه‌ی زیرگروه‌ها استفاده کن. $Z(G)=\bigcap_x C_G(x)$.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step"><b>اصل کلی:</b> همیشه $x\in C_G(x)$ و $C_G(x)\le G$، پس $\langle x\rangle\subseteq C_G(x)$. همچنین $C_G(1)=G$.</div>
+<div class="step"><b>$Q_8$:</b> $-1$ با همه جابه‌جاست (ضرب در $-1$ فقط علامت عوض می‌کند)، پس $C(\pm1)=Q_8$. برای $i$: $\langle i\rangle=\{\pm1,\pm i\}\subseteq C(i)$ و $ij=k\ne-k=ji$ پس $j\notin C(i)$ و $C(i)\ne Q_8$. در شبکه‌ی $Q_8$ تنها زیرگروه‌های شامل $\{\pm1,\pm i\}$ خودش و $Q_8$اند؛ پس $C(i)=C(-i)=\{\pm1,\pm i\}$. به همین ترتیب $C(\pm j)=\{\pm1,\pm j\}$ و $C(\pm k)=\{\pm1,\pm k\}$. پس $Z(Q_8)=\bigcap C(x)=\{1,-1\}$.</div>
+<div class="step"><b>$D_8$:</b> $R_\pi$ با همه جابه‌جاست (از جدول ضرب: $R_\pi\rho=\rho R_\pi$ برای هر قرینه‌سازی، مثلاً $R_\pi\rho_x=\rho_y=\rho_xR_\pi$؛ و چرخش‌ها با هم جابه‌جا می‌شوند). پس $C(R_0)=C(R_\pi)=D_8$.<br>
+$C(R_{\pi/2})=C(R_{3\pi/2})=\{R_0,R_{\pi/2},R_\pi,R_{3\pi/2}\}$: چرخش‌ها جابه‌جا می‌شوند، ولی برای هر قرینه‌سازی $\rho$، $R_{\pi/2}\rho\ne\rho R_{\pi/2}$ (مثلاً $R_{\pi/2}\rho_x=\rho_{/}$ ولی $\rho_xR_{\pi/2}=\rho_{\backslash}$).<br>
+$C(\rho_x)=C(\rho_y)=\{R_0,R_\pi,\rho_x,\rho_y\}$ و $C(\rho_{\backslash})=C(\rho_{/})=\{R_0,R_\pi,\rho_{\backslash},\rho_{/}\}$ (قرینه‌سازی حول دو محور عمود بر هم جابه‌جا می‌شوند؛ $\rho_x\rho_y=\rho_y\rho_x=R_\pi$، ولی $\rho_x\rho_{\backslash}=R_{\pi/2}\ne R_{3\pi/2}=\rho_{\backslash}\rho_x$).<br>
+پس $Z(D_8)=\{R_0,R_\pi\}$.</div>
+<div class="step"><b>$S_3$</b> (نام‌گذاری مسئله‌ی ۳): $C(\varepsilon)=S_3$. $C(\sigma)=C(\sigma^2)=\{\varepsilon,\sigma,\sigma^2\}$: توان‌های $\sigma$ با هم جابه‌جا می‌شوند ولی $\sigma\tau_1=\tau_3$ و $\tau_1\sigma=\tau_2$. $C(\tau_i)=\{\varepsilon,\tau_i\}$: مثلاً $\tau_1\tau_2=\sigma\ne\sigma^2=\tau_2\tau_1$ و $\tau_1\sigma\ne\sigma\tau_1$. پس $Z(S_3)=\{\varepsilon\}$؛ $S_3$ خالی از مرکز است.</div>
+<div class="step"><b>خلاصه‌ی جدولی:</b>
+<div class="tablewrap"><table><tr><th>گروه</th><th>مرکزسازها</th><th>مرکز</th></tr>
+<tr><td>$Q_8$</td><td>$C(\pm1)=Q_8$؛ $C(\pm i)=\langle i\rangle$؛ $C(\pm j)=\langle j\rangle$؛ $C(\pm k)=\langle k\rangle$</td><td>$\{\pm1\}$</td></tr>
+<tr><td>$D_8$</td><td>$C(R_0)=C(R_\pi)=D_8$؛ $C(R_{\pi/2})=C(R_{3\pi/2})=\langle R_{\pi/2}\rangle$؛ $C(\rho_x)=C(\rho_y)=\{R_0,R_\pi,\rho_x,\rho_y\}$؛ $C(\rho_{\backslash})=C(\rho_{/})=\{R_0,R_\pi,\rho_{\backslash},\rho_{/}\}$</td><td>$\{R_0,R_\pi\}$</td></tr>
+<tr><td>$S_3$</td><td>$C(\varepsilon)=S_3$؛ $C(\sigma)=C(\sigma^2)=\langle\sigma\rangle$؛ $C(\tau_i)=\{\varepsilon,\tau_i\}$</td><td>$\{\varepsilon\}$</td></tr></table></div>
+می‌توانی همه را با کاوشگر بخش ۷ چک کنی. ∎</div>
+</div></div></details>
+</div>
+
+<div class="problem"><div class="pt">مسئله ۸ <span class="lvl hard">سخت</span> <span class="tag">مسئله‌ی ۲۰ کتاب</span></div>
+<p>فرض کنید $H$ زیرگروه سره‌ی $G$ باشد. ثابت کنید $G=\langle G\setminus H\rangle$.</p>
+<p class="hint">💡 ایده: اعضای بیرون $H$ که خودشان در $\langle G\setminus H\rangle$اند. برای $g\in H$، آن را به‌صورت حاصل‌ضرب دو عضو بیرون $H$ بنویس.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step">چون $H\ne G$، $G\setminus H$ ناتهی است و $\langle G\setminus H\rangle$ معنا دارد. واضح است $\langle G\setminus H\rangle\subseteq G$؛ کافی است نشان دهیم هر $g\in G$ در $\langle G\setminus H\rangle$ است.</div>
+<div class="step"><b>حالت $g\notin H$:</b> آنگاه $g\in G\setminus H\subseteq\langle G\setminus H\rangle$.</div>
+<div class="step"><b>حالت $g\in H$:</b> یک $x\in G\setminus H$ ثابت بگیر. ادعا: $gx\notin H$. چون اگر $gx\in H$، آنگاه $x=g^{-1}(gx)\in H$ (زیرا $g^{-1}\in H$ و $H$ بسته است)، تناقض.</div>
+<div class="step">پس $gx\in G\setminus H$ و $x\in G\setminus H$؛ لذا $g=(gx)x^{-1}$ حاصل‌ضربی از اعضای $G\setminus H$ با توان‌های صحیح است و بنابر گزاره‌ی ۴.۴، $g\in\langle G\setminus H\rangle$.</div>
+<div class="step">در هر دو حالت $g\in\langle G\setminus H\rangle$؛ پس $G=\langle G\setminus H\rangle$. ∎</div>
+</div></div></details>
+</div>
+
+<div class="problem"><div class="pt">مسئله ۹ <span class="lvl mid">متوسط</span> <span class="tag">مسئله‌ی ۲ کتاب</span></div>
+<p>شبکه‌ی زیرگروه‌های $S_3$ را رسم کنید.</p>
+<p class="hint">💡 ایده: جدول ضرب $S_3$ را داشته باش (کاوشگر بخش ۷). ببین یک زیرگروه که $\sigma$ دارد چه چیزهایی را مجبور است داشته باشد، و یک زیرگروه با دو ترانهش (جابه‌جایی) چطور.</p>
+<details><summary>راه‌حل گام‌به‌گام</summary><div class="inner"><div class="steps stepper">
+<div class="step">نام‌گذاری مسئله‌ی ۳ را به کار می‌بریم. از جدول ضرب: $\sigma^3=\varepsilon$، $\tau_i^2=\varepsilon$، $\tau_1\tau_2=\sigma$، $\tau_2\tau_1=\sigma^2$، $\tau_1\tau_3=\sigma^2$، $\tau_3\tau_1=\sigma$، $\tau_2\tau_3=\sigma$، $\tau_3\tau_2=\sigma^2$. پس حاصل‌ضرب دو $\tau$ متمایز همیشه $\sigma$ یا $\sigma^2$ است.</div>
+<div class="step"><b>زیرگروه‌های کوچک:</b> $\{\varepsilon\}$؛ $\langle\tau_i\rangle=\{\varepsilon,\tau_i\}$ برای $i=1,2,3$ (چون $\tau_i^2=\varepsilon$)؛ $\langle\sigma\rangle=\langle\sigma^2\rangle=\{\varepsilon,\sigma,\sigma^2\}$.</div>
+<div class="step"><b>دیگر زیرگروهی نیست.</b> فرض کن $H\le S_3$ و $H$ هیچ‌یک از این‌ها نباشد. (الف) اگر $H$ شامل $\sigma$ یا $\sigma^2$ و یک $\tau_i$ باشد، آنگاه $\varepsilon,\sigma,\sigma^2,\tau_i,\tau_i\sigma,\tau_i\sigma^2\in H$ و این شش عضو متمایزند (اگر $\tau_i\sigma^r=\sigma^s$ آنگاه $\tau_i=\sigma^{s-r}\in\langle\sigma\rangle$، نادرست؛ و $\tau_i\sigma^r=\tau_i\sigma^s$ با حذف یعنی $\sigma^r=\sigma^s$)، پس $H=S_3$. (ب) اگر $H$ دو $\tau$ متمایز داشته باشد، حاصل‌ضربشان $\sigma$ یا $\sigma^2$ در $H$ است و به (الف) می‌رسیم: $H=S_3$. (ج) وگرنه $H$ یا فقط یک $\tau_i$ و هیچ $\sigma^{\pm1}$ دارد ($H=\langle\tau_i\rangle$)، یا هیچ $\tau$ ندارد ($H\subseteq\langle\sigma\rangle$ که فقط $1$ یا $\langle\sigma\rangle$ است، چون $\sigma\in H\iff\sigma^2=\sigma^{-1}\in H$).</div>
+<div class="step"><b>شبکه:</b> شش زیرگروه؛ $S_3$ بالا، زیر آن $\langle\tau_1\rangle,\langle\tau_2\rangle,\langle\tau_3\rangle,\langle\sigma\rangle$ و همه روی $\{\varepsilon\}$:
+<figure class="fig">
+<svg viewBox="0 0 360 170" width="100%" style="max-width:360px" role="img">
+  <g stroke="var(--line)" stroke-width="2.2">
+    <line x1="180" y1="32" x2="50" y2="84"/><line x1="180" y1="32" x2="135" y2="84"/><line x1="180" y1="32" x2="222" y2="84"/><line x1="180" y1="32" x2="310" y2="84"/>
+    <line x1="50" y1="100" x2="180" y2="142"/><line x1="135" y1="100" x2="180" y2="142"/><line x1="222" y1="100" x2="180" y2="142"/><line x1="310" y1="100" x2="180" y2="142"/>
+  </g>
+  <g font-size="13" text-anchor="middle">
+    <rect x="150" y="10" width="60" height="26" rx="13" fill="var(--accent)"/><text x="180" y="28" fill="#fff">S₃</text>
+    <rect x="18" y="80" width="64" height="24" rx="12" fill="var(--sky-soft)" stroke="var(--sky)"/><text x="50" y="97" fill="var(--ink)">⟨τ₁⟩</text>
+    <rect x="103" y="80" width="64" height="24" rx="12" fill="var(--sky-soft)" stroke="var(--sky)"/><text x="135" y="97" fill="var(--ink)">⟨τ₂⟩</text>
+    <rect x="190" y="80" width="64" height="24" rx="12" fill="var(--sky-soft)" stroke="var(--sky)"/><text x="222" y="97" fill="var(--ink)">⟨τ₃⟩</text>
+    <rect x="276" y="80" width="68" height="24" rx="12" fill="var(--teal-soft)" stroke="var(--teal)"/><text x="310" y="97" fill="var(--ink)">⟨σ⟩</text>
+    <rect x="156" y="140" width="48" height="24" rx="12" fill="var(--paper)" stroke="var(--ink-3)"/><text x="180" y="157" fill="var(--ink)">{ε}</text>
+  </g>
+</svg>
+<figcaption>شبکه‌ی زیرگروه‌های $S_3$: شش زیرگروه.</figcaption>
+</figure> ∎</div>
+</div></div></details>
+</div>
+</section>
+
+<!-- ============ 12 ============ -->
+<section id="s12"><h2><span class="num">۱۲</span> دام‌های رایج</h2>
+<div class="box warn"><div class="bt">⚠️ اشتباه‌هایی که نمره می‌برند</div>
+<ul>
+<li><b>فراموش کردن ناتهی بودن.</b> محک فشرده فقط برای زیرمجموعه‌ی <b>ناتهی</b> است. مجموعه‌ی تهی شرط $ab^{-1}\in H$ را «به‌طور تهی» دارد ولی زیرگروه نیست. همیشه یک عضو (معمولاً $1$) معرفی کن.</li>
+<li><b>استفاده از $ab\in H$ برای مجموعه‌ی نامتناهی.</b> $\mathbb{N}\subseteq\mathbb{Z}$ با جمع بسته است ولی زیرگروه نیست. محک $ab\in H$ فقط برای $H$ <b>متناهی</b>.</li>
+<li><b>عمل اشتباه.</b> زیرگروه بودن همیشه نسبت به عمل گروه بزرگ است: $\mathbb{Q}\setminus\{0\}$ زیرمجموعه‌ی $\mathbb{R}$ است ولی زیرگروه $(\mathbb{R},+)$ نیست.</li>
+<li><b>$(ab)^{-1}=a^{-1}b^{-1}$ نوشتن.</b> درستش $(ab)^{-1}=b^{-1}a^{-1}$ است. در گزاره‌ی ۴.۴ همین ترتیب معکوس مهم است.</li>
+<li><b>$(xy)^n=x^ny^n$ در گروه ناآبلی.</b> فقط وقتی $xy=yx$ درست است (مسئله‌ی ۳).</li>
+<li><b>«اجتماع زیرگروه‌ها زیرگروه است».</b> غلط؛ $2\mathbb{Z}\cup3\mathbb{Z}$. ولی اشتراک همیشه زیرگروه است.</li>
+<li><b>$\langle a,b\rangle=\{a^nb^m\}$ نوشتن</b> وقتی $a$ و $b$ جابه‌جا نمی‌شوند. مثلاً در $S_3$، $\{\tau_1^n\tau_2^m\}=\{\varepsilon,\tau_1,\tau_2,\tau_1\tau_2\}$ فقط ۴ عضو دارد ولی $\langle\tau_1,\tau_2\rangle=S_3$.</li>
+<li><b>خوش‌تعریفی در $\mathbb{Z}_n$.</b> شرطی مثل «$a\equiv1\pmod k$» روی کلاس $[a]$ فقط وقتی معنا دارد که به نماینده بستگی نداشته باشد (مسئله‌ی ۶: $k\mid n$ لازم است).</li>
+<li><b>ثابت کردن «زیرگروه نیست» با یک استدلال کلی مبهم.</b> یک مثال نقض <b>مشخص</b> با اعداد/اعضای معین بنویس.</li>
+<li><b>اشتباه گرفتن $C_G(x)$ با $\langle x\rangle$.</b> همیشه $\langle x\rangle\subseteq C_G(x)$ ولی ممکن است بزرگ‌تر باشد (مثلاً $C_{D_8}(\rho_x)$ چهار عضو دارد و $\langle\rho_x\rangle$ دو عضو).</li>
+</ul>
+</div>
+</section>
+
+<!-- ============ 13 ============ -->
+<section id="s13"><h2><span class="num">۱۳</span> تمرین تشریحی</h2>
+<p>بقیه‌ی مسائل فصل ۴ کتاب. اول خودت بنویس، بعد راهنما و در آخر راه‌حل کامل را ببین.</p>
+
+<div class="problem"><div class="pt">تمرین ۱ <span class="lvl mid">متوسط</span> <span class="tag">مسئله‌ی ۱ کتاب</span></div>
+<p>شبکه‌ی زیرگروه‌های $D_8$ را رسم کنید.</p>
+<details><summary>راهنما</summary><div class="inner"><p>از جدول ضرب: $\rho_x\rho_y=\rho_{\backslash}\rho_{/}=R_\pi$ و $\rho_x\rho_{\backslash}=R_{\pi/2}$. یک زیرگروه که $R_{\pi/2}$ دارد همه‌ی چرخش‌ها را دارد. زیرگروه‌هایی که چرخش ربع‌دور ندارند داخل $\{R_0,R_\pi,\rho_x,\rho_y\}$ یا $\{R_0,R_\pi,\rho_{\backslash},\rho_{/}\}$ می‌افتند.</p></div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+<p><b>گام ۱ (اگر $R_{\pi/2}$ یا $R_{3\pi/2}$ در $H$ باشد).</b> چون $R_{3\pi/2}=R_{\pi/2}^{-1}$، هر دو و نیز $R_\pi=R_{\pi/2}^2$ در $H$اند؛ پس $\langle R_{\pi/2}\rangle=\{R_0,R_{\pi/2},R_\pi,R_{3\pi/2}\}\subseteq H$. اگر $H$ یک قرینه‌سازی $\rho$ هم داشته باشد، چهار عضو $\rho R_0,\rho R_{\pi/2},\rho R_\pi,\rho R_{3\pi/2}$ متمایز (قانون حذف) و همه قرینه‌سازی‌اند (اگر $\rho R=R'$ برای چرخش‌های $R,R'$، آنگاه $\rho=R'R^{-1}$ یک چرخش می‌شد)؛ پس $H$ هر ۸ عضو را دارد و $H=D_8$. وگرنه $H=\langle R_{\pi/2}\rangle$.</p>
+<p><b>گام ۲ (اگر $H$ چرخش ربع‌دور نداشته باشد).</b> آنگاه $H\subseteq\{R_0,R_\pi,\rho_x,\rho_y,\rho_{\backslash},\rho_{/}\}$. اگر $H$ یکی از $\rho_x,\rho_y$ و یکی از $\rho_{\backslash},\rho_{/}$ را داشته باشد، حاصل‌ضربشان یک چرخش ربع‌دور است (مثلاً $\rho_x\rho_{\backslash}=R_{\pi/2}$، $\rho_x\rho_{/}=R_{3\pi/2}$، $\rho_y\rho_{\backslash}=R_{3\pi/2}$، $\rho_y\rho_{/}=R_{\pi/2}$)؛ تناقض. پس $H\subseteq A=\{R_0,R_\pi,\rho_x,\rho_y\}$ یا $H\subseteq B=\{R_0,R_\pi,\rho_{\backslash},\rho_{/}\}$.</p>
+<p><b>گام ۳.</b> $A$ با ضرب بسته است ($\rho_x\rho_y=\rho_y\rho_x=R_\pi$، $R_\pi\rho_x=\rho_y$، $R_\pi\rho_y=\rho_x$، همه مربع‌ها $R_0$) پس بنابر محک متناهی $A\le D_8$؛ همین‌طور $B$. هر دو مثل گروه کلاین‌اند: هر دو عضو غیرخنثی متمایز، سومی را می‌سازند؛ پس زیرگروه‌هایشان فقط $\{R_0\}$، سه زیرگروه دوعضوی و خودشان است.</p>
+<p><b>جمع‌بندی:</b> ۱۰ زیرگروه: $\{R_0\}$؛ پنج زیرگروه دوعضوی $\langle R_\pi\rangle,\langle\rho_x\rangle,\langle\rho_y\rangle,\langle\rho_{\backslash}\rangle,\langle\rho_{/}\rangle$؛ سه زیرگروه چهارعضوی $A$، $\langle R_{\pi/2}\rangle$، $B$؛ و $D_8$.</p>
+<figure class="fig">
+<svg viewBox="0 0 360 230" width="100%" style="max-width:360px" role="img">
+  <g stroke="var(--line)" stroke-width="2">
+    <line x1="180" y1="30" x2="70" y2="80"/><line x1="180" y1="30" x2="180" y2="80"/><line x1="180" y1="30" x2="290" y2="80"/>
+    <line x1="70" y1="96" x2="36" y2="150"/><line x1="70" y1="96" x2="108" y2="150"/><line x1="70" y1="96" x2="180" y2="150"/>
+    <line x1="180" y1="96" x2="180" y2="150"/>
+    <line x1="290" y1="96" x2="180" y2="150"/><line x1="290" y1="96" x2="252" y2="150"/><line x1="290" y1="96" x2="324" y2="150"/>
+    <line x1="36" y1="166" x2="180" y2="206"/><line x1="108" y1="166" x2="180" y2="206"/><line x1="180" y1="166" x2="180" y2="206"/><line x1="252" y1="166" x2="180" y2="206"/><line x1="324" y1="166" x2="180" y2="206"/>
+  </g>
+  <g font-size="11" text-anchor="middle">
+    <rect x="152" y="8" width="56" height="24" rx="12" fill="var(--accent)"/><text x="180" y="25" fill="#fff" font-size="13">D₈</text>
+    <rect x="14" y="76" width="112" height="24" rx="12" fill="var(--teal-soft)" stroke="var(--teal)"/><text x="70" y="93" fill="var(--ink)">{R₀,Rπ,ρx,ρy}</text>
+    <rect x="140" y="76" width="80" height="24" rx="12" fill="var(--amber-soft)" stroke="var(--amber)"/><text x="180" y="93" fill="var(--ink)">⟨Rπ/2⟩</text>
+    <rect x="234" y="76" width="112" height="24" rx="12" fill="var(--rose-soft)" stroke="var(--rose)"/><text x="290" y="93" fill="var(--ink)">{R₀,Rπ,ρ\,ρ/}</text>
+    <rect x="8" y="146" width="56" height="24" rx="12" fill="var(--sky-soft)" stroke="var(--sky)"/><text x="36" y="163" fill="var(--ink)">⟨ρx⟩</text>
+    <rect x="80" y="146" width="56" height="24" rx="12" fill="var(--sky-soft)" stroke="var(--sky)"/><text x="108" y="163" fill="var(--ink)">⟨ρy⟩</text>
+    <rect x="152" y="146" width="56" height="24" rx="12" fill="var(--sky-soft)" stroke="var(--sky)"/><text x="180" y="163" fill="var(--ink)">⟨Rπ⟩</text>
+    <rect x="224" y="146" width="56" height="24" rx="12" fill="var(--sky-soft)" stroke="var(--sky)"/><text x="252" y="163" fill="var(--ink)">⟨ρ\⟩</text>
+    <rect x="296" y="146" width="56" height="24" rx="12" fill="var(--sky-soft)" stroke="var(--sky)"/><text x="324" y="163" fill="var(--ink)">⟨ρ/⟩</text>
+    <rect x="152" y="202" width="56" height="24" rx="12" fill="var(--paper)" stroke="var(--ink-3)"/><text x="180" y="219" fill="var(--ink)" font-size="12">{R₀}</text>
+  </g>
+</svg>
+<figcaption>شبکه‌ی زیرگروه‌های $D_8$: ده زیرگروه. $\langle R_\pi\rangle=Z(D_8)$ زیر هر سه زیرگروه چهارعضوی است.</figcaption>
+</figure>
+</div></details>
+</div>
+
+<div class="problem"><div class="pt">تمرین ۲ <span class="lvl">ساده</span> <span class="tag">مسئله‌ی ۵ کتاب</span></div>
+<p>ثابت کنید $H=\{A\in\mathrm{GL}_n(\mathbb{R})\mid \det A\ \text{is an integer power of}\ 2\}$، یعنی $\det A=2^m$ برای عددی صحیح $m$، زیرگروه $\mathrm{GL}_n(\mathbb{R})$ است.</p>
+<details><summary>راهنما</summary><div class="inner"><p>محک فشرده؛ $\det(AB^{-1})=\det A/\det B$ و $2^m/2^l=2^{m-l}$.</p></div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+<p>$\det I=1=2^0$ پس $I\in H$ و $H$ ناتهی است (و طبق تعریف $H\subseteq\mathrm{GL}_n(\mathbb{R})$). فرض کنیم $A,B\in H$ با $\det A=2^m$ و $\det B=2^l$ ($m,l\in\mathbb{Z}$). آنگاه</p>
+$$\det(AB^{-1})=\det A\cdot\det(B)^{-1}=2^m\cdot2^{-l}=2^{m-l},$$
+<p>و $m-l\in\mathbb{Z}$؛ پس $AB^{-1}\in H$ و بنابر محک فشرده $H\le\mathrm{GL}_n(\mathbb{R})$. ∎</p>
+</div></details>
+</div>
+
+<div class="problem"><div class="pt">تمرین ۳ <span class="lvl mid">متوسط</span> <span class="tag">مسئله‌ی ۸ کتاب</span></div>
+<p>$H$ زیرمجموعه‌ی ناتهی گروه $G$ است و به‌ازای هر $a,b\in H$، $a^{-1}b^{-1}\in H$. آیا $H\le G$؟</p>
+<details><summary>راهنما</summary><div class="inner"><p>$a^{-1}b^{-1}=(ba)^{-1}$. یک مجموعه‌ی تک‌عضوی $\{g\}$ را امتحان کن: شرط یعنی $g^{-2}=g$، یعنی $g^3=1$.</p></div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+<p><b>خیر.</b> در $(\mathbb{Z}_3,+)$ (نماد جمعی: شرط می‌شود $-a-b\in H$) قرار دهید $H=\{[1]\}$. تنها جفت ممکن $a=b=[1]$ است و $-[1]-[1]=[-2]=[1]\in H$. پس شرط برقرار است، ولی $[0]\notin H$ و $H$ زیرگروه نیست. ∎</p>
+<p><b>نکته:</b> اگر علاوه بر این $1\in H$ بود، جواب «بله» می‌شد: با $a=1$ داریم $b^{-1}\in H$ برای هر $b\in H$؛ سپس برای $a,b\in H$، شرط را روی جفت $(a^{-1},b)$ به کار ببریم: $(a^{-1})^{-1}b^{-1}=ab^{-1}\in H$ و محک فشرده کار را تمام می‌کند. پس مشکل فقط نبودن خنثی است.</p>
+</div></details>
+</div>
+
+<div class="problem"><div class="pt">تمرین ۴ <span class="lvl mid">متوسط</span> <span class="tag">مسئله‌ی ۹ کتاب</span></div>
+<p>$H$ زیرمجموعه‌ی ناتهی $G$ است، به‌ازای هر $a,b\in H$، $ab\in H$، و به‌ازای هر $a\in G\setminus H$، $a^{-1}\in G\setminus H$. آیا $H\le G$؟</p>
+<details><summary>راهنما</summary><div class="inner"><p>عکس نقیض شرط دوم را بنویس: «اگر $a^{-1}\in H$ آنگاه $a\in H$». آن را برای $a=h^{-1}$ به کار ببر.</p></div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+<p><b>بله.</b> شرط دوم یعنی: $a\notin H\Rightarrow a^{-1}\notin H$؛ عکس نقیضش: $a^{-1}\in H\Rightarrow a\in H$.</p>
+<p>فرض کنیم $h\in H$. با $a=h^{-1}$ داریم $a^{-1}=h\in H$، پس $a=h^{-1}\in H$. یعنی $H$ نسبت به وارون بسته است.</p>
+<p>حالا برای $a,b\in H$: $b^{-1}\in H$ و طبق شرط اول $ab^{-1}\in H$. چون $H$ ناتهی است، بنابر محک فشرده $H\le G$. ∎</p>
+</div></details>
+</div>
+
+<div class="problem"><div class="pt">تمرین ۵ <span class="lvl">ساده</span> <span class="tag">مسئله‌ی ۱۲ کتاب</span></div>
+<p>$\{H_i\}_{i\in\Lambda}$ خانواده‌ای ناتهی از زیرگروه‌های $G$ است و برای هر $i,j\in\Lambda$، $H_i\subseteq H_j$ یا $H_j\subseteq H_i$ (یک زنجیر). ثابت کنید $\bigcup_{i\in\Lambda}H_i\le G$.</p>
+<details><summary>راهنما</summary><div class="inner"><p>دو عضو از اجتماع، هر کدام در یکی از $H_i$ها هستند؛ چون زنجیر است، هر دو در بزرگ‌تری از آن دو هستند.</p></div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+<p>$\Lambda\ne\emptyset$؛ برای یک $i_0$، $1\in H_{i_0}\subseteq\bigcup H_i$؛ پس اجتماع ناتهی است. فرض کنیم $a,b\in\bigcup_iH_i$؛ پس $a\in H_i$ و $b\in H_j$ برای $i,j\in\Lambda$. طبق فرض بدون کاستن از کلیت $H_i\subseteq H_j$؛ پس $a,b\in H_j$ و چون $H_j\le G$، $ab^{-1}\in H_j\subseteq\bigcup H_i$. بنابر محک فشرده $\bigcup_iH_i\le G$. ∎</p>
+</div></details>
+</div>
+
+<div class="problem"><div class="pt">تمرین ۶ <span class="lvl">ساده</span> <span class="tag">مسئله‌ی ۱۴ کتاب</span></div>
+<p>$a,b\in G$. (الف) آیا از $ab\in Z(G)$ نتیجه می‌شود $a,b\in Z(G)$؟ (ب) آیا از $ab\in Z(G)$ نتیجه می‌شود $ab=ba$؟</p>
+<details><summary>راهنما</summary><div class="inner"><p>(الف) $b=a^{-1}$ بگیر. (ب) $ab$ با $a$ جابه‌جا می‌شود.</p></div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+<p><b>(الف) خیر.</b> در $S_3$، $a=b=\tau_1$: $ab=\tau_1^2=\varepsilon\in Z(S_3)$ ولی $\tau_1\notin Z(S_3)=\{\varepsilon\}$.</p>
+<p><b>(ب) بله.</b> چون $ab\in Z(G)$، با $a$ جابه‌جا می‌شود: $a(ab)=(ab)a$. یعنی $a\cdot(ab)=a\cdot(ba)$ و با حذف $a$ از چپ: $ab=ba$. ∎</p>
+</div></details>
+</div>
+
+<div class="problem"><div class="pt">تمرین ۷ <span class="lvl">ساده</span> <span class="tag">مسئله‌ی ۱۵ کتاب</span></div>
+<p>در $S_3$، زیرگروه $\left\langle\begin{pmatrix}1&2&3\\1&3&2\end{pmatrix},\begin{pmatrix}1&2&3\\3&2&1\end{pmatrix}\right\rangle$ را مشخص کنید.</p>
+<details><summary>راهنما</summary><div class="inner"><p>این‌ها $\tau_1$ و $\tau_2$اند. حاصل‌ضربشان را حساب کن و از شبکه‌ی $S_3$ (مسئله‌ی ۹) استفاده کن.</p></div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+<p>$\tau_1\tau_2$: $1\overset{\tau_2}{\mapsto}3\overset{\tau_1}{\mapsto}2$، $2\mapsto2\mapsto3$، $3\mapsto1\mapsto1$؛ پس $\tau_1\tau_2=\begin{pmatrix}1&2&3\\2&3&1\end{pmatrix}=\sigma$. پس $H=\langle\tau_1,\tau_2\rangle$ هم $\sigma$ و هم $\tau_1$ را دارد. طبق شبکه‌ی $S_3$ (مسئله‌ی ۹، حالت الف) تنها زیرگروهی که $\sigma$ و یک $\tau_i$ را دارد خود $S_3$ است؛ مستقیم هم می‌شود دید: $\varepsilon,\sigma,\sigma^2,\tau_1,\tau_1\sigma=\tau_2,\tau_1\sigma^2=\tau_3$ همه در $H$اند. پس</p>
+$$\left\langle\begin{pmatrix}1&2&3\\1&3&2\end{pmatrix},\begin{pmatrix}1&2&3\\3&2&1\end{pmatrix}\right\rangle=S_3.\ \ \blacksquare$$
+</div></details>
+</div>
+
+<div class="problem"><div class="pt">تمرین ۸ <span class="lvl mid">متوسط</span> <span class="tag">مسئله‌ی ۱۶ کتاب</span></div>
+<p>در $S_4$، زیرگروه $\left\langle a,b\right\rangle$ با $a=\begin{pmatrix}1&2&3&4\\2&1&3&4\end{pmatrix}$ و $b=\begin{pmatrix}1&2&3&4\\3&4&1&2\end{pmatrix}$ را مشخص کنید. این زیرگروه با کدام گروه آشنا «برابر» (یکریخت) است؟</p>
+<details><summary>راهنما</summary><div class="inner"><p>$ab$ را حساب کن؛ یک «چرخش» چهارتایی است. رأس‌ها را به ترتیب ۱، ۳، ۲، ۴ دور یک مربع بچین.</p></div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+<p>$a^2=b^2=\varepsilon$. $ab$: $1\overset{b}{\mapsto}3\overset{a}{\mapsto}3$، $3\mapsto1\mapsto2$، $2\mapsto4\mapsto4$، $4\mapsto2\mapsto1$. پس $r:=ab$ چرخه‌ی $1\to3\to2\to4\to1$ است و $r^2=\begin{pmatrix}1&2&3&4\\2&1&4&3\end{pmatrix}$، $r^4=\varepsilon$.</p>
+<p>با تکرار ضرب (یا کاوشگر $\langle X\rangle$ با جایگشت‌ها) دقیقاً ۸ عضو به‌دست می‌آید:</p>
+$$\langle a,b\rangle=\left\{\varepsilon,\ r,\ r^2,\ r^3,\ a,\ b,\ \begin{pmatrix}1&2&3&4\\1&2&4&3\end{pmatrix},\ \begin{pmatrix}1&2&3&4\\4&3&2&1\end{pmatrix}\right\}$$
+<p>با $r^3=\begin{pmatrix}1&2&3&4\\4&3&1&2\end{pmatrix}$. اگر رأس‌های یک مربع را به ترتیب ۱، ۳، ۲، ۴ نام‌گذاری کنیم، $r$ چرخش ربع‌دور است، $a$ و $\begin{pmatrix}1&2&3&4\\1&2&4&3\end{pmatrix}$ قرینه‌سازی حول دو قطر، و $b$ و $\begin{pmatrix}1&2&3&4\\4&3&2&1\end{pmatrix}$ قرینه‌سازی حول دو محور میانی. پس این زیرگروه، گروه تقارن‌های یک مربع است و با $D_8$ یکریخت است.</p>
+<p>دقت: با زیرگروه $D_8$ کتاب (برچسب‌گذاری ۱، ۲، ۳، ۴ دور مربع) <b>مساوی</b> نیست؛ مثلاً $a$ در $D_8$ کتاب نیست (قرینه‌سازی‌های قطری آنجا $\rho_{\backslash},\rho_{/}$اند که رأس‌های ۱،۳ یا ۲،۴ را ثابت نگه می‌دارند). یعنی یک «نسخه‌ی دیگر» از $D_8$ در $S_4$ است. ∎</p>
+</div></details>
+</div>
+
+<div class="problem"><div class="pt">تمرین ۹ <span class="lvl">ساده</span> <span class="tag">مسئله‌ی ۱۷ کتاب</span></div>
+<p>مثالی از گروه $G$ و زیرمجموعه‌های ناتهی $X\subsetneq Y$ با $\langle X\rangle=\langle Y\rangle$ بزنید.</p>
+<details><summary>راهنما</summary><div class="inner"><p>به $Y$ عضوی اضافه کن که همین الان در $\langle X\rangle$ است.</p></div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+<p>$G=\mathbb{Z}$، $X=\{1\}$، $Y=\{1,2\}$. $X\subsetneq Y$. $\langle X\rangle=\mathbb{Z}$؛ و $\mathbb{Z}=\langle X\rangle\subseteq\langle Y\rangle\subseteq\mathbb{Z}$ پس $\langle Y\rangle=\mathbb{Z}$. (کلاً اگر $Y\subseteq\langle X\rangle$، آنگاه $\langle Y\rangle=\langle X\rangle$.) ∎</p>
+</div></details>
+</div>
+
+<div class="problem"><div class="pt">تمرین ۱۰ <span class="lvl hard">سخت</span> <span class="tag">مسئله‌ی ۱۸ کتاب</span></div>
+<p>$H$ زیرگروه آبلی $G$ است. ثابت کنید $\langle H\cup Z(G)\rangle$ آبلی است. آیا $\langle H\cup C_G(H)\rangle$ هم لزوماً آبلی است؟</p>
+<details><summary>راهنما</summary><div class="inner"><p>لم دستور ۷ جعبه‌ابزار: اگر اعضای $X$ دوبه‌دو جابه‌جا شوند، $\langle X\rangle$ آبلی است. برای قسمت دوم $H=1$ را امتحان کن.</p></div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+<p><b>لم.</b> اگر اعضای $X$ دوبه‌دو جابه‌جا شوند، $\langle X\rangle$ آبلی است. <i>اثبات:</i> فرض جابه‌جایی یعنی $X\subseteq C_G(X)$. چون $C_G(X)\le G$، $\langle X\rangle\subseteq C_G(X)$؛ یعنی هر $g\in\langle X\rangle$ با هر $x\in X$ جابه‌جا می‌شود. پس برای $g$ ثابت، $X\subseteq C_G(g)$ و چون $C_G(g)\le G$، $\langle X\rangle\subseteq C_G(g)$. یعنی $g$ با هر عضو $\langle X\rangle$ جابه‌جا می‌شود؛ پس $\langle X\rangle$ آبلی است.</p>
+<p><b>کاربرد.</b> $X=H\cup Z(G)$. دو عضو $X$: اگر هر دو در $H$ باشند، جابه‌جا می‌شوند ($H$ آبلی)؛ اگر یکی در $Z(G)$ باشد، با هر چیزی جابه‌جا می‌شود. پس اعضای $X$ دوبه‌دو جابه‌جا شده و $\langle H\cup Z(G)\rangle$ آبلی است.</p>
+<p><b>قسمت دوم: خیر.</b> $G=S_3$ و $H=\{\varepsilon\}$ (آبلی). $C_G(H)=S_3$، پس $\langle H\cup C_G(H)\rangle=S_3$ که آبلی نیست. (اشکال: دو عضو $C_G(H)$ لزوماً با هم جابه‌جا نمی‌شوند.) ∎</p>
+</div></details>
+</div>
+
+<div class="problem"><div class="pt">تمرین ۱۱ <span class="lvl mid">متوسط</span> <span class="tag">مسئله‌ی ۱۹ کتاب</span></div>
+<p>$G$ آبلی و $H,K\le G$. ثابت کنید $\langle H\cup K\rangle=HK=\{ab\mid a\in H,\ b\in K\}$.</p>
+<details><summary>راهنما</summary><div class="inner"><p>دستور ۵: نشان بده $HK$ زیرگروهی شامل $H\cup K$ است و هر زیرگروه شامل $H\cup K$، $HK$ را دارد.</p></div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+<p><b>$HK\le G$:</b> $1=1\cdot1\in HK$. اگر $ab,a'b'\in HK$ ($a,a'\in H$، $b,b'\in K$)، با آبلی بودن</p>
+$$(ab)(a'b')^{-1}=ab\,b'^{-1}a'^{-1}=(aa'^{-1})(bb'^{-1})\in HK.$$
+<p>پس بنابر محک فشرده $HK\le G$.</p>
+<p><b>$H\cup K\subseteq HK$:</b> $a=a\cdot1$ و $b=1\cdot b$. پس $\langle H\cup K\rangle\subseteq HK$ (کوچک‌ترین بودن).</p>
+<p><b>$HK\subseteq\langle H\cup K\rangle$:</b> $a,b\in H\cup K\subseteq\langle H\cup K\rangle$ و این زیرگروه بسته است، پس $ab\in\langle H\cup K\rangle$.</p>
+<p>در نتیجه $\langle H\cup K\rangle=HK$. ∎</p>
+</div></details>
+</div>
+
+<div class="problem"><div class="pt">تمرین ۱۲ <span class="lvl hard">سخت</span> <span class="tag">مسئله‌ی ۲۱ کتاب</span></div>
+<p>$H,K,L\le G$. آیا همیشه $\langle H\cup K\rangle\cap L=\langle(H\cap L)\cup(K\cap L)\rangle$؟</p>
+<details><summary>راهنما</summary><div class="inner"><p>یک طرف ($\supseteq$) همیشه درست است. برای نقض طرف دیگر در گروه کلاین سه زیرگروه دوعضوی بگیر.</p></div></details>
+<details><summary>راه‌حل کامل</summary><div class="inner">
+<p><b>همیشه $\supseteq$:</b> $(H\cap L)\cup(K\cap L)\subseteq\langle H\cup K\rangle\cap L$ و طرف راست زیرگروه است (اشتراک دو زیرگروه)، پس $\langle(H\cap L)\cup(K\cap L)\rangle\subseteq\langle H\cup K\rangle\cap L$.</p>
+<p><b>تساوی نه همیشه.</b> $G=V=\{1,a,b,c\}$، $H=\{1,a\}$، $K=\{1,b\}$، $L=\{1,c\}$. آنگاه $\langle H\cup K\rangle=\langle a,b\rangle=V$ و $V\cap L=\{1,c\}$. اما $H\cap L=\{1\}$ و $K\cap L=\{1\}$، پس $\langle(H\cap L)\cup(K\cap L)\rangle=\langle1\rangle=\{1\}$. چون $\{1,c\}\ne\{1\}$، تساوی برقرار نیست. ∎</p>
+</div></details>
+</div>
+</section>
+
+<!-- ============ 14 ============ -->
+<section id="s14"><h2><span class="num">۱۴</span> خلاصه</h2>
+<div class="box recap"><div class="bt">📌 آنچه باید در ذهن بماند</div>
+<ul>
+<li>$H\le G$ یعنی $H$ زیرمجموعه‌ی ناتهی‌ای که با <b>همان عمل</b> $G$ یک گروه است. زیرگروه بودن متعدی است.</li>
+<li><b>محک فشرده:</b> $H\ne\emptyset$ و $\forall a,b\in H:\ ab^{-1}\in H$ $\Rightarrow$ $H\le G$ (جمعی: $a-b\in H$).</li>
+<li><b>محک فشرده‌ی متناهی:</b> $H$ متناهی و ناتهی و $ab\in H$ $\Rightarrow$ $H\le G$.</li>
+<li>اشتراک هر خانواده از زیرگروه‌ها زیرگروه است؛ اجتماع دو زیرگروه زیرگروه است فقط وقتی یکی دیگری را دارد.</li>
+<li>$C_G(x)$، $C_G(X)=\bigcap_{x\in X}C_G(x)$ و $Z(G)$ زیرگروه‌اند؛ $G$ آبلی $\iff Z(G)=G$.</li>
+<li>$\langle X\rangle$ = اشتراک همه‌ی زیرگروه‌های شامل $X$ = همه‌ی حاصل‌ضرب‌های $x_1^{n_1}\cdots x_k^{n_k}$. $\langle a\rangle=\{a^n\}$.</li>
+<li>مولد، متناهی‌مولد، دوری. گروه متناهی ⇐ متناهی‌مولد. $\mathbb{Z}$ دوری است، $\mathbb{Q}$ متناهی‌مولد نیست.</li>
+<li>شبکه‌ها: $Q_8$ شش زیرگروه، $S_3$ شش زیرگروه، $D_8$ ده زیرگروه، $\mathbb{Z}_p$ دو زیرگروه.</li>
+</ul>
+</div>
+
+<dl class="vocab">
+<dt>زیرگروه</dt><dd>Subgroup — زیرمجموعه‌ی ناتهی که با عمل گروه، خودش گروه است.</dd>
+<dt>تحدید</dt><dd>Restriction — همان تابع/عمل، فقط روی دامنه‌ی کوچک‌تر.</dd>
+<dt>زیرگروه بدیهی</dt><dd>Trivial subgroup — $\{1\}$ و خود $G$.</dd>
+<dt>زیرگروه سره</dt><dd>Proper subgroup — زیرگروهی که با $G$ برابر نیست.</dd>
+<dt>شبکه‌ی زیرگروه‌ها</dt><dd>Subgroup lattice — نمودار همه‌ی زیرگروه‌ها و رابطه‌ی شمول بینشان.</dd>
+<dt>محک فشرده</dt><dd>One-step subgroup test — آزمون $ab^{-1}\in H$.</dd>
+<dt>محک فشرده‌ی متناهی</dt><dd>Finite subgroup test — برای $H$ متناهی، $ab\in H$ کافی است.</dd>
+<dt>گروه خطی خاص</dt><dd>Special linear group — $\mathrm{SL}_n(\mathbb{R})$: ماتریس‌های با دترمینان ۱.</dd>
+<dt>مرکزساز</dt><dd>Centralizer — $C_G(x)$: اعضایی که با $x$ جابه‌جا می‌شوند.</dd>
+<dt>مرکز</dt><dd>Center — $Z(G)$: اعضایی که با همه جابه‌جا می‌شوند.</dd>
+<dt>خالی از مرکز</dt><dd>Centerless — گروهی با $Z(G)=1$.</dd>
+<dt>زیرگروه تولیدشده</dt><dd>Subgroup generated by X — $\langle X\rangle$، کوچک‌ترین زیرگروه شامل $X$.</dd>
+<dt>مجموعه‌ی مولد</dt><dd>Generating set — $X$ با $\langle X\rangle=G$.</dd>
+<dt>متناهی‌مولد</dt><dd>Finitely generated — دارای مجموعه‌ی مولد متناهی.</dd>
+<dt>گروه دوری</dt><dd>Cyclic group — $G=\langle a\rangle$ برای یک عضو $a$.</dd>
+</dl>
+</section>
+</main>
+
+<script>
+window.PAGE_INIT=function(){
+  /* ---------- group library ---------- */
+  function comp(s,t){return t.map(x=>s[x]);} // (s∘t)(i)=s(t(i)), 0-based
+  function permGroup(perms,tex){
+    const key=p=>p.join(',');const idx={};perms.forEach((p,i)=>idx[key(p)]=i);
+    return {tex,n:perms.length,e:0,mul:(i,j)=>idx[key(comp(perms[i],perms[j]))]};
+  }
+  const GROUPS={
+    S3:()=>permGroup([[0,1,2],[1,2,0],[2,0,1],[0,2,1],[2,1,0],[1,0,2]],['\\varepsilon','\\sigma','\\sigma^2','\\tau_1','\\tau_2','\\tau_3']),
+    D8:()=>permGroup([[0,1,2,3],[3,0,1,2],[2,3,0,1],[1,2,3,0],[3,2,1,0],[1,0,3,2],[0,3,2,1],[2,1,0,3]],
+        ['R_0','R_{\\pi/2}','R_\\pi','R_{3\\pi/2}','\\rho_x','\\rho_y','\\rho_{\\backslash}','\\rho_{/}']),
+    Q8:()=>{ // index = 2*unit + sign ; units 1,i,j,k
+      const T=[[[0,0],[0,1],[0,2],[0,3]],[[0,1],[1,0],[0,3],[1,2]],[[0,2],[1,3],[1,0],[0,1]],[[0,3],[0,2],[1,1],[1,0]]];
+      return {tex:['1','-1','i','-i','j','-j','k','-k'],n:8,e:0,mul:(a,b)=>{const [s,w]=T[a>>1][b>>1];return 2*w+((a&1)^(b&1)^s);}};
+    },
+    V:()=>({tex:['1','a','b','c'],n:4,e:0,mul:(a,b)=>a^b}),
+    Zn:(n)=>({tex:[...Array(n).keys()].map(k=>'['+k+']'),n,e:0,mul:(a,b)=>(a+b)%n}),
+    Un:(n)=>{const el=[];for(let k=1;k<n;k++)if(ALG.gcd(k,n)===1)el.push(k);if(n===2&&!el.length)el.push(1);
+      const id={};el.forEach((v,i)=>id[v]=i);return {tex:el.map(k=>'['+k+']'),n:el.length,e:0,mul:(a,b)=>id[(el[a]*el[b])%n]};}
+  };
+  const chip=(t,on,col)=>`<span style="display:inline-block;margin:2px;padding:0 9px;border-radius:999px;border:1.5px solid ${on?col:'var(--line)'};background:${on?col:'var(--paper)'};color:${on?'#fff':'var(--ink)'}">$${t}$</span>`;
+  const btn=(t,i,on)=>`<button data-i="${i}" class="btn ${on?'':'ghost'}" style="min-width:2.6em">$${t}$</button>`;
+
+  /* ---------- clock figure ---------- */
+  ALG.clock(document.getElementById('clk1'),12,{highlight:[0,3,6,9],arrows:[[0,3],[3,6],[6,9],[9,0]]});
+
+  /* ---------- centralizer widget ---------- */
+  const czG=document.getElementById('czG'),czB=document.getElementById('czBtns'),czO=document.getElementById('czOut'),czT=document.getElementById('czTab');
+  let czSel=0;
+  function czDraw(){
+    const G=GROUPS[czG.value]();
+    if(czSel>=G.n)czSel=0;
+    const comm=(a,b)=>G.mul(a,b)===G.mul(b,a);
+    czB.innerHTML=G.tex.map((t,i)=>btn(t,i,i===czSel)).join('');
+    const C=[],Z=[];for(let y=0;y<G.n;y++){if(comm(czSel,y))C.push(y);let all=true;for(let x=0;x<G.n;x++)if(!comm(x,y))all=false;if(all)Z.push(y);}
+    let h='<p style="margin:.3em 0">اعضای $C_G('+G.tex[czSel]+')$ (سبزآبی)؛ تعداد: '+fa(C.length)+'</p><div>'+G.tex.map((t,i)=>chip(t,C.includes(i),'var(--teal)')).join('')+'</div>';
+    h+='<p style="margin:.3em 0">مرکز $Z(G)$ (بنفش)؛ تعداد: '+fa(Z.length)+(Z.length===G.n?' — گروه آبلی است':'')+(Z.length===1?' — خالی از مرکز':'')+'</p><div>'+G.tex.map((t,i)=>chip(t,Z.includes(i),'var(--accent)')).join('')+'</div>';
+    czO.innerHTML=h;
+    ALG.cayley(czT,G.tex.map(t=>'$'+t+'$'),G.mul,{e:G.e,sym:'·'});
+    // mark the row/column of selected element
+    czT.querySelectorAll('td').forEach(td=>{const i=+td.dataset.i,j=+td.dataset.j;if(i===czSel||j===czSel){td.style.outline='2px solid '+(comm(i,j)?'var(--teal)':'var(--rose)');td.style.outlineOffset='-2px';}});
+    czB.querySelectorAll('button').forEach(b=>b.onclick=()=>{czSel=+b.dataset.i;czDraw();});
+    ALG.render(czB.parentNode.parentNode);
+  }
+  czG.onchange=()=>{czSel=0;czDraw();};czDraw();
+
+  /* ---------- generated subgroup widget ---------- */
+  const gnG=document.getElementById('gnG'),gnN=document.getElementById('gnN'),gnNL=document.getElementById('gnNL'),gnB=document.getElementById('gnBtns'),gnO=document.getElementById('gnOut');
+  let X=new Set();
+  function gnGroup(){const v=gnG.value;let n=Math.max(2,Math.min(30,parseInt(gnN.value)||12));return (v==='Zn'||v==='Un')?GROUPS[v](n):GROUPS[v]();}
+  function gnDraw(){
+    gnNL.style.display=(gnG.value==='Zn'||gnG.value==='Un')?'':'none';
+    const G=gnGroup();[...X].forEach(i=>{if(i>=G.n)X.delete(i)});
+    gnB.innerHTML=G.tex.map((t,i)=>btn(t,i,X.has(i))).join('');
+    gnB.querySelectorAll('button').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;X.has(i)?X.delete(i):X.add(i);gnDraw();});
+    const Xs=[...X].sort((a,b)=>a-b);
+    let h='';
+    if(!Xs.length){h='<p>یک یا چند عضو انتخاب کن. (برای $X$ تهی، قرارداد: $\\langle\\emptyset\\rangle=\\{1\\}$.)</p>';}
+    else{
+      const S=new Set(Xs),rounds=[Xs.slice()];let fr=Xs.slice();
+      while(true){const nw=[];for(const s of fr)for(const x of Xs){const p=G.mul(s,x);if(!S.has(p)){S.add(p);nw.push(p);}}if(!nw.length)break;rounds.push(nw);fr=nw;}
+      const list=[...S].sort((a,b)=>a-b);
+      h+='<p style="margin:.3em 0">$X=\\{'+Xs.map(i=>G.tex[i]).join(',\\ ')+'\\}$</p>';
+      h+='<ol style="margin:.2em 0;padding-inline-start:1.4em">'+rounds.map((r,k)=>'<li>'+(k?'دور '+fa(k)+' (ضرب در اعضای X): ':'شروع: ')+r.map(i=>'$'+G.tex[i]+'$').join('، ')+'</li>').join('')+'</ol>';
+      h+='<div>'+G.tex.map((t,i)=>chip(t,S.has(i),'var(--teal)')).join('')+'</div>';
+      h+='<p style="margin:.3em 0"><b>$\\langle X\\rangle$ تعداد '+fa(list.length)+' عضو دارد'+(list.length===G.n?' و برابر کل گروه است؛ پس $X$ یک مجموعه‌ی مولد است'+(Xs.length===1?' و گروه دوری است':'')+'.':' و زیرگروه سره است.')+'</b></p>';
+    }
+    gnO.innerHTML=h;ALG.render(gnB.parentNode);
+  }
+  gnG.onchange=()=>{X=new Set();gnDraw();};gnN.oninput=()=>{X=new Set();gnDraw();};
+  X.add(3);gnDraw();
+};
+</script>
+</body></html>
